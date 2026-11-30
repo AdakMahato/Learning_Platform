@@ -356,7 +356,7 @@ def render_top_bar(active_subj: str, global_stats: Dict[str, Any], display_label
 
         col_home, col_sel = st.columns([1.05, 4.15], gap="small", vertical_alignment="center")
         with col_home:
-            if st.button("← Home", key="top_to_landing_btn", use_container_width=True):
+            if st.button("Home", key="top_to_landing_btn", use_container_width=True):
                 _go_home()
                 st.rerun()
         with col_sel:
