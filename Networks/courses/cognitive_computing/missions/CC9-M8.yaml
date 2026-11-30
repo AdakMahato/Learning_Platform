@@ -1,0 +1,95 @@
+id: CC9-M8
+type: capstone
+arc: Arc 9 — Reasoning with Uncertain Evidence · Bayesian networks, conditional probability, independence, and posterior inference
+experience_number: '9.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Aster's Belief Report
+short_description: 'A supervisor wants a one-page, auditable answer: should a technician be sent to Pump Station 7, and what would change the answer? Build the report, defend its assumptions and transfer the method to Station 9.'
+difficulty: advanced
+estimated_time: 28
+objectives:
+- 'The committed belief report: validated model, three posteriors, assignment ledger, threshold decision with costs, assumption and limitation codes, a Station 9 transfer and the commit gate.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC9-M8-S1
+  title: Open the Case File
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M8-S1
+    view: case_file
+    intro: Select the evidence sets the report will cover.
+- type: visualization
+  design_id: CC9-M8-S2
+  title: Verify the Model Before Using It
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M8-S2
+    view: model_check
+    intro: Run structural and numerical audits and report counts.
+- type: visualization
+  design_id: CC9-M8-S3
+  title: Three Posteriors
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M8-S3
+    view: report_posteriors
+    intro: Compute P(F=1|E) for E1, E2, E3.
+- type: visualization
+  design_id: CC9-M8-S4
+  title: Show the Evidence Trail
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M8-S4
+    view: ledger
+    intro: Produce the assignment ledger for E2, the borderline case.
+- type: visualization
+  design_id: CC9-M8-S5
+  title: Decide with a Threshold
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M8-S5
+    view: threshold
+    intro: Turn posteriors into actions with an explicit cost rule.
+- type: visualization
+  design_id: CC9-M8-S6
+  title: State the Assumptions and Limits
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M8-S6
+    view: assumptions
+    intro: Select the assumptions the report actually relies on and the limitations it must carry.
+- type: visualization
+  design_id: CC9-M8-S7
+  title: Transfer to Station 9
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M8-S7
+    view: station9
+    intro: Apply the same report method to a new network.
+- type: visualization
+  design_id: CC9-M8-S8
+  title: Commit the Belief Report
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M8-S8
+    view: commit
+    intro: Assemble and commit the arc's evidence; refusal when anything is missing.
+- type: completion
+  title: Report Filed
+  content: '✓ Calculated: E1 0.6606 → inspect; E2 0.0791 → monitor (threshold 0.08); E3 0.1990 → inspect.
+
+
+    ✓ Interpretation: the belief depends on the evidence set and the cost ratio, so the report states both.
+
+
+    ✓ Limitation: toy CPTs, binary variables, conditional independence given F. Arc 9 complete.'

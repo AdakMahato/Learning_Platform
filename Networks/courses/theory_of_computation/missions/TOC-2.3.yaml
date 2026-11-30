@@ -1,0 +1,121 @@
+id: TOC-2.3
+type: lab
+arc: Arc 2 — Remembering Just Enough
+experience_number: '2.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 5
+title: Build the Memory
+short_description: Discover remainder-based memory for a new case, reason about memory budgets, confirm finite-state does not mean short input, and experience both over-compression and under-compression firsthand.
+difficulty: intermediate
+estimated_time: 50
+prerequisites:
+  - TOC-2.2
+objectives:
+  - Discover a remainder-based memory design for a divisibility case, without needing modulo notation first.
+  - Reason about a fixed memory budget and whether it is sufficient for a given language.
+  - Explain that finite-state means a fixed, finite number of states - not a short input, and not specifically two states.
+  - Experience over-compression (unnecessary distinctions collapsing correctly) and under-compression (a memory design that fails).
+concepts:
+  - State
+  - Finite / Infinite Language
+  - Counterexample
+stages:
+  - type: text
+    title: "More Cases, More Memory Shapes"
+    content: >
+      Case #001 needed two memory situations. Not every language does. Some need more - and
+      it's just as important to know when memory is too little, or more than necessary.
+
+  - type: visualization
+    title: "A New Case: Divisible by Three"
+    component: toc_memory_design_workbench
+    require_completion: true
+    config:
+      mode: discover_case
+
+  - type: visualization
+    title: "Step Through It"
+    component: toc_memory_cards
+    require_completion: true
+    config:
+      mode: memory_cards
+      case_id: case_div3
+      input_string: "1101"
+
+  - type: visualization
+    title: "Memory Budget — Case #001"
+    component: toc_memory_design_workbench
+    require_completion: true
+    config:
+      mode: memory_budget
+      case_id: case_a
+      budget: 2
+
+  - type: visualization
+    title: "Memory Budget — Divisible by Three"
+    component: toc_memory_design_workbench
+    require_completion: true
+    config:
+      mode: memory_budget
+      case_id: case_div3
+      budget: 3
+
+  - type: visualization
+    title: "Finite Does Not Mean Short"
+    component: toc_memory_design_workbench
+    require_completion: true
+    config:
+      mode: finite_growth
+      case_id: case_a
+
+  - type: visualization
+    title: "Do We Need a Situation for Every Count?"
+    component: toc_memory_design_workbench
+    require_completion: true
+    config:
+      mode: over_compression
+
+  - type: visualization
+    title: "The Memory Debugger"
+    component: toc_memory_design_workbench
+    require_completion: true
+    config:
+      mode: under_compression
+
+  - type: visualization
+    title: "One State, Many Histories"
+    component: toc_memory_design_workbench
+    require_completion: true
+    config:
+      mode: one_state_many_histories
+
+  - type: choice
+    question: "A memory design that merges two histories a future input can tell apart is:"
+    options:
+      - "Too much memory - wasteful but harmless"
+      - "Too little memory - it will make wrong decisions"
+      - "Exactly right"
+    correct: 1
+    explanation: >
+      Merging histories that genuinely need different treatment causes incorrect decisions -
+      that is too little memory, the failure mode the Memory Debugger just demonstrated.
+
+  - type: completion
+    title: "Just Enough, Not More, Not Less"
+    content: >
+      ✓ Discovered remainder-based memory for a divisibility case
+
+
+      ✓ Reasoned about memory budgets for two different languages
+
+
+      ✓ Confirmed finite-state means a fixed number of states, not a short input or exactly two
+
+
+      ✓ Watched over-compression correctly merge unnecessary distinctions
+
+
+      ✓ Diagnosed a memory design that was insufficient, using a real counterexample
+
+
+      Continuing this investigation: **Can the Future Tell Them Apart?**

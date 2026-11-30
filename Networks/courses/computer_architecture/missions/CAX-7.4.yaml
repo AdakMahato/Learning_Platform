@@ -1,0 +1,178 @@
+id: CAX-7.4
+type: investigation
+arc: Arc 7 — Keep the CPU Fed
+experience_number: '7.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 7
+title: Put the Data in the Right Place
+short_description: A block's index tells the cache WHERE it could go - but different mapping strategies disagree on how many places "there" actually is. Discover conflict misses by hand, then resolve them with associativity.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - CAX-7.3
+objectives:
+  - Compute a block's line via direct mapping and predict a real conflict from two blocks that share an index.
+  - Trace a full cache lookup step by step, including the role of the valid bit on a cold cache.
+  - Compare direct-mapped, set-associative, and fully-associative placement on the identical access sequence.
+concepts:
+  - Direct Mapping
+  - Valid Bit
+  - Set-Associative Mapping
+  - Fully-Associative Mapping
+  - Cache Set
+stages:
+  - type: text
+    title: "Where Does a Block Actually Go?"
+    content: >
+      The index field you decomposed last investigation tells the cache which line a block CAN live in. But nothing
+      yet stops two different blocks from both wanting the SAME line.
+
+  - type: visualization
+    title: Watch a real direct-mapped conflict happen
+    component: cache_mapping_lab
+    require_completion: true
+    config:
+      instance_id: cax7_4_direct
+      mode: direct_mapped
+      num_lines: 4
+      block_size_bytes: 4
+      sequence: [0, 16, 0, 16]
+
+  - type: concept
+    title: "Direct Mapping, Formalized"
+    content: >
+      **Direct mapping** places every block into exactly one specific line, computed as `line = block_number modulo
+      num_lines` - the same computation as reading off the index bits directly. Simple and fast, but with a real cost:
+      two blocks whose block numbers are congruent modulo num_lines are FORCED to fight over the same line, no matter
+      how much unused space sits in every other line.
+    sections:
+      - title: What you just watched
+        content: >
+          Blocks 0 and 4 (at a 4-line cache) both compute index 0. Alternating between them causes every single
+          access to miss - a **conflict miss**, even though the cache overall has three completely idle lines.
+
+  - type: choice
+    question: "In the sequence you just ran, why did EVERY access miss, even though the cache has 4 lines and only 2 distinct blocks were being used?"
+    options:
+      - The cache was simply too small in total capacity
+      - "Both blocks map to the SAME single line under direct mapping (same index), so every new access evicts the other block's data before it can ever be reused - a conflict miss, not a capacity problem"
+      - This is a bug in the cache
+    correct: 1
+    explanation: >
+      The cache has plenty of TOTAL room (3 other lines sit idle) - the problem is entirely that direct mapping gives
+      each block exactly one possible home, and these two blocks happen to share that home.
+
+  - type: visualization
+    title: Trace a full lookup step by step, including a cold cache's valid bit
+    component: cache_mapping_lab
+    require_completion: true
+    config:
+      instance_id: cax7_4_lookup
+      mode: cache_lookup
+      num_lines: 4
+      block_size_bytes: 4
+
+  - type: concept
+    title: "The Valid Bit"
+    content: >
+      Every real cache line, at power-on, is not "empty" - it is initialized memory containing SOME tag pattern, valid
+      or not. The **valid bit** is a single flag per line saying whether the line's contents are actually a real,
+      loaded block or just leftover, meaningless data. A lookup is only a hit if the valid bit is set AND the tag matches.
+    sections:
+      - title: The failure this prevents
+        content: >
+          Without a valid bit, a line whose leftover tag happened to accidentally match the requested address's tag
+          could report a false hit on data that was never actually loaded - the exact fault Experience 7.7's debug
+          mode will let you find by evidence.
+
+  - type: choice
+    question: "Why does a real lookup need BOTH the valid bit set AND a tag match, rather than a tag match alone?"
+    options:
+      - "A tag match alone could accidentally be true for a line that was never actually loaded with real data - the valid bit is the only thing distinguishing 'genuinely holds this block' from 'coincidentally contains the same bit pattern'"
+      - The valid bit makes the lookup faster
+      - Tag matching alone is always sufficient; the valid bit is only decorative
+    correct: 0
+    explanation: >
+      A tag match by itself only says the address FIELDS agree with whatever is stored - it says nothing about
+      whether that stored content was ever legitimately placed there by a real load.
+
+  - type: text
+    title: "Can Associativity Fix the Conflict?"
+    content: >
+      Direct mapping gave each block exactly one possible home. What if each block could choose between TWO homes
+      instead?
+
+  - type: visualization
+    title: Run the same conflicting sequence on a 2-way set-associative cache
+    component: cache_mapping_lab
+    require_completion: true
+    config:
+      instance_id: cax7_4_setassoc
+      mode: set_associative
+      num_sets: 2
+      ways: 2
+      block_size_bytes: 4
+      sequence: [0, 16, 0, 16]
+
+  - type: concept
+    title: "Set-Associative Mapping"
+    content: >
+      A **set-associative** cache groups lines into **sets**; a block's index selects a SET (not a single line), and
+      the block may occupy ANY of the `ways` lines within that set. `set = block_number modulo num_sets`. The direct
+      conflict from before now resolves - both blocks fit, one per way, in the same set.
+    sections:
+      - title: The cost of this fix
+        content: >
+          Associativity isn't free - checking multiple ways per set requires comparing the tag against every way in
+          parallel, real extra hardware, and (once the set genuinely fills) a real replacement decision, which is
+          exactly Experience 7.5's subject.
+
+  - type: visualization
+    title: Run the identical sequence fully associative - no index-forced conflict at all
+    component: cache_mapping_lab
+    require_completion: true
+    config:
+      instance_id: cax7_4_fullassoc
+      mode: fully_associative
+      num_lines: 2
+      block_size_bytes: 4
+      sequence: [0, 16, 0, 16]
+
+  - type: concept
+    title: "Fully-Associative Mapping"
+    content: >
+      A **fully-associative** cache is the extreme case of associativity: every line is its own single-way set - any
+      block can go in any line. It eliminates conflict misses entirely (no index forces two blocks together), but
+      every lookup must compare the tag against EVERY line, which becomes expensive to build as capacity grows.
+
+  - type: visualization
+    title: Compare all three mappings on the identical sequence, side by side
+    component: cache_mapping_lab
+    require_completion: true
+    config:
+      instance_id: cax7_4_compare
+      mode: mapping_comparison
+      sequence: [0, 16, 0, 16]
+
+  - type: question
+    question: "Given what you just measured across all three mappings, why isn't fully-associative simply the universal right answer for every real cache design?"
+    feedback: >
+      Fully-associative mapping eliminates conflict misses, but the per-access cost of comparing against every single
+      line grows directly with capacity - real hardware pays that cost in comparators, power, and lookup latency.
+      Direct-mapped costs the least hardware but suffers the most conflicts; set-associative is the real, near-universal
+      middle ground precisely because it lets a designer trade a small, fixed number of comparators (the way count)
+      for most of fully-associative's conflict resistance.
+
+  - type: completion
+    title: "You Resolved a Real Conflict With Associativity"
+    content: >
+      ✓ Computed direct-mapped placement and watched a real conflict miss happen, then explained why
+
+
+      ✓ Traced a full cache lookup, including the valid bit's role on a cold cache
+
+
+      ✓ Compared direct-mapped, set-associative, and fully-associative placement on the identical sequence
+
+
+      Continuing this investigation: **What Happens When the Cache Is Full?**

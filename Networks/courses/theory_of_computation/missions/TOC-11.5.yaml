@@ -1,0 +1,100 @@
+id: TOC-11.5
+type: workshop
+arc: Arc 11 — Make the Rules Computable
+experience_number: '11.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Make Every Step Start With a Terminal
+short_description: The GNF Lens - Greibach Normal Form, kept conceptual, with a fully general classifier and an honestly scope-limited converter.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-11.4
+objectives:
+  - Classify productions as GNF-shaped or not, never confusing "begins with a terminal" with "contains one somewhere."
+  - Contrast CNF's shape against GNF's shape directly.
+  - Run a real GNF conversion on a non-left-recursive grammar and verify it.
+  - Understand why this course's GNF converter honestly refuses left-recursive grammars rather than guessing.
+concepts:
+  - Greibach Normal Form
+  - Left Recursion
+stages:
+  - type: visualization
+    title: "Greibach Normal Form"
+    component: gnf_lens
+    require_completion: true
+    config:
+      mode: gnf_definition
+      instance_id: toc115_definition
+
+  - type: visualization
+    title: "GNF Lens: Classify These"
+    component: gnf_lens
+    require_completion: true
+    config:
+      mode: gnf_lens_classify_basic
+      instance_id: toc115_classifybasic
+
+  - type: visualization
+    title: "The Tricky Ones"
+    component: gnf_lens
+    require_completion: true
+    config:
+      mode: gnf_lens_classify_tricky
+      instance_id: toc115_classifytricky
+
+  - type: visualization
+    title: "CNF vs GNF"
+    component: gnf_lens
+    require_completion: true
+    config:
+      mode: cnf_vs_gnf_compare
+      instance_id: toc115_compare
+
+  - type: visualization
+    title: "A Real GNF Conversion"
+    component: gnf_lens
+    require_completion: true
+    config:
+      mode: gnf_conversion_demo
+      instance_id: toc115_conversiondemo
+
+  - type: visualization
+    title: "A Grammar Our Converter Honestly Refuses"
+    component: gnf_lens
+    require_completion: true
+    config:
+      mode: gnf_left_recursion_scope
+      instance_id: toc115_leftrecursion
+
+  - type: visualization
+    title: "Construct Your Own GNF Production"
+    component: gnf_lens
+    require_completion: true
+    config:
+      mode: gnf_verify
+      instance_id: toc115_gnfverify
+
+  - type: visualization
+    title: "Recap"
+    component: gnf_lens
+    require_completion: true
+    config:
+      mode: misconception_recap
+      instance_id: toc115_recap
+
+  - type: completion
+    title: "Make Every Step Start With a Terminal — Complete"
+    content: >
+      ✓ Classified productions as GNF-shaped or not
+
+
+      ✓ Contrasted CNF's shape against GNF's shape
+
+
+      ✓ Ran and verified a real GNF conversion
+
+
+      ✓ Understood why left-recursive grammars are honestly out of this course's GNF-conversion scope
+
+      Normal forms are now real tools you can build and verify. Next: put CNF to work with a genuine computational procedure.

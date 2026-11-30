@@ -1,0 +1,95 @@
+id: TOC-2.2
+type: puzzle
+arc: Arc 2 — Remembering Just Enough
+experience_number: '2.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 5
+title: What Can We Forget?
+short_description: Discover that different histories can require the same relevant memory, meet the idea of a state, and step through Memory Cards updating as symbols arrive.
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - TOC-2.1
+objectives:
+  - Discover that different histories can share the same relevant memory situation.
+  - Explain a state as a named memory situation, not the full history.
+  - Connect Arc 1's epsilon to the machine's starting state.
+  - Predict state updates, including updates that leave the state unchanged.
+concepts:
+  - State
+  - Transition
+  - Empty String
+  - Hypothesis
+stages:
+  - type: visualization
+    title: "Do We Need the Exact History?"
+    component: toc_memory_cards
+    require_completion: true
+    config:
+      mode: history_compare
+      case_id: case_a
+      history_a: "10"
+      history_b: "110"
+
+  - type: visualization
+    title: "State"
+    component: toc_memory_cards
+    require_completion: true
+    config:
+      mode: state_intro
+      case_id: case_a
+
+  - type: visualization
+    title: "Memory Cards"
+    component: toc_memory_cards
+    require_completion: true
+    config:
+      mode: memory_cards
+      case_id: case_a
+      input_string: "1011"
+
+  - type: visualization
+    title: "Before Any Symbol Is Read"
+    component: toc_memory_cards
+    require_completion: true
+    config:
+      mode: initial_state
+      case_id: case_a
+
+  - type: visualization
+    title: "State Update"
+    component: toc_memory_cards
+    require_completion: true
+    config:
+      mode: state_update
+      case_id: case_a
+
+  - type: choice
+    question: "Does every input symbol have to move the machine to a different state?"
+    options:
+      - "Yes, every symbol must change the state"
+      - "No, a symbol can leave the state unchanged"
+    correct: 1
+    explanation: >
+      Reading a 0 while in EVEN keeps the machine in EVEN. Not every symbol changes the memory
+      situation.
+
+  - type: completion
+    title: "State: A Named Memory Situation"
+    content: >
+      ✓ Found two different histories that need the same relevant memory
+
+
+      ✓ Defined a state as a named memory situation, not a full history
+
+
+      ✓ Stepped through Memory Cards as symbols arrived
+
+
+      ✓ Connected ε to the machine's starting state
+
+
+      ✓ Predicted state updates, including ones that don't change anything
+
+
+      Continuing this investigation: **Build the Memory**.

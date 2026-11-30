@@ -1,0 +1,129 @@
+id: CC0-M5
+type: workshop
+arc: "Arc 0 — The Case of Aster's Unreliable Alarm"
+experience_number: '0.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "What Do We Mean by “Cognitive”?"
+short_description: A decision system is not one magical algorithm. Build the vocabulary and the map of mechanisms a cognitive system can combine, and decide what Aster's alarm most obviously lacks.
+difficulty: beginner
+estimated_time: 9
+objectives:
+  - Distinguish an explicit rule from a learned model, a retrieval mechanism and probabilistic inference.
+  - Match system needs to plausible mechanism families.
+  - Explain that "cognitive" here does not mean conscious.
+  - Save a capability-gap list for the preliminary architecture.
+stages:
+  - type: text
+    design_id: M5-S1
+    title: "A system is not one magical algorithm"
+    content: >
+      A complex system usually **combines several specialised mechanisms**. One mechanism may detect a pattern, another may preserve
+      context over time, another may retrieve a prior case, and another may combine uncertain evidence. Their outputs still need
+      **coordination** and **evaluation**.
+
+
+      In this mission you will build a map of those mechanism families. Only one of them — the explicit threshold rule — is
+      actually worked in Arc 0; the others are previews of what the rest of the course examines in depth.
+
+  - type: concept
+    design_id: M5-S2
+    title: "Vocabulary for a system"
+    content: >
+      These terms overlap in practice, but the distinctions are useful for design and debugging.
+    sections:
+      - title: "Input / observation"
+        content: "What arrives from a source."
+      - title: "Representation / feature"
+        content: "A form of data supplied to a computation."
+      - title: "Model / mechanism"
+        content: "A defined transformation, a learned mapping, a retrieval procedure, or an inference procedure."
+      - title: "State / memory (a high-level preview)"
+        content: "Information retained for use beyond the current instant or example."
+      - title: "Inference / reasoning (a high-level preview)"
+        content: "Deriving or assessing a conclusion from inputs, evidence, rules or a model."
+      - title: "Decision / action"
+        content: "An output chosen under task objectives and constraints."
+      - title: "Evaluation / feedback"
+        content: "Comparing results with a goal or a later outcome, and using that evidence to improve the system."
+
+  - type: visualization
+    design_id: M5-S3
+    title: "Explicit rule versus learned model"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: mechanism_compare
+
+  - type: visualization
+    design_id: M5-S4
+    title: "Match the need to a mechanism"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m5_match
+
+  - type: concept
+    design_id: M5-S5a
+    title: "“Cognitive” does not mean conscious"
+    content: >
+      The word *cognitive* can suggest a machine that thinks or feels like a person. In this course it means something narrower:
+      **engineered mechanisms for selected information-processing capabilities** — learning patterns, keeping useful state,
+      recalling cases, reasoning with evidence, processing language, supporting decisions.
+
+
+      A mechanism can be very useful at one task and fail badly outside its assumptions. Its scope and failure modes must be measured,
+      not assumed — which is exactly what the rest of this arc has been practising.
+
+  - type: visualization
+    design_id: M5-S5b
+    title: "Check the meaning"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m5_conscious
+
+  - type: visualization
+    design_id: M5-S6
+    title: "The mechanism map"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: mechanism_map
+
+  - type: visualization
+    design_id: M5-S7
+    title: "Explain the architecture choice"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m5_gaps
+
+  - type: visualization
+    design_id: M5-S8
+    title: "Save a capability-gap list"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m5_save
+
+  - type: completion
+    title: "The Map Has Gaps"
+    content: >
+      ✓ Distinguished a rule from a learned model, retrieval and probabilistic inference
+
+
+      ✓ Matched needs to plausible mechanisms without claiming a single right architecture
+
+
+      ✓ Explained why "cognitive" does not imply consciousness
+
+
+      ✓ Saved a capability-gap list to your Blueprint
+
+
+      *Now turn those needs into a system map: where does each piece of evidence go, and how does the system arrive at a response?*

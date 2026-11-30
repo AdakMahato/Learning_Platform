@@ -1,0 +1,702 @@
+# Milestone list for this investigation's persistent journey tracker.
+_milestones: &milestones
+  - Mystery
+  - Addressing
+  - Translation
+  - NAT Types
+  - Journey
+  - Diagnosis
+  - Complete
+
+id: nat_investigation
+
+type: investigation
+
+section: "Addressing & Internet Access"
+
+title: "🌐 One Internet Connection, Many Devices — How Does That Work?"
+
+short_description: "Five devices, one public IP address. Investigate how they all reach the Internet at once."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 75
+
+objectives:
+  - "Distinguish private and public IPv4 addressing, and explain why private addresses aren't globally routable."
+  - "Explain what NAT actually changes about a packet, and what it doesn't."
+  - "Explain PAT/NAPT and how one public address supports many simultaneous connections via ports."
+  - "Trace return traffic through a NAT translation table."
+  - "Distinguish static NAT, dynamic NAT, PAT, and port forwarding."
+  - "Explain why NAT and firewalls are conceptually different functions."
+  - "Independently diagnose a real port-forwarding failure using evidence."
+
+concepts:
+  - "Private vs. public IP addressing"
+  - "NAT (Network Address Translation)"
+  - "PAT / NAPT (port-based translation)"
+  - "NAT translation table"
+  - "Return traffic and connection tracking"
+  - "NAT connection state (active/idle/expired)"
+
+modern_connections:
+  - "CGNAT (Carrier-Grade NAT)"
+  - "NAT traversal (STUN/TURN/ICE) and UPnP"
+  - "IPv6 and the reduced need for NAT"
+
+stages:
+  # ===========================================================================
+  # OPENING - THE HOME NETWORK MYSTERY
+  # ===========================================================================
+  - type: text
+    title: "🏠 One Internet Connection, Many Devices"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      🏠 **HOME NETWORK**
+
+
+      📱 Phone       192.168.1.20
+
+      💻 Laptop      192.168.1.21
+
+      📺 Smart TV    192.168.1.22
+
+      🎮 Console     192.168.1.23
+
+      📷 Camera      192.168.1.24
+
+
+      ↓
+
+
+      🏠 Router (LAN 192.168.1.1, public **203.0.113.10**)
+
+
+      ↓
+
+
+      🌍 Internet
+
+
+      Five devices are using the Internet at the same time. But the router appears to have only
+      **one** public IPv4 address.
+
+
+      **How is that possible?**
+
+
+      Don't answer yet - by the end of this investigation, you'll be able to explain it completely,
+      down to the exact packet fields that change.
+
+  # ===========================================================================
+  # PART 1 - PRIVATE VS PUBLIC ADDRESSING
+  # ===========================================================================
+  - type: visualization
+    title: "Private vs. public addresses"
+    component: nat_address_explorer
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: nat_classifier
+      section: address_classifier
+
+  - type: visualization
+    title: "Can the Internet reply directly to 192.168.1.20?"
+    component: nat_address_explorer
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: nat_reply_problem
+      section: reply_problem
+
+  # ===========================================================================
+  # PART 2 - WHAT NAT DOES
+  # ===========================================================================
+  - type: visualization
+    title: "NAT: Network Address Translation"
+    component: nat_address_explorer
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: nat_what_it_does
+      section: what_nat_does
+
+  - type: visualization
+    title: "Watch the packet change"
+    component: nat_address_explorer
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: nat_before_after
+      section: packet_before_after
+
+  # ===========================================================================
+  # PART 3 - NAT TABLE, PAT, RETURN TRAFFIC
+  # ===========================================================================
+  - type: visualization
+    title: "The NAT translation table"
+    component: nat_table
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: nat_table_intro
+      section: table_intro
+
+  - type: visualization
+    title: "PAT / NAPT"
+    component: nat_table
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: nat_pat
+      section: pat_napt
+
+  - type: choice
+    question: "Two devices both use source port 51542 to reach the same destination. How does the router keep their connections distinguishable through PAT?"
+    options:
+      - "It can't - this always causes a conflict"
+      - "It assigns each connection a different translated public port, even though the public IP stays the same"
+      - "It assigns each device a completely separate public IP address"
+      - "It blocks the second connection entirely"
+    correct: 1
+    explanation: "Exactly what you just watched happen in the translation table - the public IP is shared, but each connection gets its own distinct translated port, which is what actually makes them distinguishable."
+
+  - type: visualization
+    title: "Following the return traffic"
+    component: nat_table
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: nat_return
+      section: return_traffic
+
+  - type: visualization
+    title: "Multiple simultaneous connections"
+    component: nat_table
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: nat_multi
+      section: multi_connection
+
+  - type: visualization
+    title: "NAT state: active, idle, expired"
+    component: nat_table
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: nat_expiration
+      section: state_expiration
+
+  - type: concept
+    title: "Reconnecting to Ports (Mission 2)"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      You already learned TCP, ports, and HTTPS's port 443 back in "What Happens When You Open a
+      Website?" - this is exactly the same ephemeral-port concept, now doing double duty.
+    sections:
+      - title: "The connection"
+        content: >
+          The phone's **client-side ephemeral port** (`51542`) is exactly the kind of temporary,
+          locally-chosen port from Mission 2 - and it's exactly what the NAT/PAT device translates,
+          while the **server's listening port** (`443`) stays completely untouched, since the
+          destination side is never translated in this kind of outbound NAT. Not every web
+          connection uses identical transport behavior in general, but this pattern - translate the
+          client's ephemeral port, leave the server's well-known port alone - is the common case.
+
+  # ===========================================================================
+  # PART 4 - NAT TYPES: STATIC, DYNAMIC, COMPARISON, PORT FORWARDING, FIREWALL
+  # ===========================================================================
+  - type: visualization
+    title: "Static NAT"
+    component: nat_types
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: nat_static
+      section: static_nat
+
+  - type: visualization
+    title: "Dynamic NAT"
+    component: nat_types
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: nat_dynamic
+      section: dynamic_nat
+
+  - type: visualization
+    title: "NAT type comparison"
+    component: nat_types
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: nat_comparison
+      section: comparison
+
+  - type: visualization
+    title: "Outbound vs. inbound connections"
+    component: nat_types
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: nat_outbound_inbound
+      section: outbound_vs_inbound
+
+  - type: visualization
+    title: "Port forwarding"
+    component: nat_types
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: nat_port_forward
+      section: port_forwarding
+
+  - type: visualization
+    title: "NAT is not the same as a firewall"
+    component: nat_types
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: nat_vs_firewall
+      section: nat_vs_firewall
+
+  # ===========================================================================
+  # PART 5 - FULL PACKET JOURNEY + MAC/IP/NAT
+  # ===========================================================================
+  - type: visualization
+    title: "The complete packet journey"
+    component: nat_packet_journey
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: nat_journey
+      section: full_journey
+
+  - type: visualization
+    title: "MAC vs. IP vs. NAT"
+    component: nat_packet_journey
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: nat_mac_ip
+      section: mac_ip_nat
+
+  - type: concept
+    title: "NAT + DHCP + Routing, Together"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      Three learning experiences, one coherent picture - worth stating explicitly now that all
+      three pieces are in place.
+    sections:
+      - title: "DHCP got the phone onto the network"
+        content: >
+          DHCP told the phone how to participate in the local network at all - its IP address
+          (`192.168.1.20`), subnet mask, and default gateway (`192.168.1.1`). DHCP doesn't cause
+          NAT and has no direct role in translation - it just gets the phone a working local
+          identity in the first place.
+      - title: "Routing and NAT work together, not in a fixed universal order"
+        content: >
+          Conceptually: incoming packet → routing/forwarding decision → NAT processing where
+          configured → outgoing interface. For return traffic: incoming public packet →
+          translation-state lookup → routing/forwarding → internal host. This is a simplified
+          conceptual model - not every real implementation performs these steps in exactly this
+          fixed internal order, but the *relationship* between the functions holds: routing decides
+          where a packet goes, NAT (when configured) decides what its addressing looks like along
+          the way.
+
+  # ===========================================================================
+  # PART 6 - FINAL GUIDED PRACTICE
+  # ===========================================================================
+  - type: text
+    title: "Trace It Yourself"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      Three devices are browsing at once:
+
+
+      📱 Phone `192.168.1.20:51542`
+
+      💻 Laptop `192.168.1.21:51542`
+
+      🎮 Console `192.168.1.23:51542`
+
+
+      All three reach the same destination: `93.184.216.34:443`.
+
+
+      Before continuing, work through it yourself: each device gets its own translated port at the
+      router's public address. When the server's three replies come back, how does the router
+      know which reply belongs to which device? (You already have every piece needed to answer
+      this - it's exactly the return-traffic lookup from earlier in this investigation.)
+
+  # ===========================================================================
+  # FINAL INDEPENDENT INVESTIGATION
+  # ===========================================================================
+  - type: visualization
+    title: "Guided troubleshooting example"
+    component: nat_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: nat_ts_guided
+      section: guided_investigation
+
+  - type: challenge
+    title: "The Server Works Locally, But Nobody on the Internet Can Reach It"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      A home user's internal server works fine from inside the network, but an external friend
+      can't reach it at all. Use the local-service test, the port-forwarding rule, and the inbound
+      packet test - in whatever order you choose - before diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-highlighted - inspect the evidence yourself."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: nat_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: nat_ts_final
+      section: final_challenge
+
+  # ===========================================================================
+  # WHY NAT BECAME COMMON + TRADE-OFFS
+  # ===========================================================================
+  - type: concept
+    title: "Why NAT Became Common"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Zoom out from this one home network to the broader context that made NAT so widespread.
+    sections:
+      - title: "IPv4 address exhaustion"
+        content: >
+          IPv4 addresses are 32-bit numbers, giving a fixed total of `2^32` ≈ 4.3 billion possible
+          addresses - nowhere near enough for every device on Earth to have its own globally unique
+          one. Private addressing plus NAT let organizations (and homes) operate large numbers of
+          internal hosts without requiring one unique public IPv4 address per device.
+      - title: "NAT reduced demand - it didn't \"solve\" exhaustion"
+        content: >
+          It's an overstatement to say NAT solved IPv4 exhaustion - it reduced *public-address
+          demand for end hosts specifically*, buying considerable time, but it introduced real
+          trade-offs of its own (covered next), and the underlying scarcity of IPv4 address space
+          never went away.
+      - title: "Trade-offs"
+        content: >
+          NAT breaks pure end-to-end addressing; inbound connections require explicit handling
+          (port forwarding); some protocols need to be specifically NAT-aware; troubleshooting can
+          become more complex; peer-to-peer applications may need traversal mechanisms; logging can
+          be more complicated since many users may share one public address at once. NAT is a
+          practical engineering mechanism with real trade-offs - not something to think of as
+          universally good or universally bad.
+
+  - type: concept
+    title: "Applications and NAT"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Some applications care about address/port translation more than others - worth connecting
+      this to a story you've already completed.
+    sections:
+      - title: "Where this matters most"
+        content: >
+          Peer-to-peer applications, VoIP, online gaming, and some VPN technologies can all be
+          affected by NAT - particularly protocols that embed addressing information directly in
+          their payload, which a NAT device translating only headers won't know to update. This
+          directly connects to "Why Is My Online Game Lagging?" - the same real-time applications
+          sensitive to latency and jitter are often exactly the ones that need NAT-aware handling
+          to establish connections at all.
+      - title: "NAT doesn't always break these applications"
+        content: >
+          Modern protocols and applications very often include their own NAT traversal techniques
+          (a deep dive on this follows shortly) - "NAT breaks peer-to-peer apps" is a real
+          historical pattern, not a universal, unavoidable law.
+
+  # ===========================================================================
+  # MODERN / ADVANCED DEEP DIVES (optional, not required for the core investigation)
+  # ===========================================================================
+  - type: concept
+    title: "🔵 Deep Dive: NAT Loopback / Hairpin NAT"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A specific, optional edge case worth knowing about.
+    sections:
+      - title: "The scenario"
+        content: >
+          What happens when a device *inside* the home tries to reach the home's own public IP
+          address (perhaps testing a port-forwarded service from inside)? **NAT loopback / hairpin
+          NAT** is the mechanism that can let an internal client reach an internal service through
+          the network's own external/public address, rather than failing or behaving unexpectedly.
+          Not every router supports this.
+
+  - type: concept
+    title: "🔵 Deep Dive: NAT Traversal (STUN, TURN, ICE)"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      How real-time applications actually work around the NAT limitations covered earlier.
+    sections:
+      - title: "STUN"
+        content: "Helps a device discover its own public-side mapped address/port in common NAT scenarios - useful for setting up a direct connection."
+      - title: "TURN"
+        content: "Relays traffic through a third-party server when a direct peer-to-peer connection isn't possible at all."
+      - title: "ICE"
+        content: "Combines multiple candidate connection paths and connectivity checks to find whichever one actually works, often trying STUN first and falling back to TURN."
+
+  - type: concept
+    title: "🔵 Deep Dive: UPnP and Automatic Port Mapping"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      An alternative to manually configuring port forwarding yourself.
+    sections:
+      - title: "How it works"
+        content: >
+          Some home applications can request that the gateway create port mappings automatically,
+          using mechanisms such as UPnP IGD - the application asks the router directly, rather than
+          requiring a person to log into the router's configuration page. This is convenient, but
+          worth a security note: automatic mapping means any application (including malicious
+          software) with local network access could potentially request its own port mapping,
+          which is exactly why some networks disable UPnP.
+
+  - type: concept
+    title: "🔵 Deep Dive: CGNAT (Carrier-Grade NAT)"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Worth understanding because many students will encounter this in real life.
+    sections:
+      - title: "Another layer of translation"
+        content: >
+          ```
+          Home devices → Home NAT → ISP CGNAT → Public Internet
+          ```
+          A customer may not actually receive a globally unique public IPv4 address directly on
+          their home router at all - the ISP may perform its own additional layer of translation,
+          sharing one public address across many customers.
+      - title: "Real consequences"
+        content: >
+          Inbound connections become harder (port forwarding at the home router may not be
+          sufficient, since the home router's "public" address isn't really public); public-IP
+          test websites may show an address that doesn't match the home router's own WAN address at
+          all - both are strong signs CGNAT is in play.
+
+  - type: concept
+    title: "🔵 Deep Dive: NAT64 and IPv6"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      How the IPv4/IPv6 transition connects to everything in this investigation.
+    sections:
+      - title: "NAT64"
+        content: >
+          IPv6-only clients may need to reach IPv4-only services - **NAT64** can translate between
+          the IPv6 and IPv4 addressing domains, conceptually similar in spirit to the NAT you've
+          already learned, applied to a different kind of boundary.
+      - title: "IPv6 changes the address-conservation argument"
+        content: >
+          IPv6's vastly larger address space is designed to support globally unique addressing
+          without requiring IPv4-style NAT purely for address conservation. That said: IPv6
+          networks can still use translation mechanisms for specific purposes, NAT was never the
+          *defining* feature of IPv6, and having enough addresses to go around doesn't
+          automatically make a network secure - that distinction (NAT vs. firewall) from earlier in
+          this investigation still applies.
+
+  - type: concept
+    title: "Connecting to Subnetting"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A quick reminder of how everything in this course connects together, previewing what's ahead.
+    sections:
+      - title: "The dependency chain"
+        content: >
+          ```
+          Private network (192.168.1.0/24)
+                ↓
+          Subnets
+                ↓
+          Hosts
+                ↓
+          DHCP
+                ↓
+          Default gateway
+                ↓
+          NAT
+                ↓
+          Public Internet
+          ```
+          Every link in this chain is now something you've directly investigated, hands-on, across
+          this course - from subnetting math through DHCP, routing, and now NAT.
+
+  # ===========================================================================
+  # COMMON MISCONCEPTIONS
+  # ===========================================================================
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🌐 One Internet Connection, Many Devices"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A dedicated correction for beliefs this investigation directly contradicts.
+    sections:
+      - title: "\"Private IP addresses cannot access the Internet\""
+        content: "**False.** They commonly access it through a NAT gateway - exactly the entire mechanism this investigation covered."
+      - title: "\"NAT and firewall are the same\""
+        content: "**False.** NAT answers \"where should this translated traffic map?\"; a firewall answers \"should this traffic be allowed?\" - genuinely different questions."
+      - title: "\"One public IP means one device\""
+        content: "**False.** You watched PAT/NAPT let many devices share one public IP simultaneously, distinguished by translated ports."
+      - title: "\"PAT is just another name for all NAT\""
+        content: "**Not exactly.** PAT specifically involves port-based multiplexing - static NAT and dynamic NAT work differently."
+      - title: "\"NAT changes the destination server's IP\""
+        content: "**Not necessarily.** Common outbound source NAT changes the *source* side - the destination stays untouched, exactly as you saw in the before/after packet comparison."
+      - title: "\"Every router performs NAT\""
+        content: "**False.** NAT is a distinct, additional function some routers perform on top of ordinary forwarding - not something every router does automatically."
+      - title: "\"Port forwarding means the server is automatically secure\""
+        content: "**False.** Port forwarding makes a service reachable - whether it *should* be reachable, and from whom, is a firewall's job, not NAT's."
+      - title: "\"NAT makes a network secure\""
+        content: "**Not by itself.** NAT can incidentally make unsolicited inbound connections harder by default, but that's a side effect, not a security guarantee."
+      - title: "\"If two devices have the same private IP, NAT will solve the problem\""
+        content: "**No.** Address conflicts inside the same network are still a real problem NAT doesn't fix."
+      - title: "\"All applications work perfectly through NAT\""
+        content: "**False.** Peer-to-peer applications, VoIP, and protocols that embed addressing in their payload can all be affected - though many now include their own traversal techniques."
+      - title: "\"NAT was created simply to improve security\""
+        content: "**Not its fundamental purpose.** NAT's original motivation was addressing/scalability (allowing more devices than available public addresses) - any security side effect is secondary."
+
+  - type: completion
+    title: "NAT Investigation Complete"
+    content: >
+      ✓ Private IPv4 addressing
+
+      ✓ Public IPv4 addressing
+
+      ✓ NAT
+
+      ✓ PAT/NAPT
+
+      ✓ Translation state
+
+      ✓ Return traffic
+
+      ✓ Static NAT
+
+      ✓ Dynamic NAT
+
+      ✓ Port forwarding
+
+      ✓ NAT troubleshooting
+
+      ✓ NAT and DHCP relationship
+
+      ✓ NAT and routing relationship
+
+      ✓ CGNAT
+
+      ✓ NAT traversal
+
+      ✓ IPv6 context
+
+
+      You now understand how private devices can communicate through a single public Internet
+      connection - not as a black box, but as a specific, traceable mechanism you can diagnose
+      when it breaks.
+
+
+      NAT doesn't answer another important question, though: which traffic should be allowed
+      through the network in the first place?
+    next_action: "Continue to the next learning experience when you're ready."

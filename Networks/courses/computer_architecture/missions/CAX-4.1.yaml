@@ -1,0 +1,323 @@
+id: CAX-4.1
+type: investigation
+arc: Arc 4 — Give Your Machine a Brain
+experience_number: '4.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 6
+title: From Manual Control to a Complete, Encoded Instruction
+short_description: You built a datapath that can compute R3 <- R1 + R2 - but only by choosing every control decision by hand, every time. Follow that exact need all the way from a hand-written idea, to named opcode/operand fields, to a real 16-bit encoding you can pack and unpack yourself.
+difficulty: advanced
+estimated_time: 120
+prerequisites:
+  - CAX-3.10
+objectives:
+  - Experience the tedium of manually controlling a datapath before any concept of "instruction" is introduced.
+  - Derive what information must be stored to repeat a computation, rather than being handed a definition.
+  - Define instruction, opcode, and operand from that derivation.
+  - Map human-readable operations onto opcode and operand fields explicitly, for every instruction the teaching ISA supports.
+  - Distinguish source operands from destination operands precisely.
+  - Reverse the mapping - given only fields, reconstruct the human-readable instruction.
+  - Derive field widths from 2^k >= N, for both the opcode field and the register fields.
+  - Encode a human-readable instruction into its full 16-bit binary and hexadecimal form, with every field placed explicitly.
+  - Decode a hex instruction back into its fields and human-readable form.
+  - Explain instruction-format design as a set of tradeoffs, not an arbitrary given.
+concepts:
+  - Instruction
+  - Opcode
+  - Operand
+  - Instruction Format
+  - Instruction Encoding
+stages:
+  - type: text
+    title: "Part 1 — Everything You Built, and One Missing Piece"
+    content: >
+      Arc 3 ended with a real, working datapath: registers that hold values, a bus that moves them, an ALU that transforms
+      them. You could make it compute R3 ← R1 + R2 by hand - choosing the source registers, the ALU operation, and the
+      destination, then running one cycle. That worked. But every single time you wanted that computation again, you had
+      to choose all of it again, by hand. This investigation starts with that exact tedium, and follows it all the way to
+      a real, encoded instruction.
+
+  - type: visualization
+    title: Manually control the datapath - repeatedly
+    component: instruction_format_lab
+    require_completion: true
+    config:
+      instance_id: cax4_1_motivate
+      mode: motivate_instruction
+
+  - type: concept
+    title: "Instruction, Opcode, Operand - Derived, Not Defined"
+    content: >
+      What you just wrote down - the operation, plus the values and locations it needs - is the actual content of what's
+      about to be named. Nothing here is a new mechanism; it's a name for something you were already forced to construct
+      by hand.
+    sections:
+      - title: The three terms, precisely
+        content: |-
+          - **Instruction**: a compact, storable package naming one operation and the operand(s) it needs.
+          - **Opcode**: the part of an instruction that names WHICH operation - short for "operation code."
+          - **Operand**: a value or location the operation acts on (a source, a destination, or both).
+      - title: Why this has to be storable
+        content: >
+          Choosing "ADD, R1, R2, R3" by hand once is fine. Needing to repeat it - or run a different computation
+          immediately after - means the machine needs a way to hold that choice as data, the same way it already holds
+          numbers as data, so it can be fetched and acted on later without a human re-choosing anything.
+
+  - type: choice
+    question: Which of these is the most accurate description of an opcode?
+    options:
+      - The complete instruction, including every operand
+      - The specific part of an instruction that names which operation to perform
+      - A memory address where the instruction is stored
+    correct: 1
+    explanation: >
+      Opcode names the operation only - ADD, SUB, LOAD, and so on. The operands (which registers, which values, which
+      addresses) are separate information carried alongside the opcode, not part of it.
+
+  - type: text
+    title: A Misconception Worth Closing Immediately
+    content: >
+      It's tempting to think an instruction IS just its operation name - "it's an ADD instruction, that's the whole
+      thing." But ADD, R1, R2, R3 and ADD, R4, R5, R6 share the same opcode and are still completely different
+      instructions - the operands are just as essential as the opcode to what actually happens.
+
+  - type: choice
+    question: ADD R1,R2,R3 and ADD R4,R5,R6 share the same opcode. Are they the same instruction?
+    options:
+      - "Yes - same opcode means same instruction"
+      - "No - they name completely different registers, so they're different instructions that happen to share an opcode"
+    correct: 1
+    explanation: >
+      An opcode names a category of operation, not a complete instruction by itself - the operands are what make two
+      ADD instructions genuinely different from each other.
+
+  - type: text
+    title: "Checkpoint — What the Datapath Was Missing"
+    content: >
+      ✓ Personally felt the tedium of manually controlling a datapath, before any concept of "instruction" existed
+
+
+      ✓ Derived instruction, opcode, and operand from that real need, not from a definition handed to you
+
+
+      ✓ Distinguished an opcode (the operation named) from a complete instruction (opcode + specific operands)
+
+
+      Your datapath can now be described in instructions instead of manual control. But you wrote your answer down in a
+      text box - real machines don't have text boxes. Part 2 asks exactly how a human-readable idea like "ADD R3, R1, R2"
+      becomes something the machine can actually work with.
+
+  - type: text
+    title: "Part 2 — Meet the Teaching Computer's Full Instruction Set"
+    content: >
+      Our teaching computer supports exactly these operations: ADD, SUB, AND, MOV, ADDI, LOAD, STORE, and HALT - nothing
+      more, nothing hidden. Every instruction you'll ever see in this arc is one of these eight. This part connects each
+      one's human-readable form to its opcode and operand roles.
+
+  - type: visualization
+    title: Map human intent to fields, both directions
+    component: instruction_format_lab
+    require_completion: true
+    config:
+      instance_id: cax4_2_h2f
+      mode: human_to_fields
+      quiz_opcode: STORE
+
+  - type: concept
+    title: Source and Destination Are Different Roles, Not Different Things
+    content: >
+      The same register can be a source in one instruction and a destination in another - "source" and "destination"
+      describe the ROLE an operand plays in this specific instruction, not a permanent property of that register.
+    sections:
+      - title: "Worked example: ADD R3, R1, R2"
+        content: |-
+          - Opcode: ADD
+          - Source 1: R1 (its CURRENT value is read)
+          - Source 2: R2 (its CURRENT value is read)
+          - Destination: R3 (a NEW value is written here)
+
+          R1 and R2 are read, never written, by this instruction. R3 is written, never read, by this instruction - even
+          though all three are just ordinary registers with no special hardware distinguishing them.
+      - title: "STORE is the one instruction where a field's usual role flips"
+        content: >
+          In every other instruction, the first field named is the destination. In `STORE R3, [22]`, that same field
+          position names R3 as the SOURCE of the value being stored - Memory[22] is what's actually being written to.
+          This is a real, worth-noticing exception, not an error.
+
+  - type: choice
+    question: In `STORE R3, [22]`, what role does R3 play?
+    options:
+      - "Destination - R3 receives a new value"
+      - "Source - R3's current value is what gets written into memory"
+      - Neither - R3 is just a label
+    correct: 1
+    explanation: >
+      STORE is the one instruction in this ISA where the named register is read FROM, not written TO - its value is
+      what travels to memory. Getting this backwards is one of the most common beginner mix-ups with this instruction.
+
+  - type: text
+    title: Every Instruction, Named Precisely
+    content: |-
+      Here is the complete mapping, stated once, for reference as you continue:
+
+          ADD  Rd, Rs1, Rs2   ->  Rd <- Rs1 + Rs2           (Rs1, Rs2 sources; Rd destination)
+          SUB  Rd, Rs1, Rs2   ->  Rd <- Rs1 - Rs2           (Rs1, Rs2 sources; Rd destination)
+          AND  Rd, Rs1, Rs2   ->  Rd <- Rs1 AND Rs2         (Rs1, Rs2 sources; Rd destination)
+          MOV  Rd, Rs1        ->  Rd <- Rs1                 (Rs1 source; Rd destination)
+          ADDI Rd, Rs1, #imm  ->  Rd <- Rs1 + imm           (Rs1 source, imm an immediate operand; Rd destination)
+          LOAD Rd, [addr]     ->  Rd <- Memory[addr]        (addr a memory operand; Rd destination)
+          STORE Rd, [addr]    ->  Memory[addr] <- Rd        (Rd source here; addr a memory operand)
+          HALT                ->  stop advancing
+
+  - type: choice
+    question: For `ADDI R1, R1, #5`, which operand is the immediate?
+    options:
+      - The first R1
+      - The second R1
+      - "#5"
+    correct: 2
+    explanation: >
+      "#5" is the immediate operand - the literal value 5, carried directly in the instruction. Both R1's name the same
+      register, used first as the destination and then (in this specific instruction) also as the source - a register
+      can legitimately be both in the same instruction.
+
+  - type: text
+    title: "Checkpoint — Human Intent and Machine Fields Now Connect"
+    content: >
+      ✓ Mapped every one of the teaching ISA's 8 instructions between human-readable form and opcode/operand roles
+
+
+      ✓ Distinguished source from destination as ROLES, not permanent properties, including STORE's role reversal
+
+
+      ✓ Reversed the mapping - reconstructed a human-readable instruction from only its fields
+
+
+      The mapping is solid, but it still lives in a text box. The machine itself only ever stores bits. Part 3 packs
+      this exact mapping into a real 16-bit encoding.
+
+  - type: text
+    title: "Part 3 — Our Teaching Computer's Instruction: Exactly 16 Bits"
+    content: >
+      Every instruction in our teaching computer is exactly 16 bits - always the same width, no exceptions. Before any
+      field can be placed, its width has to be decided, and that width has to actually be justified, not assumed.
+
+  - type: visualization
+    title: Derive field widths, then encode and decode
+    component: instruction_format_lab
+    require_completion: true
+    config:
+      instance_id: cax4_3_encdec
+      mode: encode_decode
+      show_tradeoff: true
+
+  - type: concept
+    title: "Field Sizing: 2^k >= N, Worked in Full"
+    content: >
+      This is Arc 1's exact relationship, reused directly: k bits distinguish 2^k things, so the smallest sufficient k
+      for N possibilities is the smallest k with 2^k >= N.
+    sections:
+      - title: The opcode field
+        content: |-
+          N = 8 operations (ADD, SUB, AND, MOV, ADDI, LOAD, STORE, HALT)
+
+              k=0: 2^0=1  -> not enough
+              k=1: 2^1=2  -> not enough
+              k=2: 2^2=4  -> not enough
+              k=3: 2^3=8  -> enough
+
+          Therefore the opcode field is 3 bits.
+      - title: The register fields
+        content: |-
+          N = 8 registers (R0-R7)
+
+              k=2: 2^2=4  -> not enough
+              k=3: 2^3=8  -> enough
+
+          Therefore each register field is 3 bits - and this ISA needs TWO or THREE register fields per instruction
+          (destination, source 1, and sometimes source 2), each independently needing exactly 3 bits.
+
+  - type: choice
+    question: Our teaching computer has exactly 8 opcodes. Why is 3 bits the correct opcode field width - not 2, not 4?
+    options:
+      - "2 bits, because that's smaller and saves space"
+      - "3 bits, because 2^3=8 is the smallest power of two that is >= 8 - 2^2=4 is not enough to distinguish all 8 opcodes"
+      - "4 bits, to leave room for future opcodes"
+    correct: 1
+    explanation: >
+      2 bits can only distinguish 4 things - two of the 8 opcodes would have nowhere to go. 4 bits would work but wastes
+      a bit that could go toward something else, like a wider immediate field. 3 bits is the smallest width that fits
+      exactly 8 opcodes with nothing left over and nothing missing.
+
+  - type: concept
+    title: "The Two Instruction Formats, Fully Specified"
+    content: |-
+      R-type (register-register):   opcode(3) | Rd(3) | Rs1(3) | Rs2(3) | unused(4)   = 16 bits
+      I-type (register+immediate):  opcode(3) | Rd(3) | Rs1(3) | imm7(7)              = 16 bits
+
+      ADD, SUB, AND, and MOV use R-type. ADDI, LOAD, and STORE use I-type. HALT uses neither - its remaining 13 bits are
+      simply unused.
+    sections:
+      - title: Why two formats, not one
+        content: >
+          R-type needs a second full register field (Rs2). I-type needs no second register at all, but does need room
+          for an immediate value - so its remaining 7 bits become imm7 instead. Both formats still total exactly 16
+          bits; they just spend the bits after the shared opcode+Rd+Rs1 prefix differently.
+
+  - type: choice
+    question: "ADD R2, R1, R3 is encoded. Which fields does this R-type instruction actually use?"
+    options:
+      - opcode, Rd, Rs1, Rs2 (with 4 unused bits)
+      - opcode, Rd, Rs1, imm7
+      - opcode only - the rest is derived automatically
+    correct: 0
+    explanation: >
+      ADD is R-type: opcode names ADD, Rd=R2 (destination), Rs1=R1 and Rs2=R3 (both sources) - and the remaining 4 bits
+      genuinely go unused, since R-type has no immediate.
+
+  - type: text
+    title: A Genuine Design Tradeoff
+    content: >
+      Try the tradeoff explorer above with a wider opcode field. Notice exactly what you gain (room for more distinct
+      operations) and exactly what you lose (bits taken directly out of the immediate field's range, since the total
+      instruction width never changes). This ISA's 3/3/3/7 split isn't arbitrary - it's the specific compromise that
+      gives exactly 8 operations and exactly 8 registers with zero wasted bits, maximizing what's left for the immediate.
+
+  - type: choice
+    question: If the opcode field were widened from 3 bits to 4 bits (keeping the 16-bit total and both register fields at 3 bits each), what happens to the I-type immediate field?
+    options:
+      - It stays at 7 bits - opcode width doesn't affect it
+      - It shrinks to 6 bits - the extra opcode bit has to come from somewhere within the same fixed 16-bit width
+      - It grows, since the instruction now supports more operations
+    correct: 1
+    explanation: >
+      The instruction's total width never changes - every bit given to a wider opcode is a bit taken directly from
+      whatever field used to have it. This is the actual tradeoff instruction-format designers face on every real ISA,
+      not just this teaching one.
+
+  - type: completion
+    title: You Can Pack a Complete Instruction into Bits - and Unpack One
+    content: >
+      ✓ Personally felt the tedium of manually controlling a datapath, then derived instruction, opcode, and operand
+      from that real need
+
+
+      ✓ Mapped every one of the teaching ISA's 8 instructions between human-readable form and opcode/operand roles,
+      including STORE's role reversal, in both directions
+
+
+      ✓ Derived both the opcode field width (3 bits) and register field width (3 bits) from 2^k >= N, showing every
+      intermediate power of two
+
+
+      ✓ Fully specified both instruction formats (R-type and I-type) and encoded real instructions into their exact 16
+      bits and hexadecimal form, then decoded a hex instruction back into fields, independently
+
+
+      ✓ Explored a real field-width tradeoff and explained why this ISA's specific split is a deliberate compromise, not
+      an arbitrary given
+
+
+      An instruction can now be represented completely as bits. But an instruction's fields don't all mean the same
+      kind of thing - some name registers, some name literal values, and some name memory locations. Continuing this
+      investigation: **Where the Data Actually Comes From**.

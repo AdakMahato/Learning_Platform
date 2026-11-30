@@ -1,0 +1,180 @@
+# UCS619 QC3-M7 - Coherent Superposition versus Classical Mixture
+# Source: UCS619_ARC3_DESIGN_REVISED.md section 3 (QC3-M7) and section 10 gate registry.
+# Scope: no density-matrix mathematics here (deferred to Arc 4). The classical ensemble is a distribution over PREPARATIONS, never a single "mixture vector".
+mission:
+  id: QC3-M7
+  title: Coherent Superposition versus Classical Mixture
+  entry: >-
+    Two preparations can look identical in one measurement basis and differ in another. The difference is exactly the relative phase that a coherent state keeps and a classical choice between preparations does not.
+  exit: >-
+    Compare a pure coherent state with a classical ensemble across bases, and state exactly what a finite measurement record does and does not establish.
+stages:
+  - id: QC3-M7-S1
+    cls: G
+    title: Same Z statistics
+    teaching: |
+      Worked example: compare the pure state `0.6|0> + 0.8|1>` with a **classical ensemble** that prepares `|0>` with probability 0.36 and `|1>` with probability 0.64. In the Z basis both give `(0.36, 0.64)`. Select the preparation in the lab and read the theory. **Your task:** compare the pure state `|+> = (|0> + |1>)/sqrt 2` with a classical 50/50 ensemble of `|0>` and `|1>`.
+    interaction:
+      kind: form
+      lab: qc3_mixture
+      lab_args: {op: z, pure: [0.6, 0.8], w: [0.36, 0.64]}
+      blocks:
+        - name: p
+          type: numeric
+          fields: {pure: "Pure |+>: P(0) in Z", mix: "50/50 ensemble: P(0) in Z"}
+        - name: same
+          type: choice
+          prompt: "Do identical Z statistics mean the two preparations are identical?"
+          options: {nosame: "No: one basis does not determine the preparation uniquely.", same: "Yes."}
+    gate:
+      kind: composite
+      parts:
+        p: {kind: numeric, key: {pure: 0.5, mix: 0.5}, tol: 1.0e-9}
+        same: {kind: choice, key: nosame}
+      hints:
+        - "One-basis statistics do not determine the preparation."
+        - "Compute each preparation's probabilities, then average for the ensemble."
+      wrong_feedback: {same: "A different basis can distinguish them (next stage)."}
+      misconception: "The states are identical because the Z histograms match."
+      reveal: "Pure |+>: P(0) = |1/sqrt 2|^2 = 1/2. Ensemble: 0.5 x P(0 | |0>) + 0.5 x P(0 | |1>) = 0.5 x 1 + 0.5 x 0 = 1/2. Same Z statistics, different preparations."
+  - id: QC3-M7-S2
+    cls: G
+    title: Change to the X basis
+    teaching: |
+      Measure both in the X basis. **Compute each preparation's probabilities first, then average**; do not apply the pure-state result to the ensemble. Worked example: the pure state `0.6|0> + 0.8|1>` gives `P(+) = (0.6 + 0.8)^2/2 = 0.98` and `P(-) = 0.02`; an ensemble that prepares `|+>` with probability 0.3 and `|->` with probability 0.7 gives `(0.3, 0.7)`. **Your task:** the pure state `|+>` and the classical 50/50 Z ensemble of `|0>` and `|1>`.
+    interaction:
+      kind: form
+      lab: qc3_mixture
+      lab_args: {op: x, pure: [0.6, 0.8], w: [0.3, 0.7], ens: "x"}
+      blocks:
+        - name: p
+          type: numeric
+          fields: {pp: "Pure |+>: P(+) in X", mp: "Ensemble: P(+) in X", mm: "Ensemble: P(-) in X"}
+    gate:
+      kind: numeric
+      key: {pp: 1, mp: 0.5, mm: 0.5}
+      tol: 1.0e-9
+      hints:
+        - "Compute each preparation's X probabilities, then average."
+        - "Each of |0> and |1> gives (1/2, 1/2) in X."
+      misconception: "Applying the pure-state result to the ensemble."
+      reveal: "Pure |+>: P(+) = 1. Ensemble: 0.5 (1/2) + 0.5 (1/2) = 1/2 for each outcome."
+  - id: QC3-M7-S3
+    cls: G
+    title: What the coherent state keeps
+    teaching: |
+      A coherent state has **phase-coherent amplitudes**: the relative phase between components is part of the description and shows up in interference. A classical ensemble is a **probability distribution over preparations**; it has no phase-coherent addition and cannot be written as one "mixture vector". Density-matrix mathematics, which makes this precise, comes in Arc 4.
+    interaction:
+      kind: form
+      lab: qc3_mixture
+      lab_args: {op: terms}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "Which description fits each statement?"
+          items:
+            a: "Its amplitudes have a definite relative phase."
+            b: "It is a random choice between preparations."
+            c: "It is described by one state vector."
+            d: "It is described by one 'mixture vector' with a phase."
+          categories: {coherent: "Coherent state", ensemble: "Classical ensemble", neither: "Neither: not a valid description"}
+    gate:
+      kind: classify
+      key: {a: coherent, b: ensemble, c: coherent, d: neither}
+      hints:
+        - "Separate the coherent state from a classical random choice."
+        - "This 50/50 Z ensemble cannot be written as one state vector, so there is no relative phase to assign to it."
+      item_feedback: {d: "Do not assign a phase to the ensemble: it is a distribution over preparations."}
+      misconception: "Assigning a phase to the ensemble."
+      reveal: "A definite relative phase and a single state vector describe a coherent state. A random choice between preparations is a classical ensemble. A 'mixture vector with a phase' is not a valid description."
+  - id: QC3-M7-S4
+    cls: G
+    title: Limits of reconstruction
+    teaching: |
+      One measurement basis does not identify a general state. For the **specific pair** in this mission, `|+>` versus the 50/50 Z ensemble, Z-only evidence is insufficient and the **X basis** distinguishes them. This is not a claim that any two settings reconstruct an arbitrary state (full tomography is not covered). A single finite histogram is also only statistical evidence.
+    interaction:
+      kind: form
+      lab: qc3_mixture
+      lab_args: {op: x}
+      blocks:
+        - name: basis
+          type: choice
+          prompt: "Which extra measurement setting distinguishes this pair?"
+          options: {x: "The X basis.", z: "Repeating the Z measurement more times.", none: "None: they cannot be distinguished."}
+        - name: scope
+          type: choice
+          prompt: "What may you conclude?"
+          options: {pair: "That X distinguishes THIS specified pair; no full-tomography claim.", any: "That X and Z together reconstruct any state."}
+    gate:
+      kind: composite
+      parts:
+        basis: {kind: choice, key: x}
+        scope: {kind: choice, key: pair}
+      hints:
+        - "Scope the conclusion to the given pair."
+        - "Z-only evidence gives the same statistics for both."
+      wrong_feedback: {z: "More Z shots only narrow the same Z probabilities.", none: "The X basis gives (1, 0) versus (1/2, 1/2).", any: "That is a much stronger claim than this pair supports."}
+      misconception: "X and Z reconstruct any state."
+      reveal: "Z-only evidence cannot separate them, but the X basis can: (1, 0) for the pure state versus (1/2, 1/2) for the ensemble. The conclusion is limited to this specified pair."
+  - id: QC3-M7-S5
+    cls: G
+    title: A new example
+    teaching: |
+      Worked example: the pure state `0.6|0> - 0.8|1>` gives `P(+) = (0.6 - 0.8)^2/2 = 0.02` and `P(-) = 0.98` in the X basis, while an ensemble of `|+>` (probability 0.3) and `|->` (probability 0.7) gives `(0.3, 0.7)`: average the preparations, do not copy the pure-state result. **Your task:** compare the pure `|->` with the 50/50 Z ensemble of `|0>` and `|1>`.
+    interaction:
+      kind: form
+      lab: qc3_mixture
+      lab_args: {op: x, pure: [0.6, 0.8], w: [0.3, 0.7], ens: "x"}
+      blocks:
+        - name: p
+          type: numeric
+          fields: {zp: "Both in Z: P(0)", xp: "Pure |->: P(+) in X", xm: "Pure |->: P(-) in X", mp: "Ensemble: P(+) in X"}
+    gate:
+      kind: numeric
+      key: {zp: 0.5, xp: 0, xm: 1, mp: 0.5}
+      tol: 1.0e-9
+      hints:
+        - "Average the two preparation outcomes for the ensemble."
+        - "|-> is the '-' eigenstate of X."
+      misconception: "The ensemble is deterministically '-'."
+      reveal: "Z: both (1/2, 1/2). X: pure |-> gives (0, 1); the ensemble gives 0.5 (1/2) + 0.5 (1/2) = (1/2, 1/2)."
+  - id: QC3-M7-S6
+    cls: G
+    title: Probability courtroom
+    teaching: |
+      Four claims, each to be judged **supported** or **not supported** by the evidence, with the measurement setting that decides it:
+
+      * **A:** "A 50/50 Z histogram proves the state was `|+>`."
+      * **B:** "For the specified `|+>` versus 50/50 Z-ensemble pair, X measurements distinguish the preparations."
+      * **C:** "The specified pair has identical statistics in every basis."
+      * **D:** "One finite 100-shot histogram conclusively identifies an arbitrary quantum state."
+    interaction:
+      kind: form
+      blocks:
+        - name: claims
+          type: classify
+          prompt: "Judge each claim."
+          items: {A: "Claim A", B: "Claim B", C: "Claim C", D: "Claim D"}
+          categories: {supported: "Supported", notsup: "Not supported"}
+        - name: setting
+          type: choice
+          prompt: "Which measurement setting decides claim B?"
+          options: {x: "The X basis", z: "The Z basis"}
+    gate:
+      kind: composite
+      parts:
+        claims: {kind: classify, key: {A: notsup, B: supported, C: notsup, D: notsup}}
+        setting: {kind: choice, key: x}
+      hints:
+        - "Evidence is statistical and basis-limited."
+        - "Only claim B is limited to a specified pair and the right basis."
+      item_feedback: {"claims:A": "A 50/50 Z histogram is also produced by the ensemble.", "claims:D": "One finite histogram in one basis is statistical evidence, not a conclusive identification."}
+      misconception: "One finite histogram proves the state."
+      reveal: "A is not supported (the ensemble gives the same Z histogram). B is supported (in X: (1,0) versus (1/2,1/2)). C is not supported (the statistics differ in X). D is not supported (a finite one-basis histogram cannot identify an arbitrary state)."
+worked_example:
+  title: "|+> versus the Z ensemble"
+  text: "Z: both (1/2, 1/2). X: pure (1, 0), ensemble (1/2, 1/2)."
+misconceptions:
+  - Identical Z statistics mean identical states.
+  - An ensemble has a phase.
+  - A finite histogram proves a state.

@@ -1,0 +1,58 @@
+id: QC1-M5
+type: workshop
+arc: Arc 1 — The Complex-Amplitude Workshop
+experience_number: '1.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Inner Products, Norms and Orthogonality
+short_description: The inner product is the tool that turns two vectors into a single complex number measuring how much one
+  lies along the other. It is how amplitudes will become probabilities.
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Compute conjugate-first inner products, norms, orthogonality and normalized overlaps.
+stages:
+- type: visualization
+  design_id: M5-S1
+  title: 'S1: From dot product to inner product'
+  component: qc_stage
+  config:
+    stage_id: QC1-M5-S1
+- type: visualization
+  design_id: M5-S2
+  title: 'S2: Compute a complex overlap'
+  component: qc_stage
+  config:
+    stage_id: QC1-M5-S2
+  require_completion: true
+- type: visualization
+  design_id: M5-S3
+  title: 'S3: Norm from the inner product'
+  component: qc_stage
+  config:
+    stage_id: QC1-M5-S3
+  require_completion: true
+- type: visualization
+  design_id: M5-S4
+  title: 'S4: Orthogonality'
+  component: qc_stage
+  config:
+    stage_id: QC1-M5-S4
+  require_completion: true
+- type: visualization
+  design_id: M5-S5
+  title: 'S5: Overlap as alignment, and projection'
+  component: qc_stage
+  config:
+    stage_id: QC1-M5-S5
+- type: visualization
+  design_id: M5-S6
+  title: 'S6: Error clinic - conjugation and order'
+  component: qc_stage
+  config:
+    stage_id: QC1-M5-S6
+  require_completion: true
+- type: completion
+  title: QC1-M5 complete
+  content: You passed the 4 assessed gate(s) of this mission. Compute conjugate-first inner products, norms, orthogonality
+    and normalized overlaps.

@@ -1,0 +1,98 @@
+id: TOC-5.3
+type: workshop
+arc: Arc 5 — One Rule, Many Views
+experience_number: '5.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 7
+title: Describe It As Rules
+short_description: Instead of describing valid strings as a pattern, can we describe how valid strings are GENERATED? Meet terminals, nonterminals, productions, and derivation.
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - TOC-5.2
+objectives:
+  - Explain what a grammar is, and how it generates strings.
+  - Distinguish terminal, nonterminal, production, start symbol, and derivation.
+  - Execute derivations step by step.
+  - Identify when a production fits this course's right-linear regular-grammar form.
+concepts:
+  - Regular Grammar
+  - Derivation
+stages:
+  - type: text
+    title: "Describe It As Rules"
+    content: >
+      S → aS | b. Starting from S, repeatedly applying these two rules generates b, ab, aab, aaab, and so
+      on. Instead of a pattern that matches strings, this is a RULE for generating them.
+
+  - type: visualization
+    title: "Generate a String, One Rule at a Time"
+    component: toc_grammar_workbench
+    require_completion: true
+    config:
+      mode: intro
+      instance_id: toc53_intro
+      grammar_ref: a_or_b
+
+  - type: visualization
+    title: "Naming the Parts"
+    component: toc_grammar_workbench
+    require_completion: true
+    config:
+      mode: terminology
+      instance_id: toc53_terms
+      grammar_ref: a_or_b
+
+  - type: visualization
+    title: "The Derivation Tree"
+    component: toc_grammar_workbench
+    require_completion: true
+    config:
+      mode: derivation_tree
+      instance_id: toc53_tree
+      grammar_ref: a_or_b
+      target_string: aab
+
+  - type: text
+    title: "A Grammar Generates. A DFA Recognizes."
+    content: >
+      A DFA/NFA receives an input and decides whether it belongs. A grammar starts from nothing and BUILDS
+      strings according to its productions. These are two different computational views of a language -
+      not the same operation described twice.
+
+  - type: visualization
+    title: "Is This Production Regular (Right-Linear)?"
+    component: toc_grammar_workbench
+    require_completion: true
+    config:
+      mode: regular_form_check
+      instance_id: toc53_valid1
+      item_index: 1
+
+  - type: choice
+    question: "A production A → BC has two nonterminals on the right. Does it fit this course's right-linear form?"
+    options:
+      - "Yes"
+      - "No - at most one nonterminal is allowed"
+    correct: 1
+    explanation: >
+      This course's right-linear form permits AT MOST ONE nonterminal per production, and only in the last
+      position. Failing this check means "not in this form" - it does not by itself prove anything about
+      whether the described language is regular.
+
+  - type: completion
+    title: "Describe It As Rules — Complete"
+    content: >
+      ✓ Generated strings from S → aS | b, one production at a time
+
+
+      ✓ Named terminals, nonterminals, productions, the start symbol, and derivation
+
+
+      ✓ Inspected a genuine branching derivation tree
+
+
+      ✓ Checked whether a production fits this course's right-linear form, with a structural explanation
+
+      You can now read and reason about a regular grammar. Next: build one yourself, and make sure it
+      generates exactly the language you intend.

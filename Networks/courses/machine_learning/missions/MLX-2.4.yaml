@@ -1,0 +1,430 @@
+id: MLX-2.4
+type: lab
+arc: Arc 2 — The Language of Data
+experience_number: '2.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 5
+title: Read the Data
+short_description: A chart can reveal a pattern in one glance that a table of numbers hides for hours
+  - if you pick the right chart.
+difficulty: intermediate
+estimated_time: 40
+prerequisites: []
+objectives:
+- Recognize symmetric, right-skewed, left-skewed, and multi-modal distribution shapes.
+- Explain why delivery-time data often skews right, without overgeneralizing to all data.
+- Identify an observation that looks unusual relative to the rest of a dataset.
+- Explain why investigation should come before deletion.
+- Recognize that an unusual point is not automatically incorrect.
+- Choose an appropriate chart type for a given question.
+- Explain what a bar chart, histogram, and scatter plot each reveal.
+- Distinguish 'variables appear associated' from 'one variable causes the other.'
+concepts:
+- Distribution
+- Mean
+- Median
+- Outlier
+- Observation
+- Variable
+source_activity_ids:
+- ML-029
+- ML-030
+- ML-031
+stages:
+- type: text
+  title: Is Center and Spread Enough?
+  content: 'You now know how to find the center (mean, median, mode) and the spread (range, variance,
+    standard deviation) of a dataset. **Is that enough to actually understand it?**
+
+
+    Look at the four shapes below.
+
+    '
+- type: visualization
+  title: Switch between the four shapes
+  component: ml_distribution_viewer
+  require_completion: true
+  config:
+    instance_id: ml029_shapes
+- type: concept
+  title: Distribution
+  content: 'What you just switched between has a name.
+
+    '
+  sections:
+  - title: Distribution
+    content: A distribution describes how observations are spread across possible values - not just where
+      the center is, or how far things spread, but the actual shape of that spread.
+- type: text
+  title: Why Delivery Times Often Skew Right
+  content: 'DashDrop''s own delivery times tend to look like shape B - **right-skewed**: many deliveries
+    cluster in a normal range, with a smaller number stretching out to unusually long times.
+
+
+    This makes sense: most deliveries go smoothly, but traffic, weather, or a wrong turn can occasionally
+    add a lot of extra time - rarely the reverse (a delivery almost never finishes in negative time).
+    This is a real, common pattern in delivery-time data - **not** a claim that all delivery-time data
+    everywhere is always right-skewed.
+
+    '
+- type: text
+  title: Look Again
+  content: 'Switch back to the right-skewed shape (B) if you''re not already there.
+
+    '
+- type: question
+  question: 'For a right-skewed distribution like this one: where are most observations, where is the
+    ''tail,'' and would you expect the mean to be higher or lower than the median?'
+  feedback: 'Most observations cluster on the low end; the tail stretches out toward high values. The
+    few very high values pull the mean upward more than the median (which barely notices them) - so for
+    a right-skewed distribution, the mean is typically higher than the median. This is exactly the same
+    effect you saw directly in The Average Can Lie.
+
+    '
+- type: text
+  title: You Can Read a Distribution's Shape
+  content: '✓ Symmetric, right-skewed, left-skewed, and multi-modal shapes, distinguished
+
+    ✓ Why delivery times commonly skew right
+
+    ✓ Where mean and median tend to sit relative to each other in a skewed distribution
+
+
+    Continuing this investigation: **Find the Strange One**
+
+    '
+- type: text
+  title: A Normal-Looking Dataset
+  content: 'Delivery times, in minutes: `31, 33, 35, 36, 38, 39, 41`. Nothing stands out here.
+
+
+    Now look at this one: `31, 33, 35, 36, 38, 39, 180`.
+
+    '
+- type: visualization
+  title: See it on a number line
+  component: ml_number_line
+  config:
+    instance_id: ml030_line
+    label: Delivery times
+    values:
+    - 31
+    - 33
+    - 35
+    - 36
+    - 38
+    - 39
+    - 180
+    highlight: 180
+    x_range:
+    - 0
+    - 200
+- type: choice
+  question: Which value looks unusual, compared to the rest of the dataset?
+  options:
+  - '31'
+  - '33'
+  - '35'
+  - '36'
+  - '38'
+  - '39'
+  - '180'
+  correct: 6
+  explanation: 180 sits far away from the tight cluster of every other value - the same thing you noticed
+    directly on the number line.
+- type: text
+  title: The Critical Question
+  content: 'You''ve found it. Now: **should we delete it?**
+
+    '
+- type: choice
+  question: Should we delete the 180-minute delivery right away?
+  options:
+  - Yes - anything this far from the rest must be wrong
+  - Not yet - investigate first
+  correct: 1
+  explanation: 'An unusual value could be a data-entry error, but it could just as easily be a rare legitimate
+    event, an exceptional delivery, a measurement problem, or an important real-world signal worth understanding.
+    Deleting it before investigating throws away information you don''t yet know is wrong.
+
+    '
+- type: concept
+  title: Outlier
+  content: 'What you just found has a name - chosen carefully.
+
+    '
+  sections:
+  - title: Outlier
+    content: 'An **outlier** is an observation that appears unusually far from the rest of the data. Notice
+      what this definition does NOT say: it says nothing about whether the value is correct or incorrect.
+      Unusual and incorrect are genuinely different claims.
+
+      '
+- type: text
+  title: 'A Second Case: The Unusual Point Is Real'
+  content: 'A different delivery batch: `28, 30, 31, 33, 34, 95`. That 95-minute delivery turns out to
+    be a large catering order for a 40-person office event - more stops, more items, a legitimately longer
+    route.
+
+    '
+- type: choice
+  question: Is this 95-minute delivery necessarily an error?
+  options:
+  - Yes - it's still far from the rest, so it must be wrong
+  - No - it has a legitimate explanation, even though it's numerically unusual
+  correct: 1
+  explanation: 'This is exactly why "outlier = bad data" is a misconception. The catering order genuinely
+    took longer, for real, explainable reasons - deleting it would throw away a true, useful observation,
+    not clean up an error.
+
+    '
+- type: text
+  title: You Know What to Do With an Outlier
+  content: '✓ Spotted an unusual observation directly
+
+    ✓ Investigation before deletion, explained and justified
+
+    ✓ Unusual ≠ incorrect, seen in two directions
+
+
+    Continuing this investigation: **One Dataset, Many Views**
+
+    '
+- type: text
+  title: Charts as Tools for Asking Questions
+  content: 'A chart isn''t decoration - it''s a tool for answering a specific question. Let''s ask the
+    DashDrop deliveries dataset three genuinely different questions.
+
+    '
+- type: visualization
+  title: Explore all three views
+  component: ml_chart_explorer
+  require_completion: true
+  config:
+    instance_id: ml031_charts
+    category_col: weather
+    numeric_col: delivery_time
+    scatter_x: distance_km
+    scatter_y: delivery_time
+- type: concept
+  title: Three Views, Three Jobs
+  content: 'Now that you''ve used all three, here''s what each one is actually for.
+
+    '
+  sections:
+  - title: Bar chart
+    content: 'Answers: how common is each category? Best for categorical variables - here, how often each
+      weather condition occurs.'
+  - title: Histogram
+    content: 'Answers: how is this numeric variable distributed? Groups numeric values into ranges (bins)
+      and counts how many observations fall in each.'
+  - title: Scatter plot
+    content: 'Answers: do these two numeric variables appear associated? Each point is one observation,
+      placed by its two values at once.'
+- type: concept
+  title: Association Is Not Causation
+  content: 'Be precise about what the scatter plot actually showed you.
+
+    '
+  sections:
+  - title: What we can say
+    content: '"The plot lets us investigate whether the variables appear associated."'
+  - title: What we can NOT say yet
+    content: '"Distance causes delivery time." A chart never proves causation on its own - a real relationship,
+      a coincidence, and a shared underlying cause can all produce a similar-looking pattern. So far "appears
+      associated" has been a purely visual judgment call. Let''s build an actual number for it.'
+- type: text
+  title: Can We Put a Number on "Appears Associated"?
+  content: 'Two variables look related in a scatter plot. Can we describe HOW related - the strength and
+    direction - with a single number, instead of just eyeballing it?
+
+    '
+- type: visualization
+  title: Five Relationships, Five Numbers
+  component: ml_correlation_explorer
+  require_completion: true
+  config:
+    instance_id: ml0294_gallery
+    mode: gallery
+    datasets:
+    - label: Strong positive
+      x: [1, 2, 3, 4, 5, 6, 7, 8]
+      y: [2, 4, 5, 8, 9, 11, 13, 15]
+      x_label: x
+      y_label: y
+    - label: Moderate positive
+      x: [1, 2, 3, 4, 5, 6, 7, 8]
+      y: [5, 3, 7, 4, 4, 8, 5, 9]
+      x_label: x
+      y_label: y
+    - label: No clear linear relationship
+      x: [1, 2, 3, 4, 5, 6, 7, 8]
+      y: [5, 3, 7, 2, 8, 4, 6, 3]
+      x_label: x
+      y_label: y
+    - label: Moderate negative
+      x: [1, 2, 3, 4, 5, 6, 7, 8]
+      y: [6, 8, 4, 7, 7, 3, 6, 2]
+      x_label: x
+      y_label: y
+    - label: Strong negative
+      x: [1, 2, 3, 4, 5, 6, 7, 8]
+      y: [15, 13, 11, 9, 8, 5, 4, 2]
+      x_label: x
+      y_label: y
+- type: concept
+  title: The Pearson Correlation Coefficient
+  content: 'That number is called **r**, the Pearson correlation coefficient. **-1 ≤ r ≤ 1.**
+
+    '
+  sections:
+  - title: r near +1
+    content: A strong POSITIVE linear association - as one variable rises, the other tends to rise too.
+  - title: r near -1
+    content: A strong NEGATIVE linear association - as one rises, the other tends to fall.
+  - title: r near 0
+    content: Weak or no LINEAR association. Note the careful wording - a curved (nonlinear) relationship
+      can produce an r close to 0 even though the variables are clearly related in some other way. r only
+      measures straight-line association.
+- type: question
+  question: 'In the gallery above, which dataset had r closest to 0 - and looking at its scatter plot,
+    would you actually call those two variables "unrelated," or just "not linearly related"?'
+  feedback: 'The "no clear linear relationship" dataset has r near 0. That doesn''t automatically mean the
+    variables have nothing to do with each other - it specifically means no STRAIGHT-LINE pattern connects
+    them. A strong curved relationship (like a U-shape) can also produce r near 0, which is exactly why
+    a scatter plot is still worth looking at even after you have a computed r.'
+- type: concept
+  title: 'A Full Worked Example'
+  content: 'X = [1, 2, 3], Y = [2, 4, 6]. Every time X goes up by 1, Y goes up by exactly 2 - a perfectly
+    consistent straight-line relationship.'
+  sections:
+  - title: The formula
+    content: 'r = Σ((xᵢ−x̄)(yᵢ−ȳ)) / √(Σ(xᵢ−x̄)² · Σ(yᵢ−ȳ)²). You will never be asked to memorize this -
+      the goal is reading r, not computing it by hand every time.'
+  - title: What the numerator captures
+    content: 'For each point, (xᵢ−x̄)(yᵢ−ȳ) is positive when x and y are BOTH above their own averages together,
+      or BOTH below together - and negative when one is above while the other is below. Summing these
+      up: if x and y consistently move together, the positive terms dominate and the sum is a large positive
+      number.'
+  - title: What the denominator does
+    content: 'It''s built from how spread out x and y each are on their own - dividing by it rescales the
+      result so r always lands between -1 and +1, no matter what units x and y are measured in.'
+  - title: The result here
+    content: 'x̄ = 2, ȳ = 4. Every deviation pairs up perfectly (both positive or both negative together,
+      in exact proportion), so the numerator equals the denominator exactly: r = +1. A perfect positive
+      linear relationship.'
+- type: text
+  title: A Less Perfect Example
+  content: 'X = [1, 2, 3, 4, 5], Y = [2, 3, 5, 4, 6] - mostly rising, but with one small hiccup (Y dips
+    from 5 to 4 between the 3rd and 4th points). This works out to **r = 0.90** - still strong and positive,
+    but no longer perfect. You don''t need to compute this by hand; the point is that real data almost
+    never gives you a clean r = ±1.
+
+    '
+- type: visualization
+  title: 'One Point Can Change Everything'
+  component: ml_correlation_explorer
+  require_completion: true
+  config:
+    instance_id: ml0294_outlier
+    mode: outlier
+    x: [1, 2, 3, 4, 5, 6]
+    y: [2, 3, 4.2, 4.8, 6.3, 6.7]
+    outlier_point: [1, 20]
+    x_label: x
+    y_label: y
+- type: question
+  question: 'Toggling the extra point on above, r swung from roughly +0.99 to roughly -0.23. Did one single
+    observation substantially change the relationship?'
+  feedback: 'Yes, dramatically - one point flipped the correlation from strongly positive to essentially
+    uninformative. This is exactly Arc 2''s outlier lesson applied to correlation: an unusual observation
+    can distort not just a mean, but a whole relationship-strength number. Investigate unusual points before
+    trusting a correlation computed with them included.'
+- type: concept
+  title: 'Correlation Is Not Causation'
+  content: 'Ice cream sales and sunscreen sales both rise in summer - they''re strongly correlated. Does
+    buying ice cream cause someone to buy sunscreen?'
+  sections:
+  - title: 'No'
+    content: 'A third factor - warm weather - drives both. This doesn''t mean every correlation has some
+      specific hidden third cause waiting to be found; it means correlation on its own never tells you
+      WHY two things move together, only THAT they do.'
+- type: choice
+  question: 'A dataset shows r = +0.95 between "number of firefighters at a scene" and "size of the fire."
+    Does this mean firefighters cause bigger fires?'
+  options:
+  - 'Yes - the strong positive correlation proves it'
+  - 'No - a bigger fire independently causes both more firefighters to be sent AND more damage; correlation alone cannot establish which, if either, is the cause'
+  correct: 1
+  feedback_correct: Right - this is a classic case where correlation is real and strong, but the causal
+    story runs through a third factor (fire size driving the dispatch decision), not from one measured
+    variable to the other.
+  feedback_incorrect: A strong r never proves causation on its own. Here, the fire's size independently
+    causes both more firefighters to be sent and more damage - correlation alone can't distinguish this
+    from firefighters "causing" the fire to grow.
+- type: choice
+  question: 'Which of these is a genuine misconception about correlation? Select the one that is WRONG.'
+  options:
+  - 'r = 0 always means the two variables have absolutely no relationship of any kind'
+  - 'A stronger |r| does not necessarily mean a steeper slope - r measures how tightly points hug a line, not how steep that line is'
+  - 'Correlation alone is not enough to decide which feature to build a model with - a scatter plot and domain knowledge still matter'
+  correct: 0
+  feedback_correct: Right - that statement is the misconception. r=0 only rules out a LINEAR relationship;
+    a strong curved (nonlinear) relationship can still exist underneath an r near 0.
+  feedback_incorrect: The wrong (misconception) statement is the first one - r=0 only means no LINEAR relationship,
+    not "no relationship of any kind." The other two statements are both true and worth remembering.
+- type: visualization
+  title: 'TRANSFER: Estimate Before You See r'
+  component: ml_correlation_explorer
+  require_completion: true
+  config:
+    instance_id: ml0294_transfer
+    mode: transfer
+    datasets:
+    - label: study_hours vs. exam_score
+      x: [1, 2, 3, 4, 5, 6, 7, 8]
+      y: [52, 58, 60, 68, 74, 79, 85, 90]
+      x_label: study_hours
+      y_label: exam_score
+    - label: temperature vs. coat_sales
+      x: [30, 40, 50, 60, 70, 80, 90, 95]
+      y: [80, 70, 55, 50, 35, 25, 15, 10]
+      x_label: temperature
+      y_label: coat_sales
+    - label: shoe_size vs. IQ
+      x: [6, 7, 8, 9, 10, 11, 7, 8]
+      y: [102, 118, 95, 130, 110, 90, 140, 105]
+      x_label: shoe_size
+      y_label: IQ
+- type: question
+  question: 'The shoe_size/IQ pair should have come out weak (r close to 0), even though both variables
+    are perfectly real measurements. What does this tell you about correlation and what it does NOT prove?'
+  feedback: 'A weak or near-zero r doesn''t mean either variable is meaningless - it means these two specific
+    variables don''t move together in a straight-line way. shoe_size and IQ are a classic example of two
+    variables that can both correlate with a third factor (like age, in a population that includes children)
+    without meaningfully correlating with each other in a focused sample - or, as here, simply not being
+    related at all.'
+- type: text
+  title: 'A Strong Correlation Toward Regression'
+  content: 'A strong linear association (like study_hours vs. exam_score) can be genuinely useful when
+    building a regression model later - it suggests a line might fit well. But correlation alone never
+    chooses the best model, decides which features to include, or proves anything about cause and effect.
+    Keep both tools: the scatter plot for shape, and r for a quick strength-and-direction summary.
+
+    '
+- type: completion
+  title: You Choose Charts on Purpose Now
+  content: '✓ Bar chart, histogram, and scatter plot, each tied to a specific question
+
+    ✓ "Appears associated" vs. "causes" - kept genuinely separate
+
+    ✓ Computed and interpreted the Pearson correlation coefficient, r
+
+    ✓ Watched one outlier swing r from strongly positive to near-meaningless
+
+    ✓ Rejected "r=0 means no relationship" and "correlation proves causation"
+
+
+    Continuing this investigation: **Your First DataFrame**
+
+    '

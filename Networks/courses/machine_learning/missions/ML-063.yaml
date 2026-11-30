@@ -1,0 +1,109 @@
+id: ML-063
+
+type: workshop
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Build the Safe Pipeline"
+
+short_description: "Missing values, duplicates, messy categories, a target, and a test set to protect. Order all twelve steps correctly."
+
+difficulty: intermediate
+
+estimated_time: 30
+
+prerequisites: []
+
+objectives:
+  - "Construct a complete, correctly-ordered preprocessing pipeline from raw data through evaluation."
+  - "Apply every ordering constraint learned so far (split before fitting, target before removal, etc.) at once."
+
+concepts:
+  - "Preprocessing pipeline"
+  - "Data leakage"
+
+stages:
+  - type: text
+    title: "The Starting Material"
+    content: >
+      You're handed one dataset containing: missing values, duplicate rows, inconsistent categorical labels,
+      numerical features, categorical features, an identifier column, and a target column. Nothing has been
+      cleaned yet. Your job: build the entire safe workflow, in the right order, from scratch.
+
+  - type: text
+    title: "The Building Blocks"
+    content: >
+      - **Inspect** — look at the raw data before touching anything
+
+      - **Clean** — general cleanup pass
+
+      - **Handle Missing Values** — decide how to treat gaps
+
+      - **Resolve Duplicates** — investigate and remove genuine duplicate records
+
+      - **Clean Categories** — merge inconsistent labels into canonical forms
+
+      - **Separate Features/Target** — decide what you're predicting and what predicts it
+
+      - **Split Data** — divide into train/test before anything is fit
+
+      - **Learn Training Preprocessing** — compute scaling/encoding statistics from TRAIN only
+
+      - **Transform Train** — apply those statistics to training data
+
+      - **Transform Test** — apply the SAME statistics to test data
+
+      - **Train Model** — fit the model on the transformed training data
+
+      - **Evaluate Test** — the one-time, final check
+
+
+      One extra block is a genuine trap, not a valid step at all.
+
+  - type: visualization
+    title: "Build the Full Workflow"
+    component: ml_pipeline_builder
+    require_completion: true
+    config:
+      instance_id: ml063_builder
+      slot_count: 12
+      items:
+        - {id: inspect, label: "Inspect the raw data", icon: "🔎"}
+        - {id: clean, label: "General clean-up pass", icon: "🧹"}
+        - {id: missing, label: "Handle missing values", icon: "🕳️"}
+        - {id: duplicates, label: "Resolve duplicate records", icon: "👯"}
+        - {id: categories, label: "Clean inconsistent categories", icon: "🏷️"}
+        - {id: separate, label: "Separate features from target", icon: "🎯"}
+        - {id: split, label: "Split into train / test", icon: "✂️"}
+        - {id: learn_stats, label: "Learn preprocessing statistics from TRAIN only", icon: "📊"}
+        - {id: transform_train, label: "Transform train using those statistics", icon: "🔧"}
+        - {id: transform_test, label: "Transform test using the SAME statistics", icon: "🔧"}
+        - {id: train_model, label: "Train the model", icon: "🤖"}
+        - {id: evaluate, label: "Evaluate on the test set", icon: "✅"}
+        - {id: full_stats, label: "Compute scaling statistics from the full dataset before splitting", icon: "⚠️"}
+      required_ids: [inspect, clean, missing, duplicates, categories, separate, split, learn_stats, transform_train, transform_test, train_model, evaluate]
+      distractor_feedback:
+        full_stats: "Computing statistics from the full dataset - before splitting - leaks the test set's distribution into training, exactly like ML-061's bad pipeline."
+      precedence:
+        - [separate, split, "You need to know what the target even is before splitting features from it makes sense."]
+        - [split, learn_stats, "This introduces information from the test set too early - preprocessing statistics must be learned AFTER the split, from training data only."]
+        - [learn_stats, transform_train, "You need the learned statistics before you can apply them to training data."]
+        - [learn_stats, transform_test, "The test set must be transformed with the SAME training-derived statistics, not new ones."]
+        - [transform_train, train_model, "The model should train on cleaned, transformed data - not raw values."]
+        - [train_model, evaluate, "You can't evaluate a model that hasn't been trained yet."]
+        - [missing, separate, "You included an identifier or target without first cleaning the values around it - handle missing/duplicate/category issues before finalizing features and target."]
+
+  - type: completion
+    title: "YOU CAN NOW BUILD A COMPLETE SAFE PIPELINE"
+    content: >
+      ✓ Ordered all twelve real steps of a full preprocessing workflow correctly
+
+      ✓ Applied every leakage-prevention rule learned so far, together, in one pipeline
+
+      ✓ Rejected the "compute stats before splitting" trap under a much larger set of choices
+
+
+      Next: it's someone else's turn to be reviewed - and you're the reviewer.
+
+
+      Next: **The Preprocessing Review**

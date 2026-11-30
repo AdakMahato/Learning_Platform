@@ -1,0 +1,116 @@
+id: CC-11.5
+type: lab
+arc: Arc 11 — Teaching the Machine to Execute
+experience_number: '11.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "One Branch, One Path"
+short_description: "Dynamic branching: a runtime value selects one path, the CFG lists all possible paths, and bounded execution handles cycles."
+difficulty: advanced
+estimated_time: 75
+objectives:
+  - "Predict and execute a CJUMP from its runtime condition."
+  - "Separate the CFG's possible edges from the executed path."
+  - "Change a runtime value and watch the path change; bound a cyclic execution."
+concepts:
+  - Conditional Jump
+  - Execution Path
+  - CFG vs Execution Trace
+  - Join Point
+  - Step Limit
+  - Cyclic IR
+stages:
+  - type: visualization
+    title: "The Machine Has a Question"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: machine_has_question
+
+  - type: visualization
+    title: "Condition Has a Runtime Value"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: condition_value
+
+  - type: visualization
+    title: "Predict the Branch"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: predict_branch
+
+  - type: visualization
+    title: "Execute the CJUMP"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: execute_cjump
+
+  - type: visualization
+    title: "The Other Path Did Not Execute"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: other_path_silent
+
+  - type: visualization
+    title: "CFG vs Execution Trace"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: cfg_vs_trace
+
+  - type: visualization
+    title: "Find the Join Point"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: find_join
+
+  - type: visualization
+    title: "Path Fingerprint"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: path_fingerprint
+
+  - type: visualization
+    title: "Change a Runtime Value"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: change_value
+
+  - type: visualization
+    title: "Watch the Path Change"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: watch_change
+
+  - type: visualization
+    title: "Cyclic IR Transfer"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: cyclic_ir
+
+  - type: visualization
+    title: "Bounded Execution: Halt or Keep Going?"
+    component: cc_arc11_m5_one_branch_one_path
+    require_completion: true
+    config:
+      mode: bounded_execution
+
+  - type: completion
+    title: "One Branch, One Path: Complete"
+    content: >
+      ✓ You separated CFG possibility from actual execution.
+
+      ✓ You changed a runtime value and changed the executed path.
+
+      ✓ You told a halt, a fault and an exhausted budget apart.
+
+      Next: the next mission is about what happens when execution fails.

@@ -1,0 +1,93 @@
+id: TOC-15.8
+type: capstone
+arc: Arc 15 — Can Any Program Answer This?
+experience_number: '15.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Where Is the Boundary?
+short_description: Place twelve problems on the computability boundary map, add the Chomsky hierarchy as a second lens on
+  the same languages, and rehearse the questions that classify a problem you have not seen.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+- TOC-15.7
+objectives:
+- Match decidable problems with halting procedures and recognizable problems with recognizers.
+- Give the reason a recognizable problem has no decider, and the reason a problem has no recognizer.
+- Separate decidability from efficiency.
+- Build the boundary map from arguments, then view the same languages through the Chomsky hierarchy and relate the two lenses.
+- Plan how to classify an unfamiliar problem.
+concepts:
+- Computability Boundary Map
+- Chomsky Hierarchy
+- Not Recognizable
+- Complexity Bridge
+stages:
+- type: visualization
+  title: Put the Known Problems on the Wall
+  component: tm_undecidability_case_files
+  require_completion: true
+  config:
+    mode: wall
+    instance_id: toc158_wall
+- type: visualization
+  title: Decidable
+  component: tm_undecidability_case_files
+  require_completion: true
+  config:
+    mode: decidable
+    instance_id: toc158_decidable
+- type: visualization
+  title: Recognizable but Not Decidable
+  component: tm_undecidability_case_files
+  require_completion: true
+  config:
+    mode: recognizable
+    instance_id: toc158_recognizable
+- type: visualization
+  title: Not Recognizable
+  component: tm_undecidability_case_files
+  require_completion: true
+  config:
+    mode: not_recognizable
+    instance_id: toc158_not_recognizable
+- type: visualization
+  title: Trace a Problem Through the Boundary
+  component: tm_undecidability_case_files
+  require_completion: true
+  config:
+    mode: trace
+    instance_id: toc158_trace
+- type: visualization
+  title: Complexity Is a Different Question
+  component: tm_undecidability_case_files
+  require_completion: true
+  config:
+    mode: complexity
+    instance_id: toc158_complexity
+- type: visualization
+  title: Build the Boundary Map
+  component: tm_undecidability_case_files
+  require_completion: true
+  config:
+    mode: build_map
+    instance_id: toc158_build_map
+- type: visualization
+  title: Prepare for the Unknown Case
+  component: tm_undecidability_case_files
+  require_completion: true
+  config:
+    mode: prepare
+    instance_id: toc158_prepare
+- type: completion
+  title: Computability Boundary Filed
+  content: '✓ Placed twelve problems on the boundary map, each by its argument, and related it to the Chomsky hierarchy
+
+
+    ✓ Separated decidable from fast
+
+
+    ✓ Planned the questions that classify an unfamiliar problem
+
+
+    The boundary is drawn. The final investigation brings problems you have not seen.'

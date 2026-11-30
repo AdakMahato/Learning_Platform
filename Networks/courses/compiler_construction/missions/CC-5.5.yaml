@@ -1,0 +1,109 @@
+id: CC-5.5
+type: lab
+arc: Arc 5 — The Parser at Work
+experience_number: '5.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: One Parse, One Trace
+short_description: Execute a complete predictive parse and reason from its real trace - checkpoint replay, missing-step reconstruction, impossible-trace detection, and a real run report.
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - Reconstruct a hidden parser step purely from its surrounding real stack evidence.
+  - Detect a genuinely impossible trace using real invariant checking, not visual inspection alone.
+  - Generate a structured run report and transfer a full parse to an unfamiliar valid program.
+concepts:
+  - Parser Trace
+  - Configuration Trace
+  - Parser Invariant
+stages:
+  - type: visualization
+    title: "First Full Run"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: first_full_run
+
+  - type: visualization
+    title: "Freeze the Trace"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: freeze_the_trace
+
+  - type: visualization
+    title: "Predict Before Reveal"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: predict_before_reveal
+
+  - type: visualization
+    title: "Missing-Step Reconstruction"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: missing_step
+
+  - type: visualization
+    title: "Stack/Input Synchronization"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: stack_input_sync
+
+  - type: visualization
+    title: "Count What Changes"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: count_what_changes
+
+  - type: visualization
+    title: "Find the First Epsilon"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: find_first_epsilon
+
+  - type: visualization
+    title: "Explain a Table Lookup"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: explain_table_lookup
+
+  - type: visualization
+    title: "Detect an Impossible Trace"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: impossible_trace
+
+  - type: visualization
+    title: "Generate a Run Report"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: run_report
+
+  - type: visualization
+    title: "Transfer Run"
+    component: cc_arc5_one_trace
+    require_completion: true
+    config:
+      mode: transfer_run
+
+  - type: completion
+    title: "One Parse, One Trace: Complete"
+    content: >
+      ✓ Reconstructed a hidden parser step from real surrounding stack evidence
+
+
+      ✓ Detected a genuinely impossible trace using real invariant checking
+
+
+      ✓ Generated a structured run report and transferred a full parse to an unfamiliar program
+
+
+      Next: watch the parse tree grow directly from real execution.

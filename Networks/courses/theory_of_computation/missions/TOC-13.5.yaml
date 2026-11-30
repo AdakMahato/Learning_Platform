@@ -1,0 +1,151 @@
+id: TOC-13.5
+type: lab
+arc: Arc 13 — When a Stack Isn't Enough
+experience_number: '13.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Attack Every Decomposition
+short_description: The flagship investigation - exhaustively discharge every structural class of decomposition for 0ⁿ1ⁿ2ⁿ, reject three specific bad arguments by name, and complete the first full non-CFL proof.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - TOC-13.4
+objectives:
+  - Re-derive the geometric fact that a bounded window can touch at most two adjacent blocks.
+  - Enumerate the structural classes a decomposition can fall into for a block-structured witness.
+  - Discharge every structural class by finding a breaking value of i for each.
+  - Recognize and reject three specific invalid non-CFL arguments.
+  - Complete and record a full, universally-quantified non-CFL proof.
+concepts:
+  - CFL Decomposition (uvwxy)
+  - Decomposition Case Analysis
+  - Pumping Contradiction
+stages:
+  - type: visualization
+    title: "Review the Geometric Fact"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: geometric_fact_review
+      instance_id: toc135_geometric
+
+  - type: visualization
+    title: "Overview of Structural Classes"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: structural_classes_overview
+      instance_id: toc135_classesoverview
+
+  - type: visualization
+    title: "Case: Entirely Within the '0' Region"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: case_within_0
+      instance_id: toc135_within0
+
+  - type: visualization
+    title: "Case: Entirely Within the '1' Region"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: case_within_1
+      instance_id: toc135_within1
+
+  - type: visualization
+    title: "Case: Entirely Within the '2' Region"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: case_within_2
+      instance_id: toc135_within2
+
+  - type: visualization
+    title: "Case: Crosses the '0'|'1' Boundary"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: case_crosses_01
+      instance_id: toc135_crosses01
+
+  - type: visualization
+    title: "Case: Crosses the '1'|'2' Boundary"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: case_crosses_12
+      instance_id: toc135_crosses12
+
+  - type: visualization
+    title: "The Case Board: All Classes Discharged?"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: case_board_tracker
+      instance_id: toc135_boardtracker
+
+  - type: visualization
+    title: "Bad Argument: One Decomposition Is Enough"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: bad_argument_one_decomposition
+      instance_id: toc135_badargonedecomp
+
+  - type: visualization
+    title: "Bad Argument: A Vague Reason"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: bad_argument_vague_reason
+      instance_id: toc135_badargvague
+
+  - type: visualization
+    title: "Bad Argument: Bounded Search Found Nothing"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: bad_argument_bounded_search
+      instance_id: toc135_badargbounded
+
+  - type: visualization
+    title: "Complete the Full Proof"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: full_proof_completion
+      instance_id: toc135_fullproof
+
+  - type: visualization
+    title: "Record the Case File"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: case_file_record
+      instance_id: toc135_casefilerecord
+
+  - type: visualization
+    title: "Mission Recap"
+    component: cfl_decomposition_attack
+    require_completion: true
+    config:
+      mode: mission_recap
+      instance_id: toc135_recap
+
+  - type: completion
+    title: "Attack Every Decomposition — Complete"
+    content: >
+      ✓ Re-derived the geometric fact bounding what a pumping window can touch
+
+
+      ✓ Enumerated and exhaustively discharged every structural decomposition class
+
+
+      ✓ Rejected three specific invalid non-CFL arguments by name
+
+
+      ✓ Completed and recorded a full, universally-quantified non-CFL proof
+
+      0ⁿ1ⁿ2ⁿ is now formally proved non-context-free. Next: what CAN be built from context-free languages -
+      and what still can't.

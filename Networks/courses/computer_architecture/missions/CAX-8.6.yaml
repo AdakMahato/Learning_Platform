@@ -1,0 +1,113 @@
+id: CAX-8.6
+type: investigation
+arc: Arc 8 — Make the Machine Multiply
+experience_number: '8.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Can We Stop Restoring?
+short_description: Every time a trial subtraction goes negative, restoring division immediately undoes it. Do we really need to undo it right away? Discover non-restoring division by questioning that one assumption, then compare both algorithms on the exact same problem.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - CAX-8.5
+objectives:
+  - Identify the specific inefficiency non-restoring division targets in restoring division.
+  - Trace non-restoring division's sign-based add/subtract cycle and its single possible final correction.
+  - Compare restoring and non-restoring division on the same input and correctly identify what work actually disappeared.
+  - Diagnose the first wrong state in a faulty non-restoring trace from evidence alone.
+concepts:
+  - Non-Restoring Division
+stages:
+  - type: text
+    title: "The Inefficiency Hiding in Plain Sight"
+    content: >
+      Look back at 8.5's trace: every time the trial subtraction goes negative, the very next thing that happens is
+      undoing it - adding the divisor straight back. That's real work (an addition) whose entire purpose is to
+      cancel out the subtraction that was just performed.
+
+  - type: choice
+    question: "Do we genuinely need to undo (restore) a negative trial immediately, before the next iteration can proceed?"
+    options:
+      - "Yes - the remainder must always be non-negative before shifting in the next bit"
+      - "Not necessarily - the next iteration could instead REMEMBER that the remainder is currently negative, and compensate by ADDING the divisor next time instead of subtracting, avoiding the separate restore step entirely"
+      - No - the algorithm can just skip that iteration
+    correct: 1
+    explanation: >
+      This is exactly non-restoring division's central idea: keep the negative remainder as-is, and let the SIGN of
+      the running remainder decide whether the next step adds or subtracts.
+
+  - type: concept
+    title: "Non-Restoring Division's Rule"
+    content: >
+      Each iteration: shift the next dividend bit in. If the running remainder is currently non-negative, subtract
+      the divisor; if it's currently negative, ADD the divisor instead. The quotient bit is 1 whenever the remainder
+      ends the step non-negative, 0 otherwise.
+    sections:
+      - title: The one thing restoring division didn't need
+        content: >
+          After the very last iteration, if the remainder is still negative, exactly ONE final correction (add the
+          divisor back) restores it to the valid 0 <= remainder < divisor range - a single possible fix-up at the
+          very end, never a per-iteration undo.
+
+  - type: visualization
+    title: "Trace 41 ÷ 5, Non-Restoring"
+    component: division_lab
+    require_completion: true
+    config:
+      instance_id: cax8_6_trace
+      mode: non_restoring
+      dividend: 41
+      divisor: 5
+      width: 8
+
+  - type: visualization
+    title: "Same Problem, Both Algorithms, Side by Side"
+    component: division_lab
+    require_completion: true
+    config:
+      instance_id: cax8_6_compare
+      mode: compare
+      dividend: 41
+      divisor: 5
+      width: 8
+
+  - type: choice
+    question: "A colleague claims: 'Non-restoring division is always faster than restoring division, since it never restores.' Is this a sound conclusion?"
+    options:
+      - "Yes - fewer per-iteration operations always means faster hardware"
+      - "No - non-restoring division avoids the explicit PER-ITERATION restore step in the algorithm description, but whether that translates into faster real hardware depends on the complete implementation (how add/subtract and shift are actually built), not on counting algorithm steps alone"
+      - No - non-restoring division actually does more work overall
+    correct: 1
+    explanation: >
+      This is a genuinely important distinction for Arc 9: an algorithm doing structurally less BOOKKEEPING is not
+      automatically the same claim as "faster real hardware" - real performance depends on the complete
+      implementation, not step-counting an algorithm description.
+
+  - type: visualization
+    title: "Diagnose a Broken Non-Restoring Divider"
+    component: division_lab
+    require_completion: true
+    config:
+      instance_id: cax8_6_debug
+      mode: non_restoring_debug
+      dividend: 41
+      divisor: 5
+      width: 8
+      fault: wrong_operation_choice
+
+  - type: completion
+    title: "Two Division Algorithms, Both Understood"
+    content: >
+      ✓ Identified restoring division's real inefficiency: undoing a subtraction it just performed
+
+
+      ✓ Traced non-restoring division's sign-based add/subtract cycle and its single possible final correction
+
+
+      ✓ Compared both algorithms on the identical problem and correctly named what work actually disappeared
+
+
+      ✓ Diagnosed a genuinely broken non-restoring divider from evidence
+
+
+      Continuing this investigation: **Put It Inside the Machine**.

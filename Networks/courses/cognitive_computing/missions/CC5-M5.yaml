@@ -1,0 +1,99 @@
+id: CC5-M5
+type: lab
+arc: Arc 5 — Follow the Error Trail · gradient descent and backpropagation
+experience_number: '5.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Send the Signal Backward
+short_description: Apply backpropagation to one tiny multilayer network. You will calculate output delta, hidden delta, and weight gradients.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Calculate output delta, hidden delta, and weight gradients.
+- 'Work through real computations in: Output Delta; Hidden Delta; Gradient for V; Gradient for W.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC5-M5-S1
+  title: Hidden Means Hidden State
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: backprop
+    view: hidden
+    intro: Read weights, hidden activation and output. Inspect a tiny one-hidden-unit model.
+- type: visualization
+  design_id: CC5-M5-S2
+  title: Output Delta
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: backprop
+    view: outdelta
+    intro: Calculate dL/dŷ and dL/dz_out. Expand the output derivative.
+- type: visualization
+  design_id: CC5-M5-S3
+  title: Hidden Delta
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: backprop
+    view: hiddendelta
+    intro: Use derivative of tanh and downstream weight. Trace the output error back to h.
+- type: visualization
+  design_id: CC5-M5-S4
+  title: Gradient for V
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: backprop
+    view: gradV
+    intro: Compute gradient for hidden-to-output weight. Select gradient factor order.
+- type: visualization
+  design_id: CC5-M5-S5
+  title: Gradient for W
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: backprop
+    view: gradW
+    intro: Compute gradient for input-to-hidden weight. Run one sample using declared dimensions.
+- type: visualization
+  design_id: CC5-M5-S6
+  title: Update Every Weight
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: backprop
+    view: update
+    intro: Apply GD consistently to the parameter set. Toggle old/new parameters.
+- type: visualization
+  design_id: CC5-M5-S7
+  title: Oracle Versus Engine
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: backprop
+    view: oracle
+    intro: Compare production result with an independent scalar calculation. Choose a tiny deterministic fixture.
+- type: visualization
+  design_id: CC5-M5-S8
+  title: Explain the Trail
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: backprop
+    view: explain
+    intro: Explain why downstream weights influence upstream gradients. Highlight a derivative path.
+- type: completion
+  title: Signal Sent Back
+  content: '✓ Calculated: For the second network δ = -0.0671, ∂L/∂W = +0.0671, and one update lowers the sample loss from 0.02640 to 0.01827.
+
+
+    ✓ Interpretation: Downstream weights shape upstream gradients: the further back a parameter sits, the more local factors multiply into its gradient.
+
+
+    ✓ Limitation: A tiny single-sample network; only an independent oracle comparison proves the gradients are right.
+
+
+    *Next: read what a whole training run is telling you.*'

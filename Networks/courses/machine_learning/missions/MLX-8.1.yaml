@@ -1,0 +1,309 @@
+id: MLX-8.1
+
+type: investigation
+
+arc: "Arc 8 — The Complete Workflow"
+
+experience_number: "8.1"
+
+experience_index_in_arc: 1
+
+experience_count_in_arc: 6
+
+title: "The Problem Is Yours"
+
+short_description: "No one is going to tell you whether this is regression, classification, clustering, or association. That's the actual job."
+
+difficulty: intermediate
+
+estimated_time: 38
+
+prerequisites: []
+
+objectives:
+  - "Identify what information is missing from a vague ML request before touching any data."
+  - "Correctly classify an unfamiliar business question as regression, classification, clustering, or association, and justify it."
+  - "Distinguish information available at prediction time from information that only exists afterward."
+  - "Choose a task-appropriate success criterion instead of a generic 'high accuracy' answer."
+
+concepts:
+  - "Problem framing"
+  - "ML problem type"
+  - "Prediction-time information"
+  - "Success criterion"
+
+stages:
+  - type: text
+    title: "\"We Need an ML Model\""
+    content: >
+      A manager sends one message: **"We need an ML model."** That's the entire brief.
+
+  - type: question
+    question: "Before writing a single line of code, what's missing from this request? List everything you'd need to know before you could even start."
+    feedback: >
+      A complete list usually includes: WHAT to predict or discover, WHY it matters to the business, WHO
+      will act on the result, WHEN the prediction is needed (before or after some event), WHAT information
+      is actually available at that moment, WHAT "success" would look like, and WHAT happens if the model
+      is wrong. "We need an ML model" contains none of these - it names a tool before naming a problem.
+
+  - type: concept
+    title: "Machine Learning Starts With a Decision Problem"
+    content: >
+      Every experience so far in this course told you the problem type up front - "this is regression,"
+      "this is clustering." Starting today, that framing disappears. **The first skill is figuring out
+      what kind of problem you even have.**
+
+  - type: text
+    title: "One Dataset, Four Questions"
+    content: >
+      A retailer's order data contains, for each order: `distance_km`, `promised_days`, `actual_days`,
+      `delivery_status` (late/on-time), `customer_id`, `order_value`, `product_category`. Four different
+      people ask four different questions about this exact same data:
+
+
+      **1.** "Predict how many days a new delivery will take."
+
+      **2.** "Predict whether a new delivery will be late."
+
+      **3.** "Find groups of customers who order in similar ways."
+
+      **4.** "Find products that tend to get ordered together."
+
+  - type: choice
+    question: "Are these four questions actually the same ML problem, just worded differently?"
+    options:
+      - "No - they require four genuinely different kinds of analysis, even though they share one dataset"
+      - "Yes - underneath the wording, they're all just 'analyze the data'"
+    correct: 0
+    feedback_correct: "Right - same rows, same columns, four completely different problem types. The data doesn't decide the problem type; the QUESTION does."
+    feedback_incorrect: "They're genuinely different: predicting a number, predicting a category, finding groups, and finding co-occurring items are four different kinds of analysis - even from the exact same table."
+
+  - type: question
+    question: "Map each of the four questions above to one of: regression, classification, clustering, association."
+    feedback: >
+      1 → regression (predicting a number: days). 2 → classification (predicting a category: late/on-time).
+      3 → clustering (grouping observations, no target). 4 → association (finding co-occurring items, no
+      target). Same table, four different formulations - this is exactly why the question always comes
+      before the algorithm.
+
+  - type: concept
+    title: "The Decision Path"
+    content: >
+      Every one of those four answers came from the same two-question path: does this problem have a
+      labeled target? If yes, is it a number or a category? If no, are we looking for groups or for
+      relationships? Try it yourself, one scenario at a time - the answer won't be revealed until you've
+      walked the path.
+
+  - type: visualization
+    title: "Classify Five Unfamiliar Scenarios"
+    component: ml_task_classifier
+    require_completion: true
+    config:
+      instance_id: ml081_classifier
+      scenarios:
+        - id: s1
+          business_question: "A hospital wants to estimate how many days a patient will stay, in days."
+          has_target: true
+          target_type: number
+        - id: s2
+          business_question: "A bank wants to flag whether a loan application is high-risk or low-risk."
+          has_target: true
+          target_type: category
+        - id: s3
+          business_question: "A music platform wants to find listeners with similar taste, with no predefined taste categories."
+          has_target: false
+          seeking: groups
+        - id: s4
+          business_question: "A pharmacy wants to know which over-the-counter medications tend to be purchased together."
+          has_target: false
+          seeking: relationships
+        - id: s5
+          business_question: "A school wants to estimate a student's final exam score from their homework history."
+          has_target: true
+          target_type: number
+
+  - type: text
+    title: "Same Data, Different Target"
+    content: >
+      Back to the retailer's order data. Two different business questions can pull DIFFERENT columns out
+      of the SAME table to serve as the target.
+
+  - type: choice
+    question: "For 'predict how many days a delivery will take,' which column is the target, and which are features?"
+    options:
+      - "Target: actual_days. Features: distance_km, promised_days, order_value, product_category (customer_id is an identifier, not a feature)"
+      - "Target: distance_km. Features: everything else"
+      - "There's no target here - all columns are features"
+    correct: 0
+    feedback_correct: "Right - actual_days is the number being predicted; distance_km, promised_days, order_value, and product_category are plausible features; customer_id is an identifier, not a feature."
+    feedback_incorrect: "The target is whatever the business question is asking to predict - here, actual_days. Everything else is a candidate feature, except customer_id, which is an identifier."
+
+  - type: choice
+    question: "For 'predict whether a delivery will be late,' what's the target now?"
+    options:
+      - "delivery_status - a completely different column than the regression version, even though it's the exact same table"
+      - "Still actual_days, just interpreted differently"
+    correct: 0
+    feedback_correct: "Right - the SAME dataset supports both formulations, but each one has its own, different target column. Changing the business question can change which column plays which role."
+    feedback_incorrect: "The target changes with the question: this classification version predicts delivery_status, a different column entirely from the regression version's actual_days target."
+
+  - type: concept
+    title: "Prediction-Time Thinking"
+    content: >
+      Before any column becomes a feature, ask: **"Would this information actually be available at the
+      exact moment we need to make the prediction?"** A feature that only exists AFTER the outcome is
+      known can't be used, no matter how predictive it looks in a training table.
+
+  - type: text
+    title: "At Order Time..."
+    content: >
+      A new order just came in. Which of these would actually be sitting in front of the system, right
+      now, before this order has been delivered?
+
+
+      - `distance_km` (known immediately)
+
+      - `weather_forecast_today` (known immediately)
+
+      - `actual_delivery_duration` (only known once the delivery is OVER)
+
+  - type: choice
+    question: "Could actual_delivery_duration legitimately be used as a feature to predict whether THIS delivery will be late?"
+    options:
+      - "No - it doesn't exist yet at the moment the prediction is needed"
+      - "Yes - it's a real, accurate number about the delivery"
+    correct: 0
+    feedback_correct: "Right - being real and accurate isn't the test. Being AVAILABLE AT PREDICTION TIME is the test, and this fails it completely."
+    feedback_incorrect: "It's real, but it doesn't exist yet at prediction time - the delivery hasn't happened. A feature that only exists after the outcome can never be used to predict that outcome."
+
+  - type: text
+    title: "The Leakage Preview"
+    content: >
+      A few more columns from the retailer's data, all only known AFTER a delivery finishes: `final_delivery_status`,
+      `cancellation_reason`, `post_delivery_customer_rating`.
+
+  - type: visualization
+    title: "Legal Features at Order Time?"
+    component: ml_leakage_classifier
+    require_completion: true
+    config:
+      instance_id: ml081_leakage_preview
+      options: [legal, illegal]
+      labels: {legal: "✅ Legal at prediction time", illegal: "🚫 Only exists afterward"}
+      cases:
+        - id: c1
+          text: "final_delivery_status - whether the delivery ultimately succeeded, failed, or was returned."
+          answer: illegal
+          explanation: "This is only known once the delivery has already concluded - using it to predict lateness AT ORDER TIME would be information from the future."
+        - id: c2
+          text: "cancellation_reason - why an order was cancelled, if it was."
+          answer: illegal
+          explanation: "A cancellation reason can't exist before an order has been cancelled (or not) - not available at order time."
+        - id: c3
+          text: "post_delivery_customer_rating - the star rating a customer leaves after their delivery arrives."
+          answer: illegal
+          explanation: "By definition this happens after delivery - it cannot inform a prediction made before delivery."
+        - id: c4
+          text: "distance_km - the distance between the warehouse and the delivery address."
+          answer: legal
+          explanation: "This is known the instant an order is placed, regardless of what happens afterward - fully legal."
+
+  - type: concept
+    title: "Future Availability Is Still Leakage"
+    content: >
+      None of those three columns are "wrong" data - they're perfectly real, accurate facts. They're
+      illegal FEATURES for this specific prediction because they don't exist yet at the moment the
+      prediction has to be made. This is the exact same leakage principle from Arc 3, applied at the
+      finest possible grain: not just "did test data leak into training," but "does this single field even
+      exist yet."
+
+  - type: text
+    title: "What Would 'Good' Even Mean?"
+    content: >
+      Four scenarios, four different tasks. For each, what would a meaningful success criterion actually
+      look like - not just "make it accurate," but a metric that fits the QUESTION being asked?
+
+  - type: choice
+    question: "REGRESSION: predicting delivery time in days. Which success criteria actually fit?"
+    options:
+      - "MAE, RMSE, and/or R² - measuring how close the predicted number is to the actual number"
+      - "Accuracy - the percentage of exactly correct predictions"
+      - "Precision and recall"
+    correct: 0
+    feedback_correct: "Right - regression needs error-in-units or variance-explained measures, not classification metrics."
+    feedback_incorrect: "Accuracy and precision/recall are classification metrics - they don't apply to a numeric target. Regression needs MAE, RMSE, and/or R²."
+
+  - type: choice
+    question: "CLASSIFICATION: predicting late/on-time, where missing real fraud-like lateness is costly. Which success criteria fit best?"
+    options:
+      - "Precision/recall/F1 (chosen based on which error costs more) - and definitely not accuracy alone if the classes are imbalanced"
+      - "R² - it summarizes any target well"
+      - "WCSS"
+    correct: 0
+    feedback_correct: "Right - a cost-sensitive classification problem calls for precision/recall/F1, evaluated with the specific error cost in mind, not a single accuracy number."
+    feedback_incorrect: "R² and WCSS aren't classification metrics. For a cost-sensitive classification problem, precision/recall/F1 (chosen for the specific error costs) are the right family."
+
+  - type: choice
+    question: "CLUSTERING: grouping customers with no predefined labels. Which success criteria fit?"
+    options:
+      - "WCSS/silhouette AS EVIDENCE, combined with whether the resulting groups are actually useful for a real decision"
+      - "Accuracy against the 'true' cluster labels"
+      - "R²"
+    correct: 0
+    feedback_correct: "Right - there's no ground truth to score against in clustering, so mathematical evidence (WCSS/silhouette) has to be combined with a genuine usefulness judgment, exactly like Arc 6 taught."
+    feedback_incorrect: "There's no 'true' cluster label to compute accuracy against, and R² doesn't apply here. WCSS/silhouette plus a real usefulness check is the right combination."
+
+  - type: choice
+    question: "ASSOCIATION: finding products bought together. Which success criteria fit?"
+    options:
+      - "Support/confidence/lift, plus whether the resulting rules are stable and actually useful for a business decision"
+      - "MAE"
+      - "A confusion matrix"
+    correct: 0
+    feedback_correct: "Right - association rules are judged by their own metric family (support/confidence/lift) plus real-world usefulness and stability, exactly like Arc 7 taught."
+    feedback_incorrect: "MAE and a confusion matrix belong to regression and classification. Association rules are judged by support/confidence/lift plus usefulness and stability."
+
+  - type: text
+    title: "Write the Brief"
+    content: >
+      Pick ONE of the five scenarios you classified earlier (or the retailer lateness question) and write
+      a structured mini problem brief for it - no essay, just each field filled in with a short, specific
+      answer.
+
+  - type: visualization
+    title: "Mini Problem Brief"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: ml081_brief
+      mode: board
+      fields:
+        - {key: business_question, label: "Business question", type: text}
+        - {key: ml_problem, label: "ML problem type", type: select, options: ["Regression", "Classification", "Clustering", "Association"]}
+        - {key: target, label: "Target / discovery objective", type: text}
+        - {key: prediction_time, label: "Prediction time (when must this be known?)", type: text}
+        - {key: available_info, label: "Available information at that time", type: text}
+        - {key: success_criterion, label: "Success criterion", type: text}
+        - {key: main_risk, label: "Main risk if this goes wrong", type: text}
+
+  - type: completion
+    title: "YOU CAN NOW FRAME AN ML PROBLEM BEFORE TOUCHING AN ALGORITHM"
+    content: >
+      ✓ Identified what a vague "we need an ML model" request is missing
+
+      ✓ Classified five unfamiliar scenarios using a repeatable two-question decision path
+
+      ✓ Recognized that one dataset can support several different target/feature formulations
+
+      ✓ Applied prediction-time thinking to reject information that doesn't exist yet
+
+      ✓ Chose task-appropriate success criteria for all four problem types
+
+      ✓ Produced a structured problem brief instead of jumping to an algorithm
+
+
+      Machine learning starts with a decision problem, not an algorithm. Now let's see what the data
+      actually looks like.
+
+
+      Continuing this investigation: **Open the Mess**

@@ -1,0 +1,111 @@
+id: CC-1.5
+type: lab
+arc: Arc 1 — Design Your Own Language
+experience_number: '1.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 7
+title: The Rule Conflict Lab
+short_description: Language rules can be incomplete or overlapping. Investigate real conflicts, repair flawed specifications, and file incident reports.
+difficulty: intermediate
+estimated_time: 55
+objectives:
+  - Investigate keyword-boundary, identifier, operator-prefix, and comment-initiation conflicts using the Rule Conflict Analyzer.
+  - Repair intentionally flawed language rules and debug specification/example conflicts.
+  - Transfer specification-repair skills to an unfamiliar language and file Incident Log entries.
+concepts:
+  - Lexical Category
+  - Language Specification
+stages:
+  - type: visualization
+    title: "Foundry Complaint"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: foundry_complaint
+
+  - type: visualization
+    title: "Keyword Boundary Investigation"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: keyword_boundary
+
+  - type: visualization
+    title: "Identifier Trap"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: identifier_trap
+
+  - type: visualization
+    title: "Operator Collision"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: operator_collision
+
+  - type: visualization
+    title: "Comment Collision"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: comment_collision
+
+  - type: visualization
+    title: "Whitespace Experiment"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: whitespace_experiment
+
+  - type: visualization
+    title: "Specification Repair Game"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: repair_game
+
+  - type: visualization
+    title: "Specification Debugger"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: spec_debugger
+
+  - type: visualization
+    title: "Self Review"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: self_review
+
+  - type: visualization
+    title: "Transfer Case"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: transfer_case
+
+  - type: visualization
+    title: "Incident Log"
+    component: cc_rule_conflict
+    require_completion: true
+    config:
+      mode: incident_log
+
+  - type: completion
+    title: "Rules Repaired"
+    content: >
+      ✓ Investigated keyword-boundary, identifier, operator, and comment conflicts
+
+
+      ✓ Repaired flawed specification rules and debugged real conflicts
+
+
+      ✓ Transferred repair skills to an unfamiliar language
+
+
+      ✓ Filed Incident #002 (The Underspecified Language) and Incident #003 (The Keyword Trap)
+
+
+      Next: **Write the Language Contract** - turn your repaired design into an engineering-ready specification.

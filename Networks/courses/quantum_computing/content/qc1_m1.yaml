@@ -1,0 +1,166 @@
+# UCS619 QC1-M1 - Navigate the Complex Plane
+# Source: UCS619_ARC1_DESIGN_CONTRACTED.md section 3 (QC1-M1) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.2 and 5.
+mission:
+  id: QC1-M1
+  title: Navigate the Complex Plane
+  entry: >-
+    Arc 0 used amplitudes informally. In the workshop they become tools: you will add, multiply, conjugate and measure complex numbers by hand, and see each operation on the complex plane.
+  exit: >-
+    Compute arithmetic, conjugate, modulus and argument of complex numbers, and distinguish |z| from |z|^2.
+stages:
+  - id: QC1-M1-S1
+    cls: F
+    title: The complex plane
+    teaching: |
+      A complex number `z = a + ib` is an ordered pair of real numbers `(a, b)`: the **real part** `a` and the **imaginary part** `b`. We draw it as the point (or arrow from the origin) with horizontal coordinate `a` and vertical coordinate `b`. The symbol `i` is *not* a real number; it is defined by `i^2 = -1`.
+
+      Move the point and watch the coordinates and the quadrant update.
+    interaction:
+      kind: form
+      lab: complex_plane
+      lab_args: {op: point}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "Which point is the complex number 3 - 2i?"
+          options: {a: "(3, 2)", b: "(3, -2)", c: "(-3, 2)"}
+          feedback: {a: "The imaginary part is -2, so the vertical coordinate is -2.", b: "Correct: real part 3, imaginary part -2.", c: "The real part is +3."}
+      note: "Formative. Nothing here is scored."
+  - id: QC1-M1-S2
+    cls: G
+    title: Adding complex numbers
+    teaching: |
+      Addition works component by component:
+
+      `(a + ib) + (c + id) = (a + c) + i(b + d)`.
+
+      Geometrically the second arrow is attached to the tip of the first (the parallelogram rule). Use the lab, then add `(2 + 3i) + (-1 + 4i)`.
+    interaction:
+      kind: form
+      lab: complex_plane
+      lab_args: {op: add}
+      blocks:
+        - name: sum
+          type: complex
+          complexes: {z: "Sum (2+3i) + (-1+4i)"}
+    gate:
+      kind: numeric
+      key: {z_re: 1, z_im: 7}
+      tol: 1.0e-9
+      hints:
+        - "Add the real parts together and the imaginary parts together."
+        - "Real: 2 + (-1). Imaginary: 3 + 4."
+      misconception: "Mixing real and imaginary parts in one sum."
+      reveal: "Real part: 2 - 1 = 1. Imaginary part: 3 + 4 = 7. The sum is 1 + 7i."
+  - id: QC1-M1-S3
+    cls: G
+    title: Multiplying complex numbers
+    teaching: |
+      Expand with all four products (FOIL) and then use `i^2 = -1`:
+
+      `(a + ib)(c + id) = ac + iad + ibc + i^2 bd = (ac - bd) + i(ad + bc)`.
+
+      The lab shows the four terms. Then compute `(1 + i)(2 - i)`.
+    interaction:
+      kind: form
+      lab: complex_plane
+      lab_args: {op: mul, m1: "3", m2: "-1+2i"}
+      blocks:
+        - name: prod
+          type: complex
+          complexes: {z: "Product (1+i)(2-i)"}
+    gate:
+      kind: numeric
+      key: {z_re: 3, z_im: 1}
+      tol: 1.0e-9
+      hints:
+        - "Multiply every term of the first factor by every term of the second."
+        - "(1)(2) + (1)(-i) + (i)(2) + (i)(-i), and i x (-i) = -i^2 = +1."
+      misconception: "Forgetting i^2 = -1."
+      reveal: "(1+i)(2-i) = 2 - i + 2i - i^2 = 2 + i + 1 = 3 + i."
+  - id: QC1-M1-S4
+    cls: G
+    title: Conjugation and modulus
+    teaching: |
+      The **conjugate** of `z = a + ib` is `z* = a - ib`: a reflection across the real axis. The **modulus** is the length `|z| = sqrt(a^2 + b^2)`. The product `z z* = a^2 + b^2 = |z|^2` is a real, nonnegative number, the *squared* modulus. Do not confuse `|z|` with `|z|^2`.
+
+      For `z = 3 + 4i` compute the conjugate, `z z*`, `|z|^2` and `|z|`.
+    interaction:
+      kind: form
+      lab: complex_plane
+      lab_args: {op: conj}
+      blocks:
+        - name: conj
+          type: complex
+          complexes: {c: "Conjugate z* of z = 3 + 4i"}
+        - name: vals
+          type: numeric
+          fields: {zzs: "z z*", modsq: "|z|^2", mod: "|z|"}
+    gate:
+      kind: composite
+      parts:
+        conj: {kind: numeric, key: {c_re: 3, c_im: -4}, tol: 1.0e-9}
+        vals: {kind: numeric, key: {zzs: 25, modsq: 25, mod: 5}, tol: 1.0e-9}
+      hints:
+        - "Distinguish the norm |z| from its square |z|^2."
+        - "z z* = 25 is |z|^2; take the square root of 25 for |z|."
+      item_feedback: {"vals:mod": "|z| = 25 reports the squared modulus. The length is the square root."}
+      misconception: "Reporting 25 as the modulus."
+      reveal: "z* = 3 - 4i. z z* = (3+4i)(3-4i) = 9 + 16 = 25 = |z|^2. |z| = sqrt(25) = 5."
+  - id: QC1-M1-S5
+    cls: F
+    title: Argument and quadrant
+    teaching: |
+      The **argument** of `z` is the angle from the positive real axis to the arrow. Angles that differ by `2 pi` describe the same direction, so we fix the **principal argument** in `(-pi, pi]`. Rotate the point and watch the angle in radians and degrees.
+    interaction:
+      kind: form
+      lab: complex_plane
+      lab_args: {op: arg}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "What is the principal argument of z = -1?"
+          options: {a: "0", b: "pi", c: "-pi"}
+          feedback: {a: "0 points along +1.", b: "Correct: pi lies in (-pi, pi].", c: "-pi is the same direction but is outside the principal interval (-pi, pi]."}
+      note: "Formative: a guided exploration of the principal interval, not an argument exam."
+  - id: QC1-M1-S6
+    cls: G
+    title: Error clinic - repair the broken solution
+    teaching: |
+      A learner solved `z = 3 + 4i` and wrote:
+
+      1. `z* = -3 + 4i`
+      2. `|z| = 7`
+      3. `|z|^2 = 49`
+
+      Each line contains a fault. Enter the corrected values.
+    interaction:
+      kind: form
+      display:
+        - type: table
+          columns: ["Line", "Broken statement"]
+          rows: [["1", "z* = -3 + 4i"], ["2", "|z| = 7"], ["3", "|z|^2 = 49"]]
+      blocks:
+        - name: conj
+          type: complex
+          complexes: {c: "Corrected z*"}
+        - name: vals
+          type: numeric
+          fields: {mod: "Corrected |z|", modsq: "Corrected |z|^2"}
+    gate:
+      kind: composite
+      parts:
+        conj: {kind: numeric, key: {c_re: 3, c_im: -4}, tol: 1.0e-9}
+        vals: {kind: numeric, key: {mod: 5, modsq: 25}, tol: 1.0e-9}
+      hints:
+        - "Conjugation reflects over the real axis; the modulus is a nonnegative square root."
+        - "Keep 3, change +4i to -4i; then recompute |z| from the sum of the squares 3^2 + 4^2, not from 3 + 4."
+      item_feedback: {"conj:c_re": "Conjugation does not change the real part.", "vals:mod": "|z| is the square root of a^2 + b^2, not a + b.", "vals:modsq": "|z|^2 is the sum of squares a^2 + b^2, not the square of a + b."}
+      reveal: "z* = 3 - 4i (only the sign of the imaginary part flips). |z| = sqrt(3^2 + 4^2) = 5. |z|^2 = 25. The modulus is nonnegative and conjugation changes the imaginary sign."
+worked_example:
+  title: z = 3 + 4i
+  text: "z* = 3 - 4i, z z* = 25 = |z|^2, |z| = 5."
+misconceptions:
+  - "Forgetting i^2 = -1."
+  - Conjugating the real part.
+  - Using a^2 + b^2 as the modulus.

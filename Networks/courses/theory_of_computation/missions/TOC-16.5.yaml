@@ -1,0 +1,109 @@
+id: TOC-16.5
+type: lab
+arc: Arc 16 — The Case You Haven't Seen
+experience_number: '16.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "A Tape Can Still Decide It"
+short_description: The same L = w#w, now decided by a real mark-and-compare Turing Machine that halts on
+  every input — proving expressiveness (CFL) and decidability are independent axes.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+- TOC-16.4
+objectives:
+- Reject the misconception that "not context-free" implies "undecidable."
+- Design and trace a real mark-and-compare Turing Machine strategy.
+- Test the machine against malformed and adversarial inputs.
+- Reconcile "not context-free" and "decidable" as two independent classifications of the same language.
+concepts:
+- Turing Machines
+- Decidability
+- Chomsky Hierarchy
+stages:
+- type: visualization
+  title: "Reopen the Prior Result"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: reopen_prior_result
+    instance_id: toc165_reopen_prior_result
+- type: visualization
+  title: "What Does 'Not Context-Free' NOT Imply?"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: what_cfl_failure_does_not_imply
+    instance_id: toc165_what_cfl_failure_does_not_imply
+- type: visualization
+  title: "Design a TM Strategy"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: design_tm_strategy
+    instance_id: toc165_design_tm_strategy
+- type: visualization
+  title: "Mark and Compare Symbols"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: mark_compare_symbols
+    instance_id: toc165_mark_compare_symbols
+- type: visualization
+  title: "Handle Unequal Halves"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: handle_unequal_halves
+    instance_id: toc165_handle_unequal_halves
+- type: visualization
+  title: "Handle Missing/Multiple Delimiters"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: handle_missing_multiple_delimiters
+    instance_id: toc165_handle_missing_multiple_delimiters
+- type: visualization
+  title: "Execute the Actual TM"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: execute_real_tm
+    instance_id: toc165_execute_real_tm
+- type: visualization
+  title: "Test Positive and Negative Cases"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: test_positive_negative_cases
+    instance_id: toc165_test_positive_negative_cases
+- type: visualization
+  title: "Show It Halts on Every Input"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: show_halts_on_every_input
+    instance_id: toc165_show_halts_on_every_input
+- type: visualization
+  title: "Reconcile: Not CFL, But Decidable"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: reconcile_boundary
+    instance_id: toc165_reconcile_boundary
+- type: visualization
+  title: "Update the Case File Boundary Classification"
+  component: arc16_tape_decides
+  require_completion: true
+  config:
+    mode: update_case_file_boundary
+    instance_id: toc165_update_case_file_boundary
+- type: completion
+  title: "A Tape Can Still Decide It — Complete"
+  content: '✓ Constructed and verified a real mark-and-compare TM decider that halts on every tested input
+
+
+    ✓ Reconciled non-context-freeness with decidability as independent classification axes
+
+
+    Next: a case where no machine — decider or recognizer — can ever be built.'

@@ -1,0 +1,113 @@
+id: TOC-8.6
+type: lab
+arc: Arc 8 — Prove It Can't Be Done
+experience_number: '8.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 7
+title: Answer It, Don't Guess It
+short_description: Membership, emptiness, universality, finiteness, equivalence, and inclusion are all terminating algorithms over a machine's own graph - including the guardrail that a dead-end cycle never means an infinite language.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-8.5
+objectives:
+  - Match each decision problem to its meaning and run membership and emptiness as real graph algorithms.
+  - Reduce universality to complement + emptiness, and correctly resist "any cycle means infinite."
+  - Decide finiteness via reachable-and-productive cycle detection, contrasted against a real infinite case.
+  - Decide equivalence and inclusion via difference/symmetric-difference, with independently verified witnesses.
+concepts:
+  - Emptiness
+  - Universality
+  - Finiteness
+  - Equivalence
+  - Inclusion
+  - Independent Witness
+stages:
+  - type: visualization
+    title: "Six Decision Problems"
+    component: decision_lab
+    require_completion: true
+    config:
+      mode: intro_decision_problems
+      instance_id: toc86_intro
+
+  - type: visualization
+    title: "Membership"
+    component: decision_lab
+    require_completion: true
+    config:
+      mode: membership_run
+      instance_id: toc86_membership
+
+  - type: visualization
+    title: "Emptiness"
+    component: decision_lab
+    require_completion: true
+    config:
+      mode: emptiness_lab
+      instance_id: toc86_emptiness
+
+  - type: visualization
+    title: "Universality"
+    component: decision_lab
+    require_completion: true
+    config:
+      mode: universality_lab
+      instance_id: toc86_universality
+
+  - type: visualization
+    title: "Does a Cycle Always Mean Infinite?"
+    component: decision_lab
+    require_completion: true
+    config:
+      mode: finiteness_guardrail_lab
+      instance_id: toc86_guardrail
+
+  - type: visualization
+    title: "A Genuinely Infinite Language"
+    component: decision_lab
+    require_completion: true
+    config:
+      mode: finiteness_real_infinite
+      instance_id: toc86_realinfinite
+
+  - type: visualization
+    title: "Equivalence"
+    component: decision_lab
+    require_completion: true
+    config:
+      mode: equivalence_lab
+      instance_id: toc86_equivalence
+
+  - type: visualization
+    title: "Inclusion"
+    component: decision_lab
+    require_completion: true
+    config:
+      mode: inclusion_lab
+      instance_id: toc86_inclusion
+
+  - type: visualization
+    title: "Build a Decision Pipeline"
+    component: decision_lab
+    require_completion: true
+    config:
+      mode: decision_pipeline_builder
+      instance_id: toc86_pipeline
+
+  - type: completion
+    title: "Answer It, Don't Guess It — Complete"
+    content: >
+      ✓ Ran membership and emptiness as real graph algorithms, not string enumeration
+
+
+      ✓ Reduced universality to complement + emptiness, and resisted the "any cycle means infinite" trap
+
+
+      ✓ Decided finiteness via reachable-and-productive cycle detection, contrasted against a real infinite case
+
+
+      ✓ Decided equivalence and inclusion with independently re-verified witnesses
+
+      Every decision problem in this mission terminates with a definite, checkable answer. The final
+      investigation: given an unfamiliar case, choose the right tool yourself.

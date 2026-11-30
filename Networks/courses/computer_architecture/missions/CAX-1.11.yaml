@@ -1,0 +1,121 @@
+id: CAX-1.11
+type: investigation
+arc: Arc 1 — Speaking in Bits
+experience_number: '1.11'
+experience_index_in_arc: 9
+experience_count_in_arc: 10
+title: 32 Bits, 64 Bits, and What Actually Changes
+short_description: An honest audit of what widening actually buys - and, just as importantly, what it doesn't.
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - CAX-1.10
+objectives:
+  - State the signed integer range for both 32-bit and 64-bit two's complement.
+  - Correctly reject "64-bit means every value uses 64 bits."
+  - Distinguish representation width, address-field width, and usable physical memory as three separate ideas.
+  - Encode and decode one real value in double-precision IEEE 754, showing every field, and compare its widths directly against single precision.
+concepts:
+  - 32-bit vs 64-bit
+  - Address Space
+stages:
+  - type: text
+    title: An Honest Audit
+    content: >
+      "64-bit machine" gets used constantly, often as if it meant one single thing. It doesn't. Three
+      genuinely separate things change when width grows from 32 to 64 bits, for three different reasons -
+      and at least one commonly-repeated claim about it is simply wrong.
+
+  - type: visualization
+    title: Widen the range yourself
+    component: bit_playground
+    require_completion: true
+    config:
+      instance_id: cax1_widen
+      mode: range
+      width: 32
+      width_options:
+        - 8
+        - 16
+        - 32
+        - 64
+
+  - type: concept
+    title: What Actually Changes, One at a Time
+    content: 'Three independent properties, each with its own separate cause.'
+    sections:
+      - title: Signed integer range
+        content: >
+          32-bit: −2,147,483,648 to 2,147,483,647. 64-bit: −9,223,372,036,854,775,808 to
+          9,223,372,036,854,775,807. This follows directly from the signed-range formula (Experience 5)
+          with a bigger n - nothing new, just a wider field.
+      - title: Floating-point precision (named, not re-derived)
+        content: >
+          IEEE 754 single precision uses a 23-bit significand (roughly 7 decimal digits of precision).
+          Double precision uses a 52-bit significand (roughly 16 decimal digits). The mechanism is
+          identical to the single-precision encode/decode process from the previous investigation - only
+          the field widths differ. That claim is worth actually computing once, not just stating - the
+          next step does exactly that.
+      - title: Address-field capacity
+        content: >
+          A 32-bit address field can represent 2³² distinct address values. In a byte-addressed model,
+          that corresponds to 4 GiB of address space. This is stated precisely on purpose - it is *not*
+          the same claim as "every 32-bit system has 4 GB of usable RAM," which depends on the operating
+          system, hardware limits, and other factors entirely outside representation width. Addressing
+          itself is a topic for a later arc; this is a forward-looking definition only.
+
+  - type: visualization
+    title: 'Full double-precision encode: 13.375, again - now at 64 bits'
+    component: ieee754_encoder_decoder
+    require_completion: true
+    config:
+      instance_id: cax1_double
+      mode: encode_double
+      value: 13.375
+
+  - type: text
+    title: Same Value, Wider Fields
+    content: >
+      This is the exact same 13.375 encoded in the single-precision investigation - same sign, same true
+      exponent, same underlying mechanism. Only the stored field widths changed: 8 exponent bits became
+      11, bias 127 became 1023, and 23 fraction bits became 52. The single-precision encoding needed
+      **0x41560000**; this one needed **0x402AC00000000000** - twice the total width, spent entirely on a
+      wider exponent range and a much finer-grained significand.
+
+  - type: choice
+    question: A program only ever stores single yes/no flags, one per byte. Does moving that program to a 64-bit machine make each flag use 64 bits instead of 8?
+    options:
+      - "Yes - on a 64-bit machine, every value automatically becomes 64 bits wide"
+      - "No - a value's width is a property of how it was specifically represented, not a blanket property every value on the machine shares"
+    correct: 1
+    explanation: >
+      Width is a per-representation choice, not a machine-wide constant applied to every value. A
+      single-byte flag stays a single byte regardless of what other integer widths the same machine is
+      also capable of using.
+
+  - type: question
+    question: >
+      In your own words, explain the difference between "a 32-bit address field can represent 2³²
+      distinct values" and "a 32-bit system has exactly 4 GB of usable RAM." Why are these not the same
+      claim?
+    feedback: >
+      The first is a precise statement about how many distinct patterns a fixed-width address field can
+      represent - a direct consequence of the 2ⁿ rule from Experience 1. The second is a claim about
+      actual installed, addressable physical memory, which depends on the operating system, the specific
+      hardware, and system configuration - factors that have nothing to do with representation width
+      alone.
+
+  - type: completion
+    title: Width Without Overgeneralizing
+    content: >
+      ✓ Signed range, floating-point precision, and address capacity - three separate properties, three
+      separate causes
+
+      ✓ A real double-precision encode, every field shown, compared directly against its single-precision
+      counterpart
+
+      ✓ "64-bit means everything is 64 bits" explicitly and correctly rejected
+
+
+      You can now write down any number this machine will ever need. Continuing this investigation, for
+      the last time in this arc: **Everything Is Just Bits Now**.

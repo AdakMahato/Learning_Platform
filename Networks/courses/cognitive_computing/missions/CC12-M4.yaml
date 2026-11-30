@@ -1,0 +1,98 @@
+id: CC12-M4
+type: lab
+arc: Arc 12 — Learn a Concept, Explain a Decision · Concept learning, version spaces, counterexamples, explanation-based learning, and operational rules
+experience_number: '12.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Let the Counterexample Bite
+short_description: The version space converged, and the supervisors immediately file five incidents it gets wrong. Find out whether the labels, the language or the learning algorithm is at fault.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- A noisy-label collapse, a disjunctive-concept collapse, the held-out confusion counts, the failing instances, comparisons with memorisation and 'always negative', input validation, an inductive-bias classification and a counterexample report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC12-M4-S1
+  title: One Flipped Label
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M4-S1
+    view: noise
+    intro: See how a single wrong label empties the version space.
+- type: visualization
+  design_id: CC12-M4-S2
+  title: A Concept the Language Cannot Say
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M4-S2
+    view: bias_collapse
+    intro: Find a collapse caused by representation rather than noise.
+- type: visualization
+  design_id: CC12-M4-S3
+  title: Test on All 48 Instances
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M4-S3
+    view: heldout
+    intro: Score the converged hypothesis against the supervisors' rule.
+- type: visualization
+  design_id: CC12-M4-S4
+  title: Which Instances Fail?
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M4-S4
+    view: error_list
+    intro: List the false negatives and false positives.
+- type: visualization
+  design_id: CC12-M4-S5
+  title: Memorise, Generalise or Say No
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M4-S5
+    view: predictors
+    intro: Compare three predictors with precision, recall and accuracy.
+- type: visualization
+  design_id: CC12-M4-S6
+  title: Reject Malformed Examples
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M4-S6
+    view: validation
+    intro: Validate instances and labels before learning.
+- type: visualization
+  design_id: CC12-M4-S7
+  title: What the Language Assumes
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M4-S7
+    view: bias_statements
+    intro: State the inductive bias.
+- type: visualization
+  design_id: CC12-M4-S8
+  title: File the Counterexample Report
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M4-S8
+    view: counter_report
+    intro: Commit the failure analysis of the induced hypothesis.
+- type: completion
+  title: Counterexamples Counted
+  content: '✓ Calculated: the converged hypothesis errs on 5 of 48 instances (2 false positives, 3 false negatives; precision 0.7500, recall 0.6667).
+
+
+    ✓ Interpretation: a conjunctive language cannot express ''oil dirty OR heat hot''; fitting five examples is not generalising.
+
+
+    ✓ Limitation: labels are closed-world.
+
+
+    *Next: explain a successful case.*'

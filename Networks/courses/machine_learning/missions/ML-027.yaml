@@ -1,0 +1,104 @@
+id: ML-027
+
+type: lab
+
+section: "Arc 2 — The Language of Data"
+
+title: "How Spread Out Is It?"
+
+short_description: "Range only looks at two numbers. Time for a spread measure that uses every observation."
+
+difficulty: intermediate
+
+estimated_time: 27
+
+prerequisites: []
+
+objectives:
+  - "Calculate variance by hand, one arithmetic step at a time: mean, deviations, squared deviations, variance."
+  - "Explain why deviations are squared before averaging."
+  - "Independently complete a full variance calculation on a new dataset."
+
+concepts:
+  - "Variance"
+  - "Mean"
+
+stages:
+  - type: text
+    title: "A More Complete Spread Measure"
+    content: >
+      Range only looks at the two extreme values. **Variance** uses every single observation to
+      measure spread. Let's build it from scratch, one step at a time.
+
+
+      Dataset: `4, 6, 8, 10`
+
+  - type: text
+    title: "Step 1: Find the Mean"
+    content: >
+      ```
+      mean = (4 + 6 + 8 + 10) ÷ 4
+           = 28 ÷ 4
+           = 7
+      ```
+
+  - type: visualization
+    title: "Steps 2–5: Deviations, Squaring, Variance"
+    component: ml_variance_lab
+    require_completion: true
+    config:
+      instance_id: ml027_lab
+      section: guided
+
+  - type: concept
+    title: "The Formal Symbol Version"
+    content: >
+      Now that you've calculated it by hand, here's the same thing written in standard notation.
+    sections:
+      - title: "σ² = Σ(x − μ)² / N"
+        content: >
+          Every symbol, explained:
+
+
+          - **σ²** (sigma-squared) → variance
+
+          - **x** → one observation
+
+          - **μ** (mu) → the mean
+
+          - **N** → the number of observations
+
+          - **Σ** (sigma) → "add up all of the following terms"
+
+
+          Read aloud: "variance equals the sum of each observation's squared deviation from the
+          mean, divided by the number of observations" - exactly the calculation you just did.
+      - title: "What variance means"
+        content: >
+          Variance is a measure of spread based on squared deviations. We're not interpreting its
+          exact units yet - that's exactly what motivates the next activity, standard deviation.
+
+  - type: text
+    title: "Now You Try Independently"
+    content: >
+      Time to do the whole thing yourself, on a new tiny dataset.
+
+  - type: visualization
+    title: "Independent practice"
+    component: ml_variance_lab
+    require_completion: true
+    config:
+      instance_id: ml027_practice
+      section: practice
+
+  - type: completion
+    title: "You Can Calculate Variance by Hand"
+    content: >
+      ✓ Mean → deviations → squared deviations → variance, every step by hand
+
+      ✓ Why deviations are squared (positive and negative would otherwise cancel)
+
+      ✓ A full independent calculation, completed on your own
+
+
+      Next up: **Meet Standard Deviation**

@@ -1,0 +1,122 @@
+id: CC0-M6
+type: workshop
+arc: "Arc 0 — The Case of Aster's Unreliable Alarm"
+experience_number: '0.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "Draw Aster's Thinking Path"
+short_description: Construct an architecture, don't just view one. Choose the components, watch your own pipeline carry a single reading to a recommendation, break it on purpose, and repair it.
+difficulty: intermediate
+estimated_time: 14
+objectives:
+  - State what a preliminary architecture for incomplete, noisy evidence must do.
+  - Build a valid 5-7 stage pipeline from a constrained catalog and read its validation checks.
+  - Trace one reading through the system you built.
+  - Diagnose and repair three controlled faults, and explain why each safeguard exists.
+stages:
+  - type: text
+    design_id: M6-S1
+    title: "Architecture requirements"
+    content: >
+      A useful preliminary design must:
+
+
+      1. accept observations from **multiple sources**;
+
+      2. **preserve source and timestamp**;
+
+      3. **mark missing or stale** measurements explicitly;
+
+      4. examine signal **level, trend and disagreement**;
+
+      5. preserve **operator-report evidence** without pretending text is ground truth;
+
+      6. **combine** the available evidence into a response recommendation;
+
+      7. **expose the evidence** behind that recommendation;
+
+      8. **record the outcome** for later evaluation.
+
+
+      You will build a pipeline that meets these requirements from a constrained catalog — no arbitrary code, and no pretending a block
+      works because it has a box in a diagram.
+
+  - type: visualization
+    design_id: M6-S2
+    title: "Inspect the component tray"
+    component: aster_architecture_builder
+    require_completion: true
+    config:
+      mode: component_tray
+
+  - type: visualization
+    design_id: M6-S3
+    title: "Build a pipeline"
+    component: aster_architecture_builder
+    require_completion: true
+    config:
+      mode: pipeline_builder
+
+  - type: visualization
+    design_id: M6-S4
+    title: "Follow one value through the system"
+    component: aster_architecture_builder
+    require_completion: true
+    config:
+      mode: value_trace
+      scenario: A
+
+  - type: visualization
+    design_id: M6-S5
+    title: "Break the pipeline"
+    component: aster_architecture_builder
+    require_completion: true
+    config:
+      mode: break_pipeline
+
+  - type: visualization
+    design_id: M6-S6
+    title: "Repair and validate"
+    component: aster_architecture_builder
+    require_completion: true
+    config:
+      mode: repair_pipeline
+
+  - type: concept
+    design_id: M6-S7
+    title: "State the boundary"
+    content: >
+      A system diagram represents **responsibilities and information flow**. It does not prove that every block already works, or
+      that the overall system is correct.
+
+
+      In Arc 0, only some of your pipeline's responsibilities actually run (the threshold rule, the difference and rate
+      calculations, the ledger, a teaching policy). Others — such as outcome feedback — are named responsibilities that later arcs
+      and later engineering must implement and *evaluate*. A valid-looking graph is where the work starts, not where it ends.
+
+  - type: visualization
+    design_id: M6-S8
+    title: "Save the architecture"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m6_save
+
+  - type: completion
+    title: "The Path Is Drawn"
+    content: >
+      ✓ Built a valid pipeline from stable, cataloged components
+
+
+      ✓ Traced a reading through your own architecture
+
+
+      ✓ Broke it three ways and repaired each, with concrete checks
+
+
+      ✓ Saved the architecture (component IDs and edges) and your rationale to the Blueprint
+
+
+      *The architecture describes the responsibilities. Next, let's make a small policy that can be run against the scenarios, while
+      keeping its limits visible.*

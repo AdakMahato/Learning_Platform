@@ -1,0 +1,255 @@
+id: CAX-2.4
+type: investigation
+arc: Arc 2 — Make the Machine Choose
+experience_number: '2.4'
+experience_index_in_arc: 2
+experience_count_in_arc: 5
+title: "MUX and DEMUX: Routing Data Both Ways"
+short_description: Four candidate values want to reach one destination wire, then the reverse problem - one source, several destinations. The multiplexer and demultiplexer, the selector-bit math behind both, and what happens when N isn't a tidy power of two.
+difficulty: intermediate
+estimated_time: 65
+prerequisites:
+  - CAX-2.1
+objectives:
+  - Explain a multiplexer as the solution to a genuine routing problem, not a memorized diagram.
+  - Derive the selector-bit relationship 2^k >= N for several values of N, including a non-power-of-two case, showing every intermediate step.
+  - Predict a MUX's selected output from its select-bit pattern, and verify it.
+  - Explain a demultiplexer as the reverse of a multiplexer's routing problem.
+  - Operate a DEMUX and predict its active output line from select bits.
+  - Precisely distinguish MUX ("many sources, one destination") from DEMUX ("one source, many destinations").
+concepts:
+  - Multiplexer
+  - Demultiplexer
+  - Select Bits
+stages:
+  # ===================== PART 1 — ONE WIRE, MANY SOURCES (was CAX-2.4) =====================
+  - type: text
+    title: "Part 1 — A New Kind of Problem"
+    content: >
+      Every gate so far computed an output *from* its inputs. This investigation asks a different kind of question:
+      four data sources, D0 through D3, all want to reach the same single destination wire - but only one signal can
+      travel on a wire at a time. **How does the machine decide which one gets through?**
+
+  - type: question
+    question: Before seeing the mechanism - what information would the machine need, at minimum, to pick exactly one of 4 sources?
+    feedback: >
+      Worth holding onto your answer: the mechanism you're about to operate needs a way to *name* one of the 4 choices -
+      and naming one of several things using the fewest possible signals is exactly the kind of problem Arc 1's bit
+      patterns already solved once.
+
+  - type: visualization
+    title: Operate a 4-to-1 multiplexer
+    component: mux_demux_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_4_mux
+      mode: mux
+      n_inputs: 4
+
+  - type: concept
+    title: The Multiplexer - Selecting One of Many
+    content: >
+      What you just operated is a **multiplexer (MUX)**: several data inputs, one data output, and a set of **select
+      bits** that name which input is currently routed through. Nothing about the losing inputs is destroyed or
+      altered - they simply aren't connected to the output right now.
+    sections:
+      - title: Why select bits, and how many
+        content: >
+          To distinguish 4 different inputs, the select value needs at least 4 distinct patterns - and you already know
+          from Arc 1 that k bits produce exactly 2^k distinct patterns. So the smallest k with 2^k >= 4 is the number of
+          select bits actually needed: k = 2, giving patterns 00, 01, 10, 11 - one per input, with none left over and
+          none missing.
+      - title: The mapping is just binary counting
+        content: >
+          Select 00 → D0, 01 → D1, 10 → D2, 11 → D3. The select pattern, read as an ordinary binary number, IS the index
+          of the winning input - the same positional-value reading you already know from Arc 1, now used to point at a
+          wire instead of representing a magnitude.
+
+  - type: choice
+    question: A system needs to select among 8 possible data sources. What is the SMALLEST number of select bits that can name all 8, and why?
+    options:
+      - 3 bits, because 2^3 = 8 is the smallest power of two that is >= 8
+      - 4 bits, to be safe
+      - 8 bits, one per source
+    correct: 0
+    explanation: >
+      The relationship is 2^k >= N, solved for the smallest k - not one bit per source (that would need 8 separate
+      select wires for no benefit) and not an arbitrarily larger number "to be safe." 2^2=4 is too small for 8 sources;
+      2^3=8 is exactly enough.
+
+  - type: visualization
+    title: Try it again at 16 inputs
+    component: mux_demux_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_4_mux16
+      mode: mux
+      n_inputs: 16
+
+  - type: choice
+    question: You keep the select bits fixed at 1111 but change what value D15 holds. What happens to the MUX's output?
+    options:
+      - Nothing - the output is locked to whatever D15 was when the MUX was first built
+      - The output changes to match D15's new value immediately - the MUX always reflects whichever input is currently selected
+      - The output becomes undefined
+    correct: 1
+    explanation: >
+      A MUX has no memory of its own - it doesn't store anything. It's a live pass-through of whichever input is
+      currently selected; if that input's value changes, the output changes with it, instantly.
+
+  - type: text
+    title: A Misconception Worth Naming Now
+    content: >
+      A multiplexer does **not** store data - it only routes it, live, right now. If that distinction feels obvious after
+      the exercise above, that's exactly the point: a MUX with the same select value keeps re-showing whatever its winning
+      input currently is, not a snapshot from the moment it was selected. Remembering a value on purpose is a completely
+      different mechanism, and it's still several investigations away.
+
+  - type: text
+    title: "What If N Isn't a Tidy Power of Two?"
+    content: >
+      Every example so far used N = 4, 8, or 16 - each one exactly a power of two, with select bits matching perfectly.
+      Real systems aren't always this tidy. Here's a 6-input MUX: 6 real data sources, but select bits still come in
+      whole numbers, so the smallest k with 2^k >= 6 is k = 3 - which produces 8 possible patterns for only 6 real
+      inputs.
+
+  - type: visualization
+    title: Route data among 6 sources - watch what happens to the leftover patterns
+    component: mux_demux_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_4_mux6
+      mode: mux
+      n_inputs: 6
+
+  - type: choice
+    question: A 6-input MUX needs k=3 select bits (since 2^2=4 is too small and 2^3=8 is enough). What happens on the two select patterns that don't correspond to any of the 6 real inputs?
+    options:
+      - The MUX automatically wraps back around to D0 and D1
+      - Those patterns are simply unused - no real input exists at those positions, so the output is undefined there
+      - The hardware is illegal to build and never occurs in practice
+    correct: 1
+    explanation: >
+      Whenever N isn't an exact power of two, some select patterns are genuinely left over with nothing to name - this
+      is a completely normal, common situation in real hardware design, not a special error case or an illegal circuit.
+
+  - type: text
+    title: "Part 1 Complete — You Can Route One of Many"
+    content: >
+      ✓ Explained why a MUX is needed, from the actual routing problem, before ever hearing its name
+
+      ✓ Derived 2^k >= N for N = 4, 8, 16, and the non-power-of-two case N = 6, with every intermediate power of two
+      shown and the leftover patterns explained
+
+      ✓ Predicted and verified a MUX's output from its select-bit pattern, and ruled out the "MUX stores data"
+      misconception
+
+
+      One wire choosing among many sources is solved. This investigation continues with the mirror-image problem: **One
+      Signal, Many Destinations**.
+
+  # ============ PART 2 — ONE SIGNAL, MANY DESTINATIONS (was CAX-2.5) ============
+  - type: text
+    title: "Part 2 — Now Flip the Problem"
+    content: >
+      The multiplexer solved "many sources want one destination." Here's the mirror-image problem: **one data source
+      has several possible destinations, and only one of them should actually receive the data.** Same select-bit idea -
+      completely reversed direction of data flow.
+
+  - type: visualization
+    title: Operate a 1-to-4 demultiplexer
+    component: mux_demux_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_5_demux
+      mode: demux
+      n_outputs: 4
+
+  - type: concept
+    title: The Demultiplexer - One Source, Many Destinations
+    content: >
+      A **demultiplexer (DEMUX)** takes one data input and routes it to exactly one of several output lines, chosen by
+      the same kind of select bits a MUX uses - and by exactly the same math: k select bits can distinguish 2^k
+      destinations, so the smallest sufficient k still solves 2^k >= N.
+    sections:
+      - title: Every unselected output reads 0, not "unknown"
+        content: >
+          This mirrors the MUX's unselected inputs simply not reaching the output - here, every destination that isn't
+          currently selected reads a defined 0, not the data value and not an undefined state. Exactly one destination
+          at a time ever sees the real data.
+
+  - type: choice
+    question: Select bits are set to 11 on a 1-to-4 DEMUX, and the data value is 250. What does output line 0 read?
+    options:
+      - "250, the same as the selected line"
+      - "0 - only the selected line (3, from binary 11) receives the data"
+      - Undefined until line 0 is explicitly reset
+    correct: 1
+    explanation: >
+      Exactly one output line is ever active for a given select pattern - every other line is defined, deterministic 0,
+      never a leftover or a guess.
+
+  - type: visualization
+    title: MUX and DEMUX, side by side
+    component: mux_demux_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_5_compare
+      mode: compare
+
+  - type: concept
+    title: MUX and DEMUX Are Not the Same Mechanism
+    content: >
+      They share select-bit math, and they're often drawn as mirror images of each other - which is exactly why they're
+      easy to conflate. But the *direction of data flow* is opposite, and that's not a minor detail.
+    sections:
+      - title: The precise distinction
+        content: |-
+          - **MUX:** many candidate inputs compete; the select bits choose which one WINS and reaches the single output.
+          - **DEMUX:** one input exists; the select bits choose which single destination RECEIVES it.
+
+  - type: choice
+    question: A system has one sensor's reading that needs to be sent to whichever of 8 subsystems currently needs it. Which mechanism is this?
+    options:
+      - A multiplexer, since there are 8 involved components
+      - A demultiplexer, since one source is being routed to one of several destinations
+      - Either one works equally well here
+    correct: 1
+    explanation: >
+      The direction of flow is the deciding fact: one source, many possible destinations, exactly one selected - that's
+      a DEMUX's defining shape, regardless of how many components are involved overall.
+
+  - type: text
+    title: The Reverse Direction of the Same Formula
+    content: >
+      Every use of 2^k >= N so far has gone the same direction: given how many things need naming (N), find the
+      smallest k. The formula works just as well run the other way - given how many select bits you HAVE, how many
+      things can they possibly name?
+
+  - type: choice
+    question: A system has 4 select bits available (k = 4). What is the LARGEST number of distinct destinations (or sources) those 4 bits could possibly name?
+    options:
+      - "8, since 2^3 = 8"
+      - "16, since 2^4 = 16 - k bits name at most 2^k things, run in the direction you now have k and want N"
+      - "4, one per bit"
+    correct: 1
+    explanation: >
+      Running 2^k >= N in reverse: with k fixed at 4, the largest N that still fits is exactly 2^4 = 16 - the same
+      relationship used everywhere in this investigation, just solved for N instead of for k.
+
+  - type: completion
+    title: Routing Works Both Ways
+    content: >
+      ✓ Explained a DEMUX as the direct reverse of the MUX's routing problem
+
+      ✓ Operated a DEMUX and correctly predicted its active output from select bits
+
+      ✓ Precisely distinguished MUX from DEMUX by direction of flow, not just by which one has more wires drawn where
+
+      ✓ Ran the 2^k >= N relationship in both directions - N to k, and k to N
+
+
+      Routing a value to or from one of several places is solved both ways, including the non-power-of-two case. The
+      next investigation asks a related but different question: given a compact binary code, how do you activate
+      exactly one specific location it names? Continuing this investigation: **Decoder and Encoder: Coding a Single
+      Activation**.

@@ -1,0 +1,134 @@
+id: CC0-M3
+type: lab
+arc: "Arc 0 — The Case of Aster's Unreliable Alarm"
+experience_number: '0.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "One Rule, One Blind Spot"
+short_description: Build and trace the smallest possible model - a single threshold - then calculate what it cannot see. Two guided calculations, with units, show where a one-input rule falls short.
+difficulty: beginner
+estimated_time: 14
+objectives:
+  - Define a model as a computational mapping for a purpose.
+  - Trace the threshold rule A(T07) step by step, including its boundary behaviour.
+  - Calculate a sensor difference and a rate of change, with units, and interpret them.
+  - State exactly which inputs the legacy rule ignores.
+stages:
+  - type: concept
+    design_id: M3-S1
+    title: "Define a model"
+    content: >
+      A **model** is a defined computational mapping from **inputs** to **outputs** for a particular purpose. Whether a model is
+      "correct" cannot be judged without the task and the meaning of its output.
+
+
+      Aster's alarm fits a chain you will see throughout this course:
+
+
+      **input observations** → **rule / model** → **output** → **decision / action** → **outcome / evaluation**
+
+
+      Notice that not every component of a system is itself a *learned* model. The alarm here is a rule an engineer wrote down. Other
+      parts of a system — an evidence ledger, a response policy, a feedback loop — are different things that can cooperate with it.
+
+  - type: visualization
+    design_id: M3-S2
+    title: "The legacy rule"
+    component: aster_threshold_lab
+    require_completion: true
+    config:
+      mode: rule_definition
+
+  - type: visualization
+    design_id: M3-S3
+    title: "Trace the alarm, one step at a time"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m3_trace
+
+  - type: visualization
+    design_id: M3-S4
+    title: "Change the threshold"
+    component: aster_threshold_lab
+    require_completion: true
+    config:
+      mode: single_threshold
+
+  - type: text
+    design_id: M3-S5a
+    title: "A second derived quantity: sensor disagreement"
+    content: >
+      The rule uses only T07. But Aster has a second, independent temperature sensor near the equipment-room core. Comparing the
+      two gives a **derived quantity**:
+
+
+      $$\Delta T = T_{07} - T_{03}$$
+
+
+      A positive ΔT means T07 reads higher than T03. Disagreement is a reason to investigate context, sensor placement, timing and
+      faults. It does **not** by itself establish *which* sensor is wrong, or whether a hazard exists.
+
+
+      Next, calculate ΔT for Scenario A in two steps: choose the correct readings, then compute the signed difference with its unit.
+
+  - type: visualization
+    design_id: M3-S5b
+    title: "Calculate the sensor difference"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m3_delta
+
+  - type: visualization
+    design_id: M3-S6
+    title: "A trend can matter before a threshold is crossed"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m3_rate
+
+  - type: concept
+    design_id: M3-S7
+    title: "What the rule ignores"
+    content: >
+      Look back at the rule: **A depends only on T07 and τ.** That is its blind spot.
+
+
+      It does not inspect **T03**, the **freshness or value of the smoke reading**, the **electrical load**, the **recent trend**, or
+      the **operator report**. It does not know the sensor's maintenance history, and it has no notion of what the alert will be
+      used for.
+
+
+      A rule being easy to understand is a real strength — you just traced it completely. Its limits are just as visible: everything
+      it does not use cannot change its output.
+
+  - type: visualization
+    design_id: M3-S8
+    title: "Save the baseline"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m3_save
+
+  - type: completion
+    title: "The Baseline Is Recorded"
+    content: >
+      ✓ Traced the threshold rule, including the inclusive boundary
+
+
+      ✓ Calculated ΔT with units and interpreted it as disagreement, not a verdict
+
+
+      ✓ Calculated a rate of change and interpreted it as an interval estimate
+
+
+      ✓ Named what the rule ignores, and saved the baseline to your Blueprint
+
+
+      *A simple rule is easy to understand. Now we need to see whether the rule's behaviour matches the real task across more than one
+      situation.*

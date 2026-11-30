@@ -1,0 +1,117 @@
+id: TOC-10.5
+type: lab
+arc: Arc 10 — Build the Rules
+experience_number: '10.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Left, Right, or Same Tree?
+short_description: Two standard conventions for choosing which nonterminal to expand next - and proof, engine-generated, that they build the same tree.
+difficulty: advanced
+estimated_time: 35
+prerequisites:
+  - TOC-10.4
+objectives:
+  - Define leftmost and rightmost derivation as two conventions for choosing WHICH nonterminal to expand.
+  - Inspect real, engine-generated leftmost and rightmost derivations of the same target string.
+  - Confirm the two derivations differ in their intermediate forms but build the identical final tree.
+  - Explain WHY leftmost/rightmost never change tree structure by themselves.
+concepts:
+  - Leftmost Derivation
+  - Rightmost Derivation
+  - Derivation Order
+stages:
+  - type: visualization
+    title: "Two Conventions for Choosing WHICH Nonterminal"
+    component: derivation_comparator
+    require_completion: true
+    config:
+      mode: intro_two_conventions
+      instance_id: toc105_intro
+
+  - type: visualization
+    title: "Leftmost Derivation"
+    component: derivation_comparator
+    require_completion: true
+    config:
+      mode: leftmost_definition
+      instance_id: toc105_leftdef
+
+  - type: visualization
+    title: "Rightmost Derivation"
+    component: derivation_comparator
+    require_completion: true
+    config:
+      mode: rightmost_definition
+      instance_id: toc105_rightdef
+
+  - type: visualization
+    title: "Engine-Generated Leftmost Derivation"
+    component: derivation_comparator
+    require_completion: true
+    config:
+      mode: engine_leftmost_trace
+      instance_id: toc105_lmtrace
+
+  - type: visualization
+    title: "Engine-Generated Rightmost Derivation"
+    component: derivation_comparator
+    require_completion: true
+    config:
+      mode: engine_rightmost_trace
+      instance_id: toc105_rmtrace
+
+  - type: visualization
+    title: "Compare the Two Sequences"
+    component: derivation_comparator
+    require_completion: true
+    config:
+      mode: compare_intermediate_forms
+      instance_id: toc105_compareforms
+
+  - type: visualization
+    title: "But the SAME Final Tree"
+    component: derivation_comparator
+    require_completion: true
+    config:
+      mode: confirm_same_final_tree
+      instance_id: toc105_sametree
+
+  - type: visualization
+    title: "Scrub the Derivation, Watch the Tree"
+    component: derivation_comparator
+    require_completion: true
+    config:
+      mode: synchronized_tree_scrub
+      instance_id: toc105_scrub
+
+  - type: visualization
+    title: "Why the Same Tree?"
+    component: derivation_comparator
+    require_completion: true
+    config:
+      mode: why_same_tree
+      instance_id: toc105_whysame
+
+  - type: visualization
+    title: "Predict the Next Expansion"
+    component: derivation_comparator
+    require_completion: true
+    config:
+      mode: predict_next_expansion
+      instance_id: toc105_predictnext
+
+  - type: completion
+    title: "Left, Right, or Same Tree? — Complete"
+    content: >
+      ✓ Defined leftmost and rightmost derivation
+
+
+      ✓ Inspected real, engine-generated derivations of both kinds
+
+
+      ✓ Confirmed they build the identical final tree
+
+
+      ✓ Explained why derivation order never changes tree structure
+
+      Next, we look at when a string genuinely DOES have more than one structure: ambiguity.

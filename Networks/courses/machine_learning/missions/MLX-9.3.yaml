@@ -1,0 +1,252 @@
+id: MLX-9.3
+
+type: investigation
+
+arc: "Arc 9 — Trees That Make Decisions"
+
+experience_number: "9.3"
+
+experience_index_in_arc: 3
+
+experience_count_in_arc: 7
+
+title: "Grow the Tree"
+
+short_description: "You can score one split. Repeat that exact process on smaller and smaller groups, and a whole tree emerges."
+
+difficulty: advanced
+
+estimated_time: 48
+
+prerequisites: []
+
+objectives:
+  - "Select a root split by comparing real candidate weighted impurities, including recognizing a genuine tie."
+  - "Recurse the same split-selection process into a child node."
+  - "Explain a classification leaf (majority class) and a regression leaf (mean) correctly."
+  - "Fit a real DecisionTreeClassifier, read its structure, and trace one observation from root to leaf."
+
+concepts:
+  - "Recursion"
+  - "Leaf prediction"
+  - "Stopping conditions"
+  - "Prediction trace"
+
+stages:
+  - type: text
+    title: "12 Deliveries, One Root Decision"
+    content: >
+      12 deliveries: `distance`, `order_value`, `support_calls`, and whether the delivery was `late`. 5
+      late, 7 on-time. Parent Gini = 1 − ((7/12)² + (5/12)²) ≈ **0.486**.
+
+  - type: visualization
+    title: "Choose the Root Split"
+    component: ml_tree_lab
+    require_completion: true
+    config:
+      instance_id: ml093_root
+      mode: guided_split
+      levels:
+        - title: "Level 1: The Root"
+          parent: {pos: 5, neg: 7}
+          candidates:
+            - {name: "distance > 18.5", left: {pos: 0, neg: 6}, right: {pos: 5, neg: 1}}
+            - {name: "support_calls > 0.5", left: {pos: 0, neg: 6}, right: {pos: 5, neg: 1}}
+            - {name: "order_value > 100", left: {pos: 2, neg: 2}, right: {pos: 3, neg: 5}}
+
+  - type: question
+    question: "Two candidates tied exactly on weighted impurity. Does that mean the tool's pick is somehow wrong?"
+    feedback: >
+      No - distance > 18.5 and support_calls > 0.5 produce mathematically IDENTICAL weighted impurity here
+      (both 0.139). This is a genuine tie, not an error. A real implementation breaks ties using internal
+      rules (like feature order), which is exactly why the ACTUAL fitted tree, shown shortly, might pick
+      either one - both are equally defensible as a root split by the numbers alone.
+
+  - type: text
+    title: "Recurse Into the Right Child"
+    content: >
+      Whichever tied candidate is used as root, its "more late" child holds 6 observations: 5 late, 1
+      on-time (Gini ≈ 0.278). This group still isn't pure - repeat the exact same process, one level
+      deeper.
+
+  - type: visualization
+    title: "Choose the Second-Level Split"
+    component: ml_tree_lab
+    require_completion: true
+    config:
+      instance_id: ml093_level2
+      mode: guided_split
+      levels:
+        - title: "Level 2: Splitting the 'More Late' Child"
+          parent: {pos: 5, neg: 1}
+          candidates:
+            - {name: "order_value > 52.5", left: {pos: 0, neg: 1}, right: {pos: 5, neg: 0}}
+            - {name: "distance > 25", left: {pos: 2, neg: 1}, right: {pos: 3, neg: 0}}
+
+  - type: question
+    question: "order_value > 52.5 produced a weighted impurity of exactly 0 - both children pure. What does a weighted impurity of 0 tell you about whether a THIRD level is needed here?"
+    feedback: >
+      Nothing more to gain - once every child is perfectly pure, there is no split left that could reduce
+      impurity any further (it's already at its minimum, 0). This branch is finished; both resulting
+      groups become leaves.
+
+  - type: concept
+    title: "Leaf Predictions"
+    content: >
+      A leaf's job is to turn its group of observations into one final prediction.
+    sections:
+      - title: "Classification leaf"
+        content: "The majority class among the leaf's observations (or the class proportions themselves, if a probability is wanted instead of a single label)."
+      - title: "Regression leaf"
+        content: "For the standard, squared-error regression tree, the MEAN of the leaf's target values. (This is the standard behavior, not a claim that every possible regression-tree variant always uses a plain mean.)"
+
+  - type: question
+    question: "A regression tree's leaf ends up containing three training points with y = 4, 6, 5. What does this leaf predict for any NEW observation that lands here?"
+    feedback: >
+      (4 + 6 + 5) / 3 = 15 / 3 = **5**. Every future observation that reaches this exact leaf gets the
+      exact same prediction: 5 - the mean of whatever training points originally landed there.
+
+  - type: text
+    title: "The Full Hand-Built Tree"
+    content: >
+      Put it together: **Root** (distance/support_calls tie, weighted impurity 0.139) → "more late" child
+      still impure (0.278) → **Level 2** (order_value > 52.5, weighted impurity 0) → two pure leaves. The
+      "less late" child from the root (0 impurity from the start) needed no further splitting at all -
+      it was already a leaf.
+
+  - type: concept
+    title: "Stopping Conditions"
+    content: >
+      A tree doesn't have to split every node until it's perfectly pure - three settings control when to
+      stop early.
+    sections:
+      - title: "max_depth"
+        content: "The maximum number of question-levels allowed, root to leaf."
+      - title: "min_samples_split"
+        content: "A node needs at least this many observations before it's even allowed to be split further."
+      - title: "min_samples_leaf"
+        content: "Every resulting child must end up with at least this many observations - a split that would create a smaller leaf than this is rejected."
+
+  - type: text
+    title: "Now, the Real Thing"
+    content: "Fit an actual DecisionTreeClassifier on these exact 12 deliveries and see if it matches your hand-built tree."
+  - type: visualization
+    title: "Fit and Read the Real Tree"
+    component: ml_tree_lab
+    require_completion: true
+    config:
+      instance_id: ml093_fit
+      mode: fit
+      task: classification
+      feature_names: [distance, order_value, support_calls]
+      class_names: ["On-time", "Late"]
+      max_depth: 3
+      X_train:
+        - [5, 90, 0]
+        - [8, 45, 1]
+        - [22, 150, 2]
+        - [6, 210, 0]
+        - [28, 60, 1]
+        - [4, 40, 0]
+        - [31, 95, 4]
+        - [7, 22, 0]
+        - [19, 175, 4]
+        - [9, 55, 0]
+        - [25, 130, 0]
+        - [33, 70, 5]
+      y_train: [0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1]
+      X_test:
+        - [5, 90, 0]
+        - [22, 150, 2]
+      y_test: [0, 1]
+
+  - type: question
+    question: "Which feature did the real fitted tree actually use for its root - and does that match what the tie discussion predicted?"
+    feedback: >
+      The real tree used support_calls ≤ 0.5 as its root - one of the two tied candidates, exactly as the
+      tie discussion predicted could happen. Its "more calls" child then split again on order_value ≤
+      52.5, matching your hand-built Level 2 split exactly.
+
+  - type: text
+    title: "Trace a Prediction"
+    content: "Pick a delivery and follow it through the fitted tree, one question at a time."
+  - type: visualization
+    title: "Prediction Trace"
+    component: ml_tree_lab
+    require_completion: true
+    config:
+      instance_id: ml093_trace
+      mode: trace
+      task: classification
+      feature_names: [distance, order_value, support_calls]
+      class_names: ["On-time", "Late"]
+      max_depth: 3
+      X_train:
+        - [5, 90, 0]
+        - [8, 45, 1]
+        - [22, 150, 2]
+        - [6, 210, 0]
+        - [28, 60, 1]
+        - [4, 40, 0]
+        - [31, 95, 4]
+        - [7, 22, 0]
+        - [19, 175, 4]
+        - [9, 55, 0]
+        - [25, 130, 0]
+        - [33, 70, 5]
+      y_train: [0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1]
+      X_test:
+        - [19, 175, 4]
+      trace_index: 0
+
+  - type: text
+    title: "TRANSFER: Trace Another Delivery Independently"
+    content: "A new delivery: distance=31, order_value=95, support_calls=4. Trace it through the same fitted tree."
+  - type: visualization
+    title: "Independent Trace"
+    component: ml_tree_lab
+    require_completion: true
+    config:
+      instance_id: ml093_trace2
+      mode: trace
+      task: classification
+      feature_names: [distance, order_value, support_calls]
+      class_names: ["On-time", "Late"]
+      max_depth: 3
+      X_train:
+        - [5, 90, 0]
+        - [8, 45, 1]
+        - [22, 150, 2]
+        - [6, 210, 0]
+        - [28, 60, 1]
+        - [4, 40, 0]
+        - [31, 95, 4]
+        - [7, 22, 0]
+        - [19, 175, 4]
+        - [9, 55, 0]
+        - [25, 130, 0]
+        - [33, 70, 5]
+      y_train: [0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1]
+      X_test:
+        - [31, 95, 4]
+      trace_index: 0
+
+  - type: completion
+    title: "YOU CAN NOW GROW AND READ A DECISION TREE"
+    content: >
+      ✓ Chose a root split by comparing real candidate weighted impurities, including a genuine tie
+
+      ✓ Recursed the exact same process into a child node
+
+      ✓ Explained classification (majority class) and regression (mean) leaf predictions correctly
+
+      ✓ Fit a real DecisionTreeClassifier and confirmed it matched your hand-built structure
+
+      ✓ Traced two observations from root to leaf and confirmed each against model.predict()
+
+
+      A tree repeatedly applies the same split-selection logic to smaller and smaller subsets of the data.
+      But what happens when the tree becomes too good at fitting the training data?
+
+
+      Continuing this investigation: **When Does the Tree Go Too Far?**

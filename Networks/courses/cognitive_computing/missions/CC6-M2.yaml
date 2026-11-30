@@ -1,0 +1,99 @@
+id: CC6-M2
+type: investigation
+arc: Arc 6 — Don't Drop the Thread · BPTT and gated sequence memory
+experience_number: '6.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Roll Out the Tape
+short_description: Unroll shared recurrent computation and align loss to time. Calculate a short forward pass and explain why the same weights appear at each step.
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- Calculate a short forward pass and explain why the same weights appear at each step.
+- 'Work through real computations in: Forward at t=1; Carry the State; Read the Output; Loss at the End.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC6-M2-S1
+  title: One Cell, Many Copies
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: tape
+    view: shared
+    intro: Understand shared recurrent weights across time. Select time step in the unrolled graph.
+- type: visualization
+  design_id: CC6-M2-S2
+  title: Forward at t=1
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: tape
+    view: forward
+    intro: Calculate h₁=tanh(Wx₁+Uh₀+b). Enter each term in sequence.
+- type: visualization
+  design_id: CC6-M2-S3
+  title: Carry the State
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: tape
+    view: carry
+    intro: Calculate the next recurrent state. Replay with different x₂.
+- type: visualization
+  design_id: CC6-M2-S4
+  title: Read the Output
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: tape
+    view: output
+    intro: Calculate y_t=Vh_t+c. Choose readout step.
+- type: visualization
+  design_id: CC6-M2-S5
+  title: Loss at the End
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: tape
+    view: loss
+    intro: Calculate final-step half-squared loss. Change only the final target.
+- type: visualization
+  design_id: CC6-M2-S6
+  title: Back Through Time
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: tape
+    view: back
+    intro: See how final loss depends on earlier hidden states. Follow derivative arrows backwards.
+- type: visualization
+  design_id: CC6-M2-S7
+  title: Shared Weight Gets Many Contributions
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: tape
+    view: accumulate
+    intro: Sum gradient contributions from repeated uses of U. Toggle a second transition contribution.
+- type: visualization
+  design_id: CC6-M2-S8
+  title: Tape Reconstruction
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: tape
+    view: tape
+    intro: Rebuild the forward and backward timeline. Place operations in order.
+- type: completion
+  title: Tape Rolled Out
+  content: '✓ Calculated: For the 3-step fixture h = (0.7616, 0.6788, 0.3161), y = 0.2793, loss = 0.2597, and ∂L/∂Wh = -0.7202 summed over the transitions.
+
+
+    ✓ Interpretation: The same weights appear at every step, so a shared weight collects one gradient term per use; the backward pass runs in reverse order.
+
+
+    ✓ Limitation: A final-step loss on a three-step toy; real tasks have losses at many steps and many units.
+
+
+    *Next: follow how the gradient shrinks or grows along the path.*'

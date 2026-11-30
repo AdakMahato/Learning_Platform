@@ -1,0 +1,100 @@
+id: CC7-M2
+type: lab
+arc: Arc 7 — Every Spike Tells a Story · leaky integrate-and-fire neurons and spike codes
+experience_number: '7.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: The Leaky-Bucket Lab
+short_description: Connect current, leak, time step and time constant. Calculate voltage updates and distinguish direct input from retained voltage.
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- Calculate voltage updates and distinguish direct input from retained voltage.
+- 'Work through real computations in: The Leak Factor; One Update by Hand; Carry the Voltage; Steady-State Intuition.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC7-M2-S1
+  title: Current Comes In
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: bucket
+    view: current
+    intro: Inspect I_t as model input. Select a current segment.
+- type: visualization
+  design_id: CC7-M2-S2
+  title: The Leak Factor
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: bucket
+    view: leak
+    intro: Compute α or read it as a retention fraction. Change α directly or choose τ/dt mode.
+- type: visualization
+  design_id: CC7-M2-S3
+  title: One Update by Hand
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: bucket
+    view: update
+    intro: Apply v_t=αv_prev+(1−α)I. Complete first update arithmetic.
+- type: visualization
+  design_id: CC7-M2-S4
+  title: Carry the Voltage
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: bucket
+    view: carry
+    intro: Iterate several steps. Advance one sample at a time.
+- type: visualization
+  design_id: CC7-M2-S5
+  title: Steady-State Intuition
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: bucket
+    view: steady
+    intro: Explain why constant input approaches I without spikes/resets. Extend the trace to the stable range.
+- type: visualization
+  design_id: CC7-M2-S6
+  title: Time Constant Trade-Off
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: bucket
+    view: tau
+    intro: Compare fast and slow leak on same current. Adjust τ or α (not both simultaneously).
+- type: visualization
+  design_id: CC7-M2-S7
+  title: Sampling Matters
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: bucket
+    view: sampling
+    intro: Compare two dt values with a declared continuous-time interpretation. Resample bounded input.
+- type: visualization
+  design_id: CC7-M2-S8
+  title: Voltage Audit
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: bucket
+    view: audit
+    intro: Use reference output on a tiny trace. Compare each intermediate state.
+- type: completion
+  title: Bucket Calibrated
+  content: '✓ Calculated: v₁ = 0.1, v₂ = 0.19, v₃ = 0.271 for α = 0.9 and I = 1; the no-reset voltage approaches I from below as I·(1 − αᵏ), and α = exp(−Δt/τ) = 0.9048 for
+    τ = 10, Δt = 1.
+
+
+    ✓ Interpretation: Each update keeps a fraction α of the old voltage and adds a fraction (1 − α) of the input; a coarser sampling step can move the event time.
+
+
+    ✓ Limitation: The discrete update is a modelling choice with one stated convention (exact-exponential leak).
+
+
+    *Next: turn voltage traces into event trains.*'

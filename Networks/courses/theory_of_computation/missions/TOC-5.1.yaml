@@ -1,0 +1,105 @@
+id: TOC-5.1
+type: workshop
+arc: Arc 5 — One Rule, Many Views
+experience_number: '5.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 7
+title: A Language in Symbols
+short_description: Can we describe a whole family of strings with a compact symbolic rule? Build up a regular expression piece by piece - literal, alternation, concatenation, star - and discover what each piece actually means.
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - TOC-4.6
+objectives:
+  - Explain a literal-symbol regular expression.
+  - Explain alternation and concatenation.
+  - Understand that star means zero or more repetitions, and that it includes ε.
+  - Interpret a regex as denoting a language.
+concepts:
+  - Regular Expression
+  - Kleene Star
+stages:
+  - type: text
+    title: "A Language in Symbols"
+    content: >
+      We already know what a language is - a set of strings. Can we describe a whole family of strings with
+      one compact symbolic rule, instead of listing them? This investigation builds that rule piece by piece.
+
+  - type: visualization
+    title: "One Symbol, One Rule"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: literal
+      instance_id: toc51_literal
+      symbol: a
+
+  - type: visualization
+    title: "Alternation — This OR That"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: alternation
+      instance_id: toc51_alt
+      expr: "a|b"
+
+  - type: visualization
+    title: "Concatenation — Right After Another"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: concatenation
+      instance_id: toc51_concat
+      expr: "ab"
+
+  - type: visualization
+    title: "Kleene Star — Zero or More"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: star
+      instance_id: toc51_star
+      expr: "a*"
+
+  - type: visualization
+    title: "What Does Zero Repetitions Actually Give You?"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: epsilon_zero_reps
+      instance_id: toc51_eps
+      expr: "a*"
+
+  - type: visualization
+    title: "Regex as a Language Description"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: language_description
+      instance_id: toc51_lang
+      expr: "(0|1)*1"
+      alphabet: ["0", "1"]
+
+  - type: choice
+    question: "Does a* include the empty string ε?"
+    options:
+      - "Yes - zero repetitions is a valid repetition count"
+      - "No - star means one or more"
+    correct: 0
+    explanation: >
+      Star means ZERO or more. Zero copies of anything, concatenated together, is the empty string - so
+      ε always belongs to L(R*).
+
+  - type: completion
+    title: "A Language in Symbols — Complete"
+    content: >
+      ✓ Built up literal, alternation, concatenation, and star, one piece at a time
+
+
+      ✓ Confirmed that star means zero-or-more, and that ε belongs to L(R*)
+
+
+      ✓ Read a regular expression as a description of a language, not a machine
+
+      You can now read the basic building blocks of a regular expression. Next: what happens when several of
+      these pieces combine, and does the order you read them in actually matter?

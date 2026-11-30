@@ -1,0 +1,191 @@
+# UCS619 QC2-M5 - Orthonormal Bases and Coordinate Conversion
+# Source: UCS619_ARC2_DESIGN_REVISED_CONTRACTED.md section 3 (QC2-M5) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.3 and 6.
+# Locked: if the COLUMNS of U are the new basis vectors in old coordinates, c_new = U-dagger v_old. Physical evolution in a fixed basis is v' = U v. They are different questions.
+mission:
+  id: QC2-M5
+  title: Orthonormal Bases and Coordinate Conversion
+  entry: >-
+    Measurement in Arc 3 will use a chosen basis. Before that, we must be able to describe the same vector in different orthonormal bases, and never confuse changing the description with changing the state.
+  exit: >-
+    Convert coordinates between orthonormal bases with c_new = U-dagger v_old, verify reconstruction, and distinguish this from physical evolution v' = U v.
+stages:
+  - id: QC2-M5-S1
+    cls: G
+    title: What makes a basis orthonormal?
+    teaching: |
+      A **basis** spans the space and is linearly independent. An **orthonormal** basis adds two conditions: every vector has norm 1 and distinct vectors are orthogonal. The Gram matrix and the determinant in the lab check these.
+
+      Classify `A = {e0, e1}`, `B = {(1, 1), (1, -1)}` and `C = {(1, 0), (1, 1)}`.
+    interaction:
+      kind: form
+      lab: qc2_basis
+      lab_args: {op: recap}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "What is each set?"
+          items: {A: "A = e0 = (1,0), e1 = (0,1)", B: "B = (1,1), (1,-1)", C: "C = (1,0), (1,1)"}
+          categories: {onb: "An orthonormal basis", notunit: "A basis, orthogonal but not unit length", notorth: "A basis but not orthogonal"}
+    gate:
+      kind: classify
+      key: {A: onb, B: notunit, C: notorth}
+      hints:
+        - "A basis needs span and independence; orthonormal adds unit norm and orthogonality."
+        - "B has norms^2 2 and 2; C has overlap (1,0).(1,1) = 1."
+      misconception: "A basis is always orthonormal."
+      reveal: "A is orthonormal. B spans and is independent and its vectors are orthogonal, but each has norm sqrt(2); dividing by sqrt(2) would give an orthonormal basis. C is a basis, but (1,0) and (1,1) are not orthogonal."
+  - id: QC2-M5-S2
+    cls: G
+    title: Coordinates in the Hadamard basis
+    teaching: |
+      Coordinates depend on the basis; the vector itself does not. The Hadamard matrix `H = (1/sqrt 2)[[1,1],[1,-1]]` has the new basis vectors as columns. For the old-coordinate vector `v = (1, 0)` the coordinates in the new basis are `c_new = H-dagger v`. Rebuilding with `H c_new` returns the original `v`.
+    interaction:
+      kind: form
+      lab: qc2_basis
+      lab_args: {op: coords, v: [[0.7071067811865476, 0], [0, 0.7071067811865476]]}
+      blocks:
+        - name: c
+          type: grid
+          label: "c_new = H-dagger v, a column"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: rec
+          type: grid
+          label: "Reconstruction H c_new, a column"
+          rows: 2
+          cols: 1
+          complex: false
+    gate:
+      kind: composite
+      parts:
+        c: {kind: numeric, key: {r0c0: 0.7071067811865476, r1c0: 0.7071067811865476}, tol: 1.0e-9}
+        rec: {kind: numeric, key: {r0c0: 1, r1c0: 0}, tol: 1.0e-9}
+      hints:
+        - "The coordinates change; check that the reconstruction returns the old-basis vector."
+        - "H-dagger (1, 0) = (1/sqrt 2, 1/sqrt 2); then H applied to that returns (1, 0)."
+      misconception: "The vector changed because its components changed."
+      reveal: "c_new = H-dagger (1, 0) = (1/sqrt 2, 1/sqrt 2). Reconstruction: H c_new = (1, 0) = v_old. The vector is unchanged; only its description changed."
+  - id: QC2-M5-S3
+    cls: G
+    title: The basis matrix and unitarity
+    teaching: |
+      Put the new orthonormal basis vectors in the columns of a matrix `U`. Orthonormal columns are equivalent to `U-dagger U = I`: **U is unitary**. Test `H`, `S = diag(1, i)` and `D = diag(1, 2)`, always using the conjugate transpose.
+    interaction:
+      kind: form
+      lab: qc2_basis
+      lab_args: {op: unitary}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "Unitary?"
+          items: {H: "H = (1/sqrt 2)[[1,1],[1,-1]]", S: "S = diag(1, i)", D: "D = diag(1, 2)"}
+          categories: {unitary: "Unitary", notu: "Not unitary"}
+        - name: dd
+          type: numeric
+          fields: {d1: "First diagonal entry of D-dagger D", d2: "Second diagonal entry of D-dagger D"}
+    gate:
+      kind: composite
+      parts:
+        kinds: {kind: classify, key: {H: unitary, S: unitary, D: notu}}
+        dd: {kind: numeric, key: {d1: 1, d2: 4}, tol: 1.0e-9}
+      hints:
+        - "Use the conjugate transpose, U-dagger U."
+        - "D-dagger D = diag(1, 4), not the identity."
+      item_feedback: {"kinds:D": "D has a second diagonal entry 2, so its square is 4, not 1."}
+      misconception: "Checking only U squared."
+      reveal: "H-dagger H = I and S-dagger S = diag(1, |i|^2) = I: both unitary. D-dagger D = diag(1, 4) is not the identity, so D is not unitary."
+  - id: QC2-M5-S4
+    cls: G
+    title: Coordinate conversion versus physical evolution
+    teaching: |
+      Under the column convention (the columns of `U` are the new basis vectors written in the old coordinates):
+
+      * **change of description:** `c_new = U-dagger v_old`. The vector is the same; its coordinates change.
+      * **physical evolution in a fixed basis:** `v' = U v`. The state itself changes.
+
+      For `U = H` both operations use the same matrix because `H-dagger = H`; the questions are still different (for `S = diag(1, i)` the matrices `S-dagger` and `S` differ). Do not use `U` for coordinates when you mean `U-dagger`. **Your task:** `U = H` and `v = (1, 0)`.
+    interaction:
+      kind: form
+      lab: qc2_basis
+      lab_args: {op: convert, v: [[0.7071067811865476, 0], [0, 0.7071067811865476]]}
+      blocks:
+        - name: tasks
+          type: classify
+          prompt: "Which operation answers each task?"
+          items: {t1: "Describe the SAME vector in the Hadamard basis.", t2: "Apply the Hadamard operation to the state in a fixed basis."}
+          categories: {coord: "Basis change: c_new = U-dagger v_old", evo: "Physical evolution: v' = U v"}
+        - name: formula
+          type: choice
+          prompt: "For a basis change with the columns of U as the new basis vectors, the new coordinates are:"
+          options: {adj: "U-dagger v_old", direct: "U v_old", inv2: "U squared v_old"}
+        - name: vals
+          type: numeric
+          fields: {c1: "First coordinate of c_new for v = (1,0)", c2: "Second coordinate of c_new"}
+    gate:
+      kind: composite
+      parts:
+        tasks: {kind: classify, key: {t1: coord, t2: evo}}
+        formula: {kind: choice, key: adj}
+        vals: {kind: numeric, key: {c1: 0.7071067811865476, c2: 0.7071067811865476}, tol: 1.0e-9}
+      hints:
+        - "Changing the basis uses the adjoint."
+        - "c_new = U-dagger v_old; physical evolution uses U v."
+      wrong_feedback: {direct: "U v describes a physical operation on the vector in a fixed basis.", inv2: "There is no reason to apply U twice."}
+      misconception: "Applying H for coordinates."
+      reveal: "Basis change: c_new = H-dagger v = (1/sqrt 2, 1/sqrt 2), reconstruct H c_new = v. Physical evolution in a fixed basis: H v = |+>. For H the numbers coincide (H is its own adjoint), but the questions differ; for S = diag(1, i), S-dagger and S differ."
+  - id: QC2-M5-S5
+    cls: F
+    title: Inner products survive a unitary
+    teaching: |
+      For a unitary `U`, `<Uv|Uw> = <v|w>`: lengths and overlaps are preserved, so a change of orthonormal basis (or a unitary evolution) never changes norms or angles. Apply `H` to two vectors in the lab and compare the inner products.
+    interaction:
+      kind: form
+      lab: qc2_basis
+      lab_args: {op: invariance}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "After applying a unitary U to both vectors, their inner product:"
+          options: {same: "is unchanged", scaled: "is multiplied by 2", zero: "becomes 0"}
+          feedback: {same: "Correct: <Uv|Uw> = <v|w>.", scaled: "A unitary preserves lengths and overlaps.", zero: "Overlaps are preserved, not destroyed."}
+      note: "Formative. Nothing here is scored."
+  - id: QC2-M5-S6
+    cls: G
+    title: Basis conversion challenge
+    teaching: |
+      Convert the old-coordinate vector `v = (3, 1)` to the Hadamard basis and verify the reconstruction. Compute `c_new = H-dagger v` using the matrix product as the lab shows it for its own example vector.
+    interaction:
+      kind: form
+      lab: qc2_basis
+      lab_args: {op: convert, v: [[0.7071067811865476, 0], [0, 0.7071067811865476]]}
+      blocks:
+        - name: c
+          type: grid
+          label: "c_new = H-dagger (3, 1), a column"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: rec
+          type: grid
+          label: "Reconstruction H c_new, a column"
+          rows: 2
+          cols: 1
+          complex: false
+    gate:
+      kind: composite
+      parts:
+        c: {kind: numeric, key: {r0c0: 2.8284271247461903, r1c0: 1.4142135623730951}, tol: 1.0e-9}
+        rec: {kind: numeric, key: {r0c0: 3, r1c0: 1}, tol: 1.0e-9}
+      hints:
+        - "Multiply H-dagger by this target, not by the earlier one."
+        - "First coordinate (3 + 1)/sqrt 2, second (3 - 1)/sqrt 2."
+      misconception: "Copying the coefficients from a previous target."
+      reveal: "c_new = H-dagger (3, 1) = (4/sqrt 2, 2/sqrt 2) = (2 sqrt 2, sqrt 2) = (2.828427, 1.414214). Reconstruction H c_new = (3, 1)."
+worked_example:
+  title: H, v = (1, 0)
+  text: "c_new = H-dagger v = (1/sqrt 2, 1/sqrt 2); H c_new = (1, 0)."
+misconceptions:
+  - A basis is always orthonormal.
+  - Coordinates and vector are the same thing.
+  - Basis change and physical evolution are the same operation.

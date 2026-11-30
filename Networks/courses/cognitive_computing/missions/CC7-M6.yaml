@@ -1,0 +1,110 @@
+id: CC7-M6
+type: investigation
+arc: Arc 7 — Every Spike Tells a Story · leaky integrate-and-fire neurons and spike codes
+experience_number: '7.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Timing Is the Message
+short_description: Compare first-spike latency and inter-spike intervals. Calculate temporal features and explain what rate alone loses.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Calculate temporal features and explain what rate alone loses.
+- 'Work through real computations in: Interval Ledger; Rate or Timing?; Paired-Pulse Signature; Jitter Experiment.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC7-M6-S1
+  title: First-Spike Latency
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: timing
+    view: latency
+    intro: Measure time from stimulus onset to first event. Mark stimulus onset and first spike.
+- type: visualization
+  design_id: CC7-M6-S2
+  title: Interval Ledger
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: timing
+    view: isi
+    intro: Compute inter-spike intervals. Select adjacent spikes.
+- type: visualization
+  design_id: CC7-M6-S3
+  title: Rate or Timing?
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: timing
+    view: ratetiming
+    intro: Compare patterns with equal count and different timing. Choose decoder type.
+- type: visualization
+  design_id: CC7-M6-S4
+  title: Paired-Pulse Signature
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: timing
+    view: paired
+    intro: Distinguish pulse gap from spike gap. Adjust two pulse times.
+- type: visualization
+  design_id: CC7-M6-S5
+  title: Jitter Experiment
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: timing
+    view: jitter
+    intro: Add bounded timing jitter to a repeated pattern. Change jitter amplitude.
+- type: visualization
+  design_id: CC7-M6-S6
+  title: Latency Decoder
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: timing
+    view: decoder
+    intro: Classify a synthetic event family by first-spike latency. Set a bounded threshold.
+- type: visualization
+  design_id: CC7-M6-S7
+  title: What Was Lost?
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: timing
+    view: lost
+    intro: Identify information lost by rate-only summary. Collapse a spike train to count then compare.
+- type: visualization
+  design_id: CC7-M6-S8
+  title: Code Claim Audit
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: timing
+    view: claim
+    intro: Explain chosen coding rule and its limitations. Choose evidence-backed conclusion.
+- type: visualization
+  design_id: CC7-M6-B1
+  title: What Does a Spike Cost?
+  component: ccbench_energy_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC7-M6-B1
+    view: cost
+    intro: Compare four versions of one layer in estimated normalized energy units and test which conclusions survive changed assumptions.
+- type: completion
+  title: Timing Read
+  content: '✓ Calculated: Latency (first spike − onset) is 10 for I = 0.9 and 8 for I = 1.0; close pulse pairs give a first interval of 6-7, far pairs 20-22; a latency threshold
+    perfect on calibration cases scores 0.875 on the held-out ones.
+
+
+    ✓ Interpretation: Intervals and latencies carry information a count discards, and a common shift in time leaves intervals unchanged.
+
+
+    ✓ Limitation: A threshold fitted to eight calibration cases can fail elsewhere; nothing here says that real neurons use these codes.
+
+
+    *Next: tuning curves.*'

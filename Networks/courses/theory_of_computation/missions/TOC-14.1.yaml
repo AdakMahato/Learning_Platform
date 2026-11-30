@@ -1,0 +1,116 @@
+id: TOC-14.1
+type: lab
+arc: Arc 14 — Give It a Tape
+experience_number: '14.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: Why Give a Machine a Tape?
+short_description: Retrieve Arc 13's boundary, replay the strongest working PDA, and discover - through real writes, rewrites, and revisits - what a freely-accessible tape adds that a stack never had.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-13.8
+objectives:
+  - Retrieve the exact Arc 13 boundary result and what specifically ran out.
+  - Compare stack access against tape access directly.
+  - Perform real tape writes, rewrites, and both-direction head movement.
+  - Predict whether a revisitable tape could solve what defeated the stack.
+concepts:
+  - Turing Machine
+  - Tape
+stages:
+  - type: visualization
+    title: "Retrieve the Boundary"
+    component: tm_motivation_lab
+    require_completion: true
+    config:
+      mode: retrieve_boundary
+      instance_id: toc141_boundary
+
+  - type: visualization
+    title: "Replay a Representative PDA"
+    component: tm_motivation_lab
+    require_completion: true
+    config:
+      mode: retrieve_pda
+      instance_id: toc141_pda
+
+  - type: visualization
+    title: "Compare Memory Access"
+    component: tm_motivation_lab
+    require_completion: true
+    config:
+      mode: compare_memory_access
+      instance_id: toc141_compare
+
+  - type: visualization
+    title: "Write Something"
+    component: tm_motivation_lab
+    require_completion: true
+    config:
+      mode: write_something
+      instance_id: toc141_write
+
+  - type: visualization
+    title: "Leave and Return"
+    component: tm_motivation_lab
+    require_completion: true
+    config:
+      mode: leave_and_return
+      instance_id: toc141_leavereturn
+
+  - type: visualization
+    title: "Rewrite"
+    component: tm_motivation_lab
+    require_completion: true
+    config:
+      mode: rewrite
+      instance_id: toc141_rewrite
+
+  - type: visualization
+    title: "Move Both Directions"
+    component: tm_motivation_lab
+    require_completion: true
+    config:
+      mode: move_both_directions
+      instance_id: toc141_movedirs
+
+  - type: visualization
+    title: "Working Memory"
+    component: tm_motivation_lab
+    require_completion: true
+    config:
+      mode: working_memory
+      instance_id: toc141_workingmem
+
+  - type: visualization
+    title: "Revisit 0ⁿ1ⁿ2ⁿ"
+    component: tm_motivation_lab
+    require_completion: true
+    config:
+      mode: revisit_pattern
+      instance_id: toc141_revisit
+
+  - type: visualization
+    title: "Formal Bridge"
+    component: tm_motivation_lab
+    require_completion: true
+    config:
+      mode: formal_bridge
+      instance_id: toc141_bridge
+
+  - type: completion
+    title: "Why Give a Machine a Tape? — Complete"
+    content: >
+      ✓ Retrieved the exact Arc 13 boundary result
+
+
+      ✓ Compared stack access against tape access directly
+
+
+      ✓ Performed real writes, rewrites, and both-direction head movement
+
+
+      ✓ Formed a real prediction about revisitable memory
+
+      Next: name every formal piece of the machine that makes this possible.

@@ -1,0 +1,125 @@
+id: TOC-13.2
+type: lab
+arc: Arc 13 — When a Stack Isn't Enough
+experience_number: '13.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Two Debts, One Stack
+short_description: Put 0ⁿ1ⁿ2ⁿ under real memory pressure - build two genuinely different strategies, watch each one collide on retrieval, and learn why nondeterminism cannot manufacture extra memory.
+difficulty: intermediate
+estimated_time: 45
+prerequisites:
+  - TOC-13.1
+objectives:
+  - Construct and test a strategy that tries to serve two obligations from one shared stack.
+  - Diagnose a retrieval collision as a structural failure, not a coding mistake.
+  - Repair a failing strategy and observe the repair fail for a related reason.
+  - Explain why nondeterministic branching does not create additional stack memory.
+  - Distinguish repeated engineering failure (evidence) from a universal proof.
+concepts:
+  - Memory Pressure
+  - Simultaneous Obligations
+stages:
+  - type: visualization
+    title: "One Obligation, Cleanly Served"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: one_obligation
+      instance_id: toc132_oneobligation
+
+  - type: visualization
+    title: "Two Reusable Obligations"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: two_reusable_obligations
+      instance_id: toc132_tworeusable
+
+  - type: visualization
+    title: "Try a Shared Encoding"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: shared_encoding
+      instance_id: toc132_sharedencoding
+
+  - type: visualization
+    title: "The Retrieval Collision"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: retrieval_collision
+      instance_id: toc132_collision
+
+  - type: visualization
+    title: "Repair the Strategy"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: strategy_repair
+      instance_id: toc132_repair
+
+  - type: visualization
+    title: "The Nondeterminism Temptation"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: nondeterminism_temptation
+      instance_id: toc132_ndtemptation
+
+  - type: visualization
+    title: "Branches Don't Add Memory"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: branches_no_extra_memory
+      instance_id: toc132_branchesmemory
+
+  - type: visualization
+    title: "Search for a Counterstrategy"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: counterstrategy_search
+      instance_id: toc132_counterstrategy
+
+  - type: visualization
+    title: "Evidence vs. Proof Checkpoint"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: evidence_vs_proof_checkpoint
+      instance_id: toc132_checkpoint
+
+  - type: visualization
+    title: "Why We Need a Proof Tool"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: why_proof_tool
+      instance_id: toc132_whyprooftool
+
+  - type: visualization
+    title: "Bridge to the Pumping Lemma"
+    component: memory_pressure_lab
+    require_completion: true
+    config:
+      mode: bridge_to_pumping
+      instance_id: toc132_bridge
+
+  - type: completion
+    title: "Two Debts, One Stack — Complete"
+    content: >
+      ✓ Built and broke two genuinely different single-stack strategies for 0ⁿ1ⁿ2ⁿ
+
+
+      ✓ Diagnosed each failure as a structural retrieval collision
+
+
+      ✓ Confirmed nondeterministic branching does not create additional memory
+
+
+      ✓ Labeled repeated failure as evidence, not proof
+
+      Next: two more strategies, and the formal motivation for a real proof technique.

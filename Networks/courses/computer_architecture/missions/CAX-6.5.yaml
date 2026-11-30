@@ -1,0 +1,193 @@
+id: CAX-6.5
+type: investigation
+arc: Arc 6 — Keep the Pipeline Moving
+experience_number: '6.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 7
+title: Forward the Result Instead of Waiting
+short_description: The ALU already has the answer one cycle before write-back - forward it directly instead of stalling. The forwarding MUX, its control logic, the one case forwarding cannot fully fix (load-use), and a real numerical stall calculation.
+difficulty: advanced
+estimated_time: 65
+prerequisites:
+  - CAX-6.4
+objectives:
+  - Explain forwarding as a direct data path from a producer's already-computed result to a consumer's ALU input, bypassing the register file.
+  - Connect forwarding explicitly to the MUX built in Arc 2/3, and state its control logic as a small decision table.
+  - Explain why a load-use hazard still requires a stall even with forwarding fully enabled.
+  - Distinguish a stall (the control decision) from a bubble (the resulting empty pipeline slot) precisely.
+  - Compute total cycles and CPI for a program with a given number of stalls, from first principles.
+concepts:
+  - Forwarding
+  - Bypassing
+  - Forwarding MUX
+  - Load-Use Hazard
+  - Stall
+  - Bubble
+stages:
+  - type: text
+    title: "The ALU Already Has the Answer"
+    content: >
+      Look again at the RAW case from the last investigation: I1's ALU computes R1's new value at the END of I1's own
+      EX stage. I2 doesn't need that value until several cycles later, at the point I2's own stall forced it to wait
+      for write-back. Why should I2 wait that long, when the value already existed one cycle after I1 needed it too?
+
+  - type: visualization
+    title: "Toggle forwarding and watch the schedule change, live"
+    component: forwarding_lab
+    require_completion: true
+    config:
+      instance_id: cax6_5_toggle
+      mode: forwarding_toggle
+      i1: "ADD R1, R2, R3"
+      i2: "SUB R4, R1, R5"
+
+  - type: concept
+    title: "Forwarding and Bypassing, Named"
+    content: >
+      **Forwarding** (also called **bypassing**) is a direct data path that carries an already-computed result
+      straight from one pipeline register to a later instruction's ALU input, skipping the normal register-file
+      read-after-write path entirely. It removes the STALL, not the dependency - I2 still needs I1's value; it just no
+      longer has to wait for that value to complete its slow trip through MEM and WB first.
+
+  - type: choice
+    question: "Does forwarding remove the dependency between I1 and I2, or just the stall it used to cause?"
+    options:
+      - It removes the dependency itself - I2 no longer depends on I1 at all
+      - "It removes only the STALL - I2 still genuinely depends on I1's value, forwarding just supplies it earlier, through a different physical path"
+      - It converts the dependency into a structural hazard instead
+    correct: 1
+    explanation: >
+      The dependency is a fact about the program (I2 genuinely needs I1's result) - no mechanism can remove that.
+      Forwarding only changes HOW QUICKLY that real dependency can be satisfied, from "wait for write-back" to
+      "available the very next cycle."
+
+  - type: visualization
+    title: "Forwarding is a MUX, wired to a real decision"
+    component: forwarding_lab
+    require_completion: true
+    config:
+      instance_id: cax6_5_mux
+      mode: forwarding_mux
+
+  - type: concept
+    title: "Forwarding Control, as a Decision Table"
+    content: >
+      Forwarding control has exactly one job every cycle: for each operand an instruction in EX needs, decide which
+      of three sources should win - EX/MEM's freshly computed value, MEM/WB's slightly older one, or the ordinary
+      register file. This is a small, entirely mechanical comparison - not a complex or mysterious piece of logic.
+    sections:
+      - title: The comparison, stated precisely
+        content: |
+          Compare the current instruction's source register number against:
+            1. EX/MEM's destination register (the instruction one cycle ahead) - if it matches AND that instruction writes a register, forward it.
+            2. Otherwise, MEM/WB's destination register (two cycles ahead) - if it matches AND that instruction writes a register, forward it.
+            3. Otherwise, use the register file as normal - no hazard exists this cycle.
+
+  - type: text
+    title: "Does This Always Work? Try It on a LOAD"
+    content: >
+      LOAD R1, [R2] then, immediately after, ADD R3, R1, R4. Forwarding is fully enabled. Predict: does it remove the
+      stall here the same way it did for two ordinary ALU instructions?
+
+  - type: visualization
+    title: "Run LOAD immediately followed by a dependent instruction"
+    component: forwarding_lab
+    require_completion: true
+    config:
+      instance_id: cax6_5_loaduse
+      mode: load_use
+
+  - type: choice
+    question: "Precisely why can't forwarding fully remove the load-use stall, even though it fully removed the ordinary RAW stall?"
+    options:
+      - Forwarding simply wasn't designed to handle LOAD instructions
+      - "A LOAD's value isn't computed until the END of its own MEM stage - one stage later than an ALU op's EX-stage result - so the very next instruction needs it one full cycle before it exists anywhere forwarding could reach"
+      - LOAD instructions are always slower than ALU instructions in every pipeline
+    correct: 1
+    explanation: >
+      Forwarding can only supply a value that already exists SOMEWHERE. An ALU result exists at the end of EX - one
+      cycle ahead of when a dependent instruction needs it, so EX/MEM forwarding covers it exactly. A LOAD's result
+      doesn't exist until the end of MEM - one stage later - so an immediately-dependent instruction's own EX
+      genuinely runs before that value is ready anywhere, forwarding included.
+
+  - type: text
+    title: "What Actually Freezes During This Stall"
+    content: >
+      It is tempting to say "the whole CPU pauses." That's not accurate. During the load-use stall: the PC and the
+      IF/ID pipeline register are held steady for one cycle (nothing new is fetched, the waiting instruction is
+      re-presented next cycle), and the ID/EX register receives a BUBBLE instead of the real instruction - a slot with
+      every control signal (RegWrite, MemRead, MemWrite, Halt) cleared to zero, that changes no real state as it
+      drains through EX, MEM, and WB. Everything else in the machine keeps moving normally.
+
+  - type: choice
+    question: "During a load-use stall, what happens to the instructions that were ALREADY further ahead in the pipeline (in EX, MEM, or WB)?"
+    options:
+      - They are also frozen, along with everything else
+      - "They continue advancing completely normally - only the PC, IF/ID, and the newly-inserted bubble are affected"
+      - They are flushed and must be re-fetched
+    correct: 1
+    explanation: >
+      A stall is deliberately localized: it holds back the instruction that isn't ready yet (and everything behind
+      it, still waiting to be fetched), while every instruction already further along keeps moving through its own
+      stages exactly as scheduled. Nothing about "the whole CPU" pauses.
+
+  - type: concept
+    title: "Stall and Bubble Are Not the Same Word for the Same Thing"
+    content: |
+      STALL: the control decision to hold the PC and an earlier pipeline register for one cycle, because needed data isn't ready.
+      BUBBLE: the actual empty, all-control-signals-zero pipeline slot that decision creates in the stage ahead, and that then drains harmlessly through the rest of the pipeline.
+      A stall CAUSES a bubble. They describe two different things - a decision, and its physical consequence - not two names for one idea.
+
+  - type: text
+    title: "A Real Numerical Example: The Cost of Stalls Over a Whole Program"
+    content: |
+      Givens: 100 instructions run through this pipeline. 20 of them each cause exactly one load-use stall cycle. Base CPI (no stalls at all) would be 1.
+
+      What is asked: total cycles for the whole program, and the resulting CPI.
+
+      Formula: total cycles = (instructions x base CPI) + (number of stall events x cycles per stall).
+
+      Substitution: total cycles = (100 x 1) + (20 x 1).
+
+      Intermediate calculation: 100 + 20 = 120 total cycles.
+
+      CPI = total cycles / instructions = 120 / 100 = 1.20.
+
+      Interpretation: even though the pipeline never stops making progress, these 20 stalls alone raised the
+      program's real CPI 20% above the ideal baseline of 1 - a direct, measurable cost of the load-use hazard, computed
+      exactly the same way any other stall source would be.
+
+  - type: choice
+    question: "If those same 20 stalls had instead been 2-cycle stalls each (not 1-cycle), what would the new CPI be?"
+    options:
+      - "1.20, the same as before"
+      - "1.40 - total cycles = 100 + (20 x 2) = 140, so CPI = 140 / 100 = 1.40"
+      - "1.60"
+    correct: 1
+    explanation: >
+      Total cycles = 100 (base) + 40 (20 stalls x 2 cycles each) = 140. CPI = 140 / 100 = 1.40. The exact same formula,
+      substituting the new stall cost - this is precisely how a real effective-CPI calculation always proceeds, one
+      real number at a time.
+
+  - type: completion
+    title: "You Built the Shortcut, and Found Its Limit"
+    content: >
+      ✓ Explained forwarding as a direct data path bypassing the register file, removing a stall without removing the
+      underlying dependency
+
+
+      ✓ Connected forwarding explicitly to the MUX from Arc 2/3, and stated its control logic as a real decision table
+
+
+      ✓ Found the one case - load-use - where forwarding cannot fully remove a stall, and explained precisely why
+
+
+      ✓ Distinguished a stall (the decision) from a bubble (its consequence), and stated exactly what does and does
+      not freeze during one
+
+
+      ✓ Computed total cycles and CPI for a real stall-count scenario, and re-derived it for a different penalty
+
+
+      Forwarding recovers most of the cost of dependencies. Continuing this investigation, a completely different kind
+      of conflict: **What Happens When the Next Instruction Is Wrong?**.

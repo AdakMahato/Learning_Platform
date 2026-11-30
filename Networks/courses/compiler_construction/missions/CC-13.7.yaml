@@ -1,0 +1,116 @@
+id: CC-13.7
+type: lab
+arc: Arc 13 — Finding What the Program Needs
+experience_number: '13.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "Analysis Becomes Optimization"
+short_description: "Using analysis facts for compiler decisions: global constant propagation from reaching definitions, dead-store removal from liveness, observable effects, stale protection and Arc 12's judgement - with no parallel optimizer."
+difficulty: advanced
+estimated_time: 100
+objectives:
+  - "See what a decision needs to know and where Arc 12's local window ends."
+  - "Check the preconditions of a decision against real analysis facts, including observable effects and stale results."
+  - "Make an analysis-guided decision, execute both versions and verify and measure it."
+concepts:
+  - Analysis-Guided Optimization
+  - Dead Value
+  - Analysis Validation
+  - Stale Analysis
+  - Analysis Fingerprint
+  - Conservative Analysis
+stages:
+  - type: visualization
+    title: "Optimization Needs Information"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: optimization_needs_information
+
+  - type: visualization
+    title: "Revisit Arc 12's Local Limit"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: arc12_local_limit
+
+  - type: visualization
+    title: "Use Reaching Definitions Globally"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: use_reaching_globally
+
+  - type: visualization
+    title: "Use Liveness Globally"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: use_liveness_globally
+
+  - type: visualization
+    title: "Find a Globally Redundant Value"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: find_redundant_value
+
+  - type: visualization
+    title: "Check Whether the Value Is Live"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: check_if_live
+
+  - type: visualization
+    title: "Inspect Observable Effects"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: inspect_observable_effects
+
+  - type: visualization
+    title: "Propose an Analysis-Guided Rewrite"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: propose_the_rewrite
+
+  - type: visualization
+    title: "Execute Baseline"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: execute_baseline
+
+  - type: visualization
+    title: "Execute Candidate"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: execute_candidate
+
+  - type: visualization
+    title: "Compare Behavior"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: compare_behavior
+
+  - type: visualization
+    title: "Measure the Benefit"
+    component: cc_arc13_m7_analysis_becomes_optimization
+    require_completion: true
+    config:
+      mode: measure_the_benefit
+
+  - type: completion
+    title: "Analysis Becomes Optimization: Complete"
+    content: >
+      ✓ You justified decisions from real analysis facts and refused a stale result.
+
+      ✓ You separated a dead value from a removable store.
+
+      ✓ You made a decision, executed both versions, compared behavior and measured the benefit.
+
+      Next: Can we trust someone else's analysis result?

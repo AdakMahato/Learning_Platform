@@ -1,0 +1,125 @@
+id: ML-097
+
+type: workshop
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Predict the Future"
+
+short_description: "A new dataset. No checklist this time. Build the whole thing, then decide if you trust it."
+
+difficulty: intermediate
+
+estimated_time: 45
+
+prerequisites: []
+
+objectives:
+  - "Independently construct a complete regression workflow on an unfamiliar dataset."
+  - "Justify a final recommendation based on the full body of evidence, not a single metric."
+
+concepts:
+  - "Regression workflow"
+  - "Baseline"
+  - "R²"
+
+stages:
+  - type: text
+    title: "A New Team, A New Question"
+    content: >
+      A city utility team asks: **"Can we predict daily electricity use from the average daily
+      temperature?"** They hand you a season's worth of readings. No scaffolding this time - you
+      drive the whole process.
+
+  - type: question
+    question: "PROBLEM DEFINITION and TARGET: state the problem in your own words, and name the target variable."
+    feedback: "The target is electricity_use (in kWh) - a numerical quantity, making this a regression problem: predict electricity_use from temperature."
+
+  - type: question
+    question: "FEATURES: what feature(s) do you have available, and are there any you'd want but don't have?"
+    feedback: "temperature is the given feature. You might reasonably wish for others - day of week, whether it's a holiday, humidity - but you work with what's actually available: temperature alone."
+
+  - type: question
+    question: "DATA INSPECTION: before fitting anything, what would you look at first, and why?"
+    feedback: "A scatter plot of temperature vs. electricity_use (the ML-067 habit) - to see whether the relationship looks linear, curved, weak, or absent before committing to any model."
+
+  - type: question
+    question: "PREPROCESSING and TRAIN/TEST SPLIT: what preprocessing (if any) does this simple dataset need, and when should you split?"
+    feedback: "With just one clean numerical feature, little preprocessing may be needed beyond checking for missing/invalid values (Arc 3). Splitting must happen before any fitting - never after, to avoid leakage."
+
+  - type: visualization
+    title: "SIMPLE BASELINE and REGRESSION MODEL"
+    component: ml_regression_fit_lab
+    require_completion: true
+    config:
+      instance_id: ml097_fit
+      section: fit_predict
+      x: [5, 10, 15, 20, 22, 25, 28, 30, 33, 35]
+      y: [42, 35, 30, 28, 29, 33, 38, 44, 50, 58]
+      x_label: "temperature (°C)"
+      y_label: "electricity_use (kWh)"
+
+  - type: visualization
+    title: "PREDICTIONS, MAE/MSE/RMSE"
+    component: ml_regression_eval_lab
+    require_completion: true
+    config:
+      instance_id: ml097_eval
+      train_x: [5, 10, 15, 20, 22, 25, 28, 33]
+      train_y: [42, 35, 30, 28, 29, 33, 38, 50]
+      test_x: [30, 35]
+      test_y: [44, 58]
+      x_label: "temperature (°C)"
+      y_label: "electricity_use (kWh)"
+
+  - type: visualization
+    title: "COMPARE WITH A BASELINE"
+    component: ml_baseline_challenge
+    require_completion: true
+    config:
+      instance_id: ml097_baseline
+      actual: [42, 35, 30, 28, 29, 33, 38, 44, 50, 58]
+      model_predicted: [40, 34, 30, 29, 30, 33, 37, 42, 49, 56]
+
+  - type: question
+    question: "R² and RESIDUAL ANALYSIS: based on the metrics you just computed, would you expect R² to be closer to 0 or closer to 1? What would you check in a residual plot for this data, given that electricity use often rises at BOTH very low and very high temperatures?"
+    feedback: >
+      If the model's error is much smaller than the baseline's (which it should be, given the
+      metrics above), R² should be well above 0, likely closer to 1. Given that heating AND
+      cooling both drive electricity use up, a straight line risks missing curvature at the
+      extremes - exactly the ML-088 pattern - so checking the residual plot specifically at the
+      lowest and highest temperatures would be a smart, targeted next step.
+
+  - type: question
+    question: "MODEL REVIEW: pulling everything together, what's this model's biggest strength, and its biggest limitation?"
+    feedback: >
+      Strong answers cite a specific number as the strength (e.g. a clear MAE/RMSE improvement
+      over baseline) and a specific, reasoned limitation (e.g. a small dataset, a single feature,
+      or the possibility of curvature at temperature extremes that a straight line can't capture).
+
+  - type: question
+    question: "FINAL RECOMMENDATION: do you trust this model enough to recommend using it? Justify your answer using the actual evidence, not just whichever metric looks best."
+    feedback: >
+      There's no single required answer here. A strong recommendation weighs MULTIPLE pieces of
+      evidence together (baseline comparison, train/test gap, R², residual shape) rather than
+      citing one flattering number in isolation, and is honest about the model's real
+      limitations rather than overselling it.
+
+  - type: completion
+    title: "YOU CAN NOW BUILD A COMPLETE REGRESSION WORKFLOW INDEPENDENTLY"
+    content: >
+      ✓ Defined a regression problem and its target from scratch
+
+      ✓ Built, evaluated, and reviewed a real model on an unfamiliar dataset
+
+      ✓ Made a final recommendation grounded in the full body of evidence
+
+
+      **You understand how a model learns a numerical relationship - and how to judge whether to
+      trust it.**
+
+
+      Arc 4 complete: scatter plots, lines, residuals, least squares, cost functions, gradient
+      descent, real fitted models, MAE/MSE/RMSE, R², baselines, residual diagnostics, multiple
+      features, and polynomial complexity - all in service of one honest question: *does this
+      model actually work?*

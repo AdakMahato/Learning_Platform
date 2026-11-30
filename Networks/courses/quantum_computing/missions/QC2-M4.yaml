@@ -1,0 +1,60 @@
+id: QC2-M4
+type: puzzle
+arc: Arc 2 — The Hilbert-Space Observatory
+experience_number: '2.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: 'Dirac Notation: Kets, Bras and Brackets'
+short_description: Quantum texts write everything in bra-ket notation. This mission translates between that notation and the
+  column, row and matrix calculations you already know.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Translate kets, bras, inner products and outer products into explicit vectors and matrices, and read short bra-ket expressions
+  by type.
+stages:
+- type: visualization
+  design_id: M4-S1
+  title: 'S1: Ket notation'
+  component: qc_stage
+  config:
+    stage_id: QC2-M4-S1
+- type: visualization
+  design_id: M4-S2
+  title: 'S2: Bra notation'
+  component: qc_stage
+  config:
+    stage_id: QC2-M4-S2
+  require_completion: true
+- type: visualization
+  design_id: M4-S3
+  title: 'S3: The bracket as an inner product'
+  component: qc_stage
+  config:
+    stage_id: QC2-M4-S3
+  require_completion: true
+- type: visualization
+  design_id: M4-S4
+  title: 'S4: The outer product'
+  component: qc_stage
+  config:
+    stage_id: QC2-M4-S4
+  require_completion: true
+- type: visualization
+  design_id: M4-S5
+  title: 'S5: Reading bra-ket expressions'
+  component: qc_stage
+  config:
+    stage_id: QC2-M4-S5
+  require_completion: true
+- type: visualization
+  design_id: M4-S6
+  title: 'S6: Translation challenge'
+  component: qc_stage
+  config:
+    stage_id: QC2-M4-S6
+  require_completion: true
+- type: completion
+  title: QC2-M4 complete
+  content: You passed the 5 assessed gate(s) of this mission. Translate kets, bras, inner products and outer products into
+    explicit vectors and matrices, and read short bra-ket expressions by type.

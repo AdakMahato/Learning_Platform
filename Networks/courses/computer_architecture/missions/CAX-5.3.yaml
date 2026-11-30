@@ -1,0 +1,77 @@
+id: CAX-5.3
+type: lab
+arc: Arc 5 — Upgrade the Brain
+experience_number: '5.3'
+experience_index_in_arc: 2
+experience_count_in_arc: 9
+title: Last In, First Out
+short_description: Push a few values on, predict which one comes back off - discover the LIFO ordering rule with no SP, no memory, no machine framing yet.
+difficulty: intermediate
+estimated_time: 25
+prerequisites:
+  - CAX-5.1
+objectives:
+  - Discover the Last-In-First-Out ordering rule through direct manipulation, before it is named as a mechanism.
+  - State the one restriction (access only the most-recently-added end) that produces LIFO ordering.
+concepts:
+  - Stack
+  - LIFO
+stages:
+  - type: text
+    title: A Structure With Only One Way In and One Way Out
+    content: >
+      Forget registers and memory addresses for a moment. Below is a simple structure that only lets you do two
+      things: add a value, or remove one. Push a few values on, predict which one comes off next, then check.
+
+  - type: visualization
+    title: Push, predict, then pop
+    component: stack_lab
+    require_completion: true
+    config:
+      instance_id: cax5_3_lifo
+
+  - type: choice
+    question: "You pushed 10, then 20, then 30. If you pop once, what comes off?"
+    options:
+      - "10 - it was pushed first"
+      - "30 - it was pushed most recently"
+      - It's unpredictable
+    correct: 1
+    explanation: >
+      Whichever value was added MOST RECENTLY always comes off first - the order values were originally pushed in
+      doesn't matter once more values have been pushed on top.
+
+  - type: concept
+    title: "Last-In-First-Out (LIFO), Named"
+    content: >
+      A **stack** is a structure where every addition and removal happens at the SAME end - never in the middle,
+      never at the far end. That one restriction is the entire cause of LIFO ordering: the last thing you added is
+      always sitting on top, so it's always the first thing you can remove.
+    sections:
+      - title: Why a machine would want this at all
+        content: >
+          This ordering turns out to be exactly the mechanism a machine needs to remember "come back here" addresses
+          when a piece of code gets called from several different places - a problem this course hasn't solved yet,
+          and the reason this experience exists before that problem is even stated.
+
+  - type: choice
+    question: "Could you build a structure that adds at one end but removes from the OTHER end, and still call it a stack?"
+    options:
+      - "Yes - as long as it stores values, it's a stack"
+      - "No - a stack is specifically defined by adding and removing at the SAME end; a different-end structure is a different, separate idea (a queue)"
+    correct: 1
+    explanation: >
+      Adding at one end and removing from the other produces First-In-First-Out order instead - a genuinely different
+      structure (a queue), not a variant of a stack. The same-end restriction is what defines a stack specifically.
+
+  - type: completion
+    title: You Discovered LIFO
+    content: >
+      ✓ Pushed and popped values directly and correctly predicted the removal order
+
+
+      ✓ Identified the single restriction (same-end access) that produces Last-In-First-Out ordering
+
+
+      LIFO ordering is intuitive once you've done it by hand. Continuing this investigation: **A Real Stack: SP,
+      PUSH, POP, and What Happens When It Breaks**.

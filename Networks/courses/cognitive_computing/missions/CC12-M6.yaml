@@ -1,0 +1,98 @@
+id: CC12-M6
+type: investigation
+arc: Arc 12 — Learn a Concept, Explain a Decision · Concept learning, version spaces, counterexamples, explanation-based learning, and operational rules
+experience_number: '12.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Compile the Explanation into a Rule
+short_description: A proof is specific to one incident. Keep only the facts the proof actually used and turn them into a rule that covers every incident those facts describe.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- Operational/derived classification, the rule from E1, its coverage, a comparison with the inductive hypothesis, a soundness check, the rule base from three proofs, the missing rule and the rule-base ledger.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC12-M6-S1
+  title: Operational or Derived?
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M6-S1
+    view: operational
+    intro: Classify predicates by whether they can be observed.
+- type: visualization
+  design_id: CC12-M6-S2
+  title: The Rule from E1
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M6-S2
+    view: rule_e1
+    intro: Compile the proof leaves into a rule.
+- type: visualization
+  design_id: CC12-M6-S3
+  title: What Does the Rule Cover?
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M6-S3
+    view: rule_coverage
+    intro: Count the instances rule A covers.
+- type: visualization
+  design_id: CC12-M6-S4
+  title: Generalise Only What Is Justified
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M6-S4
+    view: justified
+    intro: Compare explanation-based and inductive generalisation.
+- type: visualization
+  design_id: CC12-M6-S5
+  title: Is the Rule Sound?
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M6-S5
+    view: soundness
+    intro: Check that every covered instance is a theory positive.
+- type: visualization
+  design_id: CC12-M6-S6
+  title: Three Proofs, Three Rules
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M6-S6
+    view: rule_base3
+    intro: Compile rules B and C and measure the union.
+- type: visualization
+  design_id: CC12-M6-S7
+  title: The Positive Nobody Covers
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M6-S7
+    view: missing_rule
+    intro: Find the uncovered positive and the rule that would cover it.
+- type: visualization
+  design_id: CC12-M6-S8
+  title: The Rule-Base Ledger
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M6-S8
+    view: ledger
+    intro: Assemble four rules and verify the ledger.
+- type: completion
+  title: Rules Compiled
+  content: '✓ Calculated: rule A covers 4 instances (all theory positives); rules A, B, C together cover 8 of 9 positives with no false positives; one positive remains (high, normal, light, dirty, down), provable only by a fourth rule.
+
+
+    ✓ Interpretation: generalise only what the explanation used.
+
+
+    ✓ Limitation: each rule comes from one proof.
+
+
+    *Next: test where the rule breaks.*'

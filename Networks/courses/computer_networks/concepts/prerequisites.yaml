@@ -1,0 +1,149 @@
+# Concept prerequisite metadata.
+#
+# This file makes the knowledge-dependency graph between major concepts
+# explicit, for future content planning and validation. It is NOT consumed
+# by the Mission Engine, Mission Loader, or any other runtime code, and
+# nothing currently enforces these dependencies automatically - a student
+# is not blocked from anything based on this file. Its only job is to be a
+# single source of truth a course author (or a future automated check) can
+# consult to answer: "has everything this concept assumes actually been
+# taught yet, and where?"
+#
+# Each entry:
+#   id:             a short, stable concept identifier
+#   introduced_in:  mission_id + stage title where this concept is first
+#                   formally taught (omitted for concepts not yet covered
+#                   by any mission - e.g. arp, dns, tcp below)
+#   prerequisites:  concept ids that should already be understood before
+#                   this one is introduced
+
+concepts:
+  - id: network
+    introduced_in:
+      mission: meet_the_network
+      stage: "What Is a Network?"
+    prerequisites: []
+
+  - id: host
+    introduced_in:
+      mission: meet_the_network
+      stage: "Hosts and Endpoints"
+    prerequisites:
+      - network
+
+  - id: server
+    introduced_in:
+      mission: meet_the_network
+      stage: "Hosts and Endpoints"
+    prerequisites:
+      - host
+
+  - id: switch
+    introduced_in:
+      mission: meet_the_network
+      stage: "The Switch: Directing Local Traffic"
+    prerequisites:
+      - network
+      - host
+
+  - id: hub
+    introduced_in:
+      mission: meet_the_network
+      stage: "The Hub: History's Simplest Connector"
+    prerequisites:
+      - network
+
+  - id: bridge
+    introduced_in:
+      mission: meet_the_network
+      stage: "The Hub: History's Simplest Connector"
+    prerequisites:
+      - hub
+
+  - id: mac_address
+    introduced_in:
+      mission: meet_the_network
+      stage: "MAC Addresses"
+    prerequisites:
+      - network
+      - host
+      - switch
+
+  - id: ethernet_frame
+    introduced_in:
+      mission: meet_the_network
+      stage: "The Ethernet Frame"
+    prerequisites:
+      - mac_address
+
+  - id: router
+    introduced_in:
+      mission: meet_the_network
+      stage: "What Does a Router Do?"
+    prerequisites:
+      - network
+      - switch
+      - ip_address
+
+  - id: ip_address
+    introduced_in:
+      mission: meet_the_network
+      stage: "IP Addresses"
+    prerequisites:
+      - network
+      - mac_address
+
+  - id: default_gateway
+    introduced_in:
+      mission: meet_the_network
+      stage: "Gateways and Network Roles"
+    prerequisites:
+      - ip_address
+      - router
+
+  - id: access_point
+    introduced_in:
+      mission: meet_the_network
+      stage: "Wireless Networking and Access Points"
+    prerequisites:
+      - network
+      - switch
+
+  - id: packet
+    introduced_in:
+      mission: meet_the_network
+      stage: "What is actually being sent?"
+    prerequisites:
+      - mac_address
+      - ethernet_frame
+      - ip_address
+
+  # --- Concepts not yet covered by any mission - stubs for future planning ---
+
+  - id: arp
+    introduced_in: null
+    prerequisites:
+      - network
+      - host
+      - mac_address
+      - ip_address
+      - ethernet_frame
+
+  - id: dns
+    introduced_in: null
+    prerequisites:
+      - network
+      - host
+      - ip_address
+
+  - id: port
+    introduced_in: null
+    prerequisites:
+      - ip_address
+
+  - id: tcp
+    introduced_in: null
+    prerequisites:
+      - ip_address
+      - packet
+      - port

@@ -1,0 +1,61 @@
+id: QC0-M7
+type: investigation
+arc: 'Arc 0 — The Quantum Briefing: Beyond the Bit'
+experience_number: '0.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: 'Quantum Advantage: Claim, Evidence or Hype?'
+short_description: 'The logistics claim from the first mission is back on the desk. The team now has the vocabulary to audit
+  it: which kind of claim is it, against what baseline, on which metric, at what quality, and can anyone reproduce it?'
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Audit a claim using workload definition, classical baseline, scaling, quality and error, end-to-end cost, reproducibility
+  and practical value.
+stages:
+- type: visualization
+  design_id: M7-S1
+  title: 'S1: Define the claim'
+  component: qc_stage
+  config:
+    stage_id: QC0-M7-S1
+  require_completion: true
+- type: visualization
+  design_id: M7-S2
+  title: 'S2: Workload and baseline'
+  component: qc_stage
+  config:
+    stage_id: QC0-M7-S2
+  require_completion: true
+- type: visualization
+  design_id: M7-S3
+  title: 'S3: Scaling and metric'
+  component: qc_stage
+  config:
+    stage_id: QC0-M7-S3
+  require_completion: true
+- type: visualization
+  design_id: M7-S4
+  title: 'S4: Noise, shots and success probability'
+  component: qc_stage
+  config:
+    stage_id: QC0-M7-S4
+  require_completion: true
+- type: visualization
+  design_id: M7-S5
+  title: 'S5: Reproducibility and system cost'
+  component: qc_stage
+  config:
+    stage_id: QC0-M7-S5
+  require_completion: true
+- type: visualization
+  design_id: M7-S6
+  title: 'S6: Final claim review'
+  component: qc_stage
+  config:
+    stage_id: QC0-M7-S6
+  require_completion: true
+- type: completion
+  title: QC0-M7 complete
+  content: You passed the 6 assessed gate(s) of this mission. Audit a claim using workload definition, classical baseline,
+    scaling, quality and error, end-to-end cost, reproducibility and practical value.

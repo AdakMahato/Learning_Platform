@@ -1,0 +1,179 @@
+id: MLX-1.2
+type: puzzle
+arc: Arc 1 — A Machine That Learns
+experience_number: '1.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 5
+title: The Memorization Trap
+short_description: A model that gets every training example perfectly right can still be the worst model
+  in the room.
+difficulty: intermediate
+estimated_time: 30
+prerequisites: []
+objectives:
+- Observe, by direct manipulation, how test error can rise even as training error keeps falling.
+- Explain overfitting in plain language, without using the phrase 'too intelligent.'
+- Visually distinguish underfitting, good generalization, and overfitting on the same dataset.
+- Recognize the useful middle ground between a too-simple and a too-complex model.
+- Choose the strongest model based on generalization, not the highest training score.
+- Articulate the reasoning behind that choice, not just select an answer.
+concepts:
+- Model Complexity
+- Overfitting
+- Generalization Gap
+- Training Error
+- Test Error
+- Underfitting
+- Generalization
+- Training Performance
+source_activity_ids:
+- ML-011
+- ML-012
+- ML-015
+stages:
+- type: text
+  title: A School's New Model
+  content: 'A school built a model to identify students who may need additional academic support.
+
+
+    **Training accuracy = 100%.** The team celebrates.
+
+
+    Then they try it on this year''s actual new students: **Accuracy = 58%.**
+
+
+    Something went badly wrong. You''re the investigator.
+
+    '
+- type: visualization
+  title: Turn the complexity dial yourself
+  component: ml_complexity_dial
+  require_completion: true
+  config:
+    instance_id: ml011_dial
+    x_max: 10
+    scenario_label: The School's Model — Simple to Complex
+- type: question
+  question: At what point did the model stop capturing the general pattern and start fitting peculiarities
+    of the training examples? What did you notice happen to the two lines?
+  feedback: Training error kept falling the whole time - more complexity always fits the training data
+    at least as well. Test error fell for a while, then turned back up. That turn is the moment worth
+    remembering.
+- type: concept
+  title: Overfitting
+  content: 'What you just watched has a name.
+
+    '
+  sections:
+  - title: Overfitting
+    content: '**The model has become too closely adapted to the training data for the amount and quality
+      of evidence available.** Past a certain complexity, it stops learning the general pattern and starts
+      fitting quirks specific to the training examples - quirks that don''t hold up for genuinely new
+      students, which is exactly why the school''s real-world accuracy collapsed to 58% despite a perfect
+      training score.
+
+      '
+  - title: Not "too intelligent"
+    content: 'It''s tempting to say the model got "too smart" - resist that. It didn''t get smarter; it
+      got *less useful*, by focusing on the wrong thing: matching training examples exactly, instead of
+      learning what generalizes.
+
+      '
+- type: text
+  title: You've Met Overfitting
+  content: '✓ Watched training error and test error diverge, live
+
+    ✓ Overfitting, explained correctly - not "too smart," but too closely fit to training data
+
+
+    Continuing this investigation: **Too Simple, Too Complicated**
+
+    '
+- type: text
+  title: One Dataset, Three Candidates
+  content: 'Below is one dataset, with three different candidate models fitted to it. Look closely at
+    each one before deciding what it is.
+
+    '
+- type: visualization
+  title: Classify each model
+  component: ml_fit_scatter
+  require_completion: true
+  config:
+    instance_id: ml012_scatter
+- type: concept
+  title: The Three Regimes, Named
+  content: 'You just identified all three by eye - here''s the vocabulary attached to what you saw.
+
+    '
+  sections:
+  - title: Underfitting
+    content: Too simple to capture the real pattern - it misses the trend even on the data it was fit
+      to.
+  - title: Good generalization
+    content: Captures the real trend without chasing every small variation - the kind of fit likely to
+      hold up on new data.
+  - title: Overfitting
+    content: Bends to match every single point exactly, including noise that isn't part of the real pattern.
+- type: text
+  title: You Can Tell the Three Apart, by Eye
+  content: '✓ Underfitting, good fit, and overfitting - visually distinguished on the same data
+
+
+    Continuing this investigation: **Why Did the Error Change?**
+
+    '
+- type: text
+  title: Three Candidates
+  content: |
+    | | Train | Test |
+    |---|---|---|
+    | **Model A** | 72% | 71% |
+    | **Model B** | 99% | 70% |
+    | **Model C** | 82% | 80% |
+
+    Which of these three would you trust most, if you had to pick one to actually deploy?
+- type: choice
+  question: Which model would you trust most?
+  options:
+  - Model A — 72% / 71%
+  - Model B — 99% / 70%
+  - Model C — 82% / 80%
+  correct: 2
+  explanation: 'Model C performs best on unseen data (80%, the highest test score of the three) and has
+    a small train/test gap (82% → 80%) - both signs of healthy generalization. Model B''s 99% training
+    score looks the most impressive, but its test score (70%) is actually the lowest of the three, and
+    the huge gap (99% → 70%) is a red flag, not a strength.
+
+    '
+- type: question
+  question: 'Explain your reasoning: why isn''t Model B''s 99% training score enough to make it the best
+    choice?'
+  feedback: 'A training score only tells you how well a model fits data it already saw. Model B''s massive
+    train/test gap (29 points) is exactly the pattern you''ve now seen twice before, in The Memorization
+    Trap and Why Did the Error Change? - strong evidence it memorized rather than generalized.
+
+    '
+- type: concept
+  title: The Misconception This Activity Targets
+  content: '**"Highest training score = best model."**
+
+    '
+  sections:
+  - title: Why this is false
+    content: 'Training score measures fit to known data. What actually matters for a model you''ll use
+      on new, real cases is performance on data it hasn''t seen - and a model with a smaller, healthier
+      gap between training and test performance is generally the safer bet, even with a lower training
+      score.
+
+      '
+- type: completion
+  title: You Chose Correctly - and Explained Why
+  content: '✓ Chose the model with the best generalization, not the flashiest training score
+
+    ✓ Explained the reasoning, not just the answer
+
+
+    Continuing this investigation: **The Complexity Dial**
+
+    '

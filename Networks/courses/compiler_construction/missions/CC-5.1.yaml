@@ -1,0 +1,109 @@
+id: CC-5.1
+type: investigation
+arc: Arc 5 — The Parser at Work
+experience_number: '5.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The Waiting Machine
+short_description: We have an LL(1) table. But a table cannot consume tokens by itself - something must execute its decisions. Meet the Parser Control Room and the formal notion of a parser configuration.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Recognize that a prediction table alone cannot execute anything - a real machine must consume tokens and maintain state.
+  - Read a parser stack as pending syntactic work, independent of the input cursor.
+  - Connect observed transitions to the formal C_i → C_(i+1) configuration notation.
+concepts:
+  - Parser Configuration
+  - Parser Stack
+  - Parser Transition
+stages:
+  - type: visualization
+    title: "The Frozen Table"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: frozen_table
+
+  - type: visualization
+    title: "Meet the Parser Operator"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: meet_operator
+
+  - type: visualization
+    title: "Where Is the Unfinished Work?"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: unfinished_work
+
+  - type: visualization
+    title: "Find the Lookahead"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: find_lookahead
+
+  - type: visualization
+    title: "Build a Configuration"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: build_configuration
+
+  - type: visualization
+    title: "Freeze the Machine"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: freeze_machine
+
+  - type: visualization
+    title: "Predict the Next Action"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: predict_next_action
+
+  - type: visualization
+    title: "Execute One Move"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: execute_one_move
+
+  - type: visualization
+    title: "Why Didn't the Token Move?"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: why_no_move
+
+  - type: visualization
+    title: "Mini Parser: print(2);"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: mini_parser
+
+  - type: visualization
+    title: "Formalize the Machine"
+    component: cc_arc5_waiting_machine
+    require_completion: true
+    config:
+      mode: formalize_machine
+
+  - type: completion
+    title: "The Waiting Machine: Complete"
+    content: >
+      ✓ Recognized that a prediction table alone cannot execute anything
+
+
+      ✓ Read a parser stack as real pending syntactic work, independent of the input cursor
+
+
+      ✓ Connected observed transitions to the formal C_i → C_(i+1) notation
+
+
+      The machine is ready. Next: read its stack in real depth.

@@ -1,0 +1,198 @@
+id: CAX-12.7
+type: investigation
+arc: Arc 12 — Two CPUs, One Machine
+experience_number: '12.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Will More CPUs Actually Make It Faster?
+short_description: The Arc 9 performance-engineering connection, applied to hardware parallelism. Amdahl's Law, an interactive scaling curve, efficiency, load balance, memory contention, synchronization overhead, and SIMD - all quantified, none assumed.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - CAX-12.6
+objectives:
+  - Predict, then explain, why real scaling curves flatten below the ideal Nx line.
+  - Apply Amdahl's Law to hardware parallelism for two different serial fractions.
+  - Compute parallel efficiency, load imbalance, memory contention, and synchronization-overhead numericals.
+  - Compute an ideal SIMD instruction-count reduction and explain why it isn't a guaranteed real speedup.
+  - Distinguish SIMD from multicore, and name the CPU/GPU and NUMA bridges without depth.
+concepts:
+  - Parallel Speedup
+  - Parallel Efficiency
+  - Scalability
+  - Serial Fraction
+  - Parallel Fraction
+  - Load Balance
+  - Load Imbalance
+  - Memory Contention
+  - Synchronization Bottleneck
+  - SIMD
+  - Data Parallelism
+  - SIMD Width
+  - SIMD vs. Multicore
+  - Accelerator
+  - GPU
+  - NUMA
+stages:
+  - type: visualization
+    title: "1, 2, 4, 8, 16 Cores - Predict the Speedups"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_predict
+      mode: scaling_prediction
+
+  - type: visualization
+    title: "The Idealized Case"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_ideal
+      mode: ideal_parallelism_demo
+
+  - type: visualization
+    title: "Amdahl's Law, Applied to Hardware Parallelism"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_amdahl1
+      mode: amdahl_numerical
+      serial_fraction: 0.10
+      cores: 8
+
+  - type: visualization
+    title: "A Second Amdahl Example"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_amdahl2
+      mode: amdahl_numerical
+      serial_fraction: 0.25
+      cores: 16
+
+  - type: visualization
+    title: "The Scaling Curve"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_curve
+      mode: scaling_curve_interactive
+
+  - type: visualization
+    title: "Parallel Efficiency"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_efficiency
+      mode: efficiency_numerical
+      cores: 8
+      speedup: 5.6
+
+  - type: choice
+    question: "8 cores achieve 5.6x speedup. What is the parallel efficiency?"
+    options:
+      - "56%"
+      - "70%"
+      - "80%"
+    correct: 1
+    explanation: "efficiency = 5.6 / 8 = 0.70 = 70%. Only 70% of the theoretical parallel capacity was realized."
+
+  - type: visualization
+    title: "Load Balance"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_loadbalance
+      mode: load_balance_numerical
+      work: [100, 40, 40, 40]
+
+  - type: visualization
+    title: "Memory Contention"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_memcontention
+      mode: memory_contention_numerical
+      demands:
+        Core 0: 400
+        Core 1: 400
+        Core 2: 400
+        Core 3: 400
+      capacity: 1000
+
+  - type: visualization
+    title: "Synchronization Overhead's Effect on Total Time"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_syncoverhead
+      mode: synchronization_overhead_model
+      ideal_time: 125
+      sync_overhead: 25
+
+  - type: visualization
+    title: "SIMD: One Instruction, Multiple Data"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_simdintro
+      mode: simd_intro
+
+  - type: visualization
+    title: "SIMD vs. Multicore"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_simdvsmulticore
+      mode: simd_vs_multicore_comparison
+
+  - type: visualization
+    title: "SIMD Instruction-Count Reduction"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_simdnum
+      mode: simd_numerical
+      elements: 800
+      simd_width: 8
+
+  - type: choice
+    question: "800 scalar elements, SIMD width = 8. Ideal vector-operation count?"
+    options:
+      - "8"
+      - "100"
+      - "800"
+    correct: 1
+    explanation: "800 / 8 = 100 SIMD operations. This is an idealized instruction-count comparison, not a guarantee of 8x real execution speed."
+
+  - type: visualization
+    title: "CPU vs. GPU / Accelerator"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_gpu
+      mode: cpu_vs_gpu_bridge
+
+  - type: visualization
+    title: "Enrichment: NUMA"
+    component: parallel_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax12_7_numa
+      mode: numa_bridge
+
+  - type: completion
+    title: "No Single Optimization Is Universally Best"
+    content: >
+      ✓ Explained why real scaling curves flatten below the ideal line
+
+      ✓ Applied Amdahl's Law to two hardware-parallelism examples
+
+      ✓ Computed efficiency, load-imbalance, memory-contention, and synchronization-overhead numericals
+
+      ✓ Computed an ideal SIMD instruction-count reduction and explained its limits
+
+      ✓ Distinguished SIMD from multicore, and named the CPU/GPU and NUMA bridges
+
+      The machine is now complicated enough that a single bug can have a dozen plausible causes. Continuing this
+      investigation: **Break the Multicore Machine**.

@@ -1,0 +1,75 @@
+id: CAX-5.8
+type: lab
+arc: Arc 5 — Upgrade the Brain
+experience_number: '5.8'
+experience_index_in_arc: 6
+experience_count_in_arc: 9
+title: Fewer, Denser Instructions vs. More, Simpler Ones
+short_description: Compute R1 <- 4 x R2 using only ADD - count the real instructions it takes, then compare against a hypothetical single MUL instruction, and this ISA's own load-store design.
+difficulty: advanced
+estimated_time: 35
+prerequisites:
+  - CAX-5.7
+objectives:
+  - Count real instructions this ISA needs for a task with no dedicated opcode for it.
+  - State the instruction-density tradeoff honestly, with no value judgment attached.
+concepts:
+  - Instruction Density
+  - ISA Design Tradeoff
+stages:
+  - type: text
+    title: "Three Questions About This Course's Own ISA"
+    content: >
+      This investigation, and the two that follow it, ask three escalating questions about the exact same artifact -
+      the teaching ISA you've been using since Arc 4. First: a concrete, MEASURED tradeoff (this experience). Then: a
+      named DICHOTOMY that tradeoff is one instance of (RISC vs. CISC, next). Finally: a SYSTEMS PRINCIPLE about what
+      an ISA even promises in the first place (ISA as contract, last). Same ISA throughout - the lens just pulls back
+      each time.
+
+  - type: text
+    title: A Task With No Dedicated Instruction
+    content: >
+      This ISA has no MUL instruction. Before checking anything, work out: how many instructions does it actually
+      take to compute R1 <- 4 x R2, using only ADD?
+
+  - type: visualization
+    title: Count the real instructions, then compare designs
+    component: isa_design_lab
+    require_completion: true
+    config:
+      instance_id: cax5_8_density
+      mode: instruction_density
+
+  - type: choice
+    question: "A hypothetical ISA adds a MUL instruction and solves the same task in 1 instruction instead of 2. Is that hypothetical ISA simply better?"
+    options:
+      - "Yes - fewer instructions is always better"
+      - "Not simply - it needs genuinely more complex hardware (a real multiplier) to execute that one instruction; this ISA's 2-instruction solution only needs an adder it already has"
+      - No - more instructions is always better
+    correct: 1
+    explanation: >
+      Density and hardware complexity trade against each other directly: fewer instructions per task, but each one
+      may demand more capable circuitry to execute. Neither direction is a free win.
+
+  - type: concept
+    title: "This Course's Own ISA Already Made a Real Density Choice"
+    content: >
+      LOAD/STORE force every memory access through a register first - an ALU instruction NEVER touches memory
+      directly in this ISA. A denser, hypothetical ISA could let ADD operate on a memory operand in one instruction
+      instead of two. This course's ISA chose the simpler-hardware, more-instructions side of that tradeoff, on
+      purpose, since Arc 4 - now you can name why.
+
+  - type: completion
+    title: You Measured a Real Instruction-Density Tradeoff
+    content: >
+      ✓ Counted the real number of instructions this ISA needs for two different tasks with no dedicated opcode
+      (x4 and x6), confirming the count genuinely depends on the specific task, not a fixed formula
+
+
+      ✓ Stated the density-vs-hardware-complexity tradeoff honestly, without declaring either side "better"
+
+
+      ✓ Recognized this course's own load-store design as a real, already-made density choice
+
+
+      Continuing this investigation: **RISC and CISC: Two Real Tendencies, Not a Winner and a Loser**.

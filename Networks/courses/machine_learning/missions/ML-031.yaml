@@ -1,0 +1,75 @@
+id: ML-031
+
+type: lab
+
+section: "Arc 2 — The Language of Data"
+
+title: "One Dataset, Many Views"
+
+short_description: "The same deliveries dataset. Three completely different questions, three completely different charts."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Choose an appropriate chart type for a given question."
+  - "Explain what a bar chart, histogram, and scatter plot each reveal."
+  - "Distinguish 'variables appear associated' from 'one variable causes the other.'"
+
+concepts:
+  - "Distribution"
+  - "Observation"
+  - "Variable"
+
+stages:
+  - type: text
+    title: "Charts as Tools for Asking Questions"
+    content: >
+      A chart isn't decoration - it's a tool for answering a specific question. Let's ask the
+      DashDrop deliveries dataset three genuinely different questions.
+
+  - type: visualization
+    title: "Explore all three views"
+    component: ml_chart_explorer
+    require_completion: true
+    config:
+      instance_id: ml031_charts
+      category_col: weather
+      numeric_col: delivery_time
+      scatter_x: distance_km
+      scatter_y: delivery_time
+
+  - type: concept
+    title: "Three Views, Three Jobs"
+    content: >
+      Now that you've used all three, here's what each one is actually for.
+    sections:
+      - title: "Bar chart"
+        content: "Answers: how common is each category? Best for categorical variables - here, how often each weather condition occurs."
+      - title: "Histogram"
+        content: "Answers: how is this numeric variable distributed? Groups numeric values into ranges (bins) and counts how many observations fall in each."
+      - title: "Scatter plot"
+        content: "Answers: do these two numeric variables appear associated? Each point is one observation, placed by its two values at once."
+
+  - type: concept
+    title: "Association Is Not Causation"
+    content: >
+      Be precise about what the scatter plot actually showed you.
+    sections:
+      - title: "What we can say"
+        content: "\"The plot lets us investigate whether the variables appear associated.\""
+      - title: "What we can NOT say yet"
+        content: "\"Distance causes delivery time.\" A chart never proves causation on its own - a real relationship, a coincidence, and a shared underlying cause can all produce a similar-looking pattern. Correlation gets its own proper treatment later; for now, just hold the distinction: appearing associated is not the same claim as one thing causing another."
+
+  - type: completion
+    title: "You Choose Charts on Purpose Now"
+    content: >
+      ✓ Bar chart, histogram, and scatter plot, each tied to a specific question
+
+      ✓ "Appears associated" vs. "causes" - kept genuinely separate
+
+
+      Next up: **Your First DataFrame**

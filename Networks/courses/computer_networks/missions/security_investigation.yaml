@@ -1,0 +1,794 @@
+# Milestone list for this investigation's persistent journey tracker.
+_milestones: &milestones
+  - Mystery
+  - Foundations
+  - Identity & Trust
+  - Attacks
+  - Operations
+  - Diagnosis
+  - Complete
+
+id: security_investigation
+
+type: investigation
+
+section: "Security"
+
+title: "🔐 Something Strange Is Happening on the Network"
+
+short_description: "Unexpected gateways, suspicious DNS results, unusual ARP activity, and strange logins - investigate whether these are separate problems or one security incident."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 90
+
+objectives:
+  - "Explain the CIA triad and correctly classify real scenarios against it."
+  - "Distinguish threat, vulnerability, and risk, and calculate a simple risk score."
+  - "Explain authentication vs. authorization, hashing vs. encryption, and how certificates establish trust."
+  - "Explain how ARP spoofing, DNS manipulation, rogue DHCP, MITM, and DoS work conceptually, and how to defend against each."
+  - "Correlate evidence from multiple independent sources to diagnose a realistic security incident."
+
+concepts:
+  - "CIA triad (confidentiality, integrity, availability)"
+  - "Threat vs. vulnerability vs. risk"
+  - "Risk calculation"
+  - "Attack surface"
+  - "Layered defense"
+  - "Authentication vs. authorization"
+  - "Accounting/auditing"
+
+modern_connections:
+  - "Zero trust and microsegmentation"
+  - "SIEM/SOC and endpoint detection and response"
+  - "DNSSEC and encrypted DNS"
+
+stages:
+  # ===========================================================================
+  # OPENING + FOUNDATIONS
+  # ===========================================================================
+  - type: visualization
+    title: "Something strange is happening"
+    component: security_fundamentals
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sec_mystery
+      section: opening_mystery
+
+  - type: visualization
+    title: "What are we protecting?"
+    component: security_fundamentals
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sec_assets
+      section: assets
+
+  - type: visualization
+    title: "The CIA triad"
+    component: security_fundamentals
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sec_cia
+      section: cia_triad
+
+  - type: visualization
+    title: "Classify the scenario"
+    component: security_fundamentals
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sec_cia_scenarios
+      section: cia_scenarios
+
+  - type: visualization
+    title: "Threat vs. vulnerability vs. risk"
+    component: security_fundamentals
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sec_tvr
+      section: threat_vulnerability_risk
+
+  - type: visualization
+    title: "Risk calculation"
+    component: security_fundamentals
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sec_risk_calc
+      section: risk_calculation
+
+  - type: concept
+    title: "Attack Surface"
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 1
+    content: >
+      With risk understood, it's worth being precise about exactly *where* a network is actually
+      exposed to it.
+    sections:
+      - title: "The attack surface"
+        content: >
+          The **attack surface** is the collection of points through which systems can potentially
+          be attacked, misused, or exposed - open ports, web applications, Wi-Fi, user accounts,
+          exposed services, remote access, DNS/DHCP infrastructure, endpoints, and cloud services
+          among them. Every one of these is a place where a threat could potentially meet a
+          vulnerability - reducing unnecessary exposure (turning off unused services, restricting
+          unnecessary access) directly shrinks the attack surface, independent of any specific
+          attack technique.
+      - title: "Layered defense, in brief"
+        content: >
+          A single security control can fail. **Layered security** (covered in depth later in this
+          investigation) is the practice of combining multiple, genuinely independent controls, so
+          that one control's failure doesn't mean the whole system fails.
+
+  # ===========================================================================
+  # IDENTITY & TRUST
+  # ===========================================================================
+  - type: visualization
+    title: "Authentication vs. authorization"
+    component: security_crypto
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sec_auth
+      section: auth_vs_authz
+
+  - type: visualization
+    title: "Accounting / auditing"
+    component: security_crypto
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sec_accounting
+      section: accounting
+
+  - type: visualization
+    title: "Password security"
+    component: security_crypto
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sec_password
+      section: password_security
+
+  - type: visualization
+    title: "Hashing, live"
+    component: security_crypto
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sec_hashing
+      section: hashing_demo
+
+  - type: visualization
+    title: "Salt"
+    component: security_crypto
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sec_salt
+      section: salt
+
+  - type: visualization
+    title: "Encryption vs. hashing"
+    component: security_crypto
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sec_enc_hash
+      section: encryption_vs_hashing
+
+  - type: visualization
+    title: "Symmetric vs. asymmetric encryption"
+    component: security_crypto
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sec_sym_asym
+      section: symmetric_asymmetric
+
+  - type: visualization
+    title: "Digital signatures"
+    component: security_crypto
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sec_signatures
+      section: digital_signatures
+
+  - type: visualization
+    title: "Certificates"
+    component: security_crypto
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sec_certs
+      section: certificates
+
+  - type: visualization
+    title: "Certificate inspector"
+    component: security_crypto
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sec_cert_inspector
+      section: certificate_inspector
+
+  - type: choice
+    question: "A password database is exposed in a breach. Passwords were stored as salted hashes. What does this mean for the attacker?"
+    options:
+      - "They immediately have every user's plaintext password"
+      - "They have digests that don't directly reveal the original passwords, and identical passwords across users won't even produce identical hashes"
+      - "Salting makes no practical difference"
+      - "Hashing and encryption are the same thing, so this is equivalent to encrypted storage"
+    correct: 1
+    explanation: "This is exactly why hashing (and salting specifically) matters for password storage - the exposed data doesn't hand over usable plaintext passwords, and unique salts prevent even identical passwords from producing identical, easily-recognizable hashes."
+
+  # ===========================================================================
+  # ATTACKS (SIMULATED, DEFENSIVE FRAMING)
+  # ===========================================================================
+  - type: visualization
+    title: "ARP spoofing"
+    component: network_attack_sim
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sec_arp_spoof
+      section: arp_spoofing
+
+  - type: visualization
+    title: "ARP spoofing: consequences and defenses"
+    component: network_attack_sim
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sec_arp_defense
+      section: arp_defense
+
+  - type: visualization
+    title: "DNS spoofing / manipulation"
+    component: network_attack_sim
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sec_dns_spoof
+      section: dns_spoofing
+
+  - type: visualization
+    title: "DNS security defenses"
+    component: network_attack_sim
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sec_dns_defense
+      section: dns_defense
+
+  - type: visualization
+    title: "Rogue DHCP"
+    component: network_attack_sim
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sec_rogue_dhcp
+      section: rogue_dhcp
+
+  - type: visualization
+    title: "Rogue DHCP defenses"
+    component: network_attack_sim
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sec_rogue_dhcp_defense
+      section: rogue_dhcp_defense
+
+  - type: visualization
+    title: "Man-in-the-middle"
+    component: network_attack_sim
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sec_mitm
+      section: mitm
+
+  - type: visualization
+    title: "Packet sniffing"
+    component: network_attack_sim
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sec_sniffing
+      section: packet_sniffing
+
+  - type: visualization
+    title: "Denial of service"
+    component: network_attack_sim
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sec_dos
+      section: dos_ddos
+
+  - type: visualization
+    title: "Capacity under attack"
+    component: network_attack_sim
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sec_dos_calc
+      section: dos_calculation
+
+  # ===========================================================================
+  # OPERATIONS
+  # ===========================================================================
+  - type: visualization
+    title: "Reconnaissance"
+    component: security_operations
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sec_recon
+      section: reconnaissance
+
+  - type: visualization
+    title: "Vulnerability vs. exploit"
+    component: security_operations
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sec_vuln_exploit
+      section: vulnerability_vs_exploit
+
+  - type: visualization
+    title: "Patching"
+    component: security_operations
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sec_patching
+      section: patching
+
+  - type: visualization
+    title: "Risk prioritization"
+    component: security_operations
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sec_risk_prio
+      section: risk_prioritization
+
+  - type: visualization
+    title: "Match threats to defenses"
+    component: security_operations
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sec_controls
+      section: security_controls
+
+  - type: visualization
+    title: "Defense in depth"
+    component: security_operations
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sec_depth
+      section: defense_in_depth
+
+  - type: visualization
+    title: "Incident response"
+    component: security_operations
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sec_ir
+      section: incident_response
+
+  - type: concept
+    title: "🔵 Deep Dive: Security Controls Classification"
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      An optional way to organize the controls you've encountered throughout this investigation.
+    sections:
+      - title: "Five categories"
+        content: >
+          **Preventive** (stops an incident before it happens - a firewall, MFA, a patch).
+          **Detective** (notices something happened - an IDS alert, monitoring, a log review).
+          **Corrective** (fixes things after detection). **Deterrent** (discourages an attempt in
+          the first place). **Recovery** (restores normal operation - a backup restore). A single
+          control can sometimes fit more than one category depending on context - these
+          classifications can vary by framework, and the goal is recognizing the underlying
+          function, not memorizing one fixed taxonomy.
+
+  - type: concept
+    title: "Security vs. Privacy"
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      A brief, optional distinction worth knowing.
+    sections:
+      - title: "Related, not identical"
+        content: >
+          **Security** is protection against unauthorized access, alteration, disruption, and
+          similar harms. **Privacy** is the appropriate handling and protection of information
+          about people specifically. They overlap significantly (a security breach often *is* a
+          privacy problem) but aren't identical - a system can be technically secure while still
+          handling personal data inappropriately, and vice versa.
+
+  # ===========================================================================
+  # INCIDENT INVESTIGATION
+  # ===========================================================================
+  - type: visualization
+    title: "Security log investigation"
+    component: security_incident_investigation
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sec_log
+      section: log_investigation
+
+  - type: visualization
+    title: "Evidence timeline"
+    component: security_incident_investigation
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sec_timeline
+      section: evidence_timeline
+
+  - type: visualization
+    title: "Guided incident A: unexpected gateway information"
+    component: security_incident_investigation
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sec_incident_a
+      section: guided_incident_a
+
+  - type: visualization
+    title: "Guided incident B: unusual ARP activity"
+    component: security_incident_investigation
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sec_incident_b
+      section: guided_incident_b
+
+  - type: visualization
+    title: "Guided incident C: suspicious DNS results"
+    component: security_incident_investigation
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sec_incident_c
+      section: guided_incident_c
+
+  - type: visualization
+    title: "Guided incident D: suspicious logins"
+    component: security_incident_investigation
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sec_incident_d
+      section: guided_incident_d
+
+  - type: visualization
+    title: "Guided incident E: availability problem"
+    component: security_incident_investigation
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sec_incident_e
+      section: guided_incident_e
+
+  - type: challenge
+    title: "Something Strange Is Happening"
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      Multiple possible symptoms have been reported. Investigate the ARP table, DHCP status, DNS
+      status, authentication logs, and traffic/performance data - in whatever order you choose -
+      before diagnosing the root cause. Not every symptom is necessarily related.
+    instructions:
+      - "Nothing is pre-labeled - determine for yourself which evidence is actually relevant."
+      - "Submit a diagnosis, the affected CIA properties, and a containment/remediation plan for detailed feedback."
+
+  - type: visualization
+    title: "Independent security investigation"
+    component: security_incident_investigation
+    require_completion: true
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sec_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: CIA Triad and Risk"
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A consolidated reference for this investigation's foundational concepts.
+    sections:
+      - title: "CIA and risk"
+        content: >
+          **Confidentiality** (only authorized access), **Integrity** (no improper changes), and
+          **Availability** (usable when needed) - the CIA triad. **Threat** (capable of harm),
+          **Vulnerability** (an exploitable weakness), and **Risk** (the likelihood and impact of a
+          threat exploiting a vulnerability) are related but distinct. This investigation's risk
+          model (Likelihood x Impact) is a simplified educational tool, not a universal
+          professional framework.
+      - title: "Assets and attack surface"
+        content: >
+          An **asset** is something valuable needing protection. The **attack surface** is every
+          point through which systems can potentially be attacked, misused, or exposed - reducing
+          unnecessary exposure directly shrinks it.
+
+  - type: concept
+    title: "📚 Reference: Identity, Trust, and Attacks"
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Reference material for authentication/trust and the specific attacks covered.
+    sections:
+      - title: "Identity and trust"
+        content: >
+          **Authentication** ("who are you?") is distinct from **authorization** ("what are you
+          allowed to do?"). **Hashing** is a one-way transformation (used for password storage);
+          **encryption** is reversible with the right key. A **certificate** binds a public key to
+          an identity, vouched for by a **Certificate Authority** the browser already trusts.
+      - title: "Attacks and defenses"
+        content: >
+          **ARP spoofing** misleads a victim's ARP cache to redirect local traffic; defended against
+          with Dynamic ARP Inspection and DHCP snooping. **DNS manipulation** returns an incorrect
+          resolution; defended against with DNSSEC and trusted resolvers. **Rogue DHCP** provides
+          malicious configuration; defended against with DHCP snooping and trusted ports. **MITM**
+          is the broader pattern both ARP spoofing and DNS manipulation can enable. **DoS/DDoS**
+          overwhelms capacity to reduce availability - the same congestion mechanism from the
+          performance story, deliberately triggered.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A dedicated correction for beliefs this investigation directly contradicts.
+    sections:
+      - title: "\"Security means having a firewall\""
+        content: "**False.** A firewall is one control among many - the Firewall Investigation and this one together should make clear security is a layered collection of controls, not one device."
+      - title: "\"Encryption solves every security problem\""
+        content: "**False.** Encryption protects confidentiality of payload data - it doesn't address availability, doesn't verify authorization, and doesn't prevent every kind of manipulation."
+      - title: "\"HTTPS means the server is trustworthy\""
+        content: "**Not automatically.** Certificate validation and other context still matter - you saw directly that certificates can be expired, mismatched, or issued by untrusted authorities."
+      - title: "\"Hashing and encryption are the same\""
+        content: "**False.** Hashing is one-way; encryption is designed to be reversed with the correct key."
+      - title: "\"Authentication means authorization\""
+        content: "**False.** Every simulated user in this investigation could authenticate - what each was authorized to do differed by role."
+      - title: "\"Private IP addresses are automatically secure\""
+        content: "**False.** Private addressing (from the NAT Investigation) is about address conservation and routing scope, not security."
+      - title: "\"ARP is inherently secure because it's part of Ethernet\""
+        content: "**False.** You saw directly that ARP has no built-in way to verify who's actually answering."
+      - title: "\"DNS responses are automatically trustworthy\""
+        content: "**Not necessarily.** DNS manipulation is exactly the demonstration of this."
+      - title: "\"DHCP is trusted automatically\""
+        content: "**Not necessarily.** Rogue DHCP directly demonstrated that ordinary client behavior doesn't strongly authenticate the server."
+      - title: "\"If there's no alert, there's no attack\""
+        content: "**False.** Detection depends on what's actually being monitored - absence of an alert isn't proof of absence of an incident."
+      - title: "\"More security rules always mean better security\""
+        content: "**False**, echoing the least-privilege lesson from the Firewall Investigation - overly broad or excessive rules can create complexity and false confidence without proportional benefit."
+      - title: "\"An unusual event automatically means compromise\""
+        content: "**Not necessarily.** You saw this directly in the log investigation section - evidence and context matter before concluding compromise."
+
+  - type: concept
+    title: "🔵 Modern Security / Deep Dive"
+    journey:
+      title: "🔐 Something Strange Is Happening on the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Optional context connecting this investigation's fundamentals to current security practice -
+      none of this is required to understand the core lessons already covered.
+    sections:
+      - title: "Modern identity and access"
+        content: >
+          **MFA (multi-factor authentication)** requiring more than just a password. **Zero trust**
+          - a model that avoids automatically trusting anything based on network location alone,
+          verifying every request regardless of where it originates. **Microsegmentation** -
+          extending network segmentation (from the Firewall Investigation) to very fine-grained
+          boundaries, sometimes down to individual workloads.
+      - title: "Detection and response at scale"
+        content: >
+          **EDR (Endpoint Detection and Response)** - monitoring and response specifically on
+          individual devices. **SIEM (Security Information and Event Management)** - centralizing
+          logs from many sources for correlation, exactly the kind of evidence correlation this
+          investigation's final challenge required, but at much larger scale. **SOC (Security
+          Operations Center)** - the team and process built around monitoring and responding using
+          these tools. **XDR (Extended Detection and Response)** - correlating detection across
+          endpoints, network, and beyond.
+      - title: "Other modern controls"
+        content: >
+          **WAF (Web Application Firewall)** - filtering specifically at the web-application layer.
+          **IDS/IPS** (from the Firewall Investigation) - detecting vs. actively blocking suspicious
+          traffic. **DNSSEC** and **encrypted DNS** - directly addressing the DNS manipulation
+          concept from this investigation. **Secure boot**, **endpoint protection**, and
+          **backup/recovery** - additional layers in a defense-in-depth strategy. **Incident
+          playbooks** - documented, pre-planned procedures for specific incident types, building on
+          the incident-response lifecycle covered earlier.
+
+  - type: completion
+    title: "Security Investigation Complete"
+    content: >
+      ✓ CIA triad
+
+      ✓ Assets, threats, vulnerabilities, and risk
+
+      ✓ Attack surface
+
+      ✓ Authentication and authorization
+
+      ✓ Hashing, encryption, and digital signatures
+
+      ✓ Certificates
+
+      ✓ ARP spoofing, DNS manipulation, and rogue DHCP
+
+      ✓ Man-in-the-middle and denial of service
+
+      ✓ Reconnaissance, patching, and risk prioritization
+
+      ✓ Defense in depth and incident response
+
+      ✓ Correlating evidence to diagnose a real security incident
+
+
+      You now understand how networks can be attacked and how defenders detect, contain, and
+      reduce those risks.
+
+
+      The next challenge is to take the networking knowledge you've built so far and design a
+      network that works correctly, scales, and remains secure.
+    next_action: "Continue to the next learning experience when you're ready."

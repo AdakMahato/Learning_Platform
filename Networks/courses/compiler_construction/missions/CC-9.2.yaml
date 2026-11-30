@@ -1,0 +1,113 @@
+id: CC-9.2
+type: workshop
+arc: Arc 9 — Turning Code into Instructions
+experience_number: '9.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "One Computation, Many Steps"
+short_description: "Lower literals, identifiers, unary and binary operations and whole expressions into ordered instructions, and see where operand order and precedence go."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Lower an expression bottom-up into CONST, READ, UN and BIN instructions."
+  - "Explain why precedence and parentheses disappear into instruction order."
+  - "Diagnose and repair a wrong operand order."
+concepts:
+  - Expression Lowering
+  - Operand Order
+  - Post-Order Emission
+stages:
+  - type: visualization
+    title: "Literal → CONST"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: literal_const
+
+  - type: visualization
+    title: "Identifier → READ"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: identifier_read
+
+  - type: visualization
+    title: "One Binary Operation → BIN"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: one_binary
+
+  - type: visualization
+    title: "2 + 3 * 4: Precedence Is Already in the Tree"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: precedence_lowering
+
+  - type: visualization
+    title: "Parentheses Guide Structure, Not Instructions"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: parentheses
+
+  - type: visualization
+    title: "Predict the Canonical Lowering Order"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: canonical_order
+
+  - type: visualization
+    title: "A Comparison Expression"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: comparison
+
+  - type: visualization
+    title: "Unary ! → UN"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: unary_not
+
+  - type: visualization
+    title: "&& and || as Value-Producing Operations"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: boolean_ops
+
+  - type: visualization
+    title: "Diagnose Incorrect Operand Ordering"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: operand_order_fault
+
+  - type: visualization
+    title: "Repair a Malformed Lowering"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: repair_expression
+
+  - type: visualization
+    title: "Why AST Nodes Do Not Remain as Instructions"
+    component: cc_arc9_m2_expressions
+    require_completion: true
+    config:
+      mode: why_not_ast
+
+  - type: completion
+    title: "One Computation, Many Steps: Complete"
+    content: >
+      ✓ Lower an expression bottom-up into CONST, READ, UN and BIN instructions.
+
+      ✓ Explain why precedence and parentheses disappear into instruction order.
+
+      ✓ Diagnose and repair a wrong operand order.
+
+      Next: the following mission builds on this.

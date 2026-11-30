@@ -1,0 +1,113 @@
+id: CC-8.1
+type: investigation
+arc: Arc 8 — Passing Information Through Code
+experience_number: '8.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "The Missing Context"
+short_description: "The parser gave you a tree - but almost everything a compiler must know is not in it. Discover why semantic facts need an information-flow mechanism."
+difficulty: intermediate
+estimated_time: 50
+objectives:
+  - "Identify which facts a bare syntax tree cannot hold."
+  - "Separate an attribute definition from its instances, and structure from semantic attributes."
+  - "Distinguish information flowing up (child to parent) from information flowing down (parent to child)."
+concepts:
+  - Attribute
+  - Attribute Instance
+  - Information Flow
+stages:
+  - type: visualization
+    title: "The Fact Is Missing"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: fact_is_missing
+
+  - type: visualization
+    title: "What Does x Need?"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: what_does_x_need
+
+  - type: visualization
+    title: "Where Does the Context Come From?"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: where_context_from
+
+  - type: visualization
+    title: "One Fact, Many Places"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: one_fact_many
+
+  - type: visualization
+    title: "Fact or Structure?"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: fact_or_structure
+
+  - type: visualization
+    title: "Attach a Type"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: attach_a_type
+
+  - type: visualization
+    title: "Make the Parent Learn"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: parent_learns
+
+  - type: visualization
+    title: "Make the Child Learn"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: child_learns
+
+  - type: visualization
+    title: "Two Directions"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: two_directions
+
+  - type: visualization
+    title: "Same Tree, More Information"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: same_tree_more
+
+  - type: visualization
+    title: "Transfer Case"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: transfer_case
+
+  - type: visualization
+    title: "Information Flow Checkpoint"
+    component: cc_arc8_m1_missing_context
+    require_completion: true
+    config:
+      mode: flow_checkpoint
+
+  - type: completion
+    title: "The Missing Context: Complete"
+    content: >
+      ✓ Identified what a bare syntax tree cannot hold
+
+      ✓ Separated attribute definitions from instances, and structure from attributes
+
+      ✓ Connected facts upward and context downward
+
+      Next: put facts on the tree in a disciplined way.

@@ -1,0 +1,98 @@
+id: CC16-M4
+type: lab
+arc: Arc 16 — Deep QA and the Cognitive Systems Trial · IBM Watson as a case study, local Deep Question Answering, evidence scoring, confidence estimation, and integrated capstone
+experience_number: '16.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Propose Several Hypotheses
+short_description: Aster should not pick the first thing it finds. Generate typed candidate answers from retrieved passages, merge duplicates, keep track of where each came from and always include the option of saying nothing.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Retrieved passage lists, typed candidates with origins, merged duplicates, a no-answer rule, candidate-recall numbers for k = 1, 2, 3 and a hypothesis-policy card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC16-M4-S1
+  title: Retrieve Passages for D5
+  component: cc16_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC16-M4-S1
+    view: topk
+    intro: Rank passages by cosine and take the top three.
+- type: visualization
+  design_id: CC16-M4-S2
+  title: Typed Spans
+  component: cc16_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC16-M4-S2
+    view: spans
+    intro: Extract YEAR spans from retrieved passages.
+- type: visualization
+  design_id: CC16-M4-S3
+  title: The Candidate Table
+  component: cc16_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC16-M4-S3
+    view: candidate_table
+    intro: Assemble candidates with origins for D1.
+- type: visualization
+  design_id: CC16-M4-S4
+  title: Merge Duplicates
+  component: cc16_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC16-M4-S4
+    view: dedupe
+    intro: Decide when two spans are the same candidate.
+- type: visualization
+  design_id: CC16-M4-S5
+  title: The No-Answer Hypothesis
+  component: cc16_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC16-M4-S5
+    view: no_answer
+    intro: Add the option of saying nothing.
+- type: visualization
+  design_id: CC16-M4-S6
+  title: Candidate Recall for Different k
+  component: cc16_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC16-M4-S6
+    view: recall
+    intro: Compute how often the gold answer is among the candidates.
+- type: visualization
+  design_id: CC16-M4-S7
+  title: What the Type Filter Buys
+  component: cc16_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC16-M4-S7
+    view: type_filter
+    intro: Compare candidate counts with and without the type filter.
+- type: visualization
+  design_id: CC16-M4-S8
+  title: Commit the Hypothesis Policy
+  component: cc16_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC16-M4-S8
+    view: policy_card
+    intro: Fix k, the filter and the no-answer rule.
+- type: completion
+  title: Hypotheses on the Table
+  content: '✓ Calculated: D1''s top three passages are P5, P4, P12; `Mehta` is proposed by P5 and P4 and merged into one candidate with two origins; candidate recall is 4/5 at k = 1 and 5/5 at k = 2 and 3; the type filter reduces D1''s candidates from 5 to 1.
+
+
+    ✓ Interpretation: recall of the candidate set bounds what ranking can achieve - and still includes the wrong `13` for D2.
+
+
+    ✓ Limitation: k = 3 is a choice.
+
+
+    *Next: score the evidence.*'

@@ -1,0 +1,200 @@
+# UCS619 QC2-M3 - Inner-Product Spaces and Finite Hilbert Spaces
+# Source: UCS619_ARC2_DESIGN_REVISED_CONTRACTED.md section 3 (QC2-M3) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.3 and 6.
+# Convention (locked): <u|v> = sum conj(u_i) v_i; conjugate-linear in the first slot, linear in the second.
+mission:
+  id: QC2-M3
+  title: Inner-Product Spaces and Finite Hilbert Spaces
+  entry: >-
+    The inner product of Arc 1 was a formula. Here it becomes an axiomatic structure, and a vector space equipped with it (and complete) is a Hilbert space, the setting of all later measurement.
+  exit: >-
+    State and test the inner-product axioms, compute induced norms, recognise orthonormal sets, and explain why a finite-dimensional complex inner-product space is a Hilbert space.
+stages:
+  - id: QC2-M3-S1
+    cls: G
+    title: The four inner-product requirements
+    teaching: |
+      An inner product on a complex vector space must satisfy:
+
+      1. **conjugate symmetry:** `<u|v> = conj(<v|u>)`,
+      2. **linearity in the second argument:** `<u|alpha v + beta w> = alpha <u|v> + beta <u|w>`,
+      3. **conjugate-linearity in the first argument:** `<alpha u + beta w|v> = conj(alpha) <u|v> + conj(beta) <w|v>`,
+      4. **positive-definiteness:** `<v|v> >= 0`, and `<v|v> = 0` only for `v = 0`.
+
+      Test them with `u = (1, i)`, `v = (i, -1)` and `alpha = 1 + i`. Note that the scalar in the **first** slot comes out *conjugated*.
+    interaction:
+      kind: form
+      lab: qc2_hilbert
+      lab_args: {op: axioms, u: [[1, 0], [0, 2]], v: [[2, 0], [1, 0]], al: [0, 2]}
+      blocks:
+        - name: uv
+          type: complex
+          complexes: {z: "<u|v>"}
+        - name: vu
+          type: complex
+          complexes: {z: "<v|u>"}
+        - name: second
+          type: complex
+          complexes: {z: "<u|alpha v>  (scalar in the second slot)"}
+        - name: first
+          type: complex
+          complexes: {z: "<alpha u|v>  (scalar in the first slot)"}
+    gate:
+      kind: composite
+      parts:
+        uv: {kind: numeric, key: {z_re: 0, z_im: 2}, tol: 1.0e-9}
+        vu: {kind: numeric, key: {z_re: 0, z_im: -2}, tol: 1.0e-9}
+        second: {kind: numeric, key: {z_re: -2, z_im: 2}, tol: 1.0e-9}
+        first: {kind: numeric, key: {z_re: 2, z_im: 2}, tol: 1.0e-9}
+      hints:
+        - "The scalar in the bra is conjugated."
+        - "<alpha u|v> = conj(alpha) <u|v> = (1 - i)(2i)."
+      item_feedback: {"first:z_re": "A scalar in the first slot is conjugated: use conj(alpha) = 1 - i."}
+      misconception: "The inner product is linear in the first argument."
+      reveal: "<u|v> = 2i and <v|u> = -2i = conj(2i). <u|alpha v> = alpha (2i) = (1+i)(2i) = -2 + 2i. <alpha u|v> = conj(alpha)(2i) = (1-i)(2i) = 2 + 2i."
+  - id: QC2-M3-S2
+    cls: G
+    title: The induced norm
+    teaching: |
+      The inner product defines the **norm** `||v|| = sqrt(<v|v>)`. Positivity means `||v|| >= 0`, and `||v|| = 0` exactly when `v = 0`. Change the vector in the lab and watch the inner product, the squared norm and the norm as three separate quantities. For `v = (1, i)`, use `conj(i) = -i` and `(-i)(i) = +1`.
+    interaction:
+      kind: form
+      lab: qc2_hilbert
+      lab_args: {op: norm, vec: "(1, 2)"}
+      blocks:
+        - name: n
+          type: numeric
+          fields: {sq: "<v|v> for v = (1, i)", n: "||v||"}
+    gate:
+      kind: numeric
+      key: {sq: 2, n: 1.4142135623730951}
+      tol: 1.0e-9
+      hints:
+        - "The bra of (1, i) contains -i."
+        - "(-i) times i equals +1."
+      misconception: "Using i squared = -1 directly."
+      reveal: "<v|v> = 1 x 1 + (-i)(i) = 1 + 1 = 2. ||v|| = sqrt(2) = 1.414214..."
+  - id: QC2-M3-S3
+    cls: G
+    title: Orthogonal and orthonormal sets
+    teaching: |
+      Two vectors are **orthogonal** if `<u|v> = 0`; a set is **orthonormal** if every vector has norm 1 *and* distinct vectors are orthogonal. The **Gram matrix** `G_ij = <v_i|v_j>` shows this at a glance: orthonormal means `G = I`. Orthogonal does not automatically mean orthonormal.
+
+      Compare `A = {(1,0), (0,1)}` and `B = {(1, i), (i, 1)}` (not normalized). Compute the Gram matrix entries before classifying.
+    interaction:
+      kind: form
+      lab: qc2_hilbert
+      lab_args: {op: gram, sets: {"C": [[[1, 0], [1, 0]], [[1, 0], [-1, 0]]], "D": [[[0.7071067811865476, 0], [0.7071067811865476, 0]], [[0.7071067811865476, 0], [-0.7071067811865476, 0]]]}}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "Is each set orthonormal?"
+          items: {A: "A = {(1,0), (0,1)}", B: "B = {(1,i), (i,1)}"}
+          categories: {onb: "Orthonormal", notn: "Not orthonormal"}
+        - name: bn
+          type: numeric
+          fields: {n1: "Squared norm of (1, i)", n2: "Squared norm of (i, 1)"}
+        - name: bo
+          type: complex
+          complexes: {z: "Overlap <(1,i)|(i,1)>"}
+    gate:
+      kind: composite
+      parts:
+        kinds: {kind: classify, key: {A: onb, B: notn}}
+        bn: {kind: numeric, key: {n1: 2, n2: 2}, tol: 1.0e-9}
+        bo: {kind: numeric, key: {z_re: 0, z_im: 0}, tol: 1.0e-9}
+      hints:
+        - "Check both the unit norms and the zero off-diagonal overlaps."
+        - "Set B has squared norms 2 and 2, and the two vectors turn out to be orthogonal: compute the conjugate of the first entry times the second entry, term by term."
+      item_feedback: {"kinds:B": "Orthogonality is <u|v> = 0 and normalization is norm 1. B is orthogonal (overlap 0) but its norms^2 are 2, not 1, so it is not orthonormal."}
+      misconception: "Orthogonal automatically means orthonormal."
+      reveal: "A has Gram matrix I: orthonormal. For B: <(1,i)|(1,i)> = 2, <(i,1)|(i,1)> = (-i)(i) + 1 x 1 = 2, and <(1,i)|(i,1)> = conj(1) x i + conj(i) x 1 = i + (-i) = 0, so the Gram matrix is 2I: orthogonal but NOT orthonormal."
+  - id: QC2-M3-S4
+    cls: G
+    title: What is a Hilbert space?
+    teaching: |
+      A **Hilbert space** is a *complete* inner-product space: every Cauchy sequence (in the induced norm) converges inside the space. In **finite dimensions** every inner-product space is complete, so `R^2` and `C^2` with the standard inner product are Hilbert spaces. Not every vector space is one, and in infinite dimensions completeness is a real extra condition (this course stays finite-dimensional).
+    interaction:
+      kind: form
+      lab: qc2_hilbert
+      lab_args: {op: finite}
+      blocks:
+        - name: stm
+          type: classify
+          prompt: "True or false?"
+          items:
+            fin: "Every finite-dimensional inner-product space is complete."
+            hil: "A Hilbert space is a complete inner-product space."
+            any: "Every vector space is a Hilbert space."
+            c2: "C^2 with the standard inner product is a Hilbert space."
+          categories: {holds: "True", fails: "False"}
+    gate:
+      kind: classify
+      key: {fin: holds, hil: holds, any: fails, c2: holds}
+      hints:
+        - "A Hilbert space needs an inner product and completeness."
+        - "In finite dimensions completeness follows automatically."
+      item_feedback: {any: "A vector space has no inner product by itself, and completeness is a further condition."}
+      misconception: "Hilbert means any vector space."
+      reveal: "True: finite-dimensional inner-product spaces are complete. True: a Hilbert space is a complete inner-product space. False: arbitrary vector spaces are not Hilbert spaces. True: C^2 with the standard inner product is a Hilbert space."
+  - id: QC2-M3-S5
+    cls: F
+    title: Why the quantum course uses Hilbert spaces
+    teaching: |
+      Quantum states are vectors, amplitudes are coordinates, and the inner product with an orthonormal basis gives those coordinates. Pick a basis in the lab and see the coordinates `c_k = <b_k|psi>` of the same state. What those numbers mean for measurement is the subject of Arc 3.
+    interaction:
+      kind: form
+      lab: qc2_hilbert
+      lab_args: {op: basis}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "The coordinates of psi in an orthonormal basis are obtained from:"
+          options: {a: "Inner products <b_k|psi>", b: "Adding the entries of psi", c: "The determinant"}
+          feedback: {a: "Correct, for an orthonormal basis.", b: "That is not a coordinate.", c: "A determinant tests independence, not coordinates."}
+      note: "Formative. Nothing here is scored."
+  - id: QC2-M3-S6
+    cls: G
+    title: Hilbert-space gate
+    teaching: |
+      Put it together for `u = (1, i)`, `v = (i, -1)`: compute both overlaps and both squared norms, check that the standard basis is orthonormal, and classify the space.
+    interaction:
+      kind: form
+      blocks:
+        - name: uv
+          type: complex
+          complexes: {z: "<u|v>"}
+        - name: vu
+          type: complex
+          complexes: {z: "<v|u>"}
+        - name: nsq
+          type: numeric
+          fields: {nu: "||u||^2", nv: "||v||^2"}
+        - name: basis
+          type: choice
+          prompt: "The standard basis {e0, e1} of C^2 is:"
+          options: {orthonormal: "Orthonormal: unit vectors, pairwise orthogonal.", orthogonal: "Orthogonal but not unit length.", neither: "Neither."}
+        - name: space
+          type: choice
+          prompt: "C^2 with the standard inner product is:"
+          options: {hilbert: "A (finite-dimensional, hence complete) Hilbert space.", incomplete: "An incomplete inner-product space.", vector: "Only a vector space."}
+    gate:
+      kind: composite
+      parts:
+        uv: {kind: numeric, key: {z_re: 0, z_im: 2}, tol: 1.0e-9}
+        vu: {kind: numeric, key: {z_re: 0, z_im: -2}, tol: 1.0e-9}
+        nsq: {kind: numeric, key: {nu: 2, nv: 2}, tol: 1.0e-9}
+        basis: {kind: choice, key: orthonormal}
+        space: {kind: choice, key: hilbert}
+      hints:
+        - "Conjugate symmetry: reversing the arguments conjugates the result."
+        - "<v|u> = conj(<u|v>) = -2i."
+      item_feedback: {"vu:z_im": "Reversing the order conjugates: 2i becomes -2i."}
+      misconception: "The reverse overlap is unchanged."
+      reveal: "<u|v> = 2i, <v|u> = -2i. ||u||^2 = 2 and ||v||^2 = |i|^2 + |-1|^2 = 2. {e0, e1} are unit and orthogonal. C^2 is finite-dimensional, hence complete: a Hilbert space."
+worked_example:
+  title: u = (1, i), v = (i, -1)
+  text: "<u|v> = 2i, <v|u> = -2i, norms squared 2 and 2."
+misconceptions:
+  - The inner product is linear in both arguments.
+  - Orthogonal means orthonormal.
+  - Every vector space is a Hilbert space.

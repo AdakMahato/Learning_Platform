@@ -1,0 +1,122 @@
+id: TOC-2.5
+type: capstone
+arc: Arc 2 — Remembering Just Enough
+experience_number: '2.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 5
+title: Remember Just Enough
+short_description: Design memory for an unfamiliar language from scratch, formalize transitions/execution/accept-reject, define the finite-state machine, and bridge to Arc 3.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - TOC-2.4
+objectives:
+  - Independently design a semantic memory representation for an unfamiliar language.
+  - Deliberately try to break a memory design and repair it if necessary.
+  - State the formal definitions of transition, execution, starting state, and accepting state.
+  - Define a finite-state machine and correctly explain what "finite" does and does not mean.
+concepts:
+  - Finite-State Machine
+  - State
+  - Transition
+  - Hypothesis
+  - Counterexample
+  - Evidence vs. Proof
+stages:
+  - type: text
+    title: "One Last Case, On Your Own"
+    content: >
+      A final, unfamiliar language: binary strings whose last two symbols are 01. Work through
+      the complete memory-design process yourself - this time, no case to fall back on from
+      Arc 1.
+
+  - type: visualization
+    title: "Final Memory-Design Workbench"
+    component: toc_memory_capstone
+    require_completion: true
+    config:
+      mode: workbench
+
+  - type: visualization
+    title: "Final State-Meaning Check"
+    component: toc_memory_capstone
+    require_completion: true
+    config:
+      mode: state_meaning_check
+
+  - type: visualization
+    title: "Transition, Execution, Accept / Reject"
+    component: toc_memory_capstone
+    require_completion: true
+    config:
+      mode: consolidation
+
+  - type: visualization
+    title: "Finite-State Machine"
+    component: toc_memory_capstone
+    require_completion: true
+    config:
+      mode: fsm_definition
+
+  - type: visualization
+    title: "What a Finite-State Machine Needs"
+    component: toc_memory_capstone
+    require_completion: true
+    config:
+      mode: light_formalization
+
+  - type: visualization
+    title: "Another Way to Draw It"
+    component: toc_memory_capstone
+    require_completion: true
+    config:
+      mode: graph_preview
+
+  - type: visualization
+    title: "Case File — The Final Two Symbols"
+    component: toc_case_file
+    config:
+      case_id: case_ends01
+
+  - type: visualization
+    title: "What Comes Next"
+    component: toc_memory_capstone
+    require_completion: true
+    config:
+      mode: bridge
+
+  - type: question
+    question: "In your own words, what does a finite-state machine need to remember, and why is that enough?"
+    feedback: >
+      Hold onto this answer - Arc 3 turns exactly this kind of memory design into a complete,
+      formal deterministic machine.
+
+  - type: completion
+    title: "Arc 2 Complete: Remembering Just Enough"
+    content: >
+      ✓ Independently designed memory for an unfamiliar language
+
+
+      ✓ Deliberately broke a memory design and repaired it
+
+
+      ✓ Defined transition, execution, starting state, and accepting state
+
+
+      ✓ Defined a finite-state machine and defeated the "short input" misconception
+
+
+      ✓ Extended your persistent Case File with real memory-design records
+
+
+      A machine does not need to remember everything - only what about the past can still
+      affect the future. A state is a meaningful summary of that information. Different
+      histories can share a state; some must remain separate because a future input can tell
+      them apart. A finite-state machine can process very long inputs because the input grows
+      while its finite collection of states stays fixed.
+
+
+      Now you are ready to turn those memory situations into an actual deterministic machine.
+
+
+      Continuing: **Arc 3 — Build the Checker: Deterministic Finite Automata**.

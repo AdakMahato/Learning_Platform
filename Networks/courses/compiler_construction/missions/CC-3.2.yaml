@@ -1,0 +1,105 @@
+id: CC-3.2
+type: workshop
+arc: Arc 3 — Making Sense of Structure
+experience_number: '3.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: The Grammar Blueprint
+short_description: How can we write a precise blueprint for valid program structure? Build ForgeLang's real grammar, production by production.
+difficulty: intermediate
+estimated_time: 55
+objectives:
+  - Build ForgeLang's real grammar - productions, alternatives, the start symbol, and recursive lists with epsilon.
+  - Distinguish EBNF grammar repetition from regex repetition.
+  - Test bounded derivability for valid and invalid token sequences.
+concepts:
+  - Production
+  - Alternative
+  - Start Symbol
+  - Recursive Production
+  - Empty Production
+  - EBNF
+stages:
+  - type: visualization
+    title: "The First Production"
+    component: cc_arc3_grammar_workbench
+    require_completion: true
+    config:
+      mode: first_production
+
+  - type: visualization
+    title: "Terminal vs Nonterminal"
+    component: cc_arc3_grammar_workbench
+    require_completion: true
+    config:
+      mode: terminal_vs_nonterminal
+
+  - type: visualization
+    title: "Production Anatomy"
+    component: cc_arc3_grammar_workbench
+    require_completion: true
+    config:
+      mode: production_anatomy
+
+  - type: visualization
+    title: "Alternatives"
+    component: cc_arc3_grammar_workbench
+    require_completion: true
+    config:
+      mode: alternatives
+
+  - type: visualization
+    title: "The Start Symbol"
+    component: cc_arc3_grammar_workbench
+    require_completion: true
+    config:
+      mode: start_symbol
+
+  - type: visualization
+    title: "Lists and Recursion"
+    component: cc_arc3_grammar_workbench
+    require_completion: true
+    config:
+      mode: lists_and_recursion
+
+  - type: visualization
+    title: "EBNF Repetition"
+    component: cc_arc3_grammar_workbench
+    require_completion: true
+    config:
+      mode: ebnf_repetition
+
+  - type: visualization
+    title: "Build the Expression Layers"
+    component: cc_arc3_grammar_workbench
+    require_completion: true
+    config:
+      mode: expression_layers
+
+  - type: visualization
+    title: "Grammar Test Bench"
+    component: cc_arc3_grammar_workbench
+    require_completion: true
+    config:
+      mode: grammar_test_bench
+
+  - type: visualization
+    title: "Freeze a Draft"
+    component: cc_arc3_grammar_workbench
+    require_completion: true
+    config:
+      mode: freeze_draft
+
+  - type: completion
+    title: "The Grammar Blueprint: Complete"
+    content: >
+      ✓ Built ForgeLang's real grammar: productions, alternatives, the start symbol, recursion, and epsilon
+
+
+      ✓ Distinguished EBNF grammar repetition from regex repetition
+
+
+      ✓ Saved a first grammar draft to the Compiler Forge Project
+
+
+      Next: watch this grammar actually generate a token sequence, one derivation step at a time.

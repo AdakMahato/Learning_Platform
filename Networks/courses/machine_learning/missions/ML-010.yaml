@@ -1,0 +1,83 @@
+id: ML-010
+
+type: puzzle
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "Train or Test?"
+
+short_description: "Four situations. For each: has the model already seen this, or not?"
+
+difficulty: beginner
+
+estimated_time: 9
+
+prerequisites: []
+
+objectives:
+  - "Build a strong, automatic distinction between training data and unseen/test data."
+  - "Explain why a perfect training score alone doesn't prove a model is excellent."
+
+concepts:
+  - "Unseen Data"
+  - "Training Error"
+  - "Test Error"
+  - "Training Set"
+  - "Test Set"
+
+stages:
+  - type: text
+    title: "Seen It Before, or Not?"
+    content: >
+      For each situation below, decide: has the model already seen this example (it was used to
+      build/adjust the model), or is it genuinely unseen?
+
+  - type: choice
+    question: "\"The model has already seen this house.\""
+    options: ["Training", "Unseen / Test"]
+    correct: 0
+    explanation: "Already seen means it was part of what the model learned from - training."
+
+  - type: choice
+    question: "\"The model has never seen this customer.\""
+    options: ["Training", "Unseen / Test"]
+    correct: 1
+    explanation: "Never seen before is exactly what makes an example unseen/test data."
+
+  - type: choice
+    question: "\"This example was used while adjusting the model.\""
+    options: ["Training", "Unseen / Test"]
+    correct: 0
+    explanation: "Used while adjusting the model - that's training, even if the wording is different from 'the model has seen it.'"
+
+  - type: choice
+    question: "\"We want to know how the model handles completely new deliveries.\""
+    options: ["Training", "Unseen / Test"]
+    correct: 1
+    explanation: "Wanting to know how it handles NEW deliveries is precisely why we need unseen/test examples - training examples can't answer that question."
+
+  - type: text
+    title: "The Team Celebrates"
+    content: >
+      A colleague reports: **"Training score = 100%!"** The team is thrilled.
+
+  - type: choice
+    question: "Can we declare the model excellent based on this alone?"
+    options:
+      - "Yes - 100% is the best possible score"
+      - "No - we don't yet know how it performs on data it didn't train on"
+    correct: 1
+    explanation: >
+      A training score - even a perfect one - only tells us how well the model matches examples it
+      already saw. It says nothing about examples it hasn't. That's exactly what a test set is for:
+      evaluating performance on data the model did NOT use for learning.
+
+  - type: completion
+    title: "Training vs. Unseen, Locked In"
+    content: >
+      ✓ Training data vs. unseen/test data, clearly distinguished
+
+      ✓ Why a perfect training score isn't proof of an excellent model
+
+
+      Next up: **The Memorization Trap**

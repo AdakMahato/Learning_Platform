@@ -1,0 +1,227 @@
+id: MLX-6.1
+
+type: investigation
+
+arc: "Arc 6 — Let the Data Reveal the Groups"
+
+experience_number: "6.1"
+
+experience_index_in_arc: 1
+
+experience_count_in_arc: 7
+
+title: "There Is No Answer Key"
+
+short_description: "The manager suspects there are different kinds of customers - but nobody has ever told the data what those kinds are."
+
+difficulty: beginner
+
+estimated_time: 30
+
+prerequisites: []
+
+objectives:
+  - "Recognize when a dataset has no target label, and articulate why that changes the whole problem."
+  - "Distinguish supervised from unsupervised learning using the same features/labels vocabulary from earlier arcs."
+  - "Discover that 'similar' depends on which features are chosen - there is no single, given answer."
+  - "Define clustering and recognize when it is a reasonable tool to reach for."
+
+concepts:
+  - "Unsupervised learning"
+  - "Clustering"
+  - "Similarity"
+
+stages:
+  - type: text
+    title: "The Missing Answer"
+    content: |
+      A fictional dataset from DashDrop's sister company, a subscription retailer:
+
+
+      | customer_id | monthly_spend | visits_per_month | support_calls |
+      |---|---|---|---|
+      | C01 | 40 | 2 | 1 |
+      | C02 | 420 | 14 | 0 |
+      | C03 | 65 | 3 | 4 |
+      | C04 | 390 | 13 | 1 |
+      | C05 | 55 | 2 | 5 |
+
+
+      There is no `segment` column anywhere in this data.
+
+  - type: question
+    question: "Can you tell the machine directly which customers are 'premium,' 'occasional,' or 'struggling'? Why or why not?"
+    feedback: >
+      Not directly - there's no segment label in the data at all. Every supervised technique in Arcs 1, 4,
+      and 5 assumed a target column already existed to learn from. Here, nothing tells us the "right"
+      groups - if groups even exist.
+
+  - type: text
+    title: "The Manager's Problem"
+    content: >
+      **"I suspect there are different kinds of customers, but I don't know what they are yet."**
+
+  - type: question
+    question: "Could a machine help discover useful groups here, even with no label to learn from?"
+    feedback: >
+      That's exactly the gap this Arc fills. Somehow, without being told the answer, a machine needs a way
+      to notice that some customers resemble each other more than others - and organize them accordingly.
+
+  - type: concept
+    title: "Supervised vs. Unsupervised"
+    content: >
+      Two fundamentally different setups:
+    sections:
+      - title: "SUPERVISED (Arcs 1, 4, 5)"
+        content: "features + KNOWN LABELS → learn → predict labels for new examples. Every experience so far - regression, classification - depended on a target column that already existed."
+      - title: "UNSUPERVISED (this Arc)"
+        content: "features ONLY → discover structure. No target. The machine has to find whatever pattern exists in the features themselves - if any pattern exists at all."
+
+  - type: choice
+    question: "In classification (Arc 5), the labels (Late/On Time, Spam/Not Spam) already existed in the training data. In this new customer dataset, what's fundamentally missing?"
+    options:
+      - "A target column - nothing tells us the 'correct' group for any customer"
+      - "Enough rows of data"
+      - "Numerical features"
+    correct: 0
+    feedback_correct: "Right - the features are all still here (spend, visits, support calls); what's missing is any predefined answer to learn from."
+    feedback_incorrect: "The features are fine - what's missing is a target column. Nothing in this data says which group is 'correct' for any customer."
+
+  - type: question
+    question: "What would make two customers similar? Pick one idea, or a combination: similar spending, similar visits, similar support behavior."
+    feedback: "There's no single right answer yet - keep your idea in mind for the next stage."
+
+  - type: text
+    title: "Two Customers, Two Stories"
+    content: >
+      C02 (spend=420, visits=14, support_calls=0) and C04 (spend=390, visits=13, support_calls=1) look
+      very similar by spend and visits. But C03 (spend=65, visits=3, support_calls=4) and C05 (spend=55,
+      visits=2, support_calls=5) look similar to EACH OTHER by support_calls, and completely different from
+      C02/C04 by spend.
+
+  - type: question
+    question: "If you only looked at support_calls, would C02 and C03 seem similar or different? If you only looked at spend, would they seem similar or different?"
+    feedback: >
+      By support_calls alone, C02 (0 calls) and C03 (4 calls) look quite different. By spend, they look
+      even more different (420 vs. 65). The point: **which features you choose to compare determines what
+      "similar" even means** - there's no built-in, feature-independent notion of similarity.
+
+  - type: visualization
+    title: "Try Grouping Them Yourself"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml061_manual2
+      mode: manual
+      x_label: monthly_spend
+      y_label: visits_per_month
+      group_names: ["Group A", "Group B"]
+      points:
+        - [380, 13]
+        - [420, 14]
+        - [390, 12]
+        - [410, 15]
+        - [365, 11]
+        - [40, 2]
+        - [55, 3]
+        - [65, 2]
+        - [45, 3]
+        - [50, 2]
+        - [150, 2]
+        - [160, 3]
+        - [140, 2]
+        - [155, 3]
+        - [145, 2]
+
+  - type: visualization
+    title: "Now Try Three Groups"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml061_manual3
+      mode: manual
+      x_label: monthly_spend
+      y_label: visits_per_month
+      group_names: ["Group A", "Group B", "Group C"]
+      points:
+        - [380, 13]
+        - [420, 14]
+        - [390, 12]
+        - [410, 15]
+        - [365, 11]
+        - [40, 2]
+        - [55, 3]
+        - [65, 2]
+        - [45, 3]
+        - [50, 2]
+        - [150, 2]
+        - [160, 3]
+        - [140, 2]
+        - [155, 3]
+        - [145, 2]
+
+  - type: question
+    question: "With 2 groups, did the middle cluster get merged into one of the others? With 3 groups, did a plausible third group appear? Which grouping felt more 'right,' and why is that a hard question to answer definitively?"
+    feedback: >
+      Both 2 and 3 groups likely looked reasonably plausible - the data doesn't come with a built-in answer
+      saying "there are exactly 3 real groups here." Multiple groupings can all look defensible. That's the
+      core discomfort of unsupervised learning: **the data does not contain a built-in answer key.**
+
+  - type: concept
+    title: "Clustering, Defined"
+    content: >
+      **Clustering is an unsupervised-learning task that groups observations according to similarity or
+      structure in their features.**
+    sections:
+      - title: "observation"
+        content: "One row - one customer, in this case."
+      - title: "similarity"
+        content: "How alike two observations are, according to whichever features are being compared."
+      - title: "cluster"
+        content: "A group of observations judged similar enough to belong together."
+      - title: "structure"
+        content: "A pattern in how the observations are arranged in feature space - clusters are one kind of structure, but not the only kind."
+
+  - type: choice
+    question: "TRANSFER: could clustering plausibly help with grouping news articles by topic, with no predefined topic labels?"
+    options:
+      - "Yes - articles with similar word patterns could be grouped without ever being told the topic names in advance"
+      - "No - clustering only works on numeric spend/visit data"
+    correct: 0
+    feedback_correct: "Right - clustering doesn't care what the features represent, only that some meaningful notion of similarity can be defined over them."
+    feedback_incorrect: "Yes, it could - clustering works on any features with a defined similarity, not just spend/visit numbers. Document grouping by word patterns is a classic clustering use case."
+
+  - type: choice
+    question: "TRANSFER: would clustering be a reasonable first step for grouping product images by visual similarity, with no category labels available?"
+    options:
+      - "Yes - a reasonable first step for exploring unlabeled visual structure"
+      - "No - images can never be compared for similarity"
+    correct: 0
+    feedback_correct: "Right - as long as some numeric representation of the images exists, clustering can look for groups in it."
+    feedback_incorrect: "Yes - image grouping without labels is a classic clustering application, given some way to represent images numerically."
+
+  - type: question
+    question: "If nobody gives the machine the correct groups, how can it possibly decide what 'close' even means?"
+    feedback: >
+      That's the exact question the next experience answers - clustering needs a genuinely measurable
+      definition of "close," not just a human eyeballing a scatter plot.
+
+  - type: completion
+    title: "YOU DISCOVERED"
+    content: >
+      ✓ Clustering is unsupervised - there is no target label to learn from
+
+      ✓ Real datasets may have no predefined groups at all
+
+      ✓ What counts as "similar" depends on which features you choose to look at
+
+      ✓ Multiple groupings of the same data can all look plausible
+
+      ✓ A discovered cluster is not automatically "the truth" about the data
+
+
+      We know groups may exist. But a machine needs a measurable way to decide which observations are
+      close.
+
+
+      Continuing this investigation: **How Close Is Close?**

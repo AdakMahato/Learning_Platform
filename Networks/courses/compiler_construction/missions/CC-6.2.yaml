@@ -1,0 +1,109 @@
+id: CC-6.2
+type: workshop
+arc: Arc 6 — When the Parser Breaks
+experience_number: '6.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Read the Crash Site
+short_description: Diagnostic evidence in depth - unexpected token, expected set, context, and honest, specific diagnostic wording, across multiple real independent malformed examples.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Correctly identify the real unexpected token and full expected set for multiple independent real failures.
+  - Distinguish context (parser state) from a merely similar-looking expected set.
+  - Compare diagnostic wording quality and identify the most evidence-backed, honest phrasing.
+concepts:
+  - Unexpected Token
+  - Expected Set
+  - Diagnostic Context
+stages:
+  - type: visualization
+    title: "Unexpected Token"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: unexpected_token
+
+  - type: visualization
+    title: "Expected Set"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: expected_set
+
+  - type: visualization
+    title: "Context Matters"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: context_matters
+
+  - type: visualization
+    title: "Where Did It Happen?"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: where_did_it_happen
+
+  - type: visualization
+    title: "The Stack Tells the Story"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: stack_tells_story
+
+  - type: visualization
+    title: "Evidence Panel"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: evidence_panel
+
+  - type: visualization
+    title: "What We Know vs What We Guess"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: facts_vs_guesses
+
+  - type: visualization
+    title: "Diagnose Three Incidents"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: diagnose_three_incidents
+
+  - type: visualization
+    title: "Find the Real Failure"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: find_the_real_failure
+
+  - type: visualization
+    title: "Diagnostic Wording Workshop"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: diagnostic_wording_workshop
+
+  - type: visualization
+    title: "Compare Good vs Misleading Diagnostics"
+    component: cc_arc6_crash_site
+    require_completion: true
+    config:
+      mode: compare_good_vs_misleading
+
+  - type: completion
+    title: "Read the Crash Site: Complete"
+    content: >
+      ✓ Correctly identified real unexpected tokens and expected sets across multiple independent failures
+
+
+      ✓ Distinguished context from mere expected-set similarity
+
+
+      ✓ Compared diagnostic wording and identified the most evidence-backed, honest phrasing
+
+
+      Next: turn parser state into expected-token diagnostics, derived from the real table.

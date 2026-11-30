@@ -1,0 +1,102 @@
+id: TOC-10.1
+type: puzzle
+arc: Arc 10 — Build the Rules
+experience_number: '10.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: From Patterns to Rules
+short_description: The Case File keeps returning to 0^n1^n. What if, instead of building a machine to recognize it, we wrote a rule for how to BUILD its members?
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - TOC-9.7
+objectives:
+  - Discover a recursive rule for growing 0^n1^n strings by hand, before any formal notation.
+  - Recognize that the rule refers to itself (recursion) to build larger members from smaller ones.
+  - Connect the informal rule to the notation S -> 0S1 | ε.
+  - Explicitly distinguish a rule that GENERATES a string from a machine that READS one.
+concepts:
+  - Context-Free Grammar
+  - Recursive Rule
+  - Generation vs Recognition
+stages:
+  - type: visualization
+    title: "A Family of Strings"
+    component: string_growth_lab
+    require_completion: true
+    config:
+      mode: observe_pattern
+      instance_id: toc101_observe
+
+  - type: visualization
+    title: "What Comes Next?"
+    component: string_growth_lab
+    require_completion: true
+    config:
+      mode: predict_next
+      instance_id: toc101_predict
+
+  - type: visualization
+    title: "The Rule Refers to Itself"
+    component: string_growth_lab
+    require_completion: true
+    config:
+      mode: identify_recursive_step
+      instance_id: toc101_recursive
+
+  - type: visualization
+    title: "Writing the Rule Down"
+    component: string_growth_lab
+    require_completion: true
+    config:
+      mode: match_rule_pieces
+      instance_id: toc101_match
+
+  - type: visualization
+    title: "String Growth Lab"
+    component: string_growth_lab
+    require_completion: true
+    config:
+      mode: build_by_growth
+      instance_id: toc101_build
+
+  - type: visualization
+    title: "Build Exactly This Many"
+    component: string_growth_lab
+    require_completion: true
+    config:
+      mode: build_and_stop
+      instance_id: toc101_buildstop
+      target_n: 3
+
+  - type: visualization
+    title: "This Rule Does Not Read Anything"
+    component: string_growth_lab
+    require_completion: true
+    config:
+      mode: not_a_reading_machine
+      instance_id: toc101_notreading
+
+  - type: visualization
+    title: "One More Check"
+    component: string_growth_lab
+    require_completion: true
+    config:
+      mode: misconception_check
+      instance_id: toc101_misconception
+
+  - type: completion
+    title: "From Patterns to Rules — Complete"
+    content: >
+      ✓ Discovered a recursive rule for growing 0^n1^n strings by hand
+
+
+      ✓ Recognized the rule's self-reference (recursion)
+
+
+      ✓ Connected the informal rule to S -> 0S1 | ε notation
+
+
+      ✓ Distinguished a rule that GENERATES from a machine that READS
+
+      You've built strings using an informal rule. Next, we give this rule system a formal name and structure.

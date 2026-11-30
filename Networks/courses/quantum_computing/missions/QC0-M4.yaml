@@ -1,0 +1,60 @@
+id: QC0-M4
+type: puzzle
+arc: 'Arc 0 — The Quantum Briefing: Beyond the Bit'
+experience_number: '0.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: 'Interference: When Alternatives Reinforce or Cancel'
+short_description: 'The team''s next question: why can a coherent quantum description give outcomes that a classical mixture
+  of possibilities cannot? The answer is the order of operations: add amplitudes first, then square.'
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Predict constructive and destructive interference and explain why a classical mixture cannot reproduce every coherent interference
+  effect.
+stages:
+- type: visualization
+  design_id: M4-S1
+  title: 'S1: Two paths to one output'
+  component: qc_stage
+  config:
+    stage_id: QC0-M4-S1
+- type: visualization
+  design_id: M4-S2
+  title: 'S2: Add the amplitudes first'
+  component: qc_stage
+  config:
+    stage_id: QC0-M4-S2
+  require_completion: true
+- type: visualization
+  design_id: M4-S3
+  title: 'S3: The constructive case'
+  component: qc_stage
+  config:
+    stage_id: QC0-M4-S3
+  require_completion: true
+- type: visualization
+  design_id: M4-S4
+  title: 'S4: The destructive case'
+  component: qc_stage
+  config:
+    stage_id: QC0-M4-S4
+  require_completion: true
+- type: visualization
+  design_id: M4-S5
+  title: 'S5: Coherent alternatives versus a classical mixture'
+  component: qc_stage
+  config:
+    stage_id: QC0-M4-S5
+  require_completion: true
+- type: visualization
+  design_id: M4-S6
+  title: 'S6: Challenge - a quarter-turn apart'
+  component: qc_stage
+  config:
+    stage_id: QC0-M4-S6
+  require_completion: true
+- type: completion
+  title: QC0-M4 complete
+  content: You passed the 5 assessed gate(s) of this mission. Predict constructive and destructive interference and explain
+    why a classical mixture cannot reproduce every coherent interference effect.

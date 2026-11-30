@@ -1,0 +1,141 @@
+id: CAX-11.8
+type: investigation
+arc: Arc 11 — The Machine Meets the Outside World
+experience_number: '11.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Break the I/O System
+short_description: "The capstone. Six genuinely different I/O faults, built from real inconsistent state - not fake labels. Observe, predict, diagnose, trace, repair, and verify each one - then find out which strategy actually costs the CPU least."
+difficulty: advanced
+estimated_time: 80
+prerequisites:
+  - CAX-11.7
+objectives:
+  - Diagnose six genuinely distinct I/O faults from real evidence, without any fault type named in advance.
+  - Repair each fault using the mechanism appropriate to its actual cause, and verify the repair against re-derived state.
+  - Compare polling, interrupt, and DMA strategies numerically for both a large transfer and a frequent small event.
+  - Recognize that no I/O strategy is universally best - each wins under different size/rate/cost conditions.
+concepts:
+  - Interrupt
+  - DMA (Direct Memory Access)
+  - Bus Arbitration
+  - Polling
+  - CPU Utilization
+stages:
+  - type: text
+    title: "Measure, Diagnose, Repair, Verify"
+    content: >
+      Every mechanism this arc built - the controller interface, polling, interrupts, handshaking, DMA, and bus
+      arbitration - now has to work together. Six real systems are broken in six genuinely different ways. Nothing
+      here is a fake label: every fault is real, inconsistent state you can inspect directly.
+
+  - type: visualization
+    title: "The Loop: Observe, Predict, Diagnose, Trace, Repair, Verify"
+    component: io_system_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax11_8_intro
+      mode: capstone_intro
+
+  - type: visualization
+    title: "Fault A - Wrong Controller Command"
+    component: io_system_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax11_8_fault_a
+      mode: capstone_fault
+      fault_id: A
+
+  - type: visualization
+    title: "Fault B - Wrong Polling Condition"
+    component: io_system_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax11_8_fault_b
+      mode: capstone_fault
+      fault_id: B
+
+  - type: visualization
+    title: "Fault C - Interrupt Never Acknowledged"
+    component: io_system_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax11_8_fault_c
+      mode: capstone_fault
+      fault_id: C
+
+  - type: visualization
+    title: "Fault D - Wrong Interrupt Vector Mapping"
+    component: io_system_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax11_8_fault_d
+      mode: capstone_fault
+      fault_id: D
+
+  - type: visualization
+    title: "Fault E - DMA Configured With the Wrong Destination"
+    component: io_system_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax11_8_fault_e
+      mode: capstone_fault
+      fault_id: E
+
+  - type: visualization
+    title: "Fault F - Bus Arbitration Starving a Requester"
+    component: io_system_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax11_8_fault_f
+      mode: capstone_fault
+      fault_id: F
+
+  - type: question
+    question: "In your own words: pick two of the six faults above and explain why the same 'repair' action wouldn't have fixed both. What made each fault's root cause genuinely different?"
+    feedback: >
+      There's no single required wording - the value is in keeping these six genuinely separate causes distinct,
+      the way each fault above forced you to diagnose before touching anything.
+
+  - type: text
+    title: "Every System Above Now Works. Is It Fast?"
+    content: >
+      All six repaired systems are now functionally correct. That's a completely different question from whether any
+      given strategy is the cheapest one for a specific workload - exactly the lesson Arc 9 built, now applied to the
+      full I/O stack.
+
+  - type: visualization
+    title: "Performance Analysis - Putting It All Together"
+    component: io_system_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax11_8_perf
+      mode: capstone_performance
+
+  - type: visualization
+    title: "One Machine Is No Longer Enough"
+    component: io_system_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax11_8_doorway
+      mode: capstone_doorway
+
+  - type: completion
+    title: "You Repaired the I/O System - and Measured It"
+    content: >
+      ✓ Diagnosed six genuinely distinct I/O faults from real evidence alone
+
+      ✓ Repaired each fault with the mechanism its actual cause required, and verified every repair
+
+      ✓ Compared polling, interrupt, and DMA strategies numerically for two different workloads
+
+      ✓ Recognized that no I/O strategy is universally best
+
+      The full path is yours now: controller registers → memory-mapped I/O → polling → interrupts → handshaking →
+      DMA → bus arbitration, with wrong commands, wrong conditions, unacknowledged interrupts, wrong vectors, wrong
+      DMA configuration, and bus starvation as six genuinely different, diagnosable faults along the way.
+
+
+      One question is left wide open. A DMA controller writing into memory while a CPU also reads and writes that
+      same memory hints at something bigger: what happens once there is more than one processor, each with its own
+      view of memory, all sharing the same underlying data? That question belongs to a future arc.

@@ -1,0 +1,133 @@
+id: CAX-8.1
+type: investigation
+arc: Arc 8 — Make the Machine Multiply
+experience_number: '8.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The Machine Can Add — So Why Can't It Multiply?
+short_description: Arc 3 built an ALU that adds. Nobody gave it a magic multiply button. Discover how 6 x 5 can be computed from nothing but addition, shifting, and repeated control steps - then find the bug in a machine that gets it wrong.
+difficulty: advanced
+estimated_time: 35
+prerequisites:
+  - CAX-7.7
+objectives:
+  - Reconnect multiplication to Arc 3's real ALU, registers, and control - not a new hardware primitive.
+  - Derive shift-and-add multiplication from the binary structure of the multiplier, rather than memorizing it.
+  - Trace one multiplier bit at a time through a real accumulator, predicting each step before it's revealed.
+  - Diagnose the first wrong state in a faulty shift-and-add trace from evidence alone.
+concepts:
+  - Binary Multiplication
+  - Partial Product
+  - Shift-and-Add Multiplication
+  - Arithmetic Microoperation
+stages:
+  - type: text
+    title: "Arc 8 Begins: Make the Machine Multiply"
+    content: >
+      Arc 3 built a real ALU - it can add, subtract, and do a handful of logical operations, wired straight into the
+      datapath (registers -> bus -> ALU -> bus -> registers). Arc 4 built control that sequences that datapath one
+      microoperation at a time. Nowhere in either arc did anyone give the ALU a "multiply" button.
+
+
+      So how does this exact machine compute 6 x 5?
+
+  - type: question
+    question: "Before reading further: how could a machine that can ONLY add build multiplication out of that? Write down your first idea, even a clumsy one."
+    feedback: >
+      One very natural idea: 6 x 5 is just 6 + 6 + 6 + 6 + 6 - five additions. That's mathematically completely valid.
+      It also doesn't use anything about how the numbers are actually stored as bits - which turns out to matter a lot
+      once the numbers get bigger.
+
+  - type: choice
+    question: "6 x 5 = 6+6+6+6+6 (five additions) is mathematically correct. What's the real problem with using it as a general HARDWARE algorithm?"
+    options:
+      - It gives the wrong answer for large numbers
+      - "It needs one addition per unit of the multiplier's VALUE, not per BIT of it - 6 x 255 would need 255 additions, while 6 x 256 (one more) needs 256, even though 256 is represented in only one more bit than 255"
+      - Addition itself is too slow to use at all
+    correct: 1
+    explanation: >
+      Repeated addition's cost scales with the multiplier's magnitude, not its width in bits - genuinely impractical
+      for large operands. A binary multiplier needs to exploit the multiplier's BIT structure instead.
+
+  - type: text
+    title: "What the Bits Are Actually Saying"
+    content: >
+      5 in binary is 0101. Written as a sum of powers of two: 5 = 1 + 4 = 2^0 + 2^2.
+
+
+      So 6 x 5 = 6 x (1 + 4) = (6 x 1) + (6 x 4) = 6 + 24 = 30.
+
+
+      6 x 4 is just 6 shifted left two places (6 x 2^2). Every 1-bit in the multiplier names ONE shifted copy of the
+      multiplicand that belongs in the final sum - every 0-bit names a shifted copy that does NOT.
+
+  - type: choice
+    question: "Given this, what does a binary multiplier fundamentally need to decide, one bit at a time?"
+    options:
+      - Whether to add 1 to the result
+      - Whether THIS shifted copy of the multiplicand belongs in the running total, based on whether this multiplier bit is 1 or 0
+      - Whether the multiplicand is even or odd
+    correct: 1
+    explanation: >
+      Exactly the shift-and-add idea: inspect one multiplier bit, decide add-or-skip, shift the multiplicand into
+      position for the next bit, repeat. Nothing here is a new arithmetic primitive - it's Arc 3's adder, used
+      repeatedly under control's direction.
+
+  - type: visualization
+    title: "Step Through 3 × 5, One Bit at a Time"
+    component: multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_1_explorer
+      mode: bit_explorer
+      multiplicand: 3
+      multiplier: 5
+      width: 8
+      predict: true
+
+  - type: concept
+    title: "Shift-and-Add, Named"
+    content: >
+      This is **shift-and-add multiplication**: inspect the multiplier's current low bit; if it's 1, add the
+      (appropriately shifted) multiplicand into a running accumulator; always shift the multiplicand left (or,
+      equivalently, the multiplier right) and repeat, once per bit. Each shifted copy of the multiplicand - whether
+      or not it actually gets added in - is called a **partial product**: 6 x 5's two real additions, 6 and 6<<2
+      (=24), are its two nonzero partial products; the other two positions (6<<1 and 6<<3) are partial products too,
+      just ones whose corresponding multiplier bit was 0, so they contribute nothing.
+    sections:
+      - title: Why this is genuinely the same machine
+        content: >
+          Every piece here already exists: an accumulator is just a register, "add" is Arc 3's ALU operation,
+          "shift" is a datapath operation, and "repeat until every bit is inspected" is exactly the kind of
+          multi-step sequencing Arc 4's control unit already does for fetch/decode/execute.
+
+  - type: visualization
+    title: "Diagnose a Broken Multiplier"
+    component: multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_1_debug
+      mode: debug
+      multiplicand: 3
+      multiplier: 5
+      width: 8
+      fault: skipped_addition
+
+  - type: completion
+    title: "You Built Multiplication From Nothing But Addition"
+    content: >
+      ✓ Connected multiplication back to Arc 3's real ALU, registers, and control - no new hardware primitive
+
+
+      ✓ Derived shift-and-add from the multiplier's own binary structure, not from memorizing a rule
+
+
+      ✓ Traced 3 x 5 one bit at a time, predicting each accumulate-or-skip decision before it was revealed
+
+
+      ✓ Diagnosed a genuinely broken multiplier from its trace alone
+
+
+      Binary multiplication can be built from conditional addition, shifting, and repeated control steps - one
+      implementation among the ones a real machine could use. Continuing this investigation: **Build a Binary
+      Multiplier**.

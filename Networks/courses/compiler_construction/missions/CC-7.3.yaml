@@ -1,0 +1,113 @@
+id: CC-7.3
+type: lab
+arc: Arc 7 — Finding Meaning in Code
+experience_number: '7.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "Scope Has Walls"
+short_description: "Blocks open scopes, scopes nest, and lookups walk outward. Learn to reason about exactly what is visible where."
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - "Build a program's scope tree and read its lookup chain."
+  - "Predict visibility before, during and after nested blocks and shadowing."
+  - "Diagnose and repair a name that leaks out of its scope."
+concepts:
+  - Lexical Scope
+  - Scope Stack
+  - Scope Tree
+stages:
+  - type: visualization
+    title: "Nested Blocks"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: nested_blocks
+
+  - type: visualization
+    title: "Create the Global Scope"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: create_global_scope
+
+  - type: visualization
+    title: "Enter Block A"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: enter_block_a
+
+  - type: visualization
+    title: "Enter Block B"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: enter_block_b
+
+  - type: visualization
+    title: "Lookup From B"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: lookup_from_b
+
+  - type: visualization
+    title: "Lookup From A"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: lookup_from_a
+
+  - type: visualization
+    title: "Shadow the Outer Declaration"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: shadow_outer
+
+  - type: visualization
+    title: "Compare the Scope Tree and Stack"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: tree_and_stack
+
+  - type: visualization
+    title: "Leave the Inner Scope"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: leave_inner_scope
+
+  - type: visualization
+    title: "Test Post-Exit Visibility"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: post_exit_visibility
+
+  - type: visualization
+    title: "Scope Leak Challenge"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: scope_leak_challenge
+
+  - type: visualization
+    title: "Scope Reconstruction"
+    component: cc_arc7_m3_scopes
+    require_completion: true
+    config:
+      mode: scope_reconstruction
+
+  - type: completion
+    title: "Scope Has Walls: Complete"
+    content: >
+      ✓ Built scope trees and read lookup chains
+
+      ✓ Predicted visibility around nested blocks and shadowing
+
+      ✓ Repaired a scope leak with a verified re-run
+
+      Next: types draw the rules for expressions.

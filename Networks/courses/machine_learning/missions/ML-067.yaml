@@ -1,0 +1,87 @@
+id: ML-067
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Draw the Data"
+
+short_description: "Before fitting anything, look. Does distance actually relate to delivery time at all?"
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Use a scatter plot to inspect whether two numerical variables appear related."
+  - "Distinguish a clear relationship, a weak one, and no relationship at all, without yet using the word correlation."
+
+concepts:
+  - "Scatter plot"
+
+stages:
+  - type: text
+    title: "Look Before You Model"
+    content: >
+      Before fitting any line or equation, the very first move is the same one from Arc 2:
+      **look at the data.** A scatter plot lets us inspect a relationship between two numerical
+      variables directly, with our own eyes, before doing any math.
+
+  - type: visualization
+    title: "Three Datasets, Three Questions"
+    component: ml_scatter_gallery
+    require_completion: true
+    config:
+      instance_id: ml067_gallery
+      datasets:
+        - id: distance_time
+          label: "DashDrop: distance_km vs. delivery_time"
+          x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+          y: [13, 16, 21, 24, 27, 32, 34, 40, 42, 47]
+          x_label: "distance_km"
+          y_label: "delivery_time"
+          answer: positive
+        - id: weak_relationship
+          label: "A second delivery dataset: distance_km vs. delivery_time"
+          x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+          y: [22, 18, 27, 20, 30, 19, 25, 29, 21, 26]
+          x_label: "distance_km"
+          y_label: "delivery_time"
+          answer: weak
+        - id: price_temperature
+          label: "An unrelated pair: order_id (numeric) vs. delivery_time"
+          x: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]
+          y: [29, 41, 22, 38, 33, 27, 45, 24, 36, 31]
+          x_label: "order_id"
+          y_label: "delivery_time"
+          answer: none
+
+  - type: concept
+    title: "The Scatter Plot Is the Tool"
+    content: >
+      Notice we haven't calculated anything yet - no slope, no formula. "The scatter plot lets
+      us inspect the relationship" before committing to modeling anything. This is exactly the
+      Arc 2 habit of looking at data before doing anything else with it.
+
+  - type: question
+    question: "For which of the three datasets above would a regression model most plausibly be useful, and why?"
+    feedback: >
+      The first dataset (distance vs. delivery_time with a clear positive trend) is the most
+      promising candidate - a regression line has an actual pattern to follow. The weak dataset
+      might still be worth trying, cautiously. The order_id dataset has no real relationship to
+      model - order_id is just an arbitrary identifier, not a meaningful input.
+
+  - type: completion
+    title: "YOU CAN NOW READ A SCATTER PLOT FOR REGRESSION"
+    content: >
+      ✓ Told apart a clear relationship, a weak one, and no relationship at all
+
+      ✓ Judged which situations are worth modeling before doing any math
+
+
+      Next: turn what you see into an actual line - by hand, with your own two sliders.
+
+
+      Next: **Draw Your First Prediction Line**

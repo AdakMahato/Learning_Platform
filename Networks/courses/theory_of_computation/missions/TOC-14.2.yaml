@@ -1,0 +1,137 @@
+id: TOC-14.2
+type: lab
+arc: Arc 14 — Give It a Tape
+experience_number: '14.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: The Machine Anatomy
+short_description: Name every formal piece of a Turing machine - tape, alphabets, blank, head, transitions, configuration, and the three real halting statuses - built from observed behavior before the formal 7-tuple.
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - TOC-14.1
+objectives:
+  - Identify the tape, input alphabet, tape alphabet, and blank symbol.
+  - Identify the head and one real read-write-move cycle.
+  - Identify state, transition, and configuration as real formal objects.
+  - Observe all three honest execution statuses and assemble the formal 7-tuple.
+concepts:
+  - Tape Head
+  - Blank Symbol
+  - TM Transition Function
+  - TM Configuration
+stages:
+  - type: visualization
+    title: "The Tape"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: tape
+      instance_id: toc142_tape
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Input Alphabet"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: input_alphabet
+      instance_id: toc142_inputalpha
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Tape Alphabet"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: tape_alphabet
+      instance_id: toc142_tapealpha
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Blank Symbol"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: blank_symbol
+      instance_id: toc142_blank
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "The Head"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: head
+      instance_id: toc142_head
+      experience_type: SIMULATION
+
+  - type: visualization
+    title: "Read / Write / Move"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: read_write_move
+      instance_id: toc142_rwm
+      experience_type: SIMULATION
+
+  - type: visualization
+    title: "State"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: state
+      instance_id: toc142_state
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Transition"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: transition
+      instance_id: toc142_transition
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Configuration"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: configuration
+      instance_id: toc142_config
+      experience_type: EXPLANATION
+
+  - type: visualization
+    title: "Accept / Reject / Continue"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: accept_reject_continue
+      instance_id: toc142_arc
+      experience_type: SIMULATION
+
+  - type: visualization
+    title: "Assemble the Formal Tuple"
+    component: tm_anatomy
+    require_completion: true
+    config:
+      mode: formal_tuple
+      instance_id: toc142_tuple
+      experience_type: PUZZLE
+
+  - type: completion
+    title: "The Machine Anatomy — Complete"
+    content: >
+      ✓ Identified the tape, alphabets, and blank symbol
+
+
+      ✓ Identified the head and a real read-write-move cycle
+
+
+      ✓ Identified state, transition, and configuration
+
+
+      ✓ Assembled the formal 7-tuple M = (Q, Σ, Γ, δ, q₀, q_accept, q_reject)
+
+      Next: put the tape to work as real, mutable working memory.

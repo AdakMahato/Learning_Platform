@@ -1,0 +1,94 @@
+id: TOC-3.2
+type: lab
+arc: Arc 3 — Build the Checker
+experience_number: '3.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 6
+title: Complete, or It Isn't a Checker
+short_description: Watch a deliberately incomplete machine hit an undefined situation, use a coverage matrix to locate the gap, distinguish a currently-rejecting state from a genuine dead state, and repair a missing transition.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-3.1
+objectives:
+  - Observe what happens when a machine reaches a state/symbol pair with no defined destination.
+  - Use a transition coverage matrix to locate a missing transition.
+  - Distinguish a currently-rejecting-but-recoverable state from a genuine, irrecoverable dead state.
+  - Decide that a dedicated dead state is a convenience, not a requirement - completeness is what's required.
+  - Repair a real missing transition and confirm the machine is complete afterward.
+concepts:
+  - Completeness
+  - Dead State
+stages:
+  - type: text
+    title: "Complete, or It Isn't a Checker"
+    content: >
+      Determinism means at most one destination for every (state, symbol) pair. Completeness means
+      at least one. A DFA needs both: exactly one destination, for every state and every symbol, no
+      exceptions.
+
+
+      This investigation is about what goes wrong when completeness is missing - and how to notice
+      and repair it.
+
+  - type: visualization
+    title: "What Happens When We Forgot a Case?"
+    component: toc_dfa_completeness
+    require_completion: true
+    config:
+      mode: missing_transition_investigation
+
+  - type: visualization
+    title: "Transition Coverage Matrix"
+    component: toc_dfa_completeness
+    require_completion: true
+    config:
+      mode: coverage_matrix
+
+  - type: visualization
+    title: "Rejecting, But Not Dead"
+    component: toc_dfa_completeness
+    require_completion: true
+    config:
+      mode: ends_in_b_example
+
+  - type: visualization
+    title: "A Genuine Dead State"
+    component: toc_dfa_completeness
+    require_completion: true
+    config:
+      mode: at_most_two_example
+
+  - type: visualization
+    title: "Does Every DFA Need a Dead State?"
+    component: toc_dfa_completeness
+    require_completion: true
+    config:
+      mode: dead_state_question
+
+  - type: visualization
+    title: "Repair the Checker"
+    component: toc_dfa_completeness
+    require_completion: true
+    config:
+      mode: repair_activity
+
+  - type: completion
+    title: "Complete and Deterministic"
+    content: >
+      ✓ Watched an incomplete machine hit an undefined situation
+
+
+      ✓ Located a missing transition using a coverage matrix
+
+
+      ✓ Distinguished a currently-rejecting state from a genuine dead state
+
+
+      ✓ Confirmed a dedicated dead state is a convenience, not a requirement
+
+
+      ✓ Repaired a real missing transition
+
+
+      Continuing this investigation: **The Formal Machine**.

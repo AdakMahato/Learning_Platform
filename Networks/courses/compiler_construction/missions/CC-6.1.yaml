@@ -1,0 +1,109 @@
+id: CC-6.1
+type: investigation
+arc: Arc 6 — When the Parser Breaks
+experience_number: '6.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The First Crash
+short_description: We have already learned to run a working parser. Now watch a real one fail - and learn to separate a vague judgment about the source from specific, evidence-backed parser facts.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Observe a real Arc 5 parser failure and freeze its exact captured state.
+  - Separate a vague source judgment from a specific, evidence-backed parser fact.
+  - Recognize that continuing past a failure requires a deliberate recovery decision, and that stopping is a legitimate baseline.
+concepts:
+  - Parser Failure
+  - Diagnostic Evidence
+  - Stop at First Error
+stages:
+  - type: visualization
+    title: "A Program That Works"
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: a_program_that_works
+
+  - type: visualization
+    title: "Something Changed"
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: something_changed
+
+  - type: visualization
+    title: "Freeze the Crash"
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: freeze_the_crash
+
+  - type: visualization
+    title: "Not \"The Program Is Wrong\""
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: not_the_program_is_wrong
+
+  - type: visualization
+    title: "What Did the Parser Actually See?"
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: what_did_parser_see
+
+  - type: visualization
+    title: "The Incident Record"
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: the_incident_record
+
+  - type: visualization
+    title: "Locate the Failure"
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: locate_the_failure
+
+  - type: visualization
+    title: "Last Known Good State"
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: last_known_good_state
+
+  - type: visualization
+    title: "Evidence Before Interpretation"
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: evidence_before_interpretation
+
+  - type: visualization
+    title: "Can We Continue?"
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: can_we_continue
+
+  - type: visualization
+    title: "Why Failure Is Not the End"
+    component: cc_arc6_first_crash
+    require_completion: true
+    config:
+      mode: why_failure_is_not_the_end
+
+  - type: completion
+    title: "The First Crash: Complete"
+    content: >
+      ✓ Observed a real parser failure and froze its exact captured state
+
+
+      ✓ Separated a vague source judgment from specific, evidence-backed parser facts
+
+
+      ✓ Recognized that continuing past a failure requires a deliberate recovery decision
+
+
+      Next: read the crash site in depth - evidence, not guesses.

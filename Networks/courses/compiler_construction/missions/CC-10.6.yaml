@@ -1,0 +1,114 @@
+id: CC-10.6
+type: workshop
+arc: Arc 10 — Where Programs Live
+experience_number: '10.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "Inside the Stack Frame"
+short_description: "Build the program frame F0, tell frames from lexical scopes, and meet activation records as a clearly labelled general runtime concept."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Build and read the program frame."
+  - "Separate frames from scopes."
+  - "Identify activation-record components (transfer example)."
+concepts:
+  - Program Frame
+  - Frame Layout
+  - Activation Record
+  - Frame vs Scope
+stages:
+  - type: visualization
+    title: "Why Execution Contexts Need Frames"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: why_frames
+
+  - type: visualization
+    title: "Build the Program Frame F0"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: build_f0
+
+  - type: visualization
+    title: "Place the Locals"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: place_locals
+
+  - type: visualization
+    title: "Place the Temporaries"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: place_temps
+
+  - type: visualization
+    title: "Inspect the Blueprint"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: inspect_blueprint
+
+  - type: visualization
+    title: "Frame vs Lexical Scope"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: frame_vs_scope
+
+  - type: visualization
+    title: "Meet an Activation Record"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: activation_record
+
+  - type: visualization
+    title: "Identify Frame Components"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: frame_components
+
+  - type: visualization
+    title: "Nested Call Frames"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: nested_calls
+
+  - type: visualization
+    title: "Why ForgeLang V1 Has No Call Frames"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: why_no_call_frames
+
+  - type: visualization
+    title: "Repair a Frame Association"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: repair_frame
+
+  - type: visualization
+    title: "Generalize What a Frame Means"
+    component: cc_arc10_m6_frame
+    require_completion: true
+    config:
+      mode: generalize
+
+  - type: completion
+    title: "Inside the Stack Frame: Complete"
+    content: >
+      ✓ Build and read the program frame.
+
+      ✓ Separate frames from scopes.
+
+      ✓ Identify activation-record components (transfer example).
+
+      Next: the following mission builds on this.

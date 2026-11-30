@@ -1,0 +1,108 @@
+id: TOC-11.6
+type: puzzle
+arc: Arc 11 — Make the Rules Computable
+experience_number: '11.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: The Grammar Computation Engine
+short_description: Why arbitrary derivation search struggles, how dynamic programming fixes it, and the single most important sentence in this arc - what a CYK cell actually means.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - TOC-11.5
+objectives:
+  - Recognize why arbitrary derivation search wastes work on repeated overlapping subproblems.
+  - State precisely what a CYK cell represents - a set of nonterminals, never the substring itself.
+  - Explain why CYK requires a grammar already in CNF.
+  - Place the CYK algorithm's real procedural steps in the correct order.
+concepts:
+  - Dynamic Programming
+  - CYK Cell
+stages:
+  - type: visualization
+    title: "Can We Systematically Decide This?"
+    component: grammar_computation_engine
+    require_completion: true
+    config:
+      mode: membership_question
+      instance_id: toc116_membership
+
+  - type: visualization
+    title: "Why Arbitrary Derivation Search Struggles"
+    component: grammar_computation_engine
+    require_completion: true
+    config:
+      mode: why_derivation_search_awkward
+      instance_id: toc116_whyawkward
+
+  - type: visualization
+    title: "The Dynamic Programming Idea"
+    component: grammar_computation_engine
+    require_completion: true
+    config:
+      mode: dynamic_programming_idea
+      instance_id: toc116_dpidea
+
+  - type: visualization
+    title: "The Most Important Sentence in This Arc"
+    component: grammar_computation_engine
+    require_completion: true
+    config:
+      mode: cyk_cell_meaning_formalize
+      instance_id: toc116_cellmeaning
+
+  - type: visualization
+    title: "A Cell Does Not 'Store the Substring'"
+    component: grammar_computation_engine
+    require_completion: true
+    config:
+      mode: cyk_cell_vs_substring_misconception
+      instance_id: toc116_cellvssubstring
+
+  - type: visualization
+    title: "Why CYK Needs the Restricted CNF Form"
+    component: grammar_computation_engine
+    require_completion: true
+    config:
+      mode: why_cnf_required
+      instance_id: toc116_whycnf
+
+  - type: visualization
+    title: "A Brief Word on Complexity"
+    component: grammar_computation_engine
+    require_completion: true
+    config:
+      mode: complexity_intro
+      instance_id: toc116_complexity
+
+  - type: visualization
+    title: "Put the CYK Procedure in Order"
+    component: grammar_computation_engine
+    require_completion: true
+    config:
+      mode: cyk_algorithm_steps_overview
+      instance_id: toc116_algosteps
+
+  - type: visualization
+    title: "Time to Fill a Real Table"
+    component: grammar_computation_engine
+    require_completion: true
+    config:
+      mode: transition_to_table
+      instance_id: toc116_transition
+
+  - type: completion
+    title: "The Grammar Computation Engine — Complete"
+    content: >
+      ✓ Recognized why arbitrary derivation search wastes work
+
+
+      ✓ Stated precisely what a CYK cell represents
+
+
+      ✓ Explained why CYK requires CNF
+
+
+      ✓ Placed the CYK procedure's steps in the correct order
+
+      Now for the hands-on centerpiece: filling a real CYK table and reconstructing a real parse tree.

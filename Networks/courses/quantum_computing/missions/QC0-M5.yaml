@@ -1,0 +1,58 @@
+id: QC0-M5
+type: lab
+arc: 'Arc 0 — The Quantum Briefing: Beyond the Bit'
+experience_number: '0.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Measurement Gives Outcomes, Not a Peek at Both Values
+short_description: 'The team has a state description. Now they must interpret what an experiment on it can and cannot show:
+  one outcome per shot, a distribution over many shots, and what repeated measurement of the same system means.'
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Interpret one result versus a distribution, and explain that measuring a qubit yields an outcome according to the state
+  and the measurement, not a readout of every amplitude.
+stages:
+- type: visualization
+  design_id: M5-S1
+  title: 'S1: One shot'
+  component: qc_stage
+  config:
+    stage_id: QC0-M5-S1
+- type: visualization
+  design_id: M5-S2
+  title: 'S2: Repeated shots estimate a distribution'
+  component: qc_stage
+  config:
+    stage_id: QC0-M5-S2
+- type: visualization
+  design_id: M5-S3
+  title: 'S3: Theory, expectation and sample'
+  component: qc_stage
+  config:
+    stage_id: QC0-M5-S3
+  require_completion: true
+- type: visualization
+  design_id: M5-S4
+  title: 'S4: Measure again - same system or fresh preparation?'
+  component: qc_stage
+  config:
+    stage_id: QC0-M5-S4
+  require_completion: true
+- type: visualization
+  design_id: M5-S5
+  title: 'S5: What a Z measurement does not reveal'
+  component: qc_stage
+  config:
+    stage_id: QC0-M5-S5
+- type: visualization
+  design_id: M5-S6
+  title: 'S6: Interpret a 100-shot report'
+  component: qc_stage
+  config:
+    stage_id: QC0-M5-S6
+  require_completion: true
+- type: completion
+  title: QC0-M5 complete
+  content: You passed the 3 assessed gate(s) of this mission. Interpret one result versus a distribution, and explain that
+    measuring a qubit yields an outcome according to the state and the measurement, not a readout of every amplitude.

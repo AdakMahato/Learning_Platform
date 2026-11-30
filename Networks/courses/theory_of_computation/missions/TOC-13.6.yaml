@@ -1,0 +1,135 @@
+id: TOC-13.6
+type: workshop
+arc: Arc 13 — When a Stack Isn't Enough
+experience_number: '13.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: The CFL Closure Factory
+short_description: Build real grammars for union, concatenation, star, and reversal, filter a CFL through a regular language safely, then construct two concrete CFGs whose intersection is exactly the non-CFL you already proved.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-13.5
+objectives:
+  - Construct grammar-level closure for union, concatenation, star, and reversal.
+  - Explain why intersecting a CFL with a regular language stays context-free.
+  - Build two concrete CFGs whose intersection coincides with 0ⁿ1ⁿ2ⁿ.
+  - Chain closure facts to conclude CFLs are not closed under complement.
+  - Choose the closure operation that answers a given question strategically.
+concepts:
+  - CFL Closure Under Union
+  - CFL Closure Under Concatenation
+  - CFL Non-Closure Under Intersection
+  - Closure-Based Impossibility Proof
+stages:
+  - type: visualization
+    title: "Closure Under Union"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: union
+      instance_id: toc136_union
+
+  - type: visualization
+    title: "Closure Under Concatenation"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: concatenation
+      instance_id: toc136_concatenation
+
+  - type: visualization
+    title: "Closure Under Kleene Star"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: star
+      instance_id: toc136_star
+
+  - type: visualization
+    title: "Closure Under Reversal"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: reversal
+      instance_id: toc136_reversal
+
+  - type: visualization
+    title: "Closure Under Intersection With a Regular Language"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: regular_intersection
+      instance_id: toc136_regularintersection
+
+  - type: visualization
+    title: "Why Filtering by a Regular Language Is Safe"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: why_regular_filtering_safe
+      instance_id: toc136_whysafe
+
+  - type: visualization
+    title: "Construct L1 = {0ⁱ1ⁱ2ʲ}"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: construct_l1
+      instance_id: toc136_constructl1
+
+  - type: visualization
+    title: "Construct L2 = {0ⁱ1ʲ2ʲ}"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: construct_l2
+      instance_id: toc136_constructl2
+
+  - type: visualization
+    title: "Intersect L1 and L2"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: intersect_l1_l2
+      instance_id: toc136_intersect
+
+  - type: visualization
+    title: "Obtain 0ⁿ1ⁿ2ⁿ From the Intersection"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: obtain_0n1n2n
+      instance_id: toc136_obtain0n1n2n
+
+  - type: visualization
+    title: "The Structured Closure Proof"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: structured_closure_proof
+      instance_id: toc136_structuredproof
+
+  - type: visualization
+    title: "Choose a Closure Strategically"
+    component: cfl_closure_factory
+    require_completion: true
+    config:
+      mode: choose_closure_strategically
+      instance_id: toc136_choosestrategy
+
+  - type: completion
+    title: "The CFL Closure Factory — Complete"
+    content: >
+      ✓ Built grammar-level closure for union, concatenation, star, and reversal
+
+
+      ✓ Confirmed intersection with a regular language stays context-free
+
+
+      ✓ Constructed two real CFGs whose intersection is exactly 0ⁿ1ⁿ2ⁿ
+
+
+      ✓ Chained closure facts into a non-closure-under-complement argument
+
+      Next: walk the boundary between context-free and non-context-free across many unfamiliar languages.

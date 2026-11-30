@@ -1,0 +1,118 @@
+id: CAX-13.6
+type: capstone
+arc: "Arc 13 — ATLAS: Build, Break, Diagnose & Optimize a Computer"
+experience_number: "13.6"
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "Optimize ATLAS"
+short_description: "Five real workloads, a real performance dashboard, a bottleneck you must infer rather than being told, an explore-quantify-choose-verify candidate system that blocks unexplored choices, a real improve-one-worsen-another tradeoff, the percentage trap, and a budget-constrained design studio."
+difficulty: advanced
+estimated_time: 90
+prerequisites:
+  - CAX-13.5
+objectives:
+  - Read a real performance dashboard across CPU-bound, branch-heavy, memory-bound, device-transfer, and shared/parallel workloads.
+  - Infer a workload's real bottleneck from raw contribution evidence, never from a label.
+  - Explore, quantify, choose, and verify an optimization candidate - with unexplored candidates genuinely blocked from submission.
+  - Discover a real tradeoff where one metric improves while another worsens.
+  - Solve the percentage-trap numerical using frequency x penalty, not the largest raw rate.
+  - Compare the SAME candidate across two different workloads and see genuinely different effects.
+  - Design a budget-constrained ATLAS configuration for a chosen workload and objective.
+  - Justify a final architecture decision using an actual measurement, not a general belief.
+concepts:
+  - Bottleneck
+  - Amdahl's Law
+  - Parallel Speedup
+  - Parallel Efficiency
+  - SIMD
+  - Memory Contention
+stages:
+  - type: text
+    title: "Phase 8: Performance Engineering"
+    content: >
+      Every fault is repaired. ATLAS is functionally correct. Now the real work begins: making it fast, for a
+      workload and an objective that YOU choose - because there is no universally best architecture.
+
+  - type: visualization
+    title: "Performance Dashboard"
+    component: atlas_performance_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_6_dashboard
+      mode: workload_dashboard
+
+  - type: visualization
+    title: "Where Should You Investigate First?"
+    component: atlas_performance_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_6_bottleneck
+      mode: bottleneck_inference
+
+  - type: visualization
+    title: "Explore → Quantify → Choose → Verify"
+    component: atlas_performance_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_6_candidates
+      mode: candidate_exploration
+
+  - type: visualization
+    title: "A Larger Cache: Free Win, or a Tradeoff?"
+    component: atlas_performance_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_6_tradeoff
+      mode: tradeoff_demo
+
+  - type: visualization
+    title: "Which Deserves the Most Attention?"
+    component: atlas_performance_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_6_pcttrap
+      mode: percentage_trap
+
+  - type: visualization
+    title: "Same Candidate, Different Workloads"
+    component: atlas_performance_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_6_multiwl
+      mode: multi_workload_comparison
+      candidate: better_predictor
+
+  - type: visualization
+    title: "Architecture Design Studio"
+    component: atlas_performance_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_6_studio
+      mode: design_studio
+
+  - type: visualization
+    title: "Final Architecture Justification"
+    component: atlas_performance_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_6_justify
+      mode: final_justification
+
+  - type: completion
+    title: "ATLAS, Optimized"
+    content: >
+      ✓ Read a real performance dashboard across five distinct workloads
+
+      ✓ Inferred a real bottleneck from evidence, not a label
+
+      ✓ Explored, quantified, chose, and verified an optimization candidate under genuine gating
+
+      ✓ Discovered a real improve-one-worsen-another tradeoff
+
+      ✓ Solved the percentage trap using frequency × penalty
+
+      ✓ Compared the same candidate across two workloads with genuinely different effects
+
+      ✓ Designed a budget-constrained architecture and justified it with a real measurement
+
+      Continuing this investigation: **Break It Yourself, Then Solve the Unknown**.

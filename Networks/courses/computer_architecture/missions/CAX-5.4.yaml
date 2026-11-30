@@ -1,0 +1,129 @@
+id: CAX-5.4
+type: lab
+arc: Arc 5 — Upgrade the Brain
+experience_number: '5.4'
+experience_index_in_arc: 3
+experience_count_in_arc: 9
+title: "A Real Stack: SP, PUSH, POP, and What Happens When It Breaks"
+short_description: The abstract LIFO structure from Experience 5.3, built for real out of a dedicated Stack Pointer, ordinary memory, and two new instructions - then deliberately driven into underflow and exhaustion.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-5.3
+objectives:
+  - Explain PUSH and POP as SP update plus ordinary memory access, using no new hardware concept.
+  - State the stack's growth direction and SP's exact meaning at every moment.
+  - Distinguish stack underflow from stack exhaustion and explain why neither is automatically prevented.
+concepts:
+  - Stack Pointer
+  - PUSH
+  - POP
+  - Stack Underflow
+  - Stack Exhaustion
+stages:
+  - type: text
+    title: Building the Abstract Stack From Real Parts
+    content: >
+      A real machine doesn't get a magic "stack gadget." It gets ONE new piece of dedicated state - the **Stack
+      Pointer (SP)** - plus two new instructions, PUSH and POP, built entirely from ordinary memory reads and writes
+      you already fully understand.
+
+  - type: concept
+    title: "PUSH and POP, Defined Precisely"
+    content: |
+      This machine's stack grows DOWNWARD - lower addresses hold more recently pushed values.
+
+      PUSH reg:   SP <- SP - 1  ;  Memory[SP] <- reg
+      POP  reg:   reg <- Memory[SP]  ;  SP <- SP + 1
+
+      SP always names the address of the most-recently-pushed, not-yet-popped value (or, on an empty stack, one past
+      where the first push will land).
+    sections:
+      - title: Notice the order inside each instruction
+        content: >
+          PUSH decrements SP BEFORE writing - it must claim a free slot before using it. POP reads BEFORE
+          incrementing SP - it must retrieve the value before declaring that slot free again. Reversing either order
+          would corrupt data.
+
+  - type: visualization
+    title: PUSH and POP for real - then break it on purpose
+    component: stack_lab
+    require_completion: true
+    config:
+      instance_id: cax5_4_machine
+      mode: stack_machine
+      sp: 999
+      stack_limit: 996
+      registers: {1: 7, 2: 5, 3: 12}
+
+  - type: choice
+    question: "SP currently equals sp_initial (nothing has been pushed). What happens if POP executes anyway?"
+    options:
+      - The machine automatically refuses and raises an error
+      - "It reads whatever stale value happens to sit at that memory address and continues - this is stack underflow, a real, silent failure"
+      - It always returns exactly 0
+    correct: 1
+    explanation: >
+      This teaching machine has no hardware guard against popping an empty stack - it reads whatever value happens to
+      be sitting there and keeps going. Stack underflow is a real, silent failure mode, not an automatic error.
+
+  - type: choice
+    question: "PUSH keeps executing past stack_limit. What actually happens?"
+    options:
+      - PUSH is automatically blocked once stack_limit is reached
+      - "SP keeps decrementing and Memory keeps being written, straight into memory that belongs to something else - this is stack exhaustion"
+      - The pushed value is simply discarded
+    correct: 1
+    explanation: >
+      Exactly like underflow, exhaustion is not automatically prevented - PUSH has no built-in awareness of
+      stack_limit at all. It keeps writing downward, silently colliding with whatever memory sits below it.
+
+  - type: text
+    title: A Misconception Worth Closing Directly
+    content: >
+      Underflow and exhaustion are NOT the same failure, even though both come from an unmatched PUSH/POP count.
+      Underflow is popping when nothing was pushed (reading stale/garbage data). Exhaustion is pushing so much that
+      the stack collides with other memory (corrupting real data). One reads garbage; the other overwrites something
+      real.
+
+  - type: text
+    title: "Someone Proposes a Fix — Does It Actually Work?"
+    content: >
+      A colleague hears about underflow and proposes a one-line guard: "Before every POP, check `if SP == 0: refuse
+      to pop.`" In this machine, SP starts at 999 (`sp_initial`) and only ever moves in the 990s-and-below range while
+      the stack is in use. Before deciding whether this guard works, look again at the exact numbers from the
+      visualization above: SP starts at 999, and the empty-stack condition is SP == sp_initial (999) - not SP == 0.
+
+  - type: choice
+    question: "Does the proposed guard - `if SP == 0: refuse to pop` - actually prevent underflow on this machine?"
+    options:
+      - "Yes - checking whether SP has reached its lowest possible value correctly catches an empty stack"
+      - "No - this machine's empty-stack condition is SP == sp_initial (999), not SP == 0; SP never gets anywhere near 0 in normal use, so this guard would never trigger and underflow remains completely unprevented"
+      - "It partially works - it would catch underflow only after stack_limit is also reached"
+    correct: 1
+    explanation: >
+      The guard checks the wrong reference point. "Empty" on this machine means SP has returned to sp_initial (999),
+      because that's where PUSH started counting down from - not the number 0. A guard written against a plausible-
+      sounding but wrong constant (0) looks reasonable and compiles fine, but silently never fires, which is exactly
+      the kind of proposed fix that needs checking against the machine's ACTUAL numbers rather than trusted on
+      instinct. A guard that would genuinely work here is `if SP >= sp_initial: refuse to pop`.
+
+  - type: completion
+    title: You Built a Real Stack
+    content: >
+      ✓ Defined PUSH and POP precisely as SP update plus ordinary memory access - no new hardware concept
+
+
+      ✓ Stated this machine's stack convention: grows downward, SP names the most-recently-pushed slot
+
+
+      ✓ Distinguished stack underflow (reading past nothing pushed) from stack exhaustion (pushing past available
+      space), and explained why this machine catches neither automatically
+
+
+      ✓ Evaluated a proposed underflow guard against this machine's actual SP/sp_initial values, and found it silently
+      never fires - a guard is only as good as the reference point it checks against
+
+
+      The stack is real now, not just an abstract idea. Continuing this investigation: **The Same Code, Needed From
+      Everywhere**.

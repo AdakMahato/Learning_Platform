@@ -1,0 +1,113 @@
+id: ML-025
+
+type: story
+
+section: "Arc 2 — The Language of Data"
+
+title: "The Average Can Lie"
+
+short_description: "The manager says deliveries take about 44 minutes. One look at the data makes you wonder."
+
+difficulty: intermediate
+
+estimated_time: 17
+
+prerequisites: []
+
+objectives:
+  - "Observe, with a hand-calculated example, how one unusual value can pull the mean away from what feels typical."
+  - "Explain why the choice between mean and median depends on the data's shape and the question being asked."
+  - "Reason about a suspicious value without assuming it's automatically bad data."
+
+concepts:
+  - "Mean"
+  - "Median"
+  - "Outlier"
+
+stages:
+  - type: text
+    title: "\"About 44 Minutes\""
+    content: >
+      The manager says: **"Our typical delivery is about 44 minutes."**
+
+
+      Here are 7 recent delivery times, in minutes:
+
+
+      `30, 31, 32, 34, 35, 36, 120`
+
+  - type: question
+    question: "Just looking at this data - does 44 minutes actually feel typical?"
+    feedback: "Six of the seven deliveries are clustered between 30 and 36 minutes - only one, 120, is way out on its own. Worth checking the actual numbers before trusting the manager's number."
+
+  - type: concept
+    title: "Calculate Both"
+    content: >
+      Let's calculate the mean and median from the real data, step by step.
+    sections:
+      - title: "Mean"
+        content: >
+          ```
+          30 + 31 + 32 + 34 + 35 + 36 + 120 = 318
+
+          number of observations = 7
+
+          mean = 318 ÷ 7 ≈ 45.43
+          ```
+      - title: "Median"
+        content: >
+          Ordered: `30  31  32  34  35  36  120`
+
+
+          With 7 ordered values, the middle one is the **median: 34**.
+
+  - type: question
+    question: "Which number - the mean (≈45.43) or the median (34) - better describes the experience of most deliveries in this dataset? Explain your reasoning."
+    feedback: >
+      For six of the seven deliveries here, 34 is much closer to what actually happened than
+      45.43 is - the mean got pulled upward by the single 120-minute delivery, since every value
+      (including the extreme one) contributes to it, while the median barely noticed it at all.
+      That said, this doesn't mean the median is always the better choice - it depends on the
+      data's shape and exactly what question you're trying to answer.
+
+  - type: concept
+    title: "Not a Universal Rule"
+    content: >
+      It's tempting to conclude "median is always better" - resist that.
+    sections:
+      - title: "Why this would be an overstatement"
+        content: >
+          The median won this particular comparison because of this particular dataset's shape -
+          one extreme value pulling away from a tight cluster. In a dataset without extreme values,
+          mean and median often land close together, and the mean has real advantages (it uses
+          every observation, and many further statistical tools are built directly on it). The
+          right choice depends on the shape of the data and the question, not a fixed rule.
+
+  - type: text
+    title: "Is 120 Necessarily Bad Data?"
+    content: >
+      Look again at that 120-minute delivery.
+
+  - type: choice
+    question: "Is 120 necessarily bad data?"
+    options:
+      - "Yes - any value that far from the rest must be an error"
+      - "Not necessarily - it could be a data-entry error, but it could also be a rare legitimate event, an exceptional delivery, a measurement issue, or a genuinely important real-world event"
+    correct: 1
+    explanation: >
+      A value can look unusual and still be completely real - a severe storm, a road closure, a
+      restaurant delay. We're not deciding what happened here yet - just noticing that "unusual"
+      and "wrong" are not the same claim. Formal outlier handling comes later, in Find the Strange
+      One.
+
+  - type: completion
+    title: "You Can Spot When the Average Misleads"
+    content: >
+      ✓ Watched one extreme value pull the mean away from what most deliveries felt like
+
+      ✓ "Median is always better" - explicitly rejected as an overstatement
+
+      ✓ An unusual value isn't automatically bad data
+
+
+      Next up: **Same Average, Different Story**

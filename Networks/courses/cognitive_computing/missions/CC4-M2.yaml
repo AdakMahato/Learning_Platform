@@ -1,0 +1,104 @@
+id: CC4-M2
+type: investigation
+arc: Arc 4 — Let the Network Grow
+experience_number: '4.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Residuals Are Clues
+short_description: Define a residual, work one by hand, compute a small MSE, compare training and validation error, find where errors stay patterned, compare an altered baseline,
+  and learn why residuals guide a search without determining the answer.
+difficulty: beginner
+estimated_time: 14
+objectives:
+- Use the convention e = target − score and interpret its sign.
+- Compute a residual, squared errors and an MSE step by step.
+- Keep training MSE and validation MSE separate; validation labels never fit anything.
+- Explain why residuals guide the next change but do not define one best feature.
+stages:
+- type: visualization
+  design_id: CC4-M2-S1
+  title: Predict the residual signs
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: residual
+    view: predict
+    intro: Where will the line's errors be positive and where negative? Commit, then reveal.
+- type: visualization
+  design_id: CC4-M2-S2
+  title: What a residual means
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: residual
+    view: define
+    intro: e = t − ŷ. Positive means under-scored; negative means over-scored.
+- type: visualization
+  design_id: CC4-M2-S3
+  title: One residual, fully worked
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: residual
+    view: worked
+    intro: Substitute into the fitted line and compute a residual for a canonical row.
+- type: visualization
+  design_id: CC4-M2-S4
+  title: Squared errors and a small MSE
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: residual
+    view: squares
+    intro: Square four residuals and average them.
+- type: visualization
+  design_id: CC4-M2-S5
+  title: Training and validation separately
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: residual
+    view: metrics
+    intro: Two metric panels; validation labels are not used to fit.
+- type: visualization
+  design_id: CC4-M2-S6
+  title: Where errors stay patterned
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: residual
+    view: region
+    intro: Filter the error map by region and compare regions.
+- type: visualization
+  design_id: CC4-M2-S7
+  title: A deliberately altered baseline
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: residual
+    view: altered
+    intro: Recompute residuals and metrics for a hand-altered line and compare.
+- type: visualization
+  design_id: CC4-M2-S8
+  title: Clues, not a recipe
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: residual
+    view: reasoning
+    intro: Residuals say where the model is wrong, not which feature fixes it.
+- type: completion
+  title: Residuals Read
+  content: '✓ e = t − ŷ, in every mission
+
+
+    ✓ MSE is the average squared residual, reported separately for training and validation
+
+
+    ✓ The least-squares line has the lowest training MSE any line can reach
+
+
+    ✓ Residuals guide a search; they do not define the best feature
+
+
+    *Next: build candidate features and let them audition.*'

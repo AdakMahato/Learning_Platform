@@ -1,0 +1,62 @@
+id: ML-074
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "The Least-Squares Idea"
+
+short_description: "Two candidate lines. Same three points. Which one actually fits better?"
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Compare two candidate lines by computing and summing their squared residuals."
+  - "Understand least squares as choosing the line that minimizes total squared residual error."
+
+concepts:
+  - "Least squares"
+
+stages:
+  - type: text
+    title: "Since No Line Is Perfect, Which Is Best?"
+    content: >
+      If no single line can hit every point, we need a way to compare candidate lines and say
+      which one fits *better*. Here are two candidates, described only by their residuals on the
+      same three points.
+
+  - type: visualization
+    title: "Compare Line A and Line B"
+    component: ml_least_squares_lab
+    require_completion: true
+    config:
+      instance_id: ml074_lsq
+
+  - type: concept
+    title: "Least Squares"
+    content: >
+      **Least squares chooses the line that minimizes the total squared residual error.** You
+      just did this by hand: squared each residual, summed them, and picked the smaller total.
+      That comparison IS the least-squares criterion - not a new idea, just formalized.
+    sections:
+      - title: "Why not just compare the raw residual sums?"
+        content: "The next activity answers exactly that question."
+
+  - type: completion
+    title: "YOU CAN NOW COMPARE LINES BY SUM OF SQUARED RESIDUALS"
+    content: >
+      ✓ Squared and summed residuals for two candidate lines
+
+      ✓ Correctly identified the better-fitting line
+
+      ✓ Connected this comparison to the phrase "least squares"
+
+
+      Next: why square the residuals at all, instead of just adding them up directly?
+
+
+      Next: **Why Square the Errors?**

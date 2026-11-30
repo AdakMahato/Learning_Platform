@@ -1,0 +1,107 @@
+id: TOC-5.2
+type: puzzle
+arc: Arc 5 — One Rule, Many Views
+experience_number: '5.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 7
+title: Read the Pattern
+short_description: How do we know what a regular expression actually means? Precedence, grouping, and a real graphical syntax tree settle it - never memorization alone.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-5.1
+objectives:
+  - Understand regex precedence and grouping using parentheses.
+  - Interpret a regex's structure using a real syntax tree.
+  - Test strings against a regular expression with a structural explanation for failures.
+  - Generate a bounded (never claimed complete) sample of a regex's language.
+concepts:
+  - Regular Expression
+  - Precedence
+stages:
+  - type: text
+    title: "Read the Pattern"
+    content: >
+      ab|c and a(b|c) look almost identical - but they describe different languages. How do we know which
+      one an expression actually means? Precedence: star binds tightest, then concatenation, then alternation.
+
+  - type: visualization
+    title: "Same Symbols, Different Structure"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: precedence
+      instance_id: toc52_prec1
+      pair_index: 0
+
+  - type: visualization
+    title: "Star Binds Tighter Than Concatenation"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: precedence
+      instance_id: toc52_prec2
+      pair_index: 1
+
+  - type: visualization
+    title: "The Syntax Tree Makes Structure Visible"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: syntax_tree
+      instance_id: toc52_tree
+      expr: "(a|b)*c"
+      alphabet: ["a", "b", "c"]
+
+  - type: visualization
+    title: "Testing With a Real Explanation"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: tester
+      instance_id: toc52_tester
+      expr: "a(b|c)*"
+      input_options: ["abcb", "abb", "a", "abbc", "ac", "b"]
+
+  - type: visualization
+    title: "Bounded Samples Are Evidence, Not Proof"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: sampling
+      instance_id: toc52_sample
+      expr: "(a|b)*"
+      alphabet: ["a", "b"]
+
+  - type: visualization
+    title: "Build Your Own"
+    component: toc_regex_workbench
+    require_completion: true
+    config:
+      mode: construction
+      instance_id: toc52_construct
+      alphabet: ["a", "b"]
+
+  - type: question
+    question: "In your own words, why does ab|c mean (ab)|c and not a(b|c)?"
+    feedback: >
+      Alternation is the LOWEST-precedence operator - it splits the whole expression into its widest
+      possible left and right halves, exactly the opposite of binding tightly.
+
+  - type: completion
+    title: "Read the Pattern — Complete"
+    content: >
+      ✓ Confirmed precedence changes which strings a regex matches
+
+
+      ✓ Used a real graphical syntax tree to see structure, not just text
+
+
+      ✓ Tested strings with a structural (never generic) explanation
+
+
+      ✓ Built your own regular expression from a small palette
+
+      You can now read, test, and build regular expressions with real confidence in their structure. Next:
+      can we describe the same kind of language a completely different way - by generating it, not
+      pattern-matching it?

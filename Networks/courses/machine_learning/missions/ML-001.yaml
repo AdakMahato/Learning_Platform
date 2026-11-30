@@ -1,0 +1,136 @@
+id: ML-001
+
+type: puzzle
+
+section: "Arc 0 — Welcome to the ML World"
+
+title: "Can You Find the Pattern?"
+
+short_description: "Three small datasets. Can you spot what's really going on in each one?"
+
+difficulty: beginner
+
+estimated_time: 10
+
+prerequisites: []
+
+objectives:
+  - "Practice reading a small dataset and describing the pattern it shows, without naming an algorithm."
+  - "Recognize that real data is often noisy or ambiguous, not perfectly clean."
+
+concepts:
+  - "Learning from Examples"
+  - "Dataset"
+  - "Observation"
+
+# Completion criterion: successfully classify all 3 pattern scenarios
+# (Puzzles A, B, and C), including an explanation for the ambiguous
+# example (Puzzle C).
+stages:
+  - type: text
+    title: "Puzzle A: Hours Studied vs. Result"
+    content: >
+      | Hours studied | Result |
+      |---|---|
+      | 1 | Fail |
+      | 2 | Fail |
+      | 4 | Pass |
+      | 5 | Pass |
+      | 7 | Pass |
+
+
+      What pattern do you see?
+
+  - type: choice
+    question: "Puzzle A — what pattern do you see?"
+    options:
+      - "Clear increasing pattern"
+      - "Clear decreasing pattern"
+      - "Groups, unrelated to order"
+      - "No obvious simple pattern"
+    correct: 0
+    explanation: >
+      Good observation. As study hours increase, the examples generally become more likely to be
+      Pass. But this does not mean study hours alone determine the result - other things (sleep,
+      the exam's difficulty, prior knowledge) could matter too.
+
+  - type: text
+    title: "Puzzle B: Temperature vs. Ice-Cream Sales"
+    content: >
+      | Temperature | Ice-cream sales |
+      |---|---|
+      | 12°C | Low |
+      | 18°C | Medium |
+      | 25°C | High |
+      | 31°C | High |
+
+
+      What pattern do you see?
+
+  - type: choice
+    question: "Puzzle B — what pattern do you see?"
+    options:
+      - "Clear increasing pattern"
+      - "Clear decreasing pattern"
+      - "Groups, unrelated to order"
+      - "No obvious simple pattern"
+    correct: 0
+    explanation: >
+      As temperature rises, sales rise too - a clean increasing pattern. Notice it also "flattens
+      out" at the top (25°C and 31°C are both High) - real patterns aren't always a perfectly
+      straight line either.
+
+  - type: text
+    title: "Puzzle C: Visits vs. Purchase"
+    content: >
+      | Visits | Purchase? |
+      |---|---|
+      | 1 | No |
+      | 2 | No |
+      | 3 | Yes |
+      | 4 | No |
+      | 5 | Yes |
+      | 6 | Yes |
+
+
+      What pattern do you see? This one's messier than the first two - look closely.
+
+  - type: choice
+    question: "Puzzle C — what pattern do you see?"
+    options:
+      - "Clear increasing pattern"
+      - "Clear decreasing pattern"
+      - "Groups, unrelated to order"
+      - "No obvious simple pattern"
+    correct: 3
+    explanation: >
+      There's a loose tendency (more visits → more likely to purchase), but visit 4 breaks it -
+      "No" after three straight "Yes"-leaning visits. Real data can contain noise, ambiguity, and
+      genuine exceptions. A pattern doesn't have to be perfect to still be useful.
+
+  - type: concept
+    title: "Pattern ≠ Certainty"
+    content: >
+      Every dataset you just looked at had *some* pattern - but none of them let you predict the
+      outcome with 100% certainty, even Puzzle A and B.
+    sections:
+      - title: "Why this matters"
+        content: >
+          Real-world data almost always contains noise (small random variation), ambiguity
+          (cases that could reasonably go either way), and exceptions (genuine outliers). Finding
+          a useful pattern doesn't mean finding a perfect rule - it means finding something that
+          holds up *most* of the time, which is exactly what makes prediction genuinely useful
+          rather than trivial.
+
+  - type: completion
+    title: "You Can Spot a Pattern"
+    content: >
+      ✓ Reading a small dataset for its underlying pattern
+
+      ✓ Recognizing noisy, ambiguous, real-world data
+
+      ✓ Understanding that pattern ≠ certainty
+
+
+      Next up: **Teach the Machine** - where you'll build an actual model from examples, not just
+      describe a pattern by eye.

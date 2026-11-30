@@ -1,0 +1,104 @@
+id: CC0-M8
+type: capstone
+arc: "Arc 0 — The Case of Aster's Unreliable Alarm"
+experience_number: '0.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "Shift Handover: Defend the Design"
+short_description: The next team takes over before dawn and will not accept "the graph looked reassuring." Face an unseen, uncertain case, defend your design with evidence, and commit a versioned Arc 0 Blueprint.
+difficulty: intermediate
+estimated_time: 14
+objectives:
+  - Handle an unseen case with missing evidence without claiming certainty.
+  - Defend the baseline, its limits and the architecture with evidence from the cases.
+  - Choose an improvement that addresses a failure mode you identified.
+  - Compare your first hypothesis with your final conclusion and commit the Arc 0 baseline.
+stages:
+  - type: text
+    design_id: M8-S1
+    title: "Handover request"
+    content: >
+      The next team takes over before dawn. They need to know what the current alarm can and cannot tell them, why the initial alert
+      was emitted, which checks are necessary, and how the proposed system should handle the next uncertain incident.
+
+
+      They will not accept "the graph looked reassuring" as a justification.
+
+  - type: visualization
+    design_id: M8-S2
+    title: "Inspect the current Blueprint"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: blueprint_view
+
+  - type: visualization
+    design_id: M8-S3
+    title: "Unseen case E"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m8_unseen
+
+  - type: visualization
+    design_id: M8-S4
+    title: "Evidence-based defense"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m8_defense
+
+  - type: visualization
+    design_id: M8-S5
+    title: "Validate the handover package"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: handover_dossier
+
+  - type: visualization
+    design_id: M8-S6
+    title: "Improve one design decision"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m8_improve
+
+  - type: visualization
+    design_id: M8-S7
+    title: "Reflect on your initial hypothesis"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m8_reflect
+
+  - type: visualization
+    design_id: M8-S8
+    title: "Commit Arc 0"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: commit
+
+  - type: completion
+    title: "Handover Complete"
+    content: >
+      ✓ Treated a stale smoke reading as unknown, and answered an uncertain case without claiming certainty
+
+
+      ✓ Defended the baseline, its limits and the architecture with evidence from the cases
+
+
+      ✓ Selected an improvement tied to a failure mode you found
+
+
+      ✓ Committed a versioned Arc 0 snapshot (`arc0_baseline`) - a baseline, not a finished cognitive system
+
+
+      *You did not teach Aster to think by adding one clever rule. You found out why a decision system needs explicit objectives,
+      reliable evidence handling, multiple specialised capabilities, traceable decisions, and ways to learn from outcomes. The next
+      arc begins with one mechanism in depth: how a feedforward neural network turns numbers into an output.*

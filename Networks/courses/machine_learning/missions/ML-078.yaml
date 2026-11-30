@@ -1,0 +1,88 @@
+id: ML-078
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "MAE, MSE, or RMSE?"
+
+short_description: "Three metrics. None of them is universally best."
+
+difficulty: intermediate
+
+estimated_time: 20
+
+prerequisites: []
+
+objectives:
+  - "Choose an appropriate error metric based on what a situation actually requires."
+  - "Avoid treating any single metric as universally superior."
+
+concepts:
+  - "MAE"
+  - "MSE"
+  - "RMSE"
+
+stages:
+  - type: text
+    title: "Three Tools, Different Jobs"
+    content: >
+      You now know MAE (Arc 1), MSE, and RMSE. None of them is "the correct one" - each answers
+      a slightly different question.
+
+  - type: choice
+    question: "A manager wants an error number expressed directly in minutes, easy to explain to non-technical stakeholders. Which metric fits best?"
+    options:
+      - "MSE, because bigger numbers seem more precise"
+      - "MAE or RMSE - both are in the target's original units"
+      - "None of them can be expressed in minutes"
+    correct: 1
+    feedback_correct: "Right - MSE is in squared units and is awkward to explain directly. MAE and RMSE both land back in minutes, making them easier to communicate."
+    feedback_incorrect: "MSE stays in squared units, which is hard to explain plainly. MAE and RMSE both return to the original units (minutes) and are easier to communicate."
+
+  - type: choice
+    question: "A logistics team says a single 60-minute-late delivery is far more damaging than several 5-minute delays combined. Which metric penalizes that one large error more heavily?"
+    options:
+      - "MAE - treats every unit of error the same regardless of size"
+      - "MSE or RMSE - large errors get squared, which penalizes them disproportionately"
+    correct: 1
+    feedback_correct: "Right - since MSE/RMSE both square each error before averaging, a single large error contributes disproportionately more than several small ones."
+    feedback_incorrect: "MAE treats a 60-minute error and 12 five-minute errors as equally 'bad' in total. MSE/RMSE punish the single large error harder because of the squaring."
+
+  - type: choice
+    question: "A dataset has a few extreme, likely data-quality outlier errors that shouldn't dominate the evaluation. Which metric is more robust to a few extreme errors?"
+    options:
+      - "MAE - it doesn't square errors, so one huge error doesn't dominate the total as much"
+      - "MSE or RMSE - squaring makes them more robust to outliers"
+    correct: 0
+    feedback_correct: "Right - because MAE doesn't square errors, a handful of extreme errors have less disproportionate influence on the final number compared to MSE/RMSE."
+    feedback_incorrect: "MSE/RMSE are actually MORE sensitive to extreme errors, not less, because of the squaring. MAE is the more robust choice here."
+
+  - type: question
+    question: "Summarize, in your own words: when would you reach for MAE, and when would you reach for MSE/RMSE?"
+    feedback: >
+      Strong answers mention: MAE when you want a plain, robust, in-units error summary, or when
+      extreme errors shouldn't dominate the evaluation. MSE/RMSE when large errors are
+      genuinely more costly and should be penalized more heavily, or when the metric feeds into
+      an optimization process (like fitting a model) where squaring has useful mathematical
+      properties.
+
+  - type: concept
+    title: "No Universal Winner"
+    content: >
+      This mirrors Arc 3's normalization-vs-standardization lesson: the right metric depends on
+      what actually matters for the specific problem, never a fixed rule.
+
+  - type: completion
+    title: "YOU CAN NOW CHOOSE BETWEEN REGRESSION METRICS"
+    content: >
+      ✓ Matched MAE, MSE, and RMSE to situations where each fits best
+
+      ✓ Explained your reasoning rather than memorizing a rule
+
+
+      You now have the tools to evaluate a fitted line. Next: how does a model actually get fit
+      in the first place?
+
+
+      Next: **Meet the Cost Function**

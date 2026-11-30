@@ -1,0 +1,184 @@
+id: CAX-5.11
+type: workshop
+arc: Arc 5 — Upgrade the Brain
+experience_number: '5.11'
+experience_index_in_arc: 9
+experience_count_in_arc: 9
+title: Upgrade the Brain
+short_description: A genuinely new program that combines the register file, the stack, a procedure call, and a branch loop - then the arc's mini-capstone, diagnosing two independent faults in the upgraded machine from evidence alone.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - CAX-5.10
+objectives:
+  - Predict and verify a complete program that exercises the register file, the stack, procedures, and branching together.
+  - Diagnose two independent, evidence-only faults specific to this arc's new instructions.
+  - Name concretely what changed in this ISA to make Arc 5's upgrade possible, and what real cost that upgrade had.
+concepts:
+  - Stack Pointer
+  - Procedure Call
+  - Conditional Branch
+stages:
+  - type: text
+    title: "Everything This Arc Built, Working Together"
+    content: >
+      Every Arc 5 experience so far worked on ONE mechanism in isolation: the register file, the stack, CALL/RET,
+      branching. This program uses all four together - PUSH, POP, CALL, RET, CMP, BEQ, and JUMP, in one real,
+      complete run.
+
+  - type: visualization
+    title: Predict, then run the complete integration program
+    component: upgrade_challenge_lab
+    require_completion: true
+    config:
+      instance_id: cax5_11_integration
+      mode: integration
+      pc: 100
+      program:
+        100: "ADDI R1, R0, #3"
+        101: "CALL 200"
+        102: "STORE R2, [20]"
+        103: "HALT"
+        200: "PUSH R1"
+        201: "ADDI R2, R0, #0"
+        202: "POP R3"
+        203: "CMP R3, R0"
+        204: "BEQ #4"
+        205: "ADDI R2, R2, #1"
+        206: "ADDI R3, R3, #-1"
+        207: "PUSH R3"
+        208: "JUMP 202"
+        209: "RET"
+      data_memory: {20: 0}
+      sp: 999
+      stack_limit: 990
+      target_addr: 20
+      target_desc: "Memory[20]"
+
+  - type: choice
+    question: "The procedure at address 200 counts R1's value down to 0 inside a CMP/BEQ/JUMP loop, using PUSH/POP each iteration. What does R2 end up holding when it returns?"
+    options:
+      - The final value of R1 after counting down (0)
+      - "The NUMBER of loop iterations it took to count R1 down to 0 - which equals R1's original value"
+      - Always 0, regardless of R1's starting value
+    correct: 1
+    explanation: >
+      R2 increments once per loop iteration, and the loop runs exactly once per unit R1 counts down - so R2 ends up
+      equal to R1's ORIGINAL value, not its final one.
+
+  - type: text
+    title: "Bring the Upgraded Machine to Its Limit: the Arc's Mini-Capstone"
+    content: >
+      You've now run the register file, the stack, a procedure, and a loop together correctly. The mini-capstone
+      applies the same evidence-only diagnosis discipline from every previous arc - but to faults that only this
+      arc's new instructions can produce.
+
+  - type: text
+    title: Something Is Wrong With This PUSH
+    content: >
+      Below is only raw evidence: the instruction, its decoded fields, what actually happened this cycle, and the
+      expected-vs-actual state. Nothing here names the cause directly.
+
+  - type: visualization
+    title: Diagnose the first fault
+    component: upgrade_challenge_lab
+    require_completion: true
+    config:
+      instance_id: cax5_11_diag1
+      mode: diagnosis
+      fault: wrong_sp_direction
+      instruction: "PUSH R1"
+      registers: {1: 7}
+      sp: 999
+      stack_limit: 990
+
+  - type: choice
+    question: "The evidence shows SP moved to 1000 (from 999) after a PUSH. What does that single fact indicate?"
+    options:
+      - The wrong register's value was pushed
+      - "SP updated in the wrong direction - this stack's convention requires PUSH to DECREMENT SP, and it incremented instead"
+      - Nothing is wrong - SP can move either direction
+    correct: 1
+    explanation: >
+      This stack's entire convention (descending, most-recent-push at the lowest occupied address) depends on PUSH
+      always decrementing SP first. An SP that increased after a PUSH is evidence of exactly one thing: the direction
+      itself is wrong.
+
+  - type: text
+    title: A Second, Independent Fault
+    content: >
+      A different cycle, a different new instruction. Work through the same evidence-based process independently.
+
+  - type: visualization
+    title: Diagnose a second, independent fault
+    component: upgrade_challenge_lab
+    require_completion: true
+    config:
+      instance_id: cax5_11_diag2
+      mode: diagnosis
+      fault: wrong_return_address
+      instruction: "CALL 200"
+      registers: {}
+      sp: 999
+      stack_limit: 990
+
+  - type: choice
+    question: "The evidence shows CALL saved a return address one less than expected, but PC correctly jumped to the target. What does that combination indicate?"
+    options:
+      - "The saved return address itself is wrong, even though the jump to the procedure worked correctly"
+      - The procedure was called at the wrong address entirely
+      - Nothing is wrong - the return address is always approximate
+    correct: 0
+    explanation: >
+      A correct jump to the target combined with a wrong saved address isolates the fault precisely to the
+      return-address calculation - later, RET would return one instruction too early, silently re-executing part of
+      the caller.
+
+  - type: concept
+    title: "What Actually Changed to Make This Arc Possible"
+    content: >
+      Arc 4's ISA used all 8 possible values of its 3-bit opcode field - there was no room left for PUSH, POP, CALL,
+      RETURN, JUMP, or a branch. This arc's real upgrade: the opcode field widened to 4 bits (16 slots, 15 used), and
+      the immediate field paid the real cost - shrinking from 7 bits to 6 (range -64..63 became -32..31). That is a
+      genuine, unavoidable density-vs-capability tradeoff, not a contrived example - it is the exact instruction-set
+      design tradeoff Experience 5.8 taught, actually realized in this course's own machine.
+    sections:
+      - title: What did NOT change
+        content: >
+          Every one of Arc 4's original 8 opcodes kept its exact meaning and relative ordering. Nothing about ADD,
+          SUB, AND, MOV, ADDI, LOAD, STORE, or HALT's own behavior changed - Arc 4's own missions, tests, and mental
+          model remain completely valid. Only the machine's CAPACITY grew.
+
+  - type: choice
+    question: "Arc 4's immediate range was -64..63. After this arc's upgrade, what is it, and why?"
+    options:
+      - "Still -64..63 - nothing about the immediate field changed"
+      - "-32..31 - the immediate field shrank from 7 bits to 6 bits, the direct cost of widening the opcode field to fit new instructions"
+      - It grew, since the machine got more capable overall
+    correct: 1
+    explanation: >
+      Widening the opcode field by one bit, inside a still-16-bit instruction word, had to take that bit from
+      somewhere - it came from the immediate field, honestly shrinking its range as a real, stated consequence, not a
+      hidden one.
+
+  - type: completion
+    title: You Upgraded the Machine's Brain
+    content: >
+      ✓ Predicted and verified a complete program combining the register file, the stack, a procedure call, and a
+      branch loop working together
+
+
+      ✓ Diagnosed two independent, evidence-only faults - a stack-direction fault and a return-address fault -
+      specific to this arc's new instructions
+
+
+      ✓ Named exactly what changed in this ISA to enable the upgrade (a wider opcode field) and what it genuinely
+      cost (a narrower immediate field) - not hidden, but stated as the real tradeoff it is
+
+
+      Arc 5, **Upgrade the Brain**, is complete. The machine can now organize many registers through one addressed
+      structure, remember its own history on a real stack, call and return from shared code correctly even nested
+      several calls deep, and repeat work through branches and loops - all built from mechanisms this course had
+      already taught, extended rather than reinvented. It still executes everything strictly one instruction at a
+      time, with real resources idle along the way, exactly as Arc 4 closed by naming. That question - can more work
+      happen at once - is where this machine's story continues next.

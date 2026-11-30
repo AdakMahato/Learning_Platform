@@ -1,0 +1,119 @@
+id: TOC-7.4
+type: investigation
+arc: Arc 7 — When Memory Runs Out
+experience_number: '7.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 6
+title: Find the Information That Cannot Be Compressed
+short_description: What kinds of information compress into finite states, and what kinds resist finite compression? Counting, matching, mirroring, and nesting, contrasted with modulo and threshold compression that genuinely work.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-7.3
+objectives:
+  - Identify exactly what information several different languages require.
+  - Show that modulo and threshold compression can be genuinely finite.
+  - Show why exact-count and exact-matching information resists finite compression.
+  - Design and test a proposed compression scheme end-to-end.
+concepts:
+  - Finite Compression
+  - Modulo Compression
+  - Threshold Compression
+  - Unbounded Distinction Requirement
+stages:
+  - type: visualization
+    title: "The Counting Case: 0ⁿ1ⁿ"
+    component: compression_attack_lab
+    require_completion: true
+    config:
+      mode: counting_case_and_dependency
+      instance_id: toc74_counting
+
+  - type: visualization
+    title: "The Matching Case: Equal Counts"
+    component: compression_attack_lab
+    require_completion: true
+    config:
+      mode: matching_case
+      instance_id: toc74_matching
+
+  - type: visualization
+    title: "The Mirror Case"
+    component: compression_attack_lab
+    require_completion: true
+    config:
+      mode: palindrome_case
+      instance_id: toc74_palindrome
+
+  - type: visualization
+    title: "The Nesting Case"
+    component: compression_attack_lab
+    require_completion: true
+    config:
+      mode: nesting_case
+      instance_id: toc74_nesting
+
+  - type: visualization
+    title: "A Saturating Counter vs Equal Counts"
+    component: compression_attack_lab
+    require_completion: true
+    config:
+      mode: finite_counter_comparison
+      instance_id: toc74_finitecounter
+
+  - type: visualization
+    title: "Modulo Compression"
+    component: compression_attack_lab
+    require_completion: true
+    config:
+      mode: modulo_compression
+      instance_id: toc74_modulo
+
+  - type: visualization
+    title: "Threshold Compression"
+    component: compression_attack_lab
+    require_completion: true
+    config:
+      mode: threshold_compression
+      instance_id: toc74_threshold
+
+  - type: visualization
+    title: "Compression Design Studio"
+    component: compression_attack_lab
+    require_completion: true
+    config:
+      mode: compression_design_studio
+      instance_id: toc74_studio
+
+  - type: visualization
+    title: "Language Diagnosis"
+    component: compression_attack_lab
+    require_completion: true
+    config:
+      mode: language_diagnosis
+      instance_id: toc74_diagnosis
+
+  - type: visualization
+    title: "Case File Update"
+    component: compression_attack_lab
+    require_completion: true
+    config:
+      mode: case_file_update
+      instance_id: toc74_casefileupdate
+
+  - type: completion
+    title: "Find the Information That Cannot Be Compressed — Complete"
+    content: >
+      ✓ Identified the exact information required by counting, matching, mirroring, and nesting cases
+
+
+      ✓ Confirmed modulo and threshold compression can be genuinely finite
+
+
+      ✓ Confirmed exact-count and exact-matching information resists finite compression
+
+
+      ✓ Designed and tested a compression scheme end-to-end, and updated the Case File
+
+      Not every unbounded quantity is a problem - only unbounded quantities that a future input can still use
+      to force a different answer. Mission 7.5 turns this collision idea into a machine-independent argument.

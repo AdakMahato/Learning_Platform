@@ -1,0 +1,247 @@
+id: MLX-12.2
+
+type: investigation
+
+arc: "Arc 12 — Teach the Machine to See"
+
+experience_number: "12.2"
+
+experience_index_in_arc: 2
+
+experience_count_in_arc: 8
+
+title: "Shape the Signal"
+
+short_description: "Why do neural networks need activation functions?"
+
+difficulty: advanced
+
+estimated_time: 50
+
+prerequisites: []
+
+objectives:
+  - "Show algebraically that stacking linear layers without nonlinearity collapses into one linear transformation."
+  - "Explain, with formula and graph, the Step, Sigmoid, Tanh, ReLU, and Leaky ReLU activation functions and their derivatives."
+  - "Explain saturation and why gradients can shrink in saturated regions."
+  - "Compute a real softmax distribution by hand and explain why softmax operates across a vector, not pointwise."
+  - "State that no single activation function is universally best."
+
+concepts:
+  - "Linear vs nonlinear transformation"
+  - "Step function"
+  - "Sigmoid"
+  - "Tanh"
+  - "ReLU"
+  - "Leaky ReLU"
+  - "Saturation"
+  - "Softmax"
+
+stages:
+  - type: text
+    title: "One Boundary Isn't Enough"
+    content: >
+      MLX-12.1 ended with a real failure: one linear boundary cannot separate every pattern. FreshCheck needs its
+      network to bend and fold decision regions. This investigation is entirely about the piece that makes that
+      possible.
+
+  - type: concept
+    title: "Why Stacking Linear Layers Doesn't Help"
+    content: >
+      Suppose two layers are purely linear (affine): output = W2(W1x + b1) + b2. Multiply this out:
+      W2W1x + W2b1 + b2. Let W' = W2W1 and b' = W2b1 + b2 - the whole expression becomes **W'x + b'**, a SINGLE
+      linear transformation. No matter how many purely linear layers you stack, the result collapses into one
+      linear layer. Nonlinearity is what actually adds representational power between layers.
+
+  - type: concept
+    title: "Step Function"
+    content: >
+      f(z) = 1 if z≥0, else 0. A hard threshold - the most literal "decision" function.
+  - type: visualization
+    title: "The Step Function"
+    component: ml_activation_lab
+    require_completion: true
+    config:
+      instance_id: ml122_step
+      mode: curve
+      which: Step
+  - type: question
+    question: "The step function's derivative is 0 almost everywhere and undefined at z=0. Why does this make it unsuitable for gradient-based learning?"
+    feedback: >
+      Because gradient-based learning updates parameters using the derivative of the loss with respect to each
+      parameter - if that derivative is 0 almost everywhere, there is no signal telling the parameter which
+      direction would improve things. A flat derivative carries no information for learning.
+
+  - type: concept
+    title: "Sigmoid"
+    content: "σ(z) = 1 / (1 + e^-z)"
+  - type: visualization
+    title: "Sigmoid, Live"
+    component: ml_activation_lab
+    require_completion: true
+    config:
+      instance_id: ml122_sigmoid
+      mode: curve
+      which: Sigmoid
+  - type: question
+    question: "Verify: what is σ(0), σ(2), and σ(-2)? (Use the slider above.)"
+    feedback: "σ(0) = 0.5, σ(2) ≈ 0.8808, σ(-2) ≈ 0.1192 - symmetric around 0.5, and squeezed permanently into (0,1)."
+
+  - type: concept
+    title: "Sigmoid's Derivative"
+    content: "σ'(z) = σ(z)(1 - σ(z)). At z=0: σ(0)=0.5, so σ'(0) = 0.5×0.5 = 0.25 - sigmoid's steepest point."
+
+  - type: concept
+    title: "Tanh"
+    content: "tanh(z) = (e^z - e^-z) / (e^z + e^-z), range (-1, 1), tanh(0) = 0 - zero-centered, unlike sigmoid."
+  - type: visualization
+    title: "Tanh, Live"
+    component: ml_activation_lab
+    require_completion: true
+    config:
+      instance_id: ml122_tanh
+      mode: curve
+      which: Tanh
+
+  - type: concept
+    title: "ReLU"
+    content: "ReLU(z) = max(0, z). Negative inputs become exactly 0; positive inputs pass through unchanged."
+  - type: visualization
+    title: "ReLU, Live"
+    component: ml_activation_lab
+    require_completion: true
+    config:
+      instance_id: ml122_relu
+      mode: curve
+      which: ReLU
+  - type: concept
+    title: "ReLU's Derivative"
+    content: >
+      f'(z) = 0 for z<0, f'(z) = 1 for z>0. At exactly z=0 the derivative is technically undefined; most
+      implementations simply pick 0 or 1 by convention there - a minor edge case, not worth over-analyzing.
+
+  - type: concept
+    title: "Leaky ReLU"
+    content: "f(z) = z if z>0, else αz, with α = 0.01. The negative side keeps a small slope instead of flattening to exactly zero."
+  - type: visualization
+    title: "Leaky ReLU, Live"
+    component: ml_activation_lab
+    require_completion: true
+    config:
+      instance_id: ml122_leaky
+      mode: curve
+      which: "Leaky ReLU"
+  - type: question
+    question: "What is LeakyReLU(-3) with α=0.01?"
+    feedback: "0.01 × (-3) = -0.03 - a small negative value instead of ReLU's flat 0."
+
+  - type: concept
+    title: "Activation Comparison Lab"
+    content: "Switch between every activation covered so far: formula, graph, range, derivative, common role, and main limitation - side by side."
+  - type: visualization
+    title: "Compare All Five"
+    component: ml_activation_lab
+    require_completion: true
+    config:
+      instance_id: ml122_compare
+      mode: compare
+  - type: question
+    question: "Is any one of these five activations the universally 'best' choice for every network and every layer?"
+    feedback: >
+      No - each has a role. Sigmoid suits a binary output; ReLU is a common, efficient hidden-layer default;
+      tanh and Leaky ReLU each solve specific problems in specific contexts. The right choice depends on the
+      layer's role and the problem, not a fixed ranking.
+
+  - type: concept
+    title: "Saturation"
+    content: >
+      For very large positive OR very large negative z, sigmoid and tanh flatten out - their curves barely move,
+      and their derivatives shrink toward zero. This is called saturation. When a neuron saturates, the gradient
+      flowing through it during learning can become very small - a real limitation this arc will return to, not a
+      full theory to memorize now.
+
+  - type: concept
+    title: "Softmax Is Not Pointwise"
+    content: >
+      Unlike every activation so far, softmax does not act on one number - it acts across an entire VECTOR of
+      logits at once: **softmax(z_i) = exp(z_i) / Σⱼ exp(z_j)**. Every output probability depends on EVERY logit,
+      not just its own.
+  - type: visualization
+    title: "Worked Softmax Example"
+    component: ml_activation_lab
+    require_completion: true
+    config:
+      instance_id: ml122_softmax_intro
+      mode: softmax_intro
+      names: ["apple", "banana", "orange"]
+      logits: [2.0, 1.0, 0.1]
+
+  - type: concept
+    title: "Softmax Interactive Lab"
+    content: "Three FreshCheck class logits. Move any one and watch every probability respond."
+  - type: visualization
+    title: "Redistribute the Probability"
+    component: ml_activation_lab
+    require_completion: true
+    config:
+      instance_id: ml122_softmax_interactive
+      mode: softmax_interactive
+      names: ["unripe", "ripe", "overripe"]
+  - type: question
+    question: "Does the class with the largest logit always receive the largest probability?"
+    feedback: >
+      Usually, yes - but the exact probability value depends on ALL the logits together, not just the largest
+      one. Raising a different logit changes every class's probability, even ones you didn't touch.
+
+  - type: text
+    title: "Numerical Practice"
+    content: "Calculate: sigmoid(0), sigmoid(2), ReLU(-3), ReLU(4), LeakyReLU(-3), tanh(0)."
+  - type: visualization
+    title: "sigmoid(2)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml122_practice_sigmoid
+      metric: sigmoid
+      mode: independent
+      inputs: {z: 2}
+  - type: visualization
+    title: "ReLU(-3)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml122_practice_relu
+      metric: relu
+      mode: independent
+      inputs: {z: -3}
+  - type: visualization
+    title: "LeakyReLU(-3)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml122_practice_leaky
+      metric: leaky_relu
+      mode: independent
+      inputs: {z: -3}
+
+  - type: text
+    title: "Debrief"
+    content: >
+      Activation functions reshape the signal. Without nonlinearity, stacked linear layers remain linear. Now we
+      need to turn those internal scores into predictions.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN WHY ACTIVATIONS ARE REQUIRED"
+    content: >
+      ✓ Proved algebraically that stacked linear layers collapse into one linear layer
+
+      ✓ Explained Step, Sigmoid, Tanh, ReLU, and Leaky ReLU - formula, graph, range, and derivative for each
+
+      ✓ Explained saturation and its effect on gradients, without over-claiming vanishing-gradient theory
+
+      ✓ Computed a real softmax distribution by hand and interactively, and explained its vector-wide behavior
+
+      ✓ Rejected "one activation is universally best"
+
+
+      Continuing this investigation: **From Score to Probability**

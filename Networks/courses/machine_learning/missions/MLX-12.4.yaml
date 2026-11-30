@@ -1,0 +1,202 @@
+id: MLX-12.4
+
+type: investigation
+
+arc: "Arc 12 — Teach the Machine to See"
+
+experience_number: "12.4"
+
+experience_index_in_arc: 4
+
+experience_count_in_arc: 8
+
+title: "How Wrong Is the Network?"
+
+short_description: "How do we turn prediction mistakes into a numerical learning signal?"
+
+difficulty: advanced
+
+estimated_time: 55
+
+prerequisites: []
+
+objectives:
+  - "Distinguish a loss (optimization objective) from an evaluation metric, connecting to metrics already known from earlier arcs."
+  - "Compute MAE, MSE, and Huber loss by hand and explain how each scales with error size."
+  - "Compute binary and categorical cross-entropy by hand and explain why confidently wrong predictions produce large loss."
+  - "State at least three misconceptions about loss functions and why each is wrong."
+
+concepts:
+  - "Loss vs metric"
+  - "MAE"
+  - "MSE"
+  - "Huber loss"
+  - "Binary cross-entropy"
+  - "Categorical cross-entropy"
+
+stages:
+  - type: concept
+    title: "Loss vs Metric"
+    content: >
+      A **loss** is the objective the training PROCESS optimizes - it needs to be smooth enough to compute
+      gradients from. An **evaluation metric** (accuracy, precision, recall, F1 from Arc 5; MAE, MSE from Arc 4)
+      measures performance in a way that's useful to humans, but isn't necessarily what gets directly optimized.
+      A model can be trained on cross-entropy loss while being EVALUATED on accuracy - these are related but
+      distinct roles.
+
+  - type: concept
+    title: "MAE"
+    content: "MAE = (1/n) Σ |y - ŷ|"
+  - type: visualization
+    title: "MAE and MSE, Same Errors"
+    component: ml_loss_lab
+    require_completion: true
+    config:
+      instance_id: ml124_mae_mse
+      mode: mae_mse
+      actual: [10, 20, 30]
+      predicted: [12, 17, 33]
+
+  - type: concept
+    title: "MSE"
+    content: "MSE = (1/n) Σ (y - ŷ)². The same three errors (2, 3, 3), now squared (4, 9, 9), give MSE ≈ 7.33 vs. MAE ≈ 2.67."
+
+  - type: concept
+    title: "Large Errors Compared"
+    content: "Errors of 1, 2, and 5: MAE contributions are 1, 2, 5. MSE contributions are 1, 4, 25."
+  - type: visualization
+    title: "Error vs Loss"
+    component: ml_loss_lab
+    require_completion: true
+    config:
+      instance_id: ml124_error_graph
+      mode: error_graph
+
+  - type: concept
+    title: "Huber Loss"
+    content: |
+      Lδ(e) = 0.5e² if |e|≤δ, else δ(|e|-0.5δ). Quadratic near zero (like MSE), linear for large errors (like MAE) - a compromise between the two.
+  - type: visualization
+    title: "MAE vs MSE vs Huber"
+    component: ml_loss_lab
+    require_completion: true
+    config:
+      instance_id: ml124_huber
+      mode: huber
+  - type: question
+    question: "Is Huber loss automatically the best choice for every regression problem?"
+    feedback: >
+      No - it's a deliberate compromise, useful when you want to reduce MSE's sensitivity to big outliers without
+      fully giving up its smooth quadratic behavior near zero. Whether that tradeoff helps depends on the actual
+      data and how much large errors should be penalized.
+
+  - type: concept
+    title: "Binary Cross-Entropy"
+    content: "L = -[y·log(p) + (1-y)·log(1-p)]. y is the true label (0 or 1); p is the predicted probability."
+  - type: visualization
+    title: "BCE as Confidence Changes"
+    component: ml_loss_lab
+    require_completion: true
+    config:
+      instance_id: ml124_bce
+      mode: bce
+
+  - type: text
+    title: "Two Complete BCE Examples"
+    content: "y=1, p=0.8: L=-log(0.8)≈0.2231. y=1, p=0.2: L=-log(0.2)≈1.6094."
+  - type: visualization
+    title: "Verify: y=1, p=0.8"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml124_bce_practice1
+      metric: bce_simple
+      mode: guided
+      inputs: {y: 1, p: 0.8}
+  - type: visualization
+    title: "Verify: y=1, p=0.2"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml124_bce_practice2
+      metric: bce_simple
+      mode: independent
+      inputs: {y: 1, p: 0.2}
+
+  - type: concept
+    title: "Categorical Cross-Entropy"
+    content: "L = -Σᵢ yᵢ·log(pᵢ). y=[1,0,0], p=[0.7,0.2,0.1] → L=-log(0.7)≈0.3567. y=[1,0,0], p=[0.1,0.8,0.1] → L=-log(0.1)≈2.3026."
+  - type: visualization
+    title: "One-Hot Categorical CE"
+    component: ml_loss_lab
+    require_completion: true
+    config:
+      instance_id: ml124_cce
+      mode: categorical_ce
+      class_names: ["unripe", "ripe", "overripe"]
+      y_onehot: [1, 0, 0]
+      p: [0.7, 0.2, 0.1]
+  - type: question
+    question: "In this one-hot setup, why do only the true class's terms contribute anything to the loss?"
+    feedback: "Because every other term is multiplied by yᵢ=0, which zeroes it out regardless of what pᵢ is - only -log(p_true_class) survives the sum."
+
+  - type: concept
+    title: "Softmax + Cross-Entropy Together"
+    content: >
+      Softmax (MLX-12.2/12.3) produces a full class-probability distribution. Categorical cross-entropy then
+      evaluates specifically the probability assigned to the ACTUAL class. Together they form the standard
+      multiclass output pipeline - the full gradient derivation for this pairing comes in the next investigation.
+
+  - type: concept
+    title: "Loss Comparison Lab"
+    content: "Switch between every loss covered - the inputs and graph adapt to your choice."
+  - type: visualization
+    title: "Compare All Five Losses"
+    component: ml_loss_lab
+    require_completion: true
+    config:
+      instance_id: ml124_compare
+      mode: compare
+      actual: [10, 20, 30]
+      predicted: [12, 17, 33]
+      class_names: ["unripe", "ripe", "overripe"]
+      y_onehot: [1, 0, 0]
+      p: [0.7, 0.2, 0.1]
+
+  - type: choice
+    question: "Which statement about loss functions is TRUE?"
+    options:
+      - "Lower loss always guarantees better real-world deployment performance"
+      - "Cross-entropy specifically penalizes confident WRONG predictions much more heavily than uncertain ones"
+      - "MSE and MAE always produce the same ranking of models"
+      - "The same loss function is appropriate for every task"
+    correct: 1
+    feedback: >
+      Cross-entropy's -log(p) term grows sharply as p (the probability assigned to the true class) approaches 0 -
+      a confidently wrong prediction is punished far more than an uncertain one. The other three statements are
+      exactly the misconceptions this investigation set out to challenge: lower TRAINING loss doesn't guarantee
+      deployment success (overfitting is a real risk covered in MLX-12.7), MAE and MSE can rank models
+      differently because they weight errors differently, and loss choice depends on the task (regression vs.
+      binary vs. multiclass classification).
+
+  - type: text
+    title: "Debrief"
+    content: >
+      A network needs a smooth numerical learning signal that tells it how costly its predictions are. Now build
+      the complete forward pass and watch one example travel through the network.
+
+  - type: completion
+    title: "YOU CAN NOW MEASURE PREDICTION MISTAKES NUMERICALLY"
+    content: >
+      ✓ Distinguished loss (training objective) from evaluation metric
+
+      ✓ Computed real MAE (≈2.67), MSE (≈7.33), and Huber loss by hand
+
+      ✓ Computed real BCE (≈0.2231, ≈1.6094) and categorical CE (≈0.3567, ≈2.3026) by hand
+
+      ✓ Explained why confidently wrong predictions produce large cross-entropy loss
+
+      ✓ Rejected loss=accuracy, "lower loss always means better deployment," and "one loss fits every task"
+
+
+      Continuing this investigation: **Inside the Forward Pass**

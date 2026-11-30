@@ -1,0 +1,116 @@
+id: TOC-16.4
+type: lab
+arc: Arc 16 — The Case You Haven't Seen
+experience_number: '16.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "Break the Stack"
+short_description: L = w#w. A single stack fails by construction (LIFO reverses, never matches). Prove
+  non-context-freeness with a universal decomposition attack — every legal split must break.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+- TOC-16.3
+objectives:
+- Reject the finite-state hypothesis and identify the long-distance copy dependency in w#w.
+- Diagnose exactly why a single stack (LIFO) cannot coordinate a same-order copy check.
+- Reject "construction failure proves impossibility" and select the CFL Pumping Lemma instead.
+- Attack every legal decomposition of a chosen witness, not just one.
+concepts:
+- Context-Free Languages
+- CFL Pumping Lemma
+- Pushdown Automata Limits
+stages:
+- type: visualization
+  title: "Inspect Specimens"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: inspect_specimens
+    instance_id: toc164_inspect_specimens
+- type: visualization
+  title: "Test a Finite-State Hypothesis"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: test_finite_state_hypothesis
+    instance_id: toc164_test_finite_state_hypothesis
+- type: visualization
+  title: "Identify the Long-Distance Dependency"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: identify_long_distance_dependency
+    instance_id: toc164_identify_long_distance_dependency
+- type: visualization
+  title: "Attempt a Stack Interpretation"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: attempt_stack_interpretation
+    instance_id: toc164_attempt_stack_interpretation
+- type: visualization
+  title: "Inspect Where the Single-Stack Strategy Fails"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: inspect_stack_failure
+    instance_id: toc164_inspect_stack_failure
+- type: visualization
+  title: "Does Construction Failure Alone Prove Impossibility?"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: decide_construction_failure_proves_impossibility
+    instance_id: toc164_decide_construction_failure_proves_impossibility
+- type: visualization
+  title: "Select an Appropriate Proof Method"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: select_proof_method
+    instance_id: toc164_select_proof_method
+- type: visualization
+  title: "Choose the Pumping Length p"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: choose_pumping_length
+    instance_id: toc164_choose_pumping_length
+- type: visualization
+  title: "Construct a Valid Witness String"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: construct_witness
+    instance_id: toc164_construct_witness
+- type: visualization
+  title: "Inspect Every Legal Decomposition"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: inspect_every_decomposition
+    instance_id: toc164_inspect_every_decomposition
+- type: visualization
+  title: "The Universal Decomposition Attack"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: universal_decomposition_attack
+    instance_id: toc164_universal_decomposition_attack
+- type: visualization
+  title: "Complete the Contradiction"
+  component: arc16_break_the_stack
+  require_completion: true
+  config:
+    mode: complete_contradiction
+    instance_id: toc164_complete_contradiction
+- type: completion
+  title: "Break the Stack — Complete"
+  content: '✓ Diagnosed exactly why a single stack cannot coordinate a same-order copy check
+
+
+    ✓ Proved L = w#w is not context-free by attacking every legal decomposition, not just one
+
+
+    Next: the very same language, decided by a machine with more than a stack.'

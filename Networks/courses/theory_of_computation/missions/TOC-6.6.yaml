@@ -1,0 +1,92 @@
+id: TOC-6.6
+type: capstone
+arc: Arc 6 — Turn One Machine Into Another
+experience_number: '6.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 6
+title: Run the Full Conversion Pipeline
+short_description: An unfamiliar language, carried through every representation this arc built - regex, ε-NFA, DFA, minimized DFA, GNFA, and back to regex - with deliberate defects to find and an invariant to defend.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - TOC-6.5
+objectives:
+  - Carry one unfamiliar regular language through the complete conversion pipeline, end to end.
+  - Diagnose a deliberately broken transformation and identify which invariant it violates.
+  - Defend, in your own words, why the accepted language must survive every stage of conversion.
+concepts:
+  - Conversion
+  - Invariant
+  - State Elimination
+  - Subset Construction
+stages:
+  - type: visualization
+    title: "Part A — Specify the Language"
+    component: arc6_capstone
+    require_completion: true
+    config:
+      part: specify
+      instance_id: toc66_specify
+
+  - type: visualization
+    title: "Part B — Thompson Construction"
+    component: arc6_capstone
+    require_completion: true
+    config:
+      part: thompson
+      instance_id: toc66_thompson
+
+  - type: visualization
+    title: "Part C — Subset Construction"
+    component: arc6_capstone
+    require_completion: true
+    config:
+      part: subset
+      instance_id: toc66_subset
+
+  - type: visualization
+    title: "Part D — Minimize"
+    component: arc6_capstone
+    require_completion: true
+    config:
+      part: minimize
+      instance_id: toc66_minimize
+
+  - type: visualization
+    title: "Part E — Back to a Regex"
+    component: arc6_capstone
+    require_completion: true
+    config:
+      part: back_to_regex
+      instance_id: toc66_backtoregex
+
+  - type: visualization
+    title: "Part F — Break the Pipeline"
+    component: arc6_capstone
+    require_completion: true
+    config:
+      part: break_pipeline
+      instance_id: toc66_break
+
+  - type: visualization
+    title: "Part G — Defend the Invariant"
+    component: arc6_capstone
+    require_completion: true
+    config:
+      part: defense
+      instance_id: toc66_defense
+
+  - type: completion
+    title: "ARC 6 COMPLETE — You Can Now Convert Between Representations"
+    content: >
+      ✓ Carried one unfamiliar language through regex → ε-NFA → DFA → minimized DFA → GNFA → regex
+
+
+      ✓ Diagnosed a deliberately broken transformation and named the invariant it violated
+
+
+      ✓ Defended, end to end, why the accepted language must survive every conversion
+
+      The form changes. The language does not. You can now take one regular-language description and
+      systematically transform it into several other descriptions - not by memorizing four algorithms, but by
+      understanding what each one is actually built to preserve.

@@ -1,0 +1,187 @@
+# UCS619 QC0-M4 - Interference: When Alternatives Reinforce or Cancel
+# Source: UCS619_ARC0_DESIGN_CONTRACTED.md section 3 (QC0-M4) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.1 and 4.
+mission:
+  id: QC0-M4
+  title: "Interference: When Alternatives Reinforce or Cancel"
+  entry: >-
+    The team's next question: why can a coherent quantum description give outcomes that a classical mixture of possibilities cannot? The answer is the order of operations: add amplitudes first, then square.
+  exit: >-
+    Predict constructive and destructive interference and explain why a classical mixture cannot reproduce every coherent interference effect.
+stages:
+  - id: QC0-M4-S1
+    cls: F
+    title: Two paths to one output
+    teaching: |
+      In a two-path experiment a system can reach one output by **alternative paths**. Each path contributes an **amplitude**. If the experiment gives no way to tell which path was taken, the contributions combine as amplitudes. If which-path information *is* available, the alternatives behave as separate classical possibilities.
+
+      Switch which-path information on and off and watch how the combination rule changes.
+    interaction:
+      kind: which_path
+      toggle_label: "Which-path information is available in the experiment"
+      with_info: "Alternatives are distinguishable, so they are exclusive possibilities. The probabilities of the paths are added: P = P1 + P2. No interference."
+      without_info: "Alternatives are indistinguishable. Their amplitudes are added first: A = a1 + a2, and only then P = |A|^2. Interference is possible."
+      question:
+        prompt: 'In this model, what does "alternative paths" mean?'
+        options:
+          a: "Different ways to reach the same output, each contributing an amplitude."
+          b: "Two separate copies of the system, each measured on its own."
+          c: "Two different measurement outcomes."
+        feedback:
+          a: "Right. Whether their contributions combine as amplitudes or as probabilities depends on whether the paths are distinguishable."
+          b: "No: there is one system reaching one output by different routes."
+          c: "No: the paths lead to the same selected output; they are alternatives for reaching it."
+      note: "Formative. Nothing here is scored."
+  - id: QC0-M4-S2
+    cls: G
+    title: Add the amplitudes first
+    teaching: |
+      Two contributions `a1` and `a2` to the same output channel add as complex numbers:
+
+      `A = a1 + a2`, and the probability is `P = |A|^2`.
+
+      Set each path's magnitude and phase, watch the second arrow attach to the tip of the first, and watch the length of the resultant. Then answer for the fixed fixture.
+    interaction:
+      kind: interference_lab
+      a1: {mag: 0.2, phase: "0"}
+      a2: {mag: 0.5, phase: "0"}
+      phases: {"0": 0.0, "pi/2": 1.5707963267948966, "pi": 3.141592653589793, "3pi/2": 4.71238905358979}
+      fixture_text: "a1 = 0.3 + 0i and a2 = 0.3 + 0i, both into the same output channel."
+      prompt: "Give the total amplitude A = a1 + a2 and the probability |A|^2."
+      p_label: "Probability |A|^2"
+      choice:
+        prompt: "Compared with the probability of a single path alone (0.3^2 = 0.09), the combined probability is:"
+        options: {increases: "larger", decreases: "smaller", same: "the same"}
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {A_re: 0.6, A_im: 0.0, p: 0.36}, tol: 1.0e-9}
+        choice: {kind: choice, key: increases}
+      hints:
+        - "Combine the coherent amplitudes first, then square."
+        - "0.3 + 0.3 = 0.6, then 0.6^2 = 0.36."
+      item_feedback: {"nums:p": "Add path PROBABILITIES first (0.09 + 0.09) is the classical rule. For coherent paths square the summed amplitude."}
+      misconception: "Add the path probabilities first."
+      reveal: "A = 0.3 + 0.3 = 0.6 (+ 0i), so P = |0.6|^2 = 0.36. That is larger than one path alone (0.09), and larger than the classical sum 0.09 + 0.09 = 0.18, because the amplitudes reinforce."
+  - id: QC0-M4-S3
+    cls: G
+    title: The constructive case
+    teaching: |
+      With aligned paths `a1 = a2 = 1/2` the amplitudes add to `A = 1`, so the selected output channel has probability `|A|^2 = 1`.
+
+      **Caveat.** This is a *one-output-channel* amplitude model. A full interferometer also has a complementary output channel; its amplitude is outside this local calculation. Do not read `P = 1` as a statement about the whole device.
+    interaction:
+      kind: interference_lab
+      a1: {mag: 0.6, phase: "0"}
+      a2: {mag: 0.3, phase: "0"}
+      phases: {"0": 0.0, "pi/2": 1.5707963267948966, "pi": 3.141592653589793, "3pi/2": 4.71238905358979}
+      fixture_text: "Aligned paths a1 = a2 = 0.5 into the selected output channel."
+      banner: "One-output-channel model: the complementary output of a complete interferometer is not part of this calculation."
+      prompt: "Give the total amplitude and the probability of the selected channel."
+      p_label: "Probability |A|^2"
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {A_re: 1.0, A_im: 0.0, p: 1.0}, tol: 1.0e-9}
+      hints:
+        - "Add the amplitudes in the coherent model."
+        - "0.5 + 0.5 = 1; squaring gives 1."
+      item_feedback: {"nums:p": "Each path alone has probability 0.25, but the coherent total is not 0.25 + 0.25: add amplitudes, then square."}
+      misconception: "Each path probability is 0.25, so the total is 0.5."
+      reveal: "A = 0.5 + 0.5 = 1 and P = 1^2 = 1 for this selected channel in the one-channel model."
+  - id: QC0-M4-S4
+    cls: G
+    title: The destructive case
+    teaching: |
+      With opposite phases `a1 = 1/2` and `a2 = -1/2` the amplitudes cancel before squaring: `A = 0`, so the selected channel is dark, `P = 0`.
+
+      This is *amplitude* cancellation. It is not "subtract the probabilities" (0.25 - 0.25 would only coincide here by accident of equal sizes).
+    interaction:
+      kind: interference_lab
+      a1: {mag: 0.6, phase: "0"}
+      a2: {mag: 0.4, phase: "pi"}
+      phases: {"0": 0.0, "pi/2": 1.5707963267948966, "pi": 3.141592653589793, "3pi/2": 4.71238905358979}
+      fixture_text: "Opposite amplitudes a1 = 0.5 and a2 = -0.5 into the same output channel."
+      prompt: "Give the total amplitude and the probability of the selected channel."
+      p_label: "Probability |A|^2"
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {A_re: 0.0, A_im: 0.0, p: 0.0}, tol: 1.0e-12}
+      hints:
+        - "The sign of an amplitude is a phase; it acts before you square."
+        - "0.5 + (-0.5) = 0, then 0^2 = 0."
+      item_feedback: {"nums:p": "Do not subtract probabilities. Add the amplitudes (with their signs) and then square."}
+      misconception: "Subtract the probabilities."
+      reveal: "A = 0.5 + (-0.5) = 0, so P = 0. Opposite phases make the channel dark through amplitude cancellation."
+  - id: QC0-M4-S5
+    cls: G
+    title: Coherent alternatives versus a classical mixture
+    teaching: |
+      Take two alternatives of equal size, each with amplitude `0.4` (so each alone has probability 0.16) in a simplified *selected-event* model.
+
+      * **Coherent** alternatives keep their phase relation: `A = 0.4 + 0.4 = 0.8`, `P = |A|^2 = 0.64`.
+      * **Incoherent, mutually exclusive** alternatives have no phase relation: `P = 0.16 + 0.16 = 0.32`.
+
+      The two models answer different physical questions and cannot be swapped. This is an illustration for one selected event, not a complete interferometer output distribution.
+    interaction:
+      kind: coh_vs_incoh
+      mag: 0.4
+      phases: {"0": 0.0, "pi/2": 1.5707963267948966, "pi": 3.141592653589793}
+      fixture_text: "a1 = a2 = 1/sqrt(8), relative phase 0."
+      fields: {coh: "Coherent probability |a1 + a2|^2", inc: "Incoherent probability P1 + P2"}
+      choice:
+        prompt: "Why do the two numbers differ?"
+        options:
+          a: "The coherent description keeps the relative phase of the amplitudes, so they add before squaring; the mixture discards it."
+          b: "One of the two calculations has an arithmetic error."
+          c: "The incoherent description has larger path amplitudes."
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {coh: 0.5, inc: 0.25}, tol: 1.0e-9}
+        choice: {kind: choice, key: a}
+      hints:
+        - "A mixture discards the relative phase between the alternatives."
+        - "Compare 1/2 (coherent) with 1/4 (exclusive sum)."
+      wrong_feedback: {b: "Both are correct for their own model; they answer different questions.", c: "The path magnitudes are identical in both models."}
+      misconception: "The mixture is the same because the path magnitudes match."
+      reveal: "Coherent: |2/sqrt(8)|^2 = 4/8 = 1/2. Incoherent exclusive alternatives: 1/8 + 1/8 = 1/4. The difference comes from the phase relation that only the coherent description retains."
+  - id: QC0-M4-S6
+    cls: G
+    title: Challenge - a quarter-turn apart
+    teaching: |
+      A fresh pair: `a1 = 0.3` and `a2 = 0.3 e^(i pi/2) = 0.3i`. The paths are neither aligned nor opposite. Add the real and imaginary parts separately, find the total amplitude, square its length, and diagnose the interference from the *relative phase*.
+    interaction:
+      kind: interference_lab
+      a1: {mag: 0.4, phase: "0"}
+      a2: {mag: 0.2, phase: "pi/2"}
+      phases: {"0": 0.0, "pi/2": 1.5707963267948966, "pi": 3.141592653589793, "3pi/2": 4.71238905358979}
+      fixture_text: "a1 = 0.3 and a2 = 0.3i into the same output channel."
+      prompt: "Predict A = a1 + a2 (real and imaginary parts) and the probability |A|^2."
+      p_label: "Probability |A|^2"
+      choice:
+        prompt: "Diagnose the interference:"
+        options:
+          constructive: "Fully constructive: the arrows are aligned, |A| = 0.6."
+          destructive: "Fully destructive: the arrows are opposite, |A| = 0."
+          partial: "Neither: the arrows are a quarter-turn apart (90 degrees), so they only partly reinforce."
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {A_re: 0.3, A_im: 0.3, p: 0.18}, tol: 1.0e-9}
+        choice: {kind: choice, key: partial}
+      hints:
+        - "Add real parts and imaginary parts separately; do not add the lengths 0.3 + 0.3."
+        - "The length of A is sqrt(0.3^2 + 0.3^2); square it for the probability."
+      wrong_feedback: {constructive: "That would need the arrows aligned; a2 points along the imaginary axis.", destructive: "Cancellation needs opposite arrows; these are perpendicular."}
+      item_feedback: {"nums:p": "The magnitude of A is not 0.6: the contributions are at right angles."}
+      misconception: "Magnitudes add as 0.6."
+      reveal: "A = 0.3 + 0.3i, |A|^2 = 0.3^2 + 0.3^2 = 0.18. With a quarter-turn between the paths the interference is neither fully constructive (0.36) nor destructive (0)."
+worked_example:
+  title: Channel amplitudes 0.3 and 0.3
+  text: "a1 = a2 = 0.3 gives A = 0.6 and |A|^2 = 0.36. With a2 = -0.3, A = 0 and P = 0. Do not claim each isolated path has probability 0.09 and then add those probabilities to predict the coherent result."
+misconceptions:
+  - Quantum probabilities are negative.
+  - Interference is just a change in random sample count.
+  - Paths always add as probabilities.
+  - A dark output proves no path existed.

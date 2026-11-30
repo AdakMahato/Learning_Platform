@@ -1,0 +1,110 @@
+id: CC-4.2
+type: workshop
+arc: Arc 4 — Predicting What Comes Next
+experience_number: '4.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: FIRST Radar
+short_description: What tokens could possibly begin this structure? Build FIRST from scratch, symbol by symbol, sequence by sequence.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Compute FIRST of a terminal, a nonterminal, and a full sequence, with every intermediate step shown.
+  - Understand exactly how a nullable leading symbol changes a sequence's FIRST set.
+  - Inspect real ForgeLang FIRST sets with full contribution/propagation evidence, then transfer the skill to an unfamiliar grammar.
+concepts:
+  - FIRST Set
+  - FIRST of Sequence
+  - Epsilon
+  - Fixed-Point Computation
+stages:
+  - type: visualization
+    title: "FIRST of a Terminal"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: first_of_terminal
+
+  - type: visualization
+    title: "FIRST of a Simple Nonterminal"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: first_of_nonterminal
+
+  - type: visualization
+    title: "Build FIRST Manually"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: build_first_manually
+
+  - type: visualization
+    title: "FIRST of a Production Body"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: first_of_production_body
+
+  - type: visualization
+    title: "FIRST of a Sequence"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: first_of_sequence
+
+  - type: visualization
+    title: "Nullable Changes FIRST"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: nullable_changes_first
+
+  - type: visualization
+    title: "Multiple Nullable Symbols"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: multiple_nullable
+
+  - type: visualization
+    title: "FIRST and ε"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: first_and_epsilon
+
+  - type: visualization
+    title: "ForgeLang FIRST Observatory"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: forgelang_observatory
+
+  - type: visualization
+    title: "FIRST Calculation Challenge"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: first_challenge
+
+  - type: visualization
+    title: "FIRST Debugging"
+    component: cc_arc4_first_radar
+    require_completion: true
+    config:
+      mode: first_debugging
+
+  - type: completion
+    title: "FIRST Radar: Complete"
+    content: >
+      ✓ Computed FIRST of terminals, nonterminals, and full sequences with every intermediate step shown
+
+
+      ✓ Saw exactly how nullable symbols force FIRST's search to continue
+
+
+      ✓ Inspected real ForgeLang FIRST sets and transferred the skill to an unfamiliar grammar
+
+
+      Next: formalize nullable itself - the property FIRST depends on.

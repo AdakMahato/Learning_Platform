@@ -1,0 +1,100 @@
+id: CC8-M8
+type: capstone
+arc: Arc 8 — The Time-Window Machine · state-space window memory and Legendre read-out
+experience_number: '8.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: The Window-Defence Dossier
+short_description: Synthesize model selection and reconstruction evidence. Commit settings, metrics, experiment scope, and a limitation.
+difficulty: advanced
+estimated_time: 28
+objectives:
+- Commit settings, metrics, experiment scope, and a limitation.
+- 'Work through real computations in: Set θ and Δt; Choose Dimension; Run the Memory; Reconstruct the Past.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC8-M8-S1
+  title: Open the Window Dossier
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: dossier
+    view: hypothesis
+    intro: Choose a signal and hypothesis. Select bounded benchmark.
+- type: visualization
+  design_id: CC8-M8-S2
+  title: Set θ and Δt
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: dossier
+    view: params
+    intro: Choose window and supported step ratio. Set duration and step.
+- type: visualization
+  design_id: CC8-M8-S3
+  title: Choose Dimension
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: dossier
+    view: dimension
+    intro: Pick d and justify its capacity/cost trade-off. Select d=1…6.
+- type: visualization
+  design_id: CC8-M8-S4
+  title: Run the Memory
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: dossier
+    view: run
+    intro: Compute state trajectory with fixed seed/data. Run and inspect one time point.
+- type: visualization
+  design_id: CC8-M8-S5
+  title: Reconstruct the Past
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: dossier
+    view: reconstruct
+    intro: Choose lag range and calculate estimates. Scrub reconstructed window.
+- type: visualization
+  design_id: CC8-M8-S6
+  title: Benchmark the Buffer
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: dossier
+    view: baseline
+    intro: Compare against exact ring buffer and simple leaky trace. Select baselines.
+- type: visualization
+  design_id: CC8-M8-S7
+  title: Defend the Limitation
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: dossier
+    view: defend
+    intro: State the task, measured advantage, and failure boundary. Choose evidence and limitation.
+- type: visualization
+  design_id: CC8-M8-S8
+  title: Commit the Time-Window Report
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: dossier
+    view: commit
+    intro: Save validated configuration and evidence. Review and confirm artifact.
+- type: completion
+  title: Window Defended
+  content: '✓ Calculated: With the default settings (benchmark ''mixed'', θ = 1 s, Δt = 0.01 s, d = 4) the MAE is 0.125 against 0.208 for the d = 1 leaky trace, storing 4 numbers
+    instead of the 101 an exact buffer needs; your own report is recomputed from your own settings.
+
+
+    ✓ Interpretation: A defensible report compares the compact state with an exact buffer and a simple baseline on the same held-out cells.
+
+
+    ✓ Limitation: Approximate reconstruction, one benchmark, a bounded teaching variant - not a reproduction of full LMU training.
+
+
+    *Next: later arcs build on these ideas.*'

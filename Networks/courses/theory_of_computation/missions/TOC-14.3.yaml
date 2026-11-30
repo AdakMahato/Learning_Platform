@@ -1,0 +1,132 @@
+id: TOC-14.3
+type: workshop
+arc: Arc 14 — Give It a Tape
+experience_number: '14.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Make the Tape Work
+short_description: Mark, scan, detect, return, and rewrite - the recurring pattern behind every multi-pass tape algorithm, made visible through real execution rather than taught only as a list.
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - TOC-14.2
+objectives:
+  - Mark a symbol and scan past marked symbols to find real content.
+  - Treat a read as a real condition check, and detect the tape's edge.
+  - Distinguish preserving marks from destructive overwrites.
+  - Watch the mark/scan/return pattern repeat across a full real execution.
+concepts:
+  - Tape
+  - TM Configuration
+stages:
+  - type: visualization
+    title: "Mark a Symbol"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: mark_a_symbol
+      instance_id: toc143_mark
+
+  - type: visualization
+    title: "Scan Right"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: scan_right
+      instance_id: toc143_scanright
+
+  - type: visualization
+    title: "Detect a Condition"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: detect_condition
+      instance_id: toc143_detect
+
+  - type: visualization
+    title: "Scan Left"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: scan_left
+      instance_id: toc143_scanleft
+
+  - type: visualization
+    title: "Return to a Remembered Position"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: return_to_remembered_position
+      instance_id: toc143_return
+
+  - type: visualization
+    title: "Introduce Work Symbols"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: introduce_work_symbols
+      instance_id: toc143_worksymbols
+
+  - type: visualization
+    title: "Modify the Original Input"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: modify_original_input
+      instance_id: toc143_modify
+
+  - type: visualization
+    title: "Preserve vs. Destroy Information"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: preserve_vs_destroy
+      instance_id: toc143_preserve
+
+  - type: visualization
+    title: "Build a Repeated Scan Pattern"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: build_repeated_scan_pattern
+      instance_id: toc143_repeated
+
+  - type: visualization
+    title: "Track Head Position"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: track_head_position
+      instance_id: toc143_trackhead
+
+  - type: visualization
+    title: "Inspect One Transition in Detail"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: inspect_one_transition_detail
+      instance_id: toc143_inspect
+
+  - type: visualization
+    title: "Mini Open-Ended Tape Program"
+    component: tm_tape_workshop
+    require_completion: true
+    config:
+      mode: mini_open_ended_program
+      instance_id: toc143_miniprogram
+
+  - type: completion
+    title: "Make the Tape Work — Complete"
+    content: >
+      ✓ Marked, scanned, and detected real conditions on the tape
+
+
+      ✓ Distinguished preserving marks from destructive overwrites
+
+
+      ✓ Watched the mark/scan/return pattern repeat across a real execution
+
+
+      ✓ Reasoned about a mini tape program before running it
+
+      Next: build the flagship machine that recognizes 0ⁿ1ⁿ2ⁿ for real.

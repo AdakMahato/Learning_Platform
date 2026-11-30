@@ -1,0 +1,116 @@
+id: ML-095
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Regression Failure Investigation"
+
+short_description: "Seven broken regression systems. Your job: find what's actually wrong with each."
+
+difficulty: intermediate
+
+estimated_time: 25
+
+prerequisites: []
+
+objectives:
+  - "Diagnose common regression pipeline failures from symptoms and evidence."
+  - "Practice professional debugging reasoning rather than recalling a fixed checklist."
+
+concepts:
+  - "Data leakage"
+  - "Model diagnosis"
+
+stages:
+  - type: text
+    title: "Seven Cases, One Job: Diagnose"
+    content: >
+      You're the reviewer. Each case below describes a regression system with a real problem.
+      For each, identify what's wrong, name the evidence that gives it away, and suggest a safer
+      next step.
+
+  - type: question
+    question: >
+      CASE 1: A model predicting delivery_time gets 99.5% R² on test data. Investigation reveals
+      one of the input features was "actual_delivery_timestamp minus order_timestamp" - almost
+      identical to the target itself. What's wrong, and what's the safer next step?
+    feedback: >
+      Target leakage: a feature that's essentially a restatement of the target (or derived from
+      information only available after the outcome is known) makes the model look perfect
+      without having learned anything generalizable. The safer next step: remove any feature
+      that couldn't realistically be known at prediction time, before the outcome has happened.
+
+  - type: question
+    question: >
+      CASE 2: A team tried five different feature combinations, checking test-set R² after each
+      one, then reported the best result as "the model's performance." What's wrong?
+    feedback: >
+      The test set was used repeatedly during tuning/selection - exactly the leakage pattern
+      from Arc 3 and ML-050. Once the test set influences a choice, it's no longer a fair, final
+      check. The safer next step: use a separate validation set for comparing options, and touch
+      the test set only once, at the very end.
+
+  - type: question
+    question: >
+      CASE 3: A model's overall MSE looks terrible, but MAE looks reasonable. Investigation shows
+      2 of 500 predictions were wildly wrong (errors of 500+ units) while the rest were quite
+      close. What's happening, and what would you check first?
+    feedback: >
+      A few extreme outlier errors are dominating MSE because of the squaring, while MAE is far
+      less affected by them (exactly the ML-078 lesson). Check those 2 specific observations
+      first - they may be genuine data errors, unusual edge cases, or a sign the model badly
+      mishandles a specific input range.
+
+  - type: question
+    question: >
+      CASE 4: A linear model's residual-vs-predicted plot shows a clear curved pattern, not
+      random scatter. What's the likely problem?
+    feedback: >
+      The true relationship is probably nonlinear, and a straight line is systematically
+      missing that curvature (exactly ML-088's lesson). Worth investigating: a polynomial
+      transformation, a different feature, or a fundamentally different model form.
+
+  - type: question
+    question: >
+      CASE 5: A model includes 40 features, several of which are near-duplicates of each other
+      (e.g. "region_code" and "region_name" carrying identical information). What's the concern,
+      and what would Arc 3's feature-reduction lesson suggest?
+    feedback: >
+      Redundant features add no new information while increasing complexity - exactly ML-049's
+      lesson. The safer next step is removing genuinely redundant or irrelevant features rather
+      than assuming "more features is always better."
+
+  - type: question
+    question: >
+      CASE 6: Training R² = 0.96. Test R² = 0.41. What does this gap suggest, and what would you
+      investigate?
+    feedback: >
+      A large train/test gap like this is a classic overfitting signal - the model fit the
+      training data (including its noise) far better than it generalizes to new data. Worth
+      checking: model complexity (is it too flexible for the amount of data available?), whether
+      the train/test split is representative, and whether more data or regularization-style
+      techniques might help.
+
+  - type: question
+    question: >
+      CASE 7: A report states "R² = 0.62, so the model is 62% accurate." What's wrong with this
+      statement, and how would you correct it?
+    feedback: >
+      This is exactly the R²-as-accuracy misconception from ML-085. The correction: R² = 0.62
+      means the model explains a substantial share of the target's variation relative to a
+      mean-only baseline - it says nothing about a percentage of "correct" predictions, since
+      regression doesn't have a notion of individual predictions being flatly "correct" or "wrong."
+
+  - type: completion
+    title: "YOU CAN NOW DIAGNOSE REGRESSION FAILURES"
+    content: >
+      ✓ Diagnosed leakage, outlier-dominated error, model-form mismatch, redundant features, overfitting, and metric misinterpretation
+
+      ✓ Practiced stating evidence and a concrete next step for each case
+
+
+      Next: put your reviewer instincts together into one integrated assessment.
+
+
+      Next: **The Regression Review**

@@ -1,0 +1,122 @@
+id: CAX-12.3
+type: investigation
+arc: Arc 12 — Two CPUs, One Machine
+experience_number: '12.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Two CPUs Just Broke My Program
+short_description: Shared counter = 0. Both cores run counter = counter + 1. You will build the exact schedule that breaks it yourself - and the exact schedule that doesn't - before the term "race condition" is even named.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - CAX-12.2
+objectives:
+  - Predict, then genuinely construct, a schedule that produces the wrong final counter value.
+  - Decompose a high-level increment into READ/ADD/WRITE and identify why it isn't atomic.
+  - Construct a safe interleaving and compare it against the broken one.
+  - State the formal definition of a race condition only after having produced one.
+  - Count the number of valid interleavings for two 3-step programs (C(6,3) = 20).
+  - Distinguish parallel execution in general from a race condition specifically.
+concepts:
+  - Shared State
+  - Interleaving
+  - Read-Modify-Write
+  - Race Condition
+  - Critical Section
+stages:
+  - type: text
+    title: "This Is the Strongest Experience in the Arc"
+    content: >
+      You are about to build a real bug yourself - not read about one. Shared `counter = 0`. Core 0 runs
+      `counter = counter + 1`. Core 1 runs `counter = counter + 1`.
+
+  - type: visualization
+    title: "Will It Always Finish at 2?"
+    component: race_condition_lab
+    require_completion: true
+    config:
+      instance_id: cax12_3_predict
+      mode: race_prediction
+
+  - type: visualization
+    title: "`counter = counter + 1` Is Not One Operation"
+    component: race_condition_lab
+    require_completion: true
+    config:
+      instance_id: cax12_3_micro
+      mode: micro_operations_reveal
+
+  - type: visualization
+    title: "Build the Schedule Yourself"
+    component: race_condition_lab
+    require_completion: true
+    config:
+      instance_id: cax12_3_lab
+      mode: interleaving_lab
+
+  - type: visualization
+    title: "A Safe Interleaving"
+    component: race_condition_lab
+    require_completion: true
+    config:
+      instance_id: cax12_3_safe
+      mode: safe_interleaving_demo
+
+  - type: visualization
+    title: "Now, the Definition"
+    component: race_condition_lab
+    require_completion: true
+    config:
+      instance_id: cax12_3_def
+      mode: race_definition
+
+  - type: visualization
+    title: "Generalize: A = A + 5 and A = A - 3"
+    component: race_condition_lab
+    require_completion: true
+    config:
+      instance_id: cax12_3_gen
+      mode: generalize_example
+
+  - type: visualization
+    title: "How Many Different Schedules Even Exist?"
+    component: race_condition_lab
+    require_completion: true
+    config:
+      instance_id: cax12_3_count
+      mode: interleaving_count_numerical
+
+  - type: choice
+    question: "Two cores, each with a 3-step program, interleaved in every order that preserves each core's own internal order. How many distinct valid schedules exist?"
+    options:
+      - "6"
+      - "20"
+      - "64"
+    correct: 1
+    explanation: "C(6,3) = 6! / (3! x 3!) = 20 distinct valid interleavings."
+
+  - type: visualization
+    title: "Parallel Execution Is Not Itself a Race"
+    component: race_condition_lab
+    require_completion: true
+    config:
+      instance_id: cax12_3_distinction
+      mode: race_vs_parallel_distinction
+
+  - type: completion
+    title: "You Built a Race Condition Yourself"
+    content: >
+      ✓ Constructed a schedule that produces the wrong final counter value
+
+      ✓ Decomposed a high-level increment into READ/ADD/WRITE and explained why it isn't atomic
+
+      ✓ Constructed a safe interleaving and compared it against the broken one
+
+      ✓ Stated the formal race-condition definition only after producing the bug
+
+      ✓ Counted the 20 valid interleavings for two 3-step programs
+
+      ✓ Distinguished parallel execution in general from a race condition specifically
+
+      How can we make the critical update safe even when both cores execute concurrently? Continuing this
+      investigation: **Make the Critical Section Safe**.

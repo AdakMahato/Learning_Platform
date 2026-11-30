@@ -1,0 +1,116 @@
+id: TOC-8.3
+type: lab
+arc: Arc 8 — Prove It Can't Be Done
+experience_number: '8.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 7
+title: Build the Proof Yourself
+short_description: Assemble a complete, structured Pumping Lemma proof block by block for 0^n1^n, then build one entirely on your own for a language you have not seen proven.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-8.2
+objectives:
+  - Order the eight semantic proof-block roles that make up any Pumping Lemma disproof.
+  - Fill every block concretely for the guided 0^n1^n proof.
+  - Independently choose a witness and assemble a complete, verified proof for a fresh language.
+  - Defend why the same proof strategy transfers across different non-regular languages.
+concepts:
+  - Proof Block
+  - Non-Membership
+  - Witness Selection
+  - Transfer
+stages:
+  - type: visualization
+    title: "The Eight Proof Blocks"
+    component: proof_builder
+    require_completion: true
+    config:
+      mode: intro_proof_blocks
+      instance_id: toc83_intro
+
+  - type: visualization
+    title: "Order the Roles"
+    component: proof_builder
+    require_completion: true
+    config:
+      mode: order_abstract_roles
+      instance_id: toc83_order
+
+  - type: visualization
+    title: "Guided Proof: Assumption + Witness"
+    component: proof_builder
+    require_completion: true
+    config:
+      mode: guided_fill_assumption_witness
+      instance_id: toc83_aw
+
+  - type: visualization
+    title: "Guided Proof: Constraint + Universal Decomposition"
+    component: proof_builder
+    require_completion: true
+    config:
+      mode: guided_fill_constraint_universal
+      instance_id: toc83_cu
+
+  - type: visualization
+    title: "Guided Proof: Pumping Choice + Non-Membership"
+    component: proof_builder
+    require_completion: true
+    config:
+      mode: guided_fill_pumping_nonmembership
+      instance_id: toc83_pn
+
+  - type: visualization
+    title: "Guided Proof: Contradiction + Conclusion"
+    component: proof_builder
+    require_completion: true
+    config:
+      mode: guided_fill_contradiction_conclusion
+      instance_id: toc83_cc
+
+  - type: visualization
+    title: "Assemble the Full Guided Proof"
+    component: proof_builder
+    require_completion: true
+    config:
+      mode: guided_full_assembly
+      instance_id: toc83_full
+
+  - type: visualization
+    title: "A Fresh Language: Choose a Witness"
+    component: proof_builder
+    require_completion: true
+    config:
+      mode: independent_choose_witness
+      instance_id: toc83_witness
+
+  - type: visualization
+    title: "Assemble Your Own Proof"
+    component: proof_builder
+    require_completion: true
+    config:
+      mode: independent_full_proof
+      instance_id: toc83_own
+
+  - type: visualization
+    title: "Case File: Defend Both Proofs"
+    component: proof_builder
+    require_completion: true
+    config:
+      mode: case_file_defense
+      instance_id: toc83_defense
+
+  - type: completion
+    title: "Build the Proof Yourself — Complete"
+    content: >
+      ✓ Ordered and filled all eight proof-block roles for the guided 0^n1^n proof
+
+
+      ✓ Independently chose a witness and assembled a complete, verified proof for 0^n1^n2^n
+
+
+      ✓ Defended why the same proof strategy transfers across different non-regular languages
+
+      You can now build a complete Pumping Lemma disproof from scratch. But what does it mean
+      when a proof ATTEMPT fails - does that ever prove regularity?

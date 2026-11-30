@@ -1,0 +1,100 @@
+id: CC7-M8
+type: capstone
+arc: Arc 7 — Every Spike Tells a Story · leaky integrate-and-fire neurons and spike codes
+experience_number: '7.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Pulse Forensics
+short_description: Decode a synthetic event signature and defend the rule. Commit a decoder, results, and a limitation.
+difficulty: advanced
+estimated_time: 26
+objectives:
+- Commit a decoder, results, and a limitation.
+- 'Work through real computations in: Inspect Its Raster; Select Rate or Timing; Calibrate the Decoder; Decode Held-Out Cases.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC7-M8-S1
+  title: Open the Unknown Pulse
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: forensics
+    view: hypothesis
+    intro: Choose a case and predict its code. Select one of the bounded synthetic cases.
+- type: visualization
+  design_id: CC7-M8-S2
+  title: Inspect Its Raster
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: forensics
+    view: raster
+    intro: View events without seeing a final label. Select trial and time window.
+- type: visualization
+  design_id: CC7-M8-S3
+  title: Select Rate or Timing
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: forensics
+    view: feature
+    intro: Choose decoder feature. Compare feature evidence.
+- type: visualization
+  design_id: CC7-M8-S4
+  title: Calibrate the Decoder
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: forensics
+    view: calibrate
+    intro: Set threshold/reference using calibration cases. Adjust a bounded decision parameter.
+- type: visualization
+  design_id: CC7-M8-S5
+  title: Decode Held-Out Cases
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: forensics
+    view: heldout
+    intro: Evaluate fixed held-out synthetic cases. Run decoder without changing calibration.
+- type: visualization
+  design_id: CC7-M8-S6
+  title: Stress the Code
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: forensics
+    view: stress
+    intro: Introduce short/long pulse gap or lower current. Choose one stress variant.
+- type: visualization
+  design_id: CC7-M8-S7
+  title: Write the Evidence
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: forensics
+    view: evidence
+    intro: Explain what event data support. Select supported claim and caveat.
+- type: visualization
+  design_id: CC7-M8-S8
+  title: Commit Pulse Forensics
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: forensics
+    view: commit
+    intro: Save rules and validated results. Review summary and commit.
+- type: completion
+  title: Pulse Decoded
+  content: '✓ Calculated: With an interval threshold of 13 the decoder scores 8 of 8 on the held-out recordings at nominal drive and falls apart once the drive scale reaches
+    0.7; your dossier is recomputed from your own settings.
+
+
+    ✓ Interpretation: A decoder is calibrated on calibration data, evaluated once on held-out data, and only as good as the spikes that exist.
+
+
+    ✓ Limitation: Eight synthetic recordings of four designed families: no biological, hardware or energy claim follows.
+
+
+    *Next: later arcs build on these event-based ideas.*'

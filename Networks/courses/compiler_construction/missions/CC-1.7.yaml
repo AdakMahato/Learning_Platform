@@ -1,0 +1,108 @@
+id: CC-1.7
+type: capstone
+arc: Arc 1 — Design Your Own Language
+experience_number: '1.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 7
+title: The Language Review
+short_description: Integrated review and transfer - reconstruct, classify, repair, design a mini language, and hand ForgeLang V0 off to the future lexer team.
+difficulty: intermediate
+estimated_time: 60
+objectives:
+  - Reconstruct and defend the ForgeLang V0 specification from memory.
+  - Classify unfamiliar fragments and repair a broken language contract.
+  - Transfer language-design skills to a brand-new mini language and explain every core Arc 1 concept.
+concepts:
+  - Language Specification
+  - Lexeme
+  - Token Category
+  - Keyword
+  - Identifier
+stages:
+  - type: visualization
+    title: "Review Brief"
+    component: cc_language_review
+    require_completion: true
+    config:
+      mode: review_brief
+
+  - type: visualization
+    title: "Specification Reconstruction"
+    component: cc_language_review
+    require_completion: true
+    config:
+      mode: spec_reconstruction
+
+  - type: visualization
+    title: "Classification Challenge"
+    component: cc_language_review
+    require_completion: true
+    config:
+      mode: classification_challenge
+
+  - type: visualization
+    title: "Rule Conflict Investigation"
+    component: cc_language_review
+    require_completion: true
+    config:
+      mode: rule_conflict_investigation
+
+  - type: visualization
+    title: "Repair a Broken Language"
+    component: cc_language_review
+    require_completion: true
+    config:
+      mode: repair_broken_language
+
+  - type: visualization
+    title: "Design a Mini Language"
+    component: cc_language_review
+    require_completion: true
+    config:
+      mode: mini_language_design
+
+  - type: visualization
+    title: "Concept Explanation"
+    component: cc_language_review
+    require_completion: true
+    config:
+      mode: concept_explanation
+
+  - type: visualization
+    title: "Integrated Language Review"
+    component: cc_language_review
+    require_completion: true
+    config:
+      mode: integrated_review
+
+  - type: visualization
+    title: "Compiler Forge Project: Arc 1 Finalized"
+    component: cc_language_review
+    require_completion: true
+    config:
+      mode: artifact_finalization
+
+  - type: visualization
+    title: "Incident Log + Arc Handoff"
+    component: cc_language_review
+    require_completion: true
+    config:
+      mode: incident_and_handoff
+
+  - type: completion
+    title: "Arc 1 Complete: Design Your Own Language"
+    content: >
+      ✓ Reconstructed and defended the ForgeLang V0 specification from memory
+
+
+      ✓ Classified unfamiliar fragments and repaired a broken language contract
+
+
+      ✓ Transferred language-design skills to a brand-new mini language
+
+
+      ✓ Explained symbol, string, language, lexeme, token category, keyword, and identifier in your own words
+
+
+      We know what our language contains. Now we need to teach the compiler how to recognize it. Arc 1 is
+      complete.

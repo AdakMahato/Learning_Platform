@@ -1,0 +1,108 @@
+id: CC15-M6
+type: investigation
+arc: Arc 15 — Sense the Wider World · Big data, Cognitive IoT, predictive analytics, and text / image / speech information extraction
+experience_number: '15.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Turn an Image into Structured Evidence
+short_description: A photograph of the indicator panel must become three lamp states. Inspect pixels, threshold, find connected regions, compute their features, filter artifacts and test the whole pipeline on images it was not tuned on.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- A recorded region-count prediction, pixel facts, threshold effects, regions with features, lamp matching, artifact filtering, evaluation on unseen images and an image card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC15-M6-S1
+  title: How Many Bright Blobs?
+  component: cc15_vision_lab
+  require_completion: true
+  config:
+    stage: CC15-M6-S1
+    view: predict_regions
+    intro: Record a prediction from the pixel grid of I1.
+- type: visualization
+  design_id: CC15-M6-S2
+  title: What Is in the Pixels?
+  component: cc15_vision_lab
+  require_completion: true
+  config:
+    stage: CC15-M6-S2
+    view: pixels
+    intro: Read value ranges from the grid.
+- type: visualization
+  design_id: CC15-M6-S3
+  title: Choose a Threshold
+  component: cc15_vision_lab
+  require_completion: true
+  config:
+    stage: CC15-M6-S3
+    view: threshold_img
+    intro: Count foreground pixels at three thresholds.
+- type: visualization
+  design_id: CC15-M6-S4
+  title: Connected Regions
+  component: cc15_vision_lab
+  require_completion: true
+  config:
+    stage: CC15-M6-S4
+    view: components_img
+    intro: Find 4-connected components of the mask.
+- type: visualization
+  design_id: CC15-M6-S5
+  title: Region Features and Matching
+  component: cc15_vision_lab
+  require_completion: true
+  config:
+    stage: CC15-M6-S5
+    view: region_features
+    intro: Compute centroids and bounding boxes and match to lamps.
+- type: visualization
+  design_id: CC15-M6-S6
+  title: Artifacts and the Cost of Filtering
+  component: cc15_vision_lab
+  require_completion: true
+  config:
+    stage: CC15-M6-S6
+    view: artifacts
+    intro: Apply the minimum-area filter to two awkward images.
+- type: visualization
+  design_id: CC15-M6-S7
+  title: Test on Unseen Images
+  component: cc15_vision_lab
+  require_completion: true
+  config:
+    stage: CC15-M6-S7
+    view: eval_img
+    intro: Evaluate on I3–I6 (not used for tuning).
+- type: visualization
+  design_id: CC15-M6-S8
+  title: Commit the Image Card
+  component: cc15_vision_lab
+  require_completion: true
+  config:
+    stage: CC15-M6-S8
+    view: image_card
+    intro: Fix the pipeline and its limits.
+- type: visualization
+  design_id: CC15-M6-D1
+  title: One Pipeline Does Not Fit Two Cameras
+  component: ccdepth_lab
+  require_completion: true
+  added_in: depth-gap
+  config:
+    stage: CC15-M6-D1
+    view: image
+    intro: 'Design an extraction pipeline for a second application - dark corrosion spots under uneven light - and discover why the lamp-panel pipeline cannot be reused.'
+- type: completion
+  title: Panel Read
+  content: '✓ Calculated: threshold 128 gives 18 foreground pixels in I1 (two regions of area 9 at centroids (2,2) and (2,9)); minimum area 4 removes a one-pixel glint but also an occluded lamp of area 3; on the four unseen images TP 4, FP 0, FN 1, TN 7 (precision 1.0, recall 0.8).
+
+
+    ✓ Interpretation: a rule-based extractor is only as good as its thresholds and its test set.
+
+
+    ✓ Limitation: six synthetic images.
+
+
+    *Next: inspect a spoken maintenance signal.*'

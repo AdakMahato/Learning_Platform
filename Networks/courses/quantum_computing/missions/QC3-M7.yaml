@@ -1,0 +1,61 @@
+id: QC3-M7
+type: investigation
+arc: Arc 3 — The Measurement Studio
+experience_number: '3.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Coherent Superposition versus Classical Mixture
+short_description: Two preparations can look identical in one measurement basis and differ in another. The difference is exactly
+  the relative phase that a coherent state keeps and a classical choice between preparations does not.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Compare a pure coherent state with a classical ensemble across bases, and state exactly what a finite measurement record
+  does and does not establish.
+stages:
+- type: visualization
+  design_id: M7-S1
+  title: 'S1: Same Z statistics'
+  component: qc_stage
+  config:
+    stage_id: QC3-M7-S1
+  require_completion: true
+- type: visualization
+  design_id: M7-S2
+  title: 'S2: Change to the X basis'
+  component: qc_stage
+  config:
+    stage_id: QC3-M7-S2
+  require_completion: true
+- type: visualization
+  design_id: M7-S3
+  title: 'S3: What the coherent state keeps'
+  component: qc_stage
+  config:
+    stage_id: QC3-M7-S3
+  require_completion: true
+- type: visualization
+  design_id: M7-S4
+  title: 'S4: Limits of reconstruction'
+  component: qc_stage
+  config:
+    stage_id: QC3-M7-S4
+  require_completion: true
+- type: visualization
+  design_id: M7-S5
+  title: 'S5: A new example'
+  component: qc_stage
+  config:
+    stage_id: QC3-M7-S5
+  require_completion: true
+- type: visualization
+  design_id: M7-S6
+  title: 'S6: Probability courtroom'
+  component: qc_stage
+  config:
+    stage_id: QC3-M7-S6
+  require_completion: true
+- type: completion
+  title: QC3-M7 complete
+  content: You passed the 6 assessed gate(s) of this mission. Compare a pure coherent state with a classical ensemble across
+    bases, and state exactly what a finite measurement record does and does not establish.

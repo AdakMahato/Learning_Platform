@@ -1,0 +1,117 @@
+id: CC1-M1
+type: story
+arc: "Arc 1 — From Signal to Decision"
+experience_number: '1.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "A Neuron Gets Two Signals"
+short_description: Open one artificial neuron and follow every number - two inputs, two weights, a bias, a sum and an activation - until you can compute its output by hand.
+difficulty: beginner
+estimated_time: 11
+objectives:
+  - Label inputs, weights, bias, pre-activation and output in a neuron.
+  - Compute z = w₁x₁ + w₂x₂ + b and a = φ(z) step by step.
+  - Explain what a weight's sign and magnitude do to its contribution.
+  - Say why one output value does not explain itself.
+stages:
+  - type: visualization
+    design_id: CC1-M1-S1
+    title: "The black-box prediction"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: single_neuron
+      view: predict
+      intro: >
+        Arc 0 ended with a rule you could read in one line. Aster's research desk now opens something less obvious: a **neural network**,
+        starting with its smallest part - one **artificial neuron**. Two numbers go in and one comes out, but the wiring inside is hidden.
+
+
+        Before we look, make a first guess. Treat it as a hypothesis to test, not as an answer to be graded.
+  - type: visualization
+    design_id: CC1-M1-S2
+    title: "Meet the inputs"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: single_neuron
+      view: features
+      intro: >
+        The neuron receives two **features**: numbers that describe one case. Here they are **normalised teaching cues** between 0 and 1 -
+        a *rise cue* and a *corroboration cue*. They are illustrative; they are not raw temperatures and are not taken from Aster's incident records.
+
+
+        Inspect each feature: its name, its value in today's example, and its range.
+  - type: visualization
+    design_id: CC1-M1-S3
+    title: "Follow each wire"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: single_neuron
+      view: wires
+      intro: >
+        Each input travels along a **wire** that carries a **weight**. Choose a wire to light it up in the circuit, in the formula and in
+        the trace below. A dashed wire means a negative weight - so sign is never shown by colour alone.
+  - type: visualization
+    design_id: CC1-M1-S4
+    title: "Build the weighted sum"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: single_neuron
+      view: build_sum
+      intro: >
+        The neuron multiplies each input by its **weight**, adds the products (the **weighted sum**), then adds one more number - the **bias** -
+        to give the **pre-activation** z. Only after that does an **activation function** φ turn z into the output a.
+
+
+        Step through the calculation one piece at a time and watch which signs appear where.
+  - type: visualization
+    design_id: CC1-M1-S5
+    title: "Work one neuron by hand"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: single_neuron
+      view: hand
+      intro: >
+        Now you do the arithmetic. Follow the order of operations the circuit showed: the two products first, then their sum, then the bias,
+        then the activation. Hints arrive only when a step goes wrong.
+  - type: visualization
+    design_id: CC1-M1-S6
+    title: "Change one input"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: single_neuron
+      view: change_input
+      intro: >
+        Predict first, then move x₁ and watch the trace and the circuit change together. This is a *controlled* change: only x₁ moves, so you
+        can attribute every difference to it.
+  - type: visualization
+    design_id: CC1-M1-S7
+    title: "First neuron check"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: single_neuron
+      view: check
+      intro: >
+        A fresh neuron, with new numbers and one value left for you to supply. Fill in the missing pieces and say what the bias does.
+  - type: completion
+    title: "One Neuron, Four Pieces"
+    content: >
+      ✓ Inputs carry the case's numbers into the neuron
+
+
+      ✓ Weights multiply each input - the sign sets the sign of the contribution, the magnitude scales it
+
+
+      ✓ The bias is added to the weighted sum to give the pre-activation z
+
+
+      ✓ An activation turns z into the output a - and z and a are different quantities
+
+
+      *A neuron is a small calculation, not a biological cell, and its single output is not a conclusion about the world. Next: what exactly does the bias change?*

@@ -1,0 +1,115 @@
+id: CAX-7.1
+type: investigation
+arc: Arc 7 — Keep the CPU Fed
+experience_number: '7.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 7
+title: The CPU Is Waiting Again
+short_description: Arc 6 kept the pipeline moving by overlapping instructions - but a LOAD's real memory access can take far longer than one cycle. Discover locality in real access patterns before cache is ever named.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-6.7
+objectives:
+  - Recognize that a pipeline built on Arc 6's 1-cycle-per-stage assumption breaks down against a real, much slower memory access.
+  - Classify a real access sequence as showing spatial locality, temporal locality, both, or neither, from the addresses themselves.
+  - State the motivation for a cache without overclaiming its exact implementation, capacity, or latency.
+concepts:
+  - Memory Hierarchy
+  - Spatial Locality
+  - Temporal Locality
+  - Cache Motivation
+stages:
+  - type: text
+    title: "Arc 7 Begins: Keep the CPU Fed"
+    content: >
+      Arc 6 gave you a processor that keeps several instructions moving through the pipeline at once. But look at
+      what a LOAD instruction actually needs: a real trip out to memory. What happens when that trip takes far longer
+      than the one cycle every other pipeline stage assumed?
+
+  - type: visualization
+    title: Step through a LOAD whose memory access takes 20 cycles
+    component: memory_latency_lab
+    require_completion: true
+    config:
+      instance_id: cax7_1_wait
+      mode: pipeline_wait
+      memory_wait_cycles: 20
+
+  - type: concept
+    title: "The Real Problem, Named Precisely"
+    content: >
+      A fast pipeline made this worse, not better - the CPU can now issue memory requests faster than a real memory
+      system can ever answer them. Left unsolved, every LOAD would force the pipeline to sit idle for dozens of
+      cycles, exactly when Arc 6 worked hard to keep it full.
+    sections:
+      - title: The question this creates
+        content: >
+          If we can't make all of memory faster (an idea worth checking directly), can we keep the specific
+          information the CPU commonly needs physically closer to it?
+
+  - type: choice
+    question: "Why does Arc 6's fast pipeline make the memory-latency problem WORSE, not better?"
+    options:
+      - It doesn't - pipelining and memory speed are unrelated
+      - "A faster-executing pipeline issues memory requests more frequently, so a slow memory system's real latency becomes a proportionally larger fraction of total time - the CPU is now waiting on memory far more often, relative to how fast it could otherwise run"
+      - Pipelining actually makes memory itself physically faster
+    correct: 1
+    explanation: >
+      Speeding up everything EXCEPT memory just means the CPU spends a larger and larger share of its time waiting on
+      the one thing that didn't get faster - exactly the bottleneck this arc exists to address.
+
+  - type: text
+    title: "Before Naming Anything: What Pattern Do You See?"
+    content: >
+      Real programs don't touch memory randomly. Two real sequences are coming up - describe each pattern in your own
+      words before any term is attached to it.
+
+  - type: visualization
+    title: Classify two real access patterns, then a third
+    component: memory_latency_lab
+    require_completion: true
+    config:
+      instance_id: cax7_1_locality
+      mode: locality_discovery
+      sequence_1: [100, 101, 102, 103, 104, 105]
+      sequence_2: [200, 500, 200, 500, 200, 500]
+      sequence_3: [10, 200, 45, 900, 12, 300]
+
+  - type: concept
+    title: "Cache, Introduced Carefully"
+    content: >
+      A **cache** is a small, fast storage structure placed between the CPU and main memory, used to reduce the
+      average time it takes to access memory - by keeping copies of data the CPU is likely to need again soon,
+      physically closer to it.
+    sections:
+      - title: What this deliberately does NOT claim yet
+        content: >
+          Exactly how big a real cache is, exactly how fast, exactly how many levels a real system uses, and exactly
+          how it decides what to keep - none of that is claimed yet. Those are precisely the next six investigations.
+          "Small and fast, to reduce average access time" is the complete, honest definition for now.
+
+  - type: choice
+    question: "Which of these is the most accurate, honest description of a cache at this point?"
+    options:
+      - "A specific, universal amount of extra RAM every computer has"
+      - "A small, fast storage structure that reduces AVERAGE memory access time by keeping likely-needed data close to the CPU - exact size, speed, and mechanism still to come"
+      - A complete replacement for main memory
+    correct: 1
+    explanation: >
+      Overclaiming a cache's exact size or mechanism this early would assert things that vary enormously across real
+      designs. The only universally true claim right now is its PURPOSE: reduce average access time via proximity.
+
+  - type: completion
+    title: "You Found Locality, and Named the Real Problem"
+    content: >
+      ✓ Watched a real LOAD's memory access stall a pipeline built on Arc 6's own 1-cycle-per-stage assumption
+
+
+      ✓ Classified real access sequences as spatial, temporal, or neither, directly from their own addresses
+
+
+      ✓ Stated cache's purpose precisely, without overclaiming its implementation
+
+
+      The problem and its motivation are both real now. Continuing this investigation: **Build a Memory Hierarchy**.

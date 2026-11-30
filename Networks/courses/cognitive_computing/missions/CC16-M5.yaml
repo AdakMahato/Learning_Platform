@@ -1,0 +1,98 @@
+id: CC16-M5
+type: investigation
+arc: Arc 16 — Deep QA and the Cognitive Systems Trial · IBM Watson as a case study, local Deep Question Answering, evidence scoring, confidence estimation, and integrated capstone
+experience_number: '16.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Retrieve and Compare Evidence
+short_description: Aster must find passages that bear on a question and explain why one outranks another. Compute TF-IDF cosines by hand, read the context feature that separates two candidates, decompose a wrong answer's score and learn what retrieval cannot tell you.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Normalised vectors, a hand-computed cosine, a passage ranking, a context-window score, a score decomposition of the wrong answer D2, a relevance-versus-entailment verdict and a retrieval card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC16-M5-S1
+  title: The Question as a Vector
+  component: cc16_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC16-M5-S1
+    view: qvec
+    intro: Compute D1's raw and normalised tf-idf weights.
+- type: visualization
+  design_id: CC16-M5-S2
+  title: A Passage as a Vector
+  component: cc16_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC16-M5-S2
+    view: dvec
+    intro: Compute P5's norm and shared terms.
+- type: visualization
+  design_id: CC16-M5-S3
+  title: The Cosine, Step by Step
+  component: cc16_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC16-M5-S3
+    view: cosine
+    intro: Compute cos(D1, P5) and cos(D1, P4).
+- type: visualization
+  design_id: CC16-M5-S4
+  title: Rank the Corpus
+  component: cc16_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC16-M5-S4
+    view: rank
+    intro: Rank all ten passages for D1.
+- type: visualization
+  design_id: CC16-M5-S5
+  title: The Context Window
+  component: cc16_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC16-M5-S5
+    view: context
+    intro: Compute context_norm for 85 and 80 and for 13 and 4.0.
+- type: visualization
+  design_id: CC16-M5-S6
+  title: Why Did D2 Go Wrong?
+  component: cc16_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC16-M5-S6
+    view: decompose
+    intro: Decompose the scores of 13 and 4.0.
+- type: visualization
+  design_id: CC16-M5-S7
+  title: Relevant Is Not Entailing
+  component: cc16_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC16-M5-S7
+    view: entailment
+    intro: Judge four passages against the D6 question.
+- type: visualization
+  design_id: CC16-M5-S8
+  title: Commit the Retrieval Card and Evidence Spans
+  component: cc16_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC16-M5-S8
+    view: retrieval_card
+    intro: Fix retrieval settings and show an evidence span.
+- type: completion
+  title: Evidence Compared
+  content: '✓ Calculated: the D1 question vector has norm 4.3899; P5 has norm 5.9272 and cosine 0.7406; P4 has 0.2004; for D2 the wrong candidate `13` scores 0.6198 against 0.4839 for the correct `4.0`.
+
+
+    ✓ Interpretation: the ranking is arithmetic on word overlap and a local context bonus; it measures relevance, not entailment.
+
+
+    ✓ Limitation: no stemming, no synonyms, no negation.
+
+
+    *Next: decide when to answer and when to abstain.*'

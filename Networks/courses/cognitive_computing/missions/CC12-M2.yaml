@@ -1,0 +1,98 @@
+id: CC12-M2
+type: lab
+arc: Arc 12 — Learn a Concept, Explain a Decision · Concept learning, version spaces, counterexamples, explanation-based learning, and operational rules
+experience_number: '12.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Write the First Hypothesis
+short_description: Propose rules in the simplest language an engineer could check, attribute = value or don't care, and test them against the log.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- A recorded attribute-relevance prediction, coverage counts, a coverage-versus-log check, generality comparisons, misclassification lists, the first Find-S steps, a completed Find-S and a validated consistent hypothesis.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC12-M2-S1
+  title: Which Attributes Matter?
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M2-S1
+    view: predict_attrs
+    intro: Record a prediction before hypotheses are formalised.
+- type: visualization
+  design_id: CC12-M2-S2
+  title: Read a Hypothesis
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M2-S2
+    view: coverage
+    intro: Count what a hypothesis covers.
+- type: visualization
+  design_id: CC12-M2-S3
+  title: Test Against the Log
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M2-S3
+    view: consistency
+    intro: Check which logged examples a hypothesis covers and classifies correctly.
+- type: visualization
+  design_id: CC12-M2-S4
+  title: Which Is More General?
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M2-S4
+    view: generality
+    intro: Compare hypotheses by the generality order.
+- type: visualization
+  design_id: CC12-M2-S5
+  title: A Hypothesis That Gets It Wrong
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M2-S5
+    view: misclassified
+    intro: List the examples a hypothesis misclassifies.
+- type: visualization
+  design_id: CC12-M2-S6
+  title: 'Find-S: Start Specific, Generalise Minimally'
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M2-S6
+    view: find_s_12
+    intro: Run the first two Find-S steps.
+- type: visualization
+  design_id: CC12-M2-S7
+  title: 'Find-S: Finish and Check'
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M2-S7
+    view: find_s_done
+    intro: Complete Find-S and test it against the negatives.
+- type: visualization
+  design_id: CC12-M2-S8
+  title: Commit the First Hypothesis
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M2-S8
+    view: commit_hyp
+    intro: Construct the hypothesis consistent with the whole log.
+- type: completion
+  title: First Rule Written
+  content: '✓ Calculated: <high,hot,?,?,?> covers 8 of 48 instances and matches all 5 logged labels; Find-S reaches it in three generalising steps.
+
+
+    ✓ Interpretation: a hypothesis is a testable generalisation, and the more general one covers a superset.
+
+
+    ✓ Limitation: Find-S ignores negative examples.
+
+
+    *Next: keep every hypothesis that still fits.*'

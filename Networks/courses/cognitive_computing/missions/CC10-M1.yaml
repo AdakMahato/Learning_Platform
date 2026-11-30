@@ -1,0 +1,98 @@
+id: CC10-M1
+type: story
+arc: Arc 10 — Remember, Reuse, Relate · Case-based reasoning, similarity, solution adaptation, revision, retention, and analogy
+experience_number: '10.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: Open the Incident Archive
+short_description: Aster's archive is a drawer of free-text incident notes. Before anything can be reused, you must turn narrative into structured cases and decide what a case is.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- Case-anatomy matching, feature extraction for the Station 7 query, feature types and ranges, a leakage check, archive counts, data-quality findings and a validated query card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC10-M1-S1
+  title: Read the Incident Notes
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M1-S1
+    view: narrative_marking
+    intro: See three free-text notes and mark which sentence carries which kind of information before any structure is imposed.
+- type: visualization
+  design_id: CC10-M1-S2
+  title: Anatomy of a Case
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M1-S2
+    view: anatomy
+    intro: Name the five parts of a stored case.
+- type: visualization
+  design_id: CC10-M1-S3
+  title: From Narrative to Features
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M1-S3
+    view: extract_features
+    intro: Extract the five feature values of the Station 7 query.
+- type: visualization
+  design_id: CC10-M1-S4
+  title: Feature Types and Ranges
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M1-S4
+    view: feature_types
+    intro: Classify features and state each declared range.
+- type: visualization
+  design_id: CC10-M1-S5
+  title: What Must Stay Out of the Similarity?
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M1-S5
+    view: leakage
+    intro: Separate retrieval features from solution, outcome and provenance.
+- type: visualization
+  design_id: CC10-M1-S6
+  title: Count the Archive
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M1-S6
+    view: archive_counts
+    intro: Compute basic archive statistics from the nine cases.
+- type: visualization
+  design_id: CC10-M1-S7
+  title: Data Quality in the Archive
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M1-S7
+    view: quality
+    intro: Spot stale and possibly duplicated records and failed cases.
+- type: visualization
+  design_id: CC10-M1-S8
+  title: File the Station 7 Query Card
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M1-S8
+    view: query_card
+    intro: Construct a validated, range-checked query record.
+- type: completion
+  title: Archive Open
+  content: '✓ Calculated: the archive holds 9 cases — 7 successes, 2 failures, 6 using replace_bearing (mean interval 26.67 days).
+
+
+    ✓ Interpretation: a case is only reusable if its problem features are structured and its solution and outcome are kept out of the similarity.
+
+
+    ✓ Limitation: nine cases is a teaching archive.
+
+
+    *Next: decide what counts as similar.*'

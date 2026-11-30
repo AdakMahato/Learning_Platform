@@ -1,0 +1,100 @@
+id: CC6-M5
+type: lab
+arc: Arc 6 — Don't Drop the Thread · BPTT and gated sequence memory
+experience_number: '6.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: A Smaller Set of Gates
+short_description: Explain GRU reset/update behavior and trade-offs. Calculate reset-modulated candidate and update mixture under a declared convention.
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- Calculate reset-modulated candidate and update mixture under a declared convention.
+- 'Work through real computations in: Update Gate; A Full GRU Step; LSTM Versus GRU; Fewer State Variables?.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC6-M5-S1
+  title: Reset Gate
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: gru
+    view: reset
+    intro: Inspect GRU reset gate on the candidate computation. Set r_t and prior state.
+- type: visualization
+  design_id: CC6-M5-S2
+  title: Update Gate
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: gru
+    view: update
+    intro: Use z_t to mix old state and candidate. Change z_t between near-zero and near-one.
+- type: visualization
+  design_id: CC6-M5-S3
+  title: A Full GRU Step
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: gru
+    view: full
+    intro: Compute reset, update, candidate and h_t. Fill a formula ledger.
+- type: visualization
+  design_id: CC6-M5-S4
+  title: LSTM Versus GRU
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: gru
+    view: compare
+    intro: Compare a declared scalar trace under matched inputs. Toggle architecture.
+- type: visualization
+  design_id: CC6-M5-S5
+  title: Fewer State Variables?
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: gru
+    view: inventory
+    intro: Compare state size and gate count in the bounded implementation. Inspect parameter counts.
+- type: visualization
+  design_id: CC6-M5-S6
+  title: Forget the Reset
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: gru
+    view: noreset
+    intro: Intentionally omit reset gating in a fixture. Switch correct/incorrect update.
+- type: visualization
+  design_id: CC6-M5-S7
+  title: Which Gate Matters Here?
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: gru
+    view: onefactor
+    intro: Use controlled stimuli to isolate a gate’s effect. Change one gate while holding others fixed.
+- type: visualization
+  design_id: CC6-M5-S8
+  title: Model Choice Memo
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: gru
+    view: memo
+    intro: Choose model for a stated task and limitation. Fill a short evidence-based comparison.
+- type: completion
+  title: Fewer Gates
+  content: '✓ Calculated: With z = 0.7, r = 0.4, h_prev = 0.8: r·h_prev = 0.32, n = 0.6411, h = 0.7523; an LSTM unit has 12 parameters, a GRU unit 9, an Elman unit 3.
+
+
+    ✓ Interpretation: The update gate interpolates between the old state and the candidate (in this course''s convention z multiplies the old state); the reset gate filters
+    the old state entering the candidate.
+
+
+    ✓ Limitation: One scalar unit and a matched hand-set trace say nothing about which architecture wins in general.
+
+
+    *Next: the long-delay trial.*'

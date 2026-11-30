@@ -1,0 +1,111 @@
+id: TOC-7.1
+type: investigation
+arc: Arc 7 — When Memory Runs Out
+experience_number: '7.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 6
+title: The Machine That Keeps Forgetting
+short_description: How can we tell when finite memory is fundamentally too small for a language? Revisit Arc 2's "state = summary of the past" on a language whose relevant summary keeps growing.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-6.6
+objectives:
+  - Identify the information a correct checker must track for a growing language.
+  - Observe a small finite budget fail to keep needed distinctions separate.
+  - Produce a genuine collision and find a real separating suffix for it.
+  - Record a hypothesis (not a proof) about whether finite memory suffices.
+concepts:
+  - History
+  - State Summary
+  - Collision
+  - Separating Suffix
+stages:
+  - type: visualization
+    title: "Equal Counts, and a Growing Quantity"
+    component: memory_collision_lab
+    require_completion: true
+    config:
+      mode: intro_and_growth
+      instance_id: toc71_intro
+
+  - type: visualization
+    title: "Try a Small Memory Budget"
+    component: memory_collision_lab
+    require_completion: true
+    config:
+      mode: small_budget_fail
+      instance_id: toc71_smallbudget
+
+  - type: visualization
+    title: "A Bigger (Still Finite) Bucket"
+    component: memory_collision_lab
+    require_completion: true
+    config:
+      mode: saturation_bucket
+      instance_id: toc71_bucket
+
+  - type: visualization
+    title: "What Does One Situation Represent?"
+    component: memory_collision_lab
+    require_completion: true
+    config:
+      mode: state_summary_reveal
+      instance_id: toc71_reveal
+
+  - type: visualization
+    title: "Create a Collision"
+    component: memory_collision_lab
+    require_completion: true
+    config:
+      mode: create_collision
+      instance_id: toc71_collide
+
+  - type: visualization
+    title: "Find a Separating Suffix"
+    component: memory_collision_lab
+    require_completion: true
+    config:
+      mode: find_separator_stage
+      instance_id: toc71_separate
+
+  - type: visualization
+    title: "Could a Cleverer Summary Work?"
+    component: memory_collision_lab
+    require_completion: true
+    config:
+      mode: try_cleverer_summary
+      instance_id: toc71_clever
+
+  - type: visualization
+    title: "Record Your Hypothesis"
+    component: memory_collision_lab
+    require_completion: true
+    config:
+      mode: record_hypothesis
+      instance_id: toc71_hypothesis
+
+  - type: visualization
+    title: "Formal Synthesis"
+    component: memory_collision_lab
+    require_completion: true
+    config:
+      mode: formal_synthesis_bridge
+      instance_id: toc71_synthesis
+
+  - type: completion
+    title: "The Machine That Keeps Forgetting — Complete"
+    content: >
+      ✓ Identified the running difference as the information a correct checker must track
+
+
+      ✓ Watched a small finite budget collapse distinct histories together
+
+
+      ✓ Produced a genuine collision and found a real separating suffix for it
+
+
+      ✓ Recorded a HYPOTHESIS (not a proof) that equal-counts may need arbitrarily many distinctions
+
+      A finite machine has finitely many state summaries. Can adding more states solve this problem forever?
+      Mission 7.2 puts that question to the test.

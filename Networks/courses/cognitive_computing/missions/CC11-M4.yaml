@@ -1,0 +1,98 @@
+id: CC11-M4
+type: lab
+arc: Arc 11 — Constraints and Choice · Constraint satisfaction, propagation, search heuristics, consistency, and metareasoning
+experience_number: '11.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Propagate Until the Graph Settles
+short_description: Striking values for one assignment at a time is slow. Arc consistency lets Aster ask every constraint to prune its neighbours until nothing more can be removed, and you run that queue by hand.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- A revise computation, the initial AC-3 queue, six trace steps, the re-enqueue rule, a termination bound, a wipe-out detection, the limit case where arc consistency finds nothing yet no plan exists, and a consistency report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC11-M4-S1
+  title: What Does Support Mean?
+  component: cc11_trace_lab
+  require_completion: true
+  config:
+    stage: CC11-M4-S1
+    view: revise
+    intro: Compute one revise operation.
+- type: visualization
+  design_id: CC11-M4-S2
+  title: The Initial Queue
+  component: cc11_trace_lab
+  require_completion: true
+  config:
+    stage: CC11-M4-S2
+    view: queue
+    intro: Write the initial arc queue in the arc's deterministic order.
+- type: visualization
+  design_id: CC11-M4-S3
+  title: Steps 1–3
+  component: cc11_trace_lab
+  require_completion: true
+  config:
+    stage: CC11-M4-S3
+    view: steps_1_3
+    intro: Run the first three queue steps.
+- type: visualization
+  design_id: CC11-M4-S4
+  title: Steps 4–6
+  component: cc11_trace_lab
+  require_completion: true
+  config:
+    stage: CC11-M4-S4
+    view: steps_4_6
+    intro: Continue the trace.
+- type: visualization
+  design_id: CC11-M4-S5
+  title: When Do Arcs Return to the Queue?
+  component: cc11_trace_lab
+  require_completion: true
+  config:
+    stage: CC11-M4-S5
+    view: reenqueue
+    intro: Apply the re-enqueue rule.
+- type: visualization
+  design_id: CC11-M4-S6
+  title: Why Does It Stop?
+  component: cc11_trace_lab
+  require_completion: true
+  config:
+    stage: CC11-M4-S6
+    view: termination
+    intro: Argue termination with counts.
+- type: visualization
+  design_id: CC11-M4-S7
+  title: Arc-Consistent but Impossible
+  component: cc11_trace_lab
+  require_completion: true
+  config:
+    stage: CC11-M4-S7
+    view: ac_limits
+    intro: See that AC-3 can leave an unsatisfiable problem untouched.
+- type: visualization
+  design_id: CC11-M4-S8
+  title: Consistency Report
+  component: cc11_trace_lab
+  require_completion: true
+  config:
+    stage: CC11-M4-S8
+    view: ac_report
+    intro: Combine AC-3 with the search and report the benefit.
+- type: completion
+  title: Graph Settled
+  content: '✓ Calculated: AC-3 on CSP-1 takes 9 revise steps and removes 3 values (total size 11 → 8); final domains P{1,2}, V{2,3}, S{1,2}, C{2,3}.
+
+
+    ✓ Interpretation: arc consistency prunes without guessing, but CSP-4 stays arc-consistent and unsatisfiable.
+
+
+    ✓ Limitation: AC-3 is a filter, not a solver.
+
+
+    *Next: search without wandering blindly.*'

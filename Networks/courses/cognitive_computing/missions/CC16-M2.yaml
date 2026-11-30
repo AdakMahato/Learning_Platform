@@ -1,0 +1,98 @@
+id: CC16-M2
+type: lab
+arc: Arc 16 — Deep QA and the Cognitive Systems Trial · IBM Watson as a case study, local Deep Question Answering, evidence scoring, confidence estimation, and integrated capstone
+experience_number: '16.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Make a Dataset That Can Test a Claim
+short_description: A system that is tuned on its own test questions proves nothing. Define the dataset schema, label gold evidence, audit quality, find a leak, split the questions and seal the held-out set.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- A recorded held-out prediction, a schema verdict, gold labels, quality-check counts, a leakage verdict, split statistics, a sealing verdict and a dataset card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC16-M2-S1
+  title: Predict the Held-Out Score
+  component: cc16_data_lab
+  require_completion: true
+  config:
+    stage: CC16-M2-S1
+    view: predict_heldout
+    intro: Record a prediction before anything is built.
+- type: visualization
+  design_id: CC16-M2-S2
+  title: Design the Schema
+  component: cc16_data_lab
+  require_completion: true
+  config:
+    stage: CC16-M2-S2
+    view: schema
+    intro: Choose the fields a QA record needs.
+- type: visualization
+  design_id: CC16-M2-S3
+  title: Label the Gold Evidence
+  component: cc16_data_lab
+  require_completion: true
+  config:
+    stage: CC16-M2-S3
+    view: gold
+    intro: Give the gold evidence ids for four development questions.
+- type: visualization
+  design_id: CC16-M2-S4
+  title: Audit the Data
+  component: cc16_data_lab
+  require_completion: true
+  config:
+    stage: CC16-M2-S4
+    view: quality
+    intro: Run the quality checks and read the counts.
+- type: visualization
+  design_id: CC16-M2-S5
+  title: Find the Leak
+  component: cc16_data_lab
+  require_completion: true
+  config:
+    stage: CC16-M2-S5
+    view: leakage
+    intro: Check that held-out items are not echoes of development items.
+- type: visualization
+  design_id: CC16-M2-S6
+  title: Split the Questions
+  component: cc16_data_lab
+  require_completion: true
+  config:
+    stage: CC16-M2-S6
+    view: split
+    intro: Report the split and its type balance.
+- type: visualization
+  design_id: CC16-M2-S7
+  title: Seal the Held-Out Set
+  component: cc16_data_lab
+  require_completion: true
+  config:
+    stage: CC16-M2-S7
+    view: seal
+    intro: Decide what may and may not touch the held-out questions.
+- type: visualization
+  design_id: CC16-M2-S8
+  title: Commit the Dataset Card
+  component: cc16_data_lab
+  require_completion: true
+  config:
+    stage: CC16-M2-S8
+    view: dataset_card
+    intro: Record the dataset and its checks.
+- type: completion
+  title: Dataset Sealed
+  content: '✓ Calculated: 10 passages, 10 questions (6 development, 4 held-out), 2 no-answer items; the most similar passage pair is P4/P5 at 0.625 (kept: different facts); held-out T4 and development D6 share 0.6667 of their question terms and the answer `Mehta` appears in both splits - both flagged.
+
+
+    ✓ Interpretation: a held-out set is only as independent as its construction.
+
+
+    ✓ Limitation: ten questions give no statistical power.
+
+
+    *Next: parse the question''s intent.*'

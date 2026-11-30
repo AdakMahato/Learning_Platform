@@ -1,0 +1,71 @@
+id: QC1-M8
+type: capstone
+arc: Arc 1 — The Complex-Amplitude Workshop
+experience_number: '1.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: 'Mathematical Calibration: Repair a Broken State'
+short_description: A colleague hands over a state report that does not add up. Using everything from the workshop you will
+  find its faults, recompute the numbers and write a corrected report.
+difficulty: beginner
+estimated_time: 26
+objectives:
+- Integrate the Arc 1 skills and debug deliberately flawed calculations end to end.
+stages:
+- type: visualization
+  design_id: M8-S1
+  title: 'S1: The case file'
+  component: qc_stage
+  config:
+    stage_id: QC1-M8-S1
+- type: visualization
+  design_id: M8-S2
+  title: 'S2: Type check'
+  component: qc_stage
+  config:
+    stage_id: QC1-M8-S2
+  require_completion: true
+- type: visualization
+  design_id: M8-S3
+  title: 'S3: Recompute a complex value'
+  component: qc_stage
+  config:
+    stage_id: QC1-M8-S3
+  require_completion: true
+- type: visualization
+  design_id: M8-S4
+  title: 'S4: Recompute the norm'
+  component: qc_stage
+  config:
+    stage_id: QC1-M8-S4
+  require_completion: true
+- type: visualization
+  design_id: M8-S5
+  title: 'S5: Build the projector'
+  component: qc_stage
+  config:
+    stage_id: QC1-M8-S5
+  require_completion: true
+- type: visualization
+  design_id: M8-S6
+  title: 'S6: Phase reasoning'
+  component: qc_stage
+  config:
+    stage_id: QC1-M8-S6
+  require_completion: true
+- type: visualization
+  design_id: M8-S7
+  title: 'S7: Final calibration report'
+  component: qc_stage
+  config:
+    stage_id: QC1-M8-S7
+  require_completion: true
+- type: visualization
+  design_id: M8-S8
+  title: 'S8: Arc 1 complete - hand-off to Arc 2'
+  component: qc_stage
+  config:
+    stage_id: QC1-M8-S8
+- type: completion
+  title: QC1-M8 complete
+  content: You passed the 6 assessed gate(s) of this mission. You can calculate with complex amplitudes and vectors correctly.

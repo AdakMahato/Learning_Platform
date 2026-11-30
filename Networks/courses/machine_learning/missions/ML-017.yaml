@@ -1,0 +1,112 @@
+id: ML-017
+
+type: investigation
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "Three Datasets, Three Stories"
+
+short_description: "Is there one 'correct' model complexity? Three very different datasets say no."
+
+difficulty: intermediate
+
+estimated_time: 13
+
+prerequisites: []
+
+objectives:
+  - "Recognize that the right model complexity depends on the data, not on a universal rule."
+  - "Reason about how noise and data quantity change the safe complexity range."
+
+concepts:
+  - "Model Complexity"
+  - "Overfitting"
+  - "Underfitting"
+  - "Generalization"
+
+stages:
+  - type: text
+    title: "Is There One Right Answer?"
+    content: >
+      So far, every activity has shown you the same shape: too simple underfits, too complex
+      overfits, something in the middle generalizes well. Is the "right" complexity always roughly
+      the same number? Let's check with three very different datasets.
+
+  - type: text
+    title: "Dataset A: A Very Clean Pattern"
+    content: >
+      This dataset has very little noise - the underlying pattern is strong and consistent across
+      almost every example.
+
+  - type: choice
+    question: "Dataset A (very clean) — which complexity is more likely to generalize well?"
+    options:
+      - "Very simple only"
+      - "Moderate to fairly complex — there's little noise to accidentally fit"
+      - "As complex as possible, always"
+    correct: 1
+    explanation: >
+      With very little noise, a moderately complex (or even fairly complex) model has little
+      "noise" available to memorize - most of what it fits really is the pattern. That said,
+      "as complex as possible, always" still isn't right - complexity still has limits, even here.
+
+  - type: text
+    title: "Dataset B: A Noisy Pattern"
+    content: >
+      Same kind of task, but this time the examples are much noisier - real variation that isn't
+      part of the underlying pattern.
+
+  - type: choice
+    question: "Dataset B (noisy) — which complexity is more likely to generalize well?"
+    options:
+      - "Simple to moderate — a complex model would fit the noise, not the real pattern"
+      - "As complex as possible, to capture every detail"
+      - "It doesn't matter here - complexity has no effect on noisy data"
+    correct: 0
+    explanation: >
+      Noisy data is exactly where high complexity becomes dangerous - a complex model has enough
+      freedom to bend around the noise itself, which looks like a great training fit and a poor
+      test result, the overfitting pattern you've now seen several times.
+
+  - type: text
+    title: "Dataset C: Very Little Data"
+    content: >
+      This time, the pattern might even be clean - but there are only a handful of examples to
+      learn from.
+
+  - type: choice
+    question: "Dataset C (very little data) — which complexity is more likely to generalize well?"
+    options:
+      - "Simple — too little evidence to safely support a complex model"
+      - "Complex — more parameters make better use of limited data"
+      - "The amount of data doesn't affect which complexity is safe"
+    correct: 0
+    explanation: >
+      A complex model needs enough evidence to learn its shape reliably. With only a handful of
+      examples, there simply isn't enough evidence to trust a complex model's guesses about the
+      pattern - a simpler model, needing less evidence, is the safer choice here.
+
+  - type: concept
+    title: "The Real Lesson"
+    content: >
+      There is no single "correct" model complexity in general.
+    sections:
+      - title: "What complexity should actually depend on"
+        content: >
+          The right complexity depends on the **data**: how much of it you have, how much
+          **noise** it contains, and the **task** itself. The same complexity that works
+          beautifully on Dataset A could overfit badly on Dataset C. This intuition is exactly
+          what later motivates techniques for choosing complexity more carefully - not covered
+          yet, just the intuition that will make those techniques make sense later.
+
+  - type: completion
+    title: "Complexity Depends on the Data"
+    content: >
+      ✓ No universal "correct" complexity
+
+      ✓ How noise changes the safe complexity range
+
+      ✓ How little data changes the safe complexity range
+
+
+      Next up: **Your First ML Code**

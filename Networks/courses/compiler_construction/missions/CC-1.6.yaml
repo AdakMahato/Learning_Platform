@@ -1,0 +1,105 @@
+id: CC-1.6
+type: workshop
+arc: Arc 1 — Design Your Own Language
+experience_number: '1.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 7
+title: Write the Language Contract
+short_description: Turn the informal ForgeLang design into an implementation-ready engineering contract, validate it for real, and freeze V0 for lexical analysis.
+difficulty: intermediate
+estimated_time: 55
+objectives:
+  - Distinguish informal from precise specification language and build a real token inventory.
+  - Run a genuine consistency check against actual project data and produce a real specification diff.
+  - Freeze ForgeLang V0 as a stable contract and inspect the resulting handoff package.
+concepts:
+  - Language Specification
+  - Lexical Category
+  - Reserved Word
+stages:
+  - type: visualization
+    title: "Informal vs Precise"
+    component: cc_contract
+    require_completion: true
+    config:
+      mode: informal_vs_precise
+
+  - type: visualization
+    title: "Language Contract Anatomy"
+    component: cc_contract
+    require_completion: true
+    config:
+      mode: contract_anatomy
+
+  - type: visualization
+    title: "Token Inventory Builder"
+    component: cc_contract
+    require_completion: true
+    config:
+      mode: token_inventory_builder
+
+  - type: visualization
+    title: "Valid / Invalid Example Builder"
+    component: cc_contract
+    require_completion: true
+    config:
+      mode: example_builder
+
+  - type: visualization
+    title: "Specification Consistency Checker"
+    component: cc_contract
+    require_completion: true
+    config:
+      mode: consistency_checker
+
+  - type: visualization
+    title: "Before/After Specification Diff"
+    component: cc_contract
+    require_completion: true
+    config:
+      mode: spec_diff
+
+  - type: visualization
+    title: "Engineering Review"
+    component: cc_contract
+    require_completion: true
+    config:
+      mode: engineering_review
+
+  - type: visualization
+    title: "Contract Freeze"
+    component: cc_contract
+    require_completion: true
+    config:
+      mode: contract_freeze
+
+  - type: visualization
+    title: "Handoff Package"
+    component: cc_contract
+    require_completion: true
+    config:
+      mode: handoff_package
+
+  - type: visualization
+    title: "Compiler Forge Project: Contract Saved"
+    component: cc_contract
+    require_completion: true
+    config:
+      mode: artifact_save
+
+  - type: completion
+    title: "ForgeLang V0 Is Frozen"
+    content: >
+      ✓ Turned informal design into a precise, engineering-ready language contract
+
+
+      ✓ Ran a real consistency check and produced a real before/after diff
+
+
+      ✓ Froze ForgeLang V0 as a stable input contract for lexical analysis
+
+
+      ✓ Reviewed the ForgeLang Contract Viewer handoff package
+
+
+      Next: **The Language Review** - defend and transfer this contract.

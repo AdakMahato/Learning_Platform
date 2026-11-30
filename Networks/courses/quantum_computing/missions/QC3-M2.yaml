@@ -1,0 +1,61 @@
+id: QC3-M2
+type: workshop
+arc: Arc 3 — The Measurement Studio
+experience_number: '3.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Unitary Evolution
+short_description: States change between preparation and measurement. The allowed reversible changes are unitary operators,
+  and they must be told apart from the measurement step itself.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Apply operators to states, test unitarity, show norm preservation, separate evolution from measurement, and read operator
+  products right to left.
+stages:
+- type: visualization
+  design_id: M2-S1
+  title: 'S1: Operators acting on states'
+  component: qc_stage
+  config:
+    stage_id: QC3-M2-S1
+  require_completion: true
+- type: visualization
+  design_id: M2-S2
+  title: 'S2: The unitary condition'
+  component: qc_stage
+  config:
+    stage_id: QC3-M2-S2
+  require_completion: true
+- type: visualization
+  design_id: M2-S3
+  title: 'S3: Norm preservation'
+  component: qc_stage
+  config:
+    stage_id: QC3-M2-S3
+  require_completion: true
+- type: visualization
+  design_id: M2-S4
+  title: 'S4: Unitary evolution is not measurement'
+  component: qc_stage
+  config:
+    stage_id: QC3-M2-S4
+  require_completion: true
+- type: visualization
+  design_id: M2-S5
+  title: 'S5: Composing transformations'
+  component: qc_stage
+  config:
+    stage_id: QC3-M2-S5
+  require_completion: true
+- type: visualization
+  design_id: M2-S6
+  title: 'S6: Evolution gate'
+  component: qc_stage
+  config:
+    stage_id: QC3-M2-S6
+  require_completion: true
+- type: completion
+  title: QC3-M2 complete
+  content: You passed the 6 assessed gate(s) of this mission. Apply operators to states, test unitarity, show norm preservation,
+    separate evolution from measurement, and read operator products right to left.

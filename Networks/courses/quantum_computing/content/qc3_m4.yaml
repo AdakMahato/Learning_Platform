@@ -1,0 +1,209 @@
+# UCS619 QC3-M4 - Projective Measurement and Finite Shots
+# Source: UCS619_ARC3_DESIGN_REVISED.md section 3 (QC3-M4) and section 10 gate registry.
+# Sampler: SplitMix64-v1 (non-cryptographic); outcome 0 when u < p0; seed 105, p0 = 0.75, N = 1000 gives exactly 742 zeros.
+mission:
+  id: QC3-M4
+  title: Projective Measurement and Finite Shots
+  entry: >-
+    A measurement returns an outcome, updates the state, and repeats only if the experiment repeats the whole preparation. This mission separates the exact probability from the finite sample that estimates it.
+  exit: >-
+    Use projectors and post-measurement states, distinguish same-system repeats from fresh shots, and report theory, expectation, observed counts and an uncertainty interval separately.
+stages:
+  - id: QC3-M4-S1
+    cls: G
+    title: Projective measurement
+    teaching: |
+      For an orthonormal basis `{|b_j>}`, the **projectors** are `P_j = |b_j><b_j|` and the outcome probability is `<psi|P_j|psi>`. The projector belongs to its outcome: reversing the labels reverses the meaning. Worked example (shown in the lab): for the X observable the outcome projectors are `|+><+|` and `|-><-|`. **Your task:** for `A = diag(0, 1)` write the outcome projectors `P0` and `P1` and choose the matching probability formula.
+    interaction:
+      kind: form
+      lab: qc3_measure
+      lab_args: {op: projectors, s: "(1, i)/sqrt2", b: "x"}
+      blocks:
+        - name: P0
+          type: grid
+          label: "P0 = |0><0|"
+          rows: 2
+          cols: 2
+          complex: false
+        - name: P1
+          type: grid
+          label: "P1 = |1><1|"
+          rows: 2
+          cols: 2
+          complex: false
+        - name: formula
+          type: choice
+          prompt: "The probability of outcome j in state psi is:"
+          options: {born: "<psi|P_j|psi>", amp: "<j|psi> (the amplitude)", sq: "P_j psi"}
+    gate:
+      kind: composite
+      parts:
+        P0: {kind: numeric, key: {r0c0: 1, r0c1: 0, r1c0: 0, r1c1: 0}, tol: 1.0e-10}
+        P1: {kind: numeric, key: {r0c0: 0, r0c1: 0, r1c0: 0, r1c1: 1}, tol: 1.0e-10}
+        formula: {kind: choice, key: born}
+      hints:
+        - "A projector corresponds to its eigen-outcome."
+        - "P0 keeps the |0> component; P1 keeps the |1> component."
+      wrong_feedback: {amp: "The amplitude is complex; the probability is a nonnegative real number.", sq: "P_j psi is a vector (the unnormalized post-measurement state)."}
+      misconception: "Reversing the projector labels."
+      reveal: "P0 = |0><0| = diag(1, 0), P1 = |1><1| = diag(0, 1), and the probability is <psi|P_j|psi>."
+  - id: QC3-M4-S2
+    cls: G
+    title: The post-measurement state
+    teaching: |
+      For an outcome with nonzero probability `p_j`, the ideal updated state is `|psi_j> = P_j|psi> / sqrt(p_j)`: divide by the **square root** of the probability so the state is normalized again. For `psi = (sqrt(3)/2, i/2)`: outcome 0 leaves `|0>`; outcome 1 leaves `i|1>`, physically the same as `|1>`. If `p_j = 0` the update is undefined (the outcome cannot occur).
+    interaction:
+      kind: form
+      lab: qc3_measure
+      lab_args: {op: post, s: "(1, i)/sqrt2"}
+      blocks:
+        - name: p
+          type: numeric
+          fields: {p0: "p0", p1: "p1"}
+        - name: post1
+          type: grid
+          label: "Post-measurement state for outcome 1, P1 psi / sqrt(p1)"
+          rows: 2
+          cols: 1
+          complex: true
+        - name: den
+          type: choice
+          prompt: "The normalization denominator is:"
+          options: {sqrtp: "sqrt(p_j)", p: "p_j", one: "1"}
+        - name: zero
+          type: choice
+          prompt: "For psi = |0> and outcome 1 (probability 0), the updated state is:"
+          options: {undefined: "Undefined: the outcome cannot occur.", one: "|1>", zero: "(0, 0)"}
+    gate:
+      kind: composite
+      parts:
+        p: {kind: numeric, key: {p0: 0.75, p1: 0.25}, tol: 1.0e-9}
+        post1: {kind: numeric, key: {r0c0_re: 0, r0c0_im: 0, r1c0_re: 0, r1c0_im: 1}, tol: 1.0e-9}
+        den: {kind: choice, key: sqrtp}
+        zero: {kind: choice, key: undefined}
+      hints:
+        - "State normalization needs a square-root denominator."
+        - "P1 psi = (0, i/2); divide by sqrt(1/4) = 1/2 to get (0, i)."
+      wrong_feedback: {p: "Dividing by p would leave the norm at sqrt(p), not 1.", one: "That does not normalize anything.", zero: "A zero vector cannot be normalized; the outcome simply cannot occur."}
+      misconception: "Normalizing by p instead of sqrt(p)."
+      reveal: "p0 = 3/4, p1 = 1/4. Outcome 1: P1 psi = (0, i/2), divided by sqrt(1/4) = 1/2 gives (0, i) = i|1>, physically equivalent to |1>. For zero probability the update is undefined."
+  - id: QC3-M4-S3
+    cls: G
+    title: Same system or fresh preparation?
+    teaching: |
+      After a Z measurement returns 1, the ideal state is `|1>`. An **immediate repeat** of the same Z measurement on the same system returns the same outcome with certainty. After **resetting and re-preparing** the state, a fresh Z shot follows that state's original probabilities again (for the state `0.6|0> + 0.8|1>` in the lab: `0.36` and `0.64`). **Your task:** first outcome 1 on `|+>`; give the repeat probability and the fresh probabilities.
+    interaction:
+      kind: form
+      lab: qc3_measure
+      lab_args: {op: repeat, prep: "(3/5, 4/5)", first: 0}
+      blocks:
+        - name: v
+          type: numeric
+          fields: {same: "P(second outcome = 1), same system, no reset", f0: "Fresh |+>: P(0)", f1: "Fresh |+>: P(1)"}
+    gate:
+      kind: numeric
+      key: {same: 1, f0: 0.5, f1: 0.5}
+      tol: 1.0e-9
+      hints:
+        - "The measurement left the same system in an eigenstate."
+        - "After outcome 1 the state is |1>; a re-prepared |+> is a new trial."
+      item_feedback: {same: "A repeat without reset acts on the post-measurement state, not on a fresh preparation."}
+      misconception: "Treating a repeat as a fresh preparation."
+      reveal: "After outcome 1 the ideal post-state is |1>, so the repeat gives 1 with probability 1. After reset and re-preparation of |+>, the Z outcome is 0 or 1 with probability 1/2 each."
+  - id: QC3-M4-S4
+    cls: G
+    title: Fresh shots and expected counts
+    teaching: |
+      Each shot repeats preparation, evolution and measurement **independently** on a freshly prepared system. For `N` shots with `p0 = 0.75`, the **expected** counts are `N p0` and `N (1 - p0)`. Expectations are not guaranteed observations.
+    interaction:
+      kind: form
+      lab: qc3_measure
+      lab_args: {op: shots}
+      blocks:
+        - name: e
+          type: numeric
+          fields: {e0: "Expected zeros, N = 1000, p0 = 0.75", e1: "Expected ones"}
+        - name: guar
+          type: choice
+          prompt: "Which statement is correct?"
+          options: {exp: "750 is the expected number of zeros; an observed count can differ.", must: "Exactly 750 zeros must be observed."}
+    gate:
+      kind: composite
+      parts:
+        e: {kind: numeric, key: {e0: 750, e1: 250}, tol: 1.0e-9}
+        guar: {kind: choice, key: exp}
+      hints:
+        - "Expected and observed counts differ."
+        - "Multiply N by each probability."
+      wrong_feedback: {must: "Expectation is an average over many repetitions, not a guarantee."}
+      misconception: "Observed counts must equal expected counts."
+      reveal: "Expected zeros 1000 x 0.75 = 750 and ones 250. These are expectations, not guaranteed observations."
+  - id: QC3-M4-S5
+    cls: G
+    title: Finite-sample uncertainty
+    teaching: |
+      Keep four things apart: the **theory** `p`, the **expected count** `N p`, the **observed count** (from the sample, not predetermined) and the **interval**. The count standard deviation is `sqrt(N p (1 - p))`: for `N = 100` and `p = 0.6` that is `sqrt(24) = 4.899`. **Your task:** `N = 1000` shots with theory `p = 0.75`. The 95% **Wilson score interval** is computed from the *observed* `(k, N)` and estimates the unknown Bernoulli probability: it is not "95% of shots".
+    interaction:
+      kind: form
+      lab: qc3_measure
+      lab_args: {op: uncertainty, n: 100, p: 0.6, seed: 7}
+      blocks:
+        - name: e
+          type: numeric
+          fields: {e: "Expected count N p"}
+        - name: sd
+          type: numeric
+          fields: {sd: "Count standard deviation"}
+        - name: ci
+          type: choice
+          prompt: "What does a 95% Wilson interval estimate?"
+          options: {p: "The underlying Bernoulli probability, from the observed (k, N).", shots: "The range containing 95% of the individual shots.", exact: "The exact Born probability's uncertainty."}
+    gate:
+      kind: composite
+      parts:
+        e: {kind: numeric, key: {e: 750}, tol: 1.0e-9}
+        sd: {kind: numeric, key: {sd: 13.693063937629153}, tol: 1.0e-2, mode: absolute}
+        ci: {kind: choice, key: p}
+      hints:
+        - "The interval is about the underlying probability."
+        - "Variance N p (1 - p) = 187.5; take the square root."
+      wrong_feedback: {shots: "Individual shots are 0 or 1; the interval is about the probability.", exact: "The exact Born probability is a known number in this model, not an uncertain one."}
+      misconception: "95% means 95% of shots."
+      reveal: "Theory 0.75; expected count 750; observed count not predetermined; count SD sqrt(187.5) = 13.693. The Wilson interval is based on the observed (k, N) and estimates the underlying Bernoulli probability."
+  - id: QC3-M4-S6
+    cls: G
+    title: Measurement report gate
+    teaching: |
+      A fully reproducible teaching fixture: **1,000 fresh shots**, `P(0) = 0.75`, the course's SplitMix64 stream with **seed 105**, observed zeros **742**. Report the empirical frequency, the expected count, the count standard deviation and the Wilson interval `[lo, hi]`. The seed and the generator are shown: this is a deterministic sampler for teaching, **not** a cryptographic or physical random source.
+    interaction:
+      kind: form
+      lab: qc3_measure
+      lab_args: {op: report, n: 100, p: 0.6, seed: 7}
+      blocks:
+        - name: c
+          type: numeric
+          fields: {k1: "Observed ones", freq: "Empirical frequency of 0 (k0 / N)", exp: "Expected zeros"}
+        - name: sd
+          type: numeric
+          fields: {sd: "Count standard deviation"}
+        - name: w
+          type: numeric
+          fields: {lo: "Wilson lower bound", hi: "Wilson upper bound"}
+    gate:
+      kind: composite
+      parts:
+        c: {kind: numeric, key: {k1: 258, freq: 0.742, exp: 750}, tol: 1.0e-9}
+        sd: {kind: numeric, key: {sd: 13.693063937629153}, tol: 1.0e-2, mode: absolute}
+        w: {kind: numeric, key: {lo: 0.713991, hi: 0.768156}, tol: 1.0e-6, mode: absolute}
+      hints:
+        - "The empirical frequency is observed count divided by N."
+        - "0.742 = 742/1000. The Wilson interval is computed from (742, 1000), not from the theory."
+      misconception: "Reporting 0.75 as the empirical frequency."
+      reveal: "k0 = 742, k1 = 258, frequency 0.742, expected 750, count SD 13.693, Wilson 95% interval [0.713991, 0.768156] (computed from k = 742, N = 1000, z = 1.96)."
+worked_example:
+  title: Seed 105, p0 = 0.75, N = 1000
+  text: "742 zeros; frequency 0.742; expected 750; SD 13.693; Wilson [0.713991, 0.768156]."
+misconceptions:
+  - Observed counts must equal expected counts.
+  - A repeat measurement is a fresh preparation.
+  - A 95% interval contains 95% of shots.

@@ -1,0 +1,251 @@
+id: MLX-5.5
+
+type: investigation
+
+arc: "Arc 5 — Classification"
+
+experience_number: "5.5"
+
+experience_index_in_arc: 5
+
+experience_count_in_arc: 7
+
+title: "Which Mistake Matters More?"
+
+short_description: "Should our classifier prioritize catching every positive, or avoiding false alarms? Depends what's at stake."
+
+difficulty: intermediate
+
+estimated_time: 42
+
+prerequisites: []
+
+objectives:
+  - "Calculate precision and recall by hand and explain what each one's denominator actually represents."
+  - "Observe precision and recall trade off against each other as the decision threshold changes."
+  - "Calculate F1 and explain why a single balanced score is sometimes preferred."
+  - "Choose the right metric for a scenario based on the real cost of false positives vs. false negatives."
+
+concepts:
+  - "Precision"
+  - "Recall"
+  - "F1 score"
+  - "Threshold tradeoff"
+
+stages:
+  - type: text
+    title: "Not All Mistakes Cost the Same"
+    content: >
+      Four real classifiers, four very different costs for getting it wrong:
+
+
+      - **Spam filtering**: a false positive buries a real email in spam; a false negative lets junk into
+      your inbox.
+
+      - **Fraud detection**: a false positive blocks a legitimate purchase; a false negative lets a
+      fraudulent charge through.
+
+      - **Safety screening**: a false positive causes an unnecessary extra check; a false negative misses
+      a genuine hazard.
+
+      - **Customer churn**: a false positive wastes a retention offer on a happy customer; a false negative
+      loses a customer nobody tried to save.
+
+  - type: choice
+    question: "For FRAUD DETECTION, which mistake is usually more costly to a bank - a false positive or a false negative?"
+    options:
+      - "False negative (missed fraud) - usually far more expensive than an annoyed customer"
+      - "False positive (blocked legitimate purchase) - always worse for business"
+      - "There's one universally correct answer for every classifier"
+    correct: 0
+    feedback_correct: "Right in most cases - a missed fraudulent charge often costs real money directly, while a false positive just causes friction. But this is a business judgment, not a mathematical law - see the next question."
+    feedback_incorrect: "For most fraud systems, missing real fraud (false negative) costs real money, usually more than the friction of a false positive. That said - there is NO universal rule; it depends on the actual costs involved."
+
+  - type: question
+    question: "For SAFETY SCREENING (e.g. airport security), would you rather have more false positives or more false negatives - and why?"
+    feedback: >
+      Most safety-screening systems deliberately accept more false positives (extra checks, inconvenience)
+      to minimize false negatives (missing a genuine hazard) - because the cost of a missed hazard is
+      severe. The correct priority always depends on the real-world cost of each error type, not a fixed
+      rule like "recall is always more important."
+
+  - type: visualization
+    title: "Precision — Worked Example"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml055_precision_worked
+      metric: precision
+      mode: worked
+      inputs: {tp: 16, fp: 4}
+
+  - type: visualization
+    title: "Precision — Guided Practice"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml055_precision_guided
+      metric: precision
+      mode: guided
+      inputs: {tp: 9, fp: 1}
+
+  - type: visualization
+    title: "Precision — Independent Practice"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml055_precision_independent
+      metric: precision
+      mode: independent
+      inputs: {tp: 18, fp: 2}
+
+  - type: visualization
+    title: "See Precision's Denominator"
+    component: ml_precision_recall_visual
+    require_completion: true
+    config:
+      instance_id: ml055_precision_visual
+      mode: precision
+      tp: 16
+      fp: 4
+      tn: 64
+      fn: 16
+
+  - type: visualization
+    title: "Recall — Worked Example"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml055_recall_worked
+      metric: recall
+      mode: worked
+      inputs: {tp: 16, fn: 16}
+
+  - type: visualization
+    title: "Recall — Guided Practice"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml055_recall_guided
+      metric: recall
+      mode: guided
+      inputs: {tp: 7, fn: 3}
+
+  - type: visualization
+    title: "Recall — Independent Practice"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml055_recall_independent
+      metric: recall
+      mode: independent
+      inputs: {tp: 24, fn: 6}
+
+  - type: visualization
+    title: "See Recall's Denominator"
+    component: ml_precision_recall_visual
+    require_completion: true
+    config:
+      instance_id: ml055_recall_visual
+      mode: recall
+      tp: 16
+      fp: 4
+      tn: 64
+      fn: 16
+
+  - type: choice
+    question: "Same TP=16, but precision's denominator was 20 (TP+FP) while recall's denominator was 32 (TP+FN). Why are they different?"
+    options:
+      - "Precision asks 'of everything predicted positive' - FP counts. Recall asks 'of everything actually positive' - FN counts. Different questions, different denominators."
+      - "They should always be the same - this looks like an error"
+      - "Precision and recall are just two names for the same calculation"
+    correct: 0
+    feedback_correct: "Exactly right - precision and recall look at the SAME confusion matrix from two different angles, which is exactly why their denominators differ."
+    feedback_incorrect: "Precision's denominator is 'everything predicted positive' (TP+FP); recall's is 'everything actually positive' (TP+FN). These are genuinely different questions about the same confusion matrix - that's why the numbers differ."
+
+  - type: visualization
+    title: "The Threshold Tradeoff, Live"
+    component: ml_probability_threshold
+    require_completion: true
+    config:
+      instance_id: ml055_threshold
+      mode: sweep
+      default_threshold: 0.5
+      show_metrics: ["precision", "recall", "f1", "accuracy"]
+      min_tries: 4
+      probabilities: [0.95, 0.90, 0.85, 0.80, 0.75, 0.65, 0.60, 0.55, 0.45, 0.35, 0.70, 0.60, 0.50, 0.40, 0.30, 0.25, 0.20, 0.15, 0.10, 0.05]
+      actuals: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+  - type: question
+    question: "Try thresholds 0.30, 0.50, and 0.80 on the same classifier above. What happens to precision and recall as the threshold rises?"
+    feedback: >
+      As the threshold rises, precision tends to go UP (the model only calls something positive when very
+      confident, so fewer false alarms) while recall tends to go DOWN (it misses more true positives that
+      scored below the higher bar). This is the fundamental precision/recall tradeoff - one classifier, the
+      same probabilities, genuinely different behavior depending on where the threshold is set.
+
+  - type: visualization
+    title: "F1 Score"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml055_f1
+      metric: f1
+      mode: worked
+      inputs: {precision: 0.8, recall: 0.5}
+
+  - type: text
+    title: "Why Combine Them At All?"
+    content: >
+      A classifier with precision=0.99 but recall=0.02 sounds great on one number and terrible on the
+      other - which one do you trust? **F1** combines both into a single score that's only high when BOTH
+      precision and recall are reasonably good; it drops sharply if either one is weak. That's why F1 =
+      0.615 here, meaningfully below the average of 0.80 and 0.50 (0.65) - F1 punishes imbalance between
+      the two more than a plain average would.
+
+  - type: choice
+    question: "SCENARIO: A spam filter that almost never flags real email as spam, but also misses a lot of actual spam. Which metric is HIGH here?"
+    options:
+      - "Precision (few false positives)"
+      - "Recall (catches most spam)"
+      - "Both are equally high"
+    correct: 0
+    feedback_correct: "Right - rarely flagging real email as spam means very few false positives, which is exactly what keeps precision high, even while recall (catching actual spam) suffers."
+    feedback_incorrect: "Precision is high here - few false positives (real email rarely flagged) is exactly precision's strength, even though recall (catching actual spam) is weak."
+
+  - type: choice
+    question: "SCENARIO: A disease-screening test that catches nearly every real case, but also raises a lot of false alarms on healthy patients. Which metric matters most to prioritize, and why?"
+    options:
+      - "Recall - missing a real disease case is far more costly than an extra follow-up test for a false alarm"
+      - "Precision - false alarms are always the priority to eliminate"
+      - "Accuracy - it's the simplest metric so it should decide"
+    correct: 0
+    feedback_correct: "Right - in most disease screening, the cost of a missed case (false negative) is severe, so recall is usually prioritized, accepting some false alarms as the cost of catching real cases."
+    feedback_incorrect: "In most disease-screening contexts, recall is prioritized - missing a real case is far more dangerous than the inconvenience of a false alarm. Accuracy alone would hide exactly this tradeoff."
+
+  - type: choice
+    question: "SCENARIO: A well-balanced dataset where both false positives and false negatives cost roughly the same amount. Which single metric is most appropriate to report as the headline number?"
+    options:
+      - "F1 - it balances precision and recall without favoring either error type"
+      - "Precision alone"
+      - "Recall alone"
+    correct: 0
+    feedback_correct: "Right - when neither error type is clearly worse, F1's balance of precision and recall is a more honest single summary than picking one metric arbitrarily."
+    feedback_incorrect: "When the costs are roughly balanced, F1 is the more honest single number - it doesn't silently favor precision or recall the way reporting just one of them would."
+
+  - type: completion
+    title: "YOU CAN NOW REASON ABOUT PRECISION, RECALL, AND F1"
+    content: >
+      ✓ Calculated precision and recall by hand and understood their different denominators
+
+      ✓ Watched precision and recall trade off as the threshold changed, on the same classifier
+
+      ✓ Calculated F1 (0.615) and explained why it isn't a plain average
+
+      ✓ Chose the right metric for three unfamiliar scenarios based on real costs, not a fixed rule
+
+
+      What happens when the classes aren't evenly represented at all?
+
+
+      Continuing this investigation: **When Accuracy Lies**

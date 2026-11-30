@@ -1,0 +1,60 @@
+id: QC2-M5
+type: lab
+arc: Arc 2 — The Hilbert-Space Observatory
+experience_number: '2.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Orthonormal Bases and Coordinate Conversion
+short_description: Measurement in Arc 3 will use a chosen basis. Before that, we must be able to describe the same vector
+  in different orthonormal bases, and never confuse changing the description with changing the state.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Convert coordinates between orthonormal bases with c_new = U-dagger v_old, verify reconstruction, and distinguish this from
+  physical evolution v' = U v.
+stages:
+- type: visualization
+  design_id: M5-S1
+  title: 'S1: What makes a basis orthonormal?'
+  component: qc_stage
+  config:
+    stage_id: QC2-M5-S1
+  require_completion: true
+- type: visualization
+  design_id: M5-S2
+  title: 'S2: Coordinates in the Hadamard basis'
+  component: qc_stage
+  config:
+    stage_id: QC2-M5-S2
+  require_completion: true
+- type: visualization
+  design_id: M5-S3
+  title: 'S3: The basis matrix and unitarity'
+  component: qc_stage
+  config:
+    stage_id: QC2-M5-S3
+  require_completion: true
+- type: visualization
+  design_id: M5-S4
+  title: 'S4: Coordinate conversion versus physical evolution'
+  component: qc_stage
+  config:
+    stage_id: QC2-M5-S4
+  require_completion: true
+- type: visualization
+  design_id: M5-S5
+  title: 'S5: Inner products survive a unitary'
+  component: qc_stage
+  config:
+    stage_id: QC2-M5-S5
+- type: visualization
+  design_id: M5-S6
+  title: 'S6: Basis conversion challenge'
+  component: qc_stage
+  config:
+    stage_id: QC2-M5-S6
+  require_completion: true
+- type: completion
+  title: QC2-M5 complete
+  content: You passed the 5 assessed gate(s) of this mission. Convert coordinates between orthonormal bases with c_new = U-dagger
+    v_old, verify reconstruction, and distinguish this from physical evolution v' = U v.

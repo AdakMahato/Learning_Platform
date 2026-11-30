@@ -1,0 +1,111 @@
+id: CC-0.6
+type: capstone
+arc: Arc 0 — Inside the Compiler
+experience_number: '0.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 6
+title: Welcome to the Compiler Foundry
+short_description: Return to the original mystery, build the compiler map yourself, file your first Incident, and take the Arc 0 integrated challenge.
+difficulty: beginner
+estimated_time: 45
+objectives:
+  - Construct the full conceptual compiler map from source to target-oriented instructions.
+  - Initialize a durable Compiler Forge Project and Compiler Incident Log.
+  - Demonstrate integrated understanding of every Arc 0 concept.
+concepts:
+  - Compiler
+  - Compilation
+  - Interpretation
+  - Hybrid Implementation
+  - Compiler Phase
+  - Compiler Pass
+  - Front End
+  - Middle End
+  - Back End
+  - Analysis
+  - Synthesis
+  - Intermediate Representation
+  - Host
+  - Target
+  - Native Compilation
+  - Cross Compilation
+  - Bootstrapping
+stages:
+  - type: visualization
+    title: "Return to the Original Program"
+    component: cc_forge_integration
+    require_completion: true
+    config:
+      mode: return_program
+
+  - type: visualization
+    title: "Build the Compiler Map"
+    component: cc_forge_integration
+    require_completion: true
+    config:
+      mode: build_map
+
+  - type: visualization
+    title: "Source-to-Machine Trace"
+    component: cc_forge_integration
+    require_completion: true
+    config:
+      mode: trace_walkthrough
+
+  - type: visualization
+    title: "Why Lexical Analysis Comes Next"
+    component: cc_forge_integration
+    require_completion: true
+    config:
+      mode: why_lexical_next
+
+  - type: visualization
+    title: "Compiler Forge Initialization"
+    component: cc_forge_integration
+    require_completion: true
+    config:
+      mode: forge_init
+
+  - type: visualization
+    title: "Incident Log"
+    component: cc_forge_integration
+    require_completion: true
+    config:
+      mode: incident_log
+
+  - type: visualization
+    title: "Integrated Arc Challenge"
+    component: cc_forge_integration
+    require_completion: true
+    config:
+      mode: integrated_challenge
+
+  - type: text
+    title: "Foundry Handoff"
+    content: >
+      You have joined the Compiler Foundry as a Compiler Engineer. Your Compiler Forge Project
+      now holds a complete conceptual map of a compiler, and your Incident Log has its first
+      entry.
+
+
+      Next assignment: teach the compiler how to read.
+
+  - type: completion
+    title: "Arc 0 Complete: Inside the Compiler"
+    content: >
+      ✓ Built your own compiler map, source to target-oriented instructions
+
+
+      ✓ Walked a complete guided source-to-machine trace
+
+
+      ✓ Initialized a durable Compiler Forge Project and filed Incident #001
+
+
+      ✓ Completed the Arc 0 integrated challenge
+
+
+      You now understand what a compiler is, how compilation compares to interpretation, why
+      compilation is organized into phases, how those phases form a front end / middle end /
+      back end architecture, and the engineering problems of bootstrapping and cross
+      compilation. Arc 0 is complete.

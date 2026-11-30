@@ -1,0 +1,111 @@
+id: TOC-14.8
+type: capstone
+arc: Arc 14 — Give It a Tape
+experience_number: '14.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: The Universal Case File
+short_description: The capstone - choose a machine, encode it, run it directly and universally, compare the results, modify the encoded description, test a genuinely unfamiliar machine, and record the arc's final conclusion.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-14.7
+objectives:
+  - Choose, encode, and run a real machine both directly and through the Universal Machine.
+  - Verify direct and universal execution agree on the halting result and final tape.
+  - Modify an encoded machine description and observe the Universal Machine follow the new data.
+  - Apply the full construct-encode-simulate-compare pipeline to an unfamiliar machine.
+concepts:
+  - Universal Turing Machine
+  - Direct vs. Universal Simulation
+stages:
+  - type: visualization
+    title: "Choose a Machine"
+    component: tm_universal_case_file
+    require_completion: true
+    config:
+      mode: choose_machine
+      instance_id: toc148_choose
+
+  - type: visualization
+    title: "Encode It"
+    component: tm_universal_case_file
+    require_completion: true
+    config:
+      mode: encode_it
+      instance_id: toc148_encode
+
+  - type: visualization
+    title: "Choose an Input"
+    component: tm_universal_case_file
+    require_completion: true
+    config:
+      mode: choose_input
+      instance_id: toc148_input
+
+  - type: visualization
+    title: "Run M(w) Directly"
+    component: tm_universal_case_file
+    require_completion: true
+    config:
+      mode: run_direct
+      instance_id: toc148_direct
+
+  - type: visualization
+    title: "Run U(⟨M, w⟩)"
+    component: tm_universal_case_file
+    require_completion: true
+    config:
+      mode: run_universal
+      instance_id: toc148_universal
+
+  - type: visualization
+    title: "Compare Behaviors"
+    component: tm_universal_case_file
+    require_completion: true
+    config:
+      mode: compare_behaviors
+      instance_id: toc148_compare
+
+  - type: visualization
+    title: "Modify the Encoded Machine"
+    component: tm_universal_case_file
+    require_completion: true
+    config:
+      mode: modify_encoded_machine
+      instance_id: toc148_modify
+
+  - type: visualization
+    title: "Test an Unfamiliar Machine"
+    component: tm_universal_case_file
+    require_completion: true
+    config:
+      mode: test_unfamiliar_machine
+      instance_id: toc148_unfamiliar
+
+  - type: visualization
+    title: "Final Case File Conclusion"
+    component: tm_universal_case_file
+    require_completion: true
+    config:
+      mode: final_case_file_conclusion
+      instance_id: toc148_finalconclusion
+
+  - type: completion
+    title: "The Universal Case File — Complete"
+    content: >
+      ✓ Chose, encoded, and ran a real machine both directly and universally
+
+
+      ✓ Verified direct and universal execution agree
+
+
+      ✓ Modified an encoded machine and watched the Universal Machine follow the new data
+
+
+      ✓ Applied the full pipeline to a genuinely unfamiliar machine
+
+      Arc 14 is complete. A writable, revisitable tape let a real machine recognize what no PDA or CFG
+      could, and machines can now be encoded as data a universal machine simulates. A much harder question
+      remains: can we always determine what an arbitrary computation will eventually do? That question
+      belongs to what comes next.

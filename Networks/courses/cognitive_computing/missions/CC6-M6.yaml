@@ -1,0 +1,99 @@
+id: CC6-M6
+type: investigation
+arc: Arc 6 — Don't Drop the Thread · BPTT and gated sequence memory
+experience_number: '6.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: The Long-Delay Trial
+short_description: Compare model behaviors on one controlled delayed-cue task. Use fixed sequences and fair baselines to quantify what changes with delay.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Use fixed sequences and fair baselines to quantify what changes with delay.
+- 'Work through real computations in: Train the Tiny Elman; Look at the Gradient Horizon; Gated Trace Comparison; Distractor Stress Test.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC6-M6-S1
+  title: Delay Ladder
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: trial
+    view: ladder
+    intro: Sweep delay length with fixed sequence settings. Select delay 1–10.
+- type: visualization
+  design_id: CC6-M6-S2
+  title: Train the Tiny Elman
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: trial
+    view: train
+    intro: Run bounded BPTT on the toy training sequences. Choose epochs and learning rate within limits.
+- type: visualization
+  design_id: CC6-M6-S3
+  title: Look at the Gradient Horizon
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: trial
+    view: horizon
+    intro: Compare gradient contribution for early and late steps. Scrub parameter and time.
+- type: visualization
+  design_id: CC6-M6-S4
+  title: Gated Trace Comparison
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: trial
+    view: gated
+    intro: Run fixed LSTM/GRU gate profiles on the same sequence. Select profile and delay.
+- type: visualization
+  design_id: CC6-M6-S5
+  title: Distractor Stress Test
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: trial
+    view: distractor
+    intro: Insert one more distractor and replay. Toggle distractor step.
+- type: visualization
+  design_id: CC6-M6-S6
+  title: Carry-State Bug
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: trial
+    view: carry
+    intro: Deliberately carry state between independent sequences. Compare correct reset vs leakage.
+- type: visualization
+  design_id: CC6-M6-S7
+  title: Interpret the Metric
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: trial
+    view: metric
+    intro: Compare accuracy/MAE and class balance. Inspect confusion counts.
+- type: visualization
+  design_id: CC6-M6-S8
+  title: Design a Follow-Up
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: trial
+    view: followup
+    intro: Specify one next experiment and its control. Select variable, fixed factors, outcome.
+- type: completion
+  title: Trial Run
+  content: '✓ Calculated: The one-unit Elman recalls delays 1-4 perfectly and first drops at delay 5; at delay 8 its validation recall is 0.625 (chance 0.5).
+
+
+    ✓ Interpretation: The gradient that should teach the cue is orders of magnitude smaller than the gradient at the readout; carrying state across examples is a software bug.
+
+
+    ✓ Limitation: Eight training and eight validation sequences, one seed and one cell size: the boundary would move with others.
+
+
+    *Next: where memory breaks.*'

@@ -1,0 +1,341 @@
+id: MLX-2.2
+type: investigation
+arc: Arc 2 — The Language of Data
+experience_number: '2.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 5
+title: What's Typical?
+short_description: The operations manager wants to know what a normal delivery actually looks like.
+difficulty: beginner
+estimated_time: 40
+prerequisites: []
+objectives:
+- Calculate the mean of a small dataset by hand, including understanding what it represents.
+- Calculate the median for both odd- and even-sized datasets.
+- Calculate the mode, and recognize that not every dataset has exactly one.
+- Explain when mean, median, and mode each become more or less useful.
+- Observe, with a hand-calculated example, how one unusual value can pull the mean away from what feels
+  typical.
+- Explain why the choice between mean and median depends on the data's shape and the question being asked.
+- Reason about a suspicious value without assuming it's automatically bad data.
+- Discover, visually and numerically, that identical means can hide very different data shapes.
+- Calculate the range, and explain what it captures that the mean does not.
+concepts:
+- Mean
+- Median
+- Mode
+- Count
+- Outlier
+- Range
+source_activity_ids:
+- ML-024
+- ML-025
+- ML-026
+stages:
+- type: text
+  title: '"What''s a Typical Delivery Time?"'
+  content: 'DashDrop''s operations manager asks a simple-sounding question: **"What''s a typical delivery
+    time?"**
+
+
+    Here are 7 recent delivery times, in minutes:
+
+
+    `31, 34, 35, 37, 39, 40, 41`
+
+    '
+- type: question
+  question: Before calculating anything - just looking at these 7 numbers, what value feels typical to
+    you?
+  feedback: Hold onto that number - we're about to calculate three different, equally legitimate answers
+    to 'typical,' and it's worth seeing how your intuition compares to each.
+- type: concept
+  title: 'Stage 2: The Mean'
+  content: 'The most familiar answer to "typical" is the **mean** (the everyday "average").
+
+    '
+  sections:
+  - title: The formula
+    content: '`mean = sum of values ÷ number of values`
+
+
+      **Calculation:**
+
+      ``` 31 + 34 + 35 + 37 + 39 + 40 + 41 = 257
+
+      number of observations = 7
+
+      mean = 257 ÷ 7 ≈ 36.71 ```
+
+
+      The mean is the **balancing point** you get by averaging all the observations together - every single
+      value contributes to it.
+
+      '
+- type: concept
+  title: 'Stage 3: The Median'
+  content: 'A second honest answer to "typical": the **median**, the middle value once the data is ordered.
+
+    '
+  sections:
+  - title: Odd number of observations
+    content: 'Ordered: `31  34  35  37  39  40  41`
+
+
+      With 7 (an odd number of) ordered values, the middle value is the **median: 37**.
+
+      '
+  - title: Even number of observations
+    content: 'What if there''s an even number of values? Take a tiny example: `10  20  30  40`.
+
+
+      There''s no single middle value - so the median is the **average of the two middle values**:
+
+      ``` median = (20 + 30) ÷ 2 = 25 ```
+
+      '
+- type: concept
+  title: 'Stage 4: The Mode'
+  content: 'A third honest answer: the **mode**, the most frequently occurring value.
+
+    '
+  sections:
+  - title: With a repeated value
+    content: 'Suppose two deliveries both took 37 minutes: `31  34  35  37  37  40  41`
+
+
+      **Mode = 37** - the value that occurs most often.
+
+      '
+  - title: Not every dataset has exactly one mode
+    content: '`31  34  35  37  39  40  41` (all different) has **no mode** - nothing repeats.
+
+
+      `31  34  34  37  40  40  41` has **two modes** (34 and 40) - both tied for most frequent. A dataset
+      can have no mode, one mode, or several - don''t assume every dataset has exactly one.
+
+      '
+- type: concept
+  title: 'Stage 5: Comparing the Three'
+  content: 'Three genuinely different ways of answering "what''s typical," each with its own trade-off.
+
+    '
+  sections:
+  - title: Mean
+    content: Uses every single value. Can be pulled toward extreme values, since every value counts.
+  - title: Median
+    content: Just the middle ordered value(s). Less sensitive to extreme values - a few very large or
+      very small numbers barely move it.
+  - title: Mode
+    content: The most frequent value. Most useful when you care about repetition, or for categorical data
+      where mean/median don't apply at all.
+  - title: No universal winner
+    content: None of the three is universally 'best' - which one is most useful depends on the data's
+      shape and the question being asked. You'll see this play out directly in the next activity.
+- type: text
+  title: A Python Bridge
+  content: '```python times = [31, 34, 35, 37, 39, 40, 41] mean = sum(times) / len(times)
+
+    import statistics statistics.median(times) statistics.mode(times) ```
+
+
+    Python is automating exactly the calculations you just did by hand - nothing more mysterious than
+    that.
+
+    '
+- type: question
+  question: 'Using the second dataset (10, 20, 30, 40, 37, 37) - actually, use this new one: 12, 15, 15,
+    18, 22. Calculate the mean, median, and mode yourself, and write all three here.'
+  feedback: 'Mean = (12+15+15+18+22) ÷ 5 = 82 ÷ 5 = 16.4. Ordered: 12, 15, 15, 18, 22 → median = 15 (the
+    middle of 5 values). Mode = 15 (it repeats, everything else appears once).'
+- type: text
+  title: You Can Find What's Typical - Three Ways
+  content: '✓ Mean, calculated and explained
+
+    ✓ Median, for both odd and even counts
+
+    ✓ Mode, including datasets with none or several
+
+    ✓ No single measure is universally "best"
+
+
+    Continuing this investigation: **The Average Can Lie**
+
+    '
+- type: text
+  title: '"About 44 Minutes"'
+  content: 'The manager says: **"Our typical delivery is about 44 minutes."**
+
+
+    Here are 7 recent delivery times, in minutes:
+
+
+    `30, 31, 32, 34, 35, 36, 120`
+
+    '
+- type: question
+  question: Just looking at this data - does 44 minutes actually feel typical?
+  feedback: Six of the seven deliveries are clustered between 30 and 36 minutes - only one, 120, is way
+    out on its own. Worth checking the actual numbers before trusting the manager's number.
+- type: concept
+  title: Calculate Both
+  content: 'Let''s calculate the mean and median from the real data, step by step.
+
+    '
+  sections:
+  - title: Mean
+    content: '``` 30 + 31 + 32 + 34 + 35 + 36 + 120 = 318
+
+      number of observations = 7
+
+      mean = 318 ÷ 7 ≈ 45.43 ```
+
+      '
+  - title: Median
+    content: 'Ordered: `30  31  32  34  35  36  120`
+
+
+      With 7 ordered values, the middle one is the **median: 34**.
+
+      '
+- type: question
+  question: Which number - the mean (≈45.43) or the median (34) - better describes the experience of most
+    deliveries in this dataset? Explain your reasoning.
+  feedback: 'For six of the seven deliveries here, 34 is much closer to what actually happened than 45.43
+    is - the mean got pulled upward by the single 120-minute delivery, since every value (including the
+    extreme one) contributes to it, while the median barely noticed it at all. That said, this doesn''t
+    mean the median is always the better choice - it depends on the data''s shape and exactly what question
+    you''re trying to answer.
+
+    '
+- type: concept
+  title: Not a Universal Rule
+  content: 'It''s tempting to conclude "median is always better" - resist that.
+
+    '
+  sections:
+  - title: Why this would be an overstatement
+    content: 'The median won this particular comparison because of this particular dataset''s shape -
+      one extreme value pulling away from a tight cluster. In a dataset without extreme values, mean and
+      median often land close together, and the mean has real advantages (it uses every observation, and
+      many further statistical tools are built directly on it). The right choice depends on the shape
+      of the data and the question, not a fixed rule.
+
+      '
+- type: text
+  title: Is 120 Necessarily Bad Data?
+  content: 'Look again at that 120-minute delivery.
+
+    '
+- type: choice
+  question: Is 120 necessarily bad data?
+  options:
+  - Yes - any value that far from the rest must be an error
+  - Not necessarily - it could be a data-entry error, but it could also be a rare legitimate event, an
+    exceptional delivery, a measurement issue, or a genuinely important real-world event
+  correct: 1
+  explanation: 'A value can look unusual and still be completely real - a severe storm, a road closure,
+    a restaurant delay. We''re not deciding what happened here yet - just noticing that "unusual" and
+    "wrong" are not the same claim. Formal outlier handling comes later, in Find the Strange One.
+
+    '
+- type: text
+  title: You Can Spot When the Average Misleads
+  content: '✓ Watched one extreme value pull the mean away from what most deliveries felt like
+
+    ✓ "Median is always better" - explicitly rejected as an overstatement
+
+    ✓ An unusual value isn''t automatically bad data
+
+
+    Continuing this investigation: **Same Average, Different Story**
+
+    '
+- type: text
+  title: Two Datasets, One Question
+  content: '**Dataset A:** `48, 49, 50, 51, 52`
+
+    **Dataset B:** `10, 30, 50, 70, 90`
+
+
+    Both have a mean of exactly **50**.
+
+
+    **Are they telling you the same story?**
+
+    '
+- type: visualization
+  title: Dataset A on a number line
+  component: ml_number_line
+  config:
+    instance_id: ml026_a
+    label: Dataset A
+    values:
+    - 48
+    - 49
+    - 50
+    - 51
+    - 52
+    mean_marker: 50
+    x_range:
+    - 0
+    - 100
+- type: visualization
+  title: Dataset B on a number line
+  component: ml_number_line
+  config:
+    instance_id: ml026_b
+    label: Dataset B
+    values:
+    - 10
+    - 30
+    - 50
+    - 70
+    - 90
+    mean_marker: 50
+    x_range:
+    - 0
+    - 100
+- type: question
+  question: Looking at the two number lines above - are Datasets A and B really telling you the same story,
+    just because they share a mean?
+  feedback: Clearly not - Dataset A is tightly clustered around 50; Dataset B is spread across almost
+    the entire range. The mean alone completely hides this difference.
+- type: text
+  title: 'Measuring the Difference: Range'
+  content: '`range = maximum − minimum`
+
+
+    **Dataset A:** `52 − 48 = 4`
+
+
+    **Dataset B:** `90 − 10 = 80`
+
+
+    Same mean (50). Very different range (4 vs. 80).
+
+    '
+- type: concept
+  title: Spread
+  content: 'The mean tells you where the center is. It tells you nothing about how far the data **spreads**
+    around that center.
+
+    '
+  sections:
+  - title: 'Range: a first, simple spread measure'
+    content: '**Range** is the simplest way to measure spread: the distance from the smallest value to
+      the largest. It''s easy to calculate, but it only looks at two values (the extremes) and ignores
+      everything in between - which is exactly why a more complete spread measure is worth having, coming
+      up next.
+
+      '
+- type: completion
+  title: You Know Why Center Isn't Enough
+  content: '✓ Two datasets, identical mean, very different spread - seen directly
+
+    ✓ Range, calculated and interpreted
+
+
+    Continuing this investigation: **How Spread Out Is It?** - your first full variance calculation.
+
+    '

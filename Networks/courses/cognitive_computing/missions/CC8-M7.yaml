@@ -1,0 +1,110 @@
+id: CC8-M7
+type: investigation
+arc: Arc 8 — The Time-Window Machine · state-space window memory and Legendre read-out
+experience_number: '8.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Memory Under Stress
+short_description: Probe noise, missing data, sharp events and unstable steps. Identify a failure boundary and verify a bounded mitigation.
+difficulty: advanced
+estimated_time: 24
+objectives:
+- Identify a failure boundary and verify a bounded mitigation.
+- 'Work through real computations in: Missing Samples; Noise and State Drift; Oversized Step; Too Few Modes.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC8-M7-S1
+  title: The Stress Case
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: stress
+    view: case
+    intro: Open a noisy, missing-segment or abrupt-pulse case. Choose one controlled stress variant.
+- type: visualization
+  design_id: CC8-M7-S2
+  title: Missing Samples
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: stress
+    view: missing
+    intro: Explore held-input versus explicit missing mask. Select the documented missing-data policy.
+- type: visualization
+  design_id: CC8-M7-S3
+  title: Noise and State Drift
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: stress
+    view: noise
+    intro: Measure state/reconstruction sensitivity to fixed noise. Adjust noise level within bounds.
+- type: visualization
+  design_id: CC8-M7-S4
+  title: Oversized Step
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: stress
+    view: oversized
+    intro: Run an intentionally risky ratio in a diagnostic-only sandbox. Raise step ratio under a strict cap.
+- type: visualization
+  design_id: CC8-M7-S5
+  title: Too Few Modes
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: stress
+    view: fewmodes
+    intro: Diagnose loss of a sharp event at low d. Toggle dimension.
+- type: visualization
+  design_id: CC8-M7-S6
+  title: Wrong Window Length
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: stress
+    view: wrongwindow
+    intro: Diagnose a target lag outside the declared window. Move event beyond θ.
+- type: visualization
+  design_id: CC8-M7-S7
+  title: Recovery Plan
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: stress
+    view: recovery
+    intro: Select a bounded repair and rerun. Change one setting only.
+- type: visualization
+  design_id: CC8-M7-S8
+  title: Risk Label
+  component: cc8_stress_lab
+  require_completion: true
+  config:
+    mode: stress
+    view: risk
+    intro: Explain what the teaching model omits. Choose limitation claims.
+- type: visualization
+  design_id: CC8-M7-B1
+  title: Remember the Input from Ten Steps Ago
+  component: ccbench_nengo_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC8-M7-B1
+    view: lmu
+    intro: Train a real Legendre Memory Unit in NengoDL on a delayed-recall task and compare memory horizons against a memoryless baseline.
+- type: completion
+  title: Stress Survived
+  content: '✓ Calculated: With a declared gap the MAE is 0.256 under ''hold'' and 0.190 when only observed samples are scored; at ρ = 0.2 (d = 6) the state passes the diagnostic
+    bound at step 12.
+
+
+    ✓ Interpretation: Missing is not zero, noise should be judged against the clean signal, too few modes lose sharp detail, and an oversized step is refused rather than tolerated.
+
+
+    ✓ Limitation: The instability sandbox is diagnostic only: it is never stored and cannot be committed.
+
+
+    *Next: defend a configuration.*'

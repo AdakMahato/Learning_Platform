@@ -1,0 +1,109 @@
+id: CC-5.3
+type: workshop
+arc: Arc 5 — The Parser at Work
+experience_number: '5.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Table Lookup Becomes Action
+short_description: The Arc 4 → Arc 5 bridge - turning M[nonterminal, lookahead] into a real stack mutation, using the actual table cell every time.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Locate a real table cell from its row (stack top) and column (lookahead) independently.
+  - Convert a real table cell directly into its exact stack mutation.
+  - Explain a real table decision in your own words, referencing the actual cell.
+concepts:
+  - Parse-Table Lookup
+  - Expansion
+  - Deterministic Dispatch
+stages:
+  - type: visualization
+    title: "Reopen the Prediction Table"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: reopen_table
+
+  - type: visualization
+    title: "Stack Top Chooses the Row"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: row_from_top
+
+  - type: visualization
+    title: "Lookahead Chooses the Column"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: column_from_lookahead
+
+  - type: visualization
+    title: "Find the Cell"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: find_the_cell
+
+  - type: visualization
+    title: "Turn Cell Into Action"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: cell_into_action
+
+  - type: visualization
+    title: "Same Lookahead, Different Top"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: same_lookahead_diff_top
+
+  - type: visualization
+    title: "Same Nonterminal, Different Lookahead"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: same_nt_diff_lookahead
+
+  - type: visualization
+    title: "Prediction Lens"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: prediction_lens
+
+  - type: visualization
+    title: "Undefined Cell Preview"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: undefined_cell
+
+  - type: visualization
+    title: "Action Construction Challenge"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: action_construction
+
+  - type: visualization
+    title: "Explain the Decision"
+    component: cc_arc5_table_to_action
+    require_completion: true
+    config:
+      mode: explain_decision
+
+  - type: completion
+    title: "Table Lookup Becomes Action: Complete"
+    content: >
+      ✓ Located real table cells from row (stack top) and column (lookahead) independently
+
+
+      ✓ Converted real table cells directly into their exact stack mutations
+
+
+      ✓ Explained real table decisions using actual cell evidence
+
+
+      Next: master the full action vocabulary - EXPAND, MATCH, EPSILON, ACCEPT.

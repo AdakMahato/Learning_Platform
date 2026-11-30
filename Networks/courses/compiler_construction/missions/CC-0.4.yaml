@@ -1,0 +1,97 @@
+id: CC-0.4
+type: workshop
+arc: Arc 0 — Inside the Compiler
+experience_number: '0.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 6
+title: Behind the Compiler
+short_description: Organize the six phases into front end, middle end, and back end, distinguish analysis from synthesis, and see why a shared intermediate representation matters.
+difficulty: beginner
+estimated_time: 40
+objectives:
+  - Explain the front end / middle end / back end organization at a high level.
+  - Distinguish analysis from synthesis as conceptual categories.
+  - Distinguish conceptual phase from implementation pass.
+  - Explain why an intermediate representation can be useful.
+concepts:
+  - Front End
+  - Middle End
+  - Back End
+  - Analysis
+  - Synthesis
+  - Compiler Pass
+  - Intermediate Representation
+stages:
+  - type: visualization
+    title: "Compiler Architecture Reveal"
+    component: cc_architecture
+    require_completion: true
+    config:
+      mode: reveal
+
+  - type: visualization
+    title: "Front End"
+    component: cc_architecture
+    require_completion: true
+    config:
+      mode: front_end
+
+  - type: visualization
+    title: "Middle End"
+    component: cc_architecture
+    require_completion: true
+    config:
+      mode: middle_end
+
+  - type: visualization
+    title: "Back End"
+    component: cc_architecture
+    require_completion: true
+    config:
+      mode: back_end
+
+  - type: visualization
+    title: "Analysis vs Synthesis"
+    component: cc_architecture
+    require_completion: true
+    config:
+      mode: analysis_synthesis
+
+  - type: visualization
+    title: "Phase vs Pass"
+    component: cc_architecture
+    require_completion: true
+    config:
+      mode: phase_vs_pass
+
+  - type: visualization
+    title: "IR as a Meeting Point"
+    component: cc_architecture
+    require_completion: true
+    config:
+      mode: ir_meeting_point
+
+  - type: visualization
+    title: "Architecture Challenge"
+    component: cc_architecture
+    require_completion: true
+    config:
+      mode: challenge
+
+  - type: completion
+    title: "The Shape of a Compiler"
+    content: >
+      ✓ Organized the six phases into front end, middle end, and back end
+
+
+      ✓ Distinguished analysis from synthesis
+
+
+      ✓ Distinguished conceptual phase from implementation pass
+
+
+      ✓ Explained why a shared IR reduces work across multiple targets
+
+
+      Next: **The Compiler That Builds Itself** - even the compiler's own construction is an
+      engineering problem.

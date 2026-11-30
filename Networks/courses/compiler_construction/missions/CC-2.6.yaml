@@ -1,0 +1,105 @@
+id: CC-2.6
+type: investigation
+arc: Arc 2 — Teaching the Compiler to Read
+experience_number: '2.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Longest Match Wins
+short_description: Teach maximal munch and priority tie-breaking through real failure cases - print vs print2, int vs int2, and slash vs comment.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Formalize longest match (L*(i)) and connect it to real executed cases.
+  - Resolve the print/print2 and int/int2 keyword-vs-identifier conflicts using real candidate lengths.
+  - Execute the complete arbitration algorithm on a real source string after formalizing it.
+concepts:
+  - Rule Priority
+  - Longest Match
+  - Maximal Munch
+stages:
+  - type: visualization
+    title: "The Naive Scanner"
+    component: cc_arc2_arbitration
+    require_completion: true
+    config:
+      mode: naive_scanner
+
+  - type: visualization
+    title: "Match-Length Table"
+    component: cc_arc2_arbitration
+    require_completion: true
+    config:
+      mode: match_length_table
+
+  - type: visualization
+    title: "Longest Match"
+    component: cc_arc2_arbitration
+    require_completion: true
+    config:
+      mode: longest_match
+
+  - type: visualization
+    title: "Keyword Trap"
+    component: cc_arc2_arbitration
+    require_completion: true
+    config:
+      mode: keyword_trap
+
+  - type: visualization
+    title: "print2"
+    component: cc_arc2_arbitration
+    require_completion: true
+    config:
+      mode: print2_case
+
+  - type: visualization
+    title: "int vs int2"
+    component: cc_arc2_arbitration
+    require_completion: true
+    config:
+      mode: int_vs_int2
+
+  - type: visualization
+    title: "Prefix Conflict Generalization"
+    component: cc_arc2_arbitration
+    require_completion: true
+    config:
+      mode: prefix_conflict_generalization
+
+  - type: visualization
+    title: "First-Match vs Longest-Match Simulator"
+    component: cc_arc2_arbitration
+    require_completion: true
+    config:
+      mode: first_vs_longest_simulator
+
+  - type: visualization
+    title: "Repair the Priority Table"
+    component: cc_arc2_arbitration
+    require_completion: true
+    config:
+      mode: repair_priority_table
+
+  - type: visualization
+    title: "Arbitration Contract"
+    component: cc_arc2_arbitration
+    require_completion: true
+    config:
+      mode: arbitration_contract
+
+  - type: completion
+    title: "Arbitration, Formalized"
+    content: >
+      ✓ Formalized L*(i) and connected it to real executed cases
+
+
+      ✓ Resolved print vs print2 and int vs int2 using real candidate lengths
+
+
+      ✓ Generalized the prefix-conflict pattern without altering ForgeLang V0
+
+
+      ✓ Executed the complete 7-step arbitration algorithm on real source
+
+
+      Next: **Build the ForgeLang Lexer** - assemble the first complete pipeline.

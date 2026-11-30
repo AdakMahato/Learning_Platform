@@ -1,0 +1,70 @@
+id: ML-093
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "How Complex Should the Model Be?"
+
+short_description: "The highest-degree curve always wins on training data. It rarely wins where it counts."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Compare training and test error across model complexity levels."
+  - "Choose model complexity based on test performance, not training performance alone."
+
+concepts:
+  - "Model complexity"
+
+stages:
+  - type: text
+    title: "Eyeballing Isn't Enough"
+    content: >
+      The last activity let you eyeball degree 1 through 5. This time, measure it properly:
+      train on half the data, test on the other half, for each degree.
+
+  - type: visualization
+    title: "Compare Training vs. Test Error by Degree"
+    component: ml_polynomial_viewer
+    require_completion: true
+    config:
+      instance_id: ml093_compare
+      section: compare
+      x: [20, 30, 40, 50, 60, 70, 80, 90, 100, 110]
+      y: [9.8, 8.1, 7.0, 6.4, 6.2, 6.5, 7.2, 8.3, 9.9, 11.8]
+
+  - type: question
+    question: "Based on the table, does training MSE keep dropping as degree increases? Does test MSE do the same thing?"
+    feedback: >
+      Training MSE typically keeps dropping (or staying flat) as degree increases - a
+      higher-degree polynomial can always fit the training points at least as well. Test MSE
+      usually does NOT keep dropping - past some point, added flexibility starts hurting
+      performance on data the model wasn't fit to.
+
+  - type: concept
+    title: "Connecting Three Arcs"
+    content: >
+      This single comparison ties together: **Arc 1** (underfitting/overfitting, generalization),
+      **Arc 3** (train/test splitting, never trusting training performance alone), and this arc's
+      own cost-function and complexity ideas. A later, more advanced technique called
+      cross-validation extends this same idea further - but the core discipline is already fully
+      present in what you just did.
+
+  - type: completion
+    title: "YOU CAN NOW CHOOSE MODEL COMPLEXITY RESPONSIBLY"
+    content: >
+      ✓ Compared training and test error across five complexity levels
+
+      ✓ Chose a degree based on test performance, not the most flexible option by default
+
+
+      You now have a complete regression toolkit. Next: use all of it, start to finish, on a
+      real project.
+
+
+      Next: **The Regression Lab**

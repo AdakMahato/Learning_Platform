@@ -1,0 +1,124 @@
+id: MLX-13.5
+
+type: capstone
+
+arc: "Arc 13 — The ML Incident Room"
+
+experience_number: "13.5"
+
+experience_index_in_arc: 5
+
+experience_count_in_arc: 8
+
+title: "The Hidden Trap"
+
+short_description: "What if the evidence we trusted is wrong?"
+
+difficulty: advanced
+
+estimated_time: 45
+
+prerequisites: []
+
+objectives:
+  - "Investigate a real audit alert using real comparative evidence rather than assuming a fixed narrative."
+  - "Reach a root-cause diagnosis with a stated confidence level and corrective action."
+  - "Roll back a decision and re-run the affected experiment, with the original decision preserved alongside the revision."
+  - "Internalize that high performance is evidence, not proof."
+
+concepts:
+  - "Audit / root-cause investigation"
+  - "Leakage confirmation"
+  - "Rollback and revision logging"
+
+stages:
+  - type: visualization
+    title: "Case Header"
+    component: ml_incident_dashboard
+    config:
+      instance_id: arc13_header
+      mode: header
+      incident_title: "PulseMart — Conflicting Quarterly Analytics Reports"
+
+  - type: text
+    title: "AUDIT ALERT"
+    content: >
+      An internal reviewer has flagged this week's strongest-looking result as suspicious. Before this
+      investigation goes any further, it needs to be checked — not assumed innocent, and not assumed guilty.
+
+  - type: visualization
+    title: "The Real Comparison"
+    component: ml_incident_diagnosis_lab
+    require_completion: true
+    config:
+      instance_id: arc13_audit
+      mode: audit_alert
+
+  - type: concept
+    title: "Investigate Further"
+    content: >
+      Whatever your data policy from MLX-13.2 was, look again at the real gap you just measured. A real, sizable
+      gap between "with" and "without" a single feature is exactly the signature a leakage audit is designed to
+      catch — but it's also worth asking whether anything else could explain it (a coincidence in this particular
+      split, a genuinely informative but legitimate feature, etc.).
+
+  - type: question
+    question: "Suppose the gap you measured had been essentially zero instead. Would that have proven the field was safe to use?"
+    feedback: >
+      No — a small gap on this particular validation split is evidence of safety, not proof. A field recorded
+      after the outcome can still be risky to use even if its measured effect happens to be small on one split;
+      the honest standard is prediction-time availability, not just "did it move the score."
+
+  - type: concept
+    title: "Root-Cause Decision"
+    content: "State your diagnosis directly."
+  - type: visualization
+    title: "Root Cause"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_rootcause
+      mode: board
+      fields:
+        - {key: suspected_problem, label: "Suspected problem", type: text}
+        - {key: evidence, label: "Evidence", type: text}
+        - {key: confidence, label: "Confidence", type: select, options: ["Low", "Moderate", "High"]}
+        - {key: corrective_action, label: "Corrective action", type: text}
+
+  - type: concept
+    title: "Rollback"
+    content: "Re-run your working model without the suspicious field. This does not erase your original decision — both stay in the record."
+  - type: visualization
+    title: "Rollback and Re-run"
+    component: ml_incident_diagnosis_lab
+    require_completion: true
+    config:
+      instance_id: arc13_rollback
+      mode: rollback_rerun
+
+  - type: question
+    question: "The rolled-back model scores lower than the version that included the suspicious field. Is that a worse outcome?"
+    feedback: >
+      It's a MORE HONEST outcome. A lower score that reflects information genuinely available at prediction time
+      is worth more than a higher score built partly on information that would not exist when the prediction is
+      actually needed — the exact lesson Arc 8's and Arc 10's capstones both built toward.
+
+  - type: text
+    title: "The Lesson"
+    content: >
+      **High performance is evidence. It is not proof.** Every strong result from here forward should be treated
+      as a claim to be checked, not a conclusion to be trusted on sight.
+
+  - type: completion
+    title: "AUDIT RESOLVED"
+    content: >
+      ✓ Investigated a real audit alert using real comparative evidence
+
+      ✓ Reached a root-cause diagnosis with a stated confidence level and corrective action
+
+      ✓ Rolled back a decision and re-ran the affected experiment, with the original decision preserved
+
+      ✓ Internalized that high performance is evidence, not proof
+
+
+      Continuing this investigation: **When the Model Breaks**

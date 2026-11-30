@@ -1,0 +1,93 @@
+id: TOC-8.7
+type: capstone
+arc: Arc 8 — Prove It Can't Be Done
+experience_number: '8.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 7
+title: The Regularity Case Files
+short_description: The Arc 8 capstone. Five unfamiliar cases, five different correct tools - construction, the Pumping Lemma, closure, a decision procedure, or the discipline to say "not enough evidence."
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-8.6
+objectives:
+  - Choose direct construction for a genuinely regular language, verified against a real machine.
+  - Choose the Pumping Lemma for a genuinely non-regular language, verified against a real proof.
+  - Choose a closure argument and a decision procedure for their respective cases.
+  - Correctly recognize an insufficient-information case, and defend what actually determines the right tool.
+concepts:
+  - Tool Selection
+  - Transfer
+  - Proof Strategy
+stages:
+  - type: visualization
+    title: "Case A: Length Divisible by Three"
+    component: regularity_case_files
+    require_completion: true
+    config:
+      mode: case_a_classify
+      instance_id: toc87_casea
+
+  - type: visualization
+    title: "Case B: Repeated Halves"
+    component: regularity_case_files
+    require_completion: true
+    config:
+      mode: case_b_classify
+      instance_id: toc87_caseb
+
+  - type: visualization
+    title: "Case C: Even Ones, or Even Zeros Ending in One"
+    component: regularity_case_files
+    require_completion: true
+    config:
+      mode: case_c_classify
+      instance_id: toc87_casec
+
+  - type: visualization
+    title: "Case D: Are These Two Machines the Same?"
+    component: regularity_case_files
+    require_completion: true
+    config:
+      mode: case_d_classify
+      instance_id: toc87_cased
+
+  - type: visualization
+    title: "Case E: One Witness Is Not Enough"
+    component: regularity_case_files
+    require_completion: true
+    config:
+      mode: case_e_classify
+      instance_id: toc87_casee
+
+  - type: visualization
+    title: "Match Every Case to Its Tool"
+    component: regularity_case_files
+    require_completion: true
+    config:
+      mode: tool_selection_synthesis
+      instance_id: toc87_synthesis
+
+  - type: visualization
+    title: "Final Case Defense"
+    component: regularity_case_files
+    require_completion: true
+    config:
+      mode: structured_defense
+      instance_id: toc87_defense
+
+  - type: completion
+    title: "The Regularity Case Files — Complete"
+    content: >
+      ✓ Chose direct construction, the Pumping Lemma, closure, and a decision procedure correctly,
+      each verified against a real machine or proof
+
+
+      ✓ Correctly recognized an insufficient-information case rather than guessing
+
+
+      ✓ Defended what actually determines the right tool across five unfamiliar cases
+
+      Arc 8 is complete: you can now prove a language is NOT regular, build real machines out of closure
+      properties, and answer yes/no questions about any regular language with a terminating algorithm.
+      Next, we give the machine something regular languages don't have: a stack.

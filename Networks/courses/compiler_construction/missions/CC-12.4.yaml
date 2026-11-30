@@ -1,0 +1,115 @@
+id: CC-12.4
+type: investigation
+arc: Arc 12 — Making Programs Better
+experience_number: '12.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "Simplify Without Lying"
+short_description: "Algebraic simplification and semantic safety: an identity is applied only when the language's own semantics - types, faults, where results are used - justify it."
+difficulty: advanced
+estimated_time: 80
+objectives:
+  - "Tell mathematical identities from language-level identities."
+  - "Classify rewrites as SAFE, UNSAFE or NOT APPLICABLE."
+  - "Write and use a rule contract."
+concepts:
+  - Algebraic Simplification
+  - Identity Operand
+  - Semantic Precondition
+  - SAFE, UNSAFE, NOT APPLICABLE
+  - Side-Effect Awareness
+stages:
+  - type: visualization
+    title: "Mathematics Isn't the Whole Language"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: mathematics_isnt_everything
+
+  - type: visualization
+    title: "Meet an Identity Rule"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: meet_identity_rule
+
+  - type: visualization
+    title: "Predict x + 0"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: predict_x_plus_zero
+
+  - type: visualization
+    title: "Predict x * 1"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: predict_x_times_one
+
+  - type: visualization
+    title: "Find a Rule That Looks Right but Isn't"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: looks_right_but_isnt
+
+  - type: visualization
+    title: "Inspect the Semantics"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: inspect_semantics
+
+  - type: visualization
+    title: "Side Effects Matter"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: side_effects_matter
+
+  - type: visualization
+    title: "Faults Matter"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: faults_matter
+
+  - type: visualization
+    title: "SAFE / UNSAFE / NOT APPLICABLE"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: safe_unsafe_na
+
+  - type: visualization
+    title: "Execute the Safe Rewrite"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: execute_safe_rewrite
+
+  - type: visualization
+    title: "Compare Observable Behavior"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: compare_observable
+
+  - type: visualization
+    title: "Write the Rule Contract"
+    component: cc_arc12_m4_simplify_without_lying
+    require_completion: true
+    config:
+      mode: write_rule_contract
+
+  - type: completion
+    title: "Simplify Without Lying: Complete"
+    content: >
+      ✓ You saw an identity from mathematics fail in the language.
+
+      ✓ You classified seven algebraic cases from their preconditions.
+
+      ✓ You wrote and applied a rule contract.
+
+      Next: the next mission collapses control flow.

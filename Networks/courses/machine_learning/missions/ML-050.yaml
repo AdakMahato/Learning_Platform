@@ -1,0 +1,92 @@
+id: ML-050
+
+type: lab
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "The Split You Must Make"
+
+short_description: "100 examples. Training, validation, test. You choose the split."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Distinguish the roles of training, validation, and test data."
+  - "Choose a train/validation/test split and understand why no single split is universally correct."
+
+concepts:
+  - "Train/validation/test split"
+
+stages:
+  - type: text
+    title: "100 Historical Examples"
+    content: >
+      You have 100 historical examples to build and evaluate a model with. You can't use all 100
+      for everything - you need to split them.
+
+  - type: visualization
+    title: "Raw Data → Split"
+    component: pipeline_diagram
+    config:
+      orientation: horizontal
+      steps:
+        - {icon: "📦", label: "Raw Data", caption: "100 examples"}
+        - {icon: "🔀", label: "Split", caption: "divide before doing anything else"}
+
+  - type: visualization
+    title: "Choose Your Allocation"
+    component: ml_data_split_lab
+    require_completion: true
+    config:
+      instance_id: ml050_split
+      total: 100
+
+  - type: concept
+    title: "Formal Roles"
+    content: "Each split plays a genuinely different role - none of them is optional if you want a trustworthy evaluation."
+    sections:
+      - title: "Training"
+        content: "Used to learn the model's parameters - the data the model actually 'sees' and adjusts to."
+      - title: "Validation"
+        content: "Used to compare and tune choices (e.g. which settings work best) without touching the test set."
+      - title: "Test"
+        content: "The final evaluation on data the model has never influenced in any way - your honest answer to 'how will this behave in the real world?'"
+
+  - type: text
+    title: "Is Validation Always Necessary?"
+    content: >
+      Not for every possible workflow - a very simple project with no tuning decisions to compare
+      might get by with just train/test. But the moment you're comparing multiple options (which
+      settings, which features, which approach), a validation set is what keeps that comparison
+      from quietly contaminating your final test result - which is exactly what the next activity
+      is about.
+
+  - type: choice
+    question: "You try 5 different settings and pick whichever one scores best on the test set. What's wrong with this?"
+    options:
+      - "Nothing - the test set exists to be used for exactly this"
+      - "The test set has now influenced your choice, so it's no longer a fair, untouched final check"
+      - "You should have used the training set instead"
+    correct: 1
+    feedback_correct: "Right - the moment the test set is used to choose between options, it stops being a fair, final check. This is exactly why validation exists as a separate set from test."
+    feedback_incorrect: "Using the test set to pick between options means the test set influenced your decision - which defeats its purpose as a final, untouched check. That's what validation is for."
+
+  - type: completion
+    title: "YOU CAN NOW SPLIT DATA RESPONSIBLY"
+    content: >
+      ✓ Allocated 100 examples across train / validation / test
+
+      ✓ Distinguished the role of each split
+
+      ✓ Recognized why using the test set for tuning defeats its purpose
+
+
+      Next: one of the most important - and most easily missed - mistakes in all of machine
+      learning.
+
+
+      Next: **Don't Let the Test Set Teach You**

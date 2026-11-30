@@ -1,0 +1,202 @@
+id: MLX-11.1
+
+type: investigation
+
+arc: "Arc 11 — Find the Hidden Directions"
+
+experience_number: "11.1"
+
+experience_index_in_arc: 1
+
+experience_count_in_arc: 7
+
+title: "When Dimensions Get in the Way"
+
+short_description: "Why would we ever want fewer dimensions?"
+
+difficulty: intermediate
+
+estimated_time: 35
+
+prerequisites: []
+
+objectives:
+  - "Explain why higher-dimensional data becomes harder to visualize and reason about directly, without claiming high dimensionality is automatically bad."
+  - "Identify redundant/correlated dimensions and connect that redundancy back to Arc 2's correlation."
+  - "Distinguish several legitimate goals of dimensionality reduction (visualization, compression, redundancy reduction, simplifying downstream modeling)."
+  - "State the open question that motivates PCA: can a single well-chosen direction summarize variation that is currently spread across two correlated dimensions?"
+
+concepts:
+  - "Dimensionality"
+  - "Redundant / correlated features"
+  - "Dimensionality reduction goals"
+  - "Direction (informal preview)"
+
+stages:
+  - type: text
+    title: "A New Question"
+    content: >
+      Arc 10 was about making a model better while keeping its representation fixed: better features, controlled
+      complexity, searched hyperparameters, a safe pipeline. This arc asks a different question about the
+      representation itself: **what if it has too many dimensions?**
+
+  - type: concept
+    title: "Two Dimensions"
+    content: >
+      Here is a small dataset with two features: minutes of screen time per day, and number of app opens.
+  - type: visualization
+    title: "A 2D Cloud"
+    component: ml_pca_geometry_lab
+    require_completion: true
+    config:
+      instance_id: ml111_cloud2d
+      mode: cloud_2d
+      x_label: "screen_time_min"
+      y_label: "app_opens"
+      points:
+        - [86.7, 42.1]
+        - [135.3, 30.9]
+        - [20.0, 4.4]
+        - [68.4, 20.9]
+        - [43.5, 24.3]
+        - [34.8, 3.4]
+        - [49.8, 16.1]
+        - [75.3, 19.3]
+        - [83.5, 29.6]
+        - [106.2, 41.8]
+        - [87.1, 21.7]
+        - [129.6, 54.5]
+        - [52.7, 25.7]
+        - [160.5, 60.2]
+  - type: question
+    question: "How easy is this data to visualize and read?"
+    feedback: "Very easy - a flat scatter plot shows every point's exact position on both features at once. Two dimensions fit naturally onto a flat page or screen."
+
+  - type: concept
+    title: "Three Dimensions"
+    content: >
+      Now add a third feature. Here are delivery orders described by distance (km), package weight (kg), and
+      delivery time (min).
+  - type: visualization
+    title: "A 3D Cloud"
+    component: ml_pca_geometry_lab
+    require_completion: true
+    config:
+      instance_id: ml111_cloud3d
+      mode: cloud_3d
+      x_label: "distance_km"
+      y_label: "weight_kg"
+      z_label: "delivery_min"
+      points_3d:
+        - [18.0, 17.2, 51.6]
+        - [2.0, 10.1, 28.6]
+        - [22.4, 17.0, 50.9]
+        - [18.0, 2.1, 44.0]
+        - [17.4, 10.4, 49.0]
+        - [13.9, 1.8, 41.5]
+        - [9.0, 8.8, 33.5]
+        - [25.2, 2.4, 53.3]
+        - [12.7, 3.0, 34.6]
+        - [11.4, 12.1, 40.0]
+        - [25.2, 4.9, 57.1]
+        - [21.6, 2.6, 53.6]
+        - [6.2, 4.8, 16.7]
+        - [21.0, 7.3, 59.2]
+        - [8.2, 9.6, 36.4]
+        - [31.6, 4.4, 68.2]
+  - type: question
+    question: "Rotate and zoom the 3D view. Is the structure still easy to inspect, compared to the 2D scatter?"
+    feedback: >
+      It takes more effort - you have to actively rotate to see relationships that a flat 2D scatter shows
+      instantly from a single glance. Three dimensions is still fully visualizable, just no longer "free."
+
+  - type: concept
+    title: "Ten Dimensions"
+    content: >
+      Now imagine a customer record with 10 numeric features at once: age, income, minutes on site, number of
+      purchases, average order value, days since last visit, number of support tickets, email opens, app opens,
+      and loyalty score.
+  - type: question
+    question: "Can you directly plot every possible pairwise relationship among these 10 features at once, the way you just did with 2 or 3?"
+    feedback: >
+      Not in one picture - 10 features have 45 distinct pairs. You could look at 45 separate 2D scatterplots one
+      at a time, but there is no single plot that shows all of them simultaneously the way one flat scatter did
+      for 2 dimensions. This is a real practical difficulty, not a claim that 10 dimensions is inherently "bad" -
+      the model can still use all 10 features perfectly well; it is OUR ability to directly visualize and reason
+      about the whole structure at once that gets harder.
+
+  - type: concept
+    title: "Redundancy"
+    content: >
+      Sometimes several dimensions overlap almost completely in what they tell you.
+  - type: visualization
+    title: "Two Redundant Pairs"
+    component: ml_correlation_explorer
+    require_completion: true
+    config:
+      instance_id: ml111_redundancy
+      mode: gallery
+      datasets:
+        - label: "height_in vs height_cm"
+          x_label: "height_in"
+          y_label: "height_cm"
+          x: [67.7, 69.9, 64.1, 67.2, 72.5, 72.5, 61.8, 62.9, 60.7, 66.2]
+          y: [172.0, 177.6, 162.7, 170.6, 184.2, 184.3, 156.9, 159.8, 154.2, 168.1]
+        - label: "income vs annual_income"
+          x_label: "income"
+          y_label: "annual_income"
+          x: [32689, 71115, 88423, 55064, 90863, 83178, 32158, 80297, 53333, 67359]
+          y: [32689, 71115, 88423, 55064, 90863, 83178, 32158, 80297, 53333, 67359]
+  - type: question
+    question: "Both of these pairs show r ≈ 1.00 - the same relationship you calculated in Arc 2. What does that tell you about how much NEW information the second column in each pair adds?"
+    feedback: |
+      There's almost no new information here - height_cm is just height_in rescaled, and annual_income is literally the same quantity under a second name. Two dimensions, but really only one independent piece of information. Real datasets are rarely this extreme, but partial, less obvious redundancy (like this arc will keep exploring) is common.
+
+  - type: text
+    title: "Callback: Arc 10 Built Up, This Arc Builds Down"
+    content: >
+      Arc 10's feature engineering added dimensions on purpose, to give the model richer information. PCA is going
+      to do the opposite: **construct a more compact representation** from dimensions that are already there. Both
+      are legitimate moves - the right one depends on what the data and the task actually need.
+
+  - type: choice
+    question: "Which of these is NOT a typical goal of dimensionality reduction?"
+    options:
+      - "Making high-dimensional data easier to visualize"
+      - "Compressing a representation into fewer numbers"
+      - "Reducing redundancy among correlated features"
+      - "Guaranteeing a model becomes more accurate"
+    correct: 3
+    feedback: "Dimensionality reduction can support visualization, compression, and redundancy reduction - but nothing about it GUARANTEES improved accuracy. That question has to be checked with real evidence, not assumed."
+
+  - type: text
+    title: "The Variance Question"
+    content: >
+      Here's a question to sit with, not answer yet: **if two dimensions contain similar variation, could we find a
+      single direction that summarizes both reasonably well?** Recall Arc 2's variance - a squared-deviation
+      measure of spread. What would it even mean to measure "spread" along a direction that isn't one of the
+      original axes?
+
+  - type: text
+    title: "The Real Question"
+    content: >
+      "What would a useful direction through a cloud of data actually mean?" That is exactly where the next
+      investigation picks up.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN WHY DIMENSIONALITY REDUCTION EXISTS"
+    content: >
+      ✓ Watched visualization difficulty increase from 2D to 3D to a described 10D dataset, without concluding "high dimensions are bad"
+
+      ✓ Identified redundant/correlated dimensions and connected them back to Arc 2's correlation
+
+      ✓ Distinguished visualization, compression, redundancy reduction, and simplified downstream modeling as separate goals
+
+      ✓ Contrasted Arc 10's feature-ADDING mindset with this arc's feature-COMPACTING mindset
+
+
+      You now have real motivation for the question this arc is going to answer mathematically: what makes one
+      direction through the data more useful than another?
+
+
+      Continuing this investigation: **Which Direction Tells the Story?**

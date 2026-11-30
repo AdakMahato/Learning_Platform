@@ -1,0 +1,292 @@
+id: MLX-11.2
+
+type: investigation
+
+arc: "Arc 11 — Find the Hidden Directions"
+
+experience_number: "11.2"
+
+experience_index_in_arc: 2
+
+experience_count_in_arc: 7
+
+title: "Which Direction Tells the Story?"
+
+short_description: "What does it mean for a direction to capture a lot of variation?"
+
+difficulty: advanced
+
+estimated_time: 48
+
+prerequisites: []
+
+objectives:
+  - "Explain projection as dropping a perpendicular from a point onto a direction line, producing a one-dimensional coordinate."
+  - "Compute a dot-product projection z = x · w by hand for simple numeric examples."
+  - "Explain unit vectors and why projections are interpreted as coordinates only when w has length 1."
+  - "Explain centering and why PCA works from centered (mean-subtracted) data."
+  - "Compute the variance of a set of projected coordinates and explain why PCA chooses the direction that maximizes it."
+
+concepts:
+  - "Direction / unit vector"
+  - "Projection"
+  - "Dot product"
+  - "Centering"
+  - "Variance of a projection"
+  - "Maximum-variance direction"
+
+stages:
+  - type: text
+    title: "The Geometric Heart of PCA"
+    content: >
+      Everything PCA does mathematically comes back to one idea: **pick a direction, project every point onto it,
+      and measure how spread out those projections are.** This investigation builds that idea from scratch, with
+      real numbers at every step - no sklearn yet.
+
+  - type: visualization
+    title: "An Elongated Cloud"
+    component: ml_pca_geometry_lab
+    require_completion: true
+    config:
+      instance_id: ml112_cloud
+      mode: cloud_2d
+      x_label: "x1 (centered)"
+      y_label: "x2 (centered)"
+      points:
+        - [-3.0, -2.179]
+        - [-2.647, -2.508]
+        - [-2.294, -2.041]
+        - [-1.941, -1.611]
+        - [-1.588, -1.652]
+        - [-1.235, -1.097]
+        - [-0.882, -0.781]
+        - [-0.529, -0.989]
+        - [-0.176, 0.16]
+        - [0.176, 0.353]
+        - [0.529, 0.303]
+        - [0.882, 0.756]
+        - [1.235, 1.277]
+        - [1.588, 1.365]
+        - [1.941, 1.688]
+        - [2.294, 1.643]
+        - [2.647, 2.563]
+        - [3.0, 2.751]
+
+  - type: text
+    title: "Rotate a Direction Through It"
+    content: >
+      A "direction" here is just a line through the origin, described by a unit vector w. As you change its angle,
+      every point can be dropped perpendicularly onto that line - producing a single number per point.
+
+  - type: concept
+    title: "Three Candidates"
+    content: >
+      Before calculating anything, look at three candidate directions through the same cloud and guess which one
+      captures the most spread when the data is projected onto it.
+  - type: visualization
+    title: "Candidate Directions A / B / C"
+    component: ml_pca_geometry_lab
+    require_completion: true
+    config:
+      instance_id: ml112_candidates
+      mode: candidate_compare
+      points:
+        - [-3.0, -2.179]
+        - [-2.647, -2.508]
+        - [-2.294, -2.041]
+        - [-1.941, -1.611]
+        - [-1.588, -1.652]
+        - [-1.235, -1.097]
+        - [-0.882, -0.781]
+        - [-0.529, -0.989]
+        - [-0.176, 0.16]
+        - [0.176, 0.353]
+        - [0.529, 0.303]
+        - [0.882, 0.756]
+        - [1.235, 1.277]
+        - [1.588, 1.365]
+        - [1.941, 1.688]
+        - [2.294, 1.643]
+        - [2.647, 2.563]
+        - [3.0, 2.751]
+      candidates:
+        - {label: "A", angle: 10}
+        - {label: "B", angle: 42}
+        - {label: "C", angle: 100}
+
+  - type: concept
+    title: "Projection, Precisely"
+    content: >
+      For a centered point x and a unit direction w, the projected coordinate is the dot product:
+
+      **z = x · w**
+
+      x is the original centered data point. w is the direction vector (length 1). z is the resulting
+      one-dimensional coordinate - how far along that direction the point sits.
+
+  - type: text
+    title: "Worked Example 1: Axis-Aligned"
+    content: >
+      Let x = (3, 4) and w = (1, 0) - the x-axis itself.
+
+      z = (3, 4) · (1, 0) = 3×1 + 4×0 = **3**
+
+      This should feel obvious: projecting onto the x-axis just reads off the x-coordinate. The point's coordinate
+      along the x-axis is 3.
+
+  - type: text
+    title: "Worked Example 2: A Non-Axis Direction"
+    content: >
+      Now let x = (2, 3) and w = (1/√2, 1/√2) - the 45° diagonal direction (already unit length, since
+      (1/√2)² + (1/√2)² = 1).
+
+      z = 2/√2 + 3/√2 = 5/√2 ≈ **3.536**
+
+      The direction no longer lines up with an axis, but the same dot-product rule still works.
+  - type: visualization
+    title: "Verify Example 2 Yourself"
+    component: ml_pca_geometry_lab
+    require_completion: true
+    config:
+      instance_id: ml112_calc1
+      mode: projection_calc
+      x: [2, 3]
+      w: [0.70710678, 0.70710678]
+
+  - type: concept
+    title: "Unit Vectors"
+    content: >
+      A vector's length (norm) is ||w|| = sqrt(w1² + w2²). A **unit vector** satisfies ||w|| = 1. Projection onto a
+      unit vector gives a genuine coordinate/distance along that direction; projecting onto a non-unit vector would
+      scale the result by ||w|| as well, muddying "distance along the direction" with "size of w" - which is why
+      PCA always works with unit directions.
+
+  - type: concept
+    title: "Centering"
+    content: >
+      PCA works on **centered** data: subtract the mean vector from every point first, so the cloud sits around
+      the origin. Recall Arc 2's mean - this is the same mean, applied to shift the whole cloud rather than change
+      its shape.
+  - type: visualization
+    title: "Raw Cloud vs Centered Cloud"
+    component: ml_pca_geometry_lab
+    require_completion: true
+    config:
+      instance_id: ml112_centering
+      mode: centering
+      points:
+        - [7.0, 7.821]
+        - [7.353, 7.492]
+        - [7.706, 7.959]
+        - [8.059, 8.389]
+        - [8.412, 8.348]
+        - [8.765, 8.903]
+        - [9.118, 9.219]
+        - [9.471, 9.011]
+        - [9.824, 10.16]
+        - [10.176, 10.353]
+        - [10.529, 10.303]
+        - [10.882, 10.756]
+        - [11.235, 11.277]
+        - [11.588, 11.365]
+        - [11.941, 11.688]
+        - [12.294, 11.643]
+        - [12.647, 12.563]
+        - [13.0, 12.751]
+  - type: question
+    question: "Shifting the whole cloud (adding 10 to every x-coordinate here) changed the raw numbers. Did it change the underlying pattern of variation within the cloud?"
+    feedback: >
+      No - the shape, spread, and elongation of the cloud are identical before and after the shift; only its
+      position relative to the origin changed. PCA cares about variation AROUND the mean, not absolute location -
+      which is exactly why it centers first.
+
+  - type: concept
+    title: "Variance of a Projection"
+    content: >
+      Once every centered point x_i has been projected to a coordinate z_i, its spread is measured exactly like
+      any other variance from Arc 2:
+
+      **Var(z) = (1/n) Σ (z_i - z̄)²**
+
+      z_i is one point's projected coordinate. z̄ is the mean of all the projected coordinates (which is 0 for
+      centered data projected through the origin). n is the number of points. Var(z) is how spread out the
+      projections are along this one direction.
+
+  - type: text
+    title: "The Strongest Visual in This Investigation"
+    content: >
+      Rotate the direction below and watch, LIVE: the direction vector, every point's projection, the projected
+      coordinate values, and the real computed variance. Try to find the angle that maximizes Var(z) before
+      revealing the true answer.
+  - type: visualization
+    title: "Interactive Variance Maximizer"
+    component: ml_pca_geometry_lab
+    require_completion: true
+    config:
+      instance_id: ml112_maximizer
+      mode: direction_variance
+      angle_options: [0, 10, 20, 30, 40, 42, 45, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170]
+      points:
+        - [-3.0, -2.179]
+        - [-2.647, -2.508]
+        - [-2.294, -2.041]
+        - [-1.941, -1.611]
+        - [-1.588, -1.652]
+        - [-1.235, -1.097]
+        - [-0.882, -0.781]
+        - [-0.529, -0.989]
+        - [-0.176, 0.16]
+        - [0.176, 0.353]
+        - [0.529, 0.303]
+        - [0.882, 0.756]
+        - [1.235, 1.277]
+        - [1.588, 1.365]
+        - [1.941, 1.688]
+        - [2.294, 1.643]
+        - [2.647, 2.563]
+        - [3.0, 2.751]
+
+  - type: concept
+    title: "Why Maximum Variance?"
+    content: >
+      Be precise about what this criterion means: **PCA chooses directions that capture maximum variation in the
+      centered data.** It is tempting to shorthand this as "variance = information," but that overstates it.
+      The accurate statement is narrower: **PCA uses variance as ITS criterion for retaining variation** - a
+      specific, well-defined mathematical choice, not a universal law about what matters in every dataset. Later
+      in this arc you will see a real case where that criterion misses something a target variable actually needs.
+
+  - type: text
+    title: "Transfer: Predict Before You Interact"
+    content: >
+      Before rotating anything, look at Direction A (10°), Direction B (42°), and Direction C (100°) from earlier
+      in this investigation again. Which do you now expect has the strongest projected variance, and which the
+      weakest, based on how each line sits relative to the cloud's long axis?
+  - type: question
+    question: "Which direction (A, B, or C) do you predict has the SMALLEST projected variance, and why?"
+    feedback: >
+      Direction C (100°) sits closest to perpendicular to the cloud's long axis, so points barely spread out when
+      projected onto it - the smallest variance of the three. Direction B (42°) runs roughly along the elongation
+      itself and captures the most.
+
+  - type: text
+    title: "Debrief"
+    content: >
+      The first principal direction is not chosen because it looks nice. It is chosen because its projections have
+      the greatest variance - and now you have calculated that yourself, by hand and interactively, before seeing
+      any of it as an "algorithm."
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN VARIANCE-MAXIMIZING DIRECTIONS"
+    content: >
+      ✓ Calculated real dot-product projections by hand (z=3, z≈3.536) and matched them against a live component
+
+      ✓ Explained unit vectors and why projection onto them yields an interpretable coordinate
+
+      ✓ Watched centering shift a cloud to the origin without changing its shape
+
+      ✓ Rotated a direction and watched real, live projected variance respond, then located the true maximum
+
+      ✓ Stated PCA's actual criterion precisely: maximum variance, not "information" in general
+
+
+      Continuing this investigation: **Project the Data**

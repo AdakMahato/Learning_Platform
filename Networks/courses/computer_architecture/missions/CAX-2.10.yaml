@@ -1,0 +1,236 @@
+id: CAX-2.10
+type: workshop
+arc: Arc 2 — Make the Machine Choose
+experience_number: '2.10'
+experience_index_in_arc: 5
+experience_count_in_arc: 5
+title: What State Are We In?
+short_description: A LOCKED/UNLOCKED controller where the same action means different things depending on state - then the arc's mastery challenge, building, breaking, and repairing a full safety controller.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - CAX-2.8
+objectives:
+  - Explain state as a specific, nameable condition that determines what an action actually does.
+  - Predict and verify state transitions using a current-state-plus-input model.
+  - Integrate Boolean composition and clocked, resettable state into one working controller.
+  - Diagnose a broken controller from its truth table and correctly repair it.
+concepts:
+  - State
+  - State Transition
+stages:
+  - type: text
+    title: The Same Action, Two Different Effects
+    content: >
+      Here's a small controller with exactly two conditions it can be in: LOCKED and UNLOCKED. Notice something the
+      flip-flop already hinted at: the SAME action can do completely different things depending on which condition -
+      which **state** - the controller is already in. "Unlock" does something meaningful from LOCKED, and nothing at
+      all from UNLOCKED (it's already unlocked). This is state, made concrete rather than abstract.
+
+  - type: visualization
+    title: Operate the door controller
+    component: state_machine_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_10_door
+      mode: door_controller
+      show_invalid_action: true
+
+  - type: concept
+    title: State, Precisely
+    content: >
+      **State** is a specific, nameable condition the machine is currently in - not the output, not an input, a
+      genuinely separate piece of information the machine is holding onto. A **state transition** is the rule for how
+      the current state plus an input produces the next state.
+    sections:
+      - title: State is not the same thing as output
+        content: >
+          It's tempting to think "state" just means "what the machine is currently showing." Here, the door's output
+          (locked or unlocked, visibly) happens to match its internal state exactly - but that's a property of this
+          simple example, not a general law. A more complex machine's output can be a computed function of its state,
+          not merely a direct readout of it.
+      - title: An unhandled action isn't an error - it's simply "no transition defined here"
+        content: >
+          Trying `unlock` while already UNLOCKED doesn't crash the controller or produce nonsense - the rule for
+          (UNLOCKED, unlock) is simply "stay UNLOCKED," because that specific combination has nothing further to do.
+
+  - type: choice
+    question: "This door's visible output (locked/unlocked) always exactly matches its internal state. Does that mean state and output are always the same thing?"
+    options:
+      - "Yes - state is just another name for whatever the machine currently displays"
+      - "No - here they happen to coincide, but in general a machine's output can be a computed function of its state, not merely a direct readout of it"
+      - "Yes, but only for machines with exactly two states"
+    correct: 1
+    explanation: >
+      This simple door is a special case where state and output line up exactly - that's a property of THIS example,
+      not a general law. A more complex machine can hold internal state that never appears directly as output at all,
+      only influencing what the output computes.
+
+  - type: choice
+    question: The door is UNLOCKED. The action `unlock` is applied again. What happens?
+    options:
+      - It becomes some third, undefined state
+      - It stays UNLOCKED - that (state, action) pair has no further transition
+      - It automatically flips to LOCKED as a safety measure
+    correct: 1
+    explanation: >
+      A state machine's transition table only defines what matters. (UNLOCKED, unlock) simply isn't a transition that
+      changes anything - repeating an action that's already "done" is a no-op, not a special case requiring extra rules.
+
+  - type: text
+    title: Now Combine Everything This Arc Has Built
+    content: >
+      The arc's mastery challenge: build a small **safety controller** that combines Boolean composition (from
+      Experience 2.3) with clocked, resettable stored state (from Experience 2.9). The requirement: **the machine
+      activates when (the door is closed AND the system is armed) OR an emergency override is triggered.** "Armed" is
+      not a plain input here - it's a stored bit, toggled by a clock tick, clearable by reset, exactly like the flip-flop
+      you already operated.
+
+  - type: visualization
+    title: Build the safety controller
+    component: state_machine_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_10_build
+      mode: safety_controller
+      stage: build
+
+  - type: concept
+    title: What You Just Integrated
+    content: >
+      This one small controller uses every mechanism this arc built, together: an AND between `door_closed` and the
+      stored `armed` bit, an OR combining that with `override` (Boolean composition, Experience 2.3), a flip-flop-style
+      stored bit for `armed` that only changes on a clock tick and can be forced to a known state by reset (Experience
+      2.9), and a truth table used as an actual specification to check the built behavior against (Experience 2.1).
+    sections:
+      - title: Why armed needs to be stored state, not a plain switch
+        content: >
+          A plain switch would be just another combinational input - fine, but it wouldn't demonstrate anything new. Making
+          `armed` a clocked, resettable bit is what makes this genuinely an integration of sequential logic with
+          Boolean composition, not just a bigger combinational circuit.
+
+  - type: text
+    title: Something Is Wrong With This Controller
+    content: >
+      A colleague's build of this exact controller doesn't match the specification. Your job: operate it, compare its
+      actual behavior against the specification's truth table, identify precisely which single change would explain
+      every mismatch, and confirm the repair.
+
+  - type: visualization
+    title: Diagnose and repair the broken controller
+    component: state_machine_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_10_repair
+      mode: safety_controller
+      stage: diagnose_repair
+      bug: wrong_gate
+
+  - type: choice
+    question: The broken controller activates even when the door is open, as long as the system is armed. What single change would explain this?
+    options:
+      - The AND between door_closed and armed was replaced with an OR
+      - The reset input is stuck on
+      - The clock is running too fast
+    correct: 0
+    explanation: >
+      Replacing AND with OR means either condition alone is now enough - `armed` alone, without the door being closed
+      at all, incorrectly satisfies the OR. Comparing the mismatching rows against the specification's truth table is
+      exactly how a defect like this gets pinned down, rather than guessed at.
+
+  - type: text
+    title: A Second, Different Bug
+    content: >
+      Diagnosis is a general skill, not a memorized fix for one specific bug. Here's a different broken variant of the
+      same controller - work through the same process: operate it, compare against the specification, and identify the
+      single change at fault.
+
+  - type: visualization
+    title: A second bug - diagnose it independently
+    component: state_machine_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_10_repair2
+      mode: safety_controller
+      stage: diagnose_repair
+      bug: ignored_override
+
+  - type: choice
+    question: This second broken controller never activates from the override alone, no matter what override is set to - but behaves correctly whenever door_closed AND armed are both true. What's wrong?
+    options:
+      - The emergency override was never actually connected to the output
+      - The armed bit is permanently stuck at 1
+      - The AND gate has its inputs swapped
+    correct: 0
+    explanation: >
+      A correctly-working (door_closed AND armed) branch alongside an override that changes nothing points directly at
+      a disconnected OR branch - override's signal simply never reaches the final output.
+
+  - type: text
+    title: A Third Bug - a Different Kind of Fault Entirely
+    content: >
+      The first two bugs were wiring mistakes - the wrong gate, a disconnected branch. Real hardware faults also
+      include a different category: a signal that's stuck at a fixed value no matter what you actually set it to. Here's
+      one more broken variant to diagnose independently.
+
+  - type: visualization
+    title: A third bug - a stuck signal
+    component: state_machine_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_10_repair3
+      mode: safety_controller
+      stage: diagnose_repair
+      bug: stuck_armed
+
+  - type: choice
+    question: This third broken controller activates as soon as the door is closed, completely ignoring whatever you set "armed" to (toggled or reset, it makes no difference). What's wrong?
+    options:
+      - The AND between door_closed and armed was replaced with an OR
+      - The armed input is being ignored entirely - the controller behaves as if it were permanently armed
+      - The emergency override was never connected to the output
+    correct: 1
+    explanation: >
+      Toggling and resetting "armed" both having zero effect on the result, while door_closed alone still determines
+      the outcome, is the signature of a stuck-at fault - the armed signal is fixed at 1 internally, never actually
+      read from its real stored value. This is a genuinely different fault category from a wrong gate or a
+      disconnected branch: a signal wired to a fixed value instead of to its actual source.
+
+  - type: concept
+    title: The Machine Can Now Choose, Route, and Remember
+    content: >
+      Step back and look at what changed across this entire arc. It started with a machine that could only represent a
+      value. It can now **decide** (Boolean logic), **route** (MUX/DEMUX/decoder/encoder), and **remember, on a
+      controlled schedule** (flip-flops, clocks, reset) - and this final controller shows all three working together
+      in one small, real mechanism.
+    sections:
+      - title: What it still cannot do
+        content: >
+          This machine cannot yet organize many bits into a genuine multi-bit storage unit, move a complete value
+          through a structured path from one place to another, or perform arithmetic on stored values. Every mechanism
+          built so far works on individual bits or small fixed decisions - nothing yet holds or manipulates a *complete
+          value* the way Arc 1's numbers were represented.
+      - title: The question this leaves open
+        content: >
+          "How do we organize all of these pieces into a machine that can hold and manipulate complete values?" That
+          question is exactly where the next investigation of this machine begins.
+
+  - type: completion
+    title: You Taught the Machine to Decide, Route, and Remember
+    content: >
+      ✓ Explained state as a specific, nameable condition distinct from output, and operated real state transitions
+
+
+      ✓ Built a controller integrating Boolean composition with clocked, resettable stored state
+
+
+      ✓ Diagnosed and correctly identified three distinct injected defects - a wrong gate, a disconnected branch, and a
+      stuck-at fault - by comparing behavior against a specification
+
+
+      ✓ Connected bits → logic → decisions → routing → state → controlled transitions into one continuous mental model
+
+
+      Arc 2, **Make the Machine Choose**, is complete: you taught this machine to decide, to route information, and to
+      remember, on a controlled beat. Its next problem is organizing everything built so far into a machine that can
+      hold and manipulate *complete* values - registers, buses, and its own calculator.

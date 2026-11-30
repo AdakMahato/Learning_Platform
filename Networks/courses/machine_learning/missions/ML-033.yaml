@@ -1,0 +1,57 @@
+id: ML-033
+
+type: lab
+
+section: "Arc 2 — The Language of Data"
+
+title: "Ask the Dataset a Question"
+
+short_description: "Inspecting a table is one thing. Asking it real questions is another."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Filter a DataFrame using a condition."
+  - "Calculate an aggregate (mean) over a filtered subset."
+  - "Use groupby to compute a summary separately for each category."
+
+concepts:
+  - "Feature"
+  - "Mean"
+  - "Count"
+
+stages:
+  - type: text
+    title: "From Inspecting to Asking"
+    content: >
+      You've looked at the whole table. Now let's ask it real questions - the same kind an
+      operations manager would actually want answered.
+
+  - type: visualization
+    title: "Filter, count, aggregate, group"
+    component: ml_dataframe_lab
+    require_completion: true
+    config:
+      instance_id: ml033_lab
+      section: query
+      dataset: deliveries
+
+  - type: question
+    question: "In your own words: what's the difference between df['delivery_time'].mean() and df.groupby('vehicle_type')['delivery_time'].mean()?"
+    feedback: "The first gives ONE number - the average across every delivery. The second gives one average PER vehicle type - the same mean calculation, repeated separately within each group instead of over everything at once."
+
+  - type: completion
+    title: "You Can Ask a Dataset Real Questions"
+    content: >
+      ✓ Filtering with a condition
+
+      ✓ Aggregating (mean) over a filtered subset
+
+      ✓ Grouping and aggregating together
+
+
+      Next up: **The Data Detective** - your first semi-independent investigation.

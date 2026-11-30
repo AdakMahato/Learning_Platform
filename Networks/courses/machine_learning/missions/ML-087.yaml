@@ -1,0 +1,70 @@
+id: ML-087
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Look at the Residuals"
+
+short_description: "Random scatter is healthy. A curve, a funnel, or a lone giant residual is not."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Read a residual-vs-predicted plot and identify healthy vs. concerning patterns."
+  - "Understand residual diagnostics as a standard part of evaluating a regression model."
+
+concepts:
+  - "Residual diagnostics"
+
+stages:
+  - type: text
+    title: "Beyond a Single Number"
+    content: >
+      MAE, MSE, RMSE, and R² each summarize error into one number. A residual plot - residuals
+      on the y-axis, predicted values on the x-axis - shows the whole shape of the error at
+      once, and shape can reveal things a single number hides.
+
+  - type: visualization
+    title: "Diagnose Four Patterns"
+    component: ml_residual_diagnostics
+    require_completion: true
+    config:
+      instance_id: ml087_residuals
+
+  - type: concept
+    title: "What to Look For"
+    content: "Four patterns worth recognizing on sight:"
+    sections:
+      - title: "Random scatter around zero"
+        content: "Healthy - no obvious pattern, just noise."
+      - title: "Curvature"
+        content: "The model is systematically wrong in a predictable way - often a sign the true relationship isn't a straight line."
+      - title: "Funnel (widening spread)"
+        content: "The model gets less reliable as predictions get larger (or smaller) - error isn't consistent across the range."
+      - title: "Isolated large residuals"
+        content: "A few specific observations the model handles very badly - worth investigating individually, not just averaging away."
+
+  - type: concept
+    title: "A Caution"
+    content: >
+      This is a practical diagnostic habit, not a full course in formal statistical
+      assumptions. Seeing a concerning pattern means "investigate further," not "the model is
+      automatically invalid."
+
+  - type: completion
+    title: "YOU CAN NOW DIAGNOSE RESIDUAL PATTERNS"
+    content: >
+      ✓ Correctly identified random, curved, funnel, and outlier-dominated residual patterns
+
+      ✓ Understood residual diagnostics as a standard evaluation habit
+
+
+      Next: what does a systematic residual pattern actually tell you the model is missing?
+
+
+      Next: **What Is the Model Missing?**

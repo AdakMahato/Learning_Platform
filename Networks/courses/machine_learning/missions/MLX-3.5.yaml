@@ -1,0 +1,444 @@
+id: MLX-3.5
+type: workshop
+arc: Arc 3 — The Messy Dataset
+experience_number: '3.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 6
+title: Build the Safe Pipeline
+short_description: You've seen every individual mistake. Now build - and audit - a pipeline that avoids
+  all of them at once.
+difficulty: intermediate
+estimated_time: 65
+prerequisites: []
+objectives:
+- Integrate every Arc 3 skill into one correctly-ordered preprocessing pipeline.
+- 'Avoid three realistic pipeline mistakes: pre-split scaling, using an identifier as a feature, and losing
+  the target.'
+- Construct a complete, correctly-ordered preprocessing pipeline from raw data through evaluation.
+- Apply every ordering constraint learned so far (split before fitting, target before removal, etc.) at
+  once.
+- Diagnose realistic preprocessing mistakes by identifying the specific problem category, not just flagging
+  'something's wrong.'
+- Justify why each mistake matters and propose a concrete safer alternative.
+concepts:
+- Data preprocessing
+- Data leakage
+- Preprocessing pipeline
+source_activity_ids:
+- ML-052
+- ML-063
+- ML-064
+stages:
+- type: text
+  title: A Raw Customer Dataset
+  content: 'You''ve been handed a raw customer dataset. It has missing values, duplicate rows, inconsistent
+    categories, categorical columns, features on very different scales, an identifier column, an irrelevant
+    field, and a target column.
+
+
+    Your job: build the full preprocessing sequence, end to end - without building an actual predictive
+    model yet.
+
+    '
+- type: concept
+  title: The Pool Has More Than You Need
+  content: 'Below are more operations than belong in the final pipeline. Some are genuinely unsafe. Choose
+    carefully, and pay attention to order - not just which operations you include.
+
+    '
+- type: visualization
+  title: Assemble the Full Pipeline
+  component: ml_pipeline_builder
+  require_completion: true
+  config:
+    instance_id: ml052_pipeline
+    slot_count: 10
+    required_ids:
+    - inspect
+    - clean_duplicates
+    - fix_categories
+    - separate_features_target
+    - split
+    - handle_missing
+    - encode_categories
+    - scale_features
+    - transform_val_test
+    - evaluate_on_test
+    distractor_feedback:
+      scale_before_split: Fitting scaling on the full dataset before splitting lets information from the
+        test set leak into training - scaling must be fit on the training set only, after the split.
+      include_identifier: An identifier like customer_id carries no repeatable pattern across rows and
+        shouldn't be used as a model feature - it belongs out of the pipeline entirely.
+      drop_target_early: Dropping the target column before separating features and target means you lose
+        the very thing you're trying to predict - separate first, never drop it blindly.
+    precedence:
+    - - inspect
+      - separate_features_target
+      - Inspect the data before deciding what's a feature and what's the target.
+    - - clean_duplicates
+      - split
+      - Remove duplicate rows before splitting, so the same real-world record can't end up in both train
+        and test.
+    - - fix_categories
+      - split
+      - Fix obvious category-label inconsistencies before splitting - this doesn't depend on any train-only
+        statistic.
+    - - separate_features_target
+      - split
+      - Separate features from the target before splitting, so both sides split together correctly.
+    - - split
+      - handle_missing
+      - Any imputation strategy (like a median) must be learned from training data only - split first.
+    - - split
+      - encode_categories
+      - Which categories exist and how to encode them should be learned from training data only.
+    - - split
+      - scale_features
+      - Scaling parameters (like mean/SD or min/max) must be learned from training data only.
+    - - handle_missing
+      - scale_features
+      - Fill missing values before scaling, so scaling isn't computed on empty cells.
+    - - scale_features
+      - transform_val_test
+      - Once scaling is fit on training data, apply that exact same transform to validation/test.
+    - - encode_categories
+      - transform_val_test
+      - Once encoding is fit on training data, apply that exact same transform to validation/test.
+    - - transform_val_test
+      - evaluate_on_test
+      - Validation/test must be fully transformed before they can be evaluated.
+    items:
+    - id: inspect
+      label: Inspect the data
+      icon: 🔍
+    - id: clean_duplicates
+      label: Remove duplicate rows
+      icon: 🗂️
+    - id: fix_categories
+      label: Fix inconsistent categories
+      icon: 🏙️
+    - id: separate_features_target
+      label: Separate features and target
+      icon: 🎯
+    - id: split
+      label: Split into train / test
+      icon: 🔀
+    - id: handle_missing
+      label: Handle missing values (fit on train)
+      icon: 🧩
+    - id: encode_categories
+      label: Encode categorical features (fit on train)
+      icon: 🔢
+    - id: scale_features
+      label: Scale numeric features (fit on train)
+      icon: 📏
+    - id: transform_val_test
+      label: Apply the same fitted transforms to test
+      icon: 🔁
+    - id: evaluate_on_test
+      label: Evaluate on test
+      icon: ✅
+    - id: scale_before_split
+      label: Scale the entire dataset, then split
+      icon: ⚠️
+    - id: include_identifier
+      label: Keep customer_id as a model feature
+      icon: ⚠️
+    - id: drop_target_early
+      label: Drop the target column immediately
+      icon: ⚠️
+- type: question
+  question: Which single decision in your pipeline do you think matters most for avoiding data leakage,
+    and why?
+  feedback: 'The strongest answer is usually: fitting any statistic used for cleaning/encoding/scaling
+    (a median, a category list, a mean/SD, a min/max) on the training data only, then applying that exact
+    same fitted transform to validation and test - never re-fitting on the full dataset or on test data.
+
+    '
+- type: text
+  title: YOU CAN NOW BUILD A FULL PREPROCESSING PIPELINE
+  content: '✓ Ordered a complete, correct preprocessing pipeline
+
+    ✓ Avoided pre-split scaling, an identifier feature, and an early target drop
+
+    ✓ Explained your own pipeline''s leakage safeguard in your own words
+
+
+    One more challenge before this arc is done - and this time, no scaffolding.
+
+
+    Continuing this investigation: **Ready for the Model?**
+
+    '
+- type: text
+  title: The Starting Material
+  content: 'You''re handed one dataset containing: missing values, duplicate rows, inconsistent categorical
+    labels, numerical features, categorical features, an identifier column, and a target column. Nothing
+    has been cleaned yet. Your job: build the entire safe workflow, in the right order, from scratch.
+
+    '
+- type: text
+  title: The Building Blocks
+  content: '- **Inspect** — look at the raw data before touching anything
+
+    - **Clean** — general cleanup pass
+
+    - **Handle Missing Values** — decide how to treat gaps
+
+    - **Resolve Duplicates** — investigate and remove genuine duplicate records
+
+    - **Clean Categories** — merge inconsistent labels into canonical forms
+
+    - **Separate Features/Target** — decide what you''re predicting and what predicts it
+
+    - **Split Data** — divide into train/test before anything is fit
+
+    - **Learn Training Preprocessing** — compute scaling/encoding statistics from TRAIN only
+
+    - **Transform Train** — apply those statistics to training data
+
+    - **Transform Test** — apply the SAME statistics to test data
+
+    - **Train Model** — fit the model on the transformed training data
+
+    - **Evaluate Test** — the one-time, final check
+
+
+    One extra block is a genuine trap, not a valid step at all.
+
+    '
+- type: visualization
+  title: Build the Full Workflow
+  component: ml_pipeline_builder
+  require_completion: true
+  config:
+    instance_id: ml063_builder
+    slot_count: 12
+    items:
+    - id: inspect
+      label: Inspect the raw data
+      icon: 🔎
+    - id: clean
+      label: General clean-up pass
+      icon: 🧹
+    - id: missing
+      label: Handle missing values
+      icon: 🕳️
+    - id: duplicates
+      label: Resolve duplicate records
+      icon: 👯
+    - id: categories
+      label: Clean inconsistent categories
+      icon: 🏷️
+    - id: separate
+      label: Separate features from target
+      icon: 🎯
+    - id: split
+      label: Split into train / test
+      icon: ✂️
+    - id: learn_stats
+      label: Learn preprocessing statistics from TRAIN only
+      icon: 📊
+    - id: transform_train
+      label: Transform train using those statistics
+      icon: 🔧
+    - id: transform_test
+      label: Transform test using the SAME statistics
+      icon: 🔧
+    - id: train_model
+      label: Train the model
+      icon: 🤖
+    - id: evaluate
+      label: Evaluate on the test set
+      icon: ✅
+    - id: full_stats
+      label: Compute scaling statistics from the full dataset before splitting
+      icon: ⚠️
+    required_ids:
+    - inspect
+    - clean
+    - missing
+    - duplicates
+    - categories
+    - separate
+    - split
+    - learn_stats
+    - transform_train
+    - transform_test
+    - train_model
+    - evaluate
+    distractor_feedback:
+      full_stats: Computing statistics from the full dataset - before splitting - leaks the test set's
+        distribution into training, exactly like ML-061's bad pipeline.
+    precedence:
+    - - separate
+      - split
+      - You need to know what the target even is before splitting features from it makes sense.
+    - - split
+      - learn_stats
+      - This introduces information from the test set too early - preprocessing statistics must be learned
+        AFTER the split, from training data only.
+    - - learn_stats
+      - transform_train
+      - You need the learned statistics before you can apply them to training data.
+    - - learn_stats
+      - transform_test
+      - The test set must be transformed with the SAME training-derived statistics, not new ones.
+    - - transform_train
+      - train_model
+      - The model should train on cleaned, transformed data - not raw values.
+    - - train_model
+      - evaluate
+      - You can't evaluate a model that hasn't been trained yet.
+    - - missing
+      - separate
+      - You included an identifier or target without first cleaning the values around it - handle missing/duplicate/category
+        issues before finalizing features and target.
+- type: text
+  title: YOU CAN NOW BUILD A COMPLETE SAFE PIPELINE
+  content: '✓ Ordered all twelve real steps of a full preprocessing workflow correctly
+
+    ✓ Applied every leakage-prevention rule learned so far, together, in one pipeline
+
+    ✓ Rejected the "compute stats before splitting" trap under a much larger set of choices
+
+
+    Next: it''s someone else''s turn to be reviewed - and you''re the reviewer.
+
+
+    Continuing this investigation: **The Preprocessing Review**
+
+    '
+- type: text
+  title: You're the Reviewer Now
+  content: 'A fictional junior analyst has submitted `preprocessing_pipeline_v1` for review. Below are
+    the actual steps they took. For each one, identify what''s genuinely wrong, explain why it matters,
+    and propose what you''d do instead - this isn''t a spot-the-red-icon exercise, your reasoning is required
+    for every issue.
+
+    '
+- type: visualization
+  title: Review preprocessing_pipeline_v1
+  component: ml_pipeline_audit
+  require_completion: true
+  config:
+    instance_id: ml064_audit
+    issues:
+    - id: i1
+      excerpt: Missing values in the `income` column were filled in using the mean of the FULL dataset,
+        computed before the train/test split.
+      category_options:
+      - Test data influenced imputation (leakage)
+      - Identifier included without justification
+      - Inconsistent categorical values left uncleaned
+      correct_category: Test data influenced imputation (leakage)
+      why_it_matters: The imputed value was computed using test-set rows, so the 'training' data now indirectly
+        reflects test-set information.
+      safer_action: Compute the mean from the training split only, then use that same value to fill gaps
+        in both train and test.
+    - id: i2
+      excerpt: Standardization (z-scores) was fit using mean and standard deviation from the entire dataset,
+        before splitting.
+      category_options:
+      - Standardization fitted on the full dataset (leakage)
+      - Duplicate records not investigated
+      - Target leakage (target included in feature preprocessing)
+      correct_category: Standardization fitted on the full dataset (leakage)
+      why_it_matters: This is the exact ML-061 leak - the test set's distribution shaped a transformation
+        applied to training data.
+      safer_action: Split first, then fit standardization statistics on the training set only, and reuse
+        them (unchanged) for the test set.
+    - id: i3
+      excerpt: The `customer_id` column was left in the feature set with no comment on why.
+      category_options:
+      - Identifier included without justification
+      - Test set contamination (repeated use for model selection)
+      - Invalid missing-value encoding ('N/A' converted to 0)
+      correct_category: Identifier included without justification
+      why_it_matters: An identifier usually carries no predictive signal, and including one without checking
+        risks the model 'memorizing' by ID rather than learning genuine patterns.
+      safer_action: Investigate whether the ID encodes anything meaningful (like signup order); if not,
+        remove it and document that decision.
+    - id: i4
+      excerpt: Every 'N/A' string in the `years_employed` column was silently converted to the number
+        0 before training.
+      category_options:
+      - Invalid missing-value encoding ('N/A' converted to 0)
+      - Standardization fitted on the full dataset (leakage)
+      - Duplicate records not investigated
+      correct_category: Invalid missing-value encoding ('N/A' converted to 0)
+      why_it_matters: Zero is a real, meaningful value for years employed - silently substituting it for
+        'missing' invents false data rather than honestly representing a gap.
+      safer_action: Treat 'N/A' as a genuine missing value and choose an explicit missing-value strategy
+        (e.g. a flag column plus a principled fill value), not a silent zero.
+    - id: i5
+      excerpt: A quick row count showed several exact duplicate records, but the analyst moved on without
+        checking them.
+      category_options:
+      - Duplicate records not investigated
+      - Target leakage (target included in feature preprocessing)
+      - Identifier included without justification
+      correct_category: Duplicate records not investigated
+      why_it_matters: Unresolved duplicates can inflate a pattern's apparent frequency, and if any land
+        in both train and test, the model effectively gets to see its own test answer.
+      safer_action: Investigate each duplicate cluster - decide whether it's a genuine repeat entry that
+        should be deduplicated, or a coincidence worth keeping.
+    - id: i6
+      excerpt: The `region` column contains 'CA', 'California', and 'california' as three separate values,
+        all left as-is.
+      category_options:
+      - Inconsistent categorical values left uncleaned
+      - Test set contamination (repeated use for model selection)
+      - Invalid missing-value encoding ('N/A' converted to 0)
+      correct_category: Inconsistent categorical values left uncleaned
+      why_it_matters: The model will treat these as three unrelated categories, artificially splitting
+        what's really one group's signal three ways.
+      safer_action: Normalize casing and merge clearly-equivalent labels into one canonical form, flagging
+        any genuinely ambiguous ones for investigation.
+    - id: i7
+      excerpt: The target column, `will_default`, was included as an input feature during the encoding
+        step, then removed only right before training.
+      category_options:
+      - Target leakage (target included in feature preprocessing)
+      - Identifier included without justification
+      - Inconsistent categorical values left uncleaned
+      correct_category: Target leakage (target included in feature preprocessing)
+      why_it_matters: Even briefly including the target during a shared preprocessing step (like an encoding
+        that uses target statistics) can let target information leak into the transformed features.
+      safer_action: Separate features and target before any preprocessing step - the target should never
+        pass through a shared transformation step at all.
+    - id: i8
+      excerpt: The final model was chosen from 15 candidates, picking whichever one scored best on the
+        test set after checking every candidate's test score.
+      category_options:
+      - Test set contamination (repeated use for model selection)
+      - Standardization fitted on the full dataset (leakage)
+      - Duplicate records not investigated
+      correct_category: Test set contamination (repeated use for model selection)
+      why_it_matters: This is Team A's mistake from ML-060 at 15x scale - the reported test score no longer
+        reflects genuinely unseen performance.
+      safer_action: Use validation data to compare all 15 candidates, and check the test set exactly once,
+        on the single chosen model, at the very end.
+- type: text
+  title: A Note on This Review
+  content: 'Every category above needed real reasoning, not a memorized red flag - several excerpts sound
+    similar at a glance (two involve leakage, two involve uncleaned/invalid values) and the difference
+    matters for how you''d actually fix each one.
+
+    '
+- type: completion
+  title: YOU CAN NOW AUDIT SOMEONE ELSE'S PIPELINE
+  content: '✓ Diagnosed eight distinct preprocessing flaws by specific category, not just "something''s
+    wrong"
+
+    ✓ Justified why each flaw matters and proposed a concrete fix
+
+    ✓ Reached a defensible final review verdict grounded in the actual issues found
+
+
+    One last challenge: an unfamiliar dataset, no checklist, and the whole workflow is yours to build.
+
+
+    Continuing this investigation: **Ready for the Model?**
+
+    '

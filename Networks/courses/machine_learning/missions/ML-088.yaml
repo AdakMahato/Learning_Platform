@@ -1,0 +1,74 @@
+id: ML-088
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "What Is the Model Missing?"
+
+short_description: "Speed vs. fuel consumption. No matter how you tilt a straight line, the residuals form a curve."
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Connect a systematic residual pattern to a specific model inadequacy: a linear model on a nonlinear relationship."
+  - "Recognize that model form itself is a choice, not a fixed constraint."
+
+concepts:
+  - "Model form"
+
+stages:
+  - type: text
+    title: "A Genuinely Curved Relationship"
+    content: >
+      Vehicle speed vs. fuel consumption doesn't behave like distance vs. delivery time - fuel
+      use is high at low speeds (idling, inefficiency), drops to a sweet spot, then rises again
+      at high speeds (drag). Try to fit this with a straight line.
+
+  - type: visualization
+    title: "Try Your Best Straight Line"
+    component: ml_draggable_line
+    require_completion: true
+    config:
+      instance_id: ml088_line
+      x: [20, 30, 40, 50, 60, 70, 80, 90, 100, 110]
+      y: [9.8, 8.1, 7.0, 6.4, 6.2, 6.5, 7.2, 8.3, 9.9, 11.8]
+      x_label: "speed (km/h)"
+      y_label: "fuel consumption (L/100km)"
+      slope_range: [-0.15, 0.15]
+      intercept_range: [0, 15]
+      default_slope: 0.0
+      default_intercept: 7.0
+
+  - type: question
+    question: "No matter how you angled the line, what did the residual pattern look like — and what does that pattern suggest is happening?"
+    feedback: >
+      No straight line can avoid a systematic pattern here: the residuals form a curve (large in
+      one direction at the extremes, the opposite in the middle, or vice versa depending on the
+      angle chosen). This systematic curvature - not random scatter - is the signature of a
+      linear model applied to a genuinely nonlinear relationship.
+
+  - type: concept
+    title: "Model Form Matters"
+    content: >
+      A residual pattern like this doesn't mean you did the fitting wrong - it means the **model
+      form itself** (a straight line) is a poor match for this relationship, no matter how well
+      it's fit. Choosing the right kind of model - not just the right parameters - is itself part
+      of the job.
+
+  - type: completion
+    title: "YOU CAN NOW SPOT A MODEL-FORM PROBLEM"
+    content: >
+      ✓ Confirmed no straight line avoids a systematic residual pattern on curved data
+
+      ✓ Connected that pattern to model form, not just poor fitting
+
+
+      Next: what if a straight line still might work, just needs more inputs?
+
+
+      Next: **More Than One Feature**

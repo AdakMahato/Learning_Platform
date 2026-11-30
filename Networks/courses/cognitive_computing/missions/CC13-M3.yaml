@@ -1,0 +1,98 @@
+id: CC13-M3
+type: lab
+arc: Arc 13 — The Structure Beneath Language · Grammar, parsing, ambiguity, semantic representation, and interpretation
+experience_number: '13.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Derive the Sentence Step by Step
+short_description: A derivation is a replayable proof that a sentence belongs to the language. Replay derivations leftmost and rightmost, relate them to trees, and find where a non-sentence gets stuck.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- A first derivation, leftmost and rightmost forms, tree statistics, derivability verdicts, the production sequences of two readings, the step-count formula and a stepwise-built derivation.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC13-M3-S1
+  title: A First Derivation
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M3-S1
+    view: derive_s1
+    intro: Write the leftmost derivation of s1.
+- type: visualization
+  design_id: CC13-M3-S2
+  title: Leftmost for s2
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M3-S2
+    view: leftmost_s2
+    intro: Reproduce the 10 forms of s2.
+- type: visualization
+  design_id: CC13-M3-S3
+  title: Rightmost for s2
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M3-S3
+    view: rightmost_s2
+    intro: Derive the same sentence rightmost.
+- type: visualization
+  design_id: CC13-M3-S4
+  title: From Derivation to Tree
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M3-S4
+    view: tree_stats
+    intro: Relate derivation steps to tree measures.
+- type: visualization
+  design_id: CC13-M3-S5
+  title: Derivable or Not?
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M3-S5
+    view: derivable
+    intro: Classify five strings and give the stopping reason.
+- type: visualization
+  design_id: CC13-M3-S6
+  title: Two Trees, Two Production Sequences
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M3-S6
+    view: two_sequences
+    intro: Compare the productions of the two readings of s3.
+- type: visualization
+  design_id: CC13-M3-S7
+  title: Steps = Productions + Words
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M3-S7
+    view: step_formula
+    intro: Verify the step-count formula on three sentences.
+- type: visualization
+  design_id: CC13-M3-S8
+  title: Build a Derivation by Hand
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M3-S8
+    view: build_derivation
+    intro: Construct the leftmost derivation of s5 production by production.
+- type: completion
+  title: Derivations Replayed
+  content: '✓ Calculated: s2''s leftmost derivation has 10 forms and 9 steps (4 productions + 5 words); s3''s two trees differ at the third production (P5 versus P6).
+
+
+    ✓ Interpretation: a derivation order is a view of the tree, not a different tree.
+
+
+    ✓ Limitation: a derivation proves membership, not meaning.
+
+
+    *Next: make the parser do the work.*'

@@ -1,0 +1,127 @@
+id: CAX-13.5
+type: capstone
+arc: "Arc 13 — ATLAS: Build, Break, Diagnose & Optimize a Computer"
+experience_number: "13.5"
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "Two Cores, Cascading Failures"
+short_description: "A real race condition, a real broken lock, a real stale cache, and the explicit synchronization-vs-coherence distinction - then load imbalance and interconnect contention. Debugging is iterative: fixing one problem can reveal the next."
+difficulty: advanced
+estimated_time: 75
+prerequisites:
+  - CAX-13.4
+objectives:
+  - Construct and repair a real race condition (lost update -> synchronized correctness).
+  - Diagnose and repair a genuinely broken, non-atomic lock acquisition.
+  - Diagnose and repair a genuinely stale cache via real invalidation and refill.
+  - Explain two situations that force the synchronization-versus-coherence distinction explicitly.
+  - Diagnose load imbalance and interconnect contention as two more genuinely different multicore bottlenecks.
+  - Understand debugging as iterative - a repaired subsystem can expose another underlying problem.
+concepts:
+  - Race Condition
+  - Critical Section
+  - Lock
+  - Atomic Operation
+  - Cache Coherence
+  - Synchronization vs. Coherence
+  - Load Imbalance
+  - Interconnect
+stages:
+  - type: text
+    title: "Phase 6: Multicore Diagnosis"
+    content: >
+      ATLAS's second core is now active on a genuinely concurrent workload. Every mechanism from Arc 12 - races,
+      locks, coherence, load balance, interconnect contention - is about to reappear as real, diagnosable ATLAS
+      state.
+
+  - type: visualization
+    title: "Two Cores, One Shared Counter"
+    component: atlas_multicore_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_5_race
+      mode: race_case
+
+  - type: visualization
+    title: "Repair: Synchronize the Update"
+    component: atlas_multicore_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_5_syncrepair
+      mode: sync_repair_case
+
+  - type: visualization
+    title: "A Genuinely Broken Lock"
+    component: atlas_multicore_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_5_lockfault
+      mode: broken_lock_case
+
+  - type: visualization
+    title: "A Genuinely Stale Cache"
+    component: atlas_multicore_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_5_coherence
+      mode: coherence_case
+
+  - type: visualization
+    title: "Synchronization ≠ Coherence"
+    component: atlas_multicore_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_5_syncvscoherence
+      mode: sync_vs_coherence_case
+
+  - type: visualization
+    title: "Load Imbalance"
+    component: atlas_multicore_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_5_loadbalance
+      mode: load_balance_case
+
+  - type: visualization
+    title: "Interconnect Contention"
+    component: atlas_multicore_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_5_contention
+      mode: interconnect_contention_case
+
+  - type: text
+    title: "Phase 7: Repair & Validate"
+    content: >
+      Notice the shape of what you just did: fixing the race exposed the lock's own atomicity gap; fixing the lock
+      still left the cache stale; fixing coherence still left load and interconnect questions open. **Debugging is
+      iterative. A repaired subsystem can reveal another underlying problem** - this is a real engineering pattern,
+      not a scripted sequence.
+
+  - type: visualization
+    title: "ATLAS Repair Ledger — Multicore Entries"
+    component: atlas_repair_ledger
+    require_completion: true
+    config:
+      instance_id: atlas13_ledger
+      mode: log
+      min_entries: 1
+      title: "Record one of the multicore faults from this experience: symptom, evidence, hypothesis, diagnosis, repair, verification, measured effect."
+
+  - type: completion
+    title: "The Cascading Multicore Failure, Fully Repaired"
+    content: >
+      ✓ Constructed and synchronized a real race condition
+
+      ✓ Diagnosed and repaired a genuinely broken lock
+
+      ✓ Diagnosed and repaired a genuinely stale cache
+
+      ✓ Explained synchronization vs. coherence from two concrete situations
+
+      ✓ Diagnosed load imbalance and interconnect contention as distinct bottlenecks
+
+      ✓ Recognized debugging as iterative, not linear
+
+      Every fault ATLAS could hide is now either repaired or measured. Continuing this investigation:
+      **Optimize ATLAS**.

@@ -1,0 +1,98 @@
+id: CC10-M5
+type: investigation
+arc: Arc 10 — Remember, Reuse, Relate · Case-based reasoning, similarity, solution adaptation, revision, retention, and analogy
+experience_number: '10.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Adapt Rather Than Copy
+short_description: The retrieved fix worked at Station 4 at 6.0 mm/s. Station 7 reads 5.9. Work out what to keep, what to change and by how much, and when the adaptation itself is unsafe.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Feature deltas, a preserved/changed classification, the adapted interval with its rounding, a two-source comparison, a bounds check, a part-compatibility check, a complete adaptation trace and a rounding-boundary case.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC10-M5-S1
+  title: What Is Different Today?
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M5-S1
+    view: deltas
+    intro: Compute feature differences between target and source.
+- type: visualization
+  design_id: CC10-M5-S2
+  title: Keep, Change, Reject
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M5-S2
+    view: preserve_change
+    intro: Classify parts of the retrieved solution.
+- type: visualization
+  design_id: CC10-M5-S3
+  title: Apply the Adaptation Rule
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M5-S3
+    view: ad1
+    intro: Compute the adapted interval with AD1.
+- type: visualization
+  design_id: CC10-M5-S4
+  title: Two Sources, Two Answers
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M5-S4
+    view: two_sources
+    intro: Compare adapted results from C1 and C2.
+- type: visualization
+  design_id: CC10-M5-S5
+  title: Is the Adapted Value Safe?
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M5-S5
+    view: bounds
+    intro: Apply bounds and see a clamp.
+- type: visualization
+  design_id: CC10-M5-S6
+  title: Parts That Do Not Fit
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M5-S6
+    view: compat
+    intro: Check solution components against the query's conditions.
+- type: visualization
+  design_id: CC10-M5-S7
+  title: Write the Adaptation Trace
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M5-S7
+    view: trace
+    intro: Order the adaptation steps into a valid trace.
+- type: visualization
+  design_id: CC10-M5-S8
+  title: A Rounding Boundary
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M5-S8
+    view: half_up
+    intro: Adapt at a half-way value for the held-out incident.
+- type: completion
+  title: Fix Fitted
+  content: '✓ Calculated: C1''s 30-day interval adapts to 30×6.0/5.9 = 30.508 → 31 days; C2 gives 28; C8 for Q2 gives 12.5 → 13.
+
+
+    ✓ Interpretation: adaptation changes parameters, not the action, and must pass bounds and compatibility checks.
+
+
+    ✓ Limitation: AD1 is a teaching rule.
+
+
+    *Next: relate by structure.*'

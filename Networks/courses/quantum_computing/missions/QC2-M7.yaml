@@ -1,0 +1,60 @@
+id: QC2-M7
+type: investigation
+arc: Arc 2 — The Hilbert-Space Observatory
+experience_number: '2.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Trace and Matrix Bookkeeping
+short_description: 'Projectors, basis changes and registers all produce matrices. The trace is the bookkeeping number that
+  lets us check them: what it is, when it exists, what it is invariant under, and what it cannot prove.'
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Compute traces, respect shapes, use cyclicity correctly, see basis invariance, and explain why trace 1 alone proves nothing
+  about validity.
+stages:
+- type: visualization
+  design_id: M7-S1
+  title: 'S1: Sum of the diagonal'
+  component: qc_stage
+  config:
+    stage_id: QC2-M7-S1
+  require_completion: true
+- type: visualization
+  design_id: M7-S2
+  title: 'S2: The trace needs a square matrix'
+  component: qc_stage
+  config:
+    stage_id: QC2-M7-S2
+  require_completion: true
+- type: visualization
+  design_id: M7-S3
+  title: 'S3: The trace of a projector'
+  component: qc_stage
+  config:
+    stage_id: QC2-M7-S3
+  require_completion: true
+- type: visualization
+  design_id: M7-S4
+  title: 'S4: Trace properties - and what is not allowed'
+  component: qc_stage
+  config:
+    stage_id: QC2-M7-S4
+  require_completion: true
+- type: visualization
+  design_id: M7-S5
+  title: 'S5: Basis invariance of the trace'
+  component: qc_stage
+  config:
+    stage_id: QC2-M7-S5
+- type: visualization
+  design_id: M7-S6
+  title: 'S6: Bookkeeping gate - what trace 1 can and cannot prove'
+  component: qc_stage
+  config:
+    stage_id: QC2-M7-S6
+  require_completion: true
+- type: completion
+  title: QC2-M7 complete
+  content: You passed the 5 assessed gate(s) of this mission. Compute traces, respect shapes, use cyclicity correctly, see
+    basis invariance, and explain why trace 1 alone proves nothing about validity.

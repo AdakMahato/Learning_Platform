@@ -1,0 +1,223 @@
+id: MLX-7.2
+
+type: investigation
+
+arc: "Arc 7 — Discover the Relationships"
+
+experience_number: "7.2"
+
+experience_index_in_arc: 2
+
+experience_count_in_arc: 7
+
+title: "How Often Does It Happen?"
+
+short_description: "You can SEE that Bread and Milk keep showing up together. Now: is that a lot, or barely anything?"
+
+difficulty: intermediate
+
+estimated_time: 36
+
+prerequisites: []
+
+objectives:
+  - "Compute support for an itemset by hand, showing numerator, denominator, decimal, and percentage."
+  - "Explain minimum support as a threshold, and the trade-off between raising and lowering it."
+  - "Explain why a larger itemset's support can never exceed any of its subsets' support."
+
+concepts:
+  - "Support"
+  - "Minimum support"
+  - "Support monotonicity"
+
+stages:
+  - type: text
+    title: "30 Out of... What?"
+    content: >
+      Suppose {Bread, Milk} occurs in 30 transactions. Is that a lot?
+
+
+      It depends entirely on how many transactions there were in total. 30 out of 100 transactions feels
+      very different from 30 out of 10,000. A raw count on its own tells you almost nothing - you need a
+      **proportion**.
+
+  - type: concept
+    title: "Support"
+    content: >
+      **Support(X)** answers: "How common is this itemset, out of everything we observed?"
+
+
+      **Support(X) = (transactions containing X) / (total transactions)**
+    sections:
+      - title: "Worked"
+        content: "30 transactions containing X, out of 100 total: Support(X) = 30 / 100 = 0.30 = 30%. Interpretation: 'X shows up in 30% of all observed transactions.'"
+
+  - type: visualization
+    title: "Calculate It Yourself"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml072_support_worked
+      metric: support
+      mode: worked
+      inputs:
+        count_x: 6
+        total: 20
+
+  - type: visualization
+    title: "See the Highlighting"
+    component: ml_transaction_explorer
+    require_completion: true
+    config:
+      instance_id: ml072_highlight
+      mode: highlight
+      require_all: false
+      itemsets:
+        - [Bread, Milk]
+        - [Bread, Milk, Eggs]
+        - [Bread]
+        - [Coffee]
+      transactions:
+        - {id: T01, items: [Bread, Milk, Eggs]}
+        - {id: T02, items: [Bread, Milk, Eggs]}
+        - {id: T03, items: [Bread, Milk, Eggs]}
+        - {id: T04, items: [Bread, Milk]}
+        - {id: T05, items: [Bread, Milk]}
+        - {id: T06, items: [Bread, Milk]}
+        - {id: T07, items: [Bread, Eggs]}
+        - {id: T08, items: [Bread, Coffee]}
+        - {id: T09, items: [Milk, Coffee]}
+        - {id: T10, items: [Coffee, Chips]}
+        - {id: T11, items: [Chips, Soda]}
+        - {id: T12, items: [Soda]}
+        - {id: T13, items: [Butter, Bread]}
+        - {id: T14, items: [Butter, Milk]}
+        - {id: T15, items: [Cheese, Bread]}
+        - {id: T16, items: [Cheese]}
+        - {id: T17, items: [Eggs]}
+        - {id: T18, items: [Coffee]}
+        - {id: T19, items: [Chips]}
+        - {id: T20, items: [Soda, Chips]}
+
+  - type: question
+    question: "Confirm the tool's numbers by hand: {Bread, Milk} appears in how many of the 20 transactions, and what's its support as a fraction, decimal, and percentage?"
+    feedback: >
+      6 out of 20 (T01-T06 all contain both Bread and Milk; every other transaction is missing one or the
+      other). As a fraction: 6/20. As a decimal: 0.30. As a percentage: 30%. Same calculation, four different
+      ways of writing the same fact.
+
+  - type: concept
+    title: "Minimum Support"
+    content: >
+      A **minimum support threshold** (minsup) is a cutoff: only itemsets whose support meets or exceeds it
+      are kept for further analysis.
+    sections:
+      - title: "Example"
+        content: "With minsup = 20%: an itemset at 30% support → keep. At 25% → keep. At 18% → discard. At 7% → discard. Everything below the line gets dropped, no matter how interesting it might look."
+
+  - type: visualization
+    title: "Move the Threshold"
+    component: ml_apriori_simulator
+    require_completion: false
+    config:
+      instance_id: ml072_threshold
+      mode: threshold
+      default_minsup: 0.20
+      itemsets:
+        - {label: "Bread + Milk", support: 0.30}
+        - {label: "Bread + Eggs", support: 0.25}
+        - {label: "Milk + Coffee", support: 0.18}
+        - {label: "Chips + Soda", support: 0.07}
+        - {label: "Bread + Milk + Eggs", support: 0.15}
+
+  - type: question
+    question: "Slide the threshold from 0.05 up to 0.35. What happens to the number of surviving itemsets as you raise it? What's the tradeoff between a HIGH minsup and a LOW minsup?"
+    feedback: >
+      Raising the threshold shrinks the surviving list; lowering it grows it. A high minsup keeps only the
+      most common (safest, most statistically solid, but possibly boring/obvious) patterns. A low minsup lets
+      through rarer, potentially more interesting patterns - but also far more noise, and far more computation
+      to check them all.
+
+  - type: text
+    title: "Bigger Itemsets, Smaller (or Equal) Support"
+    content: >
+      Compare {Bread}, {Bread, Milk}, and {Bread, Milk, Eggs}. If a basket contains {Bread, Milk, Eggs}, it
+      MUST also contain {Bread, Milk} (just look at your 20-transaction data above: 8/20 = 40% for Bread
+      alone, but only 6/20 = 30% for Bread+Milk, and only 3/20 = 15% for Bread+Milk+Eggs).
+
+  - type: question
+    question: "Why can a larger itemset's support never be GREATER than one of its subsets' support? (Think about which transactions could possibly count toward each.)"
+    feedback: >
+      Every transaction that contains the larger itemset automatically contains every one of its subsets too
+      - but the reverse isn't true (a transaction can have Bread+Milk without Eggs). So the set of
+      transactions counting toward the bigger itemset is always a SUBSET of the transactions counting toward
+      the smaller one. A subset can never have more members than the full set it came from - so support can
+      only stay the same or shrink as you add items, never grow. This is the seed of an idea you'll meet
+      again very soon, with a name: the Apriori principle.
+
+  - type: text
+    title: "Independent Practice"
+    content: "Three more datasets. Calculate support for each - show your numerator, denominator, and final percentage."
+
+  - type: visualization
+    title: "Practice 1"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml072_practice1
+      metric: support
+      mode: independent
+      inputs:
+        count_x: 4
+        total: 10
+
+  - type: visualization
+    title: "Practice 2"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml072_practice2
+      metric: support
+      mode: independent
+      inputs:
+        count_x: 5
+        total: 25
+
+  - type: visualization
+    title: "Practice 3"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml072_practice3
+      metric: support
+      mode: independent
+      inputs:
+        count_x: 6
+        total: 8
+
+  - type: question
+    question: "MISCONCEPTION CHECK: if an itemset's support is only 5%, is the pattern automatically useless?"
+    feedback: >
+      Not necessarily. Usefulness depends on domain, actionability, rarity, and value - not on support alone.
+      A rare 5%-support combination could still be extremely valuable if each occurrence is high-value (e.g.
+      an expensive product bundle), or dangerous if ignored (a rare fraud pattern), or otherwise worth acting
+      on individually even though it's uncommon. Support tells you how OFTEN something happens - it says
+      nothing on its own about how much that occurrence matters.
+
+  - type: completion
+    title: "YOU CAN NOW MEASURE HOW COMMON A PATTERN IS"
+    content: >
+      ✓ Computed support by hand: numerator, denominator, decimal, percentage
+
+      ✓ Used a minimum support threshold to filter itemsets, and felt the low/high tradeoff
+
+      ✓ Explained why a bigger itemset's support can never exceed its subsets' support
+
+      ✓ Recognized that low support doesn't automatically mean "not useful"
+
+
+      Support tells us how COMMON a combination is. But it says nothing about DIRECTION - when X happens,
+      how often does Y happen too? That's a different question entirely.
+
+
+      Continuing this investigation: **From Groups to Rules**

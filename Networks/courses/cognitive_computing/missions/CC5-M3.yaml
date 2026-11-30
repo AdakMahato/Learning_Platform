@@ -1,0 +1,99 @@
+id: CC5-M3
+type: lab
+arc: Arc 5 — Follow the Error Trail · gradient descent and backpropagation
+experience_number: '5.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Chain of Responsibility
+short_description: Connect local derivatives along an explicit computation graph. You will apply the chain rule across at least three factors and explain derivative flow.
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- Apply the chain rule across at least three factors and explain derivative flow.
+- 'Work through real computations in: Local Responsibility; Multiply Along a Path; Activation Changes the Trail; Follow the Output Error.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC5-M3-S1
+  title: Draw the Computation
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: chain
+    view: graph
+    intro: Read x→z→a→ŷ→L. Select a node to reveal its forward value.
+- type: visualization
+  design_id: CC5-M3-S2
+  title: Local Responsibility
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: chain
+    view: local
+    intro: Separate local derivative from total derivative. Inspect one edge and its local sensitivity.
+- type: visualization
+  design_id: CC5-M3-S3
+  title: Multiply Along a Path
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: chain
+    view: path
+    intro: Apply the chain rule through two functions. Choose intermediate derivative factors.
+- type: visualization
+  design_id: CC5-M3-S4
+  title: Activation Changes the Trail
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: chain
+    view: activation
+    intro: Compare tanh and sigmoid derivatives in a tiny scalar example. Move pre-activation z and compare derivative values.
+- type: visualization
+  design_id: CC5-M3-S5
+  title: Follow the Output Error
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: chain
+    view: outdelta
+    intro: Propagate the loss derivative into a linear output. Step through dL/dŷ and dŷ/dz.
+- type: visualization
+  design_id: CC5-M3-S6
+  title: One Hidden Unit
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: chain
+    view: hidden
+    intro: Chain through one hidden tanh unit. Set x, weight, bias, target; expand each formula.
+- type: visualization
+  design_id: CC5-M3-S7
+  title: Two Paths Meet
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: chain
+    view: shared
+    intro: Understand summed gradient contributions when a value feeds multiple paths. Toggle one small shared-node graph.
+- type: visualization
+  design_id: CC5-M3-S8
+  title: Chain Rule Checkpoint
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: chain
+    view: checkpoint
+    intro: Summarize the gradient path without shortcut memorisation. Rebuild a three-link derivative trail.
+- type: completion
+  title: Chain Followed
+  content: '✓ Calculated: ∂L/∂W = 0.6529 × 0.8 × 0.5224 × 1.5 = 0.4093.
+
+
+    ✓ Interpretation: Local derivatives multiply along a path and add across paths; every saturated activation shrinks the whole product.
+
+
+    ✓ Limitation: This is one tiny network and one sample; real networks have many paths and the same rule.
+
+
+    *Next: use the gradient to take a controlled step.*'

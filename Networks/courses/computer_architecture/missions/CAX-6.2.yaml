@@ -1,0 +1,163 @@
+id: CAX-6.2
+type: investigation
+arc: Arc 6 — Keep the Pipeline Moving
+experience_number: '6.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 7
+title: Put Instructions on an Assembly Line
+short_description: The idle-capacity opportunity gets a real mechanism - a pipeline - built on the exact five-stage teaching model you already know, plus the pipeline registers that let one instruction's partial results survive while others move through later stages.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - CAX-6.1
+objectives:
+  - Explain a pipeline as a mechanism for overlapping multiple instructions across fixed stages, safely.
+  - State clearly that this course's five-stage IF/ID/EX/MEM/WB pipeline is a teaching model, not a universal design.
+  - Trace a multi-instruction schedule through fill, into steady state.
+  - Explain why pipeline registers are needed and name the four this pipeline uses.
+  - Explain that control signals must travel with an instruction through every stage that still needs them.
+concepts:
+  - Pipeline
+  - Pipeline Stage
+  - Pipeline Register
+  - Pipeline Fill
+  - Steady State
+  - Pipeline Drain
+stages:
+  - type: text
+    title: "A Mechanism for the Opportunity You Just Found"
+    content: >
+      The last investigation found idle hardware and a real opportunity to overlap instructions. This investigation
+      builds the actual mechanism: a **pipeline** - fixed stages that different instructions can occupy at the same
+      time, one stage apart from each other. This course's teaching pipeline uses exactly five stages: **IF, ID, EX,
+      MEM, WB** - the same instruction cycle you already know from Arc 4, now with several instructions moving through
+      it at once. This five-stage structure is OUR teaching model - real processors may use a different number of
+      stages, or draw the boundaries differently; nothing here claims this is the one true design.
+
+  - type: visualization
+    title: STEP through real instructions filling the pipeline
+    component: pipeline_lab
+    require_completion: true
+    config:
+      instance_id: cax6_2_basic
+      mode: basic_pipeline
+
+  - type: concept
+    title: "Pipeline, Stage - Named Precisely"
+    content: >
+      A **pipeline** is a fixed sequence of **stages**, each stage a real piece of hardware, through which multiple
+      instructions move simultaneously, each instruction one stage ahead of the instruction behind it. At cycle 1,
+      only IF is busy. At cycle 2, ID is busy with I1 while IF is ALREADY busy with I2. By cycle 5, all five stages
+      are simultaneously busy with five different instructions - the pipeline's best-case condition.
+    sections:
+      - title: What just happened, precisely
+        content: >
+          The STEP activity showed exactly this ramp-up: cycle 1 had one busy stage, cycle 2 had two, and so on, until
+          every stage was occupied at once. That ramp-up itself will get its own name shortly.
+
+  - type: choice
+    question: "In the STEP activity, at cycle 3, how many different instructions are actually inside the pipeline at once?"
+    options:
+      - "Exactly 1 - only one instruction can be in the pipeline at a time"
+      - "3 - I1 in EX, I2 in ID, I3 in IF, three real instructions simultaneously present"
+      - All of them, since the pipeline starts full
+    correct: 1
+    explanation: >
+      By cycle 3, three separate instructions are genuinely, simultaneously present in the machine, each at a
+      different stage - exactly the overlap the previous investigation predicted was physically possible.
+
+  - type: text
+    title: "A Real Question Worth Asking Now"
+    content: >
+      I1 computed a result during its EX stage. Several cycles later, I1 is in WB while I2 and I3 are still working
+      through earlier stages. How does I1's computed value survive, unchanged, while other instructions' data is
+      moving through the SAME physical wires between stages?
+
+  - type: concept
+    title: "Pipeline Registers, Named"
+    content: >
+      A **pipeline register** sits at each boundary between two stages, holding exactly what the next stage (and any
+      stage after it) still needs for THIS instruction, until that stage is ready to use it. This teaching pipeline
+      has four: **IF/ID, ID/EX, EX/MEM, MEM/WB** - one at every boundary between the five stages.
+    sections:
+      - title: What a pipeline register carries - and does NOT carry
+        content: >
+          Depending on the design, a pipeline register may carry data (an operand value, a computed result), a
+          destination register number, or the relevant control signals for that instruction - never the entire CPU
+          state. IF/ID does not need to know the ALU's result; EX/MEM does not need to know what's currently in the
+          register file.
+      - title: You've already built exactly this idea, twice
+        content: >
+          This is the same state-holding principle as Arc 2's clocked flip-flop and Arc 3's register - a real piece of
+          storage that holds a value steady between clock edges. A pipeline register is that same mechanism, placed
+          specifically between two pipeline stages.
+
+  - type: visualization
+    title: Inspect what each pipeline register actually holds, cycle by cycle
+    component: pipeline_lab
+    require_completion: true
+    config:
+      instance_id: cax6_2_registers
+      mode: pipeline_registers
+
+  - type: choice
+    question: "What does the ID/EX pipeline register carry for an ADD instruction?"
+    options:
+      - The entire current contents of the register file
+      - "The decoded instruction's operand values (or which registers to read), the relevant control signals (like ALUOp, RegWrite), and the destination register - nothing about other instructions"
+      - Nothing - EX reads directly from the original instruction word
+    correct: 1
+    explanation: >
+      ID/EX carries exactly what EX (and later stages) will need for THIS one instruction - operands, destination,
+      and control - never a snapshot of the whole machine or information about any other instruction.
+
+  - type: concept
+    title: "Control Signals Travel With the Instruction"
+    content: >
+      Arc 4 taught you control signals like RegWrite, MemRead, MemWrite, and ALUOp, decided once per instruction at
+      decode time. In a pipeline, those decisions have to stay correctly attached to THEIR OWN instruction as it moves
+      through later stages - MEM needs to know if THIS instruction wants MemRead, WB needs to know if THIS instruction
+      wants RegWrite, even though decode already finished cycles earlier for this instruction. The pipeline registers
+      are exactly what carries that information forward, stage by stage.
+
+  - type: visualization
+    title: Vary the instruction count and watch fill, steady state, and drain
+    component: pipeline_lab
+    require_completion: true
+    config:
+      instance_id: cax6_2_filldrain
+      mode: fill_drain
+
+  - type: choice
+    question: "Why do fill and drain together always cost exactly k−1 = 4 cycles, no matter how many instructions run?"
+    options:
+      - "It's a coincidence specific to five instructions"
+      - "It takes exactly k−1 cycles for the FIRST instruction to reach the last stage, and exactly k−1 more for the LAST instruction to finish draining out - both fixed by the pipeline's depth, not by how many instructions ran"
+      - Fill and drain scale with the number of instructions, just like steady state
+    correct: 1
+    explanation: >
+      Fill is bounded by how long it takes ONE instruction (the first) to reach the final stage; drain is bounded by
+      how long it takes ONE instruction (the last) to finish draining out. Both depend only on pipeline depth (k),
+      never on program length (n) - only the steady-state middle actually grows with more instructions.
+
+  - type: completion
+    title: "You Built the Assembly Line"
+    content: >
+      ✓ Named the pipeline and its five teaching stages, explicit that this is a teaching model, not a universal design
+
+
+      ✓ Traced a real multi-instruction schedule through fill into steady state
+
+
+      ✓ Named the four pipeline registers and explained what each one actually carries - and does not carry
+
+
+      ✓ Explained that control signals must travel with their own instruction through every later stage that needs them
+
+
+      ✓ Watched fill, steady state, and drain directly in a real timeline, and explained why fill/drain cost is fixed
+      by pipeline depth alone
+
+
+      Instructions can now genuinely overlap. The next investigation asks exactly what that overlap actually bought,
+      in real cycles. Continuing this investigation: **Measure What the Pipeline Actually Bought Us**.

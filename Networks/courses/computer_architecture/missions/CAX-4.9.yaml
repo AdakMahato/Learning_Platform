@@ -1,0 +1,229 @@
+id: CAX-4.9
+type: workshop
+arc: Arc 4 — Give Your Machine a Brain
+experience_number: '4.9'
+experience_index_in_arc: 5
+experience_count_in_arc: 6
+title: Assemble and Operate the Basic Computer
+short_description: Memory, PC, IR, decode, control, registers, ALU, write-back - assembled one real piece at a time into one living machine, operated through a complete instruction cycle, then run on a full five-instruction program from prediction to verified result.
+difficulty: advanced
+estimated_time: 110
+prerequisites:
+  - CAX-4.7
+objectives:
+  - Assemble the complete basic computer from pieces the learner already built or traced, one at a time.
+  - Operate the assembled machine through one full instruction cycle and observe only the genuinely active components highlighted.
+  - Describe the machine as one integrated system rather than a collection of separate boxes.
+  - Predict a small program's final result before running it.
+  - Step a real program through the assembled machine one instruction cycle at a time, inspecting every phase.
+  - Trace fetch, decode, control, and datapath completely for each instruction in the program, not just the final answer.
+concepts:
+  - Instruction Cycle
+  - Control Unit
+stages:
+  - type: text
+    title: "Part 1 — Every Piece Already Exists"
+    content: >
+      Look at what's already been built or traced across this course: registers and an ALU (Arc 3), a decoder and MUX
+      selection (Arc 2), memory, PC, and IR (this arc), and control signals with a real sequence (this arc). Nothing new
+      needs to be invented - what's missing is seeing all of it as ONE machine.
+
+  - type: visualization
+    title: Assemble the machine, one real piece at a time
+    component: living_computer
+    require_completion: true
+    config:
+      instance_id: cax4_9_build
+      mode: progressive_build
+
+  - type: concept
+    title: "The Complete Basic Computer, Named"
+    content: |-
+      MEMORY      holds instructions and data (Arc 3's memory model, this arc's instruction encoding)
+      PC          names the next instruction's address (Experience 4.6)
+      IR          holds the currently fetched instruction (Experience 4.6)
+      DECODE      reads IR's opcode and identifies the instruction (Arc 2's decoder, reused)
+      CONTROL     turns the decoded opcode into control signals (Experience 4.7)
+      REGISTERS   hold operand values and receive results (Arc 3)
+      ALU         performs the operation control selected (Arc 3)
+      RESULT/WRITE-BACK  returns the computed value to its destination (register or memory)
+    sections:
+      - title: This is a system, not eight separate boxes
+        content: >
+          The interesting behavior isn't any one of these in isolation - it's how a value starts in memory (as part of
+          an instruction), flows through decode and control, gets transformed by the ALU exactly as control specifies,
+          and lands back in a register or memory. Every piece exists to serve that one continuous flow.
+
+  - type: visualization
+    title: Operate the Living Computer through one full instruction cycle
+    component: living_computer
+    require_completion: true
+    config:
+      instance_id: cax4_9_live
+      mode: living_computer
+      instruction: "ADD R3, R1, R2"
+      register_values:
+        1: 7
+        2: 5
+
+  - type: choice
+    question: While the Living Computer highlights DECODE and CONTROL as active, is the ALU also doing work at that exact moment?
+    options:
+      - "Yes - everything happens simultaneously in a real computer"
+      - "No - decode/control generation and the ALU's actual computation are genuinely separate steps in this teaching computer's sequence, and only the currently-active step is highlighted"
+      - The ALU is always active, every cycle
+    correct: 1
+    explanation: >
+      The highlighting reflects real, computed state at each step - exactly like Experience 4.7's timing table, nothing
+      is active before its dependencies are satisfied. A control signal has to exist before the ALU can be told what to
+      do with it.
+
+  - type: text
+    title: A Misconception Worth Closing Directly
+    content: >
+      The control unit is not the datapath, and the datapath is not the control unit. The datapath (registers, ALU,
+      memory, buses) is where VALUES move and transform. The control unit is what DECIDES which of the datapath's
+      capabilities activate, and when. Confusing the two - thinking "the control unit computes the answer" or "the
+      datapath decides what to do" - misses the entire point of separating them.
+
+  - type: choice
+    question: Which statement correctly distinguishes the control unit from the datapath?
+    options:
+      - They're two names for the same hardware
+      - "The datapath performs computations and holds/moves values; the control unit decides WHICH datapath actions happen, and when"
+      - The control unit does all the arithmetic; the datapath just stores results
+    correct: 1
+    explanation: >
+      The ALU (part of the datapath) does the actual arithmetic. The control unit never computes a sum or difference
+      itself - it only decides, via signals, which datapath actions are permitted to happen this cycle.
+
+  - type: concept
+    title: "A Brief, Honest Bridge to Real Processors"
+    content: >
+      Real processors also fetch, decode, and execute encoded instructions, using control logic to activate datapath
+      behavior - the same conceptual shape you just assembled. But real modern processors are dramatically more
+      sophisticated: they can overlap stages, use multiple execution units at once, and employ control logic far beyond
+      what this teaching computer needs. This teaching computer is a simplified model of those concepts, not a small
+      version of any specific real chip.
+
+  - type: text
+    title: "Checkpoint — You Assembled One Complete, Living Machine"
+    content: >
+      ✓ Assembled the basic computer from eight named pieces, each one already built or traced earlier in this course
+
+
+      ✓ Operated a full instruction cycle and observed only the genuinely active components highlighted, tied to real
+      computed state
+
+
+      ✓ Distinguished the control unit from the datapath precisely, closing a major and common misconception
+
+
+      The machine is assembled and can execute one instruction. Part 2 runs it on a complete, five-instruction program.
+
+  - type: text
+    title: "Part 2 — A Complete Program"
+    content: |-
+      Here is a real, complete program for our teaching computer:
+
+          100  LOAD  R1, [20]
+          101  LOAD  R2, [21]
+          102  ADD   R3, R1, R2
+          103  STORE R3, [22]
+          104  HALT
+
+      Memory[20] = 7, Memory[21] = 5. Before touching anything: predict what Memory[22] will hold once this program
+      halts.
+
+  - type: visualization
+    title: Predict, then run the program one cycle at a time
+    component: program_tracer
+    require_completion: true
+    config:
+      instance_id: cax4_10_run
+      mode: run_program
+      program:
+        - "LOAD R1, [20]"
+        - "LOAD R2, [21]"
+        - "ADD R3, R1, R2"
+        - "STORE R3, [22]"
+        - "HALT"
+      data_memory:
+        20: 7
+        21: 5
+        22: 0
+      pc: 100
+      target_addr: 22
+      target_desc: "Memory[22]"
+
+  - type: concept
+    title: "The Full Trace, Instruction by Instruction"
+    content: |-
+      Cycle 1: LOAD R1,[20]   -> EA=20, Memory[20]=7  -> R1 <- 7
+      Cycle 2: LOAD R2,[21]   -> EA=21, Memory[21]=5  -> R2 <- 5
+      Cycle 3: ADD R3,R1,R2   -> ALU: 7 + 5 = 12       -> R3 <- 12
+      Cycle 4: STORE R3,[22]  -> EA=22                 -> Memory[22] <- 12
+      Cycle 5: HALT           -> machine stops advancing
+
+      No step in this chain is skipped or assumed - every value traces back to either the program's own data or a
+      previous cycle's own result.
+    sections:
+      - title: Follow one instruction all the way through
+        content: >
+          Take Cycle 3 alone: FETCH brought "ADD R3,R1,R2" into IR and advanced PC to 103. DECODE identified opcode=ADD,
+          Rd=R3, Rs1=R1, Rs2=R2. CONTROL generated ALUOp=ADD, ALUSrc=0, RegWrite=1. The DATAPATH's ALU computed
+          7+5=12. Write-back stored 12 into R3. Every one of those five phases is a real, inspectable step - not a
+          single opaque "ADD happened."
+
+  - type: choice
+    question: After Cycle 2 completes, but before Cycle 3 begins, what does R3 hold?
+    options:
+      - "12, since that's its final value"
+      - "0 - R3 hasn't been touched yet; only R1 and R2 have been loaded so far"
+      - Undefined - it could be anything
+    correct: 1
+    explanation: >
+      State only changes when an instruction that actually writes to it executes. R3 is untouched by both LOAD
+      instructions - it remains exactly what it started as until Cycle 3's ADD actually writes to it.
+
+  - type: choice
+    question: Where does the value 12, finally stored in Memory[22], actually originate from?
+    options:
+      - It was written directly into the STORE instruction
+      - "It's the ALU's computed result from Cycle 3 (7+5), carried in R3 until Cycle 4 stores it"
+      - It was already sitting in Memory[22] from the start
+    correct: 1
+    explanation: >
+      12 is a computed value, not a given one - it exists nowhere in the program's own instructions or initial memory
+      until the ADD in Cycle 3 actually produces it. STORE in Cycle 4 only moves an already-computed value to memory.
+
+  - type: text
+    title: A Misconception Worth Closing Directly
+    content: >
+      The CPU does not "automatically know" what LOAD, ADD, or STORE mean in some intuitive sense - every single meaning
+      you just traced came from the exact decode and control mechanisms built in Experiences 4.6-4.7. Nothing about
+      instruction meaning is magic; it's mechanism, all the way down, and you've now seen every piece of it operate on a
+      complete, real program.
+
+  - type: completion
+    title: You Assembled a Machine, and Ran a Complete Program on It
+    content: >
+      ✓ Assembled the basic computer from eight named pieces, each already built or traced earlier in this course, and
+      distinguished the control unit from the datapath precisely
+
+
+      ✓ Operated a full instruction cycle with only genuinely active components highlighted, tied to real computed
+      state
+
+
+      ✓ Predicted a program's final result, then verified it by actually running a 5-instruction program to completion,
+      one full cycle at a time
+
+
+      ✓ Traced fetch, decode, control, and datapath completely for at least one instruction, with no hidden jumps in
+      reasoning
+
+
+      Your machine successfully computed Memory[22] = 12 from Memory[20] = 7 and Memory[21] = 5, entirely on its own,
+      instruction by instruction. But this machine still has real limitations worth naming honestly. Continuing this
+      investigation: **Why the Simple Computer Isn't Enough**.

@@ -1,0 +1,118 @@
+id: CC15-M8
+type: capstone
+arc: Arc 15 — Sense the Wider World · Big data, Cognitive IoT, predictive analytics, and text / image / speech information extraction
+experience_number: '15.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Join the Evidence at the Edge
+short_description: 'At 13 seconds four things happened: the stream spiked, an operator wrote a note, lamp B lit and a 3 kHz tone sounded. Aster must decide, on a station computer
+  with a 40 ms budget per second of data, what to look at and what to conclude.'
+difficulty: advanced
+estimated_time: 28
+objectives:
+- The evidence ledger with provenance, time alignment, fused probabilities with and without double counting, the decision at threshold 0.6, module-removal effects, the budget
+  search and Pareto front and the committed incident view.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC15-M8-S1
+  title: The Evidence Ledger
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M8-S1
+    view: ledger_open
+    intro: Assemble the four items with provenance.
+- type: visualization
+  design_id: CC15-M8-S2
+  title: Put Them on One Clock
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M8-S2
+    view: clock
+    intro: Align the items with the anomaly window.
+- type: visualization
+  design_id: CC15-M8-S3
+  title: Fuse Without Double Counting
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M8-S3
+    view: fuse_all
+    intro: Compute both probabilities.
+- type: visualization
+  design_id: CC15-M8-S4
+  title: Decide at a Threshold
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M8-S4
+    view: decide
+    intro: Apply the 0.6 rule.
+- type: visualization
+  design_id: CC15-M8-S5
+  title: What If a Module Is Missing?
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M8-S5
+    view: missing_module
+    intro: Compute p without each module.
+- type: visualization
+  design_id: CC15-M8-S6
+  title: What Can the Edge Afford?
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M8-S6
+    view: budget_search
+    intro: Find the best subset under three budgets.
+- type: visualization
+  design_id: CC15-M8-S7
+  title: The Pareto Front
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M8-S7
+    view: pareto
+    intro: Find the non-dominated subsets.
+- type: visualization
+  design_id: CC15-M8-S8
+  title: Commit the Incident View
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M8-S8
+    view: commit
+    intro: Assemble and commit; refuse when evidence is missing.
+- type: visualization
+  design_id: CC15-M8-B1
+  title: Measure Before You Claim
+  component: ccbench_edge_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC15-M8-B1
+    view: latency
+    intro: Run a real latency benchmark of one small network on a machine you choose and reason about latency, size and fidelity.
+- type: visualization
+  design_id: CC15-M8-B2
+  title: Commit the Lab Bench
+  component: ccbench_commit_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC15-M8-B2
+    view: commit
+    intro: Bring the laboratory evidence together and commit the lab bench record from your own results.
+- type: completion
+  title: Incident Assembled
+  content: '✓ Calculated: counting each independent origin once gives p = 0.5581 (odds 1.2632); counting the dependent note too gives 0.7595; at threshold 0.6 the first monitors
+    and the second alerts; with a 40 ms budget the best subset is stream + image (35 ms, estimated), with 70 ms stream + image + audio (60 ms); the Pareto front has 8 points.
+
+
+    ✓ Interpretation: provenance changes decisions, and budgets change what evidence can be used.
+
+
+    ✓ Limitation: declared LRs and estimated costs. Arc 15 complete.'

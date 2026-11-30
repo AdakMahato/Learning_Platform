@@ -1,0 +1,107 @@
+id: ML-056
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Normalization or Standardization?"
+
+short_description: "Same goal - comparable scales - two very different transformations. When does each one actually fit?"
+
+difficulty: beginner
+
+estimated_time: 24
+
+prerequisites: []
+
+objectives:
+  - "Distinguish normalization from standardization by what each one actually controls."
+  - "Choose between them (or neither) based on the problem, not a fixed rule."
+
+concepts:
+  - "Normalization"
+  - "Standardization"
+
+stages:
+  - type: question
+    question: "Quick recall: what did normalization do to a feature's values?"
+    feedback: "Normalization (min-max) typically maps values into a fixed range, most commonly [0, 1], based on the feature's own minimum and maximum."
+
+  - type: question
+    question: "Quick recall: what does standardization do to a feature's values?"
+    feedback: "Standardization centers values around the mean (subtracting μ) and rescales by the standard deviation (dividing by σ) - the result is expressed in standard-deviation units, with no fixed range."
+
+  - type: visualization
+    title: "Same Data, Three Views"
+    component: ml_scale_compare
+    require_completion: true
+    config:
+      instance_id: ml056_compare
+      section: compare
+      columns: ["session_minutes", "purchases"]
+      rows:
+        - [12, 1]
+        - [45, 3]
+        - [30, 2]
+        - [500, 40]
+        - [20, 1]
+
+  - type: text
+    title: "What the Extreme Value Reveals"
+    content: >
+      Notice `session_minutes = 500` in that dataset - a huge outlier compared to the rest. Toggle back and
+      forth: normalization squeezes every other value into a tiny sliver near 0 because it has to stretch the
+      scale to fit that one extreme point. Standardization also reacts to it (through μ and σ), but doesn't
+      forcibly compress everything into a fixed box.
+
+
+      Neither transformation removes or fixes that outlier - it's still the same real observation underneath.
+      Both transformations just change how it's *represented*, which is an important distinction: scaling is
+      not a substitute for actually investigating suspicious values (Arc 3's earlier lesson).
+
+  - type: visualization
+    title: "Which Transformation Fits?"
+    component: ml_scale_compare
+    require_completion: true
+    config:
+      instance_id: ml056_scenarios
+      section: scenarios
+      scenarios:
+        - id: fixed_range
+          text: "**Case A:** \"I need every feature's values to fall inside a fixed [0, 1] interval for this algorithm to behave correctly.\""
+          answer: normalization
+        - id: relative_to_mean
+          text: "**Case B:** \"I want each observation expressed relative to the dataset's mean, not squeezed into a fixed box.\""
+          answer: standardization
+        - id: scale_sensitive
+          text: "**Case C:** \"My feature ranges are wildly different (one column is 0-1, another is 0-500,000) and my method is sensitive to scale.\""
+          answer: standardization
+        - id: already_clean
+          text: "**Case D:** \"My features are already on comparable, small scales, and my method doesn't care about scale at all.\""
+          answer: neither
+
+  - type: choice
+    question: "Which statement about normalization and standardization is actually TRUE?"
+    options:
+      - "They're two names for the same transformation"
+      - "Either one automatically makes the data follow a normal (bell-curve) distribution"
+      - "Scaling never removes an outlier - it just changes how that same observation is represented"
+      - "Scaling can fix bad or invalid data on its own"
+    correct: 2
+    feedback_correct: "Right. Normalization and standardization are genuinely different transformations, neither one makes data 'normal' by shape, and neither one fixes bad data - all four surrounding claims are common misconceptions."
+    feedback_incorrect: "The true statement is: scaling never removes an outlier - it only changes representation. Normalization ≠ standardization, neither produces a normal distribution automatically, and neither one fixes genuinely bad/invalid data - that still requires the cleaning steps from earlier in Arc 3."
+
+  - type: completion
+    title: "YOU CAN NOW CHOOSE BETWEEN NORMALIZATION AND STANDARDIZATION"
+    content: >
+      ✓ Distinguished what each transformation actually controls
+
+      ✓ Chose the right fit for four different situations, including "neither"
+
+      ✓ Corrected four common scaling misconceptions
+
+
+      Next: scaling was about the values in your columns. Now: do you even need every column?
+
+
+      Next: **What Should We Remove?**

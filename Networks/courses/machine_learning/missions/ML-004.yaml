@@ -1,0 +1,91 @@
+id: ML-004
+
+type: puzzle
+
+section: "Arc 0 — Welcome to the ML World"
+
+title: "Three Ways a Machine Can Learn"
+
+short_description: "Six real situations. For each: does the machine learn from labeled answers, from structure alone, or from trial and reward?"
+
+difficulty: beginner
+
+estimated_time: 12
+
+prerequisites: []
+
+objectives:
+  - "Distinguish supervised, unsupervised, and reinforcement learning using real situations, not definitions."
+  - "Recognize the presence or absence of a target label as the key signal for supervised vs. unsupervised."
+
+concepts:
+  - "Supervised Learning"
+  - "Unsupervised Learning"
+  - "Reinforcement Learning"
+
+stages:
+  - type: concept
+    title: "Three Broad Ways to Learn"
+    content: >
+      You've already seen two of these three without the label attached. Here's the full set.
+    sections:
+      - title: "Supervised learning"
+        content: "Every training example already has the correct answer attached (Case 1 and 2's Price / Spam label). The machine learns from labeled examples."
+      - title: "Unsupervised learning"
+        content: "No correct answer is given for any example (Case 3's customer grouping). The machine looks for structure on its own."
+      - title: "Reinforcement learning"
+        content: "No example is labeled correct or incorrect in advance. Instead, an agent takes actions and gets feedback - a reward or penalty - and learns from that feedback over time."
+
+  - type: text
+    title: "Six Real Situations"
+    content: >
+      For each one below: which of the three applies? Think about whether there's a labeled
+      answer, no labeled answer at all, or feedback from actions.
+
+  - type: choice
+    question: "House price prediction — every past sale has a known price attached."
+    options: ["Supervised Learning", "Unsupervised Learning", "Reinforcement Learning"]
+    correct: 0
+    explanation: "Every training example has a known price - a target label - so this is supervised."
+
+  - type: choice
+    question: "Grouping customers with no predefined categories."
+    options: ["Supervised Learning", "Unsupervised Learning", "Reinforcement Learning"]
+    correct: 1
+    explanation: "There is no target label here. The system is trying to discover structure."
+
+  - type: choice
+    question: "Spam classification — every past email is already marked Spam or Not Spam."
+    options: ["Supervised Learning", "Unsupervised Learning", "Reinforcement Learning"]
+    correct: 0
+    explanation: "Every past email already has its correct label, exactly like the house-price case."
+
+  - type: choice
+    question: "Segmenting stores into types, with no predefined store categories to learn from."
+    options: ["Supervised Learning", "Unsupervised Learning", "Reinforcement Learning"]
+    correct: 1
+    explanation: "Again, no target label exists in advance - the system discovers the segments itself."
+
+  - type: choice
+    question: "A robot learning to navigate a warehouse, receiving rewards for good moves and penalties for bad ones."
+    options: ["Supervised Learning", "Unsupervised Learning", "Reinforcement Learning"]
+    correct: 2
+    explanation: "The learner receives feedback based on its actions, not a labeled correct answer. That is what makes this reinforcement learning."
+
+  - type: choice
+    question: "An agent learning to play a game well through repeated attempts and score feedback."
+    options: ["Supervised Learning", "Unsupervised Learning", "Reinforcement Learning"]
+    correct: 2
+    explanation: "Score feedback after each action, not a labeled 'correct move' - reinforcement learning again."
+
+  - type: completion
+    title: "You Can Tell the Three Apart"
+    content: >
+      ✓ Supervised learning: learns from labeled examples
+
+      ✓ Unsupervised learning: finds structure with no labels
+
+      ✓ Reinforcement learning: learns from action + reward feedback
+
+
+      Next up: **The Reward Loop** - where you'll actually drive an agent through one.

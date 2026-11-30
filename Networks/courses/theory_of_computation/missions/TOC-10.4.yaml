@@ -1,0 +1,125 @@
+id: TOC-10.4
+type: workshop
+arc: Arc 10 — Build the Rules
+experience_number: '10.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: One String, One Structure
+short_description: Every completed derivation has a shape. Parse Tree Studio makes that shape visible - and shows that different derivation orders can build the identical shape.
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - TOC-10.3
+objectives:
+  - Build and inspect a real parse tree from a real derivation.
+  - Compute a tree's yield and connect it to the derived string.
+  - Distinguish a derivation (a sequence of steps) from a parse tree (a structure).
+  - Directly verify that the SAME production choices, applied in a DIFFERENT order, build the SAME tree.
+concepts:
+  - Parse Tree
+  - Yield
+  - Derivation vs Tree
+stages:
+  - type: visualization
+    title: "From Derivation to Tree"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: from_derivation_to_tree
+      instance_id: toc104_fromderiv
+
+  - type: visualization
+    title: "Tree Anatomy"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: tree_anatomy
+      instance_id: toc104_anatomy
+
+  - type: visualization
+    title: "The Yield"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: yield_definition
+      instance_id: toc104_yielddef
+
+  - type: visualization
+    title: "Terminal, Leaf, Production"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: identify_leaf_and_production
+      instance_id: toc104_identifyleaf
+
+  - type: visualization
+    title: "Build Your Own Tree"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: build_your_own_tree
+      instance_id: toc104_buildtree
+
+  - type: visualization
+    title: "Same Choices, Different Order"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: same_choices_different_order
+      instance_id: toc104_sameorder
+
+  - type: visualization
+    title: "Tree vs Derivation"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: tree_vs_derivation_distinction
+      instance_id: toc104_treevsderiv
+
+  - type: visualization
+    title: "The Explicit ε Leaf"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: epsilon_leaf
+      instance_id: toc104_epsleaf
+
+  - type: visualization
+    title: "Genuine Branching"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: multi_nonterminal_branch
+      instance_id: toc104_multibranch
+
+  - type: visualization
+    title: "Reading Productions Back Out"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: read_productions_from_tree
+      instance_id: toc104_readprods
+
+  - type: visualization
+    title: "Independent Yield Check"
+    component: parse_tree_studio
+    require_completion: true
+    config:
+      mode: yield_independent_check
+      instance_id: toc104_yieldcheck
+
+  - type: completion
+    title: "One String, One Structure — Complete"
+    content: >
+      ✓ Built and inspected a real parse tree
+
+
+      ✓ Computed a tree's yield
+
+
+      ✓ Distinguished a derivation (sequence) from a tree (structure)
+
+
+      ✓ Verified that different derivation orders can build the identical tree
+
+      Next, we make this concrete with a specific pair of conventions: leftmost and rightmost derivation.

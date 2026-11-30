@@ -1,0 +1,120 @@
+id: CC6-M7
+type: investigation
+arc: Arc 6 — Don't Drop the Thread · BPTT and gated sequence memory
+experience_number: '6.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Where Memory Breaks
+short_description: Inspect reset bugs, saturation, distractors and gradient handling. Diagnose one failure and design a one-variable repair experiment.
+difficulty: advanced
+estimated_time: 22
+objectives:
+- Diagnose one failure and design a one-variable repair experiment.
+- 'Work through real computations in: Saturation Trap; Distractor Flood; Long Delay Failure; Clip or Truncate?.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC6-M7-S1
+  title: Reset Boundary
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: breaks
+    view: reset
+    intro: Inspect correct and incorrect hidden-state reset between examples. Switch reset policy at the boundary.
+- type: visualization
+  design_id: CC6-M7-S2
+  title: Saturation Trap
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: breaks
+    view: saturation
+    intro: Inspect a hidden-state trace near tanh saturation. Change a bounded pre-activation.
+- type: visualization
+  design_id: CC6-M7-S3
+  title: Distractor Flood
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: breaks
+    view: flood
+    intro: Add distractors at selected positions while preserving the cue and target. Toggle one distractor at a time.
+- type: visualization
+  design_id: CC6-M7-S4
+  title: Long Delay Failure
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: breaks
+    view: boundary
+    intro: Find the delay where the fixed model fails under the scenario contract. Sweep only the delay value.
+- type: visualization
+  design_id: CC6-M7-S5
+  title: Clip or Truncate?
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: breaks
+    view: clip_trunc
+    intro: Distinguish rescaling a large gradient from omitting distant contributions. Compare two diagnostic settings.
+- type: visualization
+  design_id: CC6-M7-S6
+  title: One-Variable Repair
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: breaks
+    view: repair
+    intro: Change one parameter or reset rule and rerun the same case. Record baseline and modified setting.
+- type: visualization
+  design_id: CC6-M7-S7
+  title: Failure Postmortem
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: breaks
+    view: postmortem
+    intro: Summarize symptom, cause, evidence and remaining uncertainty. Complete a four-part diagnostic.
+- type: visualization
+  design_id: CC6-M7-S8
+  title: Draw the Boundary
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: breaks
+    view: range
+    intro: State when the chosen model/data setup stops supporting its claim. Choose a delay range and caveat.
+- type: visualization
+  design_id: CC6-M7-B1
+  title: Hold a Memory Through Time
+  component: ccbench_nengo_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC6-M7-B1
+    view: spatime
+    intro: Train a semantic-pointer memory with a delay and a distractor in NengoDL and read a time-indexed trace of what it holds.
+- type: visualization
+  design_id: CC6-M7-B2
+  title: Give the Optimiser Enough Data
+  component: ccbench_nengo_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC6-M7-B2
+    view: spatune
+    intro: Diagnose why training did not help on new sequences and test the explanation with two candidates that differ only in the amount of training data.
+- type: completion
+  title: Failures Found
+  content: '✓ Calculated: Changing only the hidden size from 1 to 2 moves delay-8 validation recall from 0.625 to 0.875; setting the state to carry across sequences drops delay-4
+    recall from 1.0 to 0.5.
+
+
+    ✓ Interpretation: Each failure has a mechanism and a one-variable test: saturation, a distractor flood, a long delay, a boundary bug.
+
+
+    ✓ Limitation: A boundary found here is the boundary of this cell, data and seed - not a universal limit.
+
+
+    *Next: the missing beacon case.*'

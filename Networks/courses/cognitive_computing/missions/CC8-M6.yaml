@@ -1,0 +1,100 @@
+id: CC8-M6
+type: investigation
+arc: Arc 8 — The Time-Window Machine · state-space window memory and Legendre read-out
+experience_number: '8.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Fast Versus Fine
+short_description: Study dimension, window length and integration-step trade-offs. Choose settings for a stated task using measured evidence.
+difficulty: advanced
+estimated_time: 22
+objectives:
+- Choose settings for a stated task using measured evidence.
+- 'Work through real computations in: Lengthen the Window; Coarse Versus Fine Steps; Memory versus Detail; Latency and Compute.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC8-M6-S1
+  title: Raise the Dimension
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: tradeoff
+    view: dimension
+    intro: Compare d=1…6 on the same signal. Adjust d.
+- type: visualization
+  design_id: CC8-M6-S2
+  title: Lengthen the Window
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: tradeoff
+    view: window
+    intro: Compare θ settings. Adjust θ.
+- type: visualization
+  design_id: CC8-M6-S3
+  title: Coarse Versus Fine Steps
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: tradeoff
+    view: step
+    intro: Compare Δt values at matched physical times. Choose supported ratio.
+- type: visualization
+  design_id: CC8-M6-S4
+  title: Memory versus Detail
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: tradeoff
+    view: detail
+    intro: Inspect reconstructed pulse and high-frequency segment. Change d with fixed θ.
+- type: visualization
+  design_id: CC8-M6-S5
+  title: Latency and Compute
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: tradeoff
+    view: cost
+    intro: Count updates and state multiply cost in bounded model. Choose d and sequence length.
+- type: visualization
+  design_id: CC8-M6-S6
+  title: Best Configuration Is Task-Dependent
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: tradeoff
+    view: task
+    intro: Compare a slow trend and sharp pulse. Choose objective per signal.
+- type: visualization
+  design_id: CC8-M6-S7
+  title: Tune Without Peeking
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: tradeoff
+    view: split
+    intro: Keep evaluation signals separate from configuration choice. Inspect allowed tuning/evaluation IDs.
+- type: visualization
+  design_id: CC8-M6-S8
+  title: Write the Trade-Off
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: tradeoff
+    view: writeup
+    intro: Summarize resolution, horizon, and cost. Build a three-part claim.
+- type: completion
+  title: Trade-offs Weighed
+  content: '✓ Calculated: On the tuning signal the MAE falls from 0.378 at d = 2 to 0.045 at d = 6 (the best d in this run is 5); a finer step lowers it from 0.171 to 0.105.
+
+
+    ✓ Interpretation: Resolution, horizon and cost trade against each other, the best setting depends on the signal and objective, and configurations are chosen on tuning signals
+    only.
+
+
+    ✓ Limitation: These numbers describe one signal family and one set of step sizes.
+
+
+    *Next: where the memory breaks.*'

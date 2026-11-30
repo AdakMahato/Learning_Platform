@@ -1,0 +1,99 @@
+id: CAX-10.2
+type: investigation
+arc: Arc 10 — The Address Isn't What You Think
+experience_number: '10.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Split the Address
+short_description: Arc 7 split addresses into tag|index|offset for caches. This time the split answers a different question - which page, and where inside it - and reveals the one invariant every translation must respect.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - CAX-10.1
+objectives:
+  - Derive the number of offset bits a page size requires, before being told the formula.
+  - Split a real virtual address into VPN and offset, and translate it into a physical address.
+  - Explain WHY the offset is preserved by translation while the VPN changes.
+  - Refute the misconceptions that translation touches the offset, or that a page's physical location is fixed.
+concepts:
+  - Page
+  - Page Frame
+  - Page Size
+  - Page Offset
+  - Virtual Page Number
+  - Physical Frame Number
+  - Page-Size Tradeoff
+stages:
+  - type: text
+    title: "A Different Split, for a Different Question"
+    content: >
+      You've already split addresses for caches - tag, index, offset - to answer "is this data nearby?" This split
+      answers a completely different question: which virtual PAGE does this address belong to, and where inside that
+      page? Same tool (splitting bits), different job.
+
+  - type: concept
+    title: "Page and Page Frame"
+    content: >
+      A **page** is a fixed-size block of virtual address space. A **page frame** is a fixed-size block of physical
+      memory that can hold exactly one page. By definition: page size = page-frame size.
+
+  - type: visualization
+    title: "How Many Bits Does the Offset Need?"
+    component: address_translation_lab
+    require_completion: true
+    config:
+      instance_id: cax10_2_offsetbits
+      mode: derive_offset_bits
+      page_size_bytes: 64
+
+  - type: visualization
+    title: "Split a Real Address, Then Translate It"
+    component: address_translation_lab
+    require_completion: true
+    config:
+      instance_id: cax10_2_split
+      mode: split_and_translate
+      virtual_address_bits: 12
+      page_size_bytes: 64
+      virtual_address: 2919
+      pfn: 11
+
+  - type: visualization
+    title: "Transfer: A Fresh Address, Fresh Page Size"
+    component: address_translation_lab
+    require_completion: true
+    config:
+      instance_id: cax10_2_transfer
+      mode: transfer_problem
+      virtual_address_bits: 14
+      page_size_bytes: 256
+      virtual_address: 11622
+      pfn: 45
+
+  - type: concept
+    title: "Page Size Is a Real Tradeoff"
+    content: >
+      Page size isn't arbitrary bit arithmetic - it's a genuine engineering tradeoff you'll see again once page tables
+      and page faults are on the table.
+    sections:
+      - title: "Smaller pages"
+        content: "Finer-grained allocation and less wasted space inside a partially-used page - but more pages, so more page-table entries and more translation-management overhead."
+      - title: "Larger pages"
+        content: "Fewer pages and fewer PTEs, and a larger transfer unit - but more potential internal waste per page, and a larger amount of data tied up in any single page fault."
+
+  - type: completion
+    title: "One Invariant You'll Rely On for the Rest of This Arc"
+    content: >
+      ✓ Derived offset bits from a page size before being told the formula
+
+
+      ✓ Split a real virtual address and translated it into a physical address
+
+
+      ✓ Explained WHY the offset survives translation unchanged
+
+
+      ✓ Compared the smaller-page/larger-page tradeoff
+
+
+      Continuing this investigation: **Build the Translation Table**.

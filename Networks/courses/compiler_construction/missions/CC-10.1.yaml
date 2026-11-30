@@ -1,0 +1,114 @@
+id: CC-10.1
+type: investigation
+arc: Arc 10 — Where Programs Live
+experience_number: '10.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "The Missing Home"
+short_description: "Discover why the IR's symbols and temporaries need runtime homes, and what a home, a storage object, a location and a value each are."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Separate name, symbol, storage object, location and value."
+  - "Resolve READ and WRITE operands to locations."
+  - "Build a small symbol-and-temporary storage map."
+concepts:
+  - Runtime Storage
+  - Storage Object
+  - Location
+  - Value
+stages:
+  - type: visualization
+    title: "Find the Missing Runtime Piece"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: find_missing_piece
+
+  - type: visualization
+    title: "Four Different Things"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: four_things
+
+  - type: visualization
+    title: "Why a Variable Needs a Persistent Home"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: why_persistent
+
+  - type: visualization
+    title: "Meet a Runtime Location"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: meet_location
+
+  - type: visualization
+    title: "Give Each Symbol a Home"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: map_symbols
+
+  - type: visualization
+    title: "Give Each Temporary a Cell"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: map_temps
+
+  - type: visualization
+    title: "Resolve a READ"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: resolve_read
+
+  - type: visualization
+    title: "Resolve a WRITE"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: resolve_write
+
+  - type: visualization
+    title: "Labels Are Not Storage"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: labels_not_storage
+
+  - type: visualization
+    title: "Build a Tiny Storage Map"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: tiny_map
+
+  - type: visualization
+    title: "Diagnose a Broken Mapping"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: diagnose_mapping
+
+  - type: visualization
+    title: "State the Core Storage Principle"
+    component: cc_arc10_m1_home
+    require_completion: true
+    config:
+      mode: core_principle
+
+  - type: completion
+    title: "The Missing Home: Complete"
+    content: >
+      ✓ Separate name, symbol, storage object, location and value.
+
+      ✓ Resolve READ and WRITE operands to locations.
+
+      ✓ Build a small symbol-and-temporary storage map.
+
+      Next: the following mission builds on this.

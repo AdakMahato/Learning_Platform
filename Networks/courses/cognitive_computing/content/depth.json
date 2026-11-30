@@ -1,0 +1,1460 @@
+{
+ "arc": "depth",
+ "title": "Depth stages",
+ "subtitle": "assessed stages added to existing missions of Arcs 9-11, 14, 15 and 16 to deepen thin syllabus topics",
+ "artifact_key": "cc_depth_labbook",
+ "checks": [
+  {
+   "name": "Bayesian-network semantics (d-separation)",
+   "gates": [
+    "bayes_dsep"
+   ]
+  },
+  {
+   "name": "Analogical reasoning (structure mapping)",
+   "gates": [
+    "analogy_map"
+   ]
+  },
+  {
+   "name": "Metareasoning (value of computation)",
+   "gates": [
+    "meta_voc"
+   ]
+  },
+  {
+   "name": "Controlled language generation and a language-agent workflow",
+   "gates": [
+    "nlg_control",
+    "agent_flow"
+   ]
+  },
+  {
+   "name": "Interactive fiction (stateful story)",
+   "gates": [
+    "fiction_state"
+   ]
+  },
+  {
+   "name": "Big-data analytics at scale (batch and chunked)",
+   "gates": [
+    "bigdata_chunk"
+   ]
+  },
+  {
+   "name": "Image-information extraction frameworks",
+   "gates": [
+    "image_frame"
+   ]
+  },
+  {
+   "name": "Estimation in a Deep-QA service (local model)",
+   "gates": [
+    "qa_estimate"
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "design_id": "CC9-M6-D1",
+   "title": "Does Knowing This Block That?",
+   "host": "CC9-M6",
+   "view": "dsep",
+   "component": "ccdepth_lab",
+   "kind": "gated",
+   "gate": "bayes_dsep",
+   "outcome": "Decide, from the arrows alone, whether learning one variable can change belief about another once some third variables are known - and then confirm every decision by exact enumeration of the network's probabilities.",
+   "controls": [
+    {
+     "name": "First variable",
+     "kind": "select",
+     "range": "O, F, M, A, T, R",
+     "default": "T",
+     "drives": "the pair whose dependence is examined, the paths between them and the exact conditional probabilities"
+    },
+    {
+     "name": "Second variable",
+     "kind": "select",
+     "range": "O, F, M, A, T, R",
+     "default": "A",
+     "drives": "the other member of the pair"
+    },
+    {
+     "name": "Known (conditioned-on) variables",
+     "kind": "multiselect",
+     "range": "any of the other four variables",
+     "default": "none",
+     "drives": "which junctions block a path and which colliders open it; the table of P(Y=1 | X, known values)"
+    }
+   ],
+   "vis": "The network drawn with its arrows, a path-by-path reading (chain, fork or collider; blocked or open), and a table of exact conditional probabilities for every value of the known variables.",
+   "method": "**The problem.** Pump Station 7's heat reading T and vibration alarm A rise together in the logs. A technician concludes that heat causes alarms. Aster's network says something different: a bearing fault F drives both. Before trusting a conclusion drawn from correlated sensors, you need to know when two variables stay related after other facts are known, and when they stop being related - or start being related.\n\n**Objective.** Classify any pair, given any known set, as d-separated (the arrows force independence) or d-connected (dependence is possible), and verify each classification against exact probabilities.\n\n**You already know** (CC9-M2 and CC9-M4) how to read an arrow as a modelling assumption and how Bayes' rule updates belief. **New here:** the three junctions of a path and the rule for which ones block.\n\n**Assumptions, stated.** Every variable is yes/no. An arrow is a *modelling assumption* about which variable's table mentions which; it is not proof of physical cause. The probabilities are teaching values. d-separation reads independence from the graph only if the numbers respect the graph; for this network that has been checked pair by pair against enumeration, so the two readings agree here - on other numbers an open path could, by cancellation, still hide dependence.\n\n**The three junctions on a path between X and Y** (the node in the middle is M):\n\n| junction | shape | blocks the path when |\n|---|---|---|\n| chain | X → M → Y | M is known |\n| fork (common cause) | X ← M → Y | M is known |\n| collider (common effect) | X → M ← Y | M and every descendant of M are all unknown; knowing M or any descendant *opens* it |\n\nX and Y are **d-separated** by the known set Z when every path between them is blocked. Otherwise they are **d-connected**.\n\n**Exact check.** For each setting of the known variables, compare P(Y=1 | X=0, known) with P(Y=1 | X=1, known). Equal in every row means independent given Z. The conditional probabilities come from Bayes' rule, P(a | b) = P(a, b) / P(b), summed over the joint distribution P(O)·P(F|O)·P(M)·P(A|F,M)·P(T|F)·P(R|A).\n\n**Try this first.** Pick T and A with nothing known, then add F to the known set. Then pick F and M, and add A. Watch the paths and the gap column.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the check marks and the record. Session-only: the pair and known-variable selections.",
+   "sid": "D1"
+  },
+  {
+   "design_id": "CC10-M6-D1",
+   "title": "Same Words, Different Structure",
+   "host": "CC10-M6",
+   "view": "analogy",
+   "component": "ccdepth_lab",
+   "kind": "gated",
+   "gate": "analogy_map",
+   "outcome": "Map the parts of a known system onto a new one by the roles they play in relations, score the mapping by the relations it preserves, and tell a good analogy from one that only sounds similar.",
+   "controls": [
+    {
+     "name": "Target domain",
+     "kind": "radio",
+     "range": "control-cabinet circuit | pump-house roster | reversed circuit",
+     "default": "control-cabinet circuit",
+     "drives": "which target's relations the source relations are compared with"
+    },
+    {
+     "name": "Where each source part goes",
+     "kind": "select x4",
+     "range": "any target part, each used once",
+     "default": "the word-similarity mapping",
+     "drives": "the mapped relations, which ones are preserved, the score and the reading"
+    }
+   ],
+   "vis": "The source relations beside their mapped versions with a preserved or missing label, the score, the candidate inferences, the word-similarity mapping for comparison, and the score of every possible mapping.",
+   "method": "**The problem.** Aster's engineers explain a new control-cabinet circuit to a new technician by comparing it with the cooling-water loop they know. A colleague proposes a second comparison: the pump-house roster, because its crews are named after the same parts. Which comparison can be trusted to carry knowledge from the loop to the new system, and why?\n\n**Objective.** Score a mapping by the *relations* it preserves rather than by the names of the parts, and say what an analogy does and does not establish.\n\n**You already know** the relations between cases from CC10-M6 (preserved relations, candidate inferences). **New here:** relations of relations (higher-order), argument order, and the contrast with word similarity.\n\n**The method (structure mapping).** A *mapping* sends each source part to a different target part. For each source relation r(a, b), look at r(m(a), m(b)) in the target: if it exists with the same relation name and the same argument order, the relation is *preserved*. A *higher-order* relation such as `causes(drives, feeds)` carries over only if both relations it joins are preserved and the target states the same link between them. Score = preserved relations + carried higher-order relations; with four relations and two higher-order links the maximum is 6.\n\n**Reading the score.** Full score: strong. At least 80 percent: usable with caution. At least 50 percent: weak. Below that: reject. A weak or rejected mapping must not be used to import conclusions.\n\n**Candidate inferences.** A source relation with no counterpart restated for the target is a *suggestion* about the target. It is a question to check there, not something the analogy proves.\n\n**Word similarity is different.** The word-similarity mapping pairs parts whose names share a word and never looks at a relation. It can look perfect and preserve nothing.\n\n**Try this first.** With the control-cabinet circuit selected, change the four selections until the score reaches 6 (there are 24 one-to-one mappings; the chart shows how many reach each score). Then select the pump-house roster and compare the word-similarity mapping with the best score any mapping reaches.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the check marks and the record. Session-only: the selected target and the mapping.",
+   "sid": "D1"
+  },
+  {
+   "design_id": "CC11-M7-D1",
+   "title": "Is Thinking Harder Worth It?",
+   "host": "CC11-M7",
+   "view": "voc",
+   "component": "ccdepth_lab",
+   "kind": "gated",
+   "gate": "meta_voc",
+   "outcome": "Price a further computation by the improvement it can bring to the decision, compare that value with its cost under a bounded budget, and stop reasoning when it no longer pays.",
+   "controls": [
+    {
+     "name": "Current probability of a fault",
+     "kind": "slider",
+     "range": "0.01-0.99",
+     "default": "0.10",
+     "drives": "the expected value of acting now, the beliefs after each test result and the value of computation"
+    },
+    {
+     "name": "Diagnostic test",
+     "kind": "radio",
+     "range": "quick (cost 2) | careful (cost 6)",
+     "default": "quick",
+     "drives": "the test's sensitivity, false-alarm rate and cost"
+    },
+    {
+     "name": "Compute budget",
+     "kind": "slider",
+     "range": "0-12 value points",
+     "default": "6",
+     "drives": "whether the next test is affordable at each step"
+    },
+    {
+     "name": "Result of test 1, 2, 3",
+     "kind": "radio x3",
+     "range": "not run yet | positive | negative",
+     "default": "not run yet",
+     "drives": "the belief after each test and the value of the next one"
+    }
+   ],
+   "vis": "The payoff table, the expected values before and after a test with the value of computation worked out, a curve of that value against belief with the cost line and the band where a result could change the action, and a step table for several tests in a row.",
+   "method": "**The problem.** A vibration alarm has fired at Pump Station 7 and Aster must decide whether to send a crew. Before deciding it may run a diagnostic computation on the bearing signal. Each run costs compute time, and the deadline allows only a small budget. When is another run worth it - and when is Aster just thinking out loud while the pump fails?\n\n**Objective.** Compute the value of one more computation, compare it with its cost and the remaining budget, and apply the stop rule.\n\n**You already know** expected value and Bayes' rule (Arc 9) and the pricing of search effort earlier in this mission. **New here:** pricing a *thought* by the decision it can change.\n\n**Definitions.** Let p be the probability of a fault. Payoffs in value points: send the crew +60 if there is a fault and −20 if not; wait −80 if there is a fault and 0 if not. Expected value of an action = (payoff if fault) × p + (payoff if no fault) × (1 − p). The *value of acting now*, V(p), is the larger of the two. A test finds a fault with probability *sensitivity* and raises a false alarm with probability *false-alarm rate*; after a result, Bayes' rule gives a new belief p⁺ or p⁻.\n\n**Value of computation.** VOC = P(+) × V(p⁺) + P(−) × V(p⁻) − V(p). It is never negative, and it is zero when neither result would change the best action. **Rule.** Run the test only if VOC > cost and the cost fits in the remaining budget; otherwise act on the belief you have.\n\n**Try this first.** Keep the quick test and move the probability from 0.10 to 0.60 and watch the value of computation; then use the tests in a row at 0.10 with a positive first result. Then try the careful test at 0.60: it can change the action, yet is it worth its price?",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the check marks and the record. Session-only: the probability, test, budget and test results.",
+   "sid": "D1"
+  },
+  {
+   "design_id": "CC14-M6-D1",
+   "title": "Draft, Then Check Every Claim",
+   "host": "CC14-M6",
+   "view": "nlg",
+   "component": "ccdepth_lab",
+   "kind": "gated",
+   "gate": "nlg_control",
+   "outcome": "Generate text from represented facts, trace each phrase back to its source, and use executable constraints (required facts, no unsupported claims, length, format) to reject drafts that break them.",
+   "controls": [
+    {
+     "name": "Word limit",
+     "kind": "slider",
+     "range": "8-30",
+     "default": "20",
+     "drives": "the length constraint for the generated draft and your own draft"
+    },
+    {
+     "name": "Facts to include",
+     "kind": "multiselect",
+     "range": "incident, device, time, person, status, alarms",
+     "default": "incident, device, time",
+     "drives": "which phrases the generator writes and which source characters the trace points to"
+    },
+    {
+     "name": "Style",
+     "kind": "radio",
+     "range": "with ALERT: prefix | plain",
+     "default": "with the ALERT: prefix",
+     "drives": "the format constraint"
+    },
+    {
+     "name": "Unsupported phrases",
+     "kind": "checkbox x2",
+     "range": "cause, severity",
+     "default": "off",
+     "drives": "claims no fact supports, which the unsupported-claim constraint must catch"
+    },
+    {
+     "name": "Your own draft",
+     "kind": "text",
+     "range": "up to 300 characters",
+     "default": "empty",
+     "drives": "the checker report for your text"
+    },
+    {
+     "name": "Draft to examine",
+     "kind": "select",
+     "range": "D1 to D5",
+     "default": "D1",
+     "drives": "the checker report for each fixed draft"
+    }
+   ],
+   "vis": "The represented facts with their source characters, the generated draft with a phrase-by-phrase trace, and a pass or fail table for the four constraints (for the generated draft, your own draft and five fixed drafts).",
+   "method": "**The problem.** The night supervisor wants a one-line alert for the day shift. A fluent paragraph is easy to write and dangerous to send: if it names a cause nobody established, or drops the time, the day shift acts on something false or incomplete. Aster's generator must produce only what the report supports - and must be able to prove it.\n\n**Objective.** Generate a draft from represented facts, trace each phrase to the characters it came from, and decide with executable constraints whether the draft may be sent.\n\n**You already know** how Arc 14 extracts incident, device, time and person with their positions (CC14-M2) and fills a fixed template (earlier in this mission). **New here:** a *checker* that can fail a draft, whoever or whatever wrote it.\n\n**The facts.** The table lists what the extractor read from report R15, each with its sentence number and character span. The alarm count comes from the sentences where an alarm sounded and carried a time.\n\n**The four constraints.**\n\n1. *Required facts*: the value of each required fact (incident, device, time) appears in the draft.\n2. *No unsupported claim*: every device word, time, person, status word, cause phrase (\"because\", \"caused by\", \"due to\", \"root cause\") and severity word the checker recognises must be backed by a fact. A cause or a severity has no fact behind it here, so it is always unsupported.\n3. *Length*: at most the word limit.\n4. *Format*: starts with `ALERT:` and ends with a full stop.\n\n**A trace** lists, for every phrase, the fact slot it came from and the characters of the report that fact was read from; a phrase with no source is a claim to challenge.\n\n**Try this first.** Include only incident and device and watch the required-facts constraint fail; add time. Tick *cause* and see what the unsupported-claim constraint reports. Then open the five fixed drafts.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the check marks and the record. Session-only: the plan, limit, style and the text you typed.",
+   "sid": "D1"
+  },
+  {
+   "design_id": "CC14-M7-D1",
+   "title": "A Night That Remembers",
+   "host": "CC14-M7",
+   "view": "fiction",
+   "component": "ccdepth_lab",
+   "kind": "gated",
+   "gate": "fiction_state",
+   "outcome": "Play and replay a stateful interactive story, find a delayed consequence and a loop, and use an exhaustive check of the world's invariants to find a broken rule.",
+   "controls": [
+    {
+     "name": "Rule set",
+     "kind": "radio",
+     "range": "as designed | crew never returns (bug) | vent never ices",
+     "default": "as designed",
+     "drives": "the rules the story, the replay and the exhaustive check all use"
+    },
+    {
+     "name": "Choices",
+     "kind": "buttons",
+     "range": "open, close, wait, dispatch (only those available in the current state)",
+     "default": "none yet",
+     "drives": "the world state, the pressure chart and the ending"
+    },
+    {
+     "name": "Undo / start again",
+     "kind": "buttons",
+     "range": "-",
+     "default": "-",
+     "drives": "the choice list"
+    },
+    {
+     "name": "Sequence to replay",
+     "kind": "text",
+     "range": "up to 20 choices",
+     "default": "dispatch, open",
+     "drives": "the replay table and its ending"
+    }
+   ],
+   "vis": "The current world state, a pressure-by-turn chart with the rupture and handover levels, a replay table for any choice sequence, and the exhaustive check: reachable states, endings, dead ends and invariants for the chosen rule set.",
+   "method": "**The problem.** The training drill of the previous stage branched on a report. A real shift is different: what you do changes the world, and some consequences arrive later. Aster's night-shift simulator must let a trainee make choices, remember them, and still be provably well-formed: no dead end, no lost crew, no ending that can never happen.\n\n**Objective.** Predict where a sequence of choices ends, explain a consequence that arrives after the choice that caused it, and read an exhaustive check to find a rule that is broken.\n\n**You already know** the story graph and its checks from the previous stage (completeness, reachability, no dead end). **New here:** a story whose *state* changes, so the same scene can mean different things on different turns.\n\n**The world.** State = turn, pressure, vent (open or closed), turns the vent has been open, crew at the station, turns until the crew is back, and whether the compressor is inspected. A choice changes the state, then one turn passes by the rules shown on the page. A *loop* is a choice you can repeat (waiting); a *delayed consequence* is an effect that depends on how long something has stayed that way (the vent icing after three turns).\n\n**Ending order.** After every turn the endings are tested in this order: rupture, shutdown, handover, end of shift. If two would apply on the same turn the first one wins.\n\n**Invariants** are statements that must hold in every reachable state: pressure between 0 and 10, the open-vent counter zero when the vent is closed, the crew conserved (at the station or out inspecting, never lost), the turn counter never past 8, and an inspection never undone. The exhaustive check visits every reachable state once and counts the times each invariant is broken, the dead ends and which endings can be reached.\n\n**Replays are tests.** A fixed sequence of choices replayed from the start must always end the same way; if a rule changes, an old replay ends differently and says so.\n\n**Try this first.** Play: open the vent, then wait twice. Then switch to *crew never returns* and read which invariant the check reports as broken.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the check marks and the record. Session-only: the story you are playing, the rule set and the replay text.",
+   "sid": "D1"
+  },
+  {
+   "design_id": "CC14-M8-D1",
+   "title": "A Language Agent You Can Audit",
+   "host": "CC14-M8",
+   "view": "agent",
+   "component": "ccdepth_lab",
+   "kind": "gated",
+   "gate": "agent_flow",
+   "outcome": "Operate and inspect an end-to-end language workflow: see how a request is routed, which tool produced each line of the answer, which report sentences each line rests on, and what a damaged input does to a pipeline that checks only itself.",
+   "controls": [
+    {
+     "name": "Request",
+     "kind": "select",
+     "range": "five requests or your own",
+     "default": "Prepare the handover note.",
+     "drives": "the plan: which tools run, in which order"
+    },
+    {
+     "name": "Report received",
+     "kind": "radio",
+     "range": "complete | first sentence lost in transfer",
+     "default": "complete",
+     "drives": "the sentences every tool reads, and so every fact, score, summary and the alert"
+    },
+    {
+     "name": "Inspect a step",
+     "kind": "select",
+     "range": "the steps of the current plan",
+     "default": "t1",
+     "drives": "the full result of that step and the sentences it rests on"
+    }
+   ],
+   "vis": "The router's keyword rules, the plan for the request, a table of steps (tool, inputs, settings, result, sentences used), the answer line by line with the tool and the sentences behind each line, and a step inspector.",
+   "method": "**The problem.** The day shift does not want five tools; it wants to ask 'prepare the handover note' and get one answer it can trust. An agent that routes a request through tools is only trustworthy if every line of its answer says where it came from. Aster's workflow keeps that record at every step - and you will see what that record can and cannot protect against.\n\n**Objective.** Operate the workflow on several requests, predict its plan, attribute each answer line to a tool and to source sentences, and explain how an input fault travels through the workflow.\n\n**You already know** every tool: the extractor and sentiment scorer (CC14-M2, CC14-M3), the TF-IDF summariser (CC14-M4) and the controlled generator with its constraint checker (CC14-M6 and the stage before this one). **New here:** a *router* that chains them, and *provenance*.\n\n**The router.** It reads the request and runs a tool when a word from that tool's rule appears. 'Handover' runs all five tools. The generator needs the extractor's facts, and the checker always follows the generator. The router matches words; it does not understand the request.\n\n**Provenance.** Each step records the tool, what it read (the report or an earlier step), its settings, its result and the report sentences that result rests on. Each line of the answer names the step that produced it. A reader can walk from a line back to the sentences.\n\n**Failure first.** Switch the report received to *first sentence lost in transfer* and run the handover note again. The workflow still finishes and its own check still passes. Read the alert, then read the complete report.\n\n**Try this first.** Run each of the five requests with the complete report and note the plan. Then run the handover note on each version of the report and compare the alert.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the check marks and the record. Session-only: the request, the report version and the inspected step.",
+   "sid": "D1"
+  },
+  {
+   "design_id": "CC15-M1-D1",
+   "title": "When the Log No Longer Fits",
+   "host": "CC15-M1",
+   "view": "stream",
+   "component": "ccdepth_lab",
+   "kind": "gated",
+   "gate": "bigdata_chunk",
+   "outcome": "Do an analytics task with a bounded amount of memory by merging per-chunk summaries, show with counters and a numerical comparison that the answer is the same, and explain why an unstable update breaks at scale.",
+   "controls": [
+    {
+     "name": "Chunk size",
+     "kind": "select",
+     "range": "500 | 2,000 | 10,000 | 60,000 rows",
+     "default": "2,000",
+     "drives": "the rows held at once, the number of chunks and merges"
+    },
+    {
+     "name": "Typical reading (offset)",
+     "kind": "select",
+     "range": "0 | 1,000 | 1,000,000 | 1,000,000,000",
+     "default": "0",
+     "drives": "how large the readings are next to their spread, and so whether the one-pass sum-of-squares variance survives"
+    }
+   ],
+   "vis": "A counters table (rows held at once, passes, row visits, chunk merges), an agreement table for the count, anomalies, mean and three variance calculations, and a log chart of the variance error for each offset.",
+   "method": "**The problem.** Pump Station 7 emits an event every second from dozens of sensors; across a year that is far more than a small computer can hold. Aster still has to report the mean reading, its spread and the number of anomalies. Loading everything into memory is the obvious method and it stops working long before the data stops growing.\n\n**Objective.** Compute the same statistics by reading the data in chunks and merging small summaries, prove the answers agree, and say what this demonstration does and does not show about big data.\n\n**You already know** the cost of a data flow (earlier in this mission) and mean and variance. **New here:** a *summary that can be merged*, and numerical stability.\n\n**Two ways.** *In memory:* hold all 60,000 rows, compute the mean, then the sum of squared deviations (two passes). *In chunks:* read a chunk, summarise it (count n, mean m, sum of squared deviations M2), merge the summary into the running totals, throw the chunk away. Counts such as the number of anomalies simply add.\n\n**The merge** of two summaries is n = nA + nB, mean = mA + (mB − mA)·nB / n, M2 = M2A + M2B + (mB − mA)²·nA·nB / n. The sample variance is M2 / (n − 1).\n\n**A tempting shortcut.** Keep only the running sum S1 and the running sum of squares S2 and compute variance = (S2 − S1² / n) / (n − 1). It needs one pass and almost no memory, but when the mean is huge next to the spread, S2 and S1² / n are almost equal and their difference is mostly rounding error.\n\n**Counters.** *Rows held at once* is the peak number of rows in memory; *row visits* counts how often a row is read by the statistics code; *merges* is the number of summary merges. These are exact counts, not timings and not bytes.\n\n**Try this first.** Keep chunks of 2,000 rows and raise the typical reading from 0 to 1,000,000,000. Then change the chunk size and watch which numbers move and which do not.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the check marks and the record. Session-only: the chunk size and the offset.",
+   "sid": "D1"
+  },
+  {
+   "design_id": "CC15-M6-D1",
+   "title": "One Pipeline Does Not Fit Two Cameras",
+   "host": "CC15-M6",
+   "view": "image",
+   "component": "ccdepth_lab",
+   "kind": "gated",
+   "gate": "image_frame",
+   "outcome": "Choose preprocessing, object polarity, threshold and area limits for each of two applications under their own constraints, judge each design on tuning images, read the failure cases, and then meet separate held-out images.",
+   "controls": [
+    {
+     "name": "Application",
+     "kind": "radio",
+     "range": "A lamp panel | B pipe corrosion",
+     "default": "A",
+     "drives": "which images, which matching radius and which operation budget are used"
+    },
+    {
+     "name": "Preprocessing",
+     "kind": "radio",
+     "range": "none (raw pixels) | subtract the local background",
+     "default": "none",
+     "drives": "whether lighting differences are removed before the threshold is applied, and the cost per pixel"
+    },
+    {
+     "name": "Objects are",
+     "kind": "radio",
+     "range": "brighter | darker than their surroundings",
+     "default": "brighter",
+     "drives": "which pixels pass the threshold"
+    },
+    {
+     "name": "Threshold",
+     "kind": "slider",
+     "range": "0-255 (raw) or 0-120 (contrast)",
+     "default": "128 (raw) / 25 (contrast)",
+     "drives": "which pixels become part of a candidate region"
+    },
+    {
+     "name": "Smallest and largest region kept",
+     "kind": "sliders",
+     "range": "1-30 and 30-1,024 pixels",
+     "default": "4 and 400",
+     "drives": "which regions count as detections; the rest are reported as removed"
+    }
+   ],
+   "vis": "Per-image counts of spots found, false regions and misses for the tuning images, a list of every error with its likely cause, the images with the true spots and the regions found, a table of four named pipelines on both applications, and (after the gate) the held-out images.",
+   "method": "**The problem.** Aster reads its lamp panel with a camera: bright lamps on a dark, evenly lit panel. The same crew now wants to find corrosion spots on a pipe photographed in the yard, where the light changes from one side of the picture to the other and the sun makes a glare patch. Can the lamp pipeline be reused? And if not, what has to change - for each application, within its own limits on what the device can compute?\n\n**Objective.** Choose and justify a pipeline for each application, evaluate it on tuning images, read the errors and their causes, and understand why a pipeline is a design for an application, not a universal tool.\n\n**You already know** how to threshold an image, find connected regions and filter them by area (earlier in this mission). **New here:** polarity, local background subtraction, an operation budget and separate held-out images.\n\n**The pipeline.** (1) *Preprocess:* keep raw pixels, or subtract the average of the pixels around each one (a window of 13 by 13 pixels, clamped at the border) so that a slow change of lighting disappears. (2) *Polarity:* objects are brighter or darker than their surroundings. (3) *Threshold:* a pixel passes if it is at least the threshold above the baseline (bright) or at most the threshold below it (dark); for raw pixels the baseline is the grey level itself. (4) *Regions:* 4-connected groups of passing pixels; keep those whose area lies between the two limits. (5) *Match:* a kept region counts as a detection of a true spot if its centre lies within the matching radius of an unmatched true spot; otherwise it is a false region, and a true spot with no detection is a miss.\n\n**Cost.** Raw pixels need one comparison per pixel; subtracting a local background needs four reads from a running-sum table, a subtraction, a scaling and a comparison: 7 operations per pixel. The lamp camera allows 2; the workstation for the yard photographs allows 10.\n\n**Tuning versus held-out.** The tuning images are the ones you design against. The held-out images are different pictures (other lamps lit, a glint, a hidden lamp; other spot positions, a glare patch elsewhere, a picture without spots). They stay hidden until you pass the evidence, and are scored once.\n\n**Try this first.** In application A the default pipeline works. Switch to application B with the same settings and read the errors; then change one setting at a time and say which error each change removes.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the check marks and the record. Session-only: the pipeline settings of each application.",
+   "sid": "D1"
+  },
+  {
+   "design_id": "CC16-M6-D1",
+   "title": "How Sure Should It Say It Is?",
+   "host": "CC16-M6",
+   "view": "estimate",
+   "component": "ccdepth_lab",
+   "kind": "gated",
+   "gate": "qa_estimate",
+   "outcome": "Turn a candidate's evidence numbers into a probability with an estimated logistic model, calculate one confidence by hand, judge calibration and abstention on validation candidates, and say what a local estimate does not claim.",
+   "controls": [
+    {
+     "name": "Numbers the model may use",
+     "kind": "multiselect",
+     "range": "retrieval, type match, support, overlap, length",
+     "default": "retrieval",
+     "drives": "the estimated weights, the Brier score, the reliability chart and the abstention figures"
+    },
+    {
+     "name": "Penalty on large weights",
+     "kind": "select",
+     "range": "0 | 0.1 | 1 | 10",
+     "default": "1",
+     "drives": "how strongly the fit is pulled toward small weights"
+    },
+    {
+     "name": "Answer only if confidence is at least",
+     "kind": "slider",
+     "range": "0.50-0.95",
+     "default": "0.80",
+     "drives": "how many candidates are answered and how many of those are right"
+    }
+   ],
+   "vis": "A sample of the candidates, the reference model's weights and its coverage and precision at six thresholds, a comparison of four sets of numbers, and for your own model the weights, a reliability chart, a calibration table and the abstention figures (plus the test candidates after the gate).",
+   "method": "**The problem.** Aster's question-answering pipeline proposes candidate answers, each with evidence numbers. Operators want one figure they can act on: how likely is this candidate to be right? A raw retrieval score is not a probability - a score of 0.7 does not mean right seven times in ten. This stage estimates a probability from labelled examples and then asks the questions that matter: is it calibrated, which numbers does it need, and where should the system stay silent?\n\n**Objective.** Compute a confidence from a model's weights, judge calibration with a reliability table, choose an abstention threshold on validation candidates, and state what a local estimate does and does not claim.\n\n**You already know** candidate generation and confidence signals earlier in this mission. **New here:** *estimating* a confidence model from labelled candidates and checking it against held-back data.\n\n**The model.** For a candidate with values x₁ … xₖ the model computes z = w₀ + w₁x₁ + … + wₖxₖ (the *log-odds*) and the confidence p = 1 / (1 + e^(−z)). The weights are *estimated* from the 400 fitting candidates by choosing the values that make the observed right-and-wrong labels most likely (maximum likelihood), with a penalty on large weights; the fit is computed by Newton's method and is exact to rounding.\n\n**Checks.** The *Brier score* is the average squared gap between the confidence and the outcome (1 if right, 0 if wrong); lower is better. A *reliability table* groups candidates by confidence and compares the mean confidence in each group with the share actually right: a calibrated model has them close. *Abstention*: answer only when confidence ≥ τ; *coverage* is the share of candidates answered and *precision* the share of those that are right. Raising τ trades coverage for precision.\n\n**Honesty about the data.** The candidates are synthetic and were drawn from a hidden rule, so a model can be checked against the truth here; real candidates do not come with a rule. The test candidates are scored once, after the gate.\n\n**Try this first.** Build a model with only the retrieval score, then add numbers one at a time and watch the validation Brier score. Compare the raw retrieval score's Brier score with the model's. Move the threshold and read coverage and precision.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the check marks and the record. Session-only: the model, penalty and threshold you set.",
+   "sid": "D1"
+  },
+  {
+   "design_id": "CC16-M8-D1",
+   "title": "Pick the Tool, Then Prove It",
+   "host": "CC16-M8",
+   "view": "integrate",
+   "component": "ccdepth_lab",
+   "kind": "gated",
+   "gate": "depth_commit",
+   "outcome": "Select an analytics tool for each of five workloads under a stated constraint using measured numbers from the course's engines, see that no tool wins everywhere, and commit the depth record.",
+   "controls": [
+    {
+     "name": "Detector window",
+     "kind": "slider",
+     "range": "4-10 readings",
+     "default": "6",
+     "drives": "how many spikes each detector finds and how many false alarms it raises"
+    },
+    {
+     "name": "Forecast horizon",
+     "kind": "radio",
+     "range": "1 | 6 steps ahead",
+     "default": "1",
+     "drives": "the error of each forecasting tool"
+    },
+    {
+     "name": "Compute budget",
+     "kind": "slider",
+     "range": "0-65 units",
+     "default": "35",
+     "drives": "which evidence modules the fusion engine can afford"
+    },
+    {
+     "name": "Export / import the depth record",
+     "kind": "download and file",
+     "range": "JSON up to 100 KB",
+     "default": "none",
+     "drives": "a copy of the compact record; an imported file is previewed and recomputed before it replaces anything"
+    }
+   ],
+   "vis": "A table of the topics your record holds and four tables of tool comparisons (spike detectors, forecasters, lamp-panel pipelines, evidence modules), each computed by the engine of its own stage.",
+   "method": "**The problem.** Aster now has detectors, forecasters, image pipelines, language tools and fusion in its toolbox. The supervisor does not ask 'which is best?' but 'which one for this job, within this limit, and how do you know?'. The answer has to come from numbers on data the tool was not designed against, not from the tool's name.\n\n**Objective.** Choose a tool for each of five workloads, justify each choice with an engine's numbers and the constraint, and commit the record of what you have done in the depth stages.\n\n**You already know** every tool: spike detection and forecasting (CC15-M3, CC15-M4), the lamp-panel pipelines (the image stage of CC15-M6) and the evidence budget (CC15-M8). **New here:** comparing them side by side, and the finding that the winner changes with the task.\n\n**The five workloads.** (1) Find a run of three spike readings: the median/MAD rule or the mean ± 3σ rule. (2) Forecast one step ahead and (3) six steps ahead: the last value or a linear trend fitted to the first 28 readings. (4) Read the lamp panel on an edge camera that allows 2 operations per pixel: the P1 or the P3 pipeline of the image stage. (5) Choose evidence modules (stream, text, image, audio, each with a cost and a likelihood ratio) to run within a budget of 35 units.\n\n**The record.** The table lists the eight topics recorded in your depth record. It is recomputed from your saved answers; a 'committed' claim in a file is ignored. If a topic is open, finish its stage first. Export keeps a copy of the compact record (answers only); the ordinary progress backup does not include it.\n\n**Try this first.** Move the forecast horizon between 1 and 6 and watch which forecaster wins. Move the detector window from 6 down to 4 and see what happens to the false alarms.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of every depth gate (including this one). Recomputed on load/import: every check, every key and the record. Session-only: the window, horizon and budget.",
+   "sid": "D1"
+  }
+ ],
+ "gates": {
+  "bayes_dsep": {
+   "mission": "CC9-M6",
+   "title": "Reading independence from the arrows",
+   "prompt": "Use the instrument above. (1) For each of six situations decide whether the pair is independent or dependent given exactly the stated known variables. (2) After the alarm A has fired, what is the probability of a fault, P(F=1 | A=1)? (3) After the alarm has fired *and* you learn the sensor is miscalibrated (M=1), what is P(F=1 | A=1, M=1)? (4) Which statement about the correlated heat reading T and alarm A is right? (5) What does the arrow-reading rule guarantee, and what does it not?",
+   "fields": [
+    {
+     "id": "verdicts",
+     "label": "Independent or dependent, in each situation",
+     "hint": "match each row",
+     "options": [
+      "independent",
+      "dependent"
+     ],
+     "kind": "rows",
+     "spec": "",
+     "rows": [
+      [
+       "q1",
+       "heat T and alarm A, nothing else known"
+      ],
+      [
+       "q2",
+       "heat T and alarm A, given the fault status F"
+      ],
+      [
+       "q3",
+       "fault F and miscalibration M, nothing else known"
+      ],
+      [
+       "q4",
+       "fault F and miscalibration M, given the alarm A"
+      ],
+      [
+       "q5",
+       "fault F and miscalibration M, given only that a crew was dispatched (R)"
+      ],
+      [
+       "q6",
+       "overload O and alarm A, given the fault status F"
+      ]
+     ]
+    },
+    {
+     "id": "p_f_a",
+     "label": "P(fault | alarm raised)",
+     "hint": "a probability between 0 and 1 (three decimals are enough)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "p_f_am",
+     "label": "P(fault | alarm raised and sensor miscalibrated)",
+     "hint": "a probability between 0 and 1 (three decimals are enough)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "claim",
+     "label": "What the correlation of heat and alarm shows",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "They move together, so the heat reading causes the alarm, and the more strongly they move together the surer that is",
+      "They are independent, because the graph has no arrow between T and A",
+      "They are dependent only through the miscalibration of the alarm sensor",
+      "Both are driven by the fault, so they move together; once the fault status is known, the heat reading tells nothing more about the alarm"
+     ]
+    },
+    {
+     "id": "guarantee",
+     "label": "What the arrow-reading rule guarantees",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "If any path is open, the variables are certainly dependent for every choice of probabilities",
+      "If every path is blocked by the known set, independence follows from the graph; an open path only makes dependence possible, and the arrows themselves are modelling assumptions",
+      "If no arrow joins two variables they are independent whatever else is known",
+      "The rule proves which variable causes which in the real station"
+     ]
+    }
+   ],
+   "hints": [
+    "For each situation list the paths between the two variables (the instrument lists them), name the junction at each middle node, and ask whether the known set blocks it. A fork or chain is blocked by knowing its middle node; a collider is the reverse.",
+    "Learning the sensor is miscalibrated (M=1) *explains away* part of an alarm: the alarm is less surprising, so the fault becomes less likely than P(F | A=1) said. The two numbers must differ.",
+    "T and A share the parent F. Knowing F removes everything T could say about A - read the T-A pair with F known in the instrument."
+   ],
+   "worked": "**Junctions.** T←F→A is a fork: with nothing known it is open, so T and A are dependent (the heat reading hints at a fault, and a fault makes an alarm likely); knowing F blocks it, so T and A are independent given F. F→A←M is a collider: with A unknown it is closed, so F and M are independent; knowing A opens it - and knowing R, a descendant of A, opens it too - so F and M become dependent. O→F→A is a chain through F: knowing F blocks it, so O and A are independent given F. Answers: q1 dependent, q2 independent, q3 independent, q4 dependent, q5 dependent, q6 independent.\n\n**Explaining away, by Bayes' rule.** Givens: P(O)=0.30, P(F|O)=0.40, P(F|¬O)=0.05, P(M)=0.15, P(A|F,M)=0.97, P(A|F,¬M)=0.90, P(A|¬F,M)=0.60, P(A|¬F,¬M)=0.05. P(F=1) = 0.30·0.40 + 0.70·0.05 = 0.155. P(A=1|F=1) = 0.97·0.15 + 0.90·0.85 = 0.9105; P(A=1|F=0) = 0.60·0.15 + 0.05·0.85 = 0.1325. P(F=1 | A=1) = 0.9105·0.155 / (0.9105·0.155 + 0.1325·0.845) = 0.14113 / 0.25309 = **0.558**. With M=1 known (M is independent of F, so P(F=1|M=1) = 0.155): P(F=1 | A=1, M=1) = 0.97·0.155 / (0.97·0.155 + 0.60·0.845) = 0.15035 / 0.65735 = **0.229**. Interpretation: the alarm made a fault more than three times as likely as before (0.155 → 0.558), but learning that the sensor is miscalibrated explains the alarm without a fault and pulls belief back to 0.229. Sanity check: both are probabilities between 0 and 1 and the second is smaller.\n\n**Heat and alarm.** Their correlation comes from the shared parent F, not from either causing the other; given F they are independent. **What the rule guarantees.** A blocked path set forces independence in any network with this graph; an open path only makes dependence possible (for this network's numbers every open pair really is dependent, which the exact table shows); and the arrows are assumptions.",
+   "pass_message": "Validated - your answers are stored in the depth record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the junction types on each path and the exact table in the instrument.",
+   "commit": false
+  },
+  "analogy_map": {
+   "mission": "CC10-M6",
+   "title": "Mapping by structure",
+   "prompt": "Use the instrument above. (1) For the control-cabinet circuit, which circuit part plays the role of each water-loop part? (2) For the pump-house roster, what is the best score any one-to-one mapping reaches, and (3) how many of the 24 mappings reach that score? (4) Which target is the better analogue for the water loop, and why? (5) Why does the reversed circuit score low although it has the same parts as the circuit? (6) How should a source relation with no counterpart, restated for the target, be treated?",
+   "fields": [
+    {
+     "id": "circuit_map",
+     "label": "Circuit part that plays each water-loop part's role",
+     "hint": "match each row",
+     "options": [
+      "battery",
+      "capacitor",
+      "resistor",
+      "wire"
+     ],
+     "kind": "rows",
+     "spec": "",
+     "rows": [
+      [
+       "r1",
+       "pump"
+      ],
+      [
+       "r2",
+       "pipe"
+      ],
+      [
+       "r3",
+       "valve"
+      ],
+      [
+       "r4",
+       "tank"
+      ]
+     ]
+    },
+    {
+     "id": "roster_best",
+     "label": "Best score any mapping reaches on the roster (out of 6)",
+     "hint": "a whole number",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "roster_ties",
+     "label": "Number of mappings that reach that best score",
+     "hint": "a whole number",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "better",
+     "label": "The better analogue, and the reason",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "The pump-house roster, because every part has a name that shares a word with a part of the water loop",
+      "The control-cabinet circuit: one mapping preserves all four relations and both higher-order relations, although none of its parts shares a word with the water loop",
+      "The reversed circuit, because it has the same parts as the control-cabinet circuit",
+      "Neither can be compared with the water loop, because the parts have different names"
+     ]
+    },
+    {
+     "id": "reversed_flaw",
+     "label": "Why the reversed circuit scores low",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "Two relations point the opposite way, so the push no longer causes the delivery: argument order is part of the structure",
+      "It uses the same parts, so every relation is preserved and the low score is a counting error",
+      "The score is low only because its parts are listed in a different order",
+      "Higher-order relations never matter for a mapping"
+     ]
+    },
+    {
+     "id": "inference",
+     "label": "How to treat an unmatched relation restated for the target",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "As a fact about the target, because it holds in the source",
+      "As proof that the mapping is wrong and must be discarded",
+      "As an error in the description of the source",
+      "As a hypothesis to test in the target: the analogy suggests it, but only a check in the target can confirm it"
+     ]
+    }
+   ],
+   "hints": [
+    "Follow the roles, not the names. The pump supplies the push to the pipe; which circuit part supplies the push to the wire? The valve restricts the pipe; which part restricts the wire? Check each choice against the 'preserved' column.",
+    "On the roster every part's name shares a word with a source part, yet the relation names are attached to different pairs. Select the roster and read the chart: how many mappings score above zero, and what is the highest score?",
+    "Compare a relation of the reversed circuit with its source counterpart argument by argument: which part is the first argument and which is the second?"
+   ],
+   "worked": "**Roles.** In the water loop the pump drives the pipe, the pipe feeds the tank, the valve limits the pipe and the tank returns to the pump. In the circuit, the battery drives the wire, the wire feeds the capacitor, the resistor limits the wire and the capacitor returns to the battery. So pump→battery, pipe→wire, valve→resistor, tank→capacitor. All four relations are preserved and both higher-order relations (`causes`, `reduces`) carry over: score 6 of 6, strong. Only 1 of the 24 mappings reaches 6; 19 score 0 and 4 score 1.\n\n**Words are not structure.** The roster shares a word with every source part, and the word-similarity mapping looks perfect, yet it preserves 0 of 4 relations: score 0, reject. The best any mapping can do is 1 of 6, and 8 of the 24 mappings tie at that score (the other 16 score 0). A score reached by eight different mappings does not single out any one of them, so it carries no knowledge. Sanity check: 16 + 8 = 24 mappings.\n\n**Direction matters.** In the reversed circuit the capacitor feeds the wire and the battery is returned to by the capacitor; the arguments are swapped, so `feeds(pipe, tank)` and `returns(tank, pump)` find no counterpart under the role mapping, `causes` cannot carry over and the best mapping scores 2 of 6: reject. **Inferences.** A relation left without a counterpart, restated for the target, is a hypothesis about the target; test it there. Interpretation: the analogy is as strong as the relational structure it preserves, never as strong as the names suggest.",
+   "pass_message": "Validated - your answers are stored in the depth record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck which source relations are preserved and read the chart of all mappings.",
+   "commit": false
+  },
+  "meta_voc": {
+   "mission": "CC11-M7",
+   "title": "Pricing a computation",
+   "prompt": "Use the instrument above. (1) At what probability of a fault are sending and waiting equally good? Take the quick test at a prior of 0.10. (2) What is its value of computation? (3) What is the largest prior at which a result of the quick test could still change the best action? (4) Suppose the first quick test comes back positive. What is the net value (value of computation minus cost) of a second quick test? (5) At a prior of 0.10, which test has the larger net value? (6) At a prior of 0.60 the quick test has a value of computation of zero. Why? (7) What rule decides whether to compute?",
+   "fields": [
+    {
+     "id": "p_star",
+     "label": "Probability of a fault at which sending and waiting are equally good",
+     "hint": "a probability (up to four decimals)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "voc_low",
+     "label": "Value of computation of the quick test at a prior of 0.10 (value points)",
+     "hint": "a number (two decimals are enough)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "upper",
+     "label": "Largest prior at which a quick-test result could change the action",
+     "hint": "a probability (three decimals)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "net2",
+     "label": "Net value of the second quick test after a positive first result (value points)",
+     "hint": "a number (two decimals are enough)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "better_test",
+     "label": "The test with the larger net value at a prior of 0.10",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "The quick test, because it costs less",
+      "The careful test, because a more accurate test is always worth running",
+      "The careful test: its larger value of computation (12.4) outweighs its higher cost, so its net value (6.4) beats the quick test's (5.6)",
+      "Neither, because the prior is below the threshold so no test can be worth running"
+     ]
+    },
+    {
+     "id": "zero_why",
+     "label": "Why the value of computation is zero at a prior of 0.60",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "The quick test is too expensive for the budget",
+      "A positive result at a high prior carries no information",
+      "Whatever the result, the belief stays above the threshold, so the best action is still to send the crew; a result that cannot change the action has no value",
+      "The compute budget has been used up"
+     ]
+    },
+    {
+     "id": "rule",
+     "label": "The rule for whether to compute",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "Run it only if its expected improvement in the decision exceeds its cost and the budget still covers it; compare the value of computation with the cost, not accuracy with the cost",
+      "Always run the most accurate test the budget allows",
+      "Run any test that costs less than the value of acting now",
+      "Keep testing until the belief reaches 0 or 1"
+     ]
+    }
+   ],
+   "hints": [
+    "The equal-value point solves 60p − 20(1 − p) = −80p. Collect the p terms on one side.",
+    "For the value of computation, take the table of results: weight the value after each result by its probability, add them, and subtract the value of acting now (a negative number, so the subtraction adds).",
+    "A result can only change the action if the belief after a negative result lies below the threshold while the current belief lies above it, or the reverse. Find the prior at which a negative quick-test result lands exactly on the threshold.",
+    "For the second test, use the step table: set test 1 to positive and read the net value on the second row."
+   ],
+   "worked": "**Threshold.** 60p − 20(1 − p) = −80p, so 80p − 20 = −80p, so 160p = 20 and p = **0.125**: below it waiting is better, above it sending is.\n\n**Value of computation at p = 0.10, quick test (finds 80 percent of faults, false-alarm 20 percent).** Value now: waiting = −80 × 0.10 = −8 (sending would be 80 × 0.10 − 20 = −12). P(+) = 0.80 × 0.10 + 0.20 × 0.90 = 0.26; p⁺ = 0.08 / 0.26 = 0.3077, so after a positive result sending is best, worth 80 × 0.3077 − 20 = 4.615. P(−) = 0.74; p⁻ = 0.02 / 0.74 = 0.0270, so after a negative result waiting is best, worth −80 × 0.0270 = −2.162. Expected value after = 0.26 × 4.615 + 0.74 × (−2.162) = 1.200 − 1.600 = −0.400. VOC = −0.400 − (−8) = **7.6**; the cost is 2, so the net is +5.6: run it.\n\n**Where a result can matter.** A negative result lands exactly on the threshold when (1 − s)p / ((1 − s)p + (1 − f)(1 − p)) = 0.125, which gives p = **0.3636** (and the lower end is 0.0345). Above 0.3636 the quick test can never change the action: at 0.60 the belief after a negative result is 0.2727, still above 0.125, so VOC = 0 and the test is worthless even if free. The careful test at 0.60 can change the action (VOC 3.4) but costs 6, so its net is −2.6: also not worth running.\n\n**A second test.** After a positive first result the belief is 0.3077 and the value of computation falls to 2.46: net 2.46 − 2 = **+0.46**, still marginally worth running; after a third positive result (belief 0.64) it is 0 and the rule stops. Returns diminish as the belief moves away from the threshold. **Careful versus quick at 0.10:** careful VOC 12.4 − 6 = 6.4 against quick 7.6 − 2 = 5.6, so the careful test wins here. Interpretation: compute when it can change the decision by more than it costs; otherwise act. Limits: a one-step rule on a two-action, two-outcome problem.",
+   "pass_message": "Validated - your answers are stored in the depth record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the expected-value table after each test result and compare the value of computation with the cost.",
+   "commit": false
+  },
+  "nlg_control": {
+   "mission": "CC14-M6",
+   "title": "Constraints that can fail a draft",
+   "prompt": "Use the instrument above. (1) For each of the five fixed drafts, which constraint does it break (or does it pass them all)? Each of them breaks at most one. (2) How many unsupported claims does the checker find in D3? (3) In which sentence of report R15 was the time of the incident read? (4) Why is a fluent draft not necessarily a correct one? (5) What can the checker not do?",
+   "fields": [
+    {
+     "id": "drafts",
+     "label": "What each fixed draft breaks",
+     "hint": "match each row",
+     "kind": "rows",
+     "spec": "",
+     "options": [
+      "passes every constraint",
+      "omits a required fact",
+      "makes an unsupported claim",
+      "is too long",
+      "breaks the format"
+     ],
+     "rows": [
+      [
+       "d1",
+       "D1"
+      ],
+      [
+       "d2",
+       "D2"
+      ],
+      [
+       "d3",
+       "D3"
+      ],
+      [
+       "d4",
+       "D4"
+      ],
+      [
+       "d5",
+       "D5"
+      ]
+     ]
+    },
+    {
+     "id": "unsupported_n",
+     "label": "Unsupported claims the checker finds in D3",
+     "hint": "a whole number",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "time_sentence",
+     "label": "Sentence number of report R15 from which the time was read",
+     "hint": "a whole number",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "why_constraints",
+     "label": "Why a fluent draft may still be wrong",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "A draft that reads well has already been checked for truth by the generator",
+      "Constraints make drafts shorter, and short drafts cannot contain errors",
+      "A draft that contains every required fact is automatically free of unsupported claims",
+      "Fluency is not support: a draft can read well and still state something no fact supports, so each claim is compared with the represented facts and its source"
+     ]
+    },
+    {
+     "id": "checker_limit",
+     "label": "What the checker cannot do",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "It reads surface forms against small word lists, so an unsupported claim in words it does not list would pass, and passing says nothing about whether the facts themselves are right",
+      "It proves that a draft which passes is true",
+      "It understands the meaning of the draft and rejects any misleading sentence",
+      "It can only fail drafts that are too long"
+     ]
+    }
+   ],
+   "hints": [
+    "Read the checker report for each draft one at a time. Compare the draft with the facts table: is a required value missing, is there a word that no fact backs, how many words, does it start with ALERT: ?",
+    "D3 adds a phrase about a cause and names a part. Count each different thing the checker lists as unsupported.",
+    "The facts table gives the sentence number before the colon of the time's source."
+   ],
+   "worked": "**The facts** (report R15): incident *fault*, device *compressor*, time *21:05*, reported by *Iyer*, latest status *safe*, and two alarms (21:07 and 22:15). The time was read from sentence 1, characters 3 to 8 (\"21:05\").\n\n**The five drafts.** D1 passes everything (11 words, ALERT: prefix, all three required facts, every recognised claim supported). D2 omits the time: *omits a required fact*. D3 adds \"caused by a worn bearing\": the checker finds two unsupported claims, the cause phrase and the device word *bearing*, which is not the incident's device: *makes an unsupported claim*. D4 has all the facts and no unsupported claim but 30 words against a limit of 20: *too long*. D5 lacks the ALERT: prefix: *breaks the format*. Sanity check: five drafts, five different outcomes, each breaking exactly one constraint.\n\n**Why constraints.** A generator can be fluent and wrong; the only protection is to compare what it says with what is known, claim by claim, and to keep the trace to the source. **What the checker cannot do.** It matches words from small lists: a claim phrased in other words would slip through, it cannot judge whether the extracted facts are themselves right (an extractor error flows straight through), and a pass is not proof of truth. Interpretation: executable constraints turn 'be careful' into a test that can fail - they narrow what can go wrong without removing the need for review.",
+   "pass_message": "Validated - your answers are stored in the depth record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck each draft's checker report against the facts table.",
+   "commit": false
+  },
+  "agent_flow": {
+   "mission": "CC14-M8",
+   "title": "Routing and provenance",
+   "prompt": "Use the instrument above. (1) Which tools does the router choose for each of four requests? (2) For the handover note on the complete report, which tool produced each of four lines? (3) From which sentence of the report was the status in the alert read? (4) With the first sentence lost, why does the workflow still pass its own check although the alert is wrong? (5) What is this agent, and what is it not?",
+   "fields": [
+    {
+     "id": "route",
+     "label": "Tools the router chooses for each request",
+     "hint": "match each row",
+     "kind": "rows",
+     "spec": "",
+     "options": [
+      "extractor",
+      "extractor + sentiment scorer",
+      "extractor + generator + checker",
+      "extractor + sentiment scorer + summariser + generator + checker",
+      "summariser",
+      "sentiment scorer + summariser"
+     ],
+     "rows": [
+      [
+       "r1",
+       "Give me the incident table."
+      ],
+      [
+       "r2",
+       "Was it a bad night, and who reported the fault?"
+      ],
+      [
+       "r3",
+       "Write the alert for the day shift."
+      ],
+      [
+       "r4",
+       "Prepare the handover note."
+      ]
+     ]
+    },
+    {
+     "id": "line_tool",
+     "label": "Tool that produced each line of the handover note",
+     "hint": "match each row",
+     "kind": "rows",
+     "spec": "",
+     "options": [
+      "extractor",
+      "sentiment scorer",
+      "summariser",
+      "controlled generator",
+      "constraint checker"
+     ],
+     "rows": [
+      [
+       "l1",
+       "the line starting ALERT:"
+      ],
+      [
+       "l2",
+       "the line starting Tone of the night"
+      ],
+      [
+       "l3",
+       "the line starting Summary"
+      ],
+      [
+       "l4",
+       "the line starting Constraint check"
+      ]
+     ]
+    },
+    {
+     "id": "status_sentence",
+     "label": "Sentence number from which the status in the alert was read",
+     "hint": "a whole number",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "lost_effect",
+     "label": "Why the damaged workflow passes its own check",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "The constraint checker is switched off when a sentence is missing",
+      "The generator invents the missing sentence",
+      "The check compares the draft with the facts the extractor produced from the shortened report, not with the truth, so a wrong fact passes; the provenance shows which sentence it came from",
+      "The workflow notices the loss and warns the reader"
+     ]
+    },
+    {
+     "id": "limits",
+     "label": "What this agent is, and what it is not",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "A language model that understands each request and decides what to do",
+      "A deployed service that other systems can call over a network",
+      "A rule-based router over local, deterministic tools: keywords decide the route, nothing is understood or deployed outside this app, and a wrong tool output flows on unless something checks it",
+      "A system that verifies every claim against the real world"
+     ]
+    }
+   ],
+   "hints": [
+    "Match the keywords: which words of each request occur in the router's rules? Remember that the generator brings the extractor and the checker with it, and that 'handover' runs everything.",
+    "In the answer table, the column 'produced by' names the tool of each line.",
+    "The alert's step lists the sentences it rests on; the status comes from the sentence that ends the report.",
+    "With the first sentence lost, read the alert's incident, device, time and person, then find them in the complete report. What did the checker compare the alert with?"
+   ],
+   "worked": "**Routes.** 'Give me the incident table' contains *table*: extractor. 'Was it a bad night, and who reported the fault?' contains *bad night* and *who*: extractor + sentiment scorer. 'Write the alert for the day shift' contains *write* and *alert*: the generator, which brings the extractor and the checker: extractor + generator + checker. 'Prepare the handover note' contains *handover*: all five tools in order.\n\n**The handover note's lines.** The ALERT: line was produced by the controlled generator from the extractor's facts (it rests on sentences 1 and 8); the Tone line by the sentiment scorer; the Summary line by the summariser (it quotes the two sentences it ranked highest, 1 and 2); the Constraint check line by the constraint checker. The status 'safe' was read from sentence **8** of the complete report (the last sentence, 'The station is safe now').\n\n**A damaged input.** Without the first sentence the extractor reads the first alarm as the incident, the gauge as the device, 21:07 as the time and Das as the reporter; the generator writes 'Alarm sounded near gauge at 21:07, reported by Das' and the checker passes it, because every claim is backed by the extractor's facts. The check guards against the generator going beyond the facts; it cannot see that the facts themselves are wrong. The provenance (sentences 1, 2 and 7 of the received report) is what lets a reader find the error.\n\n**What the agent is.** A keyword router over deterministic local tools. It understands nothing, it is not deployed anywhere, and it verifies nothing beyond its own constraints. Interpretation: provenance and checks make a workflow auditable; they do not make it correct.",
+   "pass_message": "Validated - your answers are stored in the depth record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the router's rules and the answer table with its 'produced by' column.",
+   "commit": false
+  },
+  "fiction_state": {
+   "mission": "CC14-M7",
+   "title": "Predict the story, then test the world",
+   "prompt": "Use the instrument above with the rule set *as designed*. (1) Where does each of the five choice sequences end? (2) What is the fewest number of choices that reaches a safe handover? (3) With the rule set *vent never ices*, which ending can no longer be reached? (4) Why does the sequence open, wait, wait end in a shutdown although every single choice looked harmless? (5) With the rule set *crew never returns*, which invariant does the exhaustive check report as broken?",
+   "fields": [
+    {
+     "id": "endings",
+     "label": "Ending of each choice sequence",
+     "hint": "match each row",
+     "kind": "rows",
+     "spec": "",
+     "options": [
+      "Handover",
+      "Rupture",
+      "Shutdown",
+      "Shift ends unresolved"
+     ],
+     "rows": [
+      [
+       "s1",
+       "S1: dispatch, open"
+      ],
+      [
+       "s2",
+       "S2: wait, wait, wait, wait"
+      ],
+      [
+       "s3",
+       "S3: open, wait, wait"
+      ],
+      [
+       "s4",
+       "S4: open, close, open, close, open, close, open, close"
+      ],
+      [
+       "s5",
+       "S5: open, dispatch, wait"
+      ]
+     ]
+    },
+    {
+     "id": "min_win",
+     "label": "Fewest choices that reach a safe handover",
+     "hint": "a whole number",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "unreachable",
+     "label": "Ending that becomes unreachable when the vent never ices",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "Shutdown",
+      "Rupture",
+      "Handover",
+      "Shift ends unresolved"
+     ]
+    },
+    {
+     "id": "delay_why",
+     "label": "Why open, wait, wait ends in a shutdown",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "Waiting is always dangerous, so the second wait caused the shutdown",
+      "The crew was not sent, so the shutdown is the crew's fault",
+      "Opening the vent is not allowed in this world, so the story ended",
+      "The effect of opening the vent depends on how long it stays open: nothing was wrong at the time of the choice, and the consequence arrives when the open-vent counter reaches three"
+     ]
+    },
+    {
+     "id": "invariant_fail",
+     "label": "Invariant reported broken when the crew never returns",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "Pressure stays between 0 and 10",
+      "The open-vent counter is zero whenever the vent is closed",
+      "The crew is conserved: after the inspection it is neither at the station nor out inspecting, so it has been lost",
+      "The turn counter never passes 8"
+     ]
+    }
+   ],
+   "hints": [
+    "Replay each sequence with the replay box. Watch the ending order: when two endings would apply on the same turn, the first in the order rupture, shutdown, handover, end of shift is the one that happens.",
+    "S5 inspects the compressor on the very turn the vent has been open three turns. Which ending is tested first?",
+    "Switch the rule set and read the 'times broken' column of the invariants table: only one row is not zero."
+   ],
+   "worked": "**Replays** (as designed). S1 dispatch, open: after two turns the crew is back, the compressor is inspected and the pressure is 4: *Handover*. S2 wait ×4: 6, 7, 8, 9 - *Rupture* on turn 4. S3 open, wait, wait: the vent has been open for three turns on turn 3, pressure 1: *Shutdown*. S4 alternates open and close eight times: the counter resets each time, nobody is inspected, and turn 8 arrives: *Shift ends unresolved*. S5 open, dispatch, wait: on turn 3 the crew returns and the compressor is inspected, pressure 1 - but the vent has been open for three turns, and shutdown is tested before handover: *Shutdown*. The delayed consequence outranked the success. **Fewest choices to a safe handover:** dispatch, open = 2 (the exhaustive search finds no shorter story).\n\n**Delayed consequence.** The effect of leaving the vent open depends on how long it stays open (a counter of turns). Nothing was wrong at any single choice; the story is a path through states, not a list of independent choices.\n\n**The exhaustive check.** As designed the world has 202 reachable states, no dead end, all four endings reachable and no invariant broken. With *vent never ices* there are 291 states and **Shutdown** cannot be reached. With *crew never returns* the invariant **the crew is conserved** is broken (74 transitions): after the inspection the crew is neither at the station nor away. Interpretation: a replayable, state-based story can be tested; a rule change shows up as a changed ending or a broken invariant. Limit: a tiny deterministic world, not a model of a real compressor.",
+   "pass_message": "Validated - your answers are stored in the depth record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - replay the sequences and read the exhaustive check for the chosen rule set.",
+   "commit": false
+  },
+  "bigdata_chunk": {
+   "mission": "CC15-M1",
+   "title": "Same answer, less memory",
+   "prompt": "Use the instrument above with chunks of 2,000 rows. (1) How many times fewer rows does the chunked approach hold at once than the in-memory approach? (2) How many merges does it perform? (3) Which statements about the agreement hold across the chunk sizes and offsets in the instrument? (4) Why does the one-pass sum-of-squares variance fail at a large offset? (5) What does this demonstration not show?",
+   "fields": [
+    {
+     "id": "held_ratio",
+     "label": "Times fewer rows held at once by the chunked approach",
+     "hint": "a number",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "merges",
+     "label": "Number of chunk merges with 2,000-row chunks",
+     "hint": "a whole number",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "agree",
+     "label": "Statements about the agreement that hold",
+     "hint": "choose every statement that applies",
+     "kind": "multi",
+     "spec": "",
+     "options": [
+      "The row count, the per-sensor counts and the anomaly count agree exactly",
+      "The mean and the stable-merge variance agree with the in-memory values to within rounding error",
+      "The one-pass sum-of-squares variance agrees to within rounding error at every offset",
+      "A smaller chunk changes the statistics a little, so the chunk size must be tuned for accuracy",
+      "Chunking halves the number of row visits"
+     ]
+    },
+    {
+     "id": "naive_why",
+     "label": "Why the sum-of-squares variance fails at a large offset",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "It subtracts two huge, almost equal numbers (the sum of squares and the square of the sum over n), so what is left is mostly rounding error; the stable merge never forms that difference",
+      "The data are too large for a floating-point number to hold",
+      "Sums of squares are not allowed for streaming data",
+      "The anomalies are counted twice"
+     ]
+    },
+    {
+     "id": "scale_limit",
+     "label": "What this demonstration does not show",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "That the chunked statistics are less accurate than the in-memory ones",
+      "That more memory always makes an analysis faster",
+      "That the method works as a design: it does not show a distributed platform, input and output cost, failure handling or timing at real scale",
+      "That a production big-data system has been built"
+     ]
+    }
+   ],
+   "hints": [
+    "The in-memory approach holds all 60,000 rows. Divide by the number of rows in one chunk.",
+    "Count the chunks first; each chunk after the first is merged into the running totals once.",
+    "Read the agreement table at several offsets: which rows are exact, which are small relative differences, and which one grows with the offset?"
+   ],
+   "worked": "**Counters.** The in-memory approach holds 60,000 rows at once; with 2,000-row chunks the peak is 2,000, so 60,000 / 2,000 = **30 times fewer**. There are 60,000 / 2,000 = 30 chunks; the first starts the running totals and each of the other 29 is merged: **29 merges**. Both approaches read every row the same number of times (180,000 visits: the mean pass, the deviation pass and the counting pass), so chunking saves memory, not work.\n\n**Agreement.** The row count (60,000), the per-sensor counts (7,500 each) and the anomaly count (182) agree exactly because they are sums of whole numbers. The mean and the stable-merge variance agree to within a relative difference of about 1e-15 at offset 0 and 5e-12 even at offset 1,000,000,000: rounding only. The exact value of the variance, from integer sums, is 60.4708. The one-pass sum-of-squares variance is 60.4708 at offset 0 but 60.42 at 1,000,000 and 9,927 at 1,000,000,000: wrong by a factor of 160.\n\n**Why.** At offset 10⁹ each reading squared is about 10¹⁸ and the sum of squares about 6×10²²; double precision keeps about 16 digits, so the rounding error (millions) is larger than the quantity being computed (about 3.6 million). The stable merge works with deviations from a mean, which are small. Chunk size does not change the statistics beyond rounding. **Limits.** One Python process, synthetic rows, counts of rows rather than bytes or seconds: this shows a method that bounds memory and keeps the answer, not a distributed platform, input and output cost, fault tolerance or throughput at production scale.",
+   "pass_message": "Validated - your answers are stored in the depth record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the counters table and the agreement table at more than one offset.",
+   "commit": false
+  },
+  "image_frame": {
+   "mission": "CC15-M6",
+   "title": "A pipeline is a design for an application",
+   "prompt": "Use the instrument above and judge only by the tuning images. A pipeline serves an application if it makes no error (no false region and no miss) on all of that application's tuning images. (1) For each of the four named pipelines, which application does it serve? (2) Why does P1 find none of the corrosion spots? (3) Why does P4 report a false region on a corrosion image? (4) Which pipeline should run on the lamp-panel edge camera, which can afford 2 operations per pixel? (5) What do the tuning images, and later the held-out images, not show?",
+   "fields": [
+    {
+     "id": "serves",
+     "label": "Application each named pipeline serves",
+     "hint": "match each row",
+     "kind": "rows",
+     "spec": "",
+     "options": [
+      "the lamp panel only",
+      "the corrosion images only",
+      "both",
+      "neither"
+     ],
+     "rows": [
+      [
+       "p1",
+       "P1: raw pixels, bright objects, threshold 128"
+      ],
+      [
+       "p2",
+       "P2: raw pixels, dark objects, threshold 100"
+      ],
+      [
+       "p3",
+       "P3: background subtracted, dark objects, contrast 25"
+      ],
+      [
+       "p4",
+       "P4: background subtracted, bright objects, contrast 25"
+      ]
+     ]
+    },
+    {
+     "id": "miss_why",
+     "label": "Why P1 finds none of the corrosion spots",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "The spots are too small to be seen by any pipeline",
+      "The threshold of 128 is slightly too high",
+      "The spots are darker than their surroundings, so a rule for bright objects looks for the wrong polarity, and the lit side of the pipe is one huge bright region that the area limit removes",
+      "Raw pixels cannot be thresholded"
+     ]
+    },
+    {
+     "id": "glare_why",
+     "label": "Why P4 reports a false region on a corrosion image",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "The glare patch is dark, so it is mistaken for corrosion",
+      "Subtracting the background creates new objects at random",
+      "The glare patch stands out from its surroundings in the same way a bright lamp does, so any rule for bright objects reports it",
+      "The corrosion spots are brighter than the glare"
+     ]
+    },
+    {
+     "id": "edge_pick",
+     "label": "Pipeline for the lamp-panel edge camera (2 operations per pixel)",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "P4: it makes no error either and is more robust, but it costs 7 operations per pixel, over the budget",
+      "P1: it makes no error on the lamp tuning images and costs 1 operation per pixel, inside the budget",
+      "P3: it serves the corrosion images, so it must also be best for the lamps",
+      "P2: dark objects are always easier to find"
+     ]
+    },
+    {
+     "id": "limits",
+     "label": "What the tuning and held-out images do not show",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "That a pipeline which passes the held-out images will work on every real photograph",
+      "That no pipeline can ever serve two applications",
+      "That the threshold alone decides whether a pipeline works",
+      "A few synthetic images per application show that polarity, lighting and area limits matter; they do not show accuracy on real photographs, other defects or cameras, or a learned vision model"
+     ]
+    }
+   ],
+   "hints": [
+    "Read the table of the four named pipelines: a pipeline serves an application only if its found / false / missed counts show no false region and no miss on that application's tuning images.",
+    "Open 'Look at the tuning images' for application B with P1's settings. Where are the bright pixels, and where are the spots?",
+    "P4 subtracts the background, which fixes the lighting, but keeps the rule for bright objects. What in the corrosion images is brighter than its surroundings?",
+    "Compare the costs: raw pixels cost 1 operation per pixel, subtracting the background costs 7. Which named pipelines make no error on the lamp images, and which of those fit the budget?"
+   ],
+   "worked": "**Which pipeline serves which application** (tuning images). P1 finds all 3 lit lamps with no false region (3 found / 0 / 0) but none of the 5 corrosion spots (0 / 0 / 5): it serves the lamp panel only. P2 (raw, dark) makes errors on both (lamps 0 / 2 / 3, corrosion 0 / 3 / 5): neither. P3 (background subtracted, dark) finds all 5 corrosion spots with no false region (5 / 0 / 0) but errs on the lamps (0 / 2 / 3): the corrosion images only. P4 (background subtracted, bright) finds the lamps (3 / 0 / 0) but not the corrosion spots and reports the glare (0 / 1 / 5): the lamp panel only. No pipeline serves both, because the objects have opposite polarity.\n\n**Why P1 fails on the corrosion images.** The spots are darker than the surface, so a bright-object rule looks for the wrong thing, and the lit side of the pipe is a single huge bright region that the maximum-area limit throws away. **Why P4 reports a false region.** Subtracting the background removes the lighting gradient but keeps the bright-object rule, and a glare patch is bright against its surroundings just as a lamp is.\n\n**The edge camera.** P1 and P4 both make no error on the lamp tuning images, but P4 costs 7 operations per pixel against a budget of 2; P1 costs 1: choose **P1**. The constraint is part of the design, not an afterthought. **What is not shown.** A few synthetic images per application show that polarity, lighting and area limits matter. They do not show accuracy on real photographs, other defects, other cameras or a learned vision model, and a pipeline tuned on the tuning images may still err on the held-out ones (look at the cases after you pass).",
+   "pass_message": "Validated - your answers are stored in the depth record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the named-pipeline table, the tuning images and the cost budget.",
+   "commit": false
+  },
+  "qa_estimate": {
+   "mission": "CC16-M6",
+   "title": "From evidence to a calibrated confidence",
+   "prompt": "Use the instrument above, the reference model and the scratch calculator. (1) What is the log-odds z of the example candidate under the reference model? (2) What is its confidence? (3) What share of the answered candidates are right when the reference model answers only at confidence 0.8 or more, on the validation candidates? (4) Which set of numbers gives the lowest validation Brier score? (5) What does the comparison with the raw retrieval score show? (6) What does a confidence estimated this way not claim?",
+   "fields": [
+    {
+     "id": "z_example",
+     "label": "Log-odds z of the example candidate",
+     "hint": "a number (two decimals are enough)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "p_example",
+     "label": "Confidence of the example candidate",
+     "hint": "a probability (three decimals are enough)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "precision",
+     "label": "Share of answered candidates that are right at confidence ≥ 0.8",
+     "hint": "a share between 0 and 1 (three decimals)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "best_subset",
+     "label": "Numbers that give the lowest validation Brier score",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "Retrieval score only",
+      "Retrieval score and type match",
+      "All five numbers, including answer length",
+      "Retrieval, type match, support and overlap"
+     ]
+    },
+    {
+     "id": "calib",
+     "label": "What the comparison with the raw retrieval score shows",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "The raw retrieval score is already a probability",
+      "The estimated model is better only because it uses more candidates",
+      "A lower Brier score means the model answers more candidates",
+      "The raw score is not a calibrated probability: used as one it scores far worse, while the estimated model's confidence matches how often candidates are right"
+     ]
+    },
+    {
+     "id": "limits",
+     "label": "What a confidence estimated this way does not claim",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "It says how often candidates like these were right on this synthetic data, not that a particular answer is right; it is neither the Watson service nor a reproduction of any Watson estimator",
+      "That each answer above the threshold is certainly right",
+      "That the same weights will be right for any question set",
+      "That the penalty on large weights has been proven optimal"
+     ]
+    }
+   ],
+   "hints": [
+    "Substitute the example candidate's values into z = intercept + Σ weight × value using the reference weights, one term per row, then add. Keep the sign of the intercept and of the length weight.",
+    "Confidence = 1 / (1 + e^(−z)). Use the calculator's exp: 1/(1+exp(-0.76)).",
+    "Read the row for 0.8 in the table of the reference model: the last column is the share of answered candidates that are right.",
+    "Compare the validation Brier scores in the table of four sets of numbers: the lowest wins, even by a small margin; extra numbers that carry no information do not lower it."
+   ],
+   "worked": "**Substitution** (reference model; example candidate: retrieval 0.2788, type match 1, support 0.25, overlap 0.3102, length 0.2021). z = −1.9081 + 2.0544 × 0.2788 + 1.3763 × 1 + 1.7868 × 0.25 + 1.0088 × 0.3102 − 0.1892 × 0.2021 = −1.9081 + 0.5728 + 1.3763 + 0.4467 + 0.3129 − 0.0382 = **0.762**. Confidence = 1 / (1 + e^(−0.762)) = 1 / (1 + 0.4668) = **0.682**. Sanity check: a positive log-odds means more likely right than wrong, and 0.682 lies between 0.5 and 1.\n\n**Abstention.** At confidence ≥ 0.8 the reference model answers 85 of the 200 validation candidates (coverage 0.425) and 76 of them are right: precision **0.894**. Lowering the threshold would answer more but be wrong more often.\n\n**Which numbers.** Validation Brier scores: retrieval only 0.1829, plus type match 0.1604, plus support and overlap **0.1506**, all five 0.1514. Adding the answer length does not help (it is irrelevant by construction, and its estimated weight, −0.19, is noise); the model with the four informative numbers is the best. **Calibration.** Used as a probability, the raw retrieval score has a Brier score of 0.295 against 0.151 for the estimated model; in the reliability table the model's bins sit close to the observed shares (for example 0.89 confidence against 0.89 right in the top bin), the raw score's do not.\n\n**What it does not claim.** The estimate says how often candidates like these were right in this synthetic data. It does not promise that a particular answer is right, it depends on the question set resembling the fitting candidates, and it is a local teaching model: not the IBM Watson service and not a reproduction of any internal Watson estimator.",
+   "pass_message": "Validated - your answers are stored in the depth record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the substitution into the weights and the validation tables.",
+   "commit": false
+  },
+  "depth_commit": {
+   "mission": "CC16-M8",
+   "title": "Tool, constraint, evidence",
+   "prompt": "Use the tables above at their defaults (window 6, budget 35). (1) Which tool suits each of the five workloads under its constraint? (2) By how many percent does the better six-step forecaster cut the error of the other? (3) Why does the mean ± 3σ rule miss two of the three spikes? (4) What does the comparison of forecasters across horizons teach? (5) What does the depth record you are committing support, and what does it not?",
+   "fields": [
+    {
+     "id": "choices",
+     "label": "Tool for each workload",
+     "hint": "match each row",
+     "kind": "rows",
+     "spec": "",
+     "options": [
+      "median/MAD rule",
+      "mean ± 3σ rule",
+      "naive last value",
+      "linear trend",
+      "raw bright threshold (P1)",
+      "background-subtracted dark threshold (P3)",
+      "stream + image",
+      "stream + audio"
+     ],
+     "rows": [
+      [
+       "w1",
+       "Find a run of three spike readings in the temperature stream"
+      ],
+      [
+       "w2",
+       "Forecast the next reading, one step ahead"
+      ],
+      [
+       "w3",
+       "Forecast six steps ahead"
+      ],
+      [
+       "w4",
+       "Read the lamp panel on the edge camera (2 operations per pixel)"
+      ],
+      [
+       "w5",
+       "Choose the evidence modules to run within a budget of 35 compute units"
+      ]
+     ]
+    },
+    {
+     "id": "forecast_gain",
+     "label": "Percent by which the better six-step forecaster cuts the other's error",
+     "hint": "a percentage (one decimal)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "masked",
+     "label": "Why the mean ± 3σ rule misses two of the three spikes",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "Once the first spike is inside the window, the standard deviation inflates, so the next spikes are no longer 3σ away: the spike masks its successors, while the median and MAD barely move",
+      "The spikes are too small to be detected by any rule",
+      "The mean ± 3σ rule only looks at the first reading",
+      "The window was too long"
+     ]
+    },
+    {
+     "id": "no_best",
+     "label": "What the forecasters teach across horizons",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "The linear trend is always better because it uses more of the data",
+      "The last value is always better because it is simpler",
+      "No tool wins everywhere: the last value is better one step ahead and the trend six steps ahead, so the choice depends on the task and must be checked on data not used to build the tool",
+      "The horizon does not matter for choosing a forecaster"
+     ]
+    },
+    {
+     "id": "claim",
+     "label": "What the committed depth record supports",
+     "hint": "choose one",
+     "kind": "choice",
+     "spec": "",
+     "options": [
+      "That the tools have been verified on real plant data",
+      "That the course is complete and meets its syllabus",
+      "That your own runs of every tool were verified by the course",
+      "That you operated each depth workflow on fixed teaching data and answered from the engines' results; it does not show performance on real data, a production platform or measured hardware"
+     ]
+    }
+   ],
+   "hints": [
+    "Read the table for each workload and the constraint in its row: the tool must meet the constraint and do best on the numbers shown. The forecasters have separate rows for one and six steps.",
+    "Percent cut = (error of the worse tool − error of the better tool) / error of the worse tool × 100, using the six-step table (horizon 6).",
+    "Set the window to 6 and read the flagged readings of both detectors: after the first flagged reading, what happens to the spread inside the window?"
+   ],
+   "worked": "**Choices.** (1) The median/MAD rule finds all 3 spikes (readings 13, 14, 15) with no false alarm; the mean ± 3σ rule finds 1 (reading 13). (2) One step ahead the last value has the smaller error (0.1813 against 0.2376). (3) Six steps ahead the linear trend does (0.2110 against 0.3261). (4) On the lamp panel with 2 operations per pixel, P1 makes no error on the tuning images and costs 1; P3 makes 5 errors and costs 7: P1. (5) Within a budget of 35 units the best subset of evidence modules is stream + image (cost 35, gain 2.485); stream + audio (cost 30) gains 2.079.\n\n**Percent.** (0.3261 − 0.2110) / 0.3261 × 100 = **35.3 percent**. Sanity check: the trend's error is about two thirds of the last value's, so a cut of about a third.\n\n**Masking.** Reading 13 is flagged, but it then sits inside the window: the standard deviation of the last six readings jumps, so readings 14 and 15 are no longer more than 3σ from the mean and are missed; the median and MAD barely move, so the median/MAD rule still sees them.\n\n**No tool wins everywhere.** The last value wins at one step and the trend at six: a short horizon rewards tracking the latest value, a long one rewards the trend. The rule is to choose for the task and the constraint, and to check on data the tool was not designed against. **The record.** It supports 'I operated these workflows on fixed teaching data and answered from the engines'. It does not show performance on real data, a production platform or measured hardware, and it does not by itself say the course is complete.",
+   "pass_message": "Validated - your answers are stored in the depth record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the tables at their default settings.",
+   "commit": true
+  }
+ }
+}

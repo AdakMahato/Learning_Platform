@@ -1,0 +1,132 @@
+id: CAX-8.8
+type: investigation
+arc: Arc 8 — Make the Machine Multiply
+experience_number: '8.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "Capstone: Break the Arithmetic Unit"
+short_description: One arithmetic subsystem, four independent failures, one final integrated task. Diagnose signed-multiplication, Booth, division, and control/datapath faults from evidence alone - then trace, diagnose, repair, and verify a real two-instruction sequence running on the exact arithmetic unit you just built.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - CAX-8.7
+objectives:
+  - Diagnose a signed-multiplication failure by distinguishing sign interpretation, arithmetic shift, Booth transitions, iteration count, and output width as independent possible causes.
+  - Find the first divergence in a mostly-correct Booth trace and verify the repaired product.
+  - Diagnose a division failure using the quotient/remainder verification relationship itself as evidence.
+  - Distinguish a control fault, a datapath fault, and a counter fault from the same kind of evidence.
+  - Trace, diagnose, repair, and verify a short register-level instruction sequence using this arc's full arithmetic unit.
+concepts:
+  - Arithmetic Microoperation
+  - Datapath
+  - Control Unit
+stages:
+  - type: text
+    title: "One Arithmetic Unit, Four Ways to Break It"
+    content: >
+      Everything in this capstone runs on the exact same arithmetic subsystem built across 8.1-8.7. Each mode below
+      is a genuinely different failure - the diagnostic skill is figuring out WHICH class of fault the evidence
+      actually points to, not recognizing a rehearsed symptom.
+
+  - type: visualization
+    title: "Mode A: Signed Multiplication Fails"
+    component: arithmetic_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax8_8_a
+      mode: signed_mult_failure
+      multiplicand: -9
+      multiplier: 12
+      width: 8
+
+  - type: visualization
+    title: "Mode B: A Mostly-Correct Booth Trace"
+    component: arithmetic_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax8_8_b
+      mode: booth_trace_failure
+      multiplicand: -5
+      multiplier: -7
+      width: 8
+      fault_iteration: 2
+
+  - type: visualization
+    title: "Mode C: A Faulty Division"
+    component: arithmetic_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax8_8_c
+      mode: division_failure
+      dividend: 43
+      divisor: 6
+      width: 8
+      algorithm: restoring
+
+  - type: visualization
+    title: "Mode D: Control, Datapath, or Counter?"
+    component: arithmetic_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax8_8_d
+      mode: control_datapath_fault
+      multiplicand: 9
+      multiplier: 13
+      width: 8
+
+  - type: text
+    title: "The Final Task: A Real Instruction Sequence"
+    content: >
+      Two instructions, back to back, running on this arc's arithmetic unit: R3 <- R1 x R2, then R4 <- R3 / R5.
+      Interpret the operands, predict the mathematical result, inspect what the machine actually produced, diagnose
+      where any defect really originates, repair it, and verify.
+
+  - type: visualization
+    title: "Trace, Diagnose, Repair, Verify"
+    component: arithmetic_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax8_8_integrated
+      mode: integrated
+      fault: missing_restore_divide
+      r1: -7
+      r2: 9
+      r5: 6
+      width: 8
+
+  - type: concept
+    title: "What This Arc Actually Built"
+    content: >
+      Not four disconnected algorithms - one continuous idea, applied twice. Multiplication decides which shifted
+      copies of the multiplicand to add, one bit at a time; division decides which shifted copies of the divisor
+      have been subtracted out, one bit at a time. Both run as multi-cycle control sequences on the exact same
+      registers, bus, and ALU Arc 3 built.
+    sections:
+      - title: What comes next
+        content: >
+          You now know exactly how much work this arithmetic unit performs, in cycles, for a real operation. Arc 9
+          picks up the next question directly: how does that work - and everything else this machine does - turn
+          into actual performance?
+
+  - type: completion
+    title: "The Arithmetic Unit, Fully Built and Fully Understood"
+    content: >
+      ✓ Diagnosed a signed-multiplication failure, correctly isolating the arithmetic-shift step among five
+      plausible causes
+
+
+      ✓ Found the first divergence in a mostly-correct Booth trace and verified the repaired product
+
+
+      ✓ Diagnosed a division failure using the quotient/remainder verification relationship itself as evidence
+
+
+      ✓ Distinguished a control fault, a datapath fault, and a counter fault from the same shape of evidence
+
+
+      ✓ Traced, diagnosed, repaired, and verified a real two-instruction sequence on this arc's complete arithmetic
+      unit
+
+
+      This machine can now add, subtract, multiply, and divide - unsigned and signed - and you can diagnose it when
+      any of that breaks. Arc 8 is complete.

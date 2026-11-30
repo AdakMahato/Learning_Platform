@@ -19,7 +19,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY .streamlit/ .streamlit/
-COPY app.py core_loader.py master_ui.py runners.py unified_persistence.py ./
+COPY app.py core_loader.py homepage_ui.py master_ui.py runners.py unified_persistence.py ./
+COPY assets/ assets/
 COPY dbms_story_lab/ dbms_story_lab/
 COPY ai_story_lab/ ai_story_lab/
 COPY se_story_lab/ se_story_lab/
@@ -28,6 +29,7 @@ COPY oop_story_lab/ oop_story_lab/
 COPY dsa_story_lab/ dsa_story_lab/
 COPY sd_story_lab/ sd_story_lab/
 COPY ip_story_lab/ ip_story_lab/
+COPY Networks/ Networks/
 
 RUN mkdir -p /app/data && chown -R appuser:appuser /app
 

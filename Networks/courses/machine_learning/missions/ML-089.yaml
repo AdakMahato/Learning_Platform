@@ -1,0 +1,66 @@
+id: ML-089
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "More Than One Feature"
+
+short_description: "distance alone. Then distance AND traffic. Same target, more evidence."
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Understand that a regression model can use more than one input feature to predict a single target."
+  - "See a single-feature and multi-feature model fit side by side on real data."
+
+concepts:
+  - "Multiple linear regression"
+
+stages:
+  - type: text
+    title: "One Feature Isn't the Whole Story"
+    content: >
+      Every model so far predicted `delivery_time` from `distance_km` alone. But DashDrop
+      actually has more information: traffic, weather, vehicle type. What if the model used more
+      than one of them?
+
+  - type: visualization
+    title: "One Feature vs. Two Features"
+    component: ml_coefficient_explorer
+    require_completion: true
+    config:
+      instance_id: ml089_compare
+      section: single_vs_multi
+
+  - type: concept
+    title: "Still One Target, Now Several Inputs"
+    content: >
+      Nothing about the target changed - it's still `delivery_time`, a single number. What
+      changed is the number of input features contributing to each prediction: one becomes two
+      (and, in principle, could become many more).
+
+  - type: question
+    question: "Why might adding traffic_score as a second feature change the model's training error compared to using distance alone?"
+    feedback: >
+      If traffic genuinely affects delivery time independently of distance, giving the model
+      access to that information lets it explain patterns that distance alone couldn't - often
+      (though not guaranteed) reducing error, since the model now has more relevant evidence to
+      work with.
+
+  - type: completion
+    title: "YOU UNDERSTAND MULTIPLE INPUT FEATURES"
+    content: >
+      ✓ Compared a single-feature and a two-feature model on the same target
+
+      ✓ Recognized one target can be predicted from several inputs at once
+
+
+      Next: the actual equation for a model with several inputs.
+
+
+      Next: **Multiple Linear Regression**

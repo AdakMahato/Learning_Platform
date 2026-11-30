@@ -1,0 +1,164 @@
+id: CAX-7.6
+type: investigation
+arc: Arc 7 — Keep the CPU Fed
+experience_number: '7.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 7
+title: What Does a Cache Miss Really Cost?
+short_description: Hit rate alone doesn't tell you performance. Compute a real AMAT, extend it across two cache levels with the local/global miss-rate distinction, fold it into Arc 6's own CPI model, and learn how writes are actually kept correct.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - CAX-7.5
+objectives:
+  - Compute AMAT from hit time, miss rate, and miss penalty, and refute the "AMAT = hit time × miss rate" misconception with a real number.
+  - Distinguish a local miss rate from a global one and compute a correct multilevel AMAT.
+  - Fold a real cache miss rate directly into Arc 6's effective-CPI model.
+  - Explain write-through vs. write-back, the dirty bit, and write-allocate vs. no-write-allocate with a concrete scenario.
+concepts:
+  - Hit Time
+  - Miss Rate
+  - Miss Penalty
+  - AMAT
+  - Local Miss Rate
+  - Multilevel Cache
+  - Write-Through
+  - Write-Back
+  - Dirty Bit
+  - Write-Allocate
+stages:
+  - type: concept
+    title: "Three Numbers That Describe Any Cache's Performance"
+    content: >
+      **Hit time** is how long a hit takes. **Miss rate** is the fraction of accesses that miss. **Miss penalty** is
+      the EXTRA time a miss costs on top of hit time. None of these alone describes real performance - they have to
+      be combined.
+
+  - type: visualization
+    title: Predict AMAT, then reveal the real number
+    component: cache_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax7_6_amat
+      mode: amat_calc
+      hit_time: 1.0
+      miss_rate: 0.05
+      miss_penalty: 50.0
+
+  - type: concept
+    title: "AMAT, and the Misconception It Corrects"
+    content: >
+      **AMAT (Average Memory Access Time) = hit time + miss rate × miss penalty.** Every access pays hit time - a
+      miss ADDS the penalty on top, it does not replace hit time with penalty, and it certainly does not multiply the
+      two together.
+    sections:
+      - title: The specific wrong shortcut to watch for
+        content: >
+          "AMAT = hit time × miss rate" produces a number smaller than hit time itself when miss rate is under 100% -
+          which would absurdly claim misses make average access FASTER. The real formula adds a penalty term; it
+          never shrinks the baseline hit cost.
+
+  - type: choice
+    question: "Hit time = 1 ns, miss rate = 5%, miss penalty = 50 ns gave AMAT ≈ 3.5 ns - more than 3x the hit time. Why does such a SMALL miss rate have such a LARGE effect?"
+    options:
+      - It doesn't really - 3.5 ns is not meaningfully larger than 1 ns
+      - "Miss PENALTY (50 ns) is 50x hit time; even a small fraction of accesses paying a cost that large drags the average up substantially - a small miss RATE times a large miss PENALTY can still dominate"
+      - The formula must be wrong since misses are rare
+    correct: 1
+    explanation: >
+      A rare event with a huge cost can still dominate an average - this is exactly why cache designers obsess over
+      even fractional-percent miss rate improvements once miss penalty is large.
+
+  - type: visualization
+    title: Work through a real two-level AMAT, distinguishing local from global miss rate
+    component: cache_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax7_6_multilevel
+      mode: multilevel_amat
+      t_l1: 1.0
+      mr_l1: 0.05
+      t_l2: 5.0
+      mr_l2_local: 0.20
+      t_memory: 100.0
+
+  - type: choice
+    question: "L1's miss rate is 5%, and L2's LOCAL miss rate is 20%. What fraction of ALL CPU accesses actually reach memory itself?"
+    options:
+      - "20%, because that's L2's stated miss rate"
+      - "1% (0.05 × 0.20) - only L1's misses (5%) even reach L2, and only 20% of THOSE also miss in L2, so the fraction reaching memory is the PRODUCT of the two, not either one alone"
+      - 100%, since memory is the final level
+    correct: 1
+    explanation: >
+      Local miss rate is scoped only to the requests that reached that level - multiplying the two rates together
+      gives the true fraction of ALL accesses that fall all the way through to memory, which is exactly what makes
+      L1's hit time still dominate the final AMAT despite memory being 100x slower than L1.
+
+  - type: text
+    title: "Cache Behavior Feeds Directly Into CPI"
+    content: >
+      Arc 6 built CPI_effective as a base CPI plus independent contributions from stalls and branches. A cache miss
+      is simply one more contribution to that same additive model - not a separate performance story.
+
+  - type: visualization
+    title: Fold a real cache miss rate into Arc 6's own effective-CPI model
+    component: cache_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax7_6_cpi
+      mode: cpi_connection
+      base_cpi: 1.0
+      mem_instr_fraction: 0.30
+      miss_rate: 0.05
+      miss_penalty_cycles: 40
+
+  - type: choice
+    question: "The memory contribution to CPI is fraction-touching-memory x miss rate x penalty-in-cycles. Why does the FRACTION of instructions touching memory matter, not just the miss rate?"
+    options:
+      - It doesn't matter - only the miss rate matters
+      - "An instruction that never touches memory can never suffer a cache miss at all; the memory-touching fraction scales down how much of the PROGRAM is even exposed to this cost in the first place"
+      - The fraction only matters for write instructions
+    correct: 1
+    explanation: >
+      Only memory-accessing instructions (loads/stores) can miss at all - the fraction of the instruction mix that
+      even reaches the cache is exactly what scales the miss rate's real, program-wide impact.
+
+  - type: text
+    title: "Keeping Memory and Cache Consistent Under Writes"
+    content: >
+      Everything so far assumed reads. A write raises a real question: when the CPU updates its cached copy, when -
+      if ever - does memory's own copy get updated?
+
+  - type: visualization
+    title: Step through write-through, write-back, the dirty bit, and write-allocate
+    component: cache_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax7_6_writepolicy
+      mode: write_policy_lab
+
+  - type: concept
+    title: "Write-Through, Write-Back, and the Dirty Bit"
+    content: >
+      **Write-through** updates memory on every single write, immediately - simple, always consistent, but pays a
+      real memory-write cost every time. **Write-back** updates only the cache immediately, marking the line **dirty**;
+      memory is only updated when that dirty line is later evicted. **Write-allocate** loads a missed block into the
+      cache on a write miss (so later writes to it can hit); **no-write-allocate** writes straight to memory without
+      caching the block at all.
+
+  - type: completion
+    title: "You Can Reason About Real Cache Performance and Correctness"
+    content: >
+      ✓ Computed AMAT and refuted the "hit time × miss rate" misconception with a real number
+
+
+      ✓ Distinguished local from global miss rate and computed a correct multilevel AMAT
+
+
+      ✓ Folded a real cache miss rate directly into Arc 6's own effective-CPI model
+
+
+      ✓ Explained write-through, write-back, the dirty bit, and write-allocate with a concrete case
+
+
+      Continuing this investigation, the capstone: **Keep the CPU Fed**.

@@ -1,0 +1,205 @@
+# UCS619 QC0-M2 - Bits, Random Bits and Qubits
+# Source: UCS619_ARC0_DESIGN_CONTRACTED.md section 3 (QC0-M2) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.1 and 4.
+mission:
+  id: QC0-M2
+  title: Bits, Random Bits and Qubits
+  entry: >-
+    Before the team can judge any quantum claim it needs three precise words: a bit that holds a fixed value, a random bit that follows a probability distribution, and a qubit described by complex amplitudes.
+  exit: >-
+    Explain which description is a fixed value, a probability distribution over values, or a coherent state with complex amplitudes.
+stages:
+  - id: QC0-M2-S1
+    cls: F
+    title: A stored value is not the same as what you know
+    teaching: |
+      A classical bit holds one of two logical values, **0** or **1**. It is important to separate two different things: the **value the bit physically has**, and **what an observer knows about it**.
+
+      A bit you have not looked at yet still holds one definite value. Not knowing it is a fact about *you*, not a different kind of bit.
+    interaction:
+      kind: knowledge_probe
+      prompt: "Pick a situation and see what is physical and what is knowledge."
+      scenarios:
+        known0:
+          label: "Known 0"
+          physical: "The bit holds 0."
+          knowledge: "The observer knows it is 0."
+        known1:
+          label: "Known 1"
+          physical: "The bit holds 1."
+          knowledge: "The observer knows it is 1."
+        unknown:
+          label: "Unknown to the observer"
+          physical: "The bit holds one definite value, 0 or 1 (not displayed to the observer)."
+          knowledge: "The observer does not know which. No probability model has been assumed; this is not yet a random process."
+      note: "Formative. Nothing here is scored."
+  - id: QC0-M2-S2
+    cls: G
+    title: A classical random bit
+    teaching: |
+      A **classical random bit** (a Bernoulli variable) takes the value 0 with probability *p* and 1 with probability 1 - *p*:
+
+      `P(0) = p`, `P(1) = 1 - p`.
+
+      For *N* independent trials the **expected** number of zeros is `N * p` and of ones `N * (1 - p)`. A particular run produces an **observed** count that fluctuates around the expectation. Below, the lab runs a seeded **classical** experiment. This is ordinary classical randomness: it is not a quantum state, and nothing here shows superposition.
+
+      Then answer the assessed question about the *exact distribution and expected counts*, not about the random histogram.
+    interaction:
+      kind: bernoulli_lab
+      p_default: 0.5
+      p_step: 0.01
+      n_options: [10, 100, 1000]
+      n_default: 100
+      seed: 105
+      fixture: {p0: 0.75, n: 100}
+      fields:
+        p0: "P(0)"
+        p1: "P(1)"
+        e0: "Expected number of 0s"
+        e1: "Expected number of 1s"
+      prompt: "A classical bit source has P(0) = 0.75. With N = 100 trials, give the exact distribution and the expected counts."
+    gate:
+      kind: numeric
+      key: {p0: 0.75, p1: 0.25, e0: 75, e1: 25}
+      tol: 1.0e-9
+      hints:
+        - "An expected count is not an observed count: the histogram does not have to be exactly 75/25."
+        - "Multiply the probability by the number of trials: N * p for zeros and N * (1 - p) for ones."
+      misconception: "The histogram must be exactly 75/25."
+      reveal: "P(0) = 0.75 and P(1) = 1 - 0.75 = 0.25. Expected counts: 100 x 0.75 = 75 zeros and 100 x 0.25 = 25 ones. A single seeded run can differ from 75/25; the expectation is not a promise."
+  - id: QC0-M2-S3
+    cls: G
+    title: The qubit state and its Z-measurement probabilities
+    teaching: |
+      A qubit state is written `|psi> = alpha|0> + beta|1>`. The numbers alpha and beta are **amplitudes**, and a valid state has `|alpha|^2 + |beta|^2 = 1`. This is a *state description*, not two separately readable answers.
+
+      Measuring in the computational (Z) basis gives outcome 0 with probability `|alpha|^2` and outcome 1 with probability `|beta|^2`.
+
+      Explore the examples, then match the assessed state to its Z-basis probabilities.
+    interaction:
+      kind: state_match
+      examples:
+        - {label: "(sqrt(3)/2, 1/2)", amps: [[0.8660254037844386, 0], [0.5, 0]]}
+        - {label: "(1/2, sqrt(3)/2)", amps: [[0.5, 0], [0.8660254037844386, 0]]}
+        - {label: "(1/sqrt(2), i/sqrt(2))", amps: [[0.7071067811865476, 0], [0, 0.7071067811865476]]}
+        - {label: "(0.6, 0.6)  - not normalized", amps: [[0.6, 0], [0.6, 0]]}
+      fixture: {label: "|psi> = (sqrt(3)/2)|0> + (1/2)|1>", amps: [[0.8660254037844386, 0], [0.5, 0]]}
+      prompt: "Which pair is (P(0), P(1)) for the state |psi> = (sqrt(3)/2)|0> + (1/2)|1>?"
+      choices:
+        a: "(3/4, 1/4)"
+        b: "(sqrt(3)/2, 1/2), about (0.866, 0.5)"
+        c: "(1/4, 3/4)"
+        d: "(1/2, 1/2)"
+    gate:
+      kind: choice
+      key: a
+      hints:
+        - "Square the magnitude of each amplitude."
+        - "(sqrt(3)/2)^2 = 3/4 and (1/2)^2 = 1/4."
+      wrong_feedback:
+        b: "That treats the amplitudes as probabilities. They are not: 0.866 + 0.5 is not even 1. Probabilities are the squared magnitudes."
+        c: "The two values are swapped: |0> has the larger amplitude, so P(0) is larger."
+        d: "That would need equal magnitudes; here the magnitudes differ."
+      reveal: "P(0) = |sqrt(3)/2|^2 = 3/4 and P(1) = |1/2|^2 = 1/4, and 3/4 + 1/4 = 1."
+  - id: QC0-M2-S4
+    cls: G
+    title: Three models, one histogram
+    teaching: |
+      Compare three descriptions measured in the Z basis:
+
+      * a **deterministic bit** (a fixed value),
+      * a **classical random bit** with P(0) = p (a probability distribution over definite values),
+      * a **qubit** `(sqrt(p), e^(i phi) sqrt(1 - p))` (a coherent state with complex amplitudes).
+
+      With p = 0.6 the classical bit and the qubit give the *same* Z probabilities (0.6, 0.4), whatever the phase phi. A single Z histogram cannot tell them apart. But only the qubit has an amplitude pair, and therefore only the qubit has a **relative phase** parameter. Phase-sensitive measurements (Arc 3) can distinguish them. Phase is a preview here.
+    interaction:
+      kind: model_switcher
+      p_default: 0.6
+      phase_presets: {"0": 0.0, "pi/2": 1.5707963267948966, "pi": 3.141592653589793, "3pi/2": 4.71238905358979}
+      prompt_numeric: "Z probabilities at p = 0.75 (enter P(0) for each model)."
+      fields:
+        det_p0: "Deterministic bit 0: P(0)"
+        cls_p0: "Classical random bit: P(0)"
+        qubit_p0: "Qubit, phi = pi/2: P(0)"
+      prompt_phase: "Which models retain a relative phase?"
+      models:
+        deterministic: "Deterministic bit"
+        classical: "Classical random bit"
+        qubit: "Qubit"
+      phase_options:
+        phase: "Has a phase-bearing amplitude pair"
+        no_phase: "No phase information"
+    gate:
+      kind: composite
+      parts:
+        probs:
+          kind: numeric
+          key: {det_p0: 1, cls_p0: 0.75, qubit_p0: 0.75}
+          tol: 1.0e-9
+        phase:
+          kind: classify
+          key: {deterministic: no_phase, classical: no_phase, qubit: phase}
+      hints:
+        - "One basis cannot reveal coherence: ask what each model actually stores."
+        - "The classical variable stores a distribution over definite values; it has no amplitude pair, so no relative phase."
+      misconception: "Same Z histogram means same model."
+      reveal: "Deterministic bit: (1, 0). Classical random bit: (0.75, 0.25). Qubit (sqrt(0.75), e^(i pi/2) sqrt(0.25)): P(0) = 0.75 and P(1) = 0.25, the phase does not change the Z probabilities. Only the qubit has a relative phase; the other two models do not."
+  - id: QC0-M2-S5
+    cls: F
+    title: What can the experiment tell us?
+    teaching: |
+      Each measurement shot returns **one outcome**. Repeating the experiment estimates the distribution. Rerun the sample with 10, 100 and 1000 shots: the **theory** (and the expected count) stay fixed while the observed frequency scatters less around it.
+
+      Two different models may share a Z-histogram. That does not mean they are the same physical state, and the histogram does not reveal a hidden list of both values.
+    interaction:
+      kind: shots_lab
+      p0: 0.75
+      shots: [10, 100, 1000]
+      seed: 105
+      reflect:
+        prompt: "Why can a classical mixture and a coherent qubit share one Z histogram without being the same physical state?"
+        options:
+          a: "Because the Z measurement ignores the relative phase, which only the coherent state has."
+          b: "Because the qubit secretly holds both answers and shows one at random."
+          c: "Because more shots make the two states identical."
+        feedback:
+          a: "Right: one basis cannot reveal phase."
+          b: "No: a single shot returns one outcome, and the qubit does not store two readable answers."
+          c: "No: more shots only narrow the sampling uncertainty of the estimate."
+      note: "Formative: shot counts are not graded."
+  - id: QC0-M2-S6
+    cls: G
+    title: Misconception repair - sort the descriptions
+    teaching: |
+      Sort each statement into the description it belongs to, or into the false-claim bucket. Remember: not knowing a value is **epistemic uncertainty** about a definite bit; it is not automatically a random process and it is not a quantum state.
+    interaction:
+      kind: classify_cards
+      categories:
+        deterministic: "Deterministic"
+        classical: "Classical stochastic"
+        quantum: "Quantum coherent"
+        false_claim: "False claim"
+      items:
+        fixed0: "A fixed stored 0"
+        unknown: "A value unknown to the observer, with no probability model"
+        bernoulli: "A Bernoulli bit with p = 0.75"
+        coherent: "A normalized coherent state (sqrt(0.75), e^(i pi/2) sqrt(0.25))"
+        both: '"The qubit reveals both values"'
+        ensemble: "A 50/50 ensemble of 0s and 1s"
+    gate:
+      kind: classify
+      key: {fixed0: deterministic, unknown: deterministic, bernoulli: classical, coherent: quantum, both: false_claim, ensemble: classical}
+      item_feedback:
+        unknown: "Unknown to me does not mean quantum: it is a definite underlying bit with epistemic uncertainty."
+        both: "A shot returns one classical outcome; the state is not two readable answers."
+      hints:
+        - "Distinguish not knowing a value from a coherent state."
+        - "Classical stochastic behaviour needs a stated probability distribution over definite values. A bit that simply has one definite value you have not looked at, with no probability model assumed, is deterministic."
+      reveal: "Fixed 0 and the unknown-to-observer bit are deterministic (the latter with epistemic uncertainty). The Bernoulli bit and the 50/50 ensemble are classical stochastic. The normalized amplitude pair is quantum coherent. 'The qubit reveals both values' is a false claim."
+worked_example:
+  title: A state with P(0) = 3/4
+  text: "Let |psi> = (sqrt(3)/2)|0> + (1/2)|1>. P(0) = 3/4, P(1) = 1/4. A classical random bit can have the same Z distribution without being equivalent to the coherent state; phase-sensitive measurement later distinguishes them."
+misconceptions:
+  - A qubit stores two classical bits.
+  - Amplitudes are probabilities.
+  - A fair classical coin is the same as every superposition.
+  - Repeated measurements reveal a hidden pair of answers.

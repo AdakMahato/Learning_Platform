@@ -1,0 +1,87 @@
+id: CAX-10.4
+type: investigation
+arc: Arc 10 — The Address Isn't What You Think
+experience_number: '10.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: The Table Is Bigger Than the Memory
+short_description: A flat page table works at small scale. Push the same idea to a realistic address width and watch it demand more memory than the machine could ever actually have - then discover why hierarchy fixes this.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - CAX-10.3
+objectives:
+  - Predict, then calculate exactly, how large a flat page table becomes at realistic scale.
+  - Trace a real two-level page-table walk from a binary address to a PFN.
+  - Explain precisely what multi-level structure changes (organization) and what it does NOT change (VPN width, offset, address-space size).
+  - Refute the misconception that multi-level page tables shrink the virtual address space.
+concepts:
+  - Page-Table Size
+  - Page-Table Walk
+  - Flat Page Table
+  - Multi-Level Page Table
+stages:
+  - type: visualization
+    title: "How Big Can a Flat Page Table Get?"
+    component: multi_level_page_table_lab
+    require_completion: true
+    config:
+      instance_id: cax10_4_scaling
+      mode: scaling_problem
+      virtual_address_bits: 48
+      page_size_bytes: 4096
+      pte_size_bytes: 8
+
+  - type: concept
+    title: "Multi-Level Page Table"
+    content: >
+      A **multi-level page table** splits the VPN itself into several smaller index groups. Each level's index selects
+      the NEXT, smaller table - ending, after the last level, at a PTE. The full walk is a real sequence of table
+      accesses, not a single lookup.
+
+  - type: visualization
+    title: "Trace a Real Two-Level Walk"
+    component: multi_level_page_table_lab
+    require_completion: true
+    config:
+      instance_id: cax10_4_hierarchy
+      mode: hierarchy_intro
+      virtual_address_bits: 16
+      page_size_bytes: 64
+      level_bits: [5, 5]
+      virtual_address: 44711
+
+  - type: visualization
+    title: "What Hierarchy Actually Buys You"
+    component: multi_level_page_table_lab
+    require_completion: true
+    config:
+      instance_id: cax10_4_why
+      mode: why_hierarchy_helps
+
+  - type: choice
+    question: "A flat table and a two-level table describe the SAME virtual address space. Does the VPN's total width change between them?"
+    options:
+      - "Yes - a multi-level table needs fewer VPN bits overall"
+      - "No - the VPN is still exactly as many bits as before; multi-level structure only reorganizes how those SAME bits are used to walk the mapping"
+    correct: 1
+    explanation: >
+      In the two-level example, the VPN was still 10 bits total - just split into two 5-bit level indices instead of
+      one flat 10-bit index. The address space, the VPN's meaning, and the offset are all unchanged.
+
+  - type: completion
+    title: "Hierarchy Reorganizes the Mapping, Never the Address Space"
+    content: >
+      ✓ Calculated a real, enormous flat-page-table size at realistic scale
+
+
+      ✓ Traced a real two-level page-table walk from binary address to PFN
+
+
+      ✓ Explained precisely what multi-level structure changes and what it doesn't
+
+
+      ✓ Refuted the "multi-level shrinks the address space" misconception
+
+
+      Continuing this investigation: **Translation Is Now the Bottleneck**.

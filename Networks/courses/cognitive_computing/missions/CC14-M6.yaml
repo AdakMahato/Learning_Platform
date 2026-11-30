@@ -1,0 +1,108 @@
+id: CC14-M6
+type: investigation
+arc: Arc 14 — Make Language Do Work · Practical language workflows, knowledge extraction, extractive summarization, sentiment analysis, controlled generation, and interactive fiction
+experience_number: '14.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Generate a Controlled Response
+short_description: The supervisor wants a one-line status message. Build a slot template, fill it only from extracted evidence, link every claim to its source and block claims the evidence cannot support.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- The slot list, a filled message, evidence links with spans, a missing-slot message, a claim audit, a status rule, a style-variant check and a committed message card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC14-M6-S1
+  title: Slots in a Template
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M6-S1
+    view: slots
+    intro: Identify the slots of template T1.
+- type: visualization
+  design_id: CC14-M6-S2
+  title: Fill the Template
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M6-S2
+    view: fill
+    intro: Fill T1 from R14 evidence.
+- type: visualization
+  design_id: CC14-M6-S3
+  title: Every Claim Has a Footnote
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M6-S3
+    view: evidence_links
+    intro: Link claims to evidence.
+- type: visualization
+  design_id: CC14-M6-S4
+  title: When the Evidence Is Missing
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M6-S4
+    view: missing_slot
+    intro: Handle a missing slot without guessing.
+- type: visualization
+  design_id: CC14-M6-S5
+  title: Block Unsupported Claims
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M6-S5
+    view: claim_audit
+    intro: Audit candidate claims against evidence.
+- type: visualization
+  design_id: CC14-M6-S6
+  title: Where Does the Status Come From?
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M6-S6
+    view: status_rule
+    intro: Apply the status rule.
+- type: visualization
+  design_id: CC14-M6-S7
+  title: Style Changes, Facts Do Not
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M6-S7
+    view: styles
+    intro: Compare two templates.
+- type: visualization
+  design_id: CC14-M6-S8
+  title: Commit the Message Card
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M6-S8
+    view: message_card
+    intro: Commit the message with its evidence links.
+- type: visualization
+  design_id: CC14-M6-D1
+  title: Draft, Then Check Every Claim
+  component: ccdepth_lab
+  require_completion: true
+  added_in: depth-gap
+  config:
+    stage: CC14-M6-D1
+    view: nlg
+    intro: 'Generate a status message from extracted facts and run constraints that can fail a draft - including a fluent one that says more than the facts allow.'
+- type: completion
+  title: Message with Footnotes
+  content: '✓ Calculated: ''ALERT: leak near valve at 06:40, reported by Rao. Latest status: safe.'' has 5 claims, 5 evidence links and no missing slots; a one-sentence document yields 4 claims and ''not reported''; 3 of 5 candidate claims are blocked.
+
+
+    ✓ Interpretation: a controlled generator says only what the evidence supports.
+
+
+    ✓ Limitation: templates cannot paraphrase.
+
+
+    *Next: let a story branch on evidence.*'

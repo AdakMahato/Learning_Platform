@@ -1,0 +1,213 @@
+id: CAX-4.4
+type: investigation
+arc: Arc 4 — Give Your Machine a Brain
+experience_number: '4.4'
+experience_index_in_arc: 2
+experience_count_in_arc: 6
+title: "Where the Data Actually Comes From: Operands and Addressing"
+short_description: A register field holds a NUMBER naming a register. An immediate field holds a VALUE directly. A memory field holds an ADDRESS, not the data itself - and every way an instruction can find that address turns out to be the SAME formula, EA = base + offset, applied to different situations.
+difficulty: advanced
+estimated_time: 70
+prerequisites:
+  - CAX-4.1
+objectives:
+  - Distinguish register, immediate, and memory operands by where their actual value comes from, not by syntax alone.
+  - Explain why an address is not the same thing as the data stored there.
+  - Reuse Arc 1's signed range formula to reason about the immediate field's finite range.
+  - Explain each addressing mode as the solution to a specific operand-location problem, not as vocabulary.
+  - Calculate an effective address from given base and offset values, with every intermediate step shown, including computing one by hand before any tool checks it.
+  - Recognize direct, register-indirect, and base+offset addressing as special cases of one formula, not three separate mechanisms.
+concepts:
+  - Operand
+  - Immediate Operand
+  - Addressing Mode
+  - Effective Address
+stages:
+  - type: text
+    title: "Part 1 — Three Instructions, Three Different Kinds of Field"
+    content: >
+      `ADD R1,R2,R3`, `ADDI R1,R1,#5`, and `LOAD R1,[20]` all look similar in text - a mnemonic followed by a short list
+      of things. But what those "things" actually ARE is completely different in each case, and confusing them is a
+      genuine, common mistake.
+
+  - type: visualization
+    title: See where each operand's value actually comes from
+    component: addressing_mode_lab
+    require_completion: true
+    config:
+      instance_id: cax4_4_location
+      mode: operand_location
+
+  - type: concept
+    title: Register, Immediate, and Memory Operands, Precisely
+    content: >
+      The field's content decides which of these three an operand is - and each one requires a completely different
+      amount of work to actually get the value.
+    sections:
+      - title: The three kinds
+        content: |-
+          - **Register operand**: the field holds a register NUMBER; the operand is that register's CURRENT value, read directly.
+          - **Immediate operand**: the field holds the VALUE itself, written directly into the instruction - nothing to look up.
+          - **Memory operand**: the field holds an ADDRESS; the operand is whatever value is stored AT that address - requires an actual memory access to obtain.
+      - title: "Address ≠ data - this is the single most important distinction here"
+        content: >
+          In `LOAD R1,[20]`, the number 20 is a memory ADDRESS - a location. It is NOT the operand's value. The operand's
+          actual value is whatever currently happens to be stored at Memory[20], which could be any number at all and
+          has nothing to do with the number 20 itself.
+
+  - type: choice
+    question: "In `LOAD R1,[20]`, is 20 the value being loaded into R1?"
+    options:
+      - "Yes - 20 is loaded directly into R1"
+      - "No - 20 is the memory ADDRESS being read; R1 receives whatever value is actually stored at Memory[20]"
+    correct: 1
+    explanation: >
+      This is the address-versus-data distinction, made concrete: 20 names WHERE to look, not WHAT is there. If
+      Memory[20] currently holds 7, R1 becomes 7 - a completely different number from 20 itself.
+
+  - type: text
+    title: Immediate Values Are Finite, Never Unlimited
+    content: >
+      An immediate operand has to fit inside its instruction's fixed-width field - it cannot be arbitrarily large, no
+      matter how convenient that would be.
+
+  - type: choice
+    question: Our teaching ISA's immediate field is 7 bits, signed two's complement. Using Arc 1's range formula directly, what is its representable range?
+    options:
+      - 0 to 127
+      - "-64 to 63  (that is, -2^6 to 2^6-1)"
+      - -128 to 127
+    correct: 1
+    explanation: >
+      Arc 1's signed range formula, applied here with n=7: -2^(n-1) to 2^(n-1)-1 = -2^6 to 2^6-1 = -64 to 63. -128 to 127
+      would be the range for an 8-bit field, not this 7-bit one.
+
+  - type: text
+    title: A Genuine Consequence of Finiteness
+    content: >
+      `ADDI R1, R1, #100` cannot be encoded in this ISA - 100 exceeds the 7-bit signed immediate's maximum of 63. This
+      isn't a limitation of THIS specific instruction; it's a hard boundary of the field's width, exactly like Arc 1's
+      fixed-width overflow boundary, just applied to an instruction field instead of a data register.
+
+  - type: text
+    title: "Checkpoint — Register, Immediate, and Memory Operands Are Now Distinct"
+    content: >
+      ✓ Distinguished register, immediate, and memory operands by where their value actually comes from
+
+
+      ✓ Explained precisely why an address is not the same thing as the data stored there
+
+
+      ✓ Reused Arc 1's signed range formula directly to compute the immediate field's exact finite range
+
+
+      Memory operands need an address - but there's more than one way an instruction can specify where that address
+      comes from. Part 2 shows they're all the same idea.
+
+  - type: text
+    title: "Part 2 — One Formula, Several Situations"
+    content: >
+      A memory operand needs an address - but where does that address itself come from? Sometimes it's fixed and known
+      in advance. Sometimes it's sitting in a register from an earlier computation. Sometimes it's a known distance from
+      an address held in a register. This part shows all three are the SAME underlying mechanism.
+
+  - type: visualization
+    title: Calculate an effective address, then operate every addressing mode
+    component: addressing_mode_lab
+    require_completion: true
+    config:
+      instance_id: cax4_5_modes
+      mode: addressing_modes
+
+  - type: concept
+    title: "Effective Address: One Formula, Defined"
+    content: >
+      **EA = value(Rs1) + imm7** - the effective address is the base register's current value plus the instruction's
+      immediate/offset field, computed by the exact same ALU adder Arc 3 already built.
+    sections:
+      - title: "Worked example, with every step shown"
+        content: |-
+          Given: base = 1000, offset = 24
+          Formula: EA = base + offset
+          Substituting: EA = 1000 + 24
+          Result: EA = 1024
+          Interpretation: Memory[1024] is the actual location accessed - not 1000, not 24, but their sum.
+      - title: Applied on our teaching computer's actual small memory
+        content: >
+          The formula never changes size, but our teaching computer's real programs use small addresses that fit the
+          7-bit immediate field directly (like Memory[20] or Memory[22]) - the 1000/24 example above illustrates the
+          formula with convenient round numbers, exactly as any textbook would.
+
+  - type: visualization
+    title: Compute this one yourself, before the tool checks it
+    component: addressing_mode_lab
+    require_completion: true
+    config:
+      instance_id: cax4_5_predict_ea
+      mode: predict_ea
+      base: 200
+      offset: -15
+
+  - type: choice
+    question: Given base = 200 and offset = -15, what is the effective address?
+    options:
+      - "215"
+      - "185"
+      - "-15"
+    correct: 1
+    explanation: >
+      EA = base + offset = 200 + (-15) = 185. A negative offset moves the effective address BACKWARD from the base -
+      exactly Arc 1's signed-value behavior, now applied inside an address calculation.
+
+  - type: concept
+    title: Every Addressing Mode Is a Special Case of EA = Rs1 + imm7
+    content: |-
+      - **Direct** (`LOAD R1,[20]`): Rs1 = R0 (hardwired to 0)   -> EA = 0 + 20 = 20. The address is directly in the instruction.
+      - **Register indirect** (`LOAD R1,[R4]`): imm7 = 0          -> EA = value(R4) + 0. The address is directly in a register.
+      - **Base + offset / indexed** (`LOAD R1,[R2+8]`): neither is zero -> EA = value(R2) + 8. The general case.
+    sections:
+      - title: Why R0 = 0 matters
+        content: >
+          Our teaching computer hardwires R0 to always read as 0. That single convention is what lets "direct addressing"
+          fall out of the exact same formula as every other mode - there is no separate direct-addressing hardware at
+          all, just this one formula with Rs1 fixed to a register that's always zero.
+
+  - type: choice
+    question: "LOAD R1,[R4] uses register indirect addressing. Where does the memory address actually come from?"
+    options:
+      - It's written directly in the instruction as an immediate
+      - It's the CURRENT value stored in R4
+      - It's always memory address 4
+    correct: 1
+    explanation: >
+      Register indirect means the address itself is computed elsewhere and stored in a register - R4 holds the address,
+      not the data. This is EA = value(R4) + 0, the same formula with imm7 = 0.
+
+  - type: text
+    title: A Misconception Worth Closing Directly
+    content: >
+      Addressing modes are not just "different syntax for the same thing" - they genuinely change WHERE the address
+      comes from and how many pieces of information the instruction needs. Direct addressing needs nothing but the
+      instruction itself; register indirect needs a register already holding the right address; base+offset needs both
+      a register AND a fixed distance. These are different capabilities, not stylistic choices.
+
+  - type: completion
+    title: Every Addressing Mode Is Now One Mechanism, Not a List
+    content: >
+      ✓ Distinguished register, immediate, and memory operands by where their value actually comes from, and computed
+      the immediate field's exact finite range using Arc 1's own signed-range formula
+
+
+      ✓ Explained direct, register-indirect, and base+offset addressing as one formula applied to different situations
+
+
+      ✓ Computed an effective address by hand, before any tool checked it, then verified it against the formula and a
+      negative-offset case
+
+
+      ✓ Closed the misconception that addressing modes are merely syntactic differences
+
+
+      An instruction now has a complete identity - opcode, operands, and (where relevant) an addressing mode. The next
+      question is how the machine actually finds and picks up that instruction in the first place. Continuing this
+      investigation: **The First Instruction Cycle**.

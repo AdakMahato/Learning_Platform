@@ -1,0 +1,111 @@
+id: CAX-9.1
+type: investigation
+arc: Arc 9 — Why Is This Machine Faster?
+experience_number: '9.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: What Does "Faster" Actually Mean?
+short_description: You've built this machine across eight arcs. Now learn to measure it. Break the "higher GHz = faster" reflex with two machines whose specs are deliberately non-obvious.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - CAX-8.8
+objectives:
+  - Predict and verify which of two machines finishes a real workload first, using real CPU-time calculation rather than clock rate alone.
+  - Discover that the same two machines can rank differently on a different workload.
+  - Distinguish latency (time for one job) from throughput (work completed per unit time).
+concepts:
+  - Performance
+  - Execution Time
+  - Workload
+  - Latency vs. Throughput
+stages:
+  - type: text
+    title: "Arc 9 Begins: You Built It. Now Measure It."
+    content: >
+      Across eight arcs you built one persistent machine - bits, logic, registers, an ALU, a datapath, control, a
+      pipeline, a cache, and multi-cycle arithmetic. Every one of those mechanisms consumes real execution time. This
+      arc asks a different kind of question than the ones before it: not "does it work," but "is it fast, where does
+      its time actually go, and which change would genuinely make it faster?"
+
+  - type: visualization
+    title: "Which Machine Finishes First?"
+    component: performance_comparator_lab
+    require_completion: true
+    config:
+      instance_id: cax9_1_two_machines
+      mode: two_machines_predict
+      instruction_count: 2000000000
+      machine_a_ghz: 3.5
+      machine_a_cpi: 2.0
+      machine_b_ghz: 2.8
+      machine_b_cpi: 1.0
+
+  - type: choice
+    question: "Machine A has the higher clock rate (3.5 GHz vs. 2.8 GHz). Is Machine A necessarily faster?"
+    options:
+      - "Yes - a higher clock rate always means better performance"
+      - "No - CPI and instruction count matter just as much; a higher-CPI machine can easily lose to a lower-clock-rate, lower-CPI one"
+      - "It's impossible to know without running the actual program"
+    correct: 1
+    explanation: >
+      You already calculated this directly: Machine A's higher CPI more than canceled its clock-rate advantage.
+      Clock rate is only one of three multiplied terms in CPU time - never sufficient by itself.
+
+  - type: text
+    title: "Same Machines, Different Program"
+    content: >
+      Nothing about either machine's hardware is about to change. Only the program running on it will. Watch what
+      that alone can do to the ranking.
+
+  - type: visualization
+    title: "Predict the Winner Again - a Different Workload"
+    component: performance_comparator_lab
+    require_completion: true
+    config:
+      instance_id: cax9_1_workload_dep
+      mode: workload_dependence
+      instruction_count: 2000000000
+      machine_a_ghz: 3.5
+      machine_b_ghz: 2.8
+      machine_a_cpi_workload2: 1.0
+      machine_b_cpi_workload2: 1.6
+
+  - type: concept
+    title: "Latency and Throughput, Precisely"
+    content: >
+      Two different questions get conflated constantly. **Latency** is the time for ONE job to finish, start to
+      end. **Throughput** is how much work completes per unit of time once things are running. A single CPU-time
+      comparison for one whole program (like both machine comparisons you just did) is a LATENCY comparison.
+    sections:
+      - title: Why this distinction matters beyond this experience
+        content: >
+          A system can have terrible latency for any one request but excellent throughput across many requests at
+          once (or the reverse) - Experience 9.6 will hit this exact distinction again for memory bandwidth, so hold
+          onto it now.
+
+  - type: choice
+    question: "A factory line takes 8 hours to build one car, but completes one finished car every 10 minutes once running. Which statement is correct?"
+    options:
+      - "Latency = 10 minutes, throughput = 1 car per 8 hours"
+      - "Latency = 8 hours (time for one car, start to finish), throughput = 1 car per 10 minutes (rate once running)"
+      - "Latency and throughput are the same thing here"
+    correct: 1
+    explanation: >
+      Latency is about ONE item's full journey; throughput is about the sustained completion RATE once the pipeline
+      of work is full - exactly the same distinction pipelining itself relies on.
+
+  - type: completion
+    title: "Performance Is a Relationship, Not a Number"
+    content: >
+      ✓ Predicted and verified which machine actually finishes a real workload first, from real CPU-time calculation
+
+
+      ✓ Watched the SAME two machines' ranking flip on a different workload
+
+
+      ✓ Distinguished latency from throughput with a concrete, non-CPU example
+
+
+      Clock rate alone is now off the table as a shortcut. Continuing this investigation: **The Equation Hiding
+      Inside Every Run**.

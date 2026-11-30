@@ -1,0 +1,113 @@
+id: CC-8.7
+type: lab
+arc: Arc 8 — Passing Information Through Code
+experience_number: '8.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "Run and Repair the Flow"
+short_description: "Evaluation, scheduling, blocking, cycles and staleness: run the engine, read its trace, break a dependency, make a cycle, repair it, and watch a rule change invalidate everything downstream."
+difficulty: advanced
+estimated_time: 70
+objectives:
+  - "Build an evaluation queue and produce valid topological orders."
+  - "Tell a blocked instance from a cyclic one, and read cycle evidence."
+  - "Repair a cyclic rule set and predict transitive staleness."
+concepts:
+  - Evaluation Queue
+  - Dependency Cycle
+  - Staleness
+stages:
+  - type: visualization
+    title: "Build the Evaluation Queue"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: build_queue
+
+  - type: visualization
+    title: "Find the First Ready Attribute"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: first_ready
+
+  - type: visualization
+    title: "Produce a Valid Topological Order"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: valid_order
+
+  - type: visualization
+    title: "Execute the Schedule"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: execute_schedule
+
+  - type: visualization
+    title: "Inspect the Evaluation Trace"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: inspect_trace
+
+  - type: visualization
+    title: "Blocked Attribute"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: blocked
+
+  - type: visualization
+    title: "Diagnose the Missing Dependency"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: diagnose_missing
+
+  - type: visualization
+    title: "Create a Cycle"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: create_cycle
+
+  - type: visualization
+    title: "Inspect the Cycle"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: inspect_cycle
+
+  - type: visualization
+    title: "Repair the Cycle"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: repair_cycle
+
+  - type: visualization
+    title: "Trigger Staleness"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: trigger_staleness
+
+  - type: visualization
+    title: "Evaluation Engine Challenge"
+    component: cc_arc8_m7_run_repair
+    require_completion: true
+    config:
+      mode: engine_challenge
+
+  - type: completion
+    title: "Run and Repair the Flow: Complete"
+    content: >
+      ✓ Scheduled and executed attribute evaluation
+
+      ✓ Distinguished blocked from cyclic and repaired a cycle
+
+      ✓ Predicted transitive invalidation
+
+      Next: review a whole program's information-flow system.

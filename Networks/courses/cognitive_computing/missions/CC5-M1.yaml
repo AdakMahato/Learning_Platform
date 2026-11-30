@@ -1,0 +1,101 @@
+id: CC5-M1
+type: story
+arc: Arc 5 — Follow the Error Trail · gradient descent and backpropagation
+experience_number: '5.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: Error Radar
+short_description: From prediction mismatch to a defensible gradient update. Establish baseline vocabulary and a motivating prediction miss. You will distinguish target, prediction,
+  residual, per-row loss, and aggregate loss.
+difficulty: beginner
+estimated_time: 14
+objectives:
+- Distinguish target, prediction, residual, per-row loss, and aggregate loss.
+- 'Work through real computations in: Target, Prediction, Residual; One Miss or Many?; Square or Absolute?; Build Half-Squared Loss.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC5-M1-S1
+  title: Read the Warning Light
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: error
+    view: opener
+    intro: 'From prediction mismatch to a defensible gradient update. Ungraded opener: predict what a visible miss means. Inspect one target/prediction pair before revealing
+      loss.'
+- type: visualization
+  design_id: CC5-M1-S2
+  title: Target, Prediction, Residual
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: error
+    view: residual
+    intro: Define t, ŷ, and e=ŷ−t. Select a row and toggle residual sign convention.
+- type: visualization
+  design_id: CC5-M1-S3
+  title: One Miss or Many?
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: error
+    view: rowloss
+    intro: Compare per-row error with aggregate loss. Select one or several rows.
+- type: visualization
+  design_id: CC5-M1-S4
+  title: Square or Absolute?
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: error
+    view: shape
+    intro: Compare squared error with absolute error. Move a hypothetical residual through positive/negative magnitudes.
+- type: visualization
+  design_id: CC5-M1-S5
+  title: Build Half-Squared Loss
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: error
+    view: halfsq
+    intro: Compute L=½(ŷ−t)². Set target and prediction from bounded controls.
+- type: visualization
+  design_id: CC5-M1-S6
+  title: Batch Score
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: error
+    view: batch
+    intro: Compute mean half-squared error over a tiny batch. Choose two or three fixed rows and aggregate.
+- type: visualization
+  design_id: CC5-M1-S7
+  title: Loss Is Not a Probability
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: error
+    view: notprob
+    intro: Distinguish a regression loss from a probability or confidence. Inspect a synthetic model card and label claims as supported/unsupported.
+- type: visualization
+  design_id: CC5-M1-S8
+  title: Take the First Clue
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: error
+    view: clue
+    intro: Explain which parameter might affect the miss. Change w or b in the scalar model.
+- type: completion
+  title: Error Measured
+  content: '✓ Calculated: e = ŷ − t = +0.13 for row r2 (ŷ = 0.30, t = 0.17), and L = ½e² = 0.08 for ŷ = 0.7, t = 0.3.
+
+
+    ✓ Interpretation: The loss compares two predictions on the same rows in squared target units; a miss four times larger costs sixteen times more.
+
+
+    ✓ Limitation: A regression loss is not a probability or a confidence, and this bench is synthetic.
+
+
+    *Next: turn a miss into a direction.*'

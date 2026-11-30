@@ -1,0 +1,119 @@
+id: TOC-9.5
+type: lab
+arc: Arc 9 — Give It a Stack
+experience_number: '9.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 7
+title: The Machine That Must Guess
+short_description: For even-length palindromes, nothing marks the midpoint - a real computation tree shows a nondeterministic guess, its failed branches, and its one successful branch.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-9.4
+objectives:
+  - Explain why an unmarked midpoint requires a genuine nondeterministic guess, contrasted with a separator-marked mirror language.
+  - Read a real bounded computation tree, distinguishing successful branches from failed ones.
+  - State existential acceptance precisely - nondeterminism is not randomness.
+  - Identify the storage phase, guess, and match phase needed to build a fresh NPDA.
+concepts:
+  - Nondeterministic PDA
+  - Computation Tree
+  - Existential Acceptance
+  - Computation Branch
+stages:
+  - type: visualization
+    title: "Where Does the First Half End?"
+    component: npda_guessing
+    require_completion: true
+    config:
+      mode: midpoint_problem_and_guess
+      instance_id: toc95_midpoint
+
+  - type: visualization
+    title: "Several Possible Guesses"
+    component: npda_guessing
+    require_completion: true
+    config:
+      mode: multiple_branches
+      instance_id: toc95_multibranch
+
+  - type: visualization
+    title: "A Successful Branch"
+    component: npda_guessing
+    require_completion: true
+    config:
+      mode: successful_branch
+      instance_id: toc95_success
+
+  - type: visualization
+    title: "Failed Branches"
+    component: npda_guessing
+    require_completion: true
+    config:
+      mode: failed_branches
+      instance_id: toc95_failed
+
+  - type: visualization
+    title: "The Stack's Two Jobs"
+    component: npda_guessing
+    require_completion: true
+    config:
+      mode: stack_role
+      instance_id: toc95_stackrole
+
+  - type: visualization
+    title: "Matching Input to Stack Top"
+    component: npda_guessing
+    require_completion: true
+    config:
+      mode: symbol_matching
+      instance_id: toc95_matching
+
+  - type: visualization
+    title: "Existential Acceptance"
+    component: npda_guessing
+    require_completion: true
+    config:
+      mode: existential_acceptance
+      instance_id: toc95_existential
+
+  - type: visualization
+    title: "Explore the Full Computation Tree"
+    component: npda_guessing
+    require_completion: true
+    config:
+      mode: computation_tree
+      instance_id: toc95_tree
+
+  - type: visualization
+    title: "Branch Debugger"
+    component: npda_guessing
+    require_completion: true
+    config:
+      mode: branch_debugger
+      instance_id: toc95_branchdebug
+
+  - type: visualization
+    title: "Identify the Three Phases"
+    component: npda_guessing
+    require_completion: true
+    config:
+      mode: build_npda
+      instance_id: toc95_buildnpda
+
+  - type: completion
+    title: "When the Machine Needs to Guess — Complete"
+    content: >
+      ✓ Explained why an unmarked midpoint requires a genuine nondeterministic guess
+
+
+      ✓ Read a real bounded computation tree and distinguished successful from failed branches
+
+
+      ✓ Stated existential acceptance precisely
+
+
+      ✓ Identified the storage/guess/match phases of a fresh NPDA construction
+
+      Nondeterminism, when needed, is a real tool with real branches. Next: how does a PDA actually
+      decide it has accepted?

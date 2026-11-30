@@ -1,0 +1,520 @@
+_milestones: &milestones
+  - Why a Model
+  - Layer Tour
+  - Knowledge Map
+  - Encapsulation
+  - Full Journey
+  - OSI vs. TCP/IP
+  - Diagnosis
+  - Complete
+
+id: osi_model_workshop
+
+type: workshop
+
+section: "Seeing the Whole Network"
+
+title: "🧭 Seeing the Whole Network — The OSI Model"
+
+short_description: "You've learned Ethernet, VLANs, routing, TCP, DNS, TLS, and more, in separate activities. This is the map showing exactly how they all fit together."
+
+difficulty: intermediate
+
+prerequisites: []
+
+estimated_time: 90
+
+objectives:
+  - "Name the seven OSI layers and explain each layer's core responsibility."
+  - "Map the major technologies from this course onto the correct OSI layer."
+  - "Explain encapsulation, decapsulation, and hop-by-hop vs. end-to-end behavior."
+  - "Explain the conceptual (not literal) relationship between OSI and TCP/IP."
+  - "Use the OSI model to diagnose a realistic network problem independently."
+
+concepts:
+  - "The seven OSI layers"
+  - "Encapsulation and decapsulation"
+  - "PDU terminology (bits, frames, packets, segments)"
+  - "Hop-by-hop vs. end-to-end behavior"
+  - "OSI vs. TCP/IP model"
+  - "Layered, evidence-based troubleshooting"
+  - "Protocol-to-layer mapping"
+
+modern_connections:
+  - "Layer-3 switches and other multi-layer devices"
+  - "QUIC's unconventional layer positioning"
+
+stages:
+  # ===========================================================================
+  # WHY A MODEL
+  # ===========================================================================
+  - type: visualization
+    title: "Why do we need a model at all?"
+    component: osi_layer_explorer
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: osi_why_model
+      section: why_a_model
+
+  - type: visualization
+    title: "The seven layers"
+    component: osi_layer_explorer
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: osi_seven_layers
+      section: seven_layers_overview
+
+  # ===========================================================================
+  # LAYER TOUR
+  # ===========================================================================
+  - type: visualization
+    title: "Layer 7 — Application"
+    component: osi_layer_explorer
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: osi_layer7
+      section: layer_detail
+      layer_number: 7
+
+  - type: visualization
+    title: "Layer 6 — Presentation"
+    component: osi_layer_explorer
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: osi_layer6
+      section: layer_detail
+      layer_number: 6
+
+  - type: visualization
+    title: "Layer 5 — Session"
+    component: osi_layer_explorer
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: osi_layer5
+      section: layer_detail
+      layer_number: 5
+
+  - type: visualization
+    title: "Layer 4 — Transport"
+    component: osi_layer_explorer
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: osi_layer4
+      section: layer_detail
+      layer_number: 4
+
+  - type: visualization
+    title: "Layer 3 — Network"
+    component: osi_layer_explorer
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: osi_layer3
+      section: layer_detail
+      layer_number: 3
+
+  - type: visualization
+    title: "Layer 2 — Data Link"
+    component: osi_layer_explorer
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: osi_layer2
+      section: layer_detail
+      layer_number: 2
+
+  - type: visualization
+    title: "Layer 1 — Physical"
+    component: osi_layer_explorer
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: osi_layer1
+      section: layer_detail
+      layer_number: 1
+
+  - type: choice
+    question: "A switch also performs routing between VLANs. Which statement is most accurate?"
+    options:
+      - "This is impossible - switches only operate at Layer 2"
+      - "Many modern switches (\"Layer-3 switches\") genuinely perform both switching and routing functions"
+      - "This device should be called a router instead"
+      - "This means Layer 2 and Layer 3 are the same thing"
+    correct: 1
+    explanation: "Modern devices very commonly span multiple layers. A Layer-3 switch genuinely performs both Layer-2 switching and Layer-3 routing - \"a switch is only Layer 2\" is an oversimplification, not a hard rule."
+
+  # ===========================================================================
+  # KNOWLEDGE MAP
+  # ===========================================================================
+  - type: visualization
+    title: "You already know most of this"
+    component: osi_knowledge_map
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: osi_already_learned
+      section: what_have_i_learned
+
+  - type: visualization
+    title: "Interactive knowledge map"
+    component: osi_knowledge_map
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: osi_interactive_map
+      section: interactive_map
+
+  # ===========================================================================
+  # ENCAPSULATION
+  # ===========================================================================
+  - type: visualization
+    title: "Encapsulation"
+    component: osi_encapsulation
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: osi_encapsulation
+      section: encapsulation
+
+  - type: visualization
+    title: "Decapsulation"
+    component: osi_encapsulation
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: osi_decapsulation
+      section: decapsulation
+
+  - type: visualization
+    title: "Hop-by-hop vs. end-to-end"
+    component: osi_encapsulation
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: osi_hop_vs_e2e
+      section: hop_by_hop_vs_end_to_end
+
+  - type: visualization
+    title: "What changes at a router?"
+    component: osi_encapsulation
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: osi_router_hop
+      section: router_hop
+
+  - type: visualization
+    title: "NAT's connection to this model"
+    component: osi_encapsulation
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: osi_nat_connection
+      section: nat_connection
+
+  - type: visualization
+    title: "Firewalls' connection to this model"
+    component: osi_encapsulation
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: osi_firewall_connection
+      section: firewall_connection
+
+  - type: choice
+    question: "A packet passes through 3 routers on its way to the destination. What generally stays the same, source to destination, absent NAT?"
+    options:
+      - "The Layer-2 (MAC) addresses"
+      - "The Layer-3 (IP) addresses"
+      - "Nothing stays the same"
+      - "Only the TTL/Hop Limit stays the same"
+    correct: 1
+    explanation: "Layer-2 addresses change at every hop (a fresh frame is built for each link), but Layer-3 source/destination IP addresses generally remain the same end-to-end under ordinary routing - unless a mechanism like NAT specifically intervenes."
+
+  # ===========================================================================
+  # FULL JOURNEY
+  # ===========================================================================
+  - type: visualization
+    title: "DNS → TCP/QUIC → TLS → HTTP"
+    component: osi_packet_journey
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: osi_protocol_stack
+      section: protocol_stack_journey
+
+  - type: visualization
+    title: "The complete journey: https://portal.example.edu"
+    component: osi_packet_journey
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: osi_flagship_journey
+      section: flagship_journey
+
+  # ===========================================================================
+  # OSI VS. TCP/IP
+  # ===========================================================================
+  - type: visualization
+    title: "OSI vs. TCP/IP"
+    component: osi_resource_links
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: osi_vs_tcpip
+      section: osi_vs_tcpip
+
+  - type: visualization
+    title: "Common misconceptions"
+    component: osi_resource_links
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: osi_misconceptions
+      section: misconceptions
+
+  - type: visualization
+    title: "Optional deep dives"
+    component: osi_resource_links
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: osi_deep_dives
+      section: deep_dives
+
+  # ===========================================================================
+  # DIAGNOSIS
+  # ===========================================================================
+  - type: visualization
+    title: "Layer identification quiz"
+    component: osi_layer_quiz
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: osi_quiz
+      section: quiz
+
+  - type: visualization
+    title: "Troubleshoot by layer"
+    component: osi_troubleshooting
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: osi_layered_ts
+      section: layered_troubleshooting
+
+  - type: challenge
+    title: "Read the Network"
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 6
+    description: >
+      Client → Access Point/Switch → VLAN → Router → Firewall → NAT → DNS → TCP → TLS → Web Server.
+      A fault has been injected somewhere in this path. Investigate whatever evidence you think is
+      relevant, in any order, then identify the layer, technology, evidence, and fix.
+    instructions:
+      - "Nothing is pre-labeled - use evidence, not a fixed bottom-up checklist."
+      - "This is the final synthesis of everything in this Workshop."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: osi_troubleshooting
+    require_completion: true
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: osi_master_challenge
+      section: master_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: The Seven Layers"
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A consolidated reference for the seven-layer model and where this course's concepts belong.
+    sections:
+      - title: "Layers 7-4: Application through Transport"
+        content: >
+          **Application (7):** DNS, HTTP/HTTPS, FTP/SFTP, SMTP/POP3/IMAP, SNMP. **Presentation (6)**
+          and **Session (5)** are classic OSI concepts (encoding/encryption; session management) that
+          modern Internet stacks don't necessarily implement as distinct standalone layers - TLS and
+          application-level session concepts are the closest real-world analogues, not an exact
+          match. **Transport (4):** TCP (ports, sequence numbers, ACKs, flow/congestion control) and
+          UDP.
+      - title: "Layers 3-1: Network through Physical"
+        content: >
+          **Network (3):** IPv4, subnetting, routing, NAT, IPv6 - packets are forwarded hop-by-hop
+          using end-to-end addressing. **Data Link (2):** MAC addresses, ARP (which genuinely
+          straddles Layers 2 and 3), CRC/ARQ/CSMA-CD, VLANs, STP - local-link delivery and framing.
+          **Physical (1):** the actual bits/signals over copper, fiber, or wireless media.
+
+  - type: concept
+    title: "📚 Reference: Encapsulation and the Bigger Picture"
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Reference material for this Workshop's synthesis concepts.
+    sections:
+      - title: "Encapsulation and hop behavior"
+        content: >
+          **Encapsulation** wraps data with each layer's own header on the way out (Application data
+          → TCP segment → IP packet → Ethernet frame → bits); **decapsulation** reverses this on
+          receipt. **Hop-by-hop vs. end-to-end:** Physical and Data Link are hop-by-hop; Network
+          forwards hop-by-hop using end-to-end addressing; Transport and Application are end-to-end.
+          At each router: the Layer-2 frame is rebuilt, TTL/Hop Limit decrements, but Layer-3/4
+          addressing generally survives unchanged - unless NAT specifically intervenes.
+      - title: "OSI vs. TCP/IP"
+        content: >
+          TCP/IP-style models (commonly 4-5 layers) collapse OSI's Application/Presentation/Session
+          into one Application layer, and Data Link/Physical into one Link layer. This mapping is
+          conceptual - the Internet was not literally built as seven separate protocol layers, and
+          different textbooks describe TCP/IP with different layer counts.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🧭 Seeing the Whole Network — The OSI Model"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A dedicated correction for beliefs this Workshop directly contradicts - see the interactive
+      misconceptions section earlier for the complete list with full explanations.
+    sections:
+      - title: "The most important corrections"
+        content: >
+          **OSI is not how the Internet is literally implemented** - it's a conceptual reference
+          model. **TCP is not Layer 3; IP is not Layer 4; DNS is not Layer 3; HTTP is not Layer 4** -
+          each of these is a common mix-up worth double-checking. **"A switch is only Layer 2"** and
+          **"a router only operates at Layer 3"** are both oversimplifications, since real devices
+          commonly span multiple layers. **Firewalls and NAT are not cleanly one single OSI layer**
+          either - both genuinely span layers depending on their specific function.
+
+  - type: completion
+    title: "OSI Model Mastered"
+    content: >
+      ✓ Layer 1 — Physical
+
+      ✓ Layer 2 — Data Link
+
+      ✓ Layer 3 — Network
+
+      ✓ Layer 4 — Transport
+
+      ✓ Layer 5 — Session
+
+      ✓ Layer 6 — Presentation
+
+      ✓ Layer 7 — Application
+
+      ✓ Encapsulation and decapsulation
+
+      ✓ PDU concepts
+
+      ✓ Hop-by-hop vs. end-to-end
+
+      ✓ OSI vs. TCP/IP mapping
+
+      ✓ Protocol-to-layer mapping
+
+      ✓ Layered, evidence-based troubleshooting
+
+      ✓ Direct links to every detailed resource in this course
+
+      ✓ A complete end-to-end network journey
+
+
+      You now have the map of the entire course. The individual technologies you've learned are no
+
+      longer isolated topics - they are parts of one layered network.
+
+
+      Now let's put all of those pieces together and design a network from the ground up.
+    next_action: "Continue to the next learning experience when you're ready."

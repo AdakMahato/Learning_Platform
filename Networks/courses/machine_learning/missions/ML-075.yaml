@@ -1,0 +1,79 @@
+id: ML-075
+
+type: puzzle
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Why Square the Errors?"
+
+short_description: "+4 and -4 add up to zero. That can't be right."
+
+difficulty: intermediate
+
+estimated_time: 14
+
+prerequisites: []
+
+objectives:
+  - "Understand why summing raw residuals can misleadingly cancel out to zero."
+  - "Understand that squaring prevents cancellation and penalizes larger errors more strongly."
+
+concepts:
+  - "Squared error"
+
+stages:
+  - type: text
+    title: "A Suspicious Zero"
+    content: "Two residuals from a model: `+4` and `-4`."
+
+  - type: question
+    question: "Add these two residuals together: +4 + (-4). What do you get?"
+    feedback: "+4 + (-4) = 0. Taken at face value, this could incorrectly suggest the model fit perfectly - which it clearly didn't (both predictions were off by 4)."
+
+  - type: concept
+    title: "The Problem With Simple Sums"
+    content: >
+      A total of 0 makes it LOOK like the errors cancelled out to nothing. In reality, both
+      predictions were wrong by a meaningful amount - the positive and negative signs are just
+      hiding that from a simple sum.
+
+  - type: text
+    title: "Now Square Them"
+    content: "`(+4)² + (-4)² = 16 + 16 = 32`"
+
+  - type: concept
+    title: "Why Squaring Helps"
+    content: "Squaring fixes the cancellation problem, and does something else useful too."
+    sections:
+      - title: "Prevents cancellation"
+        content: "Every squared value is positive (or zero), so errors can never hide each other by cancelling out."
+      - title: "Penalizes larger errors more strongly"
+        content: "Squaring grows faster than the error itself - a bigger mistake gets punished disproportionately more."
+
+  - type: question
+    question: "Square these three errors: 1, 2, and 5. What do you get for each?"
+    feedback: "1² = 1, 2² = 4, 5² = 25. Notice: an error of 5 (5× larger than an error of 1) becomes 25 when squared (25× larger) - squaring doesn't just scale errors, it stretches the gap between small and large ones."
+
+  - type: choice
+    question: "Two models each make one prediction error: Model A is off by 2, Model B is off by 6. How much more is Model B 'penalized' under squared error compared to raw error?"
+    options:
+      - "The same amount either way - 3× more penalty (6 is 3× larger than 2)"
+      - "Under squared error, Model B is penalized 9× more (36 vs 4), a much bigger gap than the raw 3×"
+      - "Squared error removes the difference between them entirely"
+    correct: 1
+    feedback_correct: "Right - 2² = 4 and 6² = 36. The raw errors differ by 3×, but the squared errors differ by 9× - squaring amplifies the penalty for larger mistakes."
+    feedback_incorrect: "Compute it: 2² = 4, 6² = 36. That's a 9× gap, not just the 3× gap in the raw errors - squaring amplifies large errors disproportionately."
+
+  - type: completion
+    title: "YOU UNDERSTAND WHY WE SQUARE ERRORS"
+    content: >
+      ✓ Saw raw errors misleadingly cancel to zero
+
+      ✓ Confirmed squaring prevents cancellation and penalizes large errors more
+
+
+      This is the exact idea behind the most common regression cost function. Next: turn it into
+      a real, calculable metric.
+
+
+      Next: **Mean Squared Error**

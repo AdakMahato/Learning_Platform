@@ -1,0 +1,95 @@
+id: CAX-10.1
+type: investigation
+arc: Arc 10 — The Address Isn't What You Think
+experience_number: '10.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The CPU Generated an Address. Is It Real?
+short_description: You've assumed every address the CPU produces goes straight to physical memory. Two programs using the SAME-looking address prove that assumption wrong - and open the door to virtual memory.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - CAX-9.8
+objectives:
+  - Discover why two programs can safely use the same-looking address without colliding.
+  - Distinguish a virtual address from a physical address, and name address translation as the mechanism between them.
+  - Compute and compare virtual and physical address-space sizes from real bit widths.
+  - Recognize that virtual memory is an address-space and mapping mechanism, not simply "memory stored somewhere else."
+concepts:
+  - Virtual Address
+  - Physical Address
+  - Virtual Address Space
+  - Address Translation
+stages:
+  - type: text
+    title: "Arc 10 Begins: Is That Address Even Real?"
+    content: >
+      Every arc so far has treated the address a CPU produces as a direct location in physical memory. Arc 10 breaks
+      that assumption open - starting with a genuine puzzle two programs create just by both existing.
+
+  - type: visualization
+    title: "Two Programs, the Same-Looking Address"
+    component: address_translation_lab
+    require_completion: true
+    config:
+      instance_id: cax10_1_two_programs
+      mode: two_programs
+      shared_address: "0x2040"
+
+  - type: choice
+    question: "Program A and Program B both accessed address 0x2040. Did one of them just corrupt the other's memory?"
+    options:
+      - "Yes - two accesses to the same address must collide"
+      - "Not necessarily - each address is a VIRTUAL address in its OWN program's address space; translation can map the two 0x2040's to entirely different physical locations"
+      - "No, because the operating system simply runs them at different times"
+    correct: 1
+    explanation: >
+      Translation is exactly the mechanism that reconciles this. Two virtual addresses that look identical belong to
+      two different virtual address spaces, and nothing requires them to translate to the same physical location.
+
+  - type: text
+    title: "Not 'Memory Stored Somewhere Else'"
+    content: >
+      It's tempting to think of virtual memory as just "memory kept in a different place." That's not quite it.
+      Virtual memory is primarily an ADDRESS-SPACE and MAPPING mechanism - a page can be mapped to real physical
+      memory, while some pages may not currently be resident at all. What happens when a page isn't resident is a
+      question this arc builds up to carefully (Experience 10.6) - for now, focus on the mapping itself.
+
+  - type: visualization
+    title: "How Big Are These Address Spaces?"
+    component: address_translation_lab
+    require_completion: true
+    config:
+      instance_id: cax10_1_sizes
+      mode: address_space_sizes
+      virtual_address_bits: 8
+      physical_address_bits: 6
+      transfer_va_bits: 10
+      transfer_pa_bits: 14
+
+  - type: choice
+    question: "Must a virtual address space and physical memory always be the same size?"
+    options:
+      - "Yes - otherwise addresses wouldn't make sense"
+      - "No - a program can be written as if it had more (or less) address space than the machine's real physical memory; translation is exactly what reconciles the two sizes"
+    correct: 1
+    explanation: >
+      You just calculated two examples where the sizes differed in both directions. Address-space size is a design
+      choice on each side, not a forced equality.
+
+  - type: completion
+    title: "The Address Isn't Automatically Real"
+    content: >
+      ✓ Discovered why two programs can safely share a same-looking address
+
+
+      ✓ Named virtual address, physical address, and address translation precisely
+
+
+      ✓ Computed and compared address-space sizes from real bit widths
+
+
+      ✓ Recognized virtual memory as a mapping mechanism, not "memory somewhere else"
+
+
+      Continuing this investigation: **Split the Address**.

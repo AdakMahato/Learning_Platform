@@ -1,0 +1,116 @@
+id: CC-12.7
+type: workshop
+arc: Arc 12 — Making Programs Better
+experience_number: '12.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "Build the Optimizer"
+short_description: "The whole optimization pipeline: match, check, transform, validate, execute both versions, compare behavior, measure cost, accept or reject, and record what happened."
+difficulty: advanced
+estimated_time: 90
+objectives:
+  - "Perform every stage of the pipeline on one real program."
+  - "Decide among candidates from the evidence."
+  - "Run a bounded pipeline on a new program and read its provenance."
+concepts:
+  - Optimization Pipeline
+  - Optimization Pass
+  - Pass Order
+  - Idempotence of a Pass
+  - Pass Interaction
+  - Optimization Rule
+stages:
+  - type: visualization
+    title: "Meet the Optimization Pipeline"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: meet_pipeline
+
+  - type: visualization
+    title: "Choose the Rule"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: choose_rule
+
+  - type: visualization
+    title: "Match the Pattern"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: match_pattern
+
+  - type: visualization
+    title: "Check Preconditions"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: check_preconditions
+
+  - type: visualization
+    title: "Transform"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: transform
+
+  - type: visualization
+    title: "Validate the New IR"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: validate_new_ir
+
+  - type: visualization
+    title: "Execute the Baseline"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: execute_baseline
+
+  - type: visualization
+    title: "Execute the Candidate"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: execute_candidate
+
+  - type: visualization
+    title: "Compare Behavior"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: compare_behavior
+
+  - type: visualization
+    title: "Compare Cost"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: compare_cost
+
+  - type: visualization
+    title: "Accept or Reject"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: accept_or_reject
+
+  - type: visualization
+    title: "Run the Pipeline on a New Program"
+    component: cc_arc12_m7_build_the_optimizer
+    require_completion: true
+    config:
+      mode: run_pipeline_new
+
+  - type: completion
+    title: "Build the Optimizer: Complete"
+    content: >
+      ✓ You ran every stage of the optimization process yourself.
+
+      ✓ You accepted and rejected candidates from checked evidence.
+
+      ✓ You ran a bounded pipeline and read its provenance.
+
+      Next: the capstone asks you to review an optimizer's report.

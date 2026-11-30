@@ -1,0 +1,109 @@
+id: CC-6.7
+type: investigation
+arc: Arc 6 — When the Parser Breaks
+experience_number: '6.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Stop the Cascade
+short_description: Multi-error diagnosis and provenance - root vs consequence, strategy comparison, and preserved valid regions, using a real cascade fixture.
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - Correctly classify a real secondary incident's provenance from actual trace relationships, never a hard-coded label.
+  - Compare all four real recovery strategies on identical input, from independent fresh state.
+  - Inspect real evidence of whether valid surrounding code was preserved or discarded.
+concepts:
+  - Cascade Error
+  - Recovery Provenance
+  - Incident Genealogy
+stages:
+  - type: visualization
+    title: "One Error, Many Messages"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: one_error_many_messages
+
+  - type: visualization
+    title: "Which One Is Real?"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: which_one_is_real
+
+  - type: visualization
+    title: "Root vs Consequence"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: root_vs_consequence
+
+  - type: visualization
+    title: "Recovery Provenance"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: recovery_provenance
+
+  - type: visualization
+    title: "Compare Strategies"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: compare_strategies
+
+  - type: visualization
+    title: "Count What Matters"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: count_what_matters
+
+  - type: visualization
+    title: "Avoid Double Reporting"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: avoid_double_reporting
+
+  - type: visualization
+    title: "Preserve Good Regions"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: preserve_good_regions
+
+  - type: visualization
+    title: "Multi-Incident Timeline"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: multi_incident_timeline
+
+  - type: visualization
+    title: "Recovery Strategy Selection"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: strategy_selection
+
+  - type: visualization
+    title: "Incident Reconstruction"
+    component: cc_arc6_cascade
+    require_completion: true
+    config:
+      mode: incident_reconstruction
+
+  - type: completion
+    title: "Stop the Cascade: Complete"
+    content: >
+      ✓ Classified real secondary incidents' provenance from actual trace relationships
+
+
+      ✓ Compared all four real recovery strategies on identical input
+
+
+      ✓ Inspected real evidence of preserved vs discarded valid regions
+
+
+      Next: the capstone - integrated Parser Incident Command.

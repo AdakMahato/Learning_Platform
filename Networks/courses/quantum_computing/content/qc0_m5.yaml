@@ -1,0 +1,150 @@
+# UCS619 QC0-M5 - Measurement Gives Outcomes, Not a Peek at Both Values
+# Source: UCS619_ARC0_DESIGN_CONTRACTED.md section 3 (QC0-M5) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.1 and 4.
+mission:
+  id: QC0-M5
+  title: Measurement Gives Outcomes, Not a Peek at Both Values
+  entry: >-
+    The team has a state description. Now they must interpret what an experiment on it can and cannot show: one outcome per shot, a distribution over many shots, and what repeated measurement of the same system means.
+  exit: >-
+    Interpret one result versus a distribution, and explain that measuring a qubit yields an outcome according to the state and the measurement, not a readout of every amplitude.
+stages:
+  - id: QC0-M5-S1
+    cls: F
+    title: One shot
+    teaching: |
+      A qubit is prepared and measured **once** in the computational (Z) basis. One run produces exactly one classical outcome, 0 or 1. Here the prepared state has `P(0) = 0.75`. Press the button and record what you see.
+
+      One outcome tells you very little about the state. Press several times and notice what you can and cannot conclude.
+    interaction:
+      kind: single_shot
+      p0: 0.75
+      seed: 105
+      note: "Formative. Each press is one fresh preparation and measurement. Nothing is scored."
+  - id: QC0-M5-S2
+    cls: F
+    title: Repeated shots estimate a distribution
+    teaching: |
+      Repeating the **whole experiment** (prepare, then measure) many times gives a histogram that estimates the probabilities. This is *repeated preparation*. It is not the same as measuring the *same* system again and again, which is the subject of stage S4.
+
+      Predict first, then choose the number of shots and compare with the theory `P(0) = 0.75`.
+    interaction:
+      kind: repeated_shots
+      p0: 0.75
+      shots: [1, 10, 100, 1000]
+      seed: 105
+      predict:
+        prompt: "With theory P(0) = 0.75 / P(1) = 0.25, which outcome will dominate for many shots?"
+        options: {zero: "Outcome 0", one: "Outcome 1", equal: "They will be equal"}
+        key: zero
+        feedback: {zero: "Right: the more likely outcome dominates for many shots, though not exactly 75/25.", one: "Outcome 1 has the smaller probability (0.25).", equal: "Equal counts would need P(0) = P(1) = 0.5."}
+      note: "Formative. Your prediction is not scored."
+  - id: QC0-M5-S3
+    cls: G
+    title: Theory, expectation and sample
+    teaching: |
+      Keep three things apart:
+
+      * the **theory** `p0` (for example `p0 = 0.6`),
+      * the **expected count** `N p0` (for `N = 50` shots that is `50 x 0.6 = 30` zeros),
+      * the **observed count** in one finite sample (one run might give `k0 = 33`).
+
+      The expectation is an average over many hypothetical repetitions. It is not a promise about any one run. The **empirical frequency** `k0 / N` estimates `p0`, and fluctuates.
+    interaction:
+      kind: theory_vs_sample
+      report: {p0: 0.75, n: 100, k0: 71, k1: 29}
+      fields: {exp: "Expected number of zeros N p0", obs: "Observed number of zeros in the report", freq: "Empirical frequency of 0 (k0 / N)"}
+      choice:
+        prompt: "Which statement is correct?"
+        options:
+          a: "Exactly 75 zeros are guaranteed in 100 shots."
+          b: "75 is the expected number of zeros; any single run can differ from it."
+          c: "At least 70 zeros are guaranteed."
+          d: "A run with 71 zeros shows the theory p0 = 0.75 is wrong."
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {exp: 75, obs: 71, freq: 0.71}, tol: 1.0e-9}
+        choice: {kind: choice, key: b}
+      hints:
+        - "Separate the average over many repetitions from what one trial returned."
+        - "Compare 75 expected with 71 observed: the gap is ordinary sampling fluctuation."
+      wrong_feedback: {a: "Expected does not mean guaranteed.", c: "No lower bound is guaranteed by the theory.", d: "A deviation of 4 zeros in 100 shots is unremarkable for p0 = 0.75."}
+      misconception: "Expected means guaranteed."
+      reveal: "Expected zeros: 100 x 0.75 = 75. Observed: 71. Empirical frequency 71/100 = 0.71. 75 is an expectation, not a guarantee; a single run fluctuates around it."
+  - id: QC0-M5-S4
+    cls: G
+    title: Measure again - same system or fresh preparation?
+    teaching: |
+      In ideal projective measurement, after a Z measurement returns outcome `m` the system is left in the state `|m>`. An **immediate repeat** Z measurement on that same system therefore returns `m` again with probability 1.
+
+      If instead you **reset and re-prepare** the same state, you start a fresh trial with that state's original probabilities. In the timeline below the prepared state is `(sqrt(3)/2)|0> + (1/2)|1>`, whose Z probabilities are `P(0) = 3/4` and `P(1) = 1/4`.
+
+      Follow the two branches in the timeline.
+    interaction:
+      kind: repeat_measure
+      prep: {amps: [0.8660254037844386, 0.5], label: "(sqrt(3)/2)|0> + (1/2)|1>"}
+      seed: 105
+      fixture_text: "First Z measurement of |+> returned 1. Then, without reset, the same system is measured again."
+      fields: {same: "Probability that the second outcome is again 1 (same system, no reset)", fresh0: "Fresh preparation of |+>: P(0)", fresh1: "Fresh preparation of |+>: P(1)"}
+    gate:
+      kind: numeric
+      key: {same: 1, fresh0: 0.5, fresh1: 0.5}
+      tol: 1.0e-9
+      hints:
+        - "Without a reset the system keeps its post-measurement state."
+        - "After the first outcome 1 the ideal post-measurement state is |1>."
+      item_feedback: {same: "Not every measurement is a fresh trial: a repeat without reset acts on the post-measurement state.", fresh0: "A re-prepared |+> has equal probability for 0 and 1."}
+      misconception: "Every measurement is fresh."
+      reveal: "After the first outcome 1 the ideal post-measurement state is |1>, so an immediate repeat returns 1 with probability 1. After reset and re-preparation of |+> the Z distribution is again (1/2, 1/2)."
+  - id: QC0-M5-S5
+    cls: F
+    title: What a Z measurement does not reveal
+    teaching: |
+      A single outcome never exposes both amplitudes, and a single basis cannot determine **relative phase**. Different states can have identical Z statistics. Compare two states below and note what the Z experiment cannot tell apart.
+    interaction:
+      kind: same_stats
+      states:
+        plus: {label: "|+> = (|0> + |1>)/sqrt(2)", amps: [[0.7071067811865476, 0], [0.7071067811865476, 0]]}
+        minus: {label: "|-> = (|0> - |1>)/sqrt(2)", amps: [[0.7071067811865476, 0], [-0.7071067811865476, 0]]}
+        quarter: {label: "(|0> + i|1>)/sqrt(2)", amps: [[0.7071067811865476, 0], [0, 0.7071067811865476]]}
+      predict:
+        prompt: "To tell |+> and |-> apart you will need:"
+        options: {same: "More Z shots.", basis: "A different measurement basis (formalised in Arc 3).", copy: "Nothing, they are already identical."}
+        key: basis
+        feedback: {same: "More shots only narrow the estimate of the same Z probabilities.", basis: "Right: relative phase shows up in another basis.", copy: "They are different states that happen to share Z statistics."}
+      note: "Formative. Nothing is scored."
+  - id: QC0-M5-S6
+    cls: G
+    title: Interpret a 100-shot report
+    teaching: |
+      A 100-shot Z-basis report for a source with `p0 = 0.75`: `k0 = 71`, `k1 = 29`. Compute the empirical frequency, the expected zero count and the deviation of the observed count from it, then select every statement that is a justified interpretation.
+    interaction:
+      kind: report_interpret
+      report: {p0: 0.75, n: 100, k0: 71, k1: 29}
+      fields: {f0: "Empirical frequency f0 = k0 / N", exp: "Expected zero count N p0", dev: "Deviation k0 - N p0"}
+      statements:
+        fluct: "A count of 71 is an ordinary fluctuation around the expected 75."
+        basis: "The report estimates the Z-basis probabilities only."
+        phase: "A single basis does not determine the relative phase of the amplitudes."
+        amps: "The histogram reveals the two amplitudes."
+        both: "Each shot read out a hidden pair of answers, 0 and 1."
+        broken: "The source must be faulty because 71 is not 75."
+      prompt_statements: "Select every justified interpretation."
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {f0: 0.71, exp: 75, dev: -4}, tol: 1.0e-9}
+        interp: {kind: multiselect, correct: [fluct, basis, phase], decoy: [amps, both, broken], min_true: 3}
+      hints:
+        - "A histogram in one basis estimates that basis's outcome probabilities."
+        - "A single basis does not determine relative phase; and a gap of 4 counts in 100 shots is ordinary sampling noise."
+      misconception: "One histogram reveals the amplitudes."
+      reveal: "f0 = 71/100 = 0.71, expected zeros 100 x 0.75 = 75, deviation 71 - 75 = -4. Justified: the deviation is ordinary fluctuation; the report only estimates Z probabilities; one basis does not fix relative phase. Not justified: that it reveals amplitudes, a hidden pair of answers, or a faulty source."
+worked_example:
+  title: p0 = 0.75, N = 100
+  text: "The expected number of zeros is N p0 = 75. A particular run may return 71, 76 or 80; 75 is the expectation, not a promise. The assessment grades the expected count and the interpretation, not a fixed random histogram."
+misconceptions:
+  - One shot estimates a distribution.
+  - 100 shots must give exactly 75 zeros.
+  - Repeated measurement is always a fresh independent sample.
+  - Measurement reads the full quantum state.

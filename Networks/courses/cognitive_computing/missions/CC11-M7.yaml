@@ -1,0 +1,108 @@
+id: CC11-M7
+type: investigation
+arc: Arc 11 — Constraints and Choice · Constraint satisfaction, propagation, search heuristics, consistency, and metareasoning
+experience_number: '11.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Spend Computation Where It Can Help
+short_description: Aster's planner runs on a station computer with a clock. Price search in node and revise-step units, separate what was measured from what was estimated, and decide when extra reasoning pays.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- A net-value calculation, a measured-versus-estimated comparison, budget exhaustion handling, a strategy table with a best choice, a propagate-first decision, a do-not-over-compute decision, a budget-sensitivity result and a committed strategy note.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC11-M7-S1
+  title: Price a Finished Search
+  component: cc11_budget_lab
+  require_completion: true
+  config:
+    stage: CC11-M7-S1
+    view: net_value
+    intro: Compute the net value of an answer.
+- type: visualization
+  design_id: CC11-M7-S2
+  title: Measured Versus Estimated
+  component: cc11_budget_lab
+  require_completion: true
+  config:
+    stage: CC11-M7-S2
+    view: measured_estimated
+    intro: Keep the two columns separate.
+- type: visualization
+  design_id: CC11-M7-S3
+  title: A Budget Runs Out
+  component: cc11_budget_lab
+  require_completion: true
+  config:
+    stage: CC11-M7-S3
+    view: cap_exhausted
+    intro: Read an exhausted run correctly.
+- type: visualization
+  design_id: CC11-M7-S4
+  title: The Strategy Table
+  component: cc11_budget_lab
+  require_completion: true
+  config:
+    stage: CC11-M7-S4
+    view: strategy_table
+    intro: Compare four strategies under the cap and choose.
+- type: visualization
+  design_id: CC11-M7-S5
+  title: Propagate First, or Just Search?
+  component: cc11_budget_lab
+  require_completion: true
+  config:
+    stage: CC11-M7-S5
+    view: propagate_first
+    intro: Decide whether preprocessing pays.
+- type: visualization
+  design_id: CC11-M7-S6
+  title: When More Reasoning Does Not Pay
+  component: cc11_budget_lab
+  require_completion: true
+  config:
+    stage: CC11-M7-S6
+    view: not_worth_it
+    intro: Refuse an unhelpful heuristic investment.
+- type: visualization
+  design_id: CC11-M7-S7
+  title: How Big a Budget Is Enough?
+  component: cc11_budget_lab
+  require_completion: true
+  config:
+    stage: CC11-M7-S7
+    view: cap_sweep
+    intro: Sweep the node cap for the best strategy.
+- type: visualization
+  design_id: CC11-M7-S8
+  title: Commit the Strategy Note
+  component: cc11_budget_lab
+  require_completion: true
+  config:
+    stage: CC11-M7-S8
+    view: strategy_note
+    intro: Record the strategy and budget with their recomputed value.
+- type: visualization
+  design_id: CC11-M7-D1
+  title: Is Thinking Harder Worth It?
+  component: ccdepth_lab
+  require_completion: true
+  added_in: depth-gap
+  config:
+    stage: CC11-M7-D1
+    view: voc
+    intro: 'Decide whether a further diagnostic computation is worth its cost - and discover when even a free one would change nothing.'
+- type: completion
+  title: Computation Priced
+  content: '✓ Calculated: on CSP-5 with a 100-node cap three strategies are cut off (−5.00) while MRV+degree+FC finishes in 15 nodes (net 59.25); on CSP-2 AC-3 first costs 0.12 versus 1.20 for plain search.
+
+
+    ✓ Interpretation: measured counts, estimated bounds and declared utilities are different things.
+
+
+    ✓ Limitation: the utilities are teaching values.
+
+
+    *Next: choose Aster''s next reasoning move.*'

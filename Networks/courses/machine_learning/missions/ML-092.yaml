@@ -1,0 +1,77 @@
+id: ML-092
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Polynomial Curves"
+
+short_description: "A straight line can't follow this. What if we let the model curve?"
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Understand polynomial regression as a feature transformation, not a fundamentally different kind of learner."
+  - "Observe underfitting, a useful fit, and overfitting as the polynomial degree increases."
+
+concepts:
+  - "Polynomial regression"
+
+stages:
+  - type: text
+    title: "Back to Speed and Fuel"
+    content: >
+      ML-088 showed a straight line can't capture the speed/fuel-consumption relationship well.
+      What if the model were allowed to curve?
+
+  - type: visualization
+    title: "Increase the Degree"
+    component: ml_polynomial_viewer
+    require_completion: true
+    config:
+      instance_id: ml092_poly
+      section: explore
+      x: [20, 30, 40, 50, 60, 70, 80, 90, 100, 110]
+      y: [9.8, 8.1, 7.0, 6.4, 6.2, 6.5, 7.2, 8.3, 9.9, 11.8]
+
+  - type: concept
+    title: "Polynomial Regression Is Still Linear Regression"
+    content: >
+      This isn't a fundamentally new kind of model. **Polynomial regression is a feature
+      transformation**: instead of giving the model just `x`, you also give it `x²`, `x³`, and so
+      on, then fit an ordinary linear model on those transformed features.
+    sections:
+      - title: "Linear model on original feature vs. linear model on polynomial features"
+        content: "y = m·x + b is linear in x. y = a·x² + m·x + b is still LINEAR in its coefficients (a, m, b) - it's just being applied to a transformed input (x²) alongside the original one."
+
+  - type: question
+    question: "Describe what happened as you increased the degree from 1 to 5 - specifically, what changed about how well the curve fit versus how it looked."
+    feedback: >
+      Degree 1 (a straight line) clearly underfits - it can't follow the real U-shape at all.
+      Degree 2 or 3 track the real shape well. By degree 5, the curve starts bending in ways
+      that seem to chase individual points rather than the overall trend - a visual sign of
+      overfitting, even though its training error looks the best of all.
+
+  - type: concept
+    title: "Reinforcement: Underfitting and Overfitting"
+    content: >
+      This is exactly Arc 1's underfitting/overfitting lesson, now visible as an actual curve:
+      too simple (straight line) misses real structure; too flexible (very high degree) starts
+      fitting noise instead of signal.
+
+  - type: completion
+    title: "YOU UNDERSTAND POLYNOMIAL REGRESSION CONCEPTUALLY"
+    content: >
+      ✓ Increased polynomial degree and watched underfitting turn into overfitting
+
+      ✓ Understood polynomial regression as a feature transformation, not a new kind of learner
+
+
+      Next: don't just eyeball it - measure which degree actually generalizes best.
+
+
+      Next: **How Complex Should the Model Be?**

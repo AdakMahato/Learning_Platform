@@ -1,0 +1,110 @@
+id: TOC-13.7
+type: puzzle
+arc: Arc 13 — When a Stack Isn't Enough
+experience_number: '13.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Mapping the CFL Boundary
+short_description: Classify a run of unfamiliar-looking languages - some deceptively complicated but context-free, some deceptively simple but not - using the full toolkit built so far, and transfer it to a language you have not seen.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-13.6
+objectives:
+  - Form and test a pre-classification hypothesis before building anything.
+  - Use a PDA construction attempt as one form of evidence toward context-freeness.
+  - Use a CFG construction attempt as another, independent form of evidence.
+  - Correctly classify a language that looks complicated but is context-free.
+  - Correctly classify a language that looks simple but is not context-free.
+  - Transfer the full classification process to a genuinely new language.
+concepts:
+  - CFL Pumping Lemma
+  - Decomposition Case Analysis
+stages:
+  - type: visualization
+    title: "Form a Pre-Classification Hypothesis"
+    component: cfl_boundary_lab
+    require_completion: true
+    config:
+      mode: pre_classification
+      instance_id: toc137_preclass
+
+  - type: visualization
+    title: "The PDA Challenge"
+    component: cfl_boundary_lab
+    require_completion: true
+    config:
+      mode: pda_challenge
+      instance_id: toc137_pdachallenge
+
+  - type: visualization
+    title: "The CFG Challenge"
+    component: cfl_boundary_lab
+    require_completion: true
+    config:
+      mode: cfg_challenge
+      instance_id: toc137_cfgchallenge
+
+  - type: visualization
+    title: "Apply Pumping Pressure"
+    component: cfl_boundary_lab
+    require_completion: true
+    config:
+      mode: pumping_pressure
+      instance_id: toc137_pumpingpressure
+
+  - type: visualization
+    title: "Apparently Complicated, but Context-Free"
+    component: cfl_boundary_lab
+    require_completion: true
+    config:
+      mode: apparently_complicated_but_cfl
+      instance_id: toc137_complicatedbutcfl
+
+  - type: visualization
+    title: "Apparently Simple, but Not Context-Free"
+    component: cfl_boundary_lab
+    require_completion: true
+    config:
+      mode: apparently_simple_but_non_cfl
+      instance_id: toc137_simplebutnoncfl
+
+  - type: visualization
+    title: "Evidence vs. Proof, Revisited"
+    component: cfl_boundary_lab
+    require_completion: true
+    config:
+      mode: evidence_vs_proof
+      instance_id: toc137_evidencevsproof
+
+  - type: visualization
+    title: "Transfer to a New Language"
+    component: cfl_boundary_lab
+    require_completion: true
+    config:
+      mode: transfer_problem
+      instance_id: toc137_transfer
+
+  - type: visualization
+    title: "The Boundary Map"
+    component: cfl_boundary_lab
+    require_completion: true
+    config:
+      mode: boundary_map
+      instance_id: toc137_boundarymap
+
+  - type: completion
+    title: "Mapping the CFL Boundary — Complete"
+    content: >
+      ✓ Classified several languages using PDA and CFG construction attempts as evidence
+
+
+      ✓ Correctly classified a deceptively complicated context-free language
+
+
+      ✓ Correctly classified a deceptively simple non-context-free language
+
+
+      ✓ Transferred the full classification process to a genuinely new language
+
+      Next: the capstone - apply everything to a language you have never seen before.

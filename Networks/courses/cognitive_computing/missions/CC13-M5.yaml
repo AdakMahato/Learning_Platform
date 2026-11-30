@@ -1,0 +1,98 @@
+id: CC13-M5
+type: investigation
+arc: Arc 13 — The Structure Beneath Language · Grammar, parsing, ambiguity, semantic representation, and interpretation
+experience_number: '13.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Two Trees, Two Meanings?
+short_description: A report says the operator 'inspected the pump with the gauge'. Did the operator use the gauge, or does the pump have a gauge? The grammar allows both. Count, draw and compare the readings, and test a disambiguation rule against what supervisors meant.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Parse counts, attachment diagnoses, the growth of ambiguity with extra prepositional phrases, a classification of sentences as ambiguous/unambiguous/ungrammatical, a policy application, a slot comparison, a measured policy accuracy and an ambiguity report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC13-M5-S1
+  title: How Many Parses?
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M5-S1
+    view: parse_counts
+    intro: Count the parses of four sentences.
+- type: visualization
+  design_id: CC13-M5-S2
+  title: Draw Both Trees
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M5-S2
+    view: two_trees
+    intro: Identify which tree attaches the PP where.
+- type: visualization
+  design_id: CC13-M5-S3
+  title: More Phrases, More Readings
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M5-S3
+    view: growth
+    intro: See how ambiguity grows.
+- type: visualization
+  design_id: CC13-M5-S4
+  title: Ambiguous, Unambiguous or Ungrammatical?
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M5-S4
+    view: classify_counts
+    intro: Classify sentences by parse count.
+- type: visualization
+  design_id: CC13-M5-S5
+  title: A Policy to Pick One
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M5-S5
+    view: policy_la
+    intro: Apply low attachment (LA).
+- type: visualization
+  design_id: CC13-M5-S6
+  title: Same Words, Different Slots
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M5-S6
+    view: slot_diff
+    intro: Compare the two meanings of s3 slot by slot.
+- type: visualization
+  design_id: CC13-M5-S7
+  title: A Policy Is a Bet
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M5-S7
+    view: policy_accuracy
+    intro: Measure LA against what supervisors meant.
+- type: visualization
+  design_id: CC13-M5-S8
+  title: File the Ambiguity Report
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M5-S8
+    view: ambiguity_report
+    intro: Commit a report for s3.
+- type: completion
+  title: Readings Counted
+  content: '✓ Calculated: s3 has 2 readings, s4 3, the three-PP sentence 4; policy LA picks the NP-attached reading in all four test sentences and matches the supervisors'' intent in 2 of 4.
+
+
+    ✓ Interpretation: ambiguity is a property of the grammar and the sentence, and a disambiguation policy is a bet.
+
+
+    ✓ Limitation: LA ignores meaning.
+
+
+    *Next: turn syntax into semantic structure.*'

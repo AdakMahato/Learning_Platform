@@ -1,0 +1,103 @@
+id: ML-046
+
+type: lab
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Put Every Feature on the Same Starting Line"
+
+short_description: "x' = (x − min) / (max − min). Squeeze every value into 0–1, without losing its position."
+
+difficulty: intermediate
+
+estimated_time: 25
+
+prerequisites: []
+
+objectives:
+  - "Apply the min-max normalization formula by hand, with every intermediate step shown."
+  - "Interpret a normalized value in terms of its original position within the range."
+
+concepts:
+  - "Normalization"
+
+stages:
+  - type: text
+    title: "One Fix for the Scale Problem: Normalization"
+    content: >
+      One way to solve the scale problem from the last activity: rescale every value in a column
+      so it falls between 0 and 1, based on that column's own minimum and maximum.
+
+  - type: concept
+    title: "The Formula"
+    content: "`x' = (x − min) / (max − min)`"
+    sections:
+      - title: "x"
+        content: "The original value you're normalizing."
+      - title: "min"
+        content: "The smallest value in that column."
+      - title: "max"
+        content: "The largest value in that column."
+      - title: "x'"
+        content: "The normalized result - always between 0 and 1 for a value inside [min, max]."
+
+  - type: visualization
+    title: "Original Scale"
+    component: ml_number_line
+    config:
+      label: "Temperatures — original scale (10 – 30)"
+      values: [10, 15, 20, 25, 30]
+      highlight: 20
+      x_range: [5, 35]
+
+  - type: visualization
+    title: "Work Through x = 20"
+    component: ml_normalization_lab
+    require_completion: true
+    config:
+      instance_id: ml046_guided
+      section: guided
+
+  - type: visualization
+    title: "Normalized Scale"
+    component: ml_number_line
+    config:
+      label: "Normalized scale (0 – 1) — 20 maps to 0.5"
+      values: [0.5]
+      x_range: [-0.1, 1.1]
+
+  - type: visualization
+    title: "Now Try Three More"
+    component: ml_normalization_lab
+    require_completion: true
+    config:
+      instance_id: ml046_practice
+      section: practice
+
+  - type: concept
+    title: "What Normalization Does (and Doesn't) Do"
+    content: >
+      Normalization maps values into a chosen range - commonly [0, 1] - based purely on the
+      minimum and maximum.
+    sections:
+      - title: "What it doesn't do"
+        content: >
+          It doesn't remove skew, doesn't handle outliers specially (a single extreme outlier can
+          compress every other value into a tiny sliver of the [0,1] range, since min/max are
+          exactly the values being used), and doesn't change the shape of the distribution -
+          only its scale.
+
+  - type: completion
+    title: "YOU CAN NOW NORMALIZE DATA"
+    content: >
+      ✓ Applied x' = (x − min) / (max − min) with every step shown
+
+      ✓ Normalized three additional values independently
+
+      ✓ Understood what normalization does and doesn't fix
+
+
+      Next: a different way to rescale - one that uses the mean and spread instead of the range.
+
+
+      Next: **Center, Then Measure**

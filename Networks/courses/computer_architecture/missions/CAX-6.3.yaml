@@ -1,0 +1,155 @@
+id: CAX-6.3
+type: investigation
+arc: Arc 6 — Keep the Pipeline Moving
+experience_number: '6.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 7
+title: Measure What the Pipeline Actually Bought Us
+short_description: A full quantitative investigation of pipelining's actual payoff - non-pipelined vs. pipelined timing, speedup, why it's never exactly k times faster, latency vs. throughput, stage imbalance and clock period, and CPI built up term by term.
+difficulty: advanced
+estimated_time: 75
+prerequisites:
+  - CAX-6.2
+objectives:
+  - Compute non-pipelined and ideal pipelined execution time from first principles, with every symbol defined.
+  - Compute speedup and explain precisely why it is always less than the number of stages.
+  - Distinguish latency from throughput using a direct, worked comparison.
+  - Determine the clock period a set of unequal stage times forces on a pipeline.
+  - Define CPI and build up an effective CPI from named, separately-computed contributions.
+concepts:
+  - Latency
+  - Throughput
+  - Pipeline Speedup
+  - Clock Period
+  - CPI
+stages:
+  - type: text
+    title: "The Question This Investigation Answers"
+    content: >
+      The last investigation showed instructions genuinely overlapping. This one asks the question that actually
+      matters: how much did that overlap actually buy, in real time? Not "faster" as a vague word - real formulas,
+      real numbers, real intermediate steps.
+
+  - type: visualization
+    title: "Non-pipelined vs. pipelined: work out the real numbers"
+    component: pipeline_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax6_3_timing
+      mode: timing_calc
+      n: 20
+      k: 5
+      t: 1.0
+
+  - type: choice
+    question: "For n=20, k=5, t=1 ns, why is the speedup about 4.17x and not exactly 5x?"
+    options:
+      - The pipeline has a hidden inefficiency in steady state
+      - "T_pipeline still pays a fixed (k−1)=4-cycle fill/drain overhead that T_nonpipeline's formula doesn't have to pay in the same way - that overhead keeps speedup below k for any finite n"
+      - The formulas themselves are only approximations
+    correct: 1
+    explanation: >
+      T_pipeline = (k+n−1)t always includes that fixed (k−1) extra cost beyond the "n cycles once full" ideal - for
+      n=20 that's 4 extra cycles out of 24 total, exactly enough to pull speedup down from 5.00 to 4.17. As n grows
+      much larger, that fixed overhead matters less and less, and S creeps closer to k - but never exactly reaches it
+      for any real, finite program.
+
+  - type: text
+    title: "Now the Slow Stages"
+    content: >
+      Every stage so far has been assumed to take exactly the same time. Real hardware rarely works out that evenly -
+      the next question is what happens when it doesn't.
+
+  - type: visualization
+    title: "Find the clock period five unequal stages force on the pipeline"
+    component: pipeline_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax6_3_imbalance
+      mode: stage_imbalance
+      stage_times: {IF: 2.0, ID: 1.0, EX: 3.0, MEM: 2.0, WB: 1.0}
+
+  - type: choice
+    question: "ID only needs 1 ns and EX needs 3 ns. What clock period does ID actually get to run at?"
+    options:
+      - "1 ns - each stage runs at its own natural speed"
+      - "3 ns - every stage shares ONE clock, so the slowest stage (EX) sets the period for all five, including the fast ones"
+      - The average of all five stage times
+    correct: 1
+    explanation: >
+      A pipeline's stages all advance on the SAME shared clock edge - there's no such thing as "ID's own faster
+      clock." ID genuinely sits idle for 2 of every 3 ns it's given, simply because EX needs the full 3 ns and the
+      clock can't tick faster than the slowest stage allows.
+
+  - type: text
+    title: "One More Quantity: How Often Does an Instruction Actually Finish?"
+    content: >
+      Speedup and clock period both describe the PIPELINE. This next question is about the PROGRAM running on it: on
+      average, how many cycles does each instruction really cost, once every real-world stall and penalty this arc
+      builds is counted?
+
+  - type: concept
+    title: "CPI, Defined"
+    content: >
+      **CPI (Cycles Per Instruction) = total cycles / number of instructions.** For a perfectly balanced, hazard-free
+      pipeline once it's full, CPI is very close to 1 - almost exactly one instruction finishes every cycle. Real
+      programs are never perfectly hazard-free, so CPI is a floor, not a guarantee.
+    sections:
+      - title: A misconception worth closing immediately
+        content: >
+          CPI is NOT always exactly 1. It starts at (approximately) 1 as the ideal, hazard-free baseline for THIS kind
+          of pipeline - every real stall, flush, or structural conflict this arc goes on to build only ever pushes it
+          higher, never lower.
+
+  - type: visualization
+    title: "Build up CPI_effective term by term from a real workload"
+    component: pipeline_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax6_3_cpi
+      mode: cpi_calc
+      total_instructions: 1000
+      base_cpi: 1.0
+      pct_loads: 0.15
+      pct_load_use_stall: 0.20
+      pct_branches: 0.20
+      pct_taken: 0.60
+      branch_penalty: 2
+      structural_stalls: 5
+
+  - type: choice
+    question: "Which single number below is the CORRECT way to describe CPI_effective for this specific 1000-instruction workload?"
+    options:
+      - "Always exactly 1.0, by definition"
+      - "The base CPI (1.0) plus the SUM of every real, separately-computed contribution: load-use stalls, branch penalty, and structural stalls"
+      - Whatever the slowest instruction type's own CPI happens to be
+    correct: 1
+    explanation: >
+      CPI_effective is built additively from real, distinct sources - not a single mysterious constant and not
+      dominated by only one instruction type. Each contribution (load-use, branch, structural) is independently
+      computable from real percentages and real penalties, then summed onto the ideal base.
+
+  - type: completion
+    title: "You Measured the Pipeline's Real Payoff"
+    content: >
+      ✓ Computed T_nonpipeline, T_pipeline, and speedup from first principles, with every symbol defined and every
+      intermediate value shown
+
+
+      ✓ Explained precisely why speedup is always below k, and why it approaches (but never reaches) k as n grows
+
+
+      ✓ Distinguished latency (unchanged, still k×t) from throughput (one instruction per cycle once full) with a
+      direct side-by-side comparison
+
+
+      ✓ Found the clock period a set of unequal stage times forces on an entire pipeline, and evaluated splitting the
+      slowest stage
+
+
+      ✓ Defined CPI and built up CPI_effective from named, independently-computed contributions rather than asserting
+      a single number
+
+
+      The payoff is real and precisely measured. The next investigation asks what starts costing that payoff back:
+      **When Instructions Get in Each Other's Way**.

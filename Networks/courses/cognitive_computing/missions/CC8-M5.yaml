@@ -1,0 +1,100 @@
+id: CC8-M5
+type: investigation
+arc: Arc 8 — The Time-Window Machine · state-space window memory and Legendre read-out
+experience_number: '8.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Replay the Recent Past
+short_description: Estimate signal values from state-mode projections. Calculate one reconstruction and quantify error by lag.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Calculate one reconstruction and quantify error by lag.
+- 'Work through real computations in: One Look-Back Value; Add a Second Mode; Scan All Lags; Error by Lag.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC8-M5-S1
+  title: Reconstruction Rule
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: replay
+    view: rule
+    intro: Use û(t−τ)≈Σ P_i(τ/θ)m_i(t). Choose time, look-back and dimension.
+- type: visualization
+  design_id: CC8-M5-S2
+  title: One Look-Back Value
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: replay
+    view: onemode
+    intro: Calculate a one-mode reconstruction. Enter P0 and m0.
+- type: visualization
+  design_id: CC8-M5-S3
+  title: Add a Second Mode
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: replay
+    view: twomode
+    intro: Calculate two-mode reconstruction. Toggle inclusion of mode 1.
+- type: visualization
+  design_id: CC8-M5-S4
+  title: Scan All Lags
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: replay
+    view: scan
+    intro: Reconstruct many lag positions. Move look-back cursor.
+- type: visualization
+  design_id: CC8-M5-S5
+  title: Error by Lag
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: replay
+    view: errlag
+    intro: Compare reconstructed and actual history. Select MAE/RMSE and window.
+- type: visualization
+  design_id: CC8-M5-S6
+  title: Heatmap the Window
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: replay
+    view: heatmap
+    intro: Read reconstruction error by current time and lag. Scrub time index.
+- type: visualization
+  design_id: CC8-M5-S7
+  title: Exact Buffer Benchmark
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: replay
+    view: buffer
+    intro: Compare compact state to exact buffered samples. Toggle representation.
+- type: visualization
+  design_id: CC8-M5-S8
+  title: State the Approximation
+  component: cc8_replay_lab
+  require_completion: true
+  config:
+    mode: replay
+    view: approx
+    intro: Explain why a compact basis cannot preserve arbitrary history exactly. Choose evidence-backed claim.
+- type: completion
+  title: Past Replayed
+  content: '✓ Calculated: For the d = 3 state at t = 3.0 s the estimate 0.25 s back is 0.4701; the d = 4 reconstruction has a mean absolute error of 0.1050 against 0 for an
+    exact buffer.
+
+
+    ✓ Interpretation: Reconstruction is a weighted sum of mode contributions; its error varies with look-back and time, and only a buffer is exact by construction.
+
+
+    ✓ Limitation: Compact means approximate: no claim of exact recovery of arbitrary history is supported.
+
+
+    *Next: weigh dimension, window and step size.*'

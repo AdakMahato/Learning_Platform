@@ -1,0 +1,153 @@
+id: MLX-9.4
+
+type: investigation
+
+arc: "Arc 9 — Trees That Make Decisions"
+
+experience_number: "9.4"
+
+experience_index_in_arc: 4
+
+experience_count_in_arc: 7
+
+title: "When Does the Tree Go Too Far?"
+
+short_description: "A tree can keep splitting until every training point has its own leaf. That is not the same thing as a good model."
+
+difficulty: advanced
+
+estimated_time: 42
+
+prerequisites: []
+
+objectives:
+  - "Observe real train/test accuracy at increasing tree depth on genuinely noisy data."
+  - "Connect tree overfitting directly back to Arc 1's generalization lesson."
+  - "Use min_samples_leaf to control leaf size and explain the visible effect on generalization."
+  - "Choose tree complexity using validation evidence, never repeated test-set peeking."
+
+concepts:
+  - "Overfitting"
+  - "max_depth"
+  - "min_samples_leaf"
+  - "Pruning"
+  - "Bias/variance"
+
+stages:
+  - type: text
+    title: "42 Training Points, Real Noise"
+    content: >
+      A genuinely noisy labeled dataset - 42 training points, 18 held-out test points. The true underlying
+      pattern is simple, but about 15% of labels are flipped noise, exactly like real data.
+
+  - type: visualization
+    title: "Explore max_depth"
+    component: ml_tree_complexity_lab
+    require_completion: true
+    config:
+      instance_id: ml094_depth
+      mode: depth
+      depth_range: [1, 10]
+      X_train: [[5.24,6.59],[2.3,4.48],[6.01,1.66],[7.19,7.28],[7.69,7.97],[6.34,5.41],[9.09,7.96],[1.8,0.07],[4.38,0.53],[4.22,4.63],[3.81,3.09],[5.23,4.61],[4.13,8.21],[3.53,3.57],[6.79,8.41],[8.38,4.76],[5.23,6.08],[9.1,4.86],[2.68,8.48],[9.5,4.15],[5.48,7.75],[8.04,1.31],[0.76,9.55],[7.5,7.78],[0.72,9.45],[0.66,4.63],[4.53,0.69],[3.72,0.41],[4.15,8.28],[0.01,9.42],[9.78,5.93],[4.26,0.55],[4.91,9.39],[2.13,1.37],[5.73,1.47],[5.0,4.72],[7.23,3.09],[5.01,9.65],[3.7,4.28],[5.38,2.35],[2.05,8.0],[7.09,2.3]]
+      y_train: [1,1,0,1,1,1,1,1,0,0,0,1,1,0,1,1,0,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,0,0,0,1,1,0,1,0,0]
+      X_test: [[9.31,3.24],[1.33,5.22],[0.92,1.28],[6.96,1.32],[7.8,6.83],[3.66,2.77],[3.14,7.17],[4.68,6.75],[2.88,7.42],[4.52,3.44],[9.06,7.61],[2.76,6.59],[6.57,8.13],[6.69,8.87],[7.41,4.2],[0.25,3.0],[4.59,6.0],[4.77,8.76]]
+      y_test: [1,1,0,0,1,1,1,0,1,0,1,0,1,0,1,0,1,1]
+
+  - type: question
+    question: "As you moved max_depth from 1 up toward 10, what happened to training accuracy? What happened to test accuracy? At what point did they start to clearly diverge?"
+    feedback: >
+      Training accuracy climbs steadily (0.762 at depth 1-2, up to 1.000 at unlimited depth - a tree can
+      always fit its own training points better with more flexibility). Test accuracy does NOT follow:
+      it's actually highest at depth 1-2 (0.667) and gets WORSE as depth increases past that (down to
+      0.500 at unlimited depth). This is Arc 1's overfitting pattern, now visible in a completely different
+      model family.
+
+  - type: concept
+    title: "This Is Arc 1, Again"
+    content: >
+      Compare directly: Arc 1's polynomial-degree overfitting and this tree's max_depth overfitting are
+      the SAME underlying phenomenon - a model flexible enough to fit training noise stops generalizing to
+      new data. The specific mechanism differs (curve-fitting vs. partitioning), but the failure mode is
+      identical.
+
+  - type: visualization
+    title: "Compare min_samples_leaf"
+    component: ml_tree_complexity_lab
+    require_completion: true
+    config:
+      instance_id: ml094_leaf
+      mode: leaf_size
+      leaf_values: [1, 5]
+      X_train: [[5.24,6.59],[2.3,4.48],[6.01,1.66],[7.19,7.28],[7.69,7.97],[6.34,5.41],[9.09,7.96],[1.8,0.07],[4.38,0.53],[4.22,4.63],[3.81,3.09],[5.23,4.61],[4.13,8.21],[3.53,3.57],[6.79,8.41],[8.38,4.76],[5.23,6.08],[9.1,4.86],[2.68,8.48],[9.5,4.15],[5.48,7.75],[8.04,1.31],[0.76,9.55],[7.5,7.78],[0.72,9.45],[0.66,4.63],[4.53,0.69],[3.72,0.41],[4.15,8.28],[0.01,9.42],[9.78,5.93],[4.26,0.55],[4.91,9.39],[2.13,1.37],[5.73,1.47],[5.0,4.72],[7.23,3.09],[5.01,9.65],[3.7,4.28],[5.38,2.35],[2.05,8.0],[7.09,2.3]]
+      y_train: [1,1,0,1,1,1,1,1,0,0,0,1,1,0,1,1,0,1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,0,0,0,1,1,0,1,0,0]
+      X_test: [[9.31,3.24],[1.33,5.22],[0.92,1.28],[6.96,1.32],[7.8,6.83],[3.66,2.77],[3.14,7.17],[4.68,6.75],[2.88,7.42],[4.52,3.44],[9.06,7.61],[2.76,6.59],[6.57,8.13],[6.69,8.87],[7.41,4.2],[0.25,3.0],[4.59,6.0],[4.77,8.76]]
+      y_test: [1,1,0,0,1,1,1,0,1,0,1,0,1,0,1,0,1,1]
+
+  - type: question
+    question: "min_samples_leaf=1 allows tiny, even single-point leaves. min_samples_leaf=5 forces every leaf to summarize at least 5 points. Which generalized better here, and why does forcing larger leaves help?"
+    feedback: >
+      min_samples_leaf=5 achieved higher test accuracy (0.722 vs. 0.500) with far fewer leaves. A
+      single-point leaf is a leaf built to explain exactly one training observation, including whatever
+      noise that one point happens to carry - forcing at least 5 points per leaf means each leaf has to
+      summarize a genuine local pattern shared by several points, which is far more likely to reflect real
+      structure than one point's idiosyncrasy.
+
+  - type: concept
+    title: "Pruning"
+    content: >
+      **Pruning** means reducing unnecessary branches from an already-grown tree to improve
+      generalization - the opposite direction from max_depth/min_samples_leaf, which prevent overly
+      specific branches from growing in the first place.
+    sections:
+      - title: "The idea, not the algebra"
+        content: "A tree is grown fully (or nearly so), then branches that don't earn their keep - ones that improve training fit without meaningfully helping generalization - are cut back. scikit-learn's cost-complexity pruning (`ccp_alpha`) automates this trade-off, but the concept - 'stop trusting a branch that only helps with training noise' - is what matters here, not the specific cost formula."
+
+  - type: concept
+    title: "Choosing Complexity: Validation, Never Repeated Test Checks"
+    content: >
+      Exactly like Arc 4 and Arc 8: max_depth, min_samples_leaf, and any other complexity setting should
+      be chosen using a VALIDATION set or cross-validation - never by trying several settings and picking
+      whichever one happens to score best on the test set. That would contaminate the one number meant to
+      be a final, untouched check.
+
+  - type: concept
+    title: "Bias and Variance, Named"
+    content: >
+      A shallow tree has **high bias** - it may be too simple to capture the real pattern (underfitting
+      tendency). A very deep tree has **high variance** - small changes in the training data can produce a
+      very different tree (overfitting tendency). Some middle complexity typically balances the two best,
+      though "typically" is doing real work in that sentence - the right point depends on the specific data.
+
+  - type: text
+    title: "Independent Practice: Predict Before You See Evidence"
+    content: "Three tree configurations on a similar noisy problem: (A) max_depth=1, (B) max_depth=8, (C) min_samples_leaf=8."
+  - type: question
+    question: "Before any evidence: which configuration do you predict is MOST likely to be overfit, and which LEAST? Justify using what you now know about flexibility."
+    feedback: >
+      Most likely overfit: (B), max_depth=8 - deep trees have the most freedom to carve out
+      noise-specific regions. Least likely overfit: (C), min_samples_leaf=8 - forcing large leaves directly
+      limits how finely the tree can chase individual noisy points, regardless of depth. (A) is more likely
+      to UNDERFIT than overfit, since a single split has very little flexibility at all. This reasoning -
+      not a memorized rule - is the actual skill.
+
+  - type: completion
+    title: "YOU CAN NOW CONTROL TREE COMPLEXITY"
+    content: >
+      ✓ Watched real training and test accuracy diverge as max_depth increased
+
+      ✓ Connected tree overfitting directly to Arc 1's generalization lesson
+
+      ✓ Compared min_samples_leaf=1 vs. 5 and explained the real generalization difference
+
+      ✓ Explained pruning conceptually, without needing the cost-complexity formula
+
+      ✓ Committed to choosing complexity via validation, never repeated test-set checks
+
+      ✓ Named the bias/variance tradeoff and reasoned about three configurations before seeing evidence
+
+
+      Tree flexibility is powerful, but flexibility must be controlled. A single tree can still be
+      unstable. What if we let many trees contribute to the decision?
+
+
+      Continuing this investigation: **Many Trees Are Better Together**

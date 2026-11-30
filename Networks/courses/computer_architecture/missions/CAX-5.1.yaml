@@ -1,0 +1,187 @@
+id: CAX-5.1
+type: lab
+arc: Arc 5 — Upgrade the Brain
+experience_number: '5.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 9
+title: "The Register File: Addressed, Decoded, and Dual-Ported"
+short_description: Every Rd, Rs1, and Rs2 field you decoded all through Arc 4 was really a 3-bit address into ONE structure. Open it up, then find the real hardware feature that makes it more than "small memory" - two simultaneous reads and one write, every cycle.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - CAX-4.11
+objectives:
+  - Recognize the register file as one addressed, decoder-selected structure rather than eight separately-named storage locations.
+  - Reuse Arc 2's decoder directly to explain how a 3-bit field selects exactly one register.
+  - Explain why a register file needs two independent read ports and one write port.
+  - Trace a real R-type instruction's operand reads and result write through those ports.
+  - Explain why an instruction can use both read ports even when it writes no register at all.
+concepts:
+  - Register File
+  - Decoder
+stages:
+  # --- Part 1 — Not Eight Separate Boxes ---------------------------------
+  - type: text
+    title: "Arc 5 Begins: Upgrade the Brain"
+    content: >
+      Arc 4 gave your machine a brain that fetches, decodes, and executes real instructions. But that brain can only
+      remember one value per register, can't call a shared block of code and reliably come back, and can't repeat
+      anything. This arc upgrades it - starting with something you've been using since Arc 4 without ever looking at
+      how it's actually built: the register file itself.
+
+  - type: text
+    title: A Question You've Never Had to Answer
+    content: >
+      Every ADD, SUB, LOAD, and STORE instruction you decoded in Arc 4 named its registers with 3-bit fields - Rd,
+      Rs1, Rs2. You always treated "R3" as if it were a uniquely-named variable. But a 3-bit field is a NUMBER, 0-7 -
+      so what actually happens between "the field holds 011" and "register R3's value comes back"?
+
+  - type: visualization
+    title: Pick an address, watch the decoder select one register
+    component: register_file_lab
+    require_completion: true
+    config:
+      instance_id: cax5_1_structure
+      mode: file_structure
+      values: {0: 0, 1: 7, 2: 5, 3: 12, 4: 0, 5: 20, 6: 3, 7: 9}
+
+  - type: concept
+    title: "The Register File, Named Precisely"
+    content: >
+      A **register file** is a small block of storage (here, 8 registers) organized exactly like memory: an ADDRESS
+      goes in, a DECODER (the exact same mechanism from Experience 2.5) activates exactly one select line, and that
+      one register's value comes out. Rd, Rs1, and Rs2 were never "variable names" - they were always 3-bit addresses
+      into this one structure, the entire time.
+    sections:
+      - title: Why this wasn't obvious before now
+        content: >
+          Arc 4 deliberately taught decode/control/execute without stopping to open up the register file's own
+          internals - that would have been too much at once. Now that fetch, decode, and control are solid, it's the
+          right time to look inside the one structure every single instruction has been reading and writing from.
+
+  - type: choice
+    question: "R0 always reads as 0. Does that mean R0's decoder select line never activates?"
+    options:
+      - "Correct - R0 is special-cased so its select line never turns on"
+      - "R0's select line activates exactly like any other register's - R0's hardwired VALUE (not the decoder) is what always reads back as 0"
+      - There is no decoder involved for R0 specifically
+    correct: 1
+    explanation: >
+      R0's addressing works identically to every other register - address 0 activates R0's select line exactly like
+      address 3 activates R3's. What's special about R0 is purely its stored value (always 0, writes ignored) - not
+      how it's addressed or selected.
+
+  - type: concept
+    title: "Checkpoint — You Opened Up the Register File"
+    content: >
+      ✓ Recognized every Rd/Rs1/Rs2 field from Arc 4 as an address into one decoder-selected structure, not eight
+      separately-named variables
+
+
+      ✓ Reused Arc 2's decoder directly to explain register selection
+
+
+      Registers aren't eight independent boxes - they're one addressed structure. If the register file works like
+      memory - one address in, one value out - what's actually DIFFERENT about it from ordinary memory? That question
+      is exactly where Part 2 picks up.
+
+  # --- Part 2 — Two Reads, One Write, Every Cycle -------------------------
+  - type: text
+    title: "One Address In, One Value Out — Then What?"
+    content: >
+      Part 1 showed the register file addressed like memory. But ordinary memory serves ONE access at a
+      time. An instruction like ADD R3, R1, R2 needs TWO operands (R1 and R2) before the ALU can do anything. Can the
+      register file actually supply both in the same cycle, or does it have to serve them one at a time, like memory
+      would?
+
+  - type: visualization
+    title: Predict, then trace both reads and the write
+    component: register_file_lab
+    require_completion: true
+    config:
+      instance_id: cax5_2_ports
+      mode: dual_ports
+      instruction: "ADD R3, R1, R2"
+      values: {0: 0, 1: 7, 2: 5, 3: 12, 4: 0, 5: 20, 6: 3, 7: 9}
+
+  - type: concept
+    title: "Two Read Ports, One Write Port — Named"
+    content: |
+      READ PORT A   - supplies Rs1's value
+      READ PORT B   - supplies Rs2's value           (both resolve in the SAME cycle)
+      WRITE PORT    - accepts Rd's new value          (fires LATER, after the ALU computes)
+
+      This is real, deliberate hardware structure, not a simplification: a register file is built with genuinely
+      separate wiring for each of these three, so none of them ever compete with each other for the same physical
+      connection.
+    sections:
+      - title: Why this matters for every R-type instruction you've already run
+        content: >
+          Every ADD, SUB, AND, MOV, and CMP instruction in this course relies on this exact structure to gather both
+          operands in one cycle - without it, every one of those instructions would need an extra cycle just to read
+          its second operand, something Arc 4's timing tables never showed because it never happens.
+
+  - type: choice
+    question: "If the register file had only ONE read port, what would ADD R3, R1, R2 need to do differently?"
+    options:
+      - Nothing - one port would be enough
+      - "Read Rs1 in one cycle, then read Rs2 in a separate cycle, before the ALU could compute anything"
+      - Skip reading one of the operands entirely
+    correct: 1
+    explanation: >
+      With only one read port, the two reads would have to be serialized - one full extra cycle, purely to gather an
+      operand that two real ports let you read at the same instant as the first.
+
+  - type: text
+    title: "Does an Instruction Need to WRITE to Use Both Read Ports?"
+    content: >
+      ADD writes its result to Rd. But this course's ISA also has CMP - an instruction that reads two registers and
+      sets a flag, but never writes a register at all (its Rd field is ignored). Does CMP still get to use both read
+      ports, or does "no write" somehow mean "no second read either"?
+
+  - type: visualization
+    title: "Trace CMP: two real reads, zero writes"
+    component: register_file_lab
+    require_completion: true
+    config:
+      instance_id: cax5_2b_ports_cmp
+      mode: dual_ports
+      instruction: "CMP R1, R2"
+      values: {0: 0, 1: 7, 2: 5, 3: 12, 4: 0, 5: 20, 6: 3, 7: 9}
+      show_contrast: false
+
+  - type: choice
+    question: "CMP R1, R2 runs. What actually happens at the register file's three ports this cycle?"
+    options:
+      - "Only READ PORT A fires, since CMP only really needs one operand"
+      - "Both READ PORT A and READ PORT B fire normally (CMP genuinely needs both R1 and R2's values) - but the WRITE PORT never fires, because CMP's RegWrite control signal is 0"
+      - All three ports fire normally, including a write of the comparison result
+    correct: 1
+    explanation: >
+      CMP computes Rs1 - Rs2 purely to set a flag, so it genuinely needs both register values - both read ports fire
+      exactly as they would for ADD. What's different is entirely on the write side: CMP's control signals set
+      RegWrite=0, so the write port simply never activates this cycle. The two read ports and the one write port are
+      independent hardware - using two of them says nothing about whether the third gets used.
+
+  - type: text
+    title: A Misconception Worth Closing Directly
+    content: >
+      "Reading and writing the register file at the same time" is not a conflict, because reads and the write use
+      completely separate ports. A register file CAN be read and written in the same cycle (a later instruction
+      reading a register while an earlier one's result is being written) without any contention - this is exactly
+      why Arc 4's write-back never needed its own dedicated cycle apart from everything else.
+
+  - type: completion
+    title: You Found What Makes a Register File Special
+    content: >
+      ✓ Explained why two independent read ports let an R-type instruction gather both operands in one cycle
+
+
+      ✓ Traced a real instruction's dual reads and single write through the register file's actual port structure
+
+
+      ✓ Traced CMP's dual reads with zero writes, confirming the two read ports and the write port are genuinely
+      independent hardware, not three faces of the same mechanism
+
+
+      The register file's structure is fully open now. Continuing this investigation: **Last In, First Out**.

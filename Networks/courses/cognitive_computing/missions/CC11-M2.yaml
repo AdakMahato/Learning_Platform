@@ -1,0 +1,99 @@
+id: CC11-M2
+type: lab
+arc: Arc 11 — Constraints and Choice · Constraint satisfaction, propagation, search heuristics, consistency, and metareasoning
+experience_number: '11.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Draw the Constraint Network
+short_description: 'The planner''s whiteboard needs a picture: jobs as dots, constraints as lines. Mistakes in the picture are mistakes in the plan.'
+difficulty: beginner
+estimated_time: 16
+objectives:
+- A recorded network prediction, degrees and edge counts, arities, allowed-pair tables, a cycle check, a modelling-error comparison, constraint tightness and a validated network
+  sign-off.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC11-M2-S1
+  title: Sketch the Network
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M2-S1
+    view: sketch
+    intro: Record a prediction of the constraint graph before it is drawn.
+- type: visualization
+  design_id: CC11-M2-S2
+  title: Degrees and Edges
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M2-S2
+    view: degrees
+    intro: Read the graph.
+- type: visualization
+  design_id: CC11-M2-S3
+  title: Arity
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M2-S3
+    view: arity
+    intro: Classify constraints by arity.
+- type: visualization
+  design_id: CC11-M2-S4
+  title: Allowed Pairs
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M2-S4
+    view: allowed_pairs
+    intro: Write a constraint as its table of allowed value pairs.
+- type: visualization
+  design_id: CC11-M2-S5
+  title: Is the Network a Tree?
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M2-S5
+    view: tree_check
+    intro: Detect cycles and compare with the earlier prediction.
+- type: visualization
+  design_id: CC11-M2-S6
+  title: One Wrong Symbol
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M2-S6
+    view: modelling_error
+    intro: See how a typo in one constraint changes the whole problem.
+- type: visualization
+  design_id: CC11-M2-S7
+  title: Tight and Loose Constraints
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M2-S7
+    view: tightness
+    intro: Measure how restrictive each constraint is.
+- type: visualization
+  design_id: CC11-M2-S8
+  title: Sign Off the Network
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M2-S8
+    view: network_signoff
+    intro: Commit a validated network description.
+- type: completion
+  title: Network Drawn
+  content: '✓ Calculated: the CSP-1 network has 4 edges and a cycle P–V–S–C–P; P<V and S<C are the tightest (allowed ratio 1/3).
+
+
+    ✓ Interpretation: the graph shows where propagation can flow; a wrong constraint (V<S) makes the plan impossible.
+
+
+    ✓ Limitation: binary constraints only.
+
+
+    *Next: remove impossible values.*'

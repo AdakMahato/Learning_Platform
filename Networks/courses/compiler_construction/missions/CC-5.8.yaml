@@ -1,0 +1,109 @@
+id: CC-5.8
+type: capstone
+arc: Arc 5 — The Parser at Work
+experience_number: '5.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: The Parser Run
+short_description: The capstone. Choose a real program, reconstruct real checkpoints, complete a real run to acceptance, inspect the resulting tree, and produce a run sheet - all independently verified by the real engine.
+difficulty: advanced
+estimated_time: 70
+objectives:
+  - Operate a complete real parser run end to end on a chosen ForgeLang program, reconstructing hidden checkpoints from real evidence.
+  - Independently verify parser/tree agreement and produce a real, engine-generated run sheet.
+  - Transfer the complete skill to a second, unfamiliar valid program.
+concepts:
+  - Parser Trace
+  - Accept Condition
+  - Parser Driver
+stages:
+  - type: visualization
+    title: "Parser Run Brief"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: run_brief
+
+  - type: visualization
+    title: "Choose an Input"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: choose_input
+
+  - type: visualization
+    title: "Inspect the Token Stream"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: inspect_tokens
+
+  - type: visualization
+    title: "Predict the Opening Actions"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: predict_opening
+
+  - type: visualization
+    title: "Run to Checkpoint A"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: run_to_checkpoint
+
+  - type: visualization
+    title: "Reconstruct Checkpoint B"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: reconstruct_checkpoint
+
+  - type: visualization
+    title: "Explain a Difficult Epsilon Decision"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: explain_epsilon
+
+  - type: visualization
+    title: "Complete the Run"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: complete_run
+
+  - type: visualization
+    title: "Inspect the Resulting Tree"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: inspect_tree
+
+  - type: visualization
+    title: "Produce the Run Sheet"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: run_sheet
+
+  - type: visualization
+    title: "Transfer Run"
+    component: cc_arc5_capstone
+    require_completion: true
+    config:
+      mode: transfer_run
+
+  - type: completion
+    title: "The Parser Run: Complete / Forge Update"
+    content: >
+      ✓ Operated a complete real parser run end to end, reconstructing hidden checkpoints from real evidence
+
+
+      ✓ Independently verified parser/tree agreement and produced a real, engine-generated run sheet
+
+
+      ✓ Transferred the complete skill to a second, unfamiliar valid program
+
+
+      The compiler now knows what production to choose (Arc 4) AND how to carry out those decisions over an entire token stream (Arc 5) - recognizing syntactically valid programs and building their structure. The next question: is a syntactically valid program actually MEANINGFUL?

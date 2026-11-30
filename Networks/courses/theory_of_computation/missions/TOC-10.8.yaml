@@ -1,0 +1,95 @@
+id: TOC-10.8
+type: capstone
+arc: Arc 10 — Build the Rules
+experience_number: '10.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Grammar Debugging / Case File
+short_description: Three flawed grammars, one evidence-vs-proof trap, and a complete, traceable Case File entry closing out this arc's investigation.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - TOC-10.7
+objectives:
+  - Diagnose undergeneration and overgeneration in flawed grammars using real test evidence.
+  - Experience the evidence-vs-proof trap directly, with a real held-out counterexample.
+  - Repair a flawed grammar and re-verify it.
+  - Build and record one complete, traceable case: spec -> grammar -> derivation -> tree -> tests -> conclusion.
+concepts:
+  - Grammar Debugging
+  - Evidence vs Proof
+  - Case File
+stages:
+  - type: visualization
+    title: "Case 1: A Grammar That Misses Strings"
+    component: grammar_debugging
+    require_completion: true
+    config:
+      mode: diagnose_undergeneration
+      instance_id: toc108_undergen
+
+  - type: visualization
+    title: "Case 2: A Grammar That Accepts Too Much"
+    component: grammar_debugging
+    require_completion: true
+    config:
+      mode: diagnose_overgeneration
+      instance_id: toc108_overgen
+
+  - type: visualization
+    title: "Passes Every Given Test — But Is It Correct?"
+    component: grammar_debugging
+    require_completion: true
+    config:
+      mode: evidence_vs_proof_trap
+      instance_id: toc108_trap
+
+  - type: visualization
+    title: "Repair the Overgenerating Grammar"
+    component: grammar_debugging
+    require_completion: true
+    config:
+      mode: repair_the_grammar
+      instance_id: toc108_repair
+
+  - type: visualization
+    title: "Build a Complete Traceable Case"
+    component: grammar_debugging
+    require_completion: true
+    config:
+      mode: build_full_case_trace
+      instance_id: toc108_fulltrace
+
+  - type: visualization
+    title: "Final Case File Entry"
+    component: grammar_debugging
+    require_completion: true
+    config:
+      mode: case_file_entry
+      instance_id: toc108_casefileentry
+
+  - type: visualization
+    title: "Looking Ahead"
+    component: grammar_debugging
+    require_completion: true
+    config:
+      mode: bridge_to_arc11
+      instance_id: toc108_bridge
+
+  - type: completion
+    title: "Grammar Debugging / Case File — Complete"
+    content: >
+      ✓ Diagnosed undergeneration and overgeneration using real test evidence
+
+
+      ✓ Experienced the evidence-vs-proof trap directly
+
+
+      ✓ Repaired a flawed grammar and re-verified it
+
+
+      ✓ Built and recorded a complete, traceable Case File entry
+
+      Arc 10 is complete. You can now describe a structured language by writing rules for how valid strings are
+      built - and you know the difference between a rule that generates and a machine that reads. Next, we ask
+      whether a computer can check these rules systematically.

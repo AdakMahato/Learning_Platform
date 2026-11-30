@@ -1,0 +1,104 @@
+id: CC-3.4
+type: investigation
+arc: Arc 3 — Making Sense of Structure
+experience_number: '3.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: The Tree Reveals the Program
+short_description: What does a derivation actually reveal about program hierarchy? Render, validate, break, and synchronize real parse trees.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Render a real parse tree from a completed derivation and validate every expansion against the grammar.
+  - Diagnose a structurally broken tree using precise grammar evidence.
+  - Synchronize selections across real tokens, tree nodes, and source spans.
+concepts:
+  - Parse Tree
+  - Parent
+  - Child
+  - Yield
+  - Structural Hierarchy
+stages:
+  - type: visualization
+    title: "The Tree Appears"
+    component: cc_arc3_tree_explorer
+    require_completion: true
+    config:
+      mode: tree_appears
+
+  - type: visualization
+    title: "Parent and Child"
+    component: cc_arc3_tree_explorer
+    require_completion: true
+    config:
+      mode: parent_child
+
+  - type: visualization
+    title: "Internal Nodes and Leaves"
+    component: cc_arc3_tree_explorer
+    require_completion: true
+    config:
+      mode: internal_nodes_leaves
+
+  - type: visualization
+    title: "Tree Yield"
+    component: cc_arc3_tree_explorer
+    require_completion: true
+    config:
+      mode: tree_yield
+
+  - type: visualization
+    title: "Validate the Tree"
+    component: cc_arc3_tree_explorer
+    require_completion: true
+    config:
+      mode: validate_tree
+
+  - type: visualization
+    title: "Break the Tree"
+    component: cc_arc3_tree_explorer
+    require_completion: true
+    config:
+      mode: break_tree
+
+  - type: visualization
+    title: "Token ↔ Tree Synchronization"
+    component: cc_arc3_tree_explorer
+    require_completion: true
+    config:
+      mode: token_tree_sync
+
+  - type: visualization
+    title: "Nested Tree"
+    component: cc_arc3_tree_explorer
+    require_completion: true
+    config:
+      mode: nested_tree
+
+  - type: visualization
+    title: "Tree Explorer"
+    component: cc_arc3_tree_explorer
+    require_completion: true
+    config:
+      mode: tree_explorer
+
+  - type: visualization
+    title: "Parse Tree Construction Challenge"
+    component: cc_arc3_tree_explorer
+    require_completion: true
+    config:
+      mode: tree_construction_challenge
+
+  - type: completion
+    title: "The Tree Reveals the Program: Complete"
+    content: >
+      ✓ Rendered and validated real parse trees against ForgeLang's actual grammar
+
+
+      ✓ Diagnosed a structurally broken tree using precise evidence
+
+
+      ✓ Synchronized tokens, tree nodes, and source spans
+
+
+      Next: use trees to expose why the SAME tokens can demand different structures.

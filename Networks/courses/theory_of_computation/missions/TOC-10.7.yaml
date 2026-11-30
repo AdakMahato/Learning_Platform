@@ -1,0 +1,133 @@
+id: TOC-10.7
+type: workshop
+arc: Arc 10 — Build the Rules
+experience_number: '10.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Build the Grammar
+short_description: The Grammar Construction Workbench - build real grammars for four target languages using structured controls, and test them against real examples.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-10.6
+objectives:
+  - Construct grammars for four target languages using structured controls, not free text.
+  - Test a constructed grammar for undergeneration and overgeneration against real examples.
+  - Recognize that a natural arithmetic-expression grammar is itself ambiguous, connecting back to Mission 10.6.
+  - Diagnose which specific production causes an overgeneration bug.
+concepts:
+  - Grammar Construction
+  - Undergeneration
+  - Overgeneration
+stages:
+  - type: visualization
+    title: "Grammar Construction Workbench"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: workbench_intro
+      instance_id: toc107_intro
+
+  - type: visualization
+    title: "Challenge A: 0ⁿ1ⁿ"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: build_anbn
+      instance_id: toc107_build_a
+
+  - type: visualization
+    title: "Test Challenge A"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: test_anbn
+      instance_id: toc107_test_a
+
+  - type: visualization
+    title: "Challenge B: Balanced Parentheses"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: build_balanced_parens
+      instance_id: toc107_build_b
+
+  - type: visualization
+    title: "Test Challenge B"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: test_balanced_parens
+      instance_id: toc107_test_b
+
+  - type: visualization
+    title: "Challenge C: Mirror With Separator"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: build_mirror_separator
+      instance_id: toc107_build_c
+
+  - type: visualization
+    title: "Test Challenge C"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: test_mirror_separator
+      instance_id: toc107_test_c
+
+  - type: visualization
+    title: "Challenge D: Ambiguous Arithmetic"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: build_arithmetic
+      instance_id: toc107_build_d
+
+  - type: visualization
+    title: "Test Challenge D"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: test_arithmetic
+      instance_id: toc107_test_d
+
+  - type: visualization
+    title: "Is Your Arithmetic Grammar Ambiguous?"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: check_arithmetic_ambiguity
+      instance_id: toc107_ambcheck
+
+  - type: visualization
+    title: "Repair an Overgenerating Grammar"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: repair_overgeneration
+      instance_id: toc107_repair
+
+  - type: visualization
+    title: "What Made These Grammars Work?"
+    component: grammar_construction_workbench
+    require_completion: true
+    config:
+      mode: reflect_on_construction
+      instance_id: toc107_reflect
+
+  - type: completion
+    title: "Build the Grammar — Complete"
+    content: >
+      ✓ Constructed grammars for four target languages using structured controls
+
+
+      ✓ Tested each grammar for undergeneration and overgeneration
+
+
+      ✓ Connected an arithmetic grammar's ambiguity back to Mission 10.6
+
+
+      ✓ Diagnosed a specific overgeneration bug
+
+      You've built and tested grammars. Now, one final skill: diagnosing grammars that are already broken.

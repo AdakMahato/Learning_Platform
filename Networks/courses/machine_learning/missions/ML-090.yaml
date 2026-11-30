@@ -1,0 +1,71 @@
+id: ML-090
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Multiple Linear Regression"
+
+short_description: "y = β₀ + β₁x₁ + β₂x₂ + ... + βₖxₖ. Same idea as before, more terms."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Read and apply the multiple linear regression equation for a concrete example."
+  - "Interpret coefficients as conditional on the model and the other included inputs."
+
+concepts:
+  - "Multiple linear regression"
+
+stages:
+  - type: text
+    title: "Extending the Equation"
+    content: >
+      `y = mx + b` had one input. With several inputs, the same idea extends naturally.
+
+  - type: concept
+    title: "The Multiple Regression Equation"
+    content: "`y = β₀ + β₁x₁ + β₂x₂ + ... + βₖxₖ`"
+    sections:
+      - title: "y"
+        content: "The prediction, same as before."
+      - title: "β₀ (beta-zero)"
+        content: "The intercept - the same role as b in the simple case."
+      - title: "x₁, x₂, ..., xₖ"
+        content: "Each individual input feature."
+      - title: "β₁, β₂, ..., βₖ"
+        content: "Each feature's own coefficient - its own slope, specifically for that feature."
+
+  - type: visualization
+    title: "A Tiny Worked Example"
+    component: ml_coefficient_explorer
+    require_completion: true
+    config:
+      instance_id: ml090_equation
+      section: equation
+
+  - type: concept
+    title: "One Important Caution"
+    content: >
+      **Coefficient interpretation is conditional on the model and the other included inputs.**
+      What a coefficient "means" depends on which other features are in the model alongside it -
+      the same feature can get a different coefficient if other relevant inputs are added or
+      removed. Avoid simplistic causal language like "distance causes X minutes of delay" - the
+      next activity practices this carefully.
+
+  - type: completion
+    title: "YOU CAN NOW APPLY THE MULTIPLE REGRESSION EQUATION"
+    content: >
+      ✓ Read every term of y = β₀ + β₁x₁ + β₂x₂ + ... + βₖxₖ
+
+      ✓ Calculated a prediction from a concrete multi-feature equation by hand
+
+
+      Next: interpret each coefficient carefully, one at a time.
+
+
+      Next: **Read the Coefficients Carefully**

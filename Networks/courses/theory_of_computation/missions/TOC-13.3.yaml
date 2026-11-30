@@ -1,0 +1,100 @@
+id: TOC-13.3
+type: lab
+arc: Arc 13 — When a Stack Isn't Enough
+experience_number: '13.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: A Language That Resists the Stack
+short_description: Two more genuinely different strategies for 0ⁿ1ⁿ2ⁿ - bounded extra states, and a richer stack symbol - both fail for related reasons, sharpening exactly what a formal proof will need to rule out.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-13.2
+objectives:
+  - Confirm a working 0ⁿ1ⁿ PDA fails, as expected, on the extended three-block language.
+  - Test whether extra finite-control states can substitute for unbounded stack memory.
+  - Test whether a richer compound stack symbol creates a second independent obligation.
+  - State precisely why "my strategy failed" is not the same claim as "every PDA fails."
+concepts:
+  - One-Stack Limitation
+  - CFL Pumping Lemma
+stages:
+  - type: visualization
+    title: "Replay the Easy Machine"
+    component: stack_resistant_language
+    require_completion: true
+    config:
+      mode: replay_easy_pda
+      instance_id: toc133_replay
+
+  - type: visualization
+    title: "Extend to Real Pressure"
+    component: stack_resistant_language
+    require_completion: true
+    config:
+      mode: extend_to_pressure
+      instance_id: toc133_extend
+
+  - type: visualization
+    title: "Inspect the Stack Transcript"
+    component: stack_resistant_language
+    require_completion: true
+    config:
+      mode: inspect_stack_transcript
+      instance_id: toc133_transcript
+
+  - type: visualization
+    title: "Try Extra States"
+    component: stack_resistant_language
+    require_completion: true
+    config:
+      mode: try_extra_states
+      instance_id: toc133_extrastates
+
+  - type: visualization
+    title: "Try a Richer Stack Symbol"
+    component: stack_resistant_language
+    require_completion: true
+    config:
+      mode: try_richer_stack_symbols
+      instance_id: toc133_richersymbol
+
+  - type: visualization
+    title: "'My Strategy Failed' vs. 'All Strategies Fail'"
+    component: stack_resistant_language
+    require_completion: true
+    config:
+      mode: my_strategy_vs_all_strategies
+      instance_id: toc133_myvsall
+
+  - type: visualization
+    title: "Formally Motivating the CFL Pumping Lemma"
+    component: stack_resistant_language
+    require_completion: true
+    config:
+      mode: formally_motivate_pumping_lemma
+      instance_id: toc133_motivate
+
+  - type: visualization
+    title: "Mission Recap"
+    component: stack_resistant_language
+    require_completion: true
+    config:
+      mode: completion
+      instance_id: toc133_recap
+
+  - type: completion
+    title: "A Language That Resists the Stack — Complete"
+    content: >
+      ✓ Confirmed a working 0ⁿ1ⁿ machine fails, as expected, on the extended language
+
+
+      ✓ Tested and broke a bounded-extra-states strategy
+
+
+      ✓ Tested and broke a richer-stack-symbol strategy
+
+
+      ✓ Distinguished repeated failure from a universal proof
+
+      Next: build the CFL Pumping Lemma for real, piece by piece.

@@ -1,0 +1,60 @@
+id: QC3-M1
+type: workshop
+arc: Arc 3 — The Measurement Studio
+experience_number: '3.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The State Postulate
+short_description: Arc 3 is the Measurement Studio. It starts from what a quantum experiment is allowed to call a state, and
+  what it must not confuse with a measurement result.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Identify a valid normalized state, explain global phase at a basic level, and distinguish a state description from a measurement
+  result.
+stages:
+- type: visualization
+  design_id: M1-S1
+  title: 'S1: What is known before the measurement?'
+  component: qc_stage
+  config:
+    stage_id: QC3-M1-S1
+- type: visualization
+  design_id: M1-S2
+  title: 'S2: The state vector postulate'
+  component: qc_stage
+  config:
+    stage_id: QC3-M1-S2
+  require_completion: true
+- type: visualization
+  design_id: M1-S3
+  title: 'S3: The normalization check'
+  component: qc_stage
+  config:
+    stage_id: QC3-M1-S3
+  require_completion: true
+- type: visualization
+  design_id: M1-S4
+  title: 'S4: Global phase'
+  component: qc_stage
+  config:
+    stage_id: QC3-M1-S4
+  require_completion: true
+- type: visualization
+  design_id: M1-S5
+  title: 'S5: State, probability, record'
+  component: qc_stage
+  config:
+    stage_id: QC3-M1-S5
+  require_completion: true
+- type: visualization
+  design_id: M1-S6
+  title: 'S6: Postulate gate'
+  component: qc_stage
+  config:
+    stage_id: QC3-M1-S6
+  require_completion: true
+- type: completion
+  title: QC3-M1 complete
+  content: You passed the 5 assessed gate(s) of this mission. Identify a valid normalized state, explain global phase at a
+    basic level, and distinguish a state description from a measurement result.

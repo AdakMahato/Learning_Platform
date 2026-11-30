@@ -1,0 +1,223 @@
+id: MLX-9.6
+
+type: investigation
+
+arc: "Arc 9 — Trees That Make Decisions"
+
+experience_number: "9.6"
+
+experience_index_in_arc: 6
+
+experience_count_in_arc: 7
+
+title: "Read the Model, Challenge the Model"
+
+short_description: "A tree can tell you which features it used. That is not the same as telling you which features actually matter in the real world."
+
+difficulty: advanced
+
+estimated_time: 45
+
+prerequisites: []
+
+objectives:
+  - "Read tree.feature_importances_ and forest.feature_importances_ correctly, without claiming causation."
+  - "Explain why a leakage feature can show high importance, and connect this back to Arc 3/8."
+  - "Explain why correlated features can split credit between them."
+  - "Run a real permutation-importance check by shuffling a feature and measuring the actual score drop."
+  - "Explain the tree-vs-forest interpretability tradeoff without claiming forests are inherently uninterpretable."
+
+concepts:
+  - "Feature importance"
+  - "Permutation importance"
+  - "Correlated features"
+  - "Interpretability vs. correctness"
+
+stages:
+  - type: text
+    title: "Which Feature Controls the Root?"
+    content: >
+      Recall the delivery tree from earlier this arc: root = `support_calls ≤ 0.5`. The feature at the
+      root controls the very first, most consequential split every observation goes through.
+
+  - type: concept
+    title: "feature_importances_"
+    content: >
+      ```python
+      tree.feature_importances_
+      forest.feature_importances_
+      ```
+    sections:
+      - title: "What these values actually are"
+        content: "A summary of how much each feature contributed to reducing impurity across the fitted model's splits - weighted by how many observations passed through each split. This describes the MODEL's behavior on this data. It does NOT mean 'this feature causes the outcome in the real world.'"
+
+  - type: visualization
+    title: "Tree vs. Forest Feature Importance"
+    component: ml_feature_importance_lab
+    require_completion: true
+    config:
+      instance_id: ml096_importance
+      mode: importance
+      task: classification
+      feature_names: [distance, promised_days, order_value, age]
+      X_train:
+        - [5, 2, 89.99, 34]
+        - [8, 3, 45.50, 28]
+        - [3, 2, 32.10, 45]
+        - [22, 4, 150.00, 52]
+        - [6, 3, 210.00, 39]
+        - [28, 4, 60.25, 23]
+        - [4, 2, 40.00, 61]
+        - [31, 5, 95.75, 47]
+        - [7, 3, 22.30, 33]
+        - [15, 3, 175.00, 29]
+        - [9, 3, 55.00, 58]
+        - [25, 4, 130.00, 41]
+        - [6, 2, 48.90, 36]
+        - [12, 3, 205.00, 27]
+        - [33, 5, 70.00, 50]
+        - [5, 2, 38.40, 44]
+      y_train: [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+
+  - type: question
+    question: "The single tree gave 100% of its importance to one feature (distance) and 0% to the rest. Does this mean the other three features have zero real-world relevance to delivery lateness?"
+    feedback: >
+      No - it means, for THIS specific fitted tree, distance alone was enough to perfectly separate the
+      training data, so no other feature was ever needed to make a split. A feature with 0 importance in
+      one particular fitted model could still matter in reality, or could matter in a different model
+      fit on different data. Importance describes what the MODEL used, not the full truth about the world.
+
+  - type: text
+    title: "The Importance Trap"
+    content: >
+      Same delivery data, one more column added: `actual_delivery_days` - the exact leakage feature
+      flagged back in Arc 3 and Arc 8, only known AFTER a delivery finishes. A Random Forest fit WITH this
+      column included gives it real, substantial importance: **0.368** - one of the two highest-importance
+      features in the whole model (distance: 0.385, promised_days: 0.183, order_value: 0.057, age: 0.006).
+  - type: question
+    question: "Does actual_delivery_days showing up as one of the most important features mean it's a legitimate, important real-world predictor?"
+    feedback: >
+      No - it means the model found it USEFUL for predicting the training labels, which makes complete
+      sense since it's almost a direct restatement of the outcome. High importance is not the same claim
+      as "legitimate feature" - a feature can be highly "important" to a fitted model precisely BECAUSE it
+      leaks the answer, which is exactly the Arc 3/Arc 8 leakage lesson, now visible as a real number
+      instead of an abstract warning.
+
+  - type: text
+    title: "Correlated Features Split Credit"
+    content: >
+      Same data again, but this time add `distance_copy` - a near-duplicate of `distance` with tiny random
+      noise added (genuinely correlated, not identical). Real forest importances: distance = 0.385,
+      distance_copy = 0.368 (age and order_value stay low, as before).
+  - type: question
+    question: "distance alone used to carry all the 'distance-like' importance. Now it's split almost evenly between distance and distance_copy. Does this mean distance suddenly matters less to the real outcome?"
+    feedback: >
+      No - the underlying real-world signal didn't change at all; two nearly-identical columns are just
+      DIVIDING credit for the same information between them, since the forest can use either one
+      interchangeably at any given split. This is exactly why comparing raw importance VALUES across
+      features can mislead when some features are correlated with each other.
+
+  - type: text
+    title: "Permutation Importance: A Direct Test"
+    content: >
+      Instead of reading impurity-reduction credit off the fitted model, permutation importance asks
+      directly: **if I scramble this one column's values (breaking its real relationship to the target),
+      how much does the model's real performance actually drop?**
+  - type: visualization
+    title: "Run a Real Permutation Check"
+    component: ml_feature_importance_lab
+    require_completion: true
+    config:
+      instance_id: ml096_permutation
+      mode: permutation
+      task: classification
+      feature_names: [distance, promised_days, order_value, age]
+      X_train:
+        - [5, 2, 89.99, 34]
+        - [8, 3, 45.50, 28]
+        - [3, 2, 32.10, 45]
+        - [22, 4, 150.00, 52]
+        - [6, 3, 210.00, 39]
+        - [28, 4, 60.25, 23]
+        - [4, 2, 40.00, 61]
+        - [31, 5, 95.75, 47]
+        - [7, 3, 22.30, 33]
+        - [15, 3, 175.00, 29]
+        - [9, 3, 55.00, 58]
+        - [25, 4, 130.00, 41]
+        - [6, 2, 48.90, 36]
+        - [12, 3, 205.00, 27]
+        - [33, 5, 70.00, 50]
+        - [5, 2, 38.40, 44]
+      y_train: [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+      X_val:
+        - [19, 4, 115.00, 31]
+        - [10, 3, 190.00, 55]
+        - [27, 4, 60.00, 22]
+        - [4, 2, 33.20, 48]
+      y_val: [1, 0, 1, 0]
+
+  - type: question
+    question: "Try shuffling 'age' versus shuffling 'distance.' Which produces the bigger real score drop, and what does that tell you about which feature the model actually relies on for THESE predictions?"
+    feedback: >
+      Shuffling distance should produce a much larger drop than shuffling age, confirming directly - by
+      actually breaking the relationship and re-measuring, not just reading a stored importance value -
+      that the model's real predictive power depends heavily on distance and barely at all on age.
+
+  - type: concept
+    title: "Tree vs. Forest: The Interpretability Tradeoff"
+    content: >
+      A single small tree can be traced by eye, root to leaf, exactly like you did last investigation. A
+      200-tree forest cannot be traced that way - there's no single path to point to. This is a genuine
+      tradeoff, not a defect: forests trade some direct traceability for (often) better, more stable
+      predictions. It would be equally wrong to say "forests are impossible to interpret" (feature
+      importance and permutation importance both still work on forests) as it would be to say "single
+      trees are always better because they're interpretable."
+
+  - type: text
+    title: "Failure Challenge"
+    content: >
+      A colleague reports a new model: 99.8% accuracy, and `customer_id_hash` shows up as the single
+      highest-importance feature.
+  - type: question
+    question: "Investigate. What's the most likely explanation, and what would you check first?"
+    feedback: >
+      A hashed customer ID showing high importance is a strong leakage red flag - IDs shouldn't carry
+      predictive signal unless they're secretly encoding something else (like being assigned in a way
+      correlated with the outcome, e.g. IDs issued in time order matching a naturally shifting label rate).
+      The first check: does this feature exist and take this exact value at genuine prediction time, before
+      the outcome is known? If not, it's leakage, and the 99.8% accuracy is not trustworthy - exactly Arc
+      3 and Arc 8's leakage-audit habit, now applied to a feature-importance red flag instead of a raw
+      column inspection.
+
+  - type: question
+    question: "Does an easy-to-understand single tree automatically generalize better than a harder-to-inspect forest?"
+    feedback: >
+      No - interpretability and predictive quality are separate questions entirely. A simple, fully
+      traceable tree can still overfit badly (as seen last investigation); a 200-tree forest can still
+      generalize well despite being harder to trace by hand. Never assume "I can see how it works" implies
+      "it works well."
+
+  - type: completion
+    title: "YOU CAN NOW READ AND CHALLENGE A TREE-BASED MODEL"
+    content: >
+      ✓ Read feature_importances_ correctly, as model-behavior evidence, never as a causal claim
+
+      ✓ Found a real leakage feature earning high importance, and connected it to Arc 3/8
+
+      ✓ Watched correlated features split importance credit between them
+
+      ✓ Ran a real permutation-importance check by actually shuffling data and re-scoring
+
+      ✓ Explained the tree-vs-forest interpretability tradeoff without overclaiming either direction
+
+      ✓ Investigated a suspicious high-importance identifier as a leakage red flag
+
+      ✓ Rejected "interpretable automatically means it generalizes better"
+
+
+      Model explanations are evidence about model behavior, not automatic proof of real-world causation.
+      Now compare this new model family with the models you already know.
+
+
+      Continuing this investigation: **Which Model Should We Trust?**

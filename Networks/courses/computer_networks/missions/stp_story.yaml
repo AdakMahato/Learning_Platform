@@ -1,0 +1,671 @@
+_milestones: &milestones
+  - Redundancy
+  - The Loop
+  - Meet STP
+  - Port Roles
+  - Recovery
+  - Diagnosis
+  - Complete
+
+id: stp_story
+
+type: story
+
+section: "Enterprise Switching"
+
+title: "🌳 The Backup Link That Broke the Network"
+
+short_description: "A junior engineer adds a backup link between two buildings to fix a single point of failure - and breaks the network instead. Discover why, and meet the protocol that actually solves it."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 90
+
+objectives:
+  - "Explain why redundant Layer-2 links can create loops, and why IPv4 TTL doesn't prevent this."
+  - "Explain what STP does and how root bridge selection and path cost decide the loop-free topology."
+  - "Distinguish root, designated, and alternate/non-forwarding port roles."
+  - "Explain convergence and how RSTP improves on classic STP."
+  - "Systematically diagnose common STP misconfigurations."
+
+concepts:
+  - "Layer-2 loops and broadcast storms"
+  - "Spanning Tree Protocol (STP)"
+  - "Root bridge and bridge ID"
+  - "BPDUs"
+  - "Path cost"
+  - "Root, designated, and alternate ports"
+  - "Convergence"
+  - "RSTP"
+
+modern_connections:
+  - "Data centers reducing large Layer-2 domains"
+  - "EVPN/VXLAN as alternatives to traditional Layer-2 scaling"
+
+stages:
+  # ===========================================================================
+  # OPENING: REDUNDANCY
+  # ===========================================================================
+  - type: visualization
+    title: "University network"
+    component: stp_story_intro
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: stp_single_link
+      section: single_link
+
+  - type: visualization
+    title: "Single point of failure"
+    component: stp_story_intro
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: stp_spof
+      section: single_point_of_failure
+
+  - type: visualization
+    title: "A message from the network administrator"
+    component: stp_story_intro
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: stp_redundancy
+      section: add_redundancy
+
+  - type: visualization
+    title: "First broadcast experiment"
+    component: stp_story_intro
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: stp_first_broadcast
+      section: first_broadcast
+
+  # ===========================================================================
+  # THE LOOP
+  # ===========================================================================
+  - type: visualization
+    title: "Duplicate frames"
+    component: stp_loop_effects
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: stp_duplicates
+      section: duplicate_frames
+
+  - type: visualization
+    title: "Could IP TTL solve this?"
+    component: stp_loop_effects
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: stp_ttl
+      section: ttl_doesnt_save_us
+
+  - type: visualization
+    title: "Broadcast storm"
+    component: stp_loop_effects
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: stp_storm
+      section: broadcast_storm
+
+  - type: visualization
+    title: "MAC-table instability"
+    component: stp_loop_effects
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: stp_flapping
+      section: mac_instability
+
+  - type: visualization
+    title: "The network is breaking"
+    component: stp_loop_effects
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: stp_breaking
+      section: network_breaking
+
+  - type: choice
+    question: "Why doesn't IPv4 TTL prevent a Layer-2 Ethernet loop from circulating frames indefinitely?"
+    options:
+      - "TTL only applies to UDP, not TCP"
+      - "Ethernet switching doesn't decrement IPv4 TTL - the loop happens below Layer 3"
+      - "TTL does prevent it, but only for broadcasts"
+      - "Switches ignore TTL on purpose for performance"
+    correct: 1
+    explanation: "TTL is a Layer-3 field. The loop occurs entirely within Layer-2 switching, which has no equivalent hop-limiting mechanism of its own - exactly why Layer-2 needs a separate loop-prevention protocol."
+
+  # ===========================================================================
+  # MEET STP
+  # ===========================================================================
+  - type: visualization
+    title: "Spanning Tree Protocol"
+    component: stp_fundamentals
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: stp_meet
+      section: meet_stp
+
+  - type: visualization
+    title: "Before and after"
+    component: stp_fundamentals
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: stp_aha
+      section: aha_moment
+
+  - type: visualization
+    title: "What is a spanning tree?"
+    component: stp_fundamentals
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: stp_tree_concept
+      section: what_is_spanning_tree
+
+  - type: visualization
+    title: "Root bridge"
+    component: stp_fundamentals
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: stp_root_concept
+      section: root_bridge
+
+  - type: visualization
+    title: "Bridge ID comparison"
+    component: stp_fundamentals
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: stp_bridge_id
+      section: bridge_id_comparison
+
+  - type: visualization
+    title: "Root bridge selection experiment"
+    component: stp_fundamentals
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: stp_root_exp
+      section: root_selection_experiment
+
+  - type: visualization
+    title: "BPDUs"
+    component: stp_fundamentals
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: stp_bpdu
+      section: bpdus
+
+  # ===========================================================================
+  # PORT ROLES
+  # ===========================================================================
+  - type: visualization
+    title: "Root port"
+    component: stp_port_roles
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: stp_root_port
+      section: root_port
+
+  - type: visualization
+    title: "Path cost calculations"
+    component: stp_port_roles
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: stp_cost_calc
+      section: path_cost_calculations
+
+  - type: visualization
+    title: "Change the costs yourself"
+    component: stp_port_roles
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: stp_cost_interactive
+      section: interactive_cost
+
+  - type: visualization
+    title: "Designated port"
+    component: stp_port_roles
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: stp_designated
+      section: designated_port
+
+  - type: visualization
+    title: "Root, designated, and alternate ports"
+    component: stp_port_roles
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: stp_port_roles_viz
+      section: root_designated_alternate
+
+  - type: visualization
+    title: "Build the STP tree"
+    component: stp_port_roles
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: stp_build_tree
+      section: build_tree
+
+  - type: choice
+    question: "Path C→B→A costs 4+4=8. Path C→D→A costs 2+10=12. Which path does STP prefer?"
+    options:
+      - "C→D→A, because 2 is the smallest single link cost"
+      - "C→B→A, because its total cost (8) is lower"
+      - "Both equally"
+      - "Whichever has fewer hops"
+    correct: 1
+    explanation: "STP compares total path cost, not the smallest individual link or hop count - 8 beats 12, so C→B→A wins even though C→D→A starts with a cheaper first link."
+
+  # ===========================================================================
+  # RECOVERY
+  # ===========================================================================
+  - type: visualization
+    title: "Blocking the redundant path"
+    component: stp_convergence
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: stp_block
+      section: block_redundant_path
+
+  - type: visualization
+    title: "Link failure and recovery"
+    component: stp_convergence
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: stp_failure_recovery
+      section: link_failure_recovery
+
+  - type: visualization
+    title: "Convergence"
+    component: stp_convergence
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: stp_convergence_viz
+      section: convergence
+
+  - type: visualization
+    title: "Topology change"
+    component: stp_convergence
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: stp_topo_change
+      section: topology_change
+
+  - type: visualization
+    title: "RSTP"
+    component: stp_convergence
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: stp_rstp
+      section: rstp
+
+  - type: visualization
+    title: "STP vs. RSTP"
+    component: stp_convergence
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: stp_vs_rstp_viz
+      section: stp_vs_rstp
+
+  - type: visualization
+    title: "Why not just use routing?"
+    component: stp_convergence
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: stp_why_not_routing
+      section: why_not_routing
+
+  - type: visualization
+    title: "STP + VLANs"
+    component: stp_convergence
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: stp_vlans_viz
+      section: stp_vlans
+
+  - type: visualization
+    title: "STP + trunks + MAC learning"
+    component: stp_convergence
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: stp_trunks_mac_viz
+      section: stp_trunks_mac
+
+  # ===========================================================================
+  # DIAGNOSIS
+  # ===========================================================================
+  - type: visualization
+    title: "STP diagnostic workflow"
+    component: stp_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: stp_workflow
+      section: workflow
+
+  - type: visualization
+    title: "Guided case: unexpected root"
+    component: stp_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: stp_case_root
+      section: guided_case_wrong_root
+
+  - type: visualization
+    title: "Guided case: wrong path preferred"
+    component: stp_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: stp_case_cost
+      section: guided_case_cost
+
+  - type: visualization
+    title: "Guided case: backup not recovering"
+    component: stp_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: stp_case_backup
+      section: guided_case_failed_backup
+
+  - type: challenge
+    title: "The Redundant Campus Network"
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      The campus network has redundant links, multiple VLANs, and trunks - and users report
+      unstable connectivity. Investigate bridge IDs, path costs, forwarding state, and link status,
+      in whatever order you choose, before diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-labeled - it could be a root-selection, cost, loop, or convergence problem."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: stp_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: stp_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Loops and STP Fundamentals"
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A consolidated reference for this story's core concepts.
+    sections:
+      - title: "Why loops happen and why they're dangerous"
+        content: >
+          A **Layer-2 loop** forms when redundant links are all actively forwarding at once.
+          Ethernet has no TTL-equivalent hop limit, so frames can circulate indefinitely, causing
+          **duplicate frames**, **broadcast storms** (excessive broadcast traffic overwhelming
+          resources), and **MAC-table instability/flapping** (the same MAC address appearing to
+          move between ports repeatedly).
+      - title: "STP fundamentals"
+        content: >
+          **STP** prevents loops by placing some redundant paths into a non-forwarding state,
+          without removing the physical link. The **root bridge** is selected by comparing
+          **bridge IDs** - lower priority wins, then lower MAC address as a tie-break. **BPDUs**
+          are the control messages switches exchange to build and maintain this tree.
+
+  - type: concept
+    title: "📚 Reference: Port Roles and Recovery"
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Reference material for path selection and topology changes.
+    sections:
+      - title: "Port roles and path cost"
+        content: >
+          The **root port** is a non-root switch's best (lowest total cost) path toward the root.
+          The **designated port** is responsible for forwarding toward a given segment. A
+          redundant path can become **alternate/non-forwarding** - present, but not currently used.
+      - title: "Convergence and RSTP"
+        content: >
+          **Convergence** is the process of the network transitioning to a new usable topology
+          after a change - a previously alternate path can become forwarding after the active path
+          fails. **RSTP** achieves the same loop-free goal as classic STP, with faster convergence.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A dedicated correction for beliefs this story directly contradicts.
+    sections:
+      - title: "\"Redundant links are always good\""
+        content: "**Not automatically.** You experienced this directly - redundancy without loop prevention made the network less reliable, not more."
+      - title: "\"STP removes the backup cable\""
+        content: "**False.** The cable and port remain fully present - only active forwarding is affected."
+      - title: "\"The blocked port is broken\""
+        content: "**False.** It's intentionally non-forwarding as part of the loop-free logical topology, not malfunctioning."
+      - title: "\"STP makes the network physically loop-free\""
+        content: "**False.** Physical redundancy remains completely intact - only the logical, forwarding topology is loop-free."
+      - title: "\"TTL prevents Ethernet loops\""
+        content: "**False.** TTL is Layer-3; the loop happens at Layer 2, where TTL has no visibility at all."
+      - title: "\"Lower link cost always means the port becomes a root port\""
+        content: "**Only within the relevant STP decision process and topology** - it's about total path cost toward the root, not any single link viewed in isolation."
+      - title: "\"MAC flapping always means STP is broken\""
+        content: "**Not necessarily.** It's a symptom that can indicate a loop, among other possible causes."
+      - title: "\"Broadcast storms and MAC flapping are identical\""
+        content: "**False.** They're related, distinguishable symptoms - not the same phenomenon."
+      - title: "\"RSTP is just faster STP with no conceptual difference\""
+        content: "**Not quite.** RSTP is related to STP but uses improved mechanisms specifically for faster convergence."
+      - title: "\"One spanning tree must always be used for every VLAN\""
+        content: "**False.** Different STP designs can use per-VLAN or multiple-instance approaches, depending on the technology."
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive"
+    journey:
+      title: "🌳 The Backup Link That Broke the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Optional context connecting STP to modern practice and defensive configuration - none of
+      this is required to understand the core skills already covered.
+    sections:
+      - title: "Defensive STP features"
+        content: >
+          **BPDU Guard** protects edge/access ports from receiving unexpected STP control traffic.
+          **Root Guard** prevents an unexpected downstream switch from becoming root through that
+          path. **Loop Guard** helps protect against certain unidirectional-link failure scenarios.
+          **Storm control** limits excessive broadcast/multicast/unknown-unicast traffic.
+      - title: "Beyond classic STP"
+        content: >
+          **MSTP (Multiple Spanning Tree Protocol)** and vendor-specific **Rapid PVST+**-style
+          approaches map VLANs to spanning-tree instances differently. **PortFast/edge-port**
+          concepts speed up convergence for ports known to connect only to end devices, not other
+          switches.
+      - title: "Modern enterprise and data-center context"
+        content: >
+          Modern data centers often deliberately reduce the size of large Layer-2 domains, using
+          **Layer-3 access** designs, and technologies like **EVPN/VXLAN** to replace some
+          traditional Layer-2 scaling patterns STP was originally designed around - STP concepts
+          remain foundational even as specific deployments evolve.
+
+  - type: completion
+    title: "The Network Is Stable"
+    content: >
+      ✓ Redundant links and single points of failure
+
+      ✓ Layer-2 loops, duplicate frames, and broadcast storms
+
+      ✓ MAC-table instability
+
+      ✓ Why IPv4 TTL doesn't prevent Layer-2 loops
+
+      ✓ STP, root bridge, and bridge ID comparison
+
+      ✓ BPDUs
+
+      ✓ Root ports, designated ports, and alternate/non-forwarding paths
+
+      ✓ Path cost calculations
+
+      ✓ Convergence and RSTP
+
+      ✓ VLAN and trunk interaction
+
+      ✓ Systematic STP troubleshooting
+
+
+      The backup link is still there. It just isn't forwarding traffic when doing so would create
+
+      a loop.
+
+
+      Our campus now has a loop-free switched infrastructure. The next question is: how do we make
+
+      these networks provide the services users actually rely on?
+    next_action: "Continue to the next learning experience when you're ready."

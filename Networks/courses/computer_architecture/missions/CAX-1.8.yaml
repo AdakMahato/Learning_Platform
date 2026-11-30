@@ -1,0 +1,257 @@
+id: CAX-1.8
+type: lab
+arc: Arc 1 — Speaking in Bits
+experience_number: '1.8'
+experience_index_in_arc: 7
+experience_count_in_arc: 10
+title: IEEE 754, Derived From Scratch
+short_description: The same trick scientists use on paper, translated into binary, then assembled field by field into the real 32-bit standard every modern machine uses - derived, never memorized.
+difficulty: advanced
+estimated_time: 65
+prerequisites:
+  - CAX-1.7
+objectives:
+  - Convert a binary number into normalized binary scientific notation, identifying its exponent and significand.
+  - Diagnose a mis-normalized example.
+  - Encode a decimal number into IEEE 754 single precision by hand, showing every field.
+  - Decode an IEEE 754 single-precision bit pattern back into its decimal value, showing every intermediate step.
+  - Explain the exponent bias as a stored-value convention, not a workaround for a scheme that "can't handle" negative exponents.
+  - Confirm that comparing two encoded magnitudes as plain unsigned integers agrees with comparing their real decoded values, and explain why bias makes that true.
+concepts:
+  - Normalization
+  - Exponent
+  - Significand
+  - IEEE 754
+  - Bias
+  - Sign
+stages:
+  - type: text
+    title: "Part 1 — Normalize It"
+    content: >
+      This investigation starts with the same trick scientists use on paper, before any standard is
+      named.
+
+  - type: text
+    title: A Familiar Trick
+    content: >
+      A number as small as an atom's width and a number as large as a planet's mass can't both be written
+      comfortably with a fixed number of digits after a fixed decimal point. Scientists solve this on
+      paper with scientific notation - 6.022 × 10²³ instead of 602200000000000000000000. The same idea
+      works in binary.
+
+  - type: concept
+    title: Binary Scientific Notation
+    content: >
+      Decimal scientific notation always writes exactly one non-zero digit before the point. Binary's
+      version does the same thing, except the only non-zero digit available is 1.
+    sections:
+      - title: The form
+        content: 'Every binary number, written this way, takes the form 1.(significand) × 2^(exponent).'
+      - title: Two new names
+        content: >
+          The digits after the leading 1 are called the **significand** (or fraction). The power of two
+          is the **exponent** - it records exactly how far the point had to move to get the leading digit
+          into that one required position.
+      - title: Why the leading 1 is implicit
+        content: >
+          Because the leading digit is always 1 by construction, it never needs to be stored at all -
+          this single fact is what will make IEEE 754's field layout more efficient, once it's introduced.
+
+  - type: visualization
+    title: Normalize 1101.011
+    component: ieee754_encoder_decoder
+    require_completion: true
+    config:
+      instance_id: cax1_norm1
+      mode: normalize
+      int_bits: '1101'
+      frac_bits: '011'
+
+  - type: question
+    question: 'Using the same process, normalize `110.1₂` by hand: find the leading 1, count how far the point moves, and state the exponent and significand.'
+    feedback: >
+      Leading 1 is the first bit. The point needs to move 2 positions left to sit right after it, so the
+      exponent is 2. Everything after that leading 1 is `101`, so this is **1.101 × 2²**.
+
+  - type: text
+    title: Spot the Mistake
+    content: >
+      A classmate normalized `1011.0₂` and wrote the result as `1.0110 × 2²`, claiming the exponent is 2
+      because the number has "4 digits before the point, minus 2."
+
+  - type: choice
+    question: What is the actual correct normalized form of `1011.0₂`?
+    options:
+      - "1.0110 × 2² (their answer)"
+      - "1.0110 × 2³"
+      - "1.011 × 2⁴"
+    correct: 1
+    explanation: >
+      The leading 1 is the very first bit. The point needs to move exactly 3 positions to the left to sit
+      right after that leading 1 (from after the 4th digit to right after the 1st) - so the exponent is 3,
+      giving **1.0110 × 2³**. Counting "digits before the point minus something" isn't the actual rule -
+      counting how far the point genuinely moves is.
+
+  - type: text
+    title: "Checkpoint — The Pieces Are Ready"
+    content: >
+      ✓ Binary scientific notation - normalized, with a correctly-derived exponent and significand
+
+      ✓ A mis-normalization diagnosed and corrected
+
+
+      Sign, exponent, and significand now all have independent meaning. A real machine needs to fit all
+      three into one fixed-width pattern - and the exponent hides one more problem. Part 2, immediately
+      below, assembles the real standard.
+
+  - type: text
+    title: "Part 2 — Pack the Standard"
+    content: >
+      Sign, exponent, and significand each have independent meaning now. **IEEE 754** is simply the real,
+      standardized way of packing all three into one fixed 32-bit pattern - single precision uses 1 sign
+      bit, 8 exponent bits, and 23 significand (fraction) bits.
+
+  - type: concept
+    title: One Field Needs a New Idea First
+    content: >
+      The exponent needs to represent negative values too (very small magnitudes have negative exponents).
+      You already know a scheme for negative values - two's complement - so it's worth asking directly why
+      the exponent field doesn't just use it.
+    sections:
+      - title: The actual reason
+        content: >
+          The exponent field instead uses a **biased** representation: the stored exponent is simply the
+          true exponent plus a fixed constant, **127** for single precision. Stored exponent = true
+          exponent + 127.
+      - title: Why this convention is genuinely useful
+        content: >
+          With bias, a *larger stored exponent field, read as a plain unsigned number, always means a
+          larger magnitude* - comparing two IEEE 754 numbers' magnitudes can reuse simple unsigned
+          comparison on the raw bits, without first having to interpret a sign. This is a real, deliberate
+          engineering property the design gains from biasing - not a claim that two's complement was
+          somehow incapable of storing a negative number.
+
+  - type: concept
+    title: The Field Layout
+    content: 'sign (1 bit) + exponent (8 bits, bias 127) + significand (23 bits) = 32 bits total.'
+    sections:
+      - title: Why these specific widths
+        content: >
+          8 exponent bits give a wide enough range of magnitudes to be broadly useful; 23 significand bits
+          give roughly 7 decimal digits of precision. Widening one field within a fixed 32-bit budget
+          would necessarily narrow the other - this is a real engineering tradeoff, not an arbitrary
+          choice.
+
+  - type: visualization
+    title: 'Full encode: 13.375'
+    component: ieee754_encoder_decoder
+    require_completion: true
+    config:
+      instance_id: cax1_encode1
+      mode: encode
+      value: 13.375
+      show_struct_check: true
+
+  - type: question
+    question: >
+      Walk through the encoding of 13.375 in your own words: what is the sign, the normalized form, the
+      true exponent, the stored (biased) exponent, and the final hex value?
+    feedback: >
+      Sign 0 (positive). 13.375 = 1101.011₂ = 1.101011 × 2³. True exponent 3, stored exponent
+      3 + 127 = 130 = 10000010. Fraction field (padded to 23 bits): 10101100000000000000000. Full 32 bits
+      grouped into hex: **0x41560000**.
+
+  - type: visualization
+    title: 'Reverse it: decode 0x41560000'
+    component: ieee754_encoder_decoder
+    require_completion: true
+    config:
+      instance_id: cax1_decode1
+      mode: decode
+      hex: '41560000'
+
+  - type: text
+    title: Closing the Loop
+    content: >
+      Decoding `0x41560000` reconstructed exactly **13.375** - the same value the encoder started from.
+      Encoding and decoding are the same process, run in opposite directions, and neither one is a
+      black box.
+
+  - type: visualization
+    title: 'Guided: encode -6.5 yourself'
+    component: ieee754_encoder_decoder
+    require_completion: true
+    config:
+      instance_id: cax1_guided
+      mode: predict_encode
+      value: -6.5
+
+  - type: visualization
+    title: 'Independent: encode 5.0 on your own'
+    component: ieee754_encoder_decoder
+    require_completion: true
+    config:
+      instance_id: cax1_independent
+      mode: predict_encode
+      value: 5.0
+
+  - type: text
+    title: Spot the Reconstruction Error
+    content: >
+      A classmate decoded a bit pattern and got a value 256 times too large. Their work shows they wrote
+      "unbias: 130 + 127 = 257" instead of subtracting.
+
+  - type: choice
+    question: What should the unbiasing step actually have been, and what is the correct true exponent?
+    options:
+      - 130 + 127 = 257 (their answer)
+      - 130 - 127 = 3
+      - 127 - 130 = -3
+    correct: 1
+    explanation: >
+      Unbiasing reverses the encode-time step (stored = true + 127), so it's always stored MINUS bias:
+      130 - 127 = 3, matching the 13.375 example's own true exponent exactly.
+
+  - type: text
+    title: "One More Question About Bias"
+    content: >
+      Bias was introduced as a genuine engineering property, not just a naming convention: it was claimed
+      that a larger stored exponent, read as a plain unsigned number, always means a larger magnitude. That
+      claim has not actually been tested yet - the next step tests it directly.
+
+  - type: visualization
+    title: Compare two magnitudes using only unsigned bits
+    component: ieee754_encoder_decoder
+    require_completion: true
+    config:
+      instance_id: cax1_bias_cmp
+      mode: bias_compare
+      value_a: 12.5
+      value_b: 96.0
+
+  - type: concept
+    title: What the Format Reserves for Edge Cases
+    content: >
+      A few bit patterns don't represent an ordinary number at all - named briefly here, not derived in
+      full, since the reasoning behind each is what matters at this stage.
+    sections:
+      - title: Zero
+        content: All exponent and fraction bits zero - a genuinely special encoding, not "a very small ordinary number."
+      - title: Infinity
+        content: All exponent bits set, fraction zero - what a result like 1/0 produces.
+      - title: 'Not a Number (NaN)'
+        content: All exponent bits set, fraction non-zero - what a result like 0/0 produces, when no real number is the right answer.
+
+  - type: completion
+    title: IEEE 754, Derived
+    content: >
+      ✓ Full encode and decode, every field shown, for three separate values
+
+      ✓ Bias explained as a genuine ordering convention, not a limitation of two's complement, and
+      confirmed directly: unsigned bit-pattern comparison agreed with the real decoded comparison
+
+      ✓ A reconstruction error correctly diagnosed
+
+
+      Try decoding a value that looks perfectly ordinary - 0.1 - and compare what you get back to what
+      you started with. Continuing this investigation: **Why 0.1 Isn't Really 0.1**.

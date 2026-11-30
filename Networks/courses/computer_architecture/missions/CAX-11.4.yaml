@@ -1,0 +1,111 @@
+id: CAX-11.4
+type: investigation
+arc: Arc 11 — The Machine Meets the Outside World
+experience_number: '11.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Let the Device Call You
+short_description: Instead of asking "are you ready yet?" over and over, what if the device raised its hand the moment it actually needed attention? Step through a real interrupt, route it through a vector table, and cost it against polling.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-11.3
+objectives:
+  - Explain what hardware mechanism lets a device request the CPU's attention.
+  - Step through the real request/recognize/handle/acknowledge/return interrupt flow.
+  - Use a vector table to route an interrupt to the correct handler.
+  - Compute interrupt CPU-utilization cost and compare it against polling's.
+  - Distinguish an interrupt (notification) from DMA (data movement) explicitly.
+concepts:
+  - Interrupt
+  - Interrupt Request (IRQ)
+  - Interrupt Enable vs. Mask
+  - Interrupt Acknowledge
+  - Interrupt Vector
+  - Interrupt Handler (ISR)
+  - Interrupt Latency
+  - Interrupt vs. DMA
+  - CPU Utilization
+stages:
+  - type: text
+    title: "Could the Device Just Call You?"
+    content: >
+      Every polling loop wastes cycles on 'not ready' answers. What if the relationship were reversed - the device
+      signals the CPU the moment it's actually ready, instead of being asked repeatedly?
+
+  - type: visualization
+    title: "Could the Device Just... Call You?"
+    component: interrupt_lab
+    require_completion: true
+    config:
+      instance_id: cax11_4_intro
+      mode: device_call_intro
+
+  - type: visualization
+    title: "Step Through a Real Interrupt"
+    component: interrupt_lab
+    require_completion: true
+    config:
+      instance_id: cax11_4_flow
+      mode: interrupt_flow
+      device_latency: 10
+      recognition_delay: 2
+      handler_cycles: 500
+      clock_rate_hz: 2000000000
+
+  - type: visualization
+    title: "One Signal Line, Many Devices - Which Handler Runs?"
+    component: interrupt_lab
+    require_completion: true
+    config:
+      instance_id: cax11_4_vector
+      mode: vector_table_lab
+      vector_table:
+        KEYBOARD: handle_keyboard
+        DISK: handle_disk
+        TIMER: handle_timer
+
+  - type: visualization
+    title: "10,000 Interrupts/sec x 500 Cycles Each - What Fraction of the CPU?"
+    component: interrupt_lab
+    require_completion: true
+    config:
+      instance_id: cax11_4_numerical
+      mode: interrupt_vs_polling_numerical
+      interrupt_rate_per_sec: 10000
+      handler_cycles: 500
+      clock_rate_hz: 2000000000
+
+  - type: choice
+    question: "10,000 interrupts/sec, 500 cycles per handler, 2 GHz clock. What's the CPU utilization?"
+    options:
+      - "0.25%"
+      - "2.5%"
+      - "25%"
+    correct: 0
+    explanation: >
+      10,000 x 500 = 5,000,000 cycles/sec used. 5,000,000 / 2,000,000,000 = 0.0025 = 0.25%. Cheap at this rate - but
+      that's a property of THIS rate and cost, not a guarantee about interrupts in general.
+
+  - type: visualization
+    title: "Interrupt ≠ DMA"
+    component: interrupt_lab
+    require_completion: true
+    config:
+      instance_id: cax11_4_distinction
+      mode: interrupt_dma_distinction
+
+  - type: completion
+    title: "The Device Can Now Call You"
+    content: >
+      ✓ Explained the hardware mechanism behind a device requesting attention
+
+      ✓ Stepped through the real request/recognize/handle/acknowledge/return flow
+
+      ✓ Routed an interrupt through a vector table to the correct handler
+
+      ✓ Computed interrupt CPU-utilization cost and compared it to polling's
+
+      ✓ Distinguished interrupt (notification) from DMA (data movement)
+
+      Continuing this investigation: **Time Doesn't Stand Still**.

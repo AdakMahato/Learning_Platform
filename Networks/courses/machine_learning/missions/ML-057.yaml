@@ -1,0 +1,100 @@
+id: ML-057
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "What Should We Remove?"
+
+short_description: "Not every column belongs in a model. Review each one and defend your call."
+
+difficulty: beginner
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Decide KEEP / REMOVE / INVESTIGATE for individual features and justify each decision."
+  - "Recognize identifiers, redundant fields, and constant fields without over-generalizing the rule."
+
+concepts:
+  - "Feature relevance"
+  - "Feature reduction"
+
+stages:
+  - type: text
+    title: "Before We Train Anything"
+    content: >
+      A dataset has arrived with these columns: `customer_id`, `age`, `total_spend`, `signup_timestamp`,
+      `repeated_region_code`, `region`, `constant_flag`, `useful_behavior_score`. Before training a model,
+      review every column - not just the ones that look obviously useful.
+
+  - type: visualization
+    title: "Review Each Column"
+    component: ml_feature_selector
+    require_completion: true
+    config:
+      instance_id: ml057_review
+      require_reasoning: true
+      features:
+        - name: customer_id
+          description: "A unique identifier assigned when the customer signed up."
+        - name: age
+          description: "Customer's age in years."
+        - name: total_spend
+          description: "Total amount spent by this customer to date."
+        - name: signup_timestamp
+          description: "Exact date and time the customer created their account."
+        - name: repeated_region_code
+          description: "A numeric region code that turns out to be a 1-to-1 re-encoding of the `region` column."
+        - name: region
+          description: "The customer's home region, as a text label."
+        - name: constant_flag
+          description: "A column where every single row has the same value."
+        - name: useful_behavior_score
+          description: "A score summarizing recent engagement, known to correlate with what we're predicting."
+
+  - type: text
+    title: "A Caution About Identifiers"
+    content: >
+      It's tempting to say **"ID columns are always useless."** Don't. The more accurate statement is:
+
+      **"An identifier usually does not represent meaningful predictive evidence, but its usefulness depends
+      on what it actually encodes."** An ID that's purely random carries nothing; an ID that secretly encodes
+      signup order, region, or account tier might carry real information worth investigating rather than
+      blindly discarding.
+
+  - type: visualization
+    title: "Practice: An Unfamiliar Feature List"
+    component: ml_feature_selector
+    require_completion: true
+    config:
+      instance_id: ml057_practice
+      require_reasoning: true
+      features:
+        - name: transaction_id
+          description: "A sequential number assigned to each transaction in the order it was recorded."
+        - name: purchase_amount
+          description: "Dollar amount of the transaction."
+        - name: store_id
+          description: "Which physical store processed the transaction - turns out every row in this extract is from the same single store."
+        - name: weather_at_purchase
+          description: "The weather condition recorded at the time of purchase (sunny/rainy/etc.)."
+        - name: loyalty_tier_code
+          description: "A numeric code that is identical, row for row, to a separate `loyalty_tier_name` column already in the dataset."
+
+  - type: completion
+    title: "YOU CAN NOW REVIEW FEATURES FOR RELEVANCE"
+    content: >
+      ✓ Classified features as KEEP / REMOVE / INVESTIGATE with justification
+
+      ✓ Recognized identifiers, redundant fields, and constant fields
+
+      ✓ Avoided the "IDs are always useless" over-generalization
+
+
+      Next: what happens when the feature list isn't 8 columns, but 200?
+
+
+      Next: **Too Many Features?**

@@ -1,0 +1,164 @@
+# UCS619 QC1-M2 - Euler's Identity: Phase as Rotation
+# Source: UCS619_ARC1_DESIGN_CONTRACTED.md section 3 (QC1-M2) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.2 and 5.
+mission:
+  id: QC1-M2
+  title: "Euler's Identity: Phase as Rotation"
+  entry: >-
+    A complex number can be described by how far it is from the origin and by which way it points. Euler's identity turns the direction into a rotation, which is how phase will appear in every quantum state.
+  exit: >-
+    Use Euler's identity, interpret phase as rotation on the unit circle, and convert between degrees, radians and exact complex values.
+stages:
+  - id: QC1-M2-S1
+    cls: F
+    title: The unit circle
+    teaching: |
+      A point on the **unit circle** at angle `theta` (measured in **radians** from the positive x-axis) has coordinates `(cos theta, sin theta)`. A full turn is `2 pi` radians, so `180` degrees is `pi` radians. Rotate the point and read off the coordinates.
+    interaction:
+      kind: form
+      lab: euler
+      lab_args: {op: rotate}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "At theta = pi/2 the point on the unit circle is:"
+          options: {a: "(1, 0)", b: "(0, 1)", c: "(0, -1)"}
+          feedback: {a: "That is theta = 0.", b: "Correct: cos(pi/2) = 0 and sin(pi/2) = 1.", c: "That is theta = 3 pi/2."}
+      note: "Formative. Nothing here is scored."
+  - id: QC1-M2-S2
+    cls: G
+    title: Euler's identity
+    teaching: |
+      **Euler's identity:** `e^(i theta) = cos theta + i sin theta`.
+
+      It says the complex number with modulus 1 and argument `theta` has real part `cos theta` and imaginary part `sin theta`. Its modulus is `sqrt(cos^2 + sin^2) = 1`: it lies on the unit circle. Move the slider and watch the cosine and sine values in the readout and the phasor together.
+
+      Identify the identity, then give the components at `theta = pi/3`.
+    interaction:
+      kind: form
+      lab: euler
+      lab_args: {op: rotate, th: 0.7853981633974483}
+      blocks:
+        - name: ident
+          type: choice
+          prompt: "Which statement is Euler's identity?"
+          options:
+            ok: "e^(i theta) = cos theta + i sin theta"
+            sw: "e^(i theta) = sin theta + i cos theta"
+            nei: "e^(i theta) = cos theta + sin theta"
+        - name: comp
+          type: numeric
+          fields: {x: "x = real part at theta = pi/3", y: "y = imaginary part at theta = pi/3", r: "radius (modulus)"}
+    gate:
+      kind: composite
+      parts:
+        ident: {kind: choice, key: ok}
+        comp: {kind: numeric, key: {x: 0.5, y: 0.8660254037844386, r: 1}, tol: 1.0e-9}
+      hints:
+        - "The real part is the cosine and the imaginary part is the sine."
+        - "cos(pi/3) = 1/2 and sin(pi/3) = sqrt(3)/2; the radius is 1."
+      wrong_feedback: {sw: "Cosine is the x (real) component and sine is the y (imaginary) component.", nei: "The sine term carries the factor i."}
+      reveal: "e^(i theta) = cos theta + i sin theta. At theta = pi/3: x = cos(pi/3) = 1/2, y = sin(pi/3) = sqrt(3)/2 = 0.866025..., radius sqrt(1/4 + 3/4) = 1."
+  - id: QC1-M2-S3
+    cls: G
+    title: Standard angles, exact values
+    teaching: |
+      Work the standard angles `0, pi/2, pi, 3 pi/2, 2 pi`: `e^(i 0) = 1`, `e^(i pi/2) = i`, `e^(i pi) = -1`, `e^(i 3 pi/2) = -i`, `e^(i 2 pi) = 1`. Exact values such as `sqrt(3)/2` are different from rounded decimals; both are accepted in answers within tolerance 1e-9, but exact forms are preferred.
+
+      Now apply it to an angle that is not in the list: give `e^(i 3 pi/4)` and its squared modulus. (`3 pi/4` is 135 degrees, the second-quadrant diagonal.)
+    interaction:
+      kind: form
+      lab: euler
+      lab_args: {op: standard}
+      blocks:
+        - name: z
+          type: complex
+          complexes: {z: "e^(i 3 pi/4)"}
+        - name: m
+          type: numeric
+          fields: {msq: "|e^(i 3 pi/4)|^2"}
+    gate:
+      kind: composite
+      parts:
+        z: {kind: numeric, key: {z_re: -0.7071067811865476, z_im: 0.7071067811865476}, tol: 1.0e-9}
+        m: {kind: numeric, key: {msq: 1}, tol: 1.0e-9}
+      hints:
+        - "Use cos(3 pi/4) and sin(3 pi/4): the angle is in the second quadrant, so the cosine is negative and the sine positive."
+        - "Both have size sqrt(2)/2 (about 0.7071); and cos^2 + sin^2 = 1."
+      reveal: "e^(i 3 pi/4) = cos(3 pi/4) + i sin(3 pi/4) = -sqrt(2)/2 + i sqrt(2)/2, the point (-0.7071, 0.7071). Its squared modulus is 1/2 + 1/2 = 1."
+  - id: QC1-M2-S4
+    cls: F
+    title: Phase difference
+    teaching: |
+      Two unit phasors with angular difference `delta` add to a resultant whose length depends only on `delta`: length `2` when they point the same way, `0` when they are opposite. Set the two phases and compare. This is a preview of interference.
+    interaction:
+      kind: form
+      lab: euler
+      lab_args: {op: diff}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "Two unit phasors differ by 180 degrees. Their sum has length:"
+          options: {a: "2", b: "0", c: "1"}
+          feedback: {a: "That is the aligned case (difference 0).", b: "Correct: they cancel.", c: "Try the 90-degree case; 180 degrees makes the arrows opposite."}
+      note: "Formative preview of interference. Nothing is scored."
+  - id: QC1-M2-S5
+    cls: G
+    title: Global versus relative phase (preview)
+    teaching: |
+      Multiplying an **entire** state vector by a common phase `e^(i phi)` does not change its measurement probabilities and describes the same isolated physical state. Multiplying only **one component** by a phase changes the *relative* phase between components, which can matter later (in other measurement bases, in Arc 3). In controlled operations a phase that looks global can become relative, so this needs care when circuits arrive.
+
+      Apply each operation in the lab to `|+> = (|0> + |1>)/sqrt(2)`, then classify.
+    interaction:
+      kind: form
+      lab: euler
+      lab_args: {op: ops, psi: [0.6, 0.8]}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "Compare each state with |+>."
+          items: {glob: "e^(i pi/3)|+>", rel: "(|0> + e^(i pi/3)|1>)/sqrt(2)"}
+          categories: {same: "Same isolated physical state (common phase)", diff: "Different relative phase"}
+        - name: z
+          type: numeric
+          fields: {p0: "Z-basis P(0) for all three states"}
+    gate:
+      kind: composite
+      parts:
+        kinds: {kind: classify, key: {glob: same, rel: diff}}
+        z: {kind: numeric, key: {p0: 0.5}, tol: 1.0e-9}
+      hints:
+        - "A common factor multiplies every component."
+        - "The third state changes only the angle between the two components."
+      item_feedback: {"kinds:glob": "Multiplying BOTH components by the same phase is a global phase.", "kinds:rel": "A phase on only one component changes the relative phase."}
+      misconception: "Treating all phases as global."
+      reveal: "e^(i pi/3)|+> multiplies both components, so it is the same isolated state as |+>. (|0> + e^(i pi/3)|1>)/sqrt(2) multiplies only the second component, so its relative phase differs. All three have component magnitudes 1/sqrt(2), hence Z probabilities (1/2, 1/2)."
+  - id: QC1-M2-S6
+    cls: G
+    title: Phase conversion challenge
+    teaching: |
+      Convert between degrees, radians and exact complex values. Angles are entered as decimals or as multiples of pi (for example `pi/2`). Convert `180` degrees to radians, `pi/2` radians to degrees, and evaluate `e^(i pi)`.
+    interaction:
+      kind: form
+      blocks:
+        - name: conv
+          type: numeric
+          fields: {rad: "180 degrees in radians", deg: "pi/2 radians in degrees"}
+        - name: e
+          type: complex
+          complexes: {z: "e^(i pi)"}
+    gate:
+      kind: composite
+      parts:
+        conv: {kind: numeric, key: {rad: 3.141592653589793, deg: 90}, tol: 1.0e-9}
+        e: {kind: numeric, key: {z_re: -1, z_im: 0}, tol: 1.0e-9}
+      hints:
+        - "A half turn is pi radians; a quarter turn is 90 degrees."
+        - "e^(i pi) = cos pi + i sin pi."
+      reveal: "180 degrees = pi radians. pi/2 radians = 90 degrees. e^(i pi) = cos pi + i sin pi = -1 + 0i."
+worked_example:
+  title: theta = pi/3
+  text: "e^(i pi/3) = 1/2 + i sqrt(3)/2; coordinate (1/2, sqrt(3)/2); squared modulus 1."
+misconceptions:
+  - Phase is only a decoration.
+  - All phases are global.
+  - Exact and decimal values are different answers.

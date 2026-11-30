@@ -1,0 +1,141 @@
+id: TOC-11.4
+type: workshop
+arc: Arc 11 — Make the Rules Computable
+experience_number: '11.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Build the Normal Form
+short_description: The CNF Construction Studio - Chomsky Normal Form's five required cases, a real workbench, a real checker, and why CNF never preserves the original parse tree's shape.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - TOC-11.3
+objectives:
+  - Convert terminal+nonterminal, long-RHS, and mixed long-RHS productions into CNF shape via real transformations.
+  - Explain why epsilon and unit/useless symbols require special handling before binarization.
+  - Build and verify a CNF grammar using structured controls in the CNF Construction Studio.
+  - Refute "CNF preserves the exact parse tree" using a real side-by-side tree comparison.
+concepts:
+  - Chomsky Normal Form
+  - Binarization
+  - Terminal Isolation
+stages:
+  - type: visualization
+    title: "Why a Normal Form?"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_motivation
+      instance_id: toc114_motivation
+
+  - type: visualization
+    title: "The Exact CNF Convention Used in This Course"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_definition
+      instance_id: toc114_definition
+
+  - type: visualization
+    title: "Case 1: Terminal + Nonterminal"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_case1_terminal_nonterminal
+      instance_id: toc114_case1
+
+  - type: visualization
+    title: "Case 2: Long RHS"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_case2_long_rhs
+      instance_id: toc114_case2
+
+  - type: visualization
+    title: "Case 3: Long RHS With Terminals"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_case3_long_with_terminals
+      instance_id: toc114_case3
+
+  - type: visualization
+    title: "Case 4: Epsilon"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_case4_epsilon
+      instance_id: toc114_case4
+
+  - type: visualization
+    title: "Case 5: Why Simplify First?"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_case5_unit_useless
+      instance_id: toc114_case5
+
+  - type: visualization
+    title: "CNF Construction Studio"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_workbench_build
+      instance_id: toc114_wbbuild
+
+  - type: visualization
+    title: "Verify Your CNF Construction"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_workbench_verify
+      instance_id: toc114_wbverify
+
+  - type: visualization
+    title: "Classify These Productions"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_checker_practice
+      instance_id: toc114_checkerpractice
+
+  - type: visualization
+    title: "Same String, Different Tree Shape"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_tree_comparison_intro
+      instance_id: toc114_treeintro
+
+  - type: visualization
+    title: "Does CNF Preserve the Parse Tree's Shape?"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_tree_comparison_misconception
+      instance_id: toc114_treemisconception
+
+  - type: visualization
+    title: "The Full CNF Pipeline, Step by Step"
+    component: cnf_construction_studio
+    require_completion: true
+    config:
+      mode: cnf_full_pipeline_walkthrough
+      instance_id: toc114_pipelinewalk
+
+  - type: completion
+    title: "Build the Normal Form — Complete"
+    content: >
+      ✓ Converted terminal+nonterminal, long-RHS, and mixed productions into CNF
+
+
+      ✓ Understood why epsilon and unit/useless symbols need special handling
+
+
+      ✓ Built and verified a real CNF grammar in the CNF Construction Studio
+
+
+      ✓ Refuted "CNF preserves the exact parse tree"
+
+      Next, a brief, conceptual look at Greibach Normal Form.

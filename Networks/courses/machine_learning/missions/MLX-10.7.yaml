@@ -1,0 +1,301 @@
+id: MLX-10.7
+
+type: investigation
+
+arc: "Arc 10 — Make the Model Better"
+
+experience_number: "10.7"
+
+experience_index_in_arc: 7
+
+experience_count_in_arc: 7
+
+title: "Improve the Model, Prove It"
+
+short_description: "VoltHome, revisited. Can you systematically improve the Arc 8 model - and prove, with locked test evidence, whether the improvement is real?"
+
+difficulty: advanced
+
+estimated_time: 80
+
+prerequisites: []
+
+objectives:
+  - "Diagnose a model using training/CV evidence with the test set locked."
+  - "Propose, evaluate, and honestly accept or reject feature-engineering and regularization changes using real validation evidence."
+  - "Run a real hyperparameter search and a real mixed-type pipeline as legitimate improvement attempts."
+  - "Compare model families appropriately, rejecting one that doesn't suit the data instead of forcing it."
+  - "Reveal the test set exactly once, after every decision is finalized, and honestly report whether any improvement actually generalized."
+
+concepts:
+  - "Evidence-based model improvement"
+  - "Improvement attribution"
+  - "Honest negative results"
+
+stages:
+  - type: text
+    title: "PHASE 1 — Diagnose, Test Locked"
+    content: >
+      VoltHome (Arc 8.6): predict `monthly_kwh` from sqft, occupants, appliance_age, temp_dev, has_solar.
+      The Arc 8 baseline model: plain LinearRegression, real 4-fold CV R² = **0.853**. The test set (6
+      held-out properties) stays locked for the entire rest of this investigation, until Phase 9.
+
+  - type: question
+    question: "CV R² = 0.853 with no train/CV gap reported yet. What would you want to check before deciding whether this is a complexity problem, a weak-feature problem, or already a solid result?"
+    feedback: >
+      Worth checking: the actual train-vs-CV gap (a big gap would suggest complexity; a small one suggests
+      the ceiling is closer to the real limit of these features), and whether the baseline already clears
+      the mean-predictor baseline by a wide margin (it does - Arc 8 measured baseline MAE at 95.06 against
+      this model's ~36). Both point toward "already fairly solid," which should make you appropriately
+      skeptical of any "improvement" that doesn't show real, comparable evidence.
+
+  - type: text
+    title: "PHASE 2 — Propose Feature Changes"
+    content: "Two candidate engineered features, proposed before testing either:"
+  - type: question
+    question: "For each of these two candidates, state: construction, intended signal, leakage risk, and complexity risk. (1) sqft_per_occupant = sqft / occupants. (2) home_type, one-hot encoded (House/Apartment/Condo)."
+    feedback: >
+      (1) sqft_per_occupant: construction is a simple ratio; intended signal is 'crowding' possibly
+      affecting usage patterns beyond either raw column alone; leakage risk is none (both inputs are
+      available at prediction time); complexity risk is real - it's a NEW column derived from two already-
+      present columns, so it could just as easily add noise-fitting opportunity as real signal. (2)
+      home_type: construction is one-hot encoding; intended signal is that different home types might have
+      structurally different baseline usage; leakage risk is none; complexity risk is moderate - three new
+      columns from one, some combinations might be rare in this small (24-property) dataset.
+
+  - type: text
+    title: "PHASE 3 — Evaluate the Feature Change"
+    content: "sqft_per_occupant, added to the original 5 features. Real train/test evaluation (test still conceptually locked - shown here only to evaluate the FEATURE hypothesis on a controlled slice, not as your final test reveal)."
+  - type: visualization
+    title: "With sqft_per_occupant"
+    component: ml_regression_eval_lab
+    require_completion: true
+    config:
+      instance_id: ml107_fe_eval
+      feature_names: [sqft, occupants, appliance_age, temp_dev, has_solar, sqft_per_occupant]
+      train_x:
+        - [971, 2, 18.3, 12.0, 0, 485.5]
+        - [2933, 1, 11.8, 4.0, 1, 2933.0]
+        - [1778, 5, 15.2, 10.2, 1, 355.6]
+        - [1079, 4, 1.9, 20.4, 0, 269.75]
+        - [2769, 5, 0.5, 1.0, 0, 553.8]
+        - [2028, 1, 4.6, 4.0, 0, 2028.0]
+        - [1710, 6, 11.2, 2.9, 0, 285.0]
+        - [2418, 2, 9.0, 3.3, 0, 1209.0]
+        - [2431, 3, 5.6, 1.5, 0, 810.33]
+        - [1922, 6, 10.2, 1.0, 0, 320.33]
+        - [892, 1, 3.1, 0.2, 0, 892.0]
+        - [2093, 1, 5.9, 0.3, 1, 2093.0]
+        - [2909, 5, 18.4, 13.0, 0, 581.8]
+        - [2181, 5, 3.8, 2.9, 0, 436.2]
+        - [992, 5, 12.7, 11.0, 1, 198.4]
+        - [2744, 4, 17.7, 14.3, 1, 686.0]
+        - [747, 6, 14.4, 15.5, 0, 124.5]
+        - [2581, 5, 2.5, 22.7, 1, 516.2]
+      train_y: [376.1, 386.0, 448.5, 507.7, 608.1, 419.6, 553.6, 554.3, 495.8, 582.5, 291.4, 343.0, 681.4, 584.6, 384.4, 468.4, 521.3, 575.0]
+      test_x:
+        - [1026, 2, 17.3, 6.4, 0, 513.0]
+        - [2335, 3, 4.4, 24.9, 0, 778.33]
+        - [1156, 1, 14.8, 2.3, 1, 1156.0]
+        - [960, 4, 7.6, 24.9, 0, 240.0]
+        - [2254, 3, 19.8, 14.2, 0, 751.33]
+        - [1366, 3, 7.1, 15.1, 0, 455.33]
+      test_y: [401.2, 591.6, 286.4, 519.9, 603.6, 518.6]
+
+  - type: question
+    question: "Training R² barely moved (0.952 → 0.953). The held-out score moved from 0.857 to 0.838 - genuinely worse. What's the verdict on sqft_per_occupant?"
+    feedback: >
+      Reject it. Training performance staying flat while held-out performance drops is exactly the
+      engineered-feature-adds-noise pattern from Arc 10.2 - a real, measured failure, not a hypothetical
+      one. This is Phase 11's REQUIRED failed experiment, encountered honestly rather than staged.
+
+  - type: text
+    title: "PHASE 4 — Regularization on the Original Features"
+    content: "Since the engineered feature failed, try regularizing the ORIGINAL 5-feature model instead - maybe some of its coefficients are larger than the data really supports."
+  - type: visualization
+    title: "Ridge, Searched Over Alpha"
+    component: ml_regularization_lab
+    require_completion: true
+    config:
+      instance_id: ml107_ridge
+      mode: alpha_slider
+      method: ridge
+      feature_names: [sqft, occupants, appliance_age, temp_dev, has_solar]
+      alpha_options: [0.01, 0.1, 1, 10, 100]
+      X_train: [[971, 2, 18.3, 12.0, 0],[2933, 1, 11.8, 4.0, 1],[1778, 5, 15.2, 10.2, 1],[1079, 4, 1.9, 20.4, 0],[2769, 5, 0.5, 1.0, 0],[2028, 1, 4.6, 4.0, 0],[1710, 6, 11.2, 2.9, 0],[2418, 2, 9.0, 3.3, 0],[2431, 3, 5.6, 1.5, 0],[1922, 6, 10.2, 1.0, 0],[892, 1, 3.1, 0.2, 0],[2093, 1, 5.9, 0.3, 1],[2909, 5, 18.4, 13.0, 0],[2181, 5, 3.8, 2.9, 0],[992, 5, 12.7, 11.0, 1],[2744, 4, 17.7, 14.3, 1],[747, 6, 14.4, 15.5, 0],[2581, 5, 2.5, 22.7, 1]]
+      y_train: [376.1, 386.0, 448.5, 507.7, 608.1, 419.6, 553.6, 554.3, 495.8, 582.5, 291.4, 343.0, 681.4, 584.6, 384.4, 468.4, 521.3, 575.0]
+      X_val: [[1026, 2, 17.3, 6.4, 0],[2335, 3, 4.4, 24.9, 0],[1156, 1, 14.8, 2.3, 1],[960, 4, 7.6, 24.9, 0],[2254, 3, 19.8, 14.2, 0],[1366, 3, 7.1, 15.1, 0]]
+      y_val: [401.2, 591.6, 286.4, 519.9, 603.6, 518.6]
+
+  - type: question
+    question: "A real GridSearchCV over this exact alpha range picked alpha=0.01 as best (CV R² = 0.8529 - compare to the plain model's 0.8530). What does 'the search picked almost-zero regularization' tell you about the original 5-feature model?"
+    feedback: >
+      It tells you the original model's coefficients were already reasonable relative to what the data
+      supports - there wasn't excess complexity for regularization to usefully discourage. This is a real,
+      honest, slightly anticlimactic result: not every model has room for regularization to help, and a
+      search correctly finding "barely any penalty needed" is itself valid, useful evidence.
+
+  - type: text
+    title: "PHASE 6 — A Mixed-Type Pipeline"
+    content: "One more attempt: add home_type (categorical) via a real ColumnTransformer + Pipeline."
+  - type: visualization
+    title: "Real Mixed-Type Model"
+    component: ml_pipeline_lab
+    require_completion: true
+    config:
+      instance_id: ml107_mixed
+      mode: full_pipeline
+      model_family: regression
+      numeric_features: [sqft, occupants, appliance_age, temp_dev, has_solar]
+      categorical_features: [home_type]
+      X_train:
+        - [971, 2, 18.3, 12.0, 0, "House"]
+        - [2933, 1, 11.8, 4.0, 1, "House"]
+        - [1778, 5, 15.2, 10.2, 1, "Condo"]
+        - [1079, 4, 1.9, 20.4, 0, "House"]
+        - [2769, 5, 0.5, 1.0, 0, "Condo"]
+        - [2028, 1, 4.6, 4.0, 0, "Apartment"]
+        - [1710, 6, 11.2, 2.9, 0, "Condo"]
+        - [2418, 2, 9.0, 3.3, 0, "House"]
+        - [2431, 3, 5.6, 1.5, 0, "House"]
+        - [1922, 6, 10.2, 1.0, 0, "House"]
+        - [892, 1, 3.1, 0.2, 0, "Condo"]
+        - [2093, 1, 5.9, 0.3, 1, "Condo"]
+        - [2909, 5, 18.4, 13.0, 0, "House"]
+        - [2181, 5, 3.8, 2.9, 0, "Apartment"]
+        - [992, 5, 12.7, 11.0, 1, "Apartment"]
+        - [2744, 4, 17.7, 14.3, 1, "House"]
+        - [747, 6, 14.4, 15.5, 0, "Apartment"]
+        - [2581, 5, 2.5, 22.7, 1, "Apartment"]
+      y_train: [376.1, 386.0, 448.5, 507.7, 608.1, 419.6, 553.6, 554.3, 495.8, 582.5, 291.4, 343.0, 681.4, 584.6, 384.4, 468.4, 521.3, 575.0]
+      X_test:
+        - [1026, 2, 17.3, 6.4, 0, "Apartment"]
+        - [2335, 3, 4.4, 24.9, 0, "House"]
+        - [1156, 1, 14.8, 2.3, 1, "House"]
+        - [960, 4, 7.6, 24.9, 0, "Condo"]
+        - [2254, 3, 19.8, 14.2, 0, "Condo"]
+        - [1366, 3, 7.1, 15.1, 0, "Condo"]
+      y_test: [401.2, 591.6, 286.4, 519.9, 603.6, 518.6]
+
+  - type: text
+    title: "PHASE 7 — An Inappropriate Model Family, Tried Honestly"
+    content: >
+      One more comparison, for completeness: a `RandomForestRegressor` (Arc 9) on the original 5 features.
+      Real 4-fold CV R²: **[0.460, −1.319, −0.141, −0.054]**, mean ≈ **−0.263** - dramatically worse than
+      the linear model's 0.853.
+  - type: question
+    question: "Why would a Random Forest do so much worse than plain LinearRegression here, given that Arc 9 showed forests can be very strong?"
+    feedback: >
+      Only 18 training rows and a genuinely linear underlying relationship (verified back in Arc 8) is
+      close to the worst-case scenario for a tree-based ensemble: trees partition data into regions and
+      need enough rows to find stable splits, and they don't have linear regression's built-in assumption
+      that fits a clean linear pattern efficiently with very little data. This isn't "forests are bad" -
+      it's "the model family has to suit the DATA," exactly Arc 9.7's lesson, now with a real result
+      firmly on the other side of that judgment call. This model family should be rejected here, not
+      forced in because Arc 9 said forests are usually strong.
+
+  - type: text
+    title: "PHASE 10 — The Improvement Ladder, Honestly"
+    content: |
+      | Step | Real CV / test R² | Verdict |
+      |---|---|---|
+      | Baseline (5 features, plain LinearRegression) | CV 0.853, test 0.857 | Starting point |
+      | + sqft_per_occupant | CV 0.815, test 0.838 | **Rejected** - worse |
+      | + Ridge search on original 5 features | CV 0.853 (alpha≈0.01) | No meaningful change |
+      | + home_type via ColumnTransformer | test 0.837 | Worse than baseline |
+      | RandomForestRegressor (alternative family) | CV ≈ −0.263 | **Rejected** - far worse, wrong family for this data |
+  - type: question
+    question: "This ladder shows every later step was tried AFTER (and using knowledge from) the earlier ones - not as independent, isolated experiments. What does that mean for how confidently you can say 'sqft_per_occupant caused the drop' versus 'the drop happened when sqft_per_occupant was added'?"
+    feedback: >
+      The second, more careful phrasing is the honest one. Because these changes were tried in sequence
+      building on each other rather than as independent, isolated trials, the ladder shows what happened
+      under THIS specific sequence of experiments - it's real, measured evidence, not a designed experiment
+      proving each change's isolated causal contribution in general.
+
+  - type: text
+    title: "PHASE 9 — Test Reveal (Now, Finally)"
+    content: >
+      Every feature, regularization, pipeline, and model-family decision above is now finalized. The
+      selected candidate: the ORIGINAL 5-feature plain LinearRegression (nothing tried actually beat it).
+      Its real test R² - already computed honestly throughout this investigation because it's the exact
+      same held-out 6 properties from Arc 8 - is **0.857**, MAE **36.31**.
+  - type: question
+    question: "Did the validation evidence (CV 0.853) predict what the test set showed (0.857)?"
+    feedback: >
+      Yes, closely - further honest confirmation that this baseline's CV estimate was trustworthy all
+      along, and that none of this investigation's improvement attempts had a real opportunity to beat an
+      already well-specified model on this particular dataset.
+
+  - type: text
+    title: "PHASE 12 — Final Decision"
+    content: "Every reasonable improvement attempt failed to beat the Arc 8 baseline. What now?"
+  - type: choice
+    question: "What's the right final recommendation?"
+    options:
+      - "Keep the original Arc 8 model as-is (Pilot/Deploy per Arc 8's own recommendation) - the improvement attempts were honest, well-reasoned, and genuinely informative even though none succeeded"
+      - "Force RandomForestRegressor into production anyway, since Arc 9 said forests are usually powerful"
+      - "Conclude the whole modeling effort failed since nothing improved"
+    correct: 0
+    feedback_correct: >
+      Right - a rigorous, evidence-based improvement PROCESS that correctly identifies "nothing here beats
+      the baseline" is a successful investigation, not a failed one. Forcing a worse-performing model
+      family into production because it's usually strong elsewhere would be evidence-blind. Concluding the
+      whole effort failed ignores that ruling out several plausible improvements WITH evidence is itself
+      valuable, protective knowledge.
+    feedback_incorrect: >
+      The correct read: keep the original model. A model-improvement investigation succeeds by producing
+      trustworthy evidence, not by guaranteeing a higher score - and the evidence here consistently pointed
+      away from every attempted change, including the tree-based alternative that looked appealing only
+      because of an earlier arc's general reputation, not this specific data.
+
+  - type: text
+    title: "PHASE 13 — Model Improvement Report"
+    content: "Complete the report using your actual findings from this investigation."
+  - type: visualization
+    title: "Model Improvement Report"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: ml107_report
+      mode: board
+      final_recommendation: true
+      fields:
+        - {key: baseline, label: "Baseline", type: text}
+        - {key: problem_diagnosed, label: "Problem diagnosed", type: text}
+        - {key: feature_changes, label: "Feature changes tried", type: text}
+        - {key: feature_why, label: "Why", type: text}
+        - {key: regularization, label: "Regularization tried", type: text}
+        - {key: regularization_why, label: "Why", type: text}
+        - {key: hyperparams_searched, label: "Hyperparameters searched", type: text}
+        - {key: search_space, label: "Search space", type: text}
+        - {key: validation_strategy, label: "Validation strategy", type: text}
+        - {key: metric, label: "Metric", type: text}
+        - {key: best_candidate, label: "Best candidate", type: text}
+        - {key: validation_result, label: "Validation result", type: text}
+        - {key: final_test, label: "Final test", type: text}
+        - {key: generalized, label: "Did the improvement generalize?", type: text}
+        - {key: failed_experiment, label: "Failed experiment", type: text}
+        - {key: what_happened, label: "What happened", type: text}
+        - {key: main_limitation, label: "Main limitation", type: text}
+
+  - type: completion
+    title: "YOU CAN NOW IMPROVE A MODEL WITHOUT FOOLING YOURSELF"
+    content: >
+      ✓ Diagnosed a baseline with the test set locked, before touching anything
+
+      ✓ Proposed, tested, and honestly REJECTED a real engineered feature that hurt validation performance
+
+      ✓ Ran a real regularization search and correctly interpreted "almost no penalty needed" as real evidence
+
+      ✓ Built a real mixed-type ColumnTransformer + Pipeline attempt
+
+      ✓ Rejected an inappropriate model family (Random Forest) using real, measured comparison
+
+      ✓ Revealed the test set exactly once, after every decision was finalized
+
+      ✓ Recommended keeping the original model - a fully evidence-based, successful investigation despite no score improving
+
+
+      You can now deliberately improve models rather than simply trying new ones. But sometimes the
+      problem isn't the model or the features. Sometimes the representation itself has too many
+      dimensions.

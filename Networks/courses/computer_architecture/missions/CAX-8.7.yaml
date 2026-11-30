@@ -1,0 +1,130 @@
+id: CAX-8.7
+type: investigation
+arc: Arc 8 — Make the Machine Multiply
+experience_number: '8.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Put It Inside the Machine
+short_description: You've now learned four arithmetic algorithms. Where do they actually LIVE in the computer? Return to Arc 3's datapath, see multiplication and division as multi-cycle microoperation sequences, and learn to tell a control fault from a datapath fault.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - CAX-8.6
+objectives:
+  - Map multiplication and division onto Arc 3's real datapath (registers, bus, ALU) and Arc 4's control/sequencing vocabulary.
+  - Explain why these operations are multi-cycle, not a single atomic ALU action.
+  - Distinguish a datapath fault from a control-signal fault from a counter/termination fault, from evidence.
+  - State the real cycle cost of a specific multiplication implementation.
+concepts:
+  - Multi-Cycle Arithmetic
+  - Datapath
+  - Control Unit
+  - Iteration Counter
+stages:
+  - type: text
+    title: "Where Does All of This Actually Live?"
+    content: >
+      Every algorithm in this arc so far has been shown as a trace of numbers. None of it floats free of hardware -
+      it all runs on the exact same registers, bus, and ALU Arc 3 built, sequenced by exactly the kind of control
+      Arc 4 built.
+
+  - type: visualization
+    title: "The Multiply Datapath"
+    component: arithmetic_datapath_lab
+    require_completion: true
+    config:
+      instance_id: cax8_7_mult_dp
+      mode: multiply_datapath
+      multiplicand: 6
+      multiplier: 11
+      width: 8
+
+  - type: choice
+    question: "Is multiplication a single ALU operation, the way ADD is?"
+    options:
+      - "Yes - the ALU has a dedicated multiply circuit that runs in one cycle"
+      - "No - it's a MULTI-CYCLE sequence of ordinary microoperations (inspect a bit, conditionally add, shift, decrement a counter), repeated once per bit, using the same ALU that already does addition"
+      - No - multiplication requires an entirely separate arithmetic unit with its own registers
+    correct: 1
+    explanation: >
+      This is the major architectural takeaway of this whole arc: multiplication and division are not new
+      primitive operations, they are CONTROL SEQUENCES built from Arc 3's existing primitives, repeated under a
+      counter.
+
+  - type: visualization
+    title: "The Divide Datapath"
+    component: arithmetic_datapath_lab
+    require_completion: true
+    config:
+      instance_id: cax8_7_div_dp
+      mode: divide_datapath
+      dividend: 41
+      divisor: 5
+      width: 8
+
+  - type: concept
+    title: "Datapath vs. Control, Named Precisely"
+    content: >
+      **Datapath**: the registers, bus, and ALU that actually move and transform values.
+
+
+      **Control**: the logic that decides WHICH microoperation happens on WHICH cycle - asserting the add-or-skip
+      signal, the shift signal, the restore-or-keep signal, the decrement signal, in the right order.
+    sections:
+      - title: Why this distinction matters for diagnosis
+        content: >
+          A wrong final answer can come from either one independently: a genuinely broken ALU (datapath), or a
+          perfectly good ALU being told to do the wrong thing on a given cycle (control). Telling them apart from
+          evidence is a real, transferable skill.
+
+  - type: visualization
+    title: "Datapath Fault, or Control Fault?"
+    component: arithmetic_datapath_lab
+    require_completion: true
+    config:
+      instance_id: cax8_7_faultdiag
+      mode: control_vs_datapath_fault
+      multiplicand: 6
+      multiplier: 11
+      width: 8
+
+  - type: visualization
+    title: "How Many Cycles, Really?"
+    component: arithmetic_datapath_lab
+    require_completion: true
+    config:
+      instance_id: cax8_7_cycles
+      mode: cycle_timing
+      multiplicand: 6
+      multiplier: 11
+      width: 8
+
+  - type: choice
+    question: "This implementation takes width+2 cycles (1 init + width iterations + 1 finalize). If the operand width DOUBLED, what would happen to the cycle count?"
+    options:
+      - It would stay exactly the same
+      - "It would roughly double too, since one iteration cycle is needed per bit of the multiplier - wider operands directly mean more iteration cycles in this implementation"
+      - It would be cut in half
+    correct: 1
+    explanation: >
+      This algorithm's cost scales directly with operand width. That's exactly the kind of question Arc 9's
+      performance analysis is built to answer precisely, once the arithmetic itself is fully understood.
+
+  - type: completion
+    title: "The Arithmetic Unit, Located Inside the Machine"
+    content: >
+      ✓ Mapped both multiplication and division onto Arc 3's real datapath and Arc 4's control/sequencing vocabulary
+
+
+      ✓ Established that these operations are multi-cycle control sequences, not new atomic ALU primitives
+
+
+      ✓ Distinguished a datapath fault from a control-signal fault from evidence alone
+
+
+      ✓ Stated the real cycle cost of a specific implementation, and how it scales with operand width
+
+
+      Now you know how much work the arithmetic unit actually performs. The next question is how that work becomes
+      machine performance - but that's Arc 9's question, not this one's. Continuing this investigation: **Break the
+      Arithmetic Unit**.

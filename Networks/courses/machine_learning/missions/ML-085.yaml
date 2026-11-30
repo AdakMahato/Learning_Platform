@@ -1,0 +1,83 @@
+id: ML-085
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Meet R²"
+
+short_description: "How much of the variation in the target does this model explain, compared to just guessing the mean?"
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Build intuition for R² as a relative measure against a mean-baseline before seeing the formula."
+  - "Apply the R² formula by hand on a tiny dataset."
+  - "Avoid interpreting R² as an accuracy percentage."
+
+concepts:
+  - "R²"
+  - "Coefficient of determination"
+
+stages:
+  - type: text
+    title: "A Different Kind of Question"
+    content: >
+      MAE, MSE, and RMSE all answer "how big is the error?" R² answers something different:
+      **"how much of the variation in the target does this model explain, relative to a simple
+      baseline?"**
+
+  - type: concept
+    title: "The Baseline Behind R²"
+    content: >
+      The baseline R² compares against is the simplest possible model: predicting the **mean**
+      target for everyone, every time. If your model's errors are much smaller than that
+      baseline's errors, R² is close to 1. If your model is barely better than just guessing the
+      mean, R² is close to 0.
+
+  - type: visualization
+    title: "Work Through the Formula"
+    component: ml_r2_lab
+    require_completion: true
+    config:
+      instance_id: ml085_r2
+
+  - type: concept
+    title: "The Formula, Now That You've Computed It"
+    content: "`R² = 1 − (SS_res / SS_tot)`"
+    sections:
+      - title: "SS_res"
+        content: "Sum of squared residuals - how far off the MODEL's own predictions are."
+      - title: "SS_tot"
+        content: "Total sum of squares - how far actual values are from their overall MEAN (the baseline)."
+      - title: "R² near 1"
+        content: "The model explains much of the variation the mean-only baseline couldn't."
+      - title: "R² near 0"
+        content: "The model isn't doing much better than the baseline, in this relative sense."
+
+  - type: choice
+    question: "A model has R² = 0.8. Which statement is correct?"
+    options:
+      - "The model is 80% accurate"
+      - "The model correctly predicts 80% of observations exactly"
+      - "The model explains a large share of the target's variation relative to a mean-only baseline - not a percentage of 'correct' predictions"
+    correct: 2
+    feedback_correct: "Right - R² is a relative variation-explained measure, not an accuracy percentage, and not a count of 'correct' predictions."
+    feedback_incorrect: "R² = 0.8 does NOT mean 80% accuracy or 80% of predictions being exactly correct - it's a relative measure of explained variation against a mean-only baseline."
+
+  - type: completion
+    title: "YOU CAN NOW CALCULATE AND INTERPRET R²"
+    content: >
+      ✓ Built R² step by step from SS_tot and SS_res
+
+      ✓ Correctly rejected the "R² = accuracy" misconception
+
+
+      Next: make the mean-only baseline itself part of your evaluation process.
+
+
+      Next: **The Baseline Challenge**

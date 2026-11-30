@@ -1,0 +1,162 @@
+id: MLX-11.3
+
+type: investigation
+
+arc: "Arc 11 — Find the Hidden Directions"
+
+experience_number: "11.3"
+
+experience_index_in_arc: 3
+
+experience_count_in_arc: 7
+
+title: "Project the Data"
+
+short_description: "How do we mathematically turn a direction into a new feature?"
+
+difficulty: advanced
+
+estimated_time: 45
+
+prerequisites: []
+
+objectives:
+  - "Normalize an arbitrary vector into a unit direction and explain why that step is necessary before projecting."
+  - "Compute z = xᵀw for centered data and a unit direction, and interpret z as a new one-dimensional feature."
+  - "Explain why PCA centers data before projecting, using a concrete before/after comparison."
+  - "Preview single-direction reconstruction (x_hat = z w) and explain sign ambiguity (w and -w describe the same axis)."
+
+concepts:
+  - "Vector norm"
+  - "Unit direction"
+  - "Projection as a new feature"
+  - "Centering (applied)"
+  - "Reconstruction (preview)"
+  - "Sign ambiguity"
+
+stages:
+  - type: text
+    title: "From Geometry to a Number"
+    content: >
+      MLX-11.2 built the geometric picture: rotate a direction, project, measure variance. This investigation
+      nails down the exact calculation - normalizing a direction, projecting a point onto it, and treating the
+      result as a genuine new feature.
+
+  - type: concept
+    title: "Vector Review"
+    content: >
+      A point x = (x1, x2) and a direction w = (w1, w2) are both just ordered pairs of numbers - but they mean
+      different things: x is a location in feature space; w describes an orientation.
+
+  - type: concept
+    title: "Normalizing a Direction"
+    content: >
+      Given w = (3, 4): ||w|| = sqrt(3² + 4²) = sqrt(9 + 16) = sqrt(25) = **5**. The unit direction is
+      w_unit = (3/5, 4/5) = **(0.6, 0.8)** - same orientation, length exactly 1.
+
+  - type: concept
+    title: "Projection with a Unit Direction"
+    content: >
+      **z = xᵀw** (equivalently x · w), using the unit w. This is the identical formula from MLX-11.2, now applied
+      systematically.
+
+  - type: text
+    title: "New Feature"
+    content: >
+      Original data has two columns: x1 and x2. The projected coordinate z behaves like a brand-new,
+      **one-dimensional feature** - every observation gets exactly one z value, computed the same way each time.
+
+  - type: text
+    title: "Interactive Projection Lab"
+    content: >
+      Pick a point, rotate the direction, and watch the projection - original point, perpendicular drop, and
+      coordinate - update live.
+  - type: visualization
+    title: "Point + Direction, Live"
+    component: ml_pca_geometry_lab
+    require_completion: true
+    config:
+      instance_id: ml113_pointproj
+      mode: point_projection
+      angle_options: [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165]
+      points:
+        - {label: "P1", x: [2.0, 1.0]}
+        - {label: "P2", x: [-1.0, 3.0]}
+        - {label: "P3", x: [3.0, -2.0]}
+
+  - type: concept
+    title: "Centering, Applied"
+    content: >
+      Before projecting real data, subtract the mean: **x_centered = x - μ**.
+  - type: visualization
+    title: "Centering This Dataset"
+    component: ml_pca_geometry_lab
+    require_completion: true
+    config:
+      instance_id: ml113_centering2
+      mode: centering
+      points:
+        - [22.0, 21.0]
+        - [19.0, 23.0]
+        - [23.0, 18.0]
+        - [20.0, 20.0]
+        - [21.0, 22.0]
+        - [18.0, 19.0]
+
+  - type: question
+    question: "Why does PCA center the data before projecting, rather than projecting the raw (uncentered) coordinates?"
+    feedback: >
+      Because PCA is trying to describe VARIATION AROUND THE MEAN, not distance from an arbitrary origin. Two
+      datasets that differ only by a constant shift have identical internal variation structure - centering makes
+      that structure the only thing left to measure, and keeps the resulting variance/covariance numbers
+      independent of where the cloud happens to sit.
+
+  - type: text
+    title: "Independent Numerical Practice"
+    content: "Now calculate a projection fully yourself. x = (2, 1), w = (1/√2, 1/√2)."
+  - type: visualization
+    title: "Calculate z Yourself"
+    component: ml_pca_geometry_lab
+    require_completion: true
+    config:
+      instance_id: ml113_calc
+      mode: projection_calc
+      x: [2, 1]
+      w: [0.70710678, 0.70710678]
+
+  - type: concept
+    title: "One-Component Reconstruction (Preview)"
+    content: >
+      If you only keep the projection z along one direction, you can go back to a 2D point using
+      **x_hat = z w**. In this simple single-direction setting, x_hat is the closest point ON the direction line
+      to the original x - a preview of the fuller reconstruction math (with centering restored) that MLX-11.6
+      covers in depth.
+
+  - type: concept
+    title: "Sign Ambiguity, Early Warning"
+    content: >
+      w and -w point along the exact same line - just in opposite directions. If you had used w = (-1/√2, -1/√2)
+      instead of (1/√2, 1/√2) above, z would have come out as -2.121 instead of +2.121, but it would describe the
+      SAME one-dimensional axis. The sign of a projected coordinate (and later, a component's sign) is not an
+      absolute property of the data - only the axis itself is meaningful.
+
+  - type: text
+    title: "Debrief"
+    content: >
+      A principal component becomes a new feature because each observation can be projected onto the selected
+      principal direction. The next investigation asks the real question this arc has been building toward: **how
+      does PCA actually find that direction, mathematically?**
+
+  - type: completion
+    title: "YOU CAN NOW PROJECT DATA ONTO A DIRECTION BY HAND"
+    content: >
+      ✓ Normalized a vector (||(3,4)||=5 -> unit (0.6,0.8)) and explained why normalization matters
+
+      ✓ Computed z = xᵀw for a centered point and a unit direction, and matched a live calculation
+
+      ✓ Explained why PCA centers data before projecting
+
+      ✓ Previewed single-direction reconstruction and sign ambiguity, ahead of the full treatment in MLX-11.6
+
+
+      Continuing this investigation: **Meet the Principal Components**

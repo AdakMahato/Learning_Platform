@@ -1,0 +1,60 @@
+id: QC2-M6
+type: lab
+arc: Arc 2 — The Hilbert-Space Observatory
+experience_number: '2.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Tensor Products and Registers
+short_description: One qubit lives in a 2-dimensional space. Several qubits live in a space built from the subsystem spaces
+  by the tensor product, with a fixed, written-down ordering convention.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Build composite register vectors with the Kronecker product under the locked ordering and check dimension and norm.
+stages:
+- type: visualization
+  design_id: M6-S1
+  title: 'S1: Why dimensions multiply'
+  component: qc_stage
+  config:
+    stage_id: QC2-M6-S1
+  require_completion: true
+- type: visualization
+  design_id: M6-S2
+  title: 'S2: Basis states and the ordering rule'
+  component: qc_stage
+  config:
+    stage_id: QC2-M6-S2
+  require_completion: true
+- type: visualization
+  design_id: M6-S3
+  title: 'S3: Kronecker product mechanics'
+  component: qc_stage
+  config:
+    stage_id: QC2-M6-S3
+  require_completion: true
+- type: visualization
+  design_id: M6-S4
+  title: 'S4: A superposition in one slot'
+  component: qc_stage
+  config:
+    stage_id: QC2-M6-S4
+  require_completion: true
+- type: visualization
+  design_id: M6-S5
+  title: 'S5: Ordering clinic'
+  component: qc_stage
+  config:
+    stage_id: QC2-M6-S5
+  require_completion: true
+- type: visualization
+  design_id: M6-S6
+  title: 'S6: Register build gate'
+  component: qc_stage
+  config:
+    stage_id: QC2-M6-S6
+  require_completion: true
+- type: completion
+  title: QC2-M6 complete
+  content: You passed the 6 assessed gate(s) of this mission. Build composite register vectors with the Kronecker product
+    under the locked ordering and check dimension and norm.

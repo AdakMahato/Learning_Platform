@@ -1,0 +1,172 @@
+# UCS619 QC3-M1 - The State Postulate
+# Source: UCS619_ARC3_DESIGN_REVISED.md section 3 (QC3-M1) and the section 10 completion-gate registry.
+# Locked: <u|v> = sum conj(u_i) v_i; pure states are NORMALIZED vectors; nothing is auto-normalized.
+mission:
+  id: QC3-M1
+  title: The State Postulate
+  entry: >-
+    Arc 3 is the Measurement Studio. It starts from what a quantum experiment is allowed to call a state, and what it must not confuse with a measurement result.
+  exit: >-
+    Identify a valid normalized state, explain global phase at a basic level, and distinguish a state description from a measurement result.
+stages:
+  - id: QC3-M1-S1
+    cls: F
+    title: What is known before the measurement?
+    teaching: |
+      A qubit is prepared in a state `psi` and a measurement device is ready. Before the device is read, what do you actually know? Choose one answer.
+    interaction:
+      kind: form
+      lab: qc3_state
+      lab_args: {op: describe}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "Before the measurement, what has the preparation given you?"
+          options: {state: "A state description (a normalized vector of amplitudes).", outcome: "One measured outcome.", pair: "A hidden classical pair of answers."}
+          feedback: {state: "Correct: the state predicts a distribution; there is no outcome yet.", outcome: "No outcome exists until a measurement is made.", pair: "The state is not two readable classical answers."}
+      note: "Formative: your choice is not scored."
+  - id: QC3-M1-S2
+    cls: G
+    title: The state vector postulate
+    teaching: |
+      **Postulate (pure state).** A pure state of an isolated quantum system is a **normalized vector** in a complex Hilbert space. For one qubit, `|psi> = alpha|0> + beta|1>`, with `|alpha|^2 + |beta|^2 = 1`. The state is a *description of the preparation*. It is not an outcome.
+
+      Classify `psi = (sqrt(3)/2, i/2)` and a single recorded `0`.
+    interaction:
+      kind: form
+      lab: qc3_state
+      lab_args: {op: record}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "What is each object?"
+          items: {psi: "psi = (sqrt(3)/2, i/2)", rec: "A single recorded 0"}
+          categories: {desc: "A state description", res: "One measurement result"}
+    gate:
+      kind: classify
+      key: {psi: desc, rec: res}
+      hints:
+        - "One is the preparation, the other is an experimental record."
+        - "A state predicts a distribution; one shot returns one classical label."
+      misconception: "psi is the result."
+      reveal: "psi = (sqrt(3)/2, i/2) is a state description (the preparation). A single recorded 0 is one measurement result."
+  - id: QC3-M1-S3
+    cls: G
+    title: The normalization check
+    teaching: |
+      Normalization means `<psi|psi> = |alpha|^2 + |beta|^2 = 1`. A vector with a different norm is still a vector in the Hilbert space, but it is **not yet a valid normalized pure-state representative**, and the interface never normalizes it for you. Check the three candidates `A = (sqrt(3)/2, i/2)`, `B = (1, i)` and `C = (0, 0)`.
+    interaction:
+      kind: form
+      lab: qc3_state
+      lab_args: {op: check, s: "(1/2, sqrt(3)/2)"}
+      blocks:
+        - name: n
+          type: numeric
+          fields: {a: "Squared norm of A", b: "Squared norm of B", c: "Squared norm of C"}
+        - name: f
+          type: numeric
+          fields: {f: "Uniform correction factor for B (multiply BOTH components by)"}
+        - name: kinds
+          type: classify
+          prompt: "Status of each candidate."
+          items: {A: "A", B: "B", C: "C"}
+          categories: {valid: "Valid normalized state", repair: "Nonzero but not normalized: repairable", zero: "Zero vector: cannot be normalized"}
+    gate:
+      kind: composite
+      parts:
+        n: {kind: numeric, key: {a: 1, b: 2, c: 0}, tol: 1.0e-9}
+        f: {kind: numeric, key: {f: 0.7071067811865476}, tol: 1.0e-9}
+        kinds: {kind: classify, key: {A: valid, B: repair, C: zero}}
+      hints:
+        - "Use squared magnitudes, and do not auto-normalize."
+        - "B has norm^2 2, so scale every component by 1/sqrt(2). C has norm 0."
+      misconception: "The amplitudes themselves must sum to 1."
+      reveal: "A: 3/4 + 1/4 = 1, valid. B: 1 + 1 = 2, repair by multiplying both components by 1/sqrt(2). C: 0, cannot be normalized."
+  - id: QC3-M1-S4
+    cls: G
+    title: Global phase
+    teaching: |
+      A **common** phase factor `e^(i phi)` multiplying every component describes the same isolated physical pure state. A phase on only one component changes the **relative** phase. It does not mean every phase is irrelevant in a circuit context: controlled operations can turn a phase that looks global into a relative one.
+
+      Compare `i|+>` with `(|0> - |1>)/sqrt 2`.
+    interaction:
+      kind: form
+      lab: qc3_state
+      lab_args: {op: phase}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "Compare each state with |+> = (|0> + |1>)/sqrt 2."
+          items: {a: "i|+>", b: "(|0> - |1>)/sqrt 2"}
+          categories: {same: "The same isolated physical state (common phase)", rel: "A distinct relative-phase state, |->"}
+        - name: z
+          type: choice
+          prompt: "In the Z basis the three states |+>, i|+> and |-> give:"
+          options: {samez: "The same probabilities (1/2, 1/2); their X-basis outcomes differ for |->.", diffz: "Different Z probabilities."}
+    gate:
+      kind: composite
+      parts:
+        kinds: {kind: classify, key: {a: same, b: rel}}
+        z: {kind: choice, key: samez}
+      hints:
+        - "A common factor must multiply every component."
+        - "The second state changes only the sign of the second component."
+      item_feedback: {"kinds:b": "A phase on one component only changes the relative phase."}
+      misconception: "Both are global phase."
+      reveal: "i|+> multiplies both components, so it is the same isolated state as |+>. (|0> - |1>)/sqrt 2 is |->, a distinct relative-phase state. Z probabilities are equal for all; X outcomes differ."
+  - id: QC3-M1-S5
+    cls: G
+    title: State, probability, record
+    teaching: |
+      Keep five kinds of object apart: the **state** (a normalized vector), a single **outcome** (a label), a **probability distribution** (the prediction), an **empirical record** (counts from many shots), and a vector that is merely a vector-space element and not a normalized state. Classify.
+    interaction:
+      kind: form
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "What is each object?"
+          items: {psi: "A normalized psi", lab: "The outcome label 1", dist: "The distribution (3/4, 1/4)", rec: "The shot record (742, 258)", vec: "The unnormalized vector (1, i)"}
+          categories: {state: "State", outcome: "Outcome", dist: "Probability distribution", record: "Empirical record", vec: "Vector, not a normalized state"}
+    gate:
+      kind: classify
+      key: {psi: state, lab: outcome, dist: dist, rec: record, vec: vec}
+      hints:
+        - "Separate the state, the probability model and the record."
+        - "Counts are a record, not the state."
+      misconception: "Calling counts the state."
+      reveal: "A normalized psi is a state; 1 is an outcome; (3/4, 1/4) is a probability distribution; (742, 258) is an empirical record; (1, i) is a vector-space element but not a normalized pure-state representative."
+  - id: QC3-M1-S6
+    cls: G
+    title: Postulate gate
+    teaching: |
+      Revalidate three candidates, `A = (1/2, sqrt(3)/2)`, `B = (1, i)`, `C = (0, 0)`, and explain the repair for `B`: normalization scales *every* amplitude by the same factor.
+    interaction:
+      kind: form
+      lab: qc3_state
+      lab_args: {op: check, s: "(1/2, sqrt(3)/2)"}
+      blocks:
+        - name: n
+          type: numeric
+          fields: {a: "Squared norm of A", b: "Squared norm of B", c: "Squared norm of C", f: "Correction factor for B"}
+        - name: why
+          type: choice
+          prompt: "How is B repaired?"
+          options: {uniform: "Multiply every amplitude by 1/sqrt(2).", one: "Scale only one component.", none: "No repair is needed."}
+    gate:
+      kind: composite
+      parts:
+        n: {kind: numeric, key: {a: 1, b: 2, c: 0, f: 0.7071067811865476}, tol: 1.0e-9}
+        why: {kind: choice, key: uniform}
+      hints:
+        - "Normalization scales every amplitude uniformly."
+        - "A: 1/4 + 3/4 = 1. B: 2. C: 0."
+      wrong_feedback: {one: "Scaling one component changes the ratio between outcomes: a different state.", none: "B has squared norm 2, so it is not a valid normalized state."}
+      misconception: "Scaling only one component."
+      reveal: "A: norm^2 1, valid. B: norm^2 2, multiply both components by 1/sqrt(2). C: norm^2 0, not normalizable."
+worked_example:
+  title: psi = (sqrt(3)/2, i/2)
+  text: "Norm^2 = 3/4 + 1/4 = 1: a valid normalized state; its Z distribution is (3/4, 1/4)."
+misconceptions:
+  - psi is the measurement result.
+  - Amplitudes must sum to 1.
+  - Every phase is irrelevant.

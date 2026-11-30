@@ -1,0 +1,120 @@
+id: TOC-9.2
+type: lab
+arc: Arc 9 — Give It a Stack
+experience_number: '9.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 7
+title: Meet the Stack
+short_description: A real, interactive Stack Console - push, pop, replace, and discover the top-only access discipline that makes this memory structure both powerful and restricted.
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - TOC-9.1
+objectives:
+  - Identify the parts of a stack and distinguish the input alphabet from the stack alphabet.
+  - Perform real push, pop, and replacement operations on a genuine stack.
+  - Confirm top-only access, and that stack actions and input consumption are independent operations.
+  - Formalize the stack's operational semantics.
+concepts:
+  - Stack Symbol
+  - Top-Only Access
+  - Push
+  - Pop
+  - Replacement
+stages:
+  - type: visualization
+    title: "Stack Anatomy"
+    component: stack_console
+    require_completion: true
+    config:
+      mode: stack_anatomy
+      instance_id: toc92_anatomy
+
+  - type: visualization
+    title: "Two Different Alphabets"
+    component: stack_console
+    require_completion: true
+    config:
+      mode: input_vs_stack_alphabet
+      instance_id: toc92_alphabets
+
+  - type: visualization
+    title: "Push"
+    component: stack_console
+    require_completion: true
+    config:
+      mode: push_experiment
+      instance_id: toc92_push
+
+  - type: visualization
+    title: "Pop"
+    component: stack_console
+    require_completion: true
+    config:
+      mode: pop_experiment
+      instance_id: toc92_pop
+
+  - type: visualization
+    title: "Top-Only Access"
+    component: stack_console
+    require_completion: true
+    config:
+      mode: top_only_access_challenge
+      instance_id: toc92_toponly
+
+  - type: visualization
+    title: "Replacement"
+    component: stack_console
+    require_completion: true
+    config:
+      mode: replacement
+      instance_id: toc92_replace
+
+  - type: visualization
+    title: "Separate Operations, Separate Conditions"
+    component: stack_console
+    require_completion: true
+    config:
+      mode: separate_operations_and_conditions
+      instance_id: toc92_separate
+
+  - type: visualization
+    title: "An Invalid Action"
+    component: stack_console
+    require_completion: true
+    config:
+      mode: invalid_stack_action
+      instance_id: toc92_invalid
+
+  - type: visualization
+    title: "Predict the Result"
+    component: stack_console
+    require_completion: true
+    config:
+      mode: stack_operation_prediction
+      instance_id: toc92_predict
+
+  - type: visualization
+    title: "Formal Stack Semantics"
+    component: stack_console
+    require_completion: true
+    config:
+      mode: formalize_stack_semantics
+      instance_id: toc92_formalize
+
+  - type: completion
+    title: "Meet the Stack — Complete"
+    content: >
+      ✓ Identified the parts of a stack and distinguished the input alphabet from the stack alphabet
+
+
+      ✓ Performed real push, pop, and replacement operations
+
+
+      ✓ Confirmed top-only access, and that stack actions and input consumption are independent
+
+
+      ✓ Formalized the stack's operational semantics
+
+      You can now manipulate a stack directly. Next, we combine it with finite control into one
+      complete configuration.

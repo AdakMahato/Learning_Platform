@@ -1,0 +1,99 @@
+id: CAX-3.3
+type: investigation
+arc: Arc 3 — Build the Machine's Calculator
+experience_number: '3.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 7
+title: Moving a Value Around
+short_description: R1=37, R2=12, R3=0. How does R1 give its value to R3 - and what actually happens to R1 when it does?
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - CAX-3.2
+objectives:
+  - Explain a register transfer as copying a source's current value into a destination, with the source unaffected.
+  - Predict and verify a transfer's before/after state directly.
+  - Explain why transfer timing (the clock) matters once multiple transfers are considered together.
+concepts:
+  - Register Transfer
+stages:
+  - type: text
+    title: Three Registers, One Missing Connection
+    content: >
+      R1 = 37, R2 = 12, R3 = 0 - three separate registers, each holding its own value independently. Here's the obvious next question: **how
+      does R1 give its value to R3?** Nothing built so far actually connects one register to another.
+
+  - type: visualization
+    title: Transfer a value between registers
+    component: register_system_lab
+    require_completion: true
+    config:
+      instance_id: cax3_3_transfer
+      mode: transfer
+      width: 8
+      initial:
+        R1: 37
+        R2: 12
+        R3: 0
+      show_misconception_check: true
+
+  - type: concept
+    title: "R3 ← R1: What This Notation Actually Means"
+    content: >
+      The arrow notation `R3 ← R1` means precisely one thing: **the CURRENT contents of R1 become the NEXT stored contents of R3**, at the next
+      load event. Nothing more than that.
+    sections:
+      - title: Three things it does NOT mean
+        content: |-
+          - It does not mean R1 is destroyed or emptied - R1 keeps its value; only R3 changes.
+          - It does not mean R1 becomes permanently connected to R3 - this is a one-time copy, not a standing wire.
+          - It does not mean R1 continuously flows into R3 - after this one load event, R3 can change independently while R1 stays wherever it is.
+      - title: Before / after, always shown explicitly
+        content: >
+          Every transfer in this course will show a clear before/after snapshot - never hide the moment where state actually changed. That's the
+          only way "R1 unaffected, R3 updated" becomes a directly verified fact instead of a claim you have to take on faith.
+
+  - type: choice
+    question: After R3 ← R1 executes, what is R1's value?
+    options:
+      - "0 - R1 gave its value away and is now empty"
+      - Exactly what it was before the transfer - unchanged
+      - Whatever R3's old value was, swapped in
+    correct: 1
+    explanation: >
+      A transfer is a copy, not a move in the "cut and paste" sense - R1's contents are read, not consumed. R1 keeps its original value exactly.
+
+  - type: text
+    title: "Simultaneous Transfers: One Source, Multiple Destinations"
+    content: >
+      Consider `R2 ← R1` and `R3 ← R1` happening in the same cycle. Since a transfer only READS its source, one source value can conceptually
+      feed multiple destinations at once, as long as the datapath's wiring actually supports it - R1 isn't "used up" by feeding R2, so it's still
+      available to feed R3 in that same moment.
+
+  - type: choice
+    question: "Now consider R3 ← R2 and R2 ← R1 in the SAME cycle - a chain, not a fan-out. Why does the exact clock timing suddenly matter here?"
+    options:
+      - It doesn't matter - both transfers just happen instantly in some order
+      - "Because R3 needs R2's OLD value (before this cycle's update), not R2's brand-new value - all registers must read their old value and write their new value on the same edge"
+      - Because R2 ← R1 always has to be scheduled first
+    correct: 1
+    explanation: >
+      Every register in a clocked system reads its inputs and updates simultaneously, on the same edge - not one after another. If R3 ← R2 used
+      R2's NEW value from this same cycle, the chain would silently behave differently than intended; correct hardware guarantees every transfer
+      in a cycle uses each register's value as it stood at the START of that cycle.
+
+  - type: completion
+    title: Values Can Now Move
+    content: >
+      ✓ Explained R3 ← R1 precisely: current source contents become next destination contents, source unaffected
+
+
+      ✓ Verified before/after state directly, and ruled out "transfer destroys/permanently connects the source"
+
+
+      ✓ Explained why same-cycle transfer timing matters, using a chained (not fan-out) example
+
+
+      Values can move between registers - but "R3 ← R1" is still just an English-adjacent description of what happened. The next investigation
+      gives this a precise, compact notation the machine can be described with directly. Continuing this investigation: **Teach the Machine Its
+      Own Transfer Language**.

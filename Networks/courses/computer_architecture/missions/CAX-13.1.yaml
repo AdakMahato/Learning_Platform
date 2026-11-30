@@ -1,0 +1,112 @@
+id: CAX-13.1
+type: capstone
+arc: "Arc 13 — ATLAS: Build, Break, Diagnose & Optimize a Computer"
+experience_number: "13.1"
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "Meet ATLAS"
+short_description: "The same machine you built across Arcs 1–12, now operating as one complete system. Inspect its real state, then trace a real instruction and a real memory access through every subsystem they touch."
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - CAX-12.8
+objectives:
+  - Recognize ATLAS as the same persistent machine built across all twelve prior arcs, not a new toy computer.
+  - Predict, then verify, three short cross-subsystem integration questions before any diagnostic work begins.
+  - Trace a real ADD instruction's register-read -> ALU -> write-back path.
+  - Trace a real LOAD instruction's full memory journey: effective address -> virtual address -> VPN/offset -> TLB -> page table -> physical address -> cache -> memory.
+concepts:
+  - Effective Address
+  - Virtual Address
+  - Translation Lookaside Buffer
+  - Cache Coherence
+  - Program Counter (PC)
+  - Datapath
+stages:
+  - type: text
+    title: "The Machine Is Not Behaving as Expected"
+    content: >
+      You built ATLAS one subsystem at a time, across twelve arcs: representation, logic, registers, datapath,
+      ALU, instructions, control, register file, stack, pipeline, caches, arithmetic units, performance
+      engineering, virtual memory, I/O, interrupts, DMA, multiple cores, synchronization, and cache coherence.
+      This final capstone asks a single question: **can you reason about the entire computer as one interacting
+      system?** You will investigate it, run it, break it, diagnose it, repair it, measure it, and optimize it -
+      using evidence, not memorized labels.
+
+  - type: visualization
+    title: "The ATLAS Architecture"
+    component: atlas_machine_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_1_overview
+      mode: architecture_overview
+
+  - type: visualization
+    title: "Integration Prediction 1"
+    component: atlas_machine_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_1_pred0
+      mode: integration_prediction
+      index: 0
+
+  - type: visualization
+    title: "Integration Prediction 2"
+    component: atlas_machine_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_1_pred1
+      mode: integration_prediction
+      index: 1
+
+  - type: visualization
+    title: "Integration Prediction 3"
+    component: atlas_machine_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_1_pred2
+      mode: integration_prediction
+      index: 2
+
+  - type: text
+    title: "Phase 1: Read the Machine"
+    content: >
+      Before you can diagnose ATLAS, you have to be able to READ its actual state - not recall definitions. The
+      next two probes trace a real instruction and a real memory access through the full machine.
+
+  - type: visualization
+    title: "Instruction Probe"
+    component: atlas_machine_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_1_instrprobe
+      mode: instruction_probe
+
+  - type: visualization
+    title: "Memory Probe"
+    component: atlas_machine_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_1_memprobe
+      mode: memory_probe
+
+  - type: visualization
+    title: "The Full Memory Journey"
+    component: atlas_machine_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_1_journey
+      mode: memory_journey
+
+  - type: completion
+    title: "You Can Now Read ATLAS"
+    content: >
+      ✓ Recognized ATLAS as the same persistent machine from Arcs 1–12
+
+      ✓ Answered three cross-subsystem integration predictions
+
+      ✓ Traced a real instruction's register-read → ALU → write-back path
+
+      ✓ Traced a real memory access through the complete address-translation and cache-hierarchy journey
+
+      ATLAS is now running. Continuing this investigation: **Make It Run, Then Break It**.

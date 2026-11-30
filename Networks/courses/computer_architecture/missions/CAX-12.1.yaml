@@ -1,0 +1,107 @@
+id: CAX-12.1
+type: investigation
+arc: Arc 12 — Two CPUs, One Machine
+experience_number: '12.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: What Happens When We Add Another CPU?
+short_description: The machine you've built has one CPU. Predict what a second, independent execution engine could actually change - then discover core, shared memory, concurrency, parallelism, and the ideal (upper-bound) speedup case.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - CAX-11.8
+objectives:
+  - Predict what a second execution engine changes before any term is introduced.
+  - Define core, shared-memory multiprocessor, concurrency, and parallelism precisely.
+  - Distinguish concurrency from parallelism using a two-task example.
+  - Compute the ideal (upper-bound) speedup for a perfectly divisible workload split across 2 cores.
+concepts:
+  - Multiprocessor
+  - Multicore Processor
+  - Core
+  - Shared Memory
+  - Shared-Memory Multiprocessor
+  - Concurrency
+  - Parallelism
+  - Concurrency vs. Parallelism
+stages:
+  - type: text
+    title: "Arc 12 Begins: One Machine, Now Two Engines"
+    content: >
+      Every arc so far assumed a single CPU. This arc extends the SAME machine you've built - representation,
+      logic, registers, ALU, pipeline, caches, virtual memory, I/O - by adding a second processing engine into it.
+      The central discovery: adding another CPU/core does not merely add computing power. It creates a shared
+      state, communication, synchronization, coherence, and scalability problem - one you'll build yourself,
+      piece by piece.
+
+  - type: visualization
+    title: "What Could a Second Execution Engine Change?"
+    component: multicore_intro_lab
+    require_completion: true
+    config:
+      instance_id: cax12_1_predict
+      mode: workload_prediction
+
+  - type: visualization
+    title: "Introducing the Core"
+    component: multicore_intro_lab
+    require_completion: true
+    config:
+      instance_id: cax12_1_core
+      mode: core_concept
+
+  - type: visualization
+    title: "Both Cores, One Memory"
+    component: multicore_intro_lab
+    require_completion: true
+    config:
+      instance_id: cax12_1_shared
+      mode: shared_memory_intro
+
+  - type: visualization
+    title: "Concurrency vs. Parallelism"
+    component: multicore_intro_lab
+    require_completion: true
+    config:
+      instance_id: cax12_1_cvp
+      mode: concurrency_vs_parallelism
+
+  - type: visualization
+    title: "The Ideal Case: Splitting 100 Million Operations"
+    component: multicore_intro_lab
+    require_completion: true
+    config:
+      instance_id: cax12_1_speedup
+      mode: ideal_speedup_numerical
+      total_ops: 100000000
+
+  - type: choice
+    question: "100 million operations, perfectly divisible, split evenly across 2 cores. What is the ideal speedup over a single core?"
+    options:
+      - "1.5x"
+      - "2x"
+      - "4x"
+    correct: 1
+    explanation: >
+      Single core: 100M units. Two cores, perfect split: 50M units each, so completion time = 50M -> speedup =
+      100M / 50M = 2x. This is an ideal, upper-bound-like teaching case - not a promise about real workloads.
+
+  - type: text
+    title: "Arc 9 Callback"
+    content: >
+      You already learned that changing the hardware does not guarantee proportional performance. Now we're going
+      to find out why - starting with how these two cores even talk to each other.
+
+  - type: completion
+    title: "The Machine Now Has Two Engines"
+    content: >
+      ✓ Predicted what a second execution engine changes, before any term was introduced
+
+      ✓ Defined core, shared-memory multiprocessor, concurrency, and parallelism
+
+      ✓ Distinguished concurrency from parallelism with a concrete example
+
+      ✓ Computed the ideal (upper-bound) 2x speedup for a perfectly divisible workload
+
+      If both cores can reach the same memory, how do they actually communicate with one another? Continuing this
+      investigation: **How Do the CPUs Talk?**

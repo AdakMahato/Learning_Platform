@@ -1,0 +1,98 @@
+id: CC10-M4
+type: lab
+arc: Arc 10 — Remember, Reuse, Relate · Case-based reasoning, similarity, solution adaptation, revision, retention, and analogy
+experience_number: '10.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Retrieve the Useful Precedent
+short_description: The archive returns nine scored cases. Decide which one Aster may act on, and discover that the highest score, the nearest numbers and the first success are three different cases.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- The ranking compared with the prediction, a top-3 retrieval with a tie policy, a margin/ambiguity verdict, weight-sensitivity of the neighbour, an applicability filter, a contradiction diagnosis between near-twins, retrieval confidence and a retrieval statement.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC10-M4-S1
+  title: Rank Before You Peek
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M4-S1
+    view: rank_all
+    intro: Compare the earlier prediction with the computed ranking.
+- type: visualization
+  design_id: CC10-M4-S2
+  title: Top-k Retrieval
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M4-S2
+    view: topk
+    intro: Choose k and read the top-k set with ties handled.
+- type: visualization
+  design_id: CC10-M4-S3
+  title: Margins and Ambiguity
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M4-S3
+    view: margin
+    intro: Quantify how clear the winner is.
+- type: visualization
+  design_id: CC10-M4-S4
+  title: Change the Weights, Change the Neighbour
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M4-S4
+    view: weight_sensitivity
+    intro: See the nearest case change when pump type is ignored.
+- type: visualization
+  design_id: CC10-M4-S5
+  title: Applicability Is Not Similarity
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M4-S5
+    view: applicability
+    intro: Filter retrieved cases through an explicit applicability rule.
+- type: visualization
+  design_id: CC10-M4-S6
+  title: Two Near-Twins, Opposite Outcomes
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M4-S6
+    view: contradiction
+    intro: Diagnose a contradiction among the nearest cases.
+- type: visualization
+  design_id: CC10-M4-S7
+  title: How Confident Is the Retrieval?
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M4-S7
+    view: confidence
+    intro: Combine similarity and trust into a retrieval confidence.
+- type: visualization
+  design_id: CC10-M4-S8
+  title: State the Retrieval
+  component: cc10_retrieval_lab
+  require_completion: true
+  config:
+    stage: CC10-M4-S8
+    view: statement
+    intro: Select the retrieved case and a consistent set of reasons.
+- type: completion
+  title: Precedent Retrieved
+  content: '✓ Calculated: top-3 for Q are C1 (0.9878), C7 (0.9778), C9 (0.9430); margin 0.0100; retrieval confidence of C1 0.6585.
+
+
+    ✓ Interpretation: the nearest case may have failed, and a high score is not proof of applicability.
+
+
+    ✓ Limitation: trust from one trial is weak.
+
+
+    *Next: adapt rather than copy.*'

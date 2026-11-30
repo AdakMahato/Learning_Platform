@@ -1,0 +1,145 @@
+id: CAX-4.6
+type: lab
+arc: Arc 4 — Give Your Machine a Brain
+experience_number: '4.6'
+experience_index_in_arc: 3
+experience_count_in_arc: 6
+title: The First Instruction Cycle
+short_description: An instruction sits in memory. The Program Counter names where. The Instruction Register holds what was found there. Trace the actual fetch sequence, step by step - no MAR, no hand-waving - then trace a second, different fetch you choose yourself.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-4.4
+objectives:
+  - Explain the Program Counter as the machine's record of where the next instruction lives.
+  - Explain the Instruction Register as where a fetched instruction is held while it's worked out.
+  - Trace this teaching computer's exact fetch sequence, with every intermediate state visible.
+  - Reuse the Arc 3 incrementer explicitly to explain PC advancement.
+concepts:
+  - PC
+  - IR
+  - Fetch
+stages:
+  - type: text
+    title: An Instruction Exists. Now What?
+    content: >
+      Suppose an instruction is sitting in memory, fully encoded, exactly as the last three investigations built. A real
+      question remains: how does the machine actually find it, and get it into a form it can work with?
+
+  - type: text
+    title: The Program Counter
+    content: >
+      The machine needs to know where the next instruction is. That's it - that's the entire job of one specific
+      register. **PC (Program Counter)** holds the memory address of the next instruction to fetch. If PC = 100, the
+      machine's next action will be to look at Memory[100].
+
+  - type: text
+    title: The Instruction Register
+    content: >
+      Once the machine reads Memory[PC], it needs somewhere to actually hold that instruction while it works out what it
+      means - reading memory doesn't keep re-reading it forever, and the machine needs the bits available for as long as
+      decoding takes. **IR (Instruction Register)** is exactly that: the register holding the CURRENTLY fetched
+      instruction.
+
+  - type: choice
+    question: What is the precise difference between PC and IR?
+    options:
+      - They're interchangeable names for the same register
+      - PC holds an ADDRESS (where the next instruction is); IR holds the actual INSTRUCTION bits once fetched
+      - PC holds data values; IR holds addresses
+    correct: 1
+    explanation: >
+      PC names a location; IR holds content. Confusing the two is a common early mistake - PC tells you WHERE to look
+      next, IR is WHAT you found there.
+
+  - type: visualization
+    title: Step through a real fetch
+    component: fetch_cycle_lab
+    require_completion: true
+    config:
+      instance_id: cax4_6_fetch
+      mode: fetch_trace
+      show_pc_callback: true
+
+  - type: concept
+    title: "This Teaching Computer's Fetch Sequence, Stated Exactly"
+    content: |-
+      IR <- Memory[PC]
+      PC <- PC + 1
+
+      That's the complete sequence - two register-transfer steps, nothing more. This design uses no separate memory
+      address register (MAR); PC's value is used directly to address memory, because this teaching computer has no need
+      for one. A different design could add one; this one deliberately doesn't, because it isn't needed here.
+    sections:
+      - title: Why PC + 1, specifically
+        content: >
+          Our teaching computer's memory is word-addressed and every instruction is exactly one word (L = 1 in
+          addressable units) - so advancing to the next instruction always means exactly PC + 1. A variable-length
+          instruction set would need a different rule; this is THIS teaching computer's specific, stated design choice.
+
+  - type: choice
+    question: "Our teaching computer's fetch sequence has no MAR. Why is that a legitimate design choice here, rather than a missing piece?"
+    options:
+      - It's a mistake - every real computer must have a MAR
+      - PC's value can be used directly to address memory in this design, so a separate address register serves no purpose here
+      - MAR is only needed for STORE instructions
+    correct: 1
+    explanation: >
+      A MAR exists in some designs to hold an address that's being computed or that differs from PC - this teaching
+      computer's fetch never needs that, since PC's own value is exactly the address needed. Adding a MAR here would be
+      complexity with no purpose, not a missing requirement.
+
+  - type: text
+    title: "Remember the Incrementer You Built?"
+    content: >
+      PC <- PC + 1 is not a new piece of hardware - it's exactly Arc 3's incrementer, the same ripple-carry-with-B-
+      fixed-to-1 chain, now advancing an address instead of a plain data value. The mechanism never changed; only what
+      it's advancing did.
+
+  - type: choice
+    question: Before this fetch, PC = 100. After it completes, what is PC, and why?
+    options:
+      - "100 - fetching doesn't change PC"
+      - "101 - the second fetch step is always PC <- PC + 1"
+      - "It depends on which instruction was fetched"
+    correct: 1
+    explanation: >
+      PC always advances by exactly 1 during fetch, in this ISA, regardless of which instruction was just fetched -
+      fetch's second step is unconditional and identical for every instruction.
+
+  - type: text
+    title: A Misconception Worth Closing Directly
+    content: >
+      Fetch is not the same thing as execute. Fetch only retrieves and holds an instruction - it does not perform the
+      operation the instruction names. IR holding "ADD R2,R1,R3" after fetch does NOT mean any addition has happened
+      yet; decode and execute, covered in the next investigations, are what actually make that happen.
+
+  - type: choice
+    question: "Immediately after fetch, IR holds \"SUB R3, R1, R2\". Has R3's value already changed to reflect the subtraction?"
+    options:
+      - "Yes - fetching an instruction into IR performs it immediately"
+      - "No - fetch only retrieved and held the instruction; nothing has been decoded or executed yet, so R3 is untouched"
+      - "It depends on which register R3 is"
+    correct: 1
+    explanation: >
+      Fetch's entire job is IR <- Memory[PC] and PC <- PC+1 - nothing more. R3 stays exactly whatever it already was
+      until decode and execute (the next investigations) actually carry out what SUB names.
+
+  - type: completion
+    title: You Can Trace Exactly How an Instruction Is Found
+    content: >
+      ✓ Explained PC (an address) and IR (held content) as genuinely different things with different jobs
+
+
+      ✓ Traced this teaching computer's exact 2-step fetch sequence, every intermediate state visible, with no MAR added
+      where none was needed
+
+
+      ✓ Reused Arc 3's incrementer explicitly to explain PC's advance
+
+
+      ✓ Closed the fetch-is-not-execute misconception directly
+
+
+      The instruction is fetched and sitting in IR. Something still has to figure out which control signals to activate
+      because of it. Continuing this investigation: **Who Controls the Datapath?**

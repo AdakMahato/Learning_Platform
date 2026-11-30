@@ -1,0 +1,74 @@
+id: CAX-12.5
+type: investigation
+arc: Arc 12 — Two CPUs, One Machine
+experience_number: '12.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Now Give Each CPU a Cache
+short_description: Recall Arc 7's locality win, now applied per core - then watch a real stale cache copy appear the moment Core 0 writes what Core 1 already cached.
+difficulty: advanced
+estimated_time: 35
+prerequisites:
+  - CAX-12.4
+objectives:
+  - Explain why giving each core a private cache is a genuine performance win (Arc 7 callback).
+  - Predict, then observe, a genuinely stale cached copy after an uncoordinated write.
+  - Explain that shared memory is a logical model, not a guarantee of one physical copy.
+concepts:
+  - Private Cache
+  - Replicated Data
+  - Stale Cache
+  - Shared Memory
+stages:
+  - type: visualization
+    title: "Why Give Each Core Its Own Cache?"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_5_intro
+      mode: private_cache_intro
+
+  - type: visualization
+    title: "Both Cores Read X. Then Core 0 Writes."
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_5_replicated
+      mode: replicated_data_demo
+
+  - type: choice
+    question: "Memory X=0. Both cores cached X=0. Core 0 writes X=1 to its own cache, with no coordination mechanism yet. What does Core 1's cache contain right after that?"
+    options:
+      - "X = 1, automatically"
+      - "X = 0, still the old, now-stale value"
+    correct: 1
+    explanation: >
+      Without a coherence mechanism, Core 1's cached copy is genuinely stale - and Core 1 has no way to know that yet.
+
+  - type: visualization
+    title: "The Stale Copy, Visualized"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_5_naive
+      mode: naive_write_reveal
+
+  - type: visualization
+    title: "Shared Memory Is a Logical Model"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_5_logical
+      mode: shared_memory_logical_model
+
+  - type: completion
+    title: "Private Caches Create a New Problem"
+    content: >
+      ✓ Explained why a private cache is a genuine performance win
+
+      ✓ Observed a genuinely stale cached copy after an uncoordinated write
+
+      ✓ Explained shared memory as a logical model, not one physical copy
+
+      So what actually happens to Core 1's cached copy when Core 0 writes? Continuing this investigation:
+      **The Two Caches Disagree**.

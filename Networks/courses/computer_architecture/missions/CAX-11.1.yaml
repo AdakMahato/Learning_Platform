@@ -1,0 +1,78 @@
+id: CAX-11.1
+type: investigation
+arc: Arc 11 — The Machine Meets the Outside World
+experience_number: '11.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The CPU Can't Just Plug In
+short_description: Arc 10 left a black box open - who actually performs a page-fault's backing-storage transfer? This experience opens that box, starting with why the CPU can't simply wire itself to a physical device.
+difficulty: advanced
+estimated_time: 35
+prerequisites:
+  - CAX-10.8
+objectives:
+  - Distinguish a physical device from its controller, and explain why the CPU only ever talks to the controller.
+  - Name the three distinct controller registers (status, control, data) and what each is for.
+  - Recognize that a status register represents device state, not ordinary numeric data.
+concepts:
+  - Device vs. Controller
+  - I/O Controller
+  - Status Register
+  - Control Register
+  - Data Register
+stages:
+  - type: text
+    title: "Arc 11 Begins: Opening the Black Box"
+    content: >
+      Arc 10 ended with a real question left open: when a page fault's recovery brings a missing page in from backing
+      storage, something has to actually perform that transfer - and we treated the transfer itself as a black box.
+      Now we're going to open that box. This arc is about everything that happens once the CPU needs to interact with
+      something outside itself: real physical devices, on the other side of a real interface.
+
+  - type: visualization
+    title: "Could the CPU Just Plug Into the Disk?"
+    component: io_controller_lab
+    require_completion: true
+    config:
+      instance_id: cax11_1_mismatch
+      mode: cpu_device_mismatch
+
+  - type: choice
+    question: "Why can't the CPU simply issue ordinary instructions directly to a spinning disk or a keyboard?"
+    options:
+      - "It can - devices already understand CPU instructions natively"
+      - "A device speaks its own physical language (mechanical, electrical, timing-specific); a dedicated interface/controller is required to translate between the CPU's world and the device's"
+      - "Devices are simply too slow to matter"
+    correct: 1
+    explanation: >
+      Every device this arc touches - disk, keyboard, network card - sits behind a controller. The CPU's entire
+      relationship with 'the device' is actually a relationship with that controller's registers.
+
+  - type: visualization
+    title: "Three Registers, Three Different Jobs"
+    component: io_controller_lab
+    require_completion: true
+    config:
+      instance_id: cax11_1_registers
+      mode: register_semantics
+
+  - type: choice
+    question: "The status register currently reads BUSY. Should the CPU treat that bit pattern as ordinary numeric data to compute with?"
+    options:
+      - "Yes - a register's contents are always just a number"
+      - "No - BUSY is a STATE the device is reporting, not a value to compute with; status, control, and data registers each serve a genuinely distinct role"
+    correct: 1
+    explanation: >
+      Collapsing status/control/data into 'just registers' hides the actual interface. Each one has a distinct job:
+      status is read to learn state, control is written to command the device, data carries the actual payload.
+
+  - type: completion
+    title: "The Interface Is the Controller, Not the Device"
+    content: >
+      ✓ Distinguished a physical device from its controller
+
+      ✓ Named the status, control, and data registers and what each is for
+
+      ✓ Recognized a status register as device STATE, not ordinary data
+
+      Continuing this investigation: **How Does the CPU Talk to a Device?**

@@ -1,0 +1,132 @@
+id: TOC-4.5
+type: workshop
+arc: Arc 4 — What If There Are Multiple Possibilities?
+experience_number: '4.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 6
+title: Build a Nondeterministic Machine
+short_description: Build three NFAs yourself at three decreasing levels of guidance - ending in b, containing 101, and a language that benefits from epsilon-forking two independent sub-machines together - then diagnose and repair a machine with a missing guess-branch.
+difficulty: advanced
+estimated_time: 65
+prerequisites:
+  - TOC-4.4
+objectives:
+  - Construct a complete NFA using the classic "search, then guess" technique.
+  - Construct an NFA where states are given but transitions are your own.
+  - Construct an NFA entirely from your own state names, deciding when epsilon-forking helps.
+  - Audit a finished NFA against a formal checklist.
+  - Diagnose and repair an NFA with a missing guess-branch.
+concepts:
+  - NFA
+  - Epsilon-NFA
+  - Nondeterminism
+stages:
+  - type: text
+    title: "Build a Nondeterministic Machine"
+    content: >
+      Time to build your own. Every example below uses the same underlying technique: keep
+      searching, and branch into a new guess whenever the input gives you a real candidate. Decide
+      for yourself when that branching - and when epsilon-forking two independent ideas together -
+      genuinely helps.
+
+  - type: visualization
+    title: "Example 1 — Full Scaffolding: Ends in ab"
+    component: toc_nfa_construction_workbench
+    require_completion: true
+    config:
+      mode: build
+      instance_id: toc45_ex1
+      target_ref: ends_in_ab
+      guidance: full
+      alphabet: ["a", "b"]
+      preset_states:
+        - ["SEARCH", "Still looking for a possible start of the final ab."]
+        - ["SAW_A", "Guessing that the a just read begins the final ab."]
+        - ["SAW_AB", "The guess paid off - the string read so far ends in ab."]
+      test_strings: ["", "a", "b", "ab", "aab", "abb", "aba"]
+
+  - type: visualization
+    title: "Example 2 — Guided: Contains 101"
+    component: toc_nfa_construction_workbench
+    require_completion: true
+    config:
+      mode: build
+      instance_id: toc45_ex2
+      target_ref: contains_101
+      guidance: guided
+      alphabet: ["0", "1"]
+      preset_states:
+        - ["SEARCH", null]
+        - ["SAW_1", null]
+        - ["SAW_10", null]
+        - ["FOUND", null]
+      test_strings: ["", "1", "0", "101", "1101", "0101", "111", "000"]
+
+  - type: visualization
+    title: "Example 3 — Partial: Contains ab, or Ends in ba"
+    component: toc_nfa_construction_workbench
+    require_completion: true
+    config:
+      mode: build
+      instance_id: toc45_ex3
+      target_ref: alternative
+      guidance: partial
+      allow_epsilon: true
+      alphabet: ["a", "b"]
+      test_strings: ["", "a", "b", "ab", "ba", "bb", "aab", "bba", "abba"]
+
+  - type: visualization
+    title: "Machine Audit Checklist"
+    component: toc_nfa_construction_workbench
+    require_completion: true
+    config:
+      mode: audit
+      workbench_instance_id: toc45_ex3
+
+  - type: visualization
+    title: "NFA Debugger"
+    component: toc_nfa_construction_workbench
+    require_completion: true
+    config:
+      mode: debugger
+
+  - type: choice
+    question: "Example 3 could be built as two independent sub-machines joined by an ε-transition at the start. Why does that technique work?"
+    options:
+      - "Because ε-transitions make the machine run faster"
+      - "Because ε-forking lets the machine check two completely independent conditions at once, accepting if either one succeeds"
+    correct: 1
+    explanation: >
+      An ε-fork at the start is a clean way to represent "language A OR language B": the machine
+      keeps both independent checks alive at once, and accepting either one is enough.
+
+  - type: text
+    title: "Three Machines, One Method"
+    content: >
+      Full scaffolding, guided, and partial - the construction steps never changed: understand the
+      search/branching idea, define states and meanings, choose a start state and accepting states,
+      define every transition (zero, one, or several destinations), decide whether epsilon helps,
+      validate, and test.
+
+
+      One unfamiliar language remains: a capstone with no scaffolding at all.
+
+  - type: completion
+    title: "Three Working NFAs"
+    content: >
+      ✓ Built a complete NFA using the search-then-guess technique
+
+
+      ✓ Built one with states given but transitions your own
+
+
+      ✓ Built one entirely from your own state names, including a genuine ε-fork
+
+
+      ✓ Audited a finished NFA against a formal checklist
+
+
+      ✓ Diagnosed and repaired an NFA with a missing guess-branch
+
+
+      Continuing this investigation: **Think in Sets of States**.

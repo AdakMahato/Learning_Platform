@@ -1,0 +1,97 @@
+id: ML-070
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "What Does Slope Actually Mean?"
+
+short_description: "For each 1-unit increase in x, the predicted target changes by... what, exactly?"
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Interpret a slope as the predicted change in the target per one-unit increase in the input."
+  - "Avoid describing slope as causation."
+
+concepts:
+  - "Slope"
+
+stages:
+  - type: text
+    title: "Back to y = 4x + 10"
+    content: >
+      In `y = 4x + 10`, the slope is 4. What does that number actually tell us?
+
+  - type: concept
+    title: "Reading the Slope"
+    content: >
+      **For each 1-unit increase in x, the predicted y increases by 4 units** - according to
+      this model.
+    sections:
+      - title: "Careful wording matters"
+        content: >
+          Say "according to the model, the predicted target changes by..." - not "x causes y to
+          change by...". A fitted line describes an association the model found in data, not
+          necessarily a cause-and-effect relationship.
+
+  - type: visualization
+    title: "Five Lines, Five Slopes"
+    component: ml_line_gallery
+    config:
+      x_range: [0, 10]
+      lines:
+        - {slope: 4, intercept: 10, label: "slope = 4 (positive, this arc's example)"}
+        - {slope: 0, intercept: 25, label: "slope = 0 (flat - x has no effect on the prediction)"}
+        - {slope: -3, intercept: 50, label: "slope = -3 (negative)"}
+        - {slope: 8, intercept: 5, label: "slope = 8 (steep)"}
+        - {slope: 1, intercept: 15, label: "slope = 1 (shallow)"}
+
+  - type: choice
+    question: "A line has slope = 0. What does that mean for predictions as x changes?"
+    options:
+      - "The prediction increases very quickly as x increases"
+      - "The prediction stays exactly the same no matter what x is"
+      - "The prediction becomes negative"
+    correct: 1
+    feedback_correct: "Right - a flat line (slope 0) means the model's prediction doesn't change at all as x changes, according to this model."
+    feedback_incorrect: "A slope of 0 means the line is perfectly flat - the prediction stays the same regardless of x."
+
+  - type: choice
+    question: "A line has slope = -3. What does that mean?"
+    options:
+      - "For each 1-unit increase in x, the predicted y decreases by 3 units"
+      - "For each 1-unit increase in x, the predicted y increases by 3 units"
+      - "x has no effect on y"
+    correct: 0
+    feedback_correct: "Right - a negative slope means the predicted target goes DOWN as x goes up, according to the model."
+    feedback_incorrect: "A negative slope means the predicted target decreases, not increases, as x increases."
+
+  - type: choice
+    question: "Two models both use distance to predict delivery_time. Model A has slope 8, Model B has slope 1. What can you say about Model A, based on slope alone?"
+    options:
+      - "Model A is definitely more accurate than Model B"
+      - "Model A's predicted delivery_time changes more sharply per extra km than Model B's does"
+      - "Model A's slope proves that distance causes delivery time to increase"
+    correct: 1
+    feedback_correct: "Right - a steeper slope means a bigger predicted change per unit of x. It says nothing on its own about which model is more accurate or about causation."
+    feedback_incorrect: "Slope alone only tells you how sharply the model's prediction responds to x - not which model is more accurate, and not that x causes the outcome."
+
+  - type: completion
+    title: "YOU CAN NOW INTERPRET SLOPE"
+    content: >
+      ✓ Read slope as "predicted change in y per one-unit increase in x"
+
+      ✓ Compared positive, zero, negative, steep, and shallow slopes
+
+      ✓ Avoided causal language when describing slope
+
+
+      Next: the other number in the equation - what does the intercept actually tell us?
+
+
+      Next: **What About the Intercept?**

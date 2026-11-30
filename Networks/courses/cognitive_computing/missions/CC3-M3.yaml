@@ -1,0 +1,104 @@
+id: CC3-M3
+type: lab
+arc: Arc 3 — Context Has a Memory
+experience_number: '3.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: The First Update
+short_description: 'Calculate a recurrent update by hand with the fixed scalar model: step 1, the step-2 recurrent term from the computed h₁, tanh, the output score, and the
+  full trace of [RISE, FLAT, RISE].'
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Calculate z, h, o and y for one step from the given terms.
+- Use the previous step's COMPUTED hidden state, not h₀, in the recurrent term.
+- Apply tanh after summing the three terms and the sigmoid to the output pre-activation.
+- Read the output as an illustrative model score, not a calibrated probability.
+stages:
+- type: visualization
+  design_id: CC3-M3-S1
+  title: The scalar teaching model
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: calculation
+    view: contract
+    intro: Fixed, hand-set values and a symbol encoding. Nothing is trained.
+- type: visualization
+  design_id: CC3-M3-S2
+  title: Decompose the formula
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: calculation
+    view: terms
+    intro: Three contributions are added before the activation.
+- type: visualization
+  design_id: CC3-M3-S3
+  title: 'Step 1: the pre-activation'
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: calculation
+    view: step1_z
+    intro: Compute z₁ for the first RISE.
+- type: visualization
+  design_id: CC3-M3-S4
+  title: 'Step 1: the activation'
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: calculation
+    view: step1_h
+    intro: Apply tanh to get h₁.
+- type: visualization
+  design_id: CC3-M3-S5
+  title: 'Step 2: the recurrent term'
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: calculation
+    view: step2_rec
+    intro: Step 2 receives the state step 1 produced.
+- type: visualization
+  design_id: CC3-M3-S6
+  title: 'Step 2: the new state'
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: calculation
+    view: step2_h
+    intro: Sum the three terms for the FLAT input and apply tanh.
+- type: visualization
+  design_id: CC3-M3-S7
+  title: The output score
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: calculation
+    view: output
+    intro: From state to output pre-activation to output score - and what the score is not.
+- type: visualization
+  design_id: CC3-M3-S8
+  title: The full trace
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: calculation
+    view: trace
+    intro: Complete the trace for the whole sequence, then inspect it.
+- type: completion
+  title: A Network That Remembers One Step
+  content: '✓ z = 0.8x + 0.5h_prev − 0.1, h = tanh(z)
+
+
+    ✓ Step 2 used the computed h₁, not h₀
+
+
+    ✓ o = 1.2h + 0.05 and y = sigmoid(o) is an illustrative score
+
+
+    ✓ The whole trace is carried forward at full precision
+
+
+    *Next: does the order of the same symbols change the result?*'

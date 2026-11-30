@@ -1,0 +1,119 @@
+id: ML-036
+
+type: story
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "The Dataset Is Lying"
+
+short_description: "Your last analysis looked useful. Unfortunately, I don't trust this new file."
+
+difficulty: intermediate
+
+estimated_time: 20
+
+prerequisites: []
+
+objectives:
+  - "Recognize that raw real-world data is often unsuitable for direct analysis or modeling."
+  - "Identify at least five concrete data-quality problems in a messy table and explain why each might matter."
+
+concepts:
+  - "Data preprocessing"
+
+stages:
+  - type: text
+    title: "Another File From DashDrop"
+    content: >
+      The DashDrop manager is back.
+
+
+      **"Your last analysis looked useful. I found another file. Unfortunately, I don't trust it."**
+
+
+      You open it. Something feels off almost immediately.
+
+  - type: visualization
+    title: "Find What's Wrong"
+    component: ml_messy_table
+    require_completion: true
+    config:
+      instance_id: ml036_messy
+      columns: ["age", "city", "delivery_time"]
+      table_rows:
+        - {id: "R1", age: 27, city: "Kathmandu", delivery_time: 42}
+        - {id: "R2", age: "", city: "kathmandu", delivery_time: 38}
+        - {id: "R3", age: -4, city: "KTM", delivery_time: 45}
+        - {id: "R4", age: 31, city: "Pokhara", delivery_time: "forty-two"}
+        - {id: "R5", age: 190, city: "pokhara", delivery_time: 29}
+        - {id: "R6", age: 24, city: "Kathmandu", delivery_time: -15}
+        - {id: "R7", age: 45, city: "", delivery_time: 51}
+      flagged_cells:
+        - row_id: "R2"
+          column: "age"
+          value: ""
+          why: "This is a missing value - the age simply wasn't recorded. It's not zero, and treating it as zero would be wrong."
+        - row_id: "R3"
+          column: "age"
+          value: -4
+          why: "Age can never be negative. This violates a basic domain rule - something went wrong in collection or entry."
+        - row_id: "R3"
+          column: "city"
+          value: "KTM"
+          why: "This is probably an abbreviation for Kathmandu, but 'probably' isn't certain - it needs to be checked, not silently merged."
+        - row_id: "R4"
+          column: "delivery_time"
+          value: "forty-two"
+          why: "This is text where we expect a number. A calculation (like an average) would crash or silently fail on this row."
+        - row_id: "R5"
+          column: "age"
+          value: 190
+          why: "No delivery customer is 190 years old. This is an invalid value - likely a data-entry error (maybe an extra digit)."
+        - row_id: "R6"
+          column: "delivery_time"
+          value: -15
+          why: "A delivery can't take negative minutes. Another domain-rule violation worth investigating."
+        - row_id: "R7"
+          column: "city"
+          value: ""
+          why: "Another missing value, this time in a text column - just as real a problem as a missing number."
+        - row_id: "R2"
+          column: "city"
+          value: "kathmandu"
+          why: "Same city as 'Kathmandu' and 'KTM', but different capitalization. A computer treats these as three different categories unless we fix it."
+
+  - type: concept
+    title: "Data Preprocessing"
+    content: >
+      Every problem you just found - missing values, invalid values, inconsistent text, wrong
+      formatting - is common in real-world data. Before a dataset can be trusted for analysis or
+      used to train a machine-learning model, it usually needs to go through **data preprocessing**:
+      the work of finding and fixing these problems.
+    sections:
+      - title: "Why does this matter for machine learning specifically?"
+        content: >
+          A model doesn't know that "-4" is impossible or that "KTM" means "Kathmandu" - it just
+          sees numbers and text and tries to find patterns. Messy data teaches the model messy,
+          misleading patterns. The next several activities build the skills to prevent that.
+
+  - type: question
+    question: "List at least five problems you found in this dataset and briefly explain why each one might matter for later analysis."
+    feedback: >
+      Strong answers name specific issues (missing age, missing city, negative age, an
+      impossibly high age, non-numeric delivery_time, a negative delivery_time, or inconsistent
+      city spelling) and connect each to a real consequence - a broken calculation, a misleading
+      average, or an artificially inflated category count.
+
+  - type: completion
+    title: "YOU FOUND THE PROBLEMS"
+    content: >
+      ✓ Spotted missing, invalid, and inconsistent values in a real-looking dataset
+
+      ✓ Connected each problem to a real consequence
+
+
+      Finding problems is step one. Next, we start fixing them - carefully, one category of
+      problem at a time.
+
+
+      Next: **Where Did This Missing Value Go?**

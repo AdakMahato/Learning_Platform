@@ -1,0 +1,109 @@
+id: CC-6.6
+type: workshop
+arc: Arc 6 — When the Parser Breaks
+experience_number: '6.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Teach the Parser About Known Mistakes
+short_description: Error productions / diagnostic grammar - a SEPARATE layer from the canonical grammar, never overwriting it, including a deliberately over-broad rule you must diagnose.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Confirm diagnostic rules never modify the canonical grammar and never fire on valid ForgeLang programs.
+  - Trigger and validate a real diagnostic rule's recovery action end to end.
+  - Diagnose a deliberately over-broad diagnostic rule and understand why it needs tighter context scoping.
+concepts:
+  - Error Production
+  - Diagnostic Grammar
+  - Canonical Grammar
+stages:
+  - type: visualization
+    title: "Some Errors Repeat"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: some_errors_repeat
+
+  - type: visualization
+    title: "Generic Recovery Isn't Always Enough"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: generic_not_enough
+
+  - type: visualization
+    title: "Meet the Error Production"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: meet_error_production
+
+  - type: visualization
+    title: "Canonical Grammar vs Diagnostic Grammar"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: canonical_vs_diagnostic
+
+  - type: visualization
+    title: "Add a Recovery Pattern"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: add_recovery_pattern
+
+  - type: visualization
+    title: "Trigger the Pattern"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: trigger_the_pattern
+
+  - type: visualization
+    title: "Diagnostic Improvement"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: diagnostic_improvement
+
+  - type: visualization
+    title: "Recovery Provenance"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: recovery_provenance
+
+  - type: visualization
+    title: "Don't Let Error Rules Accept Valid Syntax"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: dont_accept_valid_syntax
+
+  - type: visualization
+    title: "Error Production Debugger"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: error_production_debugger
+
+  - type: visualization
+    title: "Generalize"
+    component: cc_arc6_diagnostic_grammar
+    require_completion: true
+    config:
+      mode: generalize
+
+  - type: completion
+    title: "Teach the Parser About Known Mistakes: Complete"
+    content: >
+      ✓ Confirmed diagnostic rules never modify the canonical grammar or fire on valid programs
+
+
+      ✓ Triggered and validated a real diagnostic rule's recovery action end to end
+
+
+      ✓ Diagnosed a real, deliberately over-broad diagnostic rule
+
+
+      Next: stop the cascade - multi-error diagnosis and provenance.

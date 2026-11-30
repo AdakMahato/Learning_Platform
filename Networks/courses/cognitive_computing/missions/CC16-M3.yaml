@@ -1,0 +1,98 @@
+id: CC16-M3
+type: lab
+arc: Arc 16 — Deep QA and the Cognitive Systems Trial · IBM Watson as a case study, local Deep Question Answering, evidence scoring, confidence estimation, and integrated capstone
+experience_number: '16.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Parse the Question's Intent
+short_description: Before searching, Aster must decide what kind of answer the question wants and which words matter. Build the analyser by hand, see what it silently assumes, and find the questions it cannot analyse.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Token lists, idf-weighted content terms, answer-type labels for all dev questions, entity filters, an exclusion rule, the unsupported-question verdict and a question-frame card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC16-M3-S1
+  title: Normalise the Question
+  component: cc16_question_lab
+  require_completion: true
+  config:
+    stage: CC16-M3-S1
+    view: tokens
+    intro: Tokenise D1 and D4.
+- type: visualization
+  design_id: CC16-M3-S2
+  title: Which Words Matter Most?
+  component: cc16_question_lab
+  require_completion: true
+  config:
+    stage: CC16-M3-S2
+    view: weights
+    intro: Compute idf weights for D1's terms.
+- type: visualization
+  design_id: CC16-M3-S3
+  title: What Kind of Answer?
+  component: cc16_question_lab
+  require_completion: true
+  config:
+    stage: CC16-M3-S3
+    view: types
+    intro: Assign answer types to all six dev questions.
+- type: visualization
+  design_id: CC16-M3-S4
+  title: Entities as Filters
+  component: cc16_question_lab
+  require_completion: true
+  config:
+    stage: CC16-M3-S4
+    view: entities
+    intro: Identify the entity tokens that must match.
+- type: visualization
+  design_id: CC16-M3-S5
+  title: A Question Is Not Evidence
+  component: cc16_question_lab
+  require_completion: true
+  config:
+    stage: CC16-M3-S5
+    view: exclusion
+    intro: Explain why `7` and `13` are not answers.
+- type: visualization
+  design_id: CC16-M3-S6
+  title: What the Analyser Cannot Do
+  component: cc16_question_lab
+  require_completion: true
+  config:
+    stage: CC16-M3-S6
+    view: limits
+    intro: Find the unsupported questions.
+- type: visualization
+  design_id: CC16-M3-S7
+  title: Does the Analyser Work on the Dev Set?
+  component: cc16_question_lab
+  require_completion: true
+  config:
+    stage: CC16-M3-S7
+    view: analyser_eval
+    intro: Count correct types and entity extractions.
+- type: visualization
+  design_id: CC16-M3-S8
+  title: Commit the Question Frames
+  component: cc16_question_lab
+  require_completion: true
+  config:
+    stage: CC16-M3-S8
+    view: frame_card
+    intro: Fix the analyser settings.
+- type: completion
+  title: Question Understood, Narrowly
+  content: '✓ Calculated: D1 reduces to [replaced, bearing, pump, 3] with idf weights 2.7047, 2.7047, 1.2007, 1.7885; all six dev questions get the right answer type by rule; `7` and `13` are rejected as answers because they occur in the question or lack a unit.
+
+
+    ✓ Interpretation: the analyser is a few explicit rules and says ''unsupported'' for anything else.
+
+
+    ✓ Limitation: it handles only who/when/what-number questions.
+
+
+    *Next: propose hypotheses.*'

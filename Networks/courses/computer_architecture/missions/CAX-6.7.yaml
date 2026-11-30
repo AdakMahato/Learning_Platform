@@ -1,0 +1,170 @@
+id: CAX-6.7
+type: workshop
+arc: Arc 6 — Keep the Pipeline Moving
+experience_number: '6.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 7
+title: Keep the Pipeline Moving
+short_description: The capstone. One real, configurable instruction stream carrying every hazard this arc built - independent instructions, a RAW dependency, a load-use hazard, and a branch - run, followed through time, diagnosed when broken, compared across workloads, and weighed against a deeper pipeline's real tradeoffs.
+difficulty: advanced
+estimated_time: 90
+prerequisites:
+  - CAX-6.6
+objectives:
+  - Run one integrated instruction stream through the full pipeline model, with forwarding and memory-sharing configurable.
+  - Follow one specific instruction's complete journey through time, and read a real performance report from actual counters.
+  - Diagnose two independent, evidence-first pipeline faults and state their repair.
+  - Compare CPI across four workloads with genuinely different hazard profiles and explain the difference in writing.
+  - Evaluate splitting the pipeline's slowest stage as a real, two-sided tradeoff, not an automatic improvement.
+concepts:
+  - Pipeline Performance
+  - Pipeline Debugging
+concepts_note: Also reuses every concept introduced in CAX-6.1 through CAX-6.6.
+stages:
+  - type: text
+    title: "Everything This Arc Built, Running at Once"
+    content: >
+      Nothing new is taught in this investigation. One real instruction stream ahead carries an independent
+      instruction, a RAW dependency, a load-use dependency, and a branch - every mechanism from this arc, working
+      together on the same machine you've been building since 6.1.
+
+  - type: visualization
+    title: "Configure, run, and follow the flagship pipeline"
+    component: pipeline_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax6_7_flagship
+      mode: flagship_timeline
+
+  - type: choice
+    question: "With forwarding OFF instead of ON, what happens to this same instruction stream's total cycle count?"
+    options:
+      - It stays exactly the same - forwarding only affects correctness, not timing
+      - "It increases - every RAW dependency that forwarding used to resolve for free now costs a real stall cycle instead"
+      - It decreases, since fewer forwarding paths means less control logic overhead
+    correct: 1
+    explanation: >
+      Toggle it and check: every dependency forwarding previously resolved silently now forces a real stall, adding
+      cycles. Forwarding's value is precisely this - fewer wasted cycles for the exact same correct final result.
+
+  - type: choice
+    question: "Which single factor cost this run the most cycles - data-hazard stalls, structural stalls, or branch flushes?"
+    options:
+      - They always cost exactly the same amount, by design
+      - "It depends on the actual program and configuration run - the performance report's own numbers, not a general rule, tell you which one dominated THIS run"
+      - Branch flushes always dominate, since they cost 2 cycles each
+    correct: 1
+    explanation: >
+      There is no universal ranking - a program with no branches pays zero flush cost no matter what; a program with
+      no loads pays zero load-use cost. The performance report's real counters, for THIS specific run, are what
+      actually answer the question - exactly what the report above just showed.
+
+  - type: text
+    title: "A Colleague's Pipeline Produced Something Wrong"
+    content: >
+      Real hazard-resolution logic can be implemented incorrectly. The next two activities each present raw evidence
+      from a broken machine - compare it against the correct machine you already know, and diagnose the fault
+      yourself before anything is named.
+
+  - type: visualization
+    title: "Diagnose: a LOAD immediately followed by a dependent instruction"
+    component: pipeline_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax6_7_diag1
+      mode: diagnosis
+      fault: missing_load_use_stall
+
+  - type: visualization
+    title: "Diagnose: a taken branch, same program"
+    component: pipeline_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax6_7_diag2
+      mode: diagnosis
+      fault: broken_branch_flush
+
+  - type: text
+    title: "Same Pipeline, Very Different Programs"
+    content: >
+      Every performance number this arc computed depended on a specific program's hazard profile. The next activity
+      makes that dependence completely explicit: four small, real programs, the exact same pipeline configuration,
+      four different real CPI values.
+
+  - type: visualization
+    title: "Compare CPI across four workloads, and explain why"
+    component: pipeline_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax6_7_workload
+      mode: workload_compare
+
+  - type: text
+    title: "One Last Design Question"
+    content: >
+      This pipeline's five stages, and the EX stage's own real time, were both design CHOICES, not laws of nature.
+      What if EX - the slowest stage - were split into two, shorter half-stages?
+
+  - type: visualization
+    title: "Weigh a deeper pipeline's real costs against its real benefit"
+    component: pipeline_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax6_7_depth
+      mode: depth_tradeoff
+      stage_times: {IF: 2.0, ID: 1.0, EX: 3.0, MEM: 2.0, WB: 1.0}
+
+  - type: choice
+    question: "Is it accurate to say 'more pipeline stages are always a better design'?"
+    options:
+      - "Yes - more stages always means a faster clock, which is always better"
+      - "No - a deeper pipeline can lower the clock period, but it also adds pipeline registers, more complex hazard logic, and often a LARGER branch penalty - a genuine tradeoff evaluated by the target workload and technology, not a universal improvement"
+      - No - deeper pipelines are always worse, since they add more hazards
+    correct: 1
+    explanation: >
+      Both extremes are wrong. A deeper pipeline is neither automatically better nor automatically worse - it trades
+      a faster clock for real added complexity and often a larger branch penalty. Real processors choose their own
+      depth based on their own workloads and constraints, which is exactly why "every processor uses five stages" is
+      also false.
+
+  - type: concept
+    title: "This Course's Pipeline Was Always a Deliberate Simplification"
+    content: >
+      Everything in this arc used ONE five-stage, single-issue, in-order teaching pipeline - a real, useful, but
+      deliberately simplified model. Real processors may use a different number of stages, different stage
+      boundaries, multiple execution units running in parallel, and far more sophisticated dependency handling than
+      this course built.
+    sections:
+      - title: What's deliberately left for later
+        content: >
+          Real processors often go further than anything built here: speculating on branch outcomes before they
+          resolve, executing instructions out of their original program order, and issuing more than one instruction
+          per cycle. None of that is taught in this arc, on purpose - everything here is the honest foundation those
+          ideas are built on top of, not a substitute for learning them properly later.
+
+  - type: completion
+    title: "You Kept the Pipeline Moving"
+    content: >
+      ✓ Ran one integrated instruction stream carrying every hazard type this arc built, with a real configurable
+      controller
+
+
+      ✓ Followed a specific instruction's complete journey through time and read a real performance report generated
+      from actual pipeline counters
+
+
+      ✓ Diagnosed two independent, evidence-first pipeline faults (a missing load-use stall, a broken branch flush)
+      and stated each one's repair
+
+
+      ✓ Compared CPI across four workloads with genuinely different hazard profiles, and explained the difference in
+      your own words
+
+
+      ✓ Evaluated splitting the pipeline's slowest stage as a real, two-sided tradeoff
+
+
+      A processor that can keep several instructions moving at once, detect and resolve the conflicts that creates,
+      and measure exactly what all of it costs - built from first principles, one real mechanism at a time. The next
+      open question this course leaves for later: what if the machine could start more than one instruction every
+      cycle, and didn't have to run them in their original order at all?

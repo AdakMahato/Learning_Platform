@@ -1,0 +1,110 @@
+id: CC10-M6
+type: investigation
+arc: Arc 10 — Remember, Reuse, Relate · Case-based reasoning, similarity, solution adaptation, revision, retention, and analogy
+experience_number: '10.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Map Relations, Not Just Objects
+short_description: Station 9 is laid out differently from Station Alpha and uses different names. Aster can borrow Alpha's playbook only if the *structure* lines up — not because
+  the words sound alike.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- Counts of objects/relations/mappings, relation-triple reading, the score of a given mapping, the best mapping, the score distribution over all 120 mappings, the surface-versus-structure
+  comparison, a candidate inference and an analogy sign-off.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC10-M6-S1
+  title: Count the Pieces
+  component: cc10_analogy_lab
+  require_completion: true
+  config:
+    stage: CC10-M6-S1
+    view: count
+    intro: Count objects, relations and possible one-to-one mappings.
+- type: visualization
+  design_id: CC10-M6-S2
+  title: Reading a Relation Triple
+  component: cc10_analogy_lab
+  require_completion: true
+  config:
+    stage: CC10-M6-S2
+    view: triples
+    intro: Identify subject and object in relation triples.
+- type: visualization
+  design_id: CC10-M6-S3
+  title: Score a Given Mapping
+  component: cc10_analogy_lab
+  require_completion: true
+  config:
+    stage: CC10-M6-S3
+    view: score_given
+    intro: Count preserved relations under a supplied mapping.
+- type: visualization
+  design_id: CC10-M6-S4
+  title: Score the Structural Mapping
+  component: cc10_analogy_lab
+  require_completion: true
+  config:
+    stage: CC10-M6-S4
+    view: score_struct
+    intro: Compute the preserved relations of the structurally aligned mapping.
+- type: visualization
+  design_id: CC10-M6-S5
+  title: Search All 120 Mappings
+  component: cc10_analogy_lab
+  require_completion: true
+  config:
+    stage: CC10-M6-S5
+    view: search_all
+    intro: Interpret the full brute-force score distribution.
+- type: visualization
+  design_id: CC10-M6-S6
+  title: Surface Versus Structure
+  component: cc10_analogy_lab
+  require_completion: true
+  config:
+    stage: CC10-M6-S6
+    view: surface_vs_structure
+    intro: Judge two proposed mappings and explain the preference.
+- type: visualization
+  design_id: CC10-M6-S7
+  title: What Does the Analogy Suggest?
+  component: cc10_analogy_lab
+  require_completion: true
+  config:
+    stage: CC10-M6-S7
+    view: candidate_inference
+    intro: Derive candidate inferences and mark them unverified.
+- type: visualization
+  design_id: CC10-M6-S8
+  title: Analogy Sign-Off
+  component: cc10_analogy_lab
+  require_completion: true
+  config:
+    stage: CC10-M6-S8
+    view: signoff
+    intro: Classify the analogy's strength and list its warnings.
+- type: visualization
+  design_id: CC10-M6-D1
+  title: Same Words, Different Structure
+  component: ccdepth_lab
+  require_completion: true
+  added_in: depth-gap
+  config:
+    stage: CC10-M6-D1
+    view: analogy
+    intro: 'Borrow an explanation from the cooling-water loop for a circuit - and catch an analogy that matches every word and none of the structure.'
+- type: completion
+  title: Structure Mapped
+  content: '✓ Calculated: the best of 120 mappings preserves 4 of 5 relations (unique); the keyword mapping preserves 2.
+
+
+    ✓ Interpretation: analogy is judged by preserved relations; unmatched relations become *unverified* candidate inferences.
+
+
+    ✓ Limitation: brute force works only for ≤ 6 objects.
+
+
+    *Next: revise, retain or retire.*'

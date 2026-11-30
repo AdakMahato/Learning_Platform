@@ -1,0 +1,113 @@
+id: CC-8.5
+type: puzzle
+arc: Arc 8 — Passing Information Through Code
+experience_number: '8.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "Draw the Dependency Graph"
+short_description: "Move from direction to exact dependencies between attribute instances: draw edges, tell them apart from tree edges, find a missing edge and repair it by re-running the engine."
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - "Distinguish the AST from the attribute-dependency graph."
+  - "Construct expression, lookup, context and left-sibling dependency graphs."
+  - "Diagnose a blocked evaluation and repair the graph, verified by re-evaluation."
+concepts:
+  - Attribute Dependency Graph
+  - Dependency Edge
+  - Missing Dependency
+stages:
+  - type: visualization
+    title: "AST or Dependency Graph?"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: ast_or_dependency
+
+  - type: visualization
+    title: "Attribute Nodes"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: attribute_nodes
+
+  - type: visualization
+    title: "One Dependency Edge"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: one_edge
+
+  - type: visualization
+    title: "Expression Dependency Graph"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: expression_graph
+
+  - type: visualization
+    title: "Lookup Dependency Graph"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: lookup_graph
+
+  - type: visualization
+    title: "Context Dependency Graph"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: context_graph
+
+  - type: visualization
+    title: "Left-Sibling Dependency"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: left_sibling
+
+  - type: visualization
+    title: "Find a Missing Edge"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: find_missing_edge
+
+  - type: visualization
+    title: "Add the Missing Dependency"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: add_missing_edge
+
+  - type: visualization
+    title: "Dependency vs AST Edge"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: dependency_vs_ast
+
+  - type: visualization
+    title: "Unfamiliar Dependency Graph"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: unfamiliar_graph
+
+  - type: visualization
+    title: "Dependency Graph Checkpoint"
+    component: cc_arc8_m5_dependency_graph
+    require_completion: true
+    config:
+      mode: graph_checkpoint
+
+  - type: completion
+    title: "Draw the Dependency Graph: Complete"
+    content: >
+      ✓ Separated dependency edges from tree edges
+
+      ✓ Drew semantic, lookup, context and sibling dependencies
+
+      ✓ Diagnosed and repaired a missing dependency
+
+      Next: write the rules that create those dependencies.

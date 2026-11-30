@@ -1,0 +1,103 @@
+id: CC-3.8
+type: capstone
+arc: Arc 3 — Making Sense of Structure
+experience_number: '3.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: The Structure Incident Room
+short_description: Integrated Arc 3 assessment - inspection, construction, diagnosis, repair, evidence, and transfer to an unfamiliar language.
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - Diagnose and repair six real structural incidents spanning missing structure, under-generation, ambiguity, associativity, and AST correctness.
+  - Correctly locate the lexical/syntax/semantic boundary using real evidence.
+  - Transfer grammar/derivation/tree/AST concepts to a genuinely unfamiliar mini-language and receive the Arc 4 handoff.
+concepts:
+  - Lexical Correctness
+  - Syntactic Correctness
+  - Semantic Correctness
+stages:
+  - type: visualization
+    title: "Incident Intake"
+    component: cc_arc3_structure_incidents
+    require_completion: true
+    config:
+      mode: incident_intake
+
+  - type: visualization
+    title: "Incident A: Missing Structure"
+    component: cc_arc3_structure_incidents
+    require_completion: true
+    config:
+      mode: incident_missing_structure
+
+  - type: visualization
+    title: "Incident B: Grammar Under-generation"
+    component: cc_arc3_structure_incidents
+    require_completion: true
+    config:
+      mode: incident_undergeneration
+
+  - type: visualization
+    title: "Incident C: Ambiguous Expression"
+    component: cc_arc3_structure_incidents
+    require_completion: true
+    config:
+      mode: incident_ambiguous
+
+  - type: visualization
+    title: "Incident D: Wrong Associativity"
+    component: cc_arc3_structure_incidents
+    require_completion: true
+    config:
+      mode: incident_wrong_associativity
+
+  - type: visualization
+    title: "Incident E: Wrong AST"
+    component: cc_arc3_structure_incidents
+    require_completion: true
+    config:
+      mode: incident_wrong_ast
+
+  - type: visualization
+    title: "Incident F: Semantic Boundary"
+    component: cc_arc3_structure_incidents
+    require_completion: true
+    config:
+      mode: incident_semantic_boundary
+
+  - type: visualization
+    title: "Transfer Language"
+    component: cc_arc3_structure_incidents
+    require_completion: true
+    config:
+      mode: transfer_language
+
+  - type: visualization
+    title: "Complete ForgeLang Structure"
+    component: cc_arc3_structure_incidents
+    require_completion: true
+    config:
+      mode: complete_forgelang_structure
+
+  - type: visualization
+    title: "Compiler Forge Handoff"
+    component: cc_arc3_structure_incidents
+    require_completion: true
+    config:
+      mode: forge_handoff
+
+  - type: completion
+    title: "Arc 3 Complete: Making Sense of Structure"
+    content: >
+      ✓ Diagnosed and repaired six real structural incidents using genuine evidence
+
+
+      ✓ Correctly located the lexical/syntax/semantic boundary
+
+
+      ✓ Transferred grammar/derivation/tree/AST concepts to an unfamiliar mini-language
+
+
+      The compiler can now describe the structure it expects: characters → tokens → syntax structure → parse tree → AST.
+      Arc 3 is complete.

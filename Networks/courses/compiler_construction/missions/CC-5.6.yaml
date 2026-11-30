@@ -1,0 +1,109 @@
+id: CC-5.6
+type: investigation
+arc: Arc 5 — The Parser at Work
+experience_number: '5.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Grow the Tree While You Parse
+short_description: Bridge parser execution to Arc 3 parse trees - the tree is always a real execution PRODUCT of the parser trace, never an independently-computed structure that merely happens to match.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Confirm the parse tree is built by replaying the real parser trace's own steps, never computed independently.
+  - Distinguish tree child order (RHS order) from stack push order (reversed).
+  - Independently verify parser/tree agreement using the real verifier, and detect a deliberately tampered trace.
+concepts:
+  - Execution-Driven Tree Construction
+  - Parse Frontier
+  - Terminal Leaf
+stages:
+  - type: visualization
+    title: "Tree Meets Execution"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: tree_meets_execution
+
+  - type: visualization
+    title: "Expansion Creates Structure"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: expansion_creates
+
+  - type: visualization
+    title: "Child Order Matters"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: child_order_matters
+
+  - type: visualization
+    title: "Terminal Match Becomes a Leaf"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: match_becomes_leaf
+
+  - type: visualization
+    title: "Epsilon Without a Source Token"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: epsilon_no_token
+
+  - type: visualization
+    title: "Frontier Follows the Stack"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: frontier_follows
+
+  - type: visualization
+    title: "Source Spans Appear"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: source_spans
+
+  - type: visualization
+    title: "Yield Test"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: yield_test
+
+  - type: visualization
+    title: "Compare With the Arc 3 Tree"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: compare_arc3_tree
+
+  - type: visualization
+    title: "Reconstruct a Missing Branch"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: reconstruct_branch
+
+  - type: visualization
+    title: "Prove the Run Consistent"
+    component: cc_arc5_tree_growth
+    require_completion: true
+    config:
+      mode: prove_consistent
+
+  - type: completion
+    title: "Grow the Tree While You Parse: Complete"
+    content: >
+      ✓ Confirmed the parse tree is a real execution product, not an independent computation
+
+
+      ✓ Distinguished tree child order from stack push order
+
+
+      ✓ Independently verified parser/tree agreement, and detected a deliberately tampered trace
+
+
+      Next: meet recursive descent, the parser's second face.

@@ -1,0 +1,141 @@
+id: TOC-14.5
+type: workshop
+arc: Arc 14 — Give It a Tape
+experience_number: '14.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Program a Computation
+short_description: Move beyond recognizers into transformers, build and debug macro abstractions over real transitions, and establish the honest non-halting/execution-limit vocabulary this arc must protect.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-14.4
+objectives:
+  - Distinguish recognition from transformation using a real unary-increment machine.
+  - Understand a macro as a design abstraction, never a new machine primitive.
+  - Debug a macro expansion missing a real case.
+  - State the one honest conclusion a truncated (execution-limit) run supports.
+concepts:
+  - TM Recognizer vs. Transformer
+  - Non-Halting Computation
+  - Execution Bound
+stages:
+  - type: visualization
+    title: "Recognizer vs. Transformer"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: recognizer_vs_transformer
+      instance_id: toc145_recvtrans
+
+  - type: visualization
+    title: "Unary Increment"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: unary_increment
+      instance_id: toc145_unary
+
+  - type: visualization
+    title: "Copy / Duplicate a Region"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: copy_duplicate_region
+      instance_id: toc145_copy
+
+  - type: visualization
+    title: "Separator Handling"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: separator_handling
+      instance_id: toc145_separator
+
+  - type: visualization
+    title: "The Scan/Mark/Return Abstraction"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: scan_mark_return_abstraction
+      instance_id: toc145_abstraction
+
+  - type: visualization
+    title: "The Macro Idea"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: algorithmic_macro_idea
+      instance_id: toc145_macroidea
+
+  - type: visualization
+    title: "Macro Expansion"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: macro_expansion
+      instance_id: toc145_expansion
+
+  - type: visualization
+    title: "Debug a Macro Expansion"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: debug_macro
+      instance_id: toc145_debugmacro
+
+  - type: visualization
+    title: "An Intentionally Looping Machine"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: intentionally_looping_machine
+      instance_id: toc145_looping
+
+  - type: visualization
+    title: "Accept / Reject / Continue, Revisited"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: accept_reject_continue
+      instance_id: toc145_arc
+
+  - type: visualization
+    title: "Simulation Bound vs. Machine Behavior"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: simulation_bound_vs_behavior
+      instance_id: toc145_bound
+
+  - type: visualization
+    title: "Trace Analysis"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: trace_analysis
+      instance_id: toc145_trace
+
+  - type: visualization
+    title: "Open-Ended Mini Task"
+    component: tm_program_lab
+    require_completion: true
+    config:
+      mode: open_ended_mini_task
+      instance_id: toc145_minitask
+
+  - type: completion
+    title: "Program a Computation — Complete"
+    content: >
+      ✓ Distinguished recognition from transformation with a real transformer
+
+
+      ✓ Built and debugged a macro expansion over real transitions
+
+
+      ✓ Observed a genuinely non-halting machine, honestly labeled
+
+
+      ✓ Committed to the one honest conclusion a truncated run supports
+
+      Next: see these same computations organized differently - and still simulate the same class.

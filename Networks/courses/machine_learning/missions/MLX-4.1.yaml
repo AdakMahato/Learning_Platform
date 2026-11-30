@@ -1,0 +1,316 @@
+id: MLX-4.1
+type: lab
+arc: 'Arc 4 — Regression: Predicting Numbers'
+experience_number: '4.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 6
+title: Can We Predict a Number?
+short_description: DashDrop wants to predict delivery time from distance - is there even a relationship
+  worth modeling here?
+difficulty: intermediate
+estimated_time: 40
+prerequisites: []
+objectives:
+- Recognize a regression problem as one where the target is a numerical quantity.
+- Distinguish regression from classification and clustering by problem type, without learning classification
+  algorithms.
+- Use a scatter plot to inspect whether two numerical variables appear related.
+- Distinguish a clear relationship, a weak one, and no relationship at all, without yet using the word
+  correlation.
+- Build intuition for slope and intercept by manually adjusting a line to fit real data.
+- Observe how residual gaps change as the line moves, without yet naming least squares.
+concepts:
+- Regression
+- Target
+- Scatter plot
+- Slope
+- Intercept
+source_activity_ids:
+- ML-066
+- ML-067
+- ML-068
+stages:
+- type: text
+  title: Three New Problems
+  content: 'DashDrop''s data team hands you three requests:
+
+
+    **1.** Predict `delivery_time` for a new order.
+
+    **2.** Predict whether a delivery will be **late** (yes/no).
+
+    **3.** Group customers by ordering behavior, without any predefined labels.
+
+
+    All three sound like "machine learning problems." They are not the same kind of problem.
+
+    '
+- type: choice
+  question: Which of these three is predicting a numerical quantity?
+  options:
+  - 1. Predict delivery_time
+  - 2. Predict whether a delivery will be late
+  - 3. Group customers by behavior
+  correct: 0
+  feedback_correct: 'Right - delivery_time is a number (minutes). The other two are not: ''late or not''
+    is a category, and ''grouping'' has no target at all.'
+  feedback_incorrect: 'Look at what each problem actually outputs: delivery_time is a number. ''Late or
+    not'' is a yes/no category. ''Grouping'' isn''t predicting anything labeled at all.'
+- type: concept
+  title: Regression
+  content: '**Regression** is the task of predicting a **numerical target** - a quantity, not a category.
+    Arc 1 through Arc 3 built everything you need to recognize this: a target (Arc 2), a numerical vs.
+    categorical distinction (Arc 2), a clean, leakage-free dataset (Arc 3). Arc 4 is where you finally
+    build a model whose output is a number.
+
+    '
+- type: choice
+  question: '"Predict a house''s price in dollars" - is this regression?'
+  options:
+  - Yes - price is a numerical quantity
+  - No - price is a category
+  correct: 0
+  feedback_correct: Right - price is a number, so this is a regression problem, regardless of how the
+    price is later used.
+  feedback_incorrect: Price is measured in dollars - a numerical quantity - which makes this regression.
+- type: choice
+  question: '"Predict whether a delivery will be late (yes/no)" - is this regression?'
+  options:
+  - Yes - lateness is important
+  - No - the target is a category (late / not late), not a number
+  correct: 1
+  feedback_correct: Right - even though it's a very useful prediction, the target itself is a category.
+    This is a classification problem, which is a topic for a later arc.
+  feedback_incorrect: The target here is 'late' or 'not late' - a category, not a number. That makes it
+    classification, not regression, no matter how useful the prediction is.
+- type: concept
+  title: Regression vs. Classification
+  content: 'One quick distinction, without learning any classification algorithm yet:'
+  sections:
+  - title: Numerical target
+    content: → regression (this arc)
+  - title: Categorical target
+    content: → classification (a later arc - not covered here)
+- type: question
+  question: Name one more example of a numerical target (from any domain) that a regression model could
+    predict.
+  feedback: 'Any genuinely numerical quantity works - electricity usage in kWh, exam score, fuel consumption
+    in liters per 100km, product demand in units sold, monthly rent. The test is simple: can the answer
+    be measured as a number, not sorted into named categories?
+
+    '
+- type: text
+  title: YOU CAN NOW RECOGNIZE A REGRESSION PROBLEM
+  content: '✓ Distinguished a numerical target from a categorical one
+
+    ✓ Named regression as "predicting a numerical target"
+
+    ✓ Kept classification and clustering clearly separate, without needing their algorithms yet
+
+
+    Next: before predicting anything, look at the data itself.
+
+
+    Continuing this investigation: **Draw the Data**
+
+    '
+- type: text
+  title: Look Before You Model
+  content: 'Before fitting any line or equation, the very first move is the same one from Arc 2: **look
+    at the data.** A scatter plot lets us inspect a relationship between two numerical variables directly,
+    with our own eyes, before doing any math.
+
+    '
+- type: visualization
+  title: Three Datasets, Three Questions
+  component: ml_scatter_gallery
+  require_completion: true
+  config:
+    instance_id: ml067_gallery
+    datasets:
+    - id: distance_time
+      label: 'DashDrop: distance_km vs. delivery_time'
+      x:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      y:
+      - 13
+      - 16
+      - 21
+      - 24
+      - 27
+      - 32
+      - 34
+      - 40
+      - 42
+      - 47
+      x_label: distance_km
+      y_label: delivery_time
+      answer: positive
+    - id: weak_relationship
+      label: 'A second delivery dataset: distance_km vs. delivery_time'
+      x:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      y:
+      - 22
+      - 18
+      - 27
+      - 20
+      - 30
+      - 19
+      - 25
+      - 29
+      - 21
+      - 26
+      x_label: distance_km
+      y_label: delivery_time
+      answer: weak
+    - id: price_temperature
+      label: 'An unrelated pair: order_id (numeric) vs. delivery_time'
+      x:
+      - 1001
+      - 1002
+      - 1003
+      - 1004
+      - 1005
+      - 1006
+      - 1007
+      - 1008
+      - 1009
+      - 1010
+      y:
+      - 29
+      - 41
+      - 22
+      - 38
+      - 33
+      - 27
+      - 45
+      - 24
+      - 36
+      - 31
+      x_label: order_id
+      y_label: delivery_time
+      answer: none
+- type: concept
+  title: The Scatter Plot Is the Tool
+  content: 'Notice we haven''t calculated anything yet - no slope, no formula. "The scatter plot lets
+    us inspect the relationship" before committing to modeling anything. This is exactly the Arc 2 habit
+    of looking at data before doing anything else with it - and if you wanted a single number for how
+    strong that first dataset''s relationship looks, that''s exactly what Arc 2''s correlation coefficient
+    (r) was for. A strong r is a good sign a line is worth trying; it still doesn''t choose the model for
+    you.
+
+    '
+- type: question
+  question: For which of the three datasets above would a regression model most plausibly be useful, and
+    why?
+  feedback: 'The first dataset (distance vs. delivery_time with a clear positive trend) is the most promising
+    candidate - a regression line has an actual pattern to follow. The weak dataset might still be worth
+    trying, cautiously. The order_id dataset has no real relationship to model - order_id is just an arbitrary
+    identifier, not a meaningful input.
+
+    '
+- type: text
+  title: YOU CAN NOW READ A SCATTER PLOT FOR REGRESSION
+  content: '✓ Told apart a clear relationship, a weak one, and no relationship at all
+
+    ✓ Judged which situations are worth modeling before doing any math
+
+
+    Next: turn what you see into an actual line - by hand, with your own two sliders.
+
+
+    Continuing this investigation: **Draw Your First Prediction Line**
+
+    '
+- type: text
+  title: Fit a Line With Your Own Hands
+  content: 'Here''s the real distance/delivery_time data from the last activity. This time, you control
+    a line directly with two sliders - no formula required yet.
+
+    '
+- type: visualization
+  title: Move the Line
+  component: ml_draggable_line
+  require_completion: true
+  config:
+    instance_id: ml068_line
+    x:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    y:
+    - 13
+    - 16
+    - 21
+    - 24
+    - 27
+    - 32
+    - 34
+    - 40
+    - 42
+    - 47
+    x_label: distance_km
+    y_label: delivery_time
+    slope_range:
+    - -1
+    - 8
+    intercept_range:
+    - -5
+    - 30
+    default_slope: 1.0
+    default_intercept: 0.0
+- type: text
+  title: What Did You Notice?
+  content: 'As you dragged the sliders, some positions clearly looked worse: the line too high above every
+    point, too low below every point, too steep, too shallow. Others looked reasonable - close to most
+    points, without being pulled far off by any one of them.
+
+    '
+- type: question
+  question: Describe what happened when your slope was too shallow (small), and separately, what happened
+    when your intercept was too high. How would you move the line to fix each?
+  feedback: 'A too-shallow slope makes the line fail to keep up with the data''s real upward trend - it
+    predicts too low for far deliveries and too high for close ones. A too-high intercept shifts the whole
+    line upward, making every prediction too large, regardless of distance. The fix in each case is intuitive
+    before it''s ever a formula: steepen the slope, or lower the whole line.
+
+    '
+- type: completion
+  title: YOU'VE BUILT INTUITION FOR A REGRESSION LINE
+  content: '✓ Adjusted slope and intercept and watched residual gaps respond
+
+    ✓ Recognized several ways a line can be a poor fit
+
+
+    You found a line you liked by eye. Next: use it to actually predict something.
+
+
+    Continuing this investigation: **Prediction from a Line**
+
+    '

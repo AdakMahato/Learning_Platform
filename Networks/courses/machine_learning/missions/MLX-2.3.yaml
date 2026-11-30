@@ -1,0 +1,224 @@
+id: MLX-2.3
+type: lab
+arc: Arc 2 — The Language of Data
+experience_number: '2.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 5
+title: How Spread Out Is the Data?
+short_description: Two delivery routes can have the exact same average time and still be nothing alike.
+difficulty: intermediate
+estimated_time: 35
+prerequisites: []
+objectives:
+- 'Calculate variance by hand, one arithmetic step at a time: mean, deviations, squared deviations, variance.'
+- Explain why deviations are squared before averaging.
+- Independently complete a full variance calculation on a new dataset.
+- Calculate standard deviation from a known variance.
+- Explain why the square root is taken - returning spread to the data's original units.
+- Interpret larger vs. smaller standard deviation correctly, without overstating what it guarantees.
+concepts:
+- Variance
+- Mean
+- Standard Deviation
+source_activity_ids:
+- ML-027
+- ML-028
+stages:
+- type: text
+  title: A More Complete Spread Measure
+  content: 'Range only looks at the two extreme values. **Variance** uses every single observation to
+    measure spread. Let''s build it from scratch, one step at a time.
+
+
+    Dataset: `4, 6, 8, 10`
+
+    '
+- type: text
+  title: 'Step 1: Find the Mean'
+  content: "``` mean = (4 + 6 + 8 + 10) ÷ 4\n     = 28 ÷ 4\n     = 7\n```\n"
+- type: visualization
+  title: 'Steps 2–5: Deviations, Squaring, Variance'
+  component: ml_variance_lab
+  require_completion: true
+  config:
+    instance_id: ml027_lab
+    section: guided
+- type: concept
+  title: The Formal Symbol Version
+  content: 'Now that you''ve calculated it by hand, here''s the same thing written in standard notation.
+
+    '
+  sections:
+  - title: σ² = Σ(x − μ)² / N
+    content: 'Every symbol, explained:
+
+
+      - **σ²** (sigma-squared) → variance
+
+      - **x** → one observation
+
+      - **μ** (mu) → the mean
+
+      - **N** → the number of observations
+
+      - **Σ** (sigma) → "add up all of the following terms"
+
+
+      Read aloud: "variance equals the sum of each observation''s squared deviation from the mean, divided
+      by the number of observations" - exactly the calculation you just did.
+
+      '
+  - title: What variance means
+    content: 'Variance is a measure of spread based on squared deviations. We''re not interpreting its
+      exact units yet - that''s exactly what motivates the next activity, standard deviation.
+
+      '
+- type: text
+  title: Now You Try Independently
+  content: 'Time to do the whole thing yourself, on a new tiny dataset.
+
+    '
+- type: visualization
+  title: Independent practice
+  component: ml_variance_lab
+  require_completion: true
+  config:
+    instance_id: ml027_practice
+    section: practice
+- type: text
+  title: You Can Calculate Variance by Hand
+  content: '✓ Mean → deviations → squared deviations → variance, every step by hand
+
+    ✓ Why deviations are squared (positive and negative would otherwise cancel)
+
+    ✓ A full independent calculation, completed on your own
+
+
+    Continuing this investigation: **Meet Standard Deviation**
+
+    '
+- type: text
+  title: An Awkward Unit
+  content: 'In How Spread Out Is It?, you calculated a variance of **5** for the dataset `4, 6, 8, 10`
+    (measured, say, in minutes).
+
+
+    But variance is measured in **squared minutes** - squaring the deviations squared the units too. Would
+    it be easier to express spread back in the data''s original units?
+
+    '
+- type: text
+  title: Standard Deviation
+  content: '`standard deviation = √variance`
+
+
+    ``` √5 ≈ 2.236 ```
+
+
+    Taking the square root undoes the earlier squaring - bringing spread back into the original units
+    (minutes, not squared minutes).
+
+    '
+- type: concept
+  title: Interpreting Standard Deviation
+  content: 'What a bigger or smaller number actually tells you.
+
+    '
+  sections:
+  - title: Small standard deviation
+    content: Observations tend to stay relatively close to the center.
+  - title: Large standard deviation
+    content: Observations tend to be more spread out from the center.
+  - title: What it does NOT mean
+    content: It's tempting to say 'most values are within one standard deviation of the mean' - that's
+      not a guarantee for just any dataset. Treat standard deviation as a measure of typical spread, not
+      a strict rule about where every value must fall.
+- type: visualization
+  title: Same mean, different spread - see it directly
+  component: ml_number_line
+  config:
+    instance_id: ml028_a
+    label: Dataset A — small spread
+    values:
+    - 48
+    - 49
+    - 50
+    - 51
+    - 52
+    mean_marker: 50
+    x_range:
+    - 0
+    - 100
+- type: visualization
+  title: ''
+  component: ml_number_line
+  config:
+    instance_id: ml028_b
+    label: Dataset B — large spread
+    values:
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    mean_marker: 50
+    x_range:
+    - 0
+    - 100
+- type: question
+  question: Both datasets above have the same mean (50). Which one has the larger standard deviation,
+    and how can you tell just from the picture?
+  feedback: Dataset B - its points sit much further from the mean marker than Dataset A's do. A wider
+    visual spread around the same center means a larger standard deviation.
+- type: concept
+  title: The Formal Symbol Version
+  content: 'Now in standard notation.
+
+    '
+  sections:
+  - title: σ = √σ²
+    content: '- **σ** (sigma) → standard deviation
+
+      - **σ²** (sigma-squared) → variance, calculated the same way as before
+
+
+      Standard deviation is simply the square root of variance - nothing more.
+
+      '
+- type: text
+  title: A Python Bridge
+  content: '```python import statistics statistics.pstdev([4, 6, 8, 10]) ```
+
+
+    This function performs exactly the same population-style standard-deviation calculation you just did
+    by hand - mean, deviations, squared deviations, average, square root.
+
+    '
+- type: concept
+  title: Optional Exploration
+  content: 'Not required for the core path - open this only if you''re curious.
+
+    '
+  sections:
+  - title: Why do some statistics use n−1 instead of N?
+    content: 'When you calculate variance from an entire population (every delivery that ever happened),
+      dividing by N (what you did here) is exactly right. But when you calculate variance from a **sample**
+      - a subset used to *estimate* the wider population''s spread - dividing by (n−1) instead of n turns
+      out to give a more accurate estimate on average. This is called sample variance, and n−1 is a statistical
+      correction for the fact that a sample''s own mean is slightly "too close" to its own data. We won''t
+      need the details yet - just know this exists, and why the name is different from what you calculated
+      here.
+
+      '
+- type: completion
+  title: You Can Calculate and Interpret Standard Deviation
+  content: '✓ Standard deviation = √variance, and why that fixes the squared-units problem
+
+    ✓ Larger vs. smaller spread, interpreted correctly - without overstating a guarantee
+
+    ✓ Population-style standard deviation, bridged to Python
+
+
+    Continuing this investigation: **Read the Shape of the Data**
+
+    '

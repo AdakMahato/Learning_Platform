@@ -1,0 +1,122 @@
+id: CC-14.1
+type: lab
+arc: Arc 14 — Build, Break, and Rescue the Compiler
+experience_number: '14.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "Meet ForgeCPU"
+short_description: "Before any translation: what the target machine is. Read its instruction table, see what an instruction reads and writes, operate the machine, write a tiny program, follow a branch, meet its faults and its cost, and translate one IR instruction by hand."
+difficulty: advanced
+estimated_time: 75
+objectives:
+  - "Say what ForgeIR leaves open and what a backend must preserve."
+  - "Read the ForgeCPU-1 instruction table and operate the machine, step by step."
+  - "Write a tiny program, follow a branch and a fault, measure a listing's cost and translate one instruction by hand."
+concepts:
+  - Backend
+  - Target Machine
+  - ForgeCPU-1
+  - Instruction Set
+  - Target Instruction
+  - Register
+  - Memory Location
+  - Branch If Zero
+  - Target Fault
+  - Target Cost
+  - The Realism Boundary
+  - Lowering to the Target
+stages:
+  - type: visualization
+    title: "The Missing Final Step"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: missing_final_step
+
+  - type: visualization
+    title: "What Does the Target Understand?"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: what_target_understands
+
+  - type: visualization
+    title: "Inside an Instruction"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: inside_an_instruction
+
+  - type: visualization
+    title: "Registers or Memory?"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: registers_or_memory
+
+  - type: visualization
+    title: "Meet the Machine State"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: meet_machine_state
+
+  - type: visualization
+    title: "Assemble a Tiny Program"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: assemble_tiny_program
+
+  - type: visualization
+    title: "Step the Target"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: step_the_target
+
+  - type: visualization
+    title: "What Makes a Jump Different?"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: what_makes_jump_different
+
+  - type: visualization
+    title: "Faults Have Shapes"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: faults_have_shapes
+
+  - type: visualization
+    title: "Target Cost"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: target_cost
+
+  - type: visualization
+    title: "Translate Before You Code"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: translate_before_you_code
+
+  - type: visualization
+    title: "ForgeCPU Readiness Review"
+    component: cc_arc14_m1_meet_forgecpu
+    require_completion: true
+    config:
+      mode: forgecpu_readiness_review
+
+  - type: completion
+    title: "ForgeCPU Ready"
+    content: >
+      ✓ You read the ForgeCPU-1 instruction table and operated the machine.
+
+      ✓ You wrote a tiny program and followed a branch, a fault and the cost of a listing.
+
+      ✓ You translated one IR instruction by hand and confirmed what a translation must preserve.
+
+      Next: The next mission translates the small things: constants, variables, operators and output.

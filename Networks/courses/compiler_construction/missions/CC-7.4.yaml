@@ -1,0 +1,113 @@
+id: CC-7.4
+type: lab
+arc: Arc 7 — Finding Meaning in Code
+experience_number: '7.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "Types Draw the Rules"
+short_description: "Every expression has a type, and operators only accept certain types. Derive ForgeLang's type rules from real experiments."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Compute the type of literals, variables and operator expressions."
+  - "Derive the arithmetic, relational, equality and Boolean rules from experiments."
+  - "Apply contextual typing to conditions and produce a full type derivation."
+concepts:
+  - Expression Type
+  - Operator Signature
+  - Type Compatibility
+stages:
+  - type: visualization
+    title: "Two Expressions, Same Shape"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: same_shape
+
+  - type: visualization
+    title: "Meet int"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: meet_int
+
+  - type: visualization
+    title: "Meet bool"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: meet_bool
+
+  - type: visualization
+    title: "Type the Literals"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: type_the_literals
+
+  - type: visualization
+    title: "Build the Rule Matrix"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: build_rule_matrix
+
+  - type: visualization
+    title: "Arithmetic Test"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: arithmetic_test
+
+  - type: visualization
+    title: "Relational Test"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: relational_test
+
+  - type: visualization
+    title: "Equality Test"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: equality_test
+
+  - type: visualization
+    title: "Boolean Operator Test"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: boolean_test
+
+  - type: visualization
+    title: "Condition Test"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: condition_test
+
+  - type: visualization
+    title: "Mixed-Type Challenge"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: mixed_type_challenge
+
+  - type: visualization
+    title: "Complete Type Derivation"
+    component: cc_arc7_m4_types
+    require_completion: true
+    config:
+      mode: complete_derivation
+
+  - type: completion
+    title: "Types Draw the Rules: Complete"
+    content: >
+      ✓ Typed literals, variables and operator expressions
+
+      ✓ Derived the arithmetic, relational, equality and Boolean rules
+
+      ✓ Produced a complete type derivation for an expression tree
+
+      Next: turn violations into evidence.

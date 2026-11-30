@@ -1,0 +1,170 @@
+# UCS619 QC1-M5 - Inner Products, Norms and Orthogonality
+# Source: UCS619_ARC1_DESIGN_CONTRACTED.md section 3 (QC1-M5) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.2 and 5.
+# Convention (locked): <u|v> = sum_i conj(u_i) v_i, conjugate in the FIRST argument.
+mission:
+  id: QC1-M5
+  title: Inner Products, Norms and Orthogonality
+  entry: >-
+    The inner product is the tool that turns two vectors into a single complex number measuring how much one lies along the other. It is how amplitudes will become probabilities.
+  exit: >-
+    Compute conjugate-first inner products, norms, orthogonality and normalized overlaps.
+stages:
+  - id: QC1-M5-S1
+    cls: F
+    title: From dot product to inner product
+    teaching: |
+      The real dot product multiplies matching coordinates and adds. For complex vectors the course uses the **inner product**
+
+      `<u|v> = sum_i conj(u_i) v_i`.
+
+      The conjugate belongs to the **first** argument; it is applied *before* multiplying. Pick two vectors and read the trace: conjugate the first, multiply term by term, add.
+    interaction:
+      kind: form
+      lab: inner
+      lab_args: {op: terms}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "In <u|v> = sum conj(u_i) v_i, which vector is conjugated?"
+          options: {first: "The first vector, u", second: "The second vector, v", both: "Both vectors"}
+          feedback: {first: "Correct: conjugate-first.", second: "That is the other convention; this course uses conjugate-first.", both: "Only one argument is conjugated."}
+      note: "Formative. Nothing here is scored."
+  - id: QC1-M5-S2
+    cls: G
+    title: Compute a complex overlap
+    teaching: |
+      Work term by term. For `u = (1, i)` and `v = (i, 1)`: first conjugate `u` to get `conj(u) = (1, -i)`; then multiply matching components, `1 x i` and `(-i) x 1`; then add. Enter the conjugated vector and the inner product.
+    interaction:
+      kind: form
+      lab: inner
+      lab_args: {op: terms}
+      blocks:
+        - name: cu
+          type: grid
+          label: "conj(u) for u = (1, i), as a column"
+          rows: 2
+          cols: 1
+          complex: true
+        - name: ip
+          type: complex
+          complexes: {z: "<u|v> for u = (1, i), v = (i, 1)"}
+    gate:
+      kind: composite
+      parts:
+        cu: {kind: numeric, key: {r0c0_re: 1, r0c0_im: 0, r1c0_re: 0, r1c0_im: -1}, tol: 1.0e-9}
+        ip: {kind: numeric, key: {z_re: 0, z_im: 0}, tol: 1.0e-9}
+      hints:
+        - "Multiply both terms before adding."
+        - "The terms are 1 x i = i and (-i) x 1 = -i, and i + (-i) = 0."
+      item_feedback: {"ip:z_im": "Check the sign of the second term: it comes from the CONJUGATED first vector."}
+      misconception: "Dropping the conjugate gives 2i."
+      reveal: "conj(u) = (1, -i). <u|v> = 1 x i + (-i) x 1 = i - i = 0."
+  - id: QC1-M5-S3
+    cls: G
+    title: Norm from the inner product
+    teaching: |
+      The norm is `||u|| = sqrt(<u|u>)`. Because `conj(u_i) u_i = |u_i|^2`, the inner product of a vector with itself is real and nonnegative. For `u = (1, 2i)`: `<u|u> = 1 x 1 + (-2i)(2i) = 1 + 4 = 5`. Using `u_i u_i` *without* the conjugate would give `1 + (2i)^2 = -3`: not a length at all.
+    interaction:
+      kind: form
+      lab: inner
+      lab_args: {op: norm, u: "(1, 2i)"}
+      blocks:
+        - name: n
+          type: numeric
+          fields: {sq: "<u|u> for u = (1, i)", n: "||u||"}
+    gate:
+      kind: numeric
+      key: {sq: 2, n: 1.4142135623730951}
+      tol: 1.0e-9
+      hints:
+        - "The bra of (1, i) is (1, -i)."
+        - "(-i) x i = +1."
+      misconception: "Using u times u without the conjugate."
+      reveal: "<u|u> = 1 x 1 + (-i)(i) = 1 + 1 = 2, so ||u|| = sqrt(2) = 1.414214..."
+  - id: QC1-M5-S4
+    cls: G
+    title: Orthogonality
+    teaching: |
+      Two vectors are **orthogonal** when `<u|v> = 0`. For complex vectors this is an algebraic condition; do not judge it by whether the arrows "look" perpendicular. Compute `<u|v>` for `u = (1, i)` and `v = (1, -i)` and decide.
+    interaction:
+      kind: form
+      lab: inner
+      lab_args: {op: orth, u: "(1, i)", v: "(1, i)"}
+      blocks:
+        - name: ip
+          type: complex
+          complexes: {z: "<u|v> for u = (1, i), v = (1, -i)"}
+        - name: orth
+          type: choice
+          prompt: "Are u and v orthogonal?"
+          options: {orth: "Orthogonal", notorth: "Not orthogonal"}
+    gate:
+      kind: composite
+      parts:
+        ip: {kind: numeric, key: {z_re: 0, z_im: 0}, tol: 1.0e-9}
+        orth: {kind: choice, key: orth}
+      hints:
+        - "Conjugate u first: conj(u) = (1, -i)."
+        - "1 x 1 + (-i)(-i) = 1 + i^2 = 0."
+      wrong_feedback: {notorth: "The inner product is 0, so they are orthogonal even though the vectors are different."}
+      reveal: "<u|v> = 1 x 1 + (-i)(-i) = 1 + i^2 = 1 - 1 = 0, so u and v are orthogonal."
+  - id: QC1-M5-S5
+    cls: F
+    title: Overlap as alignment, and projection
+    teaching: |
+      For a **normalized** reference `r` (norm 1), the size `|<r|u>|` measures how much of `u` lies along `r`, and `<r|u> r` is the **projection** of `u` onto `r`. The projection coefficient only makes sense for a nonzero reference. Pick a reference direction and a vector.
+    interaction:
+      kind: form
+      lab: inner
+      lab_args: {op: proj}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "If u is orthogonal to the reference r, the overlap <r|u> is:"
+          options: {zero: "0", one: "1", neg: "negative"}
+          feedback: {zero: "Correct: no component along r.", one: "1 would mean u equals r when both are normalized.", neg: "A complex overlap has no sign; zero means orthogonal."}
+      note: "Formative. Nothing here is scored."
+  - id: QC1-M5-S6
+    cls: G
+    title: Error clinic - conjugation and order
+    teaching: |
+      A learner claims that for `u = (1, i)` and `v = (i, -1)` the inner product is `0` and that reversing the order gives the same number. Repair this: conjugate the **first** argument each time. Compute both overlaps and both squared norms, and decide whether the vectors are orthogonal.
+    interaction:
+      kind: form
+      lab: inner
+      lab_args: {op: terms}
+      blocks:
+        - name: uv
+          type: complex
+          complexes: {z: "<u|v>"}
+        - name: vu
+          type: complex
+          complexes: {z: "<v|u>"}
+        - name: nsq
+          type: numeric
+          fields: {nu: "||u||^2", nv: "||v||^2"}
+        - name: orth
+          type: choice
+          prompt: "Are u and v orthogonal?"
+          options: {orth: "Orthogonal", notorth: "Not orthogonal"}
+    gate:
+      kind: composite
+      parts:
+        uv: {kind: numeric, key: {z_re: 0, z_im: 2}, tol: 1.0e-9}
+        vu: {kind: numeric, key: {z_re: 0, z_im: -2}, tol: 1.0e-9}
+        nsq: {kind: numeric, key: {nu: 2, nv: 2}, tol: 1.0e-9}
+        orth: {kind: choice, key: notorth}
+      hints:
+        - "Conjugate the first argument each time."
+        - "Reversing the order gives the complex conjugate: <v|u> = conj(<u|v>)."
+      wrong_feedback: {orth: "The overlap is 2i, which is not zero."}
+      item_feedback: {"vu:z_im": "Reversing the arguments conjugates the result: if <u|v> = 2i then <v|u> = -2i."}
+      misconception: "Reverse order gives the same result."
+      reveal: "conj(u) = (1, -i): <u|v> = 1 x i + (-i)(-1) = i + i = 2i. conj(v) = (-i, -1): <v|u> = (-i)(1) + (-1)(i) = -2i = conj(2i). ||u||^2 = 2 and ||v||^2 = |i|^2 + |-1|^2 = 2. The overlap is nonzero, so they are not orthogonal."
+worked_example:
+  title: u = (1, i), v = (i, 1)
+  text: "conj(u) = (1, -i); <u|v> = 1 i + (-i)(1) = 0."
+misconceptions:
+  - Dropping the conjugate.
+  - Conjugating the wrong argument.
+  - The inner product is symmetric for complex vectors.

@@ -1,0 +1,98 @@
+id: CC14-M4
+type: lab
+arc: Arc 14 — Make Language Do Work · Practical language workflows, knowledge extraction, extractive summarization, sentiment analysis, controlled generation, and interactive fiction
+experience_number: '14.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Rank the Sentences
+short_description: A digest must pick sentences. Compute TF-IDF vectors by hand on a three-sentence corpus, then scale up to the full report by calling scikit-learn's `TfidfVectorizer` and checking it against your hand arithmetic. Remove redundancy with MMR and compare with a graph-based TextRank computed by `networkx.pagerank`.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Hand TF-IDF values, cosine similarity, centroid scores, the R14 ranking, the MMR selection trace, a length-budget decision, TextRank scores and a validated summariser configuration.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC14-M4-S1
+  title: TF-IDF by Hand
+  component: cc14_summary_lab
+  require_completion: true
+  config:
+    stage: CC14-M4-S1
+    view: hand_tfidf
+    intro: Compute idf and a normalised vector on MC3.
+- type: visualization
+  design_id: CC14-M4-S2
+  title: Cosine Similarity
+  component: cc14_summary_lab
+  require_completion: true
+  config:
+    stage: CC14-M4-S2
+    view: cosine
+    intro: Measure how similar two sentence vectors are.
+- type: visualization
+  design_id: CC14-M4-S3
+  title: Relevance to the Centroid
+  component: cc14_summary_lab
+  require_completion: true
+  config:
+    stage: CC14-M4-S3
+    view: centroid_mc3
+    intro: Score sentences by cosine to the mean vector.
+- type: visualization
+  design_id: CC14-M4-S4
+  title: Rank the Real Report
+  component: cc14_summary_lab
+  require_completion: true
+  config:
+    stage: CC14-M4-S4
+    view: rank_r14
+    intro: Compute the R14 ranking and compare hand and library values.
+- type: visualization
+  design_id: CC14-M4-S5
+  title: Remove Redundancy with MMR
+  component: cc14_summary_lab
+  require_completion: true
+  config:
+    stage: CC14-M4-S5
+    view: mmr_trace
+    intro: Trace the MMR selection.
+- type: visualization
+  design_id: CC14-M4-S6
+  title: A Length Budget
+  component: cc14_summary_lab
+  require_completion: true
+  config:
+    stage: CC14-M4-S6
+    view: budget
+    intro: Stop at a word budget.
+- type: visualization
+  design_id: CC14-M4-S7
+  title: 'A Graph View: TextRank'
+  component: cc14_summary_lab
+  require_completion: true
+  config:
+    stage: CC14-M4-S7
+    view: textrank
+    intro: Compare PageRank scores with the centroid ranking.
+- type: visualization
+  design_id: CC14-M4-S8
+  title: Fix the Summariser Configuration
+  component: cc14_summary_lab
+  require_completion: true
+  config:
+    stage: CC14-M4-S8
+    view: summary_config
+    intro: Commit validated summary settings.
+- type: completion
+  title: Sentences Ranked
+  content: '✓ Calculated: on MC3 cosine(1,2) = 0.605349 and centroid scores 0.782334, 0.782334, 0.487330; on R14 the centroid ranking starts 1 > 6 > 3, MMR (λ = 0.7) selects {1, 6, 8}, a 40-word budget allows k = 3, and TextRank''s top-3 equals the centroid top-3.
+
+
+    ✓ Interpretation: TF-IDF measures typicality; MMR trades relevance against redundancy.
+
+
+    ✓ Limitation: extractive ranking is not understanding.
+
+
+    *Next: construct and evaluate summaries.*'

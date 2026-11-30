@@ -1,0 +1,116 @@
+id: TOC-13.1
+type: lab
+arc: Arc 13 — When a Stack Isn't Enough
+experience_number: '13.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: What Can One Stack Actually Hold?
+short_description: Before breaking a stack, understand exactly what it can do - retrieve in LIFO order, hold one outstanding obligation family cleanly, and track two independent kinds of information only under real pressure.
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - TOC-12.8
+objectives:
+  - Retrieve and explain a working single-obligation PDA's stack behavior.
+  - Distinguish "one outstanding obligation family" from "two simultaneous, independently-retrievable obligations."
+  - Identify the LIFO order attack that breaks a naive multi-obligation strategy.
+  - Reach a formal conclusion about what a single stack can and cannot coordinate.
+concepts:
+  - Simultaneous Obligations
+  - One-Stack Limitation
+stages:
+  - type: visualization
+    title: "Retrieve the Working Machine"
+    component: stack_capability_lab
+    require_completion: true
+    config:
+      mode: retrieve_machine
+      instance_id: toc131_retrieve
+
+  - type: visualization
+    title: "The Obligation Lifecycle"
+    component: stack_capability_lab
+    require_completion: true
+    config:
+      mode: obligation_lifecycle
+      instance_id: toc131_lifecycle
+
+  - type: visualization
+    title: "One Outstanding Family"
+    component: stack_capability_lab
+    require_completion: true
+    config:
+      mode: one_outstanding_family
+      instance_id: toc131_onefamily
+
+  - type: visualization
+    title: "Two Kinds of Information"
+    component: stack_capability_lab
+    require_completion: true
+    config:
+      mode: two_kinds_of_information
+      instance_id: toc131_twokinds
+
+  - type: visualization
+    title: "Watch the Full Obligation Timeline"
+    component: stack_capability_lab
+    require_completion: true
+    config:
+      mode: obligation_timeline
+      instance_id: toc131_timeline
+
+  - type: visualization
+    title: "The Stack-Order Attack"
+    component: stack_capability_lab
+    require_completion: true
+    config:
+      mode: stack_order_attack
+      instance_id: toc131_orderattack
+
+  - type: visualization
+    title: "Attempt a Grammar for the Harder Case"
+    component: stack_capability_lab
+    require_completion: true
+    config:
+      mode: grammar_attempt
+      instance_id: toc131_grammarattempt
+
+  - type: visualization
+    title: "Multiple Coordination Pressure"
+    component: stack_capability_lab
+    require_completion: true
+    config:
+      mode: multiple_coordination_pressure
+      instance_id: toc131_pressure
+
+  - type: visualization
+    title: "Candidate Strategies"
+    component: stack_capability_lab
+    require_completion: true
+    config:
+      mode: candidate_strategies
+      instance_id: toc131_candidates
+
+  - type: visualization
+    title: "Formal Conclusion"
+    component: stack_capability_lab
+    require_completion: true
+    config:
+      mode: formal_conclusion
+      instance_id: toc131_conclusion
+
+  - type: completion
+    title: "What Can One Stack Actually Hold? — Complete"
+    content: >
+      ✓ Retrieved and explained a working single-obligation-family PDA
+
+
+      ✓ Distinguished one outstanding obligation family from two simultaneous ones
+
+
+      ✓ Identified the LIFO stack-order attack
+
+
+      ✓ Reached a formal conclusion about single-stack coordination limits
+
+      Next: put a specific language under real memory pressure and watch strategies actually fail.

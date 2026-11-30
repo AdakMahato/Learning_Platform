@@ -1,0 +1,123 @@
+id: MLX-13.7
+
+type: capstone
+
+arc: "Arc 13 — The ML Incident Room"
+
+experience_number: "13.7"
+
+experience_index_in_arc: 7
+
+experience_count_in_arc: 8
+
+title: "The Evidence Board"
+
+short_description: "Can you construct a defensible chain of reasoning from evidence?"
+
+difficulty: advanced
+
+estimated_time: 40
+
+prerequisites: []
+
+objectives:
+  - "Organize the investigation's own real findings into typed evidence cards."
+  - "Construct and justify a logical chain from observation to decision."
+  - "Explain a real conflicting-evidence pair rather than treating it as a contradiction to ignore."
+  - "Rebut an opposing analyst's claim using specific evidence, not assertion."
+
+concepts:
+  - "Evidence typing (observation/hypothesis/experiment/result/decision/uncertainty)"
+  - "Logical chains of reasoning"
+  - "Conflicting evidence"
+  - "Red-teaming a conclusion"
+
+stages:
+  - type: visualization
+    title: "Case Header"
+    component: ml_incident_dashboard
+    config:
+      instance_id: arc13_header
+      mode: header
+      incident_title: "PulseMart — Conflicting Quarterly Analytics Reports"
+
+  - type: text
+    title: "Assemble the Board"
+    content: >
+      Everything below is pulled from YOUR real investigation so far — not a script. If a card looks thin, that's
+      a genuine reflection of what has (or hasn't) been established yet.
+
+  - type: visualization
+    title: "Evidence Cards"
+    component: ml_evidence_board_lab
+    require_completion: true
+    config:
+      instance_id: arc13_cards
+      mode: cards
+
+  - type: concept
+    title: "Build the Chain"
+    content: "Arrange real cards into observation → hypothesis → experiment → evidence → decision, and justify why that order makes a valid argument."
+  - type: visualization
+    title: "Logical Chain"
+    component: ml_evidence_board_lab
+    require_completion: true
+    config:
+      instance_id: arc13_chain
+      mode: chain
+
+  - type: concept
+    title: "Conflicting Evidence"
+    content: "Not every result agrees with every other result. Explain what a real conflict actually tells you."
+  - type: visualization
+    title: "Explain the Conflict"
+    component: ml_evidence_board_lab
+    require_completion: true
+    config:
+      instance_id: arc13_conflict
+      mode: conflict
+
+  - type: concept
+    title: "Red Team"
+    content: "An opposing analyst is pushing back on your conclusions. Defend your reasoning with specifics."
+  - type: visualization
+    title: "Rebut the Claim"
+    component: ml_evidence_board_lab
+    require_completion: true
+    config:
+      instance_id: arc13_redteam
+      mode: redteam
+      redteam_claim: "Random Forest had a perfectly reasonable validation score, so why not deploy it instead of worrying about which model is 'best'?"
+
+  - type: concept
+    title: "Final Evidence Chain Summary"
+    content: "Before the hearing, state the shape of your case plainly."
+  - type: visualization
+    title: "Case Strength Summary"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_case_strength
+      mode: board
+      fields:
+        - {key: strongest_evidence, label: "Strongest evidence", type: text}
+        - {key: weakest_evidence, label: "Weakest evidence", type: text}
+        - {key: biggest_uncertainty, label: "Biggest uncertainty", type: text}
+        - {key: rejected_assumption, label: "Most important rejected assumption", type: text}
+        - {key: biggest_risk, label: "Biggest risk to your conclusion", type: text}
+
+  - type: completion
+    title: "EVIDENCE BOARD COMPLETE"
+    content: >
+      ✓ Organized real investigation findings into typed evidence cards
+
+      ✓ Constructed and justified a logical observation→decision chain
+
+      ✓ Explained a real conflicting-evidence pair rather than dismissing it
+
+      ✓ Rebutted an opposing claim with specific evidence
+
+      ✓ Summarized the strength and risk of your own case, honestly
+
+
+      Continuing this investigation: **The Final Hearing**

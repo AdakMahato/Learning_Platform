@@ -1,0 +1,123 @@
+id: CAX-9.5
+type: investigation
+arc: Arc 9 — Why Is This Machine Faster?
+experience_number: '9.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: How Much Parallelism Is Hiding Here?
+short_description: A pipeline can overlap instructions - but only if the program actually gives it independent work to overlap. Discover ILP from real dependency data, not as an abstract definition.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-9.4
+objectives:
+  - Predict which of two instruction sequences gives a multi-issue machine more independent work, then verify from a real computed schedule.
+  - Classify instructions as dependent or independent using the actual RAW-dependency rule, not intuition.
+  - Explain why an issue slot can sit unused despite spare hardware capacity and available independent work elsewhere in the program.
+  - Distinguish available ILP from achieved issue rate.
+concepts:
+  - Instruction-Level Parallelism
+  - Instruction Dependency
+  - Independent Instructions
+  - Multiple Issue
+stages:
+  - type: text
+    title: "Idle Hardware, Waiting for Work"
+    content: >
+      A pipelined machine can, in principle, work on more than one instruction's progress at once. Whether it
+      actually gets to is a different question - one about the PROGRAM, not just the hardware.
+
+  - type: visualization
+    title: "Which Sequence Gives the Machine More Independent Work?"
+    component: ilp_lab
+    require_completion: true
+    config:
+      instance_id: cax9_5_seqpredict
+      mode: sequence_predict
+
+  - type: concept
+    title: "Instruction-Level Parallelism, Defined After the Evidence"
+    content: >
+      **Instruction-level parallelism (ILP)** is the amount of independent instruction work available that could
+      potentially overlap in execution. It is a property of the PROGRAM's real data dependencies - not something the
+      hardware can manufacture on its own.
+    sections:
+      - title: Available ILP ≠ achieved performance
+        content: >
+          Sequence A had essentially zero available ILP - no issue width, however wide, could have overlapped it. The
+          hardware's capacity and the program's actual independent work are two separate constraints.
+
+  - type: visualization
+    title: "The Real Dependency Graph"
+    component: ilp_lab
+    require_completion: true
+    config:
+      instance_id: cax9_5_graph
+      mode: dependency_graph
+
+  - type: text
+    title: "A 2-Issue Machine, a Dependency-Limited Program"
+    content: >
+      Now watch the hardware side directly: a machine that COULD issue two instructions per cycle, given a sequence
+      where that capacity can't always be used.
+
+  - type: visualization
+    title: "Why Is One Issue Slot Empty?"
+    component: ilp_lab
+    require_completion: true
+    config:
+      instance_id: cax9_5_multi
+      mode: multiple_issue_predict
+      issue_width: 2
+
+  - type: choice
+    question: "The empty issue slot you just found - was it a hardware limitation?"
+    options:
+      - "Yes - the machine physically couldn't issue a second instruction that cycle"
+      - "No - the machine COULD issue another instruction that cycle; the slot was empty because the next instruction in program order wasn't ready yet, and this simplified in-order machine can't skip ahead to a later, ready one"
+      - "The slot wasn't actually empty - every cycle always uses full capacity"
+    correct: 1
+    explanation: >
+      The hardware had spare capacity the entire time. The real constraint was the PROGRAM's own dependency chain,
+      combined with this in-order machine's inability to reorder around a stalled instruction.
+
+  - type: text
+    title: "Three Real Limits on Achieved ILP"
+    content: >
+      Available independent work, real dependencies between instructions, and actual hardware resources (issue
+      width) jointly decide what a machine actually achieves - never any one of the three alone.
+
+  - type: visualization
+    title: "ILP Explorer: Issue Width vs. Achieved Rate"
+    component: ilp_lab
+    require_completion: true
+    config:
+      instance_id: cax9_5_experiment
+      mode: issue_width_experiment
+      issue_width: 2
+
+  - type: concept
+    title: "How Modern Processors Actually Exploit ILP"
+    content: >
+      This experience deliberately used a simplified, strictly IN-ORDER multiple-issue model. Real modern processors
+      exploit far more ILP using dynamic scheduling and out-of-order execution - letting a later, ready instruction
+      execute before an earlier, still-waiting one. That mechanism (register renaming, reservation stations, reorder
+      buffers) is genuinely more than this course covers - the core lesson (independent work + real dependencies +
+      hardware capacity) transfers directly to it.
+
+  - type: completion
+    title: "Independent Work Is the Program's Property, Not the Hardware's Gift"
+    content: >
+      ✓ Predicted and verified which sequence gives more independent work, from a real computed schedule
+
+
+      ✓ Classified instructions as dependent/independent using the real RAW-dependency rule
+
+
+      ✓ Explained why an issue slot can sit unused despite spare capacity
+
+
+      ✓ Distinguished available ILP from achieved issue rate
+
+
+      Continuing this investigation: **When the Memory System Becomes the Bottleneck**.

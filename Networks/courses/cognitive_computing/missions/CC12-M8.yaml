@@ -1,0 +1,95 @@
+id: CC12-M8
+type: capstone
+arc: Arc 12 — Learn a Concept, Explain a Decision · Concept learning, version spaces, counterexamples, explanation-based learning, and operational rules
+experience_number: '12.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Publish an Explainable Field Rule
+short_description: A new site has a gas-leak evacuation procedure in a vocabulary you have never used. Repeat the whole discipline, examples, version space, failure, explanation, rule and test, and file a rule that an auditor can follow.
+difficulty: advanced
+estimated_time: 28
+objectives:
+- A validated Gas-domain problem, version-space collapse diagnosis, the Find-S pitfall, three proofs and rules, the missing rule, the comparison table and the committed rule report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC12-M8-S1
+  title: Open the Gas-Leak File
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M8-S1
+    view: gas_open
+    intro: Validate the new domain and size its spaces.
+- type: visualization
+  design_id: CC12-M8-S2
+  title: Induce, and Meet the Limit
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M8-S2
+    view: gas_vs
+    intro: Run candidate elimination on G1–G5.
+- type: visualization
+  design_id: CC12-M8-S3
+  title: The Find-S Shortcut
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M8-S3
+    view: gas_findS
+    intro: See what ignoring negatives costs.
+- type: visualization
+  design_id: CC12-M8-S4
+  title: Read the Theory and Prove Three Cases
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M8-S4
+    view: gas_proofs
+    intro: Prove G1, G2 and G5.
+- type: visualization
+  design_id: CC12-M8-S5
+  title: Compile and Audit the Rules
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M8-S5
+    view: gas_rules
+    intro: Compile the three rules and check soundness and coverage.
+- type: visualization
+  design_id: CC12-M8-S6
+  title: Complete the Rule Base
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M8-S6
+    view: gas_rule4
+    intro: Derive the fourth rule from the uncovered positive.
+- type: visualization
+  design_id: CC12-M8-S7
+  title: Compare and Audit
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M8-S7
+    view: gas_compare
+    intro: Tabulate the four predictors with recomputed ratios.
+- type: visualization
+  design_id: CC12-M8-S8
+  title: Commit the Field Rule Report
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M8-S8
+    view: commit
+    intro: Assemble and commit; refuse when evidence is missing.
+- type: completion
+  title: Field Rule Published
+  content: '✓ Calculated: the Gas version space shrinks 244 → 32 → 8 → 4 → 2 → 0 (collapse at G5); Find-S covers 16 instances with 7 false positives; three proof rules reach TP 8, FP 0, FN 1; a fourth rule completes it (TP 9, FP 0, FN 0).
+
+
+    ✓ Interpretation: induction exposes the pattern''s limits; explanation supplies justified rules.
+
+
+    ✓ Limitation: closed-world labels, toy theory. Arc 12 complete.'

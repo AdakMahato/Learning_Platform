@@ -1,0 +1,138 @@
+id: ML-007
+
+type: workshop
+
+section: "Arc 0 — Welcome to the ML World"
+
+title: "The ML Briefing"
+
+short_description: "Three briefings land on your desk. You're the analyst now - what does each one actually need?"
+
+difficulty: intermediate
+
+estimated_time: 12
+
+prerequisites: []
+
+objectives:
+  - "Apply everything from Arc 0 - task, features, target, learning paradigm, performance - to unfamiliar scenarios."
+  - "Correctly classify real scenarios as supervised, unsupervised, or reinforcement learning problems."
+
+concepts:
+  - "Machine Learning"
+  - "Supervised Learning"
+  - "Unsupervised Learning"
+  - "Reinforcement Learning"
+  - "Well-Posed Learning Problem"
+
+stages:
+  - type: text
+    title: "Three Briefings"
+    content: >
+      You're acting as a junior ML analyst today. Three requests just landed on your desk - work
+      through each one the way you've been practicing all through Arc 0.
+
+  - type: text
+    title: "Briefing A: Smart Homes"
+    content: >
+      A smart-home company wants to **predict whether a household's electricity use will be high
+      tomorrow**, using each home's past usage, weather forecasts, and number of occupants - each
+      past day already has a recorded actual usage level.
+
+  - type: choice
+    question: "Briefing A — which learning paradigm fits?"
+    options: ["Supervised Learning", "Unsupervised Learning", "Reinforcement Learning"]
+    correct: 0
+    explanation: >
+      Every past day already has a known usage level attached - that's a target label, so this is
+      supervised. Features: past usage, weather forecast, occupants. Target: tomorrow's usage
+      level.
+
+  - type: text
+    title: "Briefing B: Student Communities"
+    content: >
+      A university wants to **group students based on study behavior** - login times, resource
+      usage, forum activity - to design better support programs. Nobody has predefined what the
+      groups should be.
+
+  - type: choice
+    question: "Briefing B — which learning paradigm fits?"
+    options: ["Supervised Learning", "Unsupervised Learning", "Reinforcement Learning"]
+    correct: 1
+    explanation: >
+      No predefined target exists - the university wants the system to discover natural
+      groupings on its own. That's unsupervised learning.
+
+  - type: text
+    title: "Briefing C: Delivery Robot"
+    content: >
+      DashDrop wants to **teach a delivery robot to choose good routes**, using rewards for
+      efficient deliveries and penalties for delays or collisions - the exact loop you drove
+      yourself in an earlier activity.
+
+  - type: choice
+    question: "Briefing C — which learning paradigm fits?"
+    options: ["Supervised Learning", "Unsupervised Learning", "Reinforcement Learning"]
+    correct: 2
+    explanation: >
+      Rewards and penalties after actions, not labeled correct routes in advance - state, action,
+      reward, all present. Reinforcement learning.
+
+  - type: text
+    title: "Final Briefing: An Unfamiliar Case"
+    content: >
+      One more - genuinely unfamiliar this time, with no hints about which paradigm fits.
+
+
+      A farming company has: **historical weather data, soil data, and past crop yield data.**
+      They want to use machine learning to help plan next season.
+
+
+      There's no single right wording here - answer in your own words. What matters is that your
+      reasoning covers the task, the data, the output, the learning paradigm, and how you'd know
+      it's working.
+
+  - type: question
+    question: "What is the task, and what could the inputs/features be?"
+    feedback: "A reasonable task: predict next season's crop yield. Features could include past weather, soil measurements, and past yields."
+
+  - type: question
+    question: "What is the target - or is there one?"
+    feedback: "If predicting yield, the target is the crop yield amount itself. If instead grouping similar fields by soil/weather pattern, there may be no target at all."
+
+  - type: question
+    question: "Which learning paradigm fits, and how would you know the system is working?"
+    feedback: "Predicting a specific yield number from historical examples is supervised learning; its performance measure would be how close its predictions come to actual yields on new seasons it wasn't trained on."
+
+  - type: completion
+    title: "YOU'VE LEARNED"
+    content: >
+      ✓ What Machine Learning is trying to do
+
+      ✓ Why examples matter
+
+      ✓ What a model is
+
+      ✓ Training vs prediction
+
+      ✓ Features and targets
+
+      ✓ Supervised learning
+
+      ✓ Unsupervised learning
+
+      ✓ Reinforcement learning
+
+      ✓ How to define a learning problem
+
+
+      But there's a problem.
+
+
+      A model is only as good as the information we give it.
+
+
+      So what does "learning from data" actually mean?
+
+
+      Next: **Arc 1 — A Machine That Learns**

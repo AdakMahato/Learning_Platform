@@ -1,0 +1,176 @@
+# UCS619 QC2-M1 - Vector Spaces: What Makes a Set Usable?
+# Source: UCS619_ARC2_DESIGN_REVISED_CONTRACTED.md section 3 (QC2-M1) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.3 and 6.
+mission:
+  id: QC2-M1
+  title: "Vector Spaces: What Makes a Set Usable?"
+  entry: >-
+    Arc 1 used vectors as lists of numbers. The observatory asks what structure a collection must have for those calculations to be legitimate, and why quantum states live in such a structure.
+  exit: >-
+    Decide which collections are vector spaces over a declared field and explain why.
+stages:
+  - id: QC2-M1-S1
+    cls: F
+    title: Which collections are usable?
+    teaching: |
+      Arrows in a plane, pairs of real numbers, pairs of complex numbers, an arbitrary set of strings: which of these can we add and scale in the ways that quantum calculations need? A collection is usable as a **vector space** when addition and scalar multiplication are defined on it and obey the standard laws. Select a candidate and see which operations survive.
+    interaction:
+      kind: form
+      lab: qc2_vspace
+      lab_args: {op: candidates}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "Can you add two strings, or multiply a string by the number 2.5, in a way that obeys the vector-space laws?"
+          options: {a: "Yes, a set of strings is a vector space.", b: "No: no such operations (with the laws) are defined on arbitrary strings."}
+          feedback: {a: "Concatenation is not commutative, and there is no scalar multiplication or additive inverse.", b: "Correct: the structure is missing."}
+      note: "Formative. Nothing here is scored."
+  - id: QC2-M1-S2
+    cls: G
+    title: Elements and operations
+    teaching: |
+      A **vector space** `V` over a **field** `F` (here `R` or `C`) has two operations. **Vector addition** takes two vectors and returns a vector: `V x V -> V`. **Scalar multiplication** takes a scalar from `F` and a vector and returns a vector: `F x V -> V`. "Vector" is a role in the structure: not always a physical arrow.
+    interaction:
+      kind: form
+      blocks:
+        - name: ingredients
+          type: classify
+          prompt: "Match each item to what it is."
+          items: {vec: "A vector", scalar: "A scalar", add: "Vector addition", smul: "Scalar multiplication"}
+          categories: {inV: "An element of the set V", inF: "An element of the declared field F", addmap: "A map V x V -> V", smulmap: "A map F x V -> V"}
+    gate:
+      kind: classify
+      key: {vec: inV, scalar: inF, add: addmap, smul: smulmap}
+      hints:
+        - "Identify which input scales and which input is scaled."
+        - "Vector + vector stays in V; field scalar x vector stays in V."
+      misconception: "A scalar is a vector."
+      reveal: "A vector is an element of V and a scalar is an element of the declared field F. Addition maps V x V to V; scalar multiplication maps F x V to V."
+  - id: QC2-M1-S3
+    cls: G
+    title: Closure
+    teaching: |
+      **Closure** means the results of the operations stay inside the set. Test *both* addition and *every* scalar. Take `S = {x in R : x > 0}` (positive reals) with `x = 3` and the scalar `c = 0`: `c x = 0`, which is not positive, so `S` is not closed under scalar multiplication. Closure under addition alone is not enough.
+    interaction:
+      kind: form
+      lab: qc2_vspace
+      lab_args: {op: closure, x: 3, s: 0.5}
+      blocks:
+        - name: cx
+          type: numeric
+          fields: {r: "c x for x = 2, c = -1"}
+        - name: verdict
+          type: choice
+          prompt: "Is S = {x in R : x > 0} a vector space over R?"
+          options: {fails: "No: -2 is not in S, so it is not closed under scalar multiplication.", yesadd: "Yes: it is closed under addition."}
+    gate:
+      kind: composite
+      parts:
+        cx: {kind: numeric, key: {r: -2}, tol: 1.0e-9}
+        verdict: {kind: choice, key: fails}
+      hints:
+        - "Test every scalar in the field, including negative ones."
+        - "A negative scalar produces a value outside the set."
+      wrong_feedback: {yesadd: "Addition closure is only half of the requirement. The scalar -1 takes you out of S (and 0 is not in S either)."}
+      misconception: "Addition closure is enough."
+      reveal: "c x = (-1)(2) = -2, which is not in S. Closure under scalar multiplication fails, so S is not a vector space over R."
+  - id: QC2-M1-S4
+    cls: G
+    title: The axioms, with counterexamples
+    teaching: |
+      The standard laws, at the level we need for computing: addition is associative and commutative; there is a zero vector and every vector has an additive inverse; scalar multiplication is associative (`a(bv) = (ab)v`); `1v = v`; and both distributive laws hold. Open each card in the lab to see a numeric demonstration, then match each law to its statement. Take care to separate the two distributive laws: one distributes a scalar over a *vector* sum, the other distributes a *scalar* sum over a vector.
+    interaction:
+      kind: form
+      lab: qc2_vspace
+      lab_args: {op: axioms}
+      blocks:
+        - name: laws
+          type: classify
+          prompt: "Match each law to its statement."
+          items:
+            assoc: "Addition is associative"
+            comm: "Addition is commutative"
+            zero: "There is a zero vector"
+            inv: "Every vector has an additive inverse"
+            sassoc: "Scalar multiplication is associative"
+            ident: "The scalar 1 acts as the identity"
+            d1: "Scalar distributes over a vector sum"
+            d2: "A scalar sum distributes over a vector"
+          categories:
+            e1: "(u+v)+w = u+(v+w)"
+            e2: "u+v = v+u"
+            e3: "v+0 = v"
+            e4: "v+(-v) = 0"
+            e5: "a(bv) = (ab)v"
+            e6: "1v = v"
+            e7: "a(u+v) = au + av"
+            e8: "(a+b)v = av + bv"
+    gate:
+      kind: classify
+      key: {assoc: e1, comm: e2, zero: e3, inv: e4, sassoc: e5, ident: e6, d1: e7, d2: e8}
+      hints:
+        - "For the two distributive laws, inspect whether the sum is over vectors or over scalars."
+        - "a(u+v) = au + av distributes a over a vector sum; (a+b)v = av + bv distributes v over a scalar sum."
+      misconception: "Mislabeling the two distributive laws."
+      reveal: "Associativity (u+v)+w = u+(v+w); commutativity u+v = v+u; zero v+0 = v; inverse v+(-v) = 0; scalar associativity a(bv) = (ab)v; identity 1v = v; a(u+v) = au+av (scalar over a vector sum); (a+b)v = av+bv (scalar sum over a vector)."
+  - id: QC2-M1-S5
+    cls: G
+    title: Vector spaces and quantum states
+    teaching: |
+      State vectors live in a vector space over the complex numbers. But being a *vector* and being a *valid quantum state* are different checks: the state conditions (normalization, and treating a global phase as the same state) are extra structure on top of the vector-space axioms, not part of them. The zero vector is in the space but is not a state.
+
+      Classify `(1, i)` and `(1, i)/sqrt(2)` in `C^2`.
+    interaction:
+      kind: form
+      lab: qc2_vspace
+      lab_args: {op: layers}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "What is each vector?"
+          items: {raw: "(1, i)", norm: "(1, i)/sqrt(2)"}
+          categories: {vec_only: "A vector in C^2, but not a normalized state", vec_state: "A vector in C^2 and a normalized pure-state candidate"}
+    gate:
+      kind: classify
+      key: {raw: vec_only, norm: vec_state}
+      hints:
+        - "Vector membership and state admissibility are different checks."
+        - "Normalization is an additional condition: |1|^2 + |i|^2 = 2, not 1."
+      misconception: "An unnormalized vector is not an element of the vector space."
+      reveal: "Both are vectors in C^2. Only (1, i)/sqrt(2) has norm 1, so only it is a normalized pure-state representative under this arc's convention."
+  - id: QC2-M1-S6
+    cls: G
+    title: Synthesis - which collections are vector spaces?
+    teaching: |
+      Decide, for four candidate collections **with their declared fields**: (A) `R^2` over `R`, (B) the positive reals over `R`, (C) real-coordinate pairs over `C`, (D) `C^2` over `C`. The field matters: scalar closure depends on `F`. To test (C), multiply `(1, 0)` by `i`.
+    interaction:
+      kind: form
+      lab: qc2_vspace
+      lab_args: {op: candidates}
+      blocks:
+        - name: verdicts
+          type: classify
+          prompt: "Is each collection a vector space over its declared field?"
+          items: {A: "(A) R^2 over R", B: "(B) positive reals over R", C: "(C) real-coordinate pairs over C", D: "(D) C^2 over C"}
+          categories: {valid: "A vector space", invalid: "Not a vector space"}
+        - name: why
+          type: choice
+          prompt: "What is the most common reason a collection fails here?"
+          options: {scalar: "A scalar from the declared field takes an element out of the set.", zero: "The set has no elements.", dim: "The dimension is too small."}
+    gate:
+      kind: composite
+      parts:
+        verdicts: {kind: classify, key: {A: valid, B: invalid, C: invalid, D: valid}}
+        why: {kind: choice, key: scalar}
+      hints:
+        - "Scalar closure depends on the field F."
+        - "Multiply (1, 0) by i: the result (i, 0) is not a real-coordinate pair."
+      item_feedback: {"verdicts:C": "Over C the scalar i takes (1, 0) to (i, 0), which is not a real pair.", "verdicts:B": "-1 times a positive real is negative."}
+      misconception: "Ignoring the scalar field."
+      reveal: "A valid. B invalid: -1 takes a positive real out of the set. C invalid over C: i(1,0) = (i,0) is not a real pair. D valid. The field changes the answer."
+worked_example:
+  title: Positive reals over R
+  text: "-1 x 2 = -2 is not positive, so the positive reals are not closed under scalar multiplication."
+misconceptions:
+  - A vector is always a physical arrow.
+  - Closure under addition is enough.
+  - The scalar field does not matter.

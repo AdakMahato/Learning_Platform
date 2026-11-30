@@ -1,0 +1,659 @@
+# Milestone list for this Lab's persistent journey tracker.
+_milestones: &milestones
+  - Fundamentals
+  - Boundaries
+  - Design
+  - VLSM
+  - Integration
+  - Mastery
+  - Complete
+
+id: subnetting_lab
+
+type: lab
+
+section: "Addressing & Internet Access"
+
+title: "🧮 Plan the Network: A Subnetting Design Lab"
+
+short_description: "The university needs an address plan for six departments of genuinely different sizes. Learn to calculate every subnet boundary by hand - no calculator crutch."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 100
+
+objectives:
+  - "Derive a subnet mask from a prefix length, and a prefix length from a subnet mask, by hand."
+  - "Calculate the network address, broadcast address, and usable host range for any subnet."
+  - "Divide a network into equal-size subnets, and select the minimum subnet size for a host requirement."
+  - "Design a complete VLSM address plan for multiple differently-sized requirements without overlaps."
+  - "Connect subnetting to DHCP scopes, routing, and route summarization."
+  - "Perform every core subnetting calculation independently, without calculator assistance."
+
+concepts:
+  - "Subnet masks and CIDR prefix notation"
+  - "Network and broadcast addresses"
+  - "Usable host ranges"
+  - "Equal-size subnetting"
+  - "VLSM (variable-length subnet masking)"
+  - "Subnet overlap and boundary validation"
+  - "DHCP scope validation"
+  - "Route summarization"
+
+modern_connections:
+  - "IPv6 prefix planning"
+  - "Cloud provider subnetting (VPC/VNet)"
+  - "CIDR and supernetting"
+
+stages:
+  # ===========================================================================
+  # FUNDAMENTALS
+  # ===========================================================================
+  - type: visualization
+    title: "The university needs a new address plan"
+    component: subnet_fundamentals
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sub_opening
+      section: opening_scenario
+
+  - type: visualization
+    title: "What is a subnet?"
+    component: subnet_fundamentals
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sub_what_is
+      section: what_is_a_subnet
+
+  - type: visualization
+    title: "IPv4 is 32 bits"
+    component: subnet_fundamentals
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sub_32bits
+      section: 32_bits
+
+  - type: visualization
+    title: "Network bits vs. host bits"
+    component: subnet_fundamentals
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sub_netvhost
+      section: network_vs_host_bits
+
+  - type: visualization
+    title: "What does /24 actually mean?"
+    component: subnet_fundamentals
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sub_24means
+      section: what_does_24_mean
+
+  - type: visualization
+    title: "Subnet mask"
+    component: subnet_fundamentals
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sub_mask
+      section: subnet_mask
+
+  - type: visualization
+    title: "Prefix ↔ mask practice"
+    component: subnet_fundamentals
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sub_mask_practice
+      section: prefix_mask_practice
+
+  - type: visualization
+    title: "Host bits and address count"
+    component: subnet_fundamentals
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sub_hostbits
+      section: host_bits_and_address_count
+
+  - type: choice
+    question: "A subnet mask is 255.255.255.224. How many host bits does this leave?"
+    options:
+      - "8"
+      - "5"
+      - "3"
+      - "6"
+    correct: 1
+    explanation: "255.255.255.224 in binary has 11100000 in the last octet - 3 additional network bits there, on top of the 24 already spoken for by the first three octets, giving /27 total. Host bits = 32 - 27 = 5."
+
+  # ===========================================================================
+  # BOUNDARIES
+  # ===========================================================================
+  - type: visualization
+    title: "Block size"
+    component: subnet_boundaries
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sub_blocksize
+      section: block_size
+
+  - type: visualization
+    title: "Find the network address"
+    component: subnet_boundaries
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sub_findnet
+      section: find_network_address
+
+  - type: visualization
+    title: "Find the broadcast address"
+    component: subnet_boundaries
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sub_findbcast
+      section: find_broadcast_address
+
+  - type: visualization
+    title: "Identify all four important values"
+    component: subnet_boundaries
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sub_fourvalues
+      section: identify_four_values
+
+  - type: visualization
+    title: "Subnet generator"
+    component: subnet_boundaries
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sub_generator
+      section: subnet_generator
+
+  # ===========================================================================
+  # DESIGN
+  # ===========================================================================
+  - type: visualization
+    title: "Borrowing bits"
+    component: subnet_design
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sub_borrow
+      section: borrowing_bits
+
+  - type: visualization
+    title: "Equal-size subnetting (guided)"
+    component: subnet_design
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sub_equal_guided
+      section: equal_size_guided
+
+  - type: visualization
+    title: "Equal-size subnetting (your turn)"
+    component: subnet_design
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sub_equal_student
+      section: equal_size_student
+
+  - type: visualization
+    title: "Reverse problem: how many hosts do I need?"
+    component: subnet_design
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sub_reverse
+      section: reverse_host_requirement
+
+  - type: visualization
+    title: "Host requirement trainer"
+    component: subnet_design
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sub_trainer
+      section: host_requirement_trainer
+
+  - type: visualization
+    title: "Address efficiency"
+    component: subnet_design
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sub_efficiency
+      section: address_efficiency
+
+  # ===========================================================================
+  # VLSM
+  # ===========================================================================
+  - type: visualization
+    title: "Variable Length Subnet Masking"
+    component: vlsm_planner
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sub_vlsm_intro
+      section: vlsm_intro
+
+  - type: visualization
+    title: "VLSM calculations"
+    component: vlsm_planner
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sub_vlsm_calc
+      section: vlsm_calculations
+
+  - type: visualization
+    title: "Why allocate largest networks first"
+    component: vlsm_planner
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sub_vlsm_largest
+      section: largest_first_strategy
+
+  - type: visualization
+    title: "VLSM allocation workspace"
+    component: vlsm_planner
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sub_vlsm_workspace
+      section: allocation_workspace
+
+  - type: visualization
+    title: "Overlap detection"
+    component: vlsm_planner
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sub_overlap
+      section: overlap_detection
+
+  - type: visualization
+    title: "Invalid subnet boundaries"
+    component: vlsm_planner
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sub_invalid
+      section: invalid_boundaries
+
+  # ===========================================================================
+  # INTEGRATION
+  # ===========================================================================
+  - type: visualization
+    title: "DHCP scope planning"
+    component: subnet_integration
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sub_dhcp
+      section: dhcp_scope_planning
+
+  - type: visualization
+    title: "Subnetting and routing"
+    component: subnet_integration
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sub_routing
+      section: routing_connection
+
+  - type: visualization
+    title: "Longest-prefix match, revisited"
+    component: subnet_integration
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sub_lpm
+      section: lpm_connection
+
+  - type: visualization
+    title: "Subnetting and summarization"
+    component: subnet_integration
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sub_summarization
+      section: summarization_connection
+
+  - type: visualization
+    title: "Private addressing, revisited"
+    component: subnet_integration
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sub_private
+      section: private_addressing
+
+  - type: visualization
+    title: "The complete address plan"
+    component: subnet_integration
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sub_full_plan
+      section: address_space_visualizer
+
+  # ===========================================================================
+  # MASTERY: HAND-WORK PRACTICE + TWO INDEPENDENT CHALLENGES
+  # ===========================================================================
+  - type: text
+    title: "Time to Put the Calculator Away"
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      Every calculation so far has been visible on screen, computed live as you changed inputs.
+      That's how you learned the method - but a real exam, interview, or on-the-job troubleshooting
+      moment won't have that tool available.
+
+
+      From here on, no calculator is shown. You'll type your own answers, and only see the correct
+      derivation *after* you submit.
+
+  - type: visualization
+    title: "Hand-work practice set"
+    component: handwork_practice
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sub_handwork_practice
+      section: practice_set
+
+  - type: challenge
+    title: "Final Challenge 1: Small Office Network"
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      A completely independent, hand-work-only design exercise: divide 10.20.30.0/24 into 6 equal
+      subnets for a small office's six floors.
+    instructions:
+      - "No calculator - work out the prefix and every subnet's network address yourself."
+      - "Full derivation is shown only after you submit."
+
+  - type: visualization
+    title: "Design the small office network"
+    component: handwork_practice
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sub_challenge_1
+      section: final_challenge_1
+
+  - type: challenge
+    title: "Final Challenge 2: Regional Distribution Center"
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      A second, entirely independent scenario - different base network, different departments,
+      different sizes. Design a complete VLSM plan for 172.20.0.0/22 by hand.
+    instructions:
+      - "No calculator - a genuine VLSM design exercise, not a repeat of Challenge 1."
+      - "Full derivation is shown only after you submit."
+
+  - type: visualization
+    title: "Design the distribution center network"
+    component: handwork_practice
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sub_challenge_2
+      section: final_challenge_2
+
+  - type: visualization
+    title: "Master skill check"
+    component: handwork_practice
+    require_completion: true
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sub_master_check
+      section: master_skill_check
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Prefixes, Masks, and Boundaries"
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A consolidated reference for this Lab's core calculations.
+    sections:
+      - title: "Prefix and mask"
+        content: >
+          A prefix length (`/24`) states how many of the 32 IPv4 bits are network bits; the
+          remaining bits are host bits. The dotted subnet mask is the same information, with
+          network bits shown as `1` and host bits as `0`.
+      - title: "Network, broadcast, and usable range"
+        content: >
+          The **network address** is a subnet's own identifier (all host bits zero). The
+          **broadcast address** reaches every host on the subnet at once (all host bits one).
+          Traditional **usable hosts** = total addresses - 2 (excluding both). Block size (the
+          spacing between subnet boundaries) = 2^(host bits).
+
+  - type: concept
+    title: "📚 Reference: VLSM and Design"
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Reference material for equal-size subnetting and VLSM.
+    sections:
+      - title: "Equal-size subnetting"
+        content: >
+          To create N equal subnets, borrow n bits where 2^n >= N. To find the minimum subnet for
+          a host requirement, find the smallest host-bit count h where 2^h - 2 >= required hosts.
+      - title: "VLSM"
+        content: >
+          VLSM allows different-sized subnets within one base network. A practical strategy:
+          allocate the largest requirements first, so smaller allocations don't fragment the
+          remaining space before large ones can fit. Two subnets **overlap** when either one's
+          network address falls inside the other's range - always invalid. A network address must
+          itself align to that prefix's block-size boundary.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A dedicated correction for beliefs this Lab directly contradicts.
+    sections:
+      - title: "\"A /24 is always 254 usable hosts\""
+        content: "**Only for /24 specifically.** Every prefix has its own usable-host count, calculated the same way (2^host bits - 2), not a fixed universal number."
+      - title: "\"Subnetting requires memorizing a table\""
+        content: "**False.** This entire Lab is built on deriving every value from the same small set of formulas, not memorization."
+      - title: "\"VLSM subnets can be any size, in any order\""
+        content: "**Not quite.** Sizes are genuinely flexible, but overlap and boundary-alignment rules still apply strictly, and allocation order affects whether everything fits."
+      - title: "\"The network address can be any address in the subnet\""
+        content: "**False.** You saw this directly - only an address that aligns exactly with the prefix's block-size boundary can serve as a network address."
+      - title: "\"More subnets is always better\""
+        content: "**False.** Over-subdividing wastes address space and adds unnecessary routing complexity, echoing the least-privilege and efficiency lessons from earlier investigations."
+      - title: "\"Subnetting is just for exams, not real networks\""
+        content: "**False.** Every DHCP scope, every routing table entry, and every cloud VPC/VNet subnet you'll encounter uses exactly this math."
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive"
+    journey:
+      title: "🧮 Plan the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Optional context connecting this Lab's fundamentals to modern addressing - none of this is
+      required to understand the core skills already covered.
+    sections:
+      - title: "IPv6 prefix planning"
+        content: >
+          IPv6 uses the exact same prefix-length concept (commonly written like `/64`), but with a
+          vastly larger address space - subnetting principles carry over directly, though IPv6
+          address planning conventions differ in several practical ways from IPv4 classroom habits.
+      - title: "CIDR and supernetting"
+        content: >
+          **CIDR (Classless Inter-Domain Routing)** is the addressing model this entire Lab has
+          used throughout - prefix lengths rather than fixed address classes. **Supernetting**
+          (summarization, from the Routing story) is subnetting's own inverse: combining multiple
+          contiguous, aligned subnets back into one larger, less-specific block.
+      - title: "Cloud provider subnetting"
+        content: >
+          Cloud VPCs/VNets use this exact same prefix/CIDR math for their own subnet configuration
+          - the skills from this Lab transfer directly, even though the interface is a cloud
+          console instead of a router command line.
+
+  - type: completion
+    title: "Address Plan Complete"
+    content: >
+      ✓ Prefix length and subnet masks
+
+      ✓ Network and broadcast addresses
+
+      ✓ Usable host ranges
+
+      ✓ Equal-size subnetting
+
+      ✓ Minimum subnet selection for a host requirement
+
+      ✓ VLSM design across multiple requirements
+
+      ✓ Overlap and boundary validation
+
+      ✓ DHCP, routing, and summarization connections
+
+      ✓ Every core calculation performed independently, without calculator assistance
+
+
+      You can now design a complete, non-overlapping address plan by hand - the exact skill behind
+
+      every DHCP scope, every routing table entry, and every cloud subnet you'll ever configure.
+    next_action: "Continue to the next learning experience when you're ready."

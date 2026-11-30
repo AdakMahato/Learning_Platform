@@ -1,0 +1,145 @@
+id: ML-054
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "What Does a Z-Score Actually Mean?"
+
+short_description: "You already know how to calculate one. Now figure out what it's actually telling you."
+
+difficulty: beginner
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Interpret a z-score as a location relative to the mean, measured in standard-deviation units."
+  - "Correct common misreadings of z-scores (treating them as raw points, or treating 0 as 'no score')."
+
+concepts:
+  - "Z-score interpretation"
+  - "Standardization"
+
+stages:
+  - type: text
+    title: "Two Students, One Question"
+    content: >
+      **Student A** scored 82 on a test where the class mean was 72 and the standard deviation was 5.
+
+      **Student B** scored 92 on a *different* test where the class mean was 82 and the standard deviation was 10.
+
+
+      Who performed further above their class average? Before you calculate anything, the raw scores alone
+      make Student B look like the stronger performer — 92 beats 82. But raw scores from different tests
+      aren't directly comparable. Let's find out what the standardized comparison actually shows.
+
+  - type: question
+    question: "Calculate Student A's z-score: z = (82 − 72) / 5 = ?"
+    feedback: "z = 10 / 5 = 2. Student A scored 2 standard deviations above their class mean."
+
+  - type: question
+    question: "Calculate Student B's z-score: z = (92 − 82) / 10 = ?"
+    feedback: "z = 10 / 10 = 1. Student B scored 1 standard deviation above their class mean."
+
+  - type: question
+    question: "Given these z-scores (A = 2, B = 1), who performed further above their class average in standardized terms — and why does this contradict the raw-score impression?"
+    feedback: >
+      Student A performed further above average, even though their raw score (82) was lower than Student
+      B's (92). Raw scores only mean something in the context of the test's own mean and spread — a z-score
+      strips that context out and puts both students on the same scale.
+
+  - type: visualization
+    title: "The Standard-Deviation Number Line"
+    component: ml_number_line
+    config:
+      label: "Each point is a z-score - its position relative to 0 (the mean) is what matters, not its raw value."
+      values: [-2, -1, 0, 1, 2]
+      mean_marker: 0
+      x_range: [-3, 3]
+
+  - type: text
+    title: "What a Z-Score Actually Means"
+    content: >
+      **"A z-score tells us how far an observation is from the mean, measured in standard-deviation units."**
+
+
+      Unpacking every word:
+
+      - **"how far"** → a distance from the mean — it says nothing about the observation's raw value on its
+      own.
+
+      - **"standard-deviation units"** → that distance isn't in the original units (points, dollars,
+      centimeters) — it's rescaled by how spread out the *whole dataset* is, so it means something even when
+      comparing two totally different datasets (like Student A's and Student B's tests).
+
+
+      z = 0 sits exactly at the mean. Positive z is above the mean; negative z is below it. The further from
+      0, the more unusual the observation is *relative to its own dataset*.
+
+  - type: visualization
+    title: "Interpretation Check"
+    component: ml_zscore_interpreter
+    require_completion: true
+    config:
+      instance_id: ml054_interpret
+      intro: "For each case, choose the interpretation that's actually correct - watch for the two common mistakes: treating z like a raw score, and treating z=0 like 'no score.'"
+      cases:
+        - id: z0
+          prompt: "**z = 0** for an observation. What does this mean?"
+          options:
+            - "The observation equals the mean"
+            - "The observation equals zero"
+            - "The observation is the lowest value in the dataset"
+          correct_index: 0
+          explanation: "z=0 means the observation IS the mean - not that its raw value is literally zero."
+        - id: z1
+          prompt: "**z = 1** for an observation. What does this mean?"
+          options:
+            - "The observation is 1 point above the mean"
+            - "The observation is about 1 standard deviation above the mean"
+            - "The observation is the highest value in the dataset"
+          correct_index: 1
+          explanation: "z=1 means roughly 1 standard-deviation unit above the mean - a common mistake is reading it as '1 point/unit above the mean' in the raw scale."
+        - id: zneg2
+          prompt: "**z = -2** for an observation. What does this mean?"
+          options:
+            - "The observation is about 2 standard deviations below the mean"
+            - "The observation is a negative number"
+            - "The observation is 2 points below the mean"
+          correct_index: 0
+          explanation: "The sign tells direction (below the mean); the magnitude (2) tells distance in standard-deviation units - the original value itself might not even be negative."
+        - id: z2_5
+          prompt: "**z = 2.5** for an observation. What does this mean?"
+          options:
+            - "The observation is unusually far above the mean - about 2.5 standard deviations"
+            - "The observation is 2.5 times the mean"
+            - "The value must be invalid, since z-scores can't exceed 2"
+          correct_index: 0
+          explanation: "z-scores have no fixed maximum - 2.5 just means the observation is quite far above the mean relative to this dataset's typical spread."
+        - id: compare_highest
+          prompt: "Three employees have z-scores of **0.5**, **-1.2**, and **2.1** relative to their team's sales performance. Which performed relatively **highest**?"
+          options: ["z = 0.5", "z = -1.2", "z = 2.1"]
+          correct_index: 2
+          explanation: "The highest z-score (2.1) is furthest above the mean - relative comparison doesn't need the original sales numbers at all."
+        - id: compare_closest
+          prompt: "Using the same three employees (z = 0.5, -1.2, 2.1), which is **closest to their team's mean**?"
+          options: ["z = 0.5", "z = -1.2", "z = 2.1"]
+          correct_index: 0
+          explanation: "Closest to the mean means closest to z=0 - 0.5 has the smallest distance from zero, even though it isn't the smallest z-score."
+
+  - type: completion
+    title: "YOU CAN NOW INTERPRET A Z-SCORE"
+    content: >
+      ✓ Read a z-score as a distance from the mean, in standard-deviation units
+
+      ✓ Corrected the "z is a raw score" and "z=0 means zero" misconceptions
+
+      ✓ Compared observations from entirely different datasets on the same standardized scale
+
+
+      You know what standardization *produces*. Next: get real, independent practice calculating it.
+
+
+      Next: **Standardization Practice Lab**

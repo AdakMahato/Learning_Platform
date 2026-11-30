@@ -1,0 +1,101 @@
+id: TOC-11.1
+type: workshop
+arc: Arc 11 — Make the Rules Computable
+experience_number: '11.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: Why Change the Rules?
+short_description: Two grammars, one language. Same destination, different route - so why bother reshaping a grammar at all?
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - TOC-10.8
+objectives:
+  - Compare two structurally different grammars generating the same language via real bounded evidence.
+  - Recognize that different rule structures can describe the same language ("same destination, different route").
+  - Motivate why a restricted, predictable structural shape helps a generic algorithm.
+  - Apply a real transformation and confirm the central invariant - representation changes, language is preserved.
+concepts:
+  - Grammar Transformation
+  - Language Preservation
+  - Invariant
+stages:
+  - type: visualization
+    title: "Two Grammars, One Question"
+    component: grammar_transformation_lab
+    require_completion: true
+    config:
+      mode: intro_two_grammars
+      instance_id: toc111_intro
+
+  - type: visualization
+    title: "Do They Generate the Same Thing?"
+    component: grammar_transformation_lab
+    require_completion: true
+    config:
+      mode: compare_generation
+      instance_id: toc111_compare
+
+  - type: visualization
+    title: "Same Destination, Different Route"
+    component: grammar_transformation_lab
+    require_completion: true
+    config:
+      mode: same_destination_different_route
+      instance_id: toc111_samedest
+
+  - type: visualization
+    title: "Would a Generic Algorithm Care?"
+    component: grammar_transformation_lab
+    require_completion: true
+    config:
+      mode: why_algorithm_prefers_structure
+      instance_id: toc111_whystructure
+
+  - type: visualization
+    title: "Grammar Transformation Lab"
+    component: grammar_transformation_lab
+    require_completion: true
+    config:
+      mode: transform_lab_apply
+      instance_id: toc111_applytransform
+
+  - type: visualization
+    title: "Evidence After Transformation"
+    component: grammar_transformation_lab
+    require_completion: true
+    config:
+      mode: inspect_evidence_after
+      instance_id: toc111_evidenceafter
+
+  - type: visualization
+    title: "What Changed, What Stayed the Same?"
+    component: grammar_transformation_lab
+    require_completion: true
+    config:
+      mode: identify_invariant
+      instance_id: toc111_invariant
+
+  - type: visualization
+    title: "Does Normalization Change the Language?"
+    component: grammar_transformation_lab
+    require_completion: true
+    config:
+      mode: misconception_check
+      instance_id: toc111_misconception
+
+  - type: completion
+    title: "Why Change the Rules? — Complete"
+    content: >
+      ✓ Compared two structurally different grammars via real bounded evidence
+
+
+      ✓ Recognized "same destination, different route"
+
+
+      ✓ Motivated why a restricted structural shape helps a generic algorithm
+
+
+      ✓ Confirmed the central invariant: representation changes, language is preserved
+
+      Next, we turn individual cleanup ideas - nullable, epsilon, unit, productive, reachable - into concrete skills.

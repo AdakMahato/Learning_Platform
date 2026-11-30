@@ -1,0 +1,453 @@
+id: MLX-4.2
+type: puzzle
+arc: 'Arc 4 — Regression: Predicting Numbers'
+experience_number: '4.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 6
+title: The Line Learns
+short_description: Every line has a slope and an intercept - and the "best" line is the one with the least
+  total mistake.
+difficulty: intermediate
+estimated_time: 80
+prerequisites: []
+objectives:
+- Read and apply the line equation y = mx + b to make a prediction.
+- Understand a fitted line as a simple model, not a guaranteed truth.
+- Interpret a slope as the predicted change in the target per one-unit increase in the input.
+- Avoid describing slope as causation.
+- Interpret the intercept as the model's predicted value when all included inputs are zero.
+- Recognize that the intercept is not always a practically meaningful number.
+- Recompute the residual formula in the regression context and connect it to Arc 1's error concept.
+- Interpret the sign of a residual correctly.
+- Understand that real-world data contains noise and variation no single line can perfectly capture.
+- Connect residual error to Arc 1's ideas about unseen data and generalization.
+- Compare two candidate lines by computing and summing their squared residuals.
+- Understand least squares as choosing the line that minimizes total squared residual error.
+- Understand why summing raw residuals can misleadingly cancel out to zero.
+- Understand that squaring prevents cancellation and penalizes larger errors more strongly.
+concepts:
+- Line equation
+- Slope
+- Intercept
+- Residual
+- Model approximation
+- Least squares
+- Squared error
+source_activity_ids:
+- ML-069
+- ML-070
+- ML-071
+- ML-072
+- ML-073
+- ML-074
+- ML-075
+stages:
+- type: text
+  title: From a Line to a Number
+  content: 'Whatever line you settled on in the last activity, once you have one, it has an equation:
+    `y = mx + b`. Plug in an x, and you get a prediction.
+
+    '
+- type: concept
+  title: The Line Equation
+  content: '`y = mx + b`'
+  sections:
+  - title: y
+    content: The prediction - the model's estimate of the target.
+  - title: x
+    content: The input feature value you're predicting from.
+  - title: m
+    content: The slope - how much y changes per one unit of x.
+  - title: b
+    content: The intercept - the value of y when x = 0.
+- type: text
+  title: A Worked Example
+  content: 'Suppose a fitted line is `y = 4x + 10`. What does it predict for `x = 5`?
+
+
+    `y = 4(5) + 10`
+
+    `y = 20 + 10`
+
+    `y = 30`
+
+    '
+- type: question
+  question: Using y = 4x + 10, what would this model predict for x = 8? Show your steps.
+  feedback: y = 4(8) + 10 = 32 + 10 = 42.
+- type: question
+  question: Using y = 4x + 10, what would this model predict for x = 0? What does that number represent?
+  feedback: y = 4(0) + 10 = 10. This is the intercept itself - the model's prediction exactly at x = 0
+    (the next activity looks at whether that's always a meaningful number).
+- type: concept
+  title: In Context
+  content: 'If `x` is `distance = 5 km`, then `y = 4(5) + 10 = 30` becomes a real, interpretable statement:
+    **"this model predicts a delivery time of 30 minutes for a 5 km delivery."**
+
+    '
+  sections:
+  - title: This is a fitted model, not a law of nature
+    content: '`y = 4x + 10` is just one particular line someone (or some fitting process) chose. A different,
+      equally reasonable line might give slightly different predictions. The next few activities dig into
+      what makes one line "better" than another.
+
+      '
+- type: text
+  title: YOU CAN NOW PREDICT FROM A LINE
+  content: '✓ Applied y = mx + b to make predictions for new inputs
+
+    ✓ Connected an abstract equation to a real, interpretable prediction
+
+
+    Next: what does that "4" in front of x actually mean?
+
+
+    Continuing this investigation: **What Does Slope Actually Mean?**
+
+    '
+- type: text
+  title: Back to y = 4x + 10
+  content: 'In `y = 4x + 10`, the slope is 4. What does that number actually tell us?
+
+    '
+- type: concept
+  title: Reading the Slope
+  content: '**For each 1-unit increase in x, the predicted y increases by 4 units** - according to this
+    model.
+
+    '
+  sections:
+  - title: Careful wording matters
+    content: 'Say "according to the model, the predicted target changes by..." - not "x causes y to change
+      by...". A fitted line describes an association the model found in data, not necessarily a cause-and-effect
+      relationship.
+
+      '
+- type: visualization
+  title: Five Lines, Five Slopes
+  component: ml_line_gallery
+  config:
+    x_range:
+    - 0
+    - 10
+    lines:
+    - slope: 4
+      intercept: 10
+      label: slope = 4 (positive, this arc's example)
+    - slope: 0
+      intercept: 25
+      label: slope = 0 (flat - x has no effect on the prediction)
+    - slope: -3
+      intercept: 50
+      label: slope = -3 (negative)
+    - slope: 8
+      intercept: 5
+      label: slope = 8 (steep)
+    - slope: 1
+      intercept: 15
+      label: slope = 1 (shallow)
+- type: choice
+  question: A line has slope = 0. What does that mean for predictions as x changes?
+  options:
+  - The prediction increases very quickly as x increases
+  - The prediction stays exactly the same no matter what x is
+  - The prediction becomes negative
+  correct: 1
+  feedback_correct: Right - a flat line (slope 0) means the model's prediction doesn't change at all as
+    x changes, according to this model.
+  feedback_incorrect: A slope of 0 means the line is perfectly flat - the prediction stays the same regardless
+    of x.
+- type: choice
+  question: A line has slope = -3. What does that mean?
+  options:
+  - For each 1-unit increase in x, the predicted y decreases by 3 units
+  - For each 1-unit increase in x, the predicted y increases by 3 units
+  - x has no effect on y
+  correct: 0
+  feedback_correct: Right - a negative slope means the predicted target goes DOWN as x goes up, according
+    to the model.
+  feedback_incorrect: A negative slope means the predicted target decreases, not increases, as x increases.
+- type: choice
+  question: Two models both use distance to predict delivery_time. Model A has slope 8, Model B has slope
+    1. What can you say about Model A, based on slope alone?
+  options:
+  - Model A is definitely more accurate than Model B
+  - Model A's predicted delivery_time changes more sharply per extra km than Model B's does
+  - Model A's slope proves that distance causes delivery time to increase
+  correct: 1
+  feedback_correct: Right - a steeper slope means a bigger predicted change per unit of x. It says nothing
+    on its own about which model is more accurate or about causation.
+  feedback_incorrect: Slope alone only tells you how sharply the model's prediction responds to x - not
+    which model is more accurate, and not that x causes the outcome.
+- type: text
+  title: YOU CAN NOW INTERPRET SLOPE
+  content: '✓ Read slope as "predicted change in y per one-unit increase in x"
+
+    ✓ Compared positive, zero, negative, steep, and shallow slopes
+
+    ✓ Avoided causal language when describing slope
+
+
+    Next: the other number in the equation - what does the intercept actually tell us?
+
+
+    Continuing this investigation: **What About the Intercept?**
+
+    '
+- type: text
+  title: The Other Number
+  content: In `y = 4x + 10`, what happens at `x = 0`?
+- type: question
+  question: Using y = 4x + 10, what is y when x = 0?
+  feedback: y = 4(0) + 10 = 10. Whatever x's coefficient does, at x = 0 only the intercept remains.
+- type: concept
+  title: Reading the Intercept
+  content: 'The **intercept** is the model''s predicted target when all included input values are zero
+    - when that''s a meaningful situation to imagine at all.
+
+    '
+  sections:
+  - title: For delivery_time = 4(distance) + 10
+    content: At distance = 0 km, the model predicts 10 minutes - plausibly a base handling/prep time before
+      travel even starts. That's a fairly meaningful number here.
+- type: text
+  title: When Zero Isn't Meaningful
+  content: 'Now consider a model predicting house price from house size: `price = 3(size) + 40`. At `size
+    = 0`, the model predicts 40 (in whatever units price is measured in).
+
+    '
+- type: question
+  question: Does 'house size = 0' represent a real, meaningful house? What does that mean for interpreting
+    this particular intercept?
+  feedback: 'A house with 0 size doesn''t exist in reality - so this intercept is a mathematical artifact
+    of extending the line back to x = 0, not a genuinely meaningful prediction. The intercept is still
+    part of the correct equation for interpolating within realistic sizes, but "what does the model predict
+    at size = 0" isn''t a question worth taking literally here.
+
+    '
+- type: concept
+  title: The General Rule
+  content: 'Always ask: **is x = 0 (or all inputs = 0) a realistic situation for this problem?** Sometimes
+    yes (a delivery with 0 km still needs prep time). Sometimes no (a house with 0 square feet). Either
+    way, the intercept is a required part of the equation - the question is only whether its specific
+    *value* is worth interpreting on its own.
+
+    '
+- type: text
+  title: YOU CAN NOW INTERPRET THE INTERCEPT
+  content: '✓ Calculated a model''s prediction at x = 0
+
+    ✓ Recognized when that prediction is practically meaningful, and when it isn''t
+
+
+    You now understand the whole equation. Next: revisit an old friend from Arc 1 - the residual - now
+    inside a regression line.
+
+
+    Continuing this investigation: **Meet the Residual Again**
+
+    '
+- type: text
+  title: An Old Idea, New Context
+  content: 'Back in Arc 1, you calculated residuals as `actual − predicted`. In regression, a residual
+    is exactly that same thing - the vertical gap between an actual data point and where the line predicts
+    it should be. You already saw these gaps as dashed segments in the last few activities.
+
+    '
+- type: concept
+  title: The Residual Formula
+  content: '`e = y − ŷ`'
+  sections:
+  - title: y
+    content: The actual observed value.
+  - title: ŷ (y-hat)
+    content: The model's predicted value.
+  - title: e
+    content: The residual - positive if the model under-predicted, negative if it over-predicted.
+- type: question
+  question: Actual = 42, predicted = 38. Calculate the residual, and say whether the model over- or under-predicted.
+  feedback: e = 42 − 38 = 4 (positive). A positive residual means the model UNDER-predicted - the real
+    value was higher than expected.
+- type: question
+  question: Actual = 30, predicted = 34. Calculate the residual, and say whether the model over- or under-predicted.
+  feedback: e = 30 − 34 = -4 (negative). A negative residual means the model OVER-predicted - the real
+    value was lower than expected.
+- type: choice
+  question: What would a residual of exactly 0 mean?
+  options:
+  - The model's prediction exactly matched the actual value for that point
+  - The model made no prediction at all
+  - There's a data-quality error
+  correct: 0
+  feedback_correct: Right - a residual of 0 simply means a perfect prediction for that one point.
+  feedback_incorrect: A residual of 0 just means predicted equals actual for that observation - a perfect
+    prediction, nothing more or less.
+- type: text
+  title: Every Point Has One
+  content: 'Every single point in a dataset has its own residual once you fit a line - some positive,
+    some negative, most somewhere in between. The next activity asks a hard question: why can''t we just
+    find a line where every residual is 0?
+
+    '
+- type: text
+  title: YOU CAN NOW CALCULATE AND INTERPRET RESIDUALS
+  content: '✓ Recalculated the residual formula in a regression context
+
+    ✓ Correctly read positive and negative residuals as under- and over-prediction
+
+
+    Next: why doesn''t a perfect line exist?
+
+
+    Continuing this investigation: **Why Doesn''t the Line Just Hit Every Point?**
+
+    '
+- type: text
+  title: A Reasonable-Sounding Question
+  content: 'Look again at distance vs. delivery_time: `(1, 13), (2, 16), (3, 21), (4, 24), (5, 27), (6,
+    32), (7, 34), (8, 40), (9, 42), (10, 47)`.
+
+
+    Could a single straight line pass through every one of these ten points exactly?
+
+    '
+- type: choice
+  question: Could one perfectly straight line hit all ten of these points exactly?
+  options:
+  - Yes, if we just find the right slope and intercept
+  - No - the points don't form a perfectly straight pattern, no matter what line we choose
+  correct: 1
+  feedback_correct: 'Right - look at the jumps between consecutive points: they''re not perfectly consistent
+    (13→16 is +3, 16→21 is +5, 21→24 is +3...). No single straight line can hit every one of these exactly.'
+  feedback_incorrect: Check the gaps between consecutive y-values - they're not perfectly consistent.
+    That inconsistency is exactly why no straight line can pass through all ten points.
+- type: concept
+  title: Real Data Has Noise
+  content: 'Real-world measurements vary for reasons a simple model can''t capture: traffic on a particular
+    day, a driver taking a slightly different route, a slow customer at the door. This variation is often
+    called **noise** - and it means a regression line is always an **approximation**, not a perfect fit.
+
+    '
+  sections:
+  - title: This isn't a failure
+    content: 'A useful model doesn''t need to be perfect - it needs to capture the real underlying trend
+      well enough to make good predictions on new data. The gap between the approximation and each real
+      point is exactly the residual error from the last activity.
+
+      '
+- type: text
+  title: Connecting to Arc 1
+  content: 'This is the same idea Arc 1 introduced with generalization: a model that memorizes every training
+    point exactly (zero residuals everywhere) is often WORSE at predicting new, unseen data than a model
+    that captures the general trend with some residual error. Chasing a perfect fit on the data you have
+    is not the goal.
+
+    '
+- type: text
+  title: YOU UNDERSTAND WHY MODELS APPROXIMATE, NOT MEMORIZE
+  content: '✓ Confirmed that this real dataset has no perfectly-fitting line
+
+    ✓ Connected residual error to noise, approximation, and Arc 1''s generalization lesson
+
+
+    Given that no line is perfect, how do we pick the BEST imperfect one?
+
+
+    Continuing this investigation: **The Least-Squares Idea**
+
+    '
+- type: text
+  title: Since No Line Is Perfect, Which Is Best?
+  content: 'If no single line can hit every point, we need a way to compare candidate lines and say which
+    one fits *better*. Here are two candidates, described only by their residuals on the same three points.
+
+    '
+- type: visualization
+  title: Compare Line A and Line B
+  component: ml_least_squares_lab
+  require_completion: true
+  config:
+    instance_id: ml074_lsq
+- type: concept
+  title: Least Squares
+  content: '**Least squares chooses the line that minimizes the total squared residual error.** You just
+    did this by hand: squared each residual, summed them, and picked the smaller total. That comparison
+    IS the least-squares criterion - not a new idea, just formalized.
+
+    '
+  sections:
+  - title: Why not just compare the raw residual sums?
+    content: The next activity answers exactly that question.
+- type: text
+  title: YOU CAN NOW COMPARE LINES BY SUM OF SQUARED RESIDUALS
+  content: '✓ Squared and summed residuals for two candidate lines
+
+    ✓ Correctly identified the better-fitting line
+
+    ✓ Connected this comparison to the phrase "least squares"
+
+
+    Next: why square the residuals at all, instead of just adding them up directly?
+
+
+    Continuing this investigation: **Why Square the Errors?**
+
+    '
+- type: text
+  title: A Suspicious Zero
+  content: 'Two residuals from a model: `+4` and `-4`.'
+- type: question
+  question: 'Add these two residuals together: +4 + (-4). What do you get?'
+  feedback: +4 + (-4) = 0. Taken at face value, this could incorrectly suggest the model fit perfectly
+    - which it clearly didn't (both predictions were off by 4).
+- type: concept
+  title: The Problem With Simple Sums
+  content: 'A total of 0 makes it LOOK like the errors cancelled out to nothing. In reality, both predictions
+    were wrong by a meaningful amount - the positive and negative signs are just hiding that from a simple
+    sum.
+
+    '
+- type: text
+  title: Now Square Them
+  content: '`(+4)² + (-4)² = 16 + 16 = 32`'
+- type: concept
+  title: Why Squaring Helps
+  content: Squaring fixes the cancellation problem, and does something else useful too.
+  sections:
+  - title: Prevents cancellation
+    content: Every squared value is positive (or zero), so errors can never hide each other by cancelling
+      out.
+  - title: Penalizes larger errors more strongly
+    content: Squaring grows faster than the error itself - a bigger mistake gets punished disproportionately
+      more.
+- type: question
+  question: 'Square these three errors: 1, 2, and 5. What do you get for each?'
+  feedback: '1² = 1, 2² = 4, 5² = 25. Notice: an error of 5 (5× larger than an error of 1) becomes 25
+    when squared (25× larger) - squaring doesn''t just scale errors, it stretches the gap between small
+    and large ones.'
+- type: choice
+  question: 'Two models each make one prediction error: Model A is off by 2, Model B is off by 6. How
+    much more is Model B ''penalized'' under squared error compared to raw error?'
+  options:
+  - The same amount either way - 3× more penalty (6 is 3× larger than 2)
+  - Under squared error, Model B is penalized 9× more (36 vs 4), a much bigger gap than the raw 3×
+  - Squared error removes the difference between them entirely
+  correct: 1
+  feedback_correct: Right - 2² = 4 and 6² = 36. The raw errors differ by 3×, but the squared errors differ
+    by 9× - squaring amplifies the penalty for larger mistakes.
+  feedback_incorrect: 'Compute it: 2² = 4, 6² = 36. That''s a 9× gap, not just the 3× gap in the raw errors
+    - squaring amplifies large errors disproportionately.'
+- type: completion
+  title: YOU UNDERSTAND WHY WE SQUARE ERRORS
+  content: '✓ Saw raw errors misleadingly cancel to zero
+
+    ✓ Confirmed squaring prevents cancellation and penalizes large errors more
+
+
+    This is the exact idea behind the most common regression cost function. Next: turn it into a real,
+    calculable metric.
+
+
+    Continuing this investigation: **Mean Squared Error**
+
+    '

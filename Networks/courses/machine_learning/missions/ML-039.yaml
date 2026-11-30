@@ -1,0 +1,108 @@
+id: ML-039
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Duplicate Detective"
+
+short_description: "Same delivery twice, or two real deliveries that happen to look alike?"
+
+difficulty: intermediate
+
+estimated_time: 15
+
+prerequisites: []
+
+objectives:
+  - "Detect duplicate rows and reason about whether they represent the same real-world event."
+  - "Avoid deleting rows merely because they look identical."
+
+concepts:
+  - "Duplicate detection"
+
+stages:
+  - type: text
+    title: "Two Identical Rows"
+    content: >
+      You spot two rows in `deliveries.csv`:
+
+
+      `D1048 | 4.2 km | Rain | 41 min`
+
+      `D1048 | 4.2 km | Rain | 41 min`
+
+
+      Same delivery ID, same distance, same weather, same time. Same delivery twice, or a
+      repeated record?
+
+  - type: choice
+    question: "What's the most likely explanation for these two identical rows?"
+    options:
+      - "Two genuinely different deliveries that coincidentally match on every field"
+      - "The same delivery record got saved or logged twice"
+      - "There's no way to know without more information"
+    correct: 1
+    feedback_correct: "Right - a shared delivery_id plus identical values on every other field is a strong signal this is one event, duplicated in the data - not two coincidentally identical events."
+    feedback_incorrect: "Look at the shared delivery_id: two genuinely different deliveries wouldn't share the same ID. This is almost certainly one event, recorded twice."
+
+  - type: concept
+    title: "Finding Duplicates in Pandas"
+    content: "How would you find rows like this automatically, across a whole dataset?"
+    sections:
+      - title: "df.drop_duplicates()"
+        content: >
+          `df.drop_duplicates()` returns the DataFrame with exact duplicate rows removed, keeping
+          the first occurrence by default. It's a fast way to clean obvious repeats - but as the
+          next two cases show, "identical row" and "should be removed" aren't always the same
+          thing.
+
+  - type: text
+    title: "Now Two Trickier Cases"
+    content: "Not every pair of similar-looking rows is a duplicate to delete. Look closely."
+
+  - type: choice
+    question: >
+      Two rows: same customer_id, same delivery city, but order times 6 hours apart and different
+      delivery_id values. Should these be treated as duplicates and one removed?
+    options:
+      - "Yes - same customer and city is close enough"
+      - "No - different delivery_id and different times mean these are two separate, real orders"
+      - "Only if the order values also match"
+    correct: 1
+    feedback_correct: "Right - a customer can order more than once. Different delivery_id and different times are strong evidence these are two separate, real events, not a duplicate."
+    feedback_incorrect: "A shared customer and city doesn't make two orders the same order - different delivery_id and times point to two separate, real deliveries."
+
+  - type: choice
+    question: >
+      Two rows: same customer_id, same pickup location, same order time down to the minute, but
+      one row is missing the delivery_time value and the other has it filled in. Should these be
+      treated as duplicates?
+    options:
+      - "No - one has more information than the other, so they must be different"
+      - "Yes - this looks like the same order logged twice, once before and once after delivery completed"
+      - "Impossible to say without seeing every column"
+    correct: 1
+    feedback_correct: "Right - identical order time, customer, and location strongly suggest this is one order, captured at two different moments (before and after delivery). Keeping the more complete row (and dropping the other) is reasonable here."
+    feedback_incorrect: "An empty delivery_time on one row doesn't make it a different order - it more likely means that row was captured before the delivery finished. Same order, two snapshots."
+
+  - type: concept
+    title: "The Real Rule"
+    content: >
+      Don't teach yourself: **"if two rows are identical, delete one."** Teach yourself:
+      **"determine whether two rows represent the same real-world event."** Identical values are
+      a clue, not a verdict - and rows that *aren't* perfectly identical can still be the same
+      event captured twice.
+
+  - type: completion
+    title: "YOU CAN NOW REASON ABOUT DUPLICATES"
+    content: >
+      ✓ Used delivery_id as evidence of a true duplicate
+
+      ✓ Recognized two cases where "identical-looking" didn't mean "should be removed"
+
+
+      Next: what about values that are simply impossible?
+
+
+      Next: **Garbage In, Model Out**

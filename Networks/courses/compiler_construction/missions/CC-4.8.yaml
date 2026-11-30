@@ -1,0 +1,109 @@
+id: CC-4.8
+type: capstone
+arc: Arc 4 — Predicting What Comes Next
+experience_number: '4.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: The Prediction Incident Room
+short_description: Eight real prediction incidents - missing FIRST, phantom nullable, missing FOLLOW, both conflict types, left recursion, left factoring, and an unfamiliar transfer grammar. Freeze the Parser Prediction Specification.
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - Diagnose and repair eight distinct real prediction defects using derivation, nullable, FIRST, FOLLOW, and table evidence.
+  - Transfer left-factoring skill to a genuinely unfamiliar miniature language.
+  - Freeze the complete Parser Prediction Specification for Arc 5.
+concepts:
+  - LL(1) Conflict
+  - Common Prefix
+  - Parser-Ready Grammar
+stages:
+  - type: visualization
+    title: "Incident Intake"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: incident_intake
+
+  - type: visualization
+    title: "Incident A: Missing FIRST"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: incident_missing_first
+
+  - type: visualization
+    title: "Incident B: Phantom Nullable"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: incident_phantom_nullable
+
+  - type: visualization
+    title: "Incident C: Missing FOLLOW"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: incident_missing_follow
+
+  - type: visualization
+    title: "Incident D: FIRST/FIRST Conflict"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: incident_first_first
+
+  - type: visualization
+    title: "Incident E: FIRST/FOLLOW Conflict"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: incident_first_follow
+
+  - type: visualization
+    title: "Incident F: Left Recursion"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: incident_left_recursion
+
+  - type: visualization
+    title: "Incident G: Left Factoring"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: incident_left_factoring
+
+  - type: visualization
+    title: "Transfer Grammar"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: transfer_grammar
+
+  - type: visualization
+    title: "ForgeLang Prediction Review"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: forgelang_review
+
+  - type: visualization
+    title: "Freeze the Prediction Specification"
+    component: cc_arc4_prediction_incidents
+    require_completion: true
+    config:
+      mode: freeze_prediction_spec
+
+  - type: completion
+    title: "The Prediction Incident Room: Complete"
+    content: >
+      ✓ Diagnosed and repaired eight distinct real prediction incidents using real derivation, nullable, FIRST, FOLLOW, and table evidence
+
+
+      ✓ Transferred left-factoring skill to a genuinely unfamiliar miniature language
+
+
+      ✓ Froze the complete Parser Prediction Specification
+
+
+      The compiler now knows what production to choose when it sees the next token. The next challenge is teaching the parser how to carry out those decisions while remembering the unfinished structure.

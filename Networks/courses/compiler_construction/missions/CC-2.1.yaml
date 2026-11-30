@@ -1,0 +1,107 @@
+id: CC-2.1
+type: investigation
+arc: Arc 2 — Teaching the Compiler to Read
+experience_number: '2.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The Blind Reader
+short_description: How could a machine recognize meaningful pieces of source code when all it initially sees is a raw character stream?
+difficulty: intermediate
+estimated_time: 50
+objectives:
+  - Distinguish recognizing a lexical boundary from determining a program's meaning.
+  - Explain why "scan until whitespace" is insufficient for lexical analysis.
+  - Control a source cursor through recognize/classify/advance and formalize the vocabulary.
+concepts:
+  - Lexical Analysis
+  - Scanner
+  - Lexical Rule
+  - Candidate Match
+  - Tokenization
+stages:
+  - type: visualization
+    title: "The Unreadable Tape"
+    component: cc_arc2_blind_reader
+    require_completion: true
+    config:
+      mode: unreadable_tape
+
+  - type: visualization
+    title: "Where Does One Thing End?"
+    component: cc_arc2_blind_reader
+    require_completion: true
+    config:
+      mode: where_does_it_end
+
+  - type: visualization
+    title: "The False Start"
+    component: cc_arc2_blind_reader
+    require_completion: true
+    config:
+      mode: false_start
+
+  - type: visualization
+    title: "Character by Character"
+    component: cc_arc2_blind_reader
+    require_completion: true
+    config:
+      mode: character_by_character
+
+  - type: visualization
+    title: "What Is a Lexical Rule?"
+    component: cc_arc2_blind_reader
+    require_completion: true
+    config:
+      mode: what_is_a_lexical_rule
+
+  - type: visualization
+    title: "Recognition Before Naming"
+    component: cc_arc2_blind_reader
+    require_completion: true
+    config:
+      mode: recognition_before_naming
+
+  - type: visualization
+    title: "The Recognizer's Job"
+    component: cc_arc2_blind_reader
+    require_completion: true
+    config:
+      mode: recognizers_job
+
+  - type: visualization
+    title: "Three Jobs"
+    component: cc_arc2_blind_reader
+    require_completion: true
+    config:
+      mode: three_jobs
+
+  - type: visualization
+    title: "Formalize the Problem"
+    component: cc_arc2_blind_reader
+    require_completion: true
+    config:
+      mode: formalize
+
+  - type: visualization
+    title: "Demonstrate Your Understanding"
+    component: cc_arc2_blind_reader
+    require_completion: true
+    config:
+      mode: completion_check
+
+  - type: completion
+    title: "The Lexical Problem Is Real"
+    content: >
+      ✓ Discovered that lexical boundaries aren't always marked by whitespace
+
+
+      ✓ Separated recognition ("does this fit?") from meaning ("what does the program do?")
+
+
+      ✓ Controlled recognize/classify/advance yourself
+
+
+      ✓ Formalized lexical analysis, scanner, and tokenization
+
+
+      Next: **Patterns the Machine Can Read** - give recognition a real notation.

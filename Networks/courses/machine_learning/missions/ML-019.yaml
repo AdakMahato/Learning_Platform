@@ -1,0 +1,101 @@
+id: ML-019
+
+type: puzzle
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "Training Is Not Prediction"
+
+short_description: "Two lines of code. Two completely different jobs."
+
+difficulty: intermediate
+
+estimated_time: 13
+
+prerequisites: []
+
+objectives:
+  - "Correctly explain what model.fit() and model.predict() each do."
+  - "Place training data, fitting, new input, prediction, and output in the correct conceptual order."
+
+concepts:
+  - "Training"
+  - "Prediction"
+  - "Model"
+
+stages:
+  - type: text
+    title: "Two Lines, Two Jobs"
+    content: >
+      In real ML code, you'll see lines like this constantly:
+
+
+      ```python
+      model.fit(X_train, y_train)
+      ```
+
+
+      **What does this line mean?** Before anything else: `fit()` means **learn from training
+      examples.** That's it - the same "training" you've been doing by hand this whole arc, now
+      expressed as one line of code.
+
+  - type: text
+    title: "The Second Line"
+    content: >
+      ```python
+      prediction = model.predict(X_test)
+      ```
+
+
+      `predict()` means **use what was learned to produce outputs for new input.** Same
+      distinction you've made a dozen times already in this arc - training examples vs. new input
+      - now written as two clearly separate function calls, `fit` and `predict`, never mixed
+      together.
+
+  - type: text
+    title: "Put the Pieces in Order"
+    content: >
+      Five pieces, one correct conceptual order. Think through the pipeline you already know
+      before answering.
+
+  - type: choice
+    question: "What comes 1st?"
+    options: ["Training data", "fit", "New input", "predict", "Output"]
+    correct: 0
+    explanation: "Everything starts with the examples you already have."
+
+  - type: choice
+    question: "What comes 2nd?"
+    options: ["Training data", "fit", "New input", "predict", "Output"]
+    correct: 1
+    explanation: "fit() is what turns training data into a learned model."
+
+  - type: choice
+    question: "What comes 3rd?"
+    options: ["Training data", "fit", "New input", "predict", "Output"]
+    correct: 2
+    explanation: "Only after fitting does a genuinely new input arrive."
+
+  - type: choice
+    question: "What comes 4th?"
+    options: ["Training data", "fit", "New input", "predict", "Output"]
+    correct: 3
+    explanation: "predict() applies the already-learned model to that new input."
+
+  - type: choice
+    question: "What comes 5th?"
+    options: ["Training data", "fit", "New input", "predict", "Output"]
+    correct: 4
+    explanation: "The output is what predict() actually returns - the prediction itself."
+
+  - type: completion
+    title: "fit() and predict(), Locked In"
+    content: >
+      ✓ fit() = learn from training examples
+
+      ✓ predict() = apply the learned model to new input
+
+      ✓ The full pipeline, now in real ML code vocabulary
+
+
+      Next up: **The Model Review** - your Arc 1 mastery challenge.

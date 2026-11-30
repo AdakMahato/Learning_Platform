@@ -1,0 +1,109 @@
+id: CC-6.8
+type: capstone
+arc: Arc 6 — When the Parser Breaks
+experience_number: '6.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Parser Incident Command
+short_description: The capstone. A genuinely unfamiliar malformed program - locate the first failure, build real evidence, diagnose without guessing, execute recovery, find any further errors, and produce a real Incident Dossier.
+difficulty: advanced
+estimated_time: 75
+objectives:
+  - Operate the complete diagnostic/recovery process end to end on a genuinely unfamiliar malformed program.
+  - Confirm that a successful recovery never implies the original input was natively valid.
+  - Produce and persist a real, engine-generated Incident Dossier and explain the chosen strategy's tradeoff.
+concepts:
+  - Recovery Strategy
+  - Incident Dossier
+  - Recovery Interpretation
+stages:
+  - type: visualization
+    title: "Incident Brief"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: incident_brief
+
+  - type: visualization
+    title: "Identify the First Failure"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: identify_first_failure
+
+  - type: visualization
+    title: "Build the Evidence Record"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: build_evidence_record
+
+  - type: visualization
+    title: "Diagnose Without Guessing"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: diagnose_without_guessing
+
+  - type: visualization
+    title: "Select Recovery Strategy"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: select_recovery_strategy
+
+  - type: visualization
+    title: "Execute Recovery"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: execute_recovery
+
+  - type: visualization
+    title: "Verify Resumption"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: verify_resumption
+
+  - type: visualization
+    title: "Find the Next Independent Error"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: find_next_independent_error
+
+  - type: visualization
+    title: "Recover Again"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: recover_again
+
+  - type: visualization
+    title: "Produce the Incident Dossier"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: produce_dossier
+
+  - type: visualization
+    title: "Explain the Strategy"
+    component: cc_arc6_capstone
+    require_completion: true
+    config:
+      mode: explain_strategy
+
+  - type: completion
+    title: "Parser Incident Command: Complete / Forge Update"
+    content: >
+      ✓ Operated the complete diagnostic/recovery process end to end on a genuinely unfamiliar malformed program
+
+
+      ✓ Confirmed a successful recovery never implies the original input was natively valid
+
+
+      ✓ Produced and persisted a real, engine-generated Incident Dossier
+
+
+      The compiler now knows what production to choose (Arc 4), how to execute those decisions (Arc 5), and how to diagnose and recover when execution breaks (Arc 6). The program is syntactically well-formed - or recoverable - but structure alone does not guarantee meaning. Is a syntactically valid program actually MEANINGFUL?

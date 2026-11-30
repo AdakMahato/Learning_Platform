@@ -1,0 +1,123 @@
+id: CC1-M5
+type: lab
+arc: "Arc 1 — From Signal to Decision"
+experience_number: '1.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "Trace the Whole Forward Pass"
+short_description: Follow one input through the 2-2-1 network, calculating every hidden pre-activation, every activation, the output logit and the score yourself - then do it again on a new input.
+difficulty: intermediate
+estimated_time: 17
+objectives:
+  - Compute each hidden pre-activation and activation from the weight matrix.
+  - Compute the output logit and apply sigmoid to obtain the score.
+  - Apply the stated label convention without overreading the score.
+  - Repeat a complete forward pass on a new input, showing every intermediate value.
+stages:
+  - type: visualization
+    design_id: CC1-M5-S1
+    title: "Load the parameters"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: forward_pass
+      view: load
+      intro: >
+        This is the mathematical centre of the arc. The network has two inputs, two hidden ReLU units and one sigmoid output. Its parameters were **assigned by
+        hand for teaching** - they were not learned. Review them, then trace the input **P1 = (0.8, 0.6)**.
+  - type: visualization
+    design_id: CC1-M5-S2
+    title: "Hidden unit 1"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: forward_pass
+      view: h1
+      intro: >
+        Only the first row of W⁽¹⁾ and its bias take part in this step - the highlighted wires. Values you have not calculated yet are shown as **?**.
+  - type: visualization
+    design_id: CC1-M5-S3
+    title: "Hidden unit 2"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: forward_pass
+      view: h2
+      intro: >
+        The second row is different: one of its weights is negative, so watch the sign of its second contribution.
+  - type: visualization
+    design_id: CC1-M5-S4
+    title: "Apply ReLU"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: forward_pass
+      view: relu
+      intro: >
+        Both pre-activations are known. Each hidden unit now turns its z into an activation a, element by element.
+  - type: visualization
+    design_id: CC1-M5-S5
+    title: "The output logit"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: forward_pass
+      view: logit
+      intro: >
+        The hidden activations become the inputs of the output unit. The same pattern repeats: weight × value, add up, add the bias.
+  - type: visualization
+    design_id: CC1-M5-S6
+    title: "Apply sigmoid"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: forward_pass
+      view: sigmoid
+      intro: >
+        The last step turns the logit into the score. Keep full precision in intermediate values and round only when you present the answer.
+  - type: visualization
+    design_id: CC1-M5-S7
+    title: "Read the result responsibly"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: forward_pass
+      view: read
+      intro: >
+        You have a number. What does it entitle you to say? The label comes from a **stated convention** (class 1 if s ≥ 0.5), the score comes from hand-set parameters.
+  - type: visualization
+    design_id: CC1-M5-S8
+    title: "A second input"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: forward_pass
+      view: second
+      intro: >
+        Same network, same parameters, new input P2 = (0.2, 0.1). Only the input changed - so every difference in the trace is explained by the input.
+  - type: visualization
+    design_id: CC1-M5-S9
+    title: "An independent forward pass"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: forward_pass
+      view: independent
+      intro: >
+        A new input. Nothing is shown for you to copy. Give the intermediate values - a correct score without the working is not enough.
+  - type: completion
+    title: "Every Number Accounted For"
+    content: >
+      ✓ Hidden pre-activation z⁽¹⁾ = W⁽¹⁾x + b⁽¹⁾ for each unit, then a⁽¹⁾ = ReLU(z⁽¹⁾)
+
+
+      ✓ Output logit z⁽²⁾ = W⁽²⁾a⁽¹⁾ + b⁽²⁾, then the score s = σ(z⁽²⁾)
+
+
+      ✓ The demo label is a stated convention, and the score is not a calibrated probability
+
+
+      ✓ A ReLU unit can be silenced for some inputs
+
+
+      *You followed one input. Next: what happens to the whole mapping when you turn the weights?*

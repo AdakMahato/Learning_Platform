@@ -1,0 +1,695 @@
+_milestones: &milestones
+  - VLANs
+  - Access
+  - Trunking
+  - Inter-VLAN
+  - Integration
+  - Diagnosis
+  - Complete
+
+id: vlan_lab
+
+type: lab
+
+section: "Enterprise Switching"
+
+title: "🔀 Separate the Network: VLANs & Inter-VLAN Routing"
+
+short_description: "One physical switch, several groups that must stay logically separate. Learn VLANs, trunking, and how to route between them."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 100
+
+objectives:
+  - "Explain what a VLAN is and why one physical switch can host multiple logical networks."
+  - "Distinguish access ports from trunk ports, and explain 802.1Q tagging."
+  - "Explain why inter-VLAN communication requires Layer-3 routing, and describe both router-on-a-stick and Layer-3 switching/SVI."
+  - "Connect VLANs to DHCP scopes and firewall/ACL policy."
+  - "Systematically diagnose common VLAN misconfigurations."
+
+concepts:
+  - "VLANs and broadcast domain segmentation"
+  - "Access ports vs. trunk ports"
+  - "802.1Q VLAN tagging"
+  - "Inter-VLAN routing (router-on-a-stick)"
+  - "Inter-VLAN routing (SVI / Layer-3 switching)"
+  - "VLAN troubleshooting"
+
+modern_connections:
+  - "VXLAN and data-center fabrics"
+  - "Cloud VPC/VNet segmentation"
+  - "SDN-controlled switching"
+
+stages:
+  # ===========================================================================
+  # VLAN FUNDAMENTALS
+  # ===========================================================================
+  - type: visualization
+    title: "One switch, many groups"
+    component: vlan_fundamentals
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: vlan_opening
+      section: opening_problem
+
+  - type: visualization
+    title: "What problem does a VLAN solve?"
+    component: vlan_fundamentals
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: vlan_problem
+      section: what_problem
+
+  - type: visualization
+    title: "VLAN Explorer"
+    component: vlan_fundamentals
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: vlan_explorer
+      section: vlan_explorer
+
+  - type: visualization
+    title: "VLAN IDs"
+    component: vlan_fundamentals
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: vlan_ids
+      section: vlan_ids
+
+  - type: visualization
+    title: "VLAN membership"
+    component: vlan_fundamentals
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: vlan_membership
+      section: vlan_membership
+
+  # ===========================================================================
+  # ACCESS PORTS + LAYER 2 BASICS
+  # ===========================================================================
+  - type: visualization
+    title: "Access ports"
+    component: vlan_access_ports
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: vlan_access
+      section: access_ports
+
+  - type: visualization
+    title: "Access port experiment"
+    component: vlan_access_ports
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: vlan_access_exp
+      section: access_experiment
+
+  - type: visualization
+    title: "VLAN vs. subnet"
+    component: vlan_access_ports
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: vlan_vs_subnet
+      section: vlan_vs_subnet
+
+  - type: visualization
+    title: "Broadcast domains"
+    component: vlan_access_ports
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: vlan_broadcast
+      section: broadcast_domains
+
+  - type: visualization
+    title: "MAC table + VLAN"
+    component: vlan_access_ports
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: vlan_mactable
+      section: mac_table_vlan
+
+  - type: choice
+    question: "PC A (VLAN 10) and PC C (VLAN 20) are both plugged into the same physical switch. Can they communicate directly at Layer 2?"
+    options:
+      - "Yes, since they share a switch"
+      - "No - different VLANs are different broadcast domains"
+      - "Only if their IP addresses are in the same subnet"
+      - "Only during business hours"
+    correct: 1
+    explanation: "This is exactly the access-port experiment you just ran - physical proximity to the same switch doesn't matter if the devices are in different VLANs."
+
+  # ===========================================================================
+  # TRUNKING
+  # ===========================================================================
+  - type: visualization
+    title: "Why do we need tagging?"
+    component: vlan_trunking
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: vlan_why_tag
+      section: why_tagging
+
+  - type: visualization
+    title: "IEEE 802.1Q"
+    component: vlan_trunking
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: vlan_8021q
+      section: 8021q_intro
+
+  - type: visualization
+    title: "Trunk ports"
+    component: vlan_trunking
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: vlan_trunk_ports
+      section: trunk_ports
+
+  - type: visualization
+    title: "Trunk interactive demonstration"
+    component: vlan_trunking
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: vlan_trunk_demo
+      section: trunk_demo
+
+  - type: visualization
+    title: "802.1Q tag inspector"
+    component: vlan_trunking
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: vlan_tag_inspector
+      section: tag_inspector
+
+  - type: visualization
+    title: "Access vs. trunk"
+    component: vlan_trunking
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: vlan_access_v_trunk
+      section: access_vs_trunk
+
+  - type: visualization
+    title: "Trunk allowed VLANs"
+    component: vlan_trunking
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: vlan_allowed
+      section: trunk_allowed_vlans
+
+  - type: visualization
+    title: "Native VLAN"
+    component: vlan_trunking
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: vlan_native
+      section: native_vlan
+
+  - type: visualization
+    title: "Multiple switches"
+    component: vlan_trunking
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: vlan_multi_switch
+      section: multiple_switches
+
+  # ===========================================================================
+  # INTER-VLAN ROUTING
+  # ===========================================================================
+  - type: visualization
+    title: "What happens between different VLANs?"
+    component: inter_vlan_routing
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: vlan_l3_boundary
+      section: l3_boundary
+
+  - type: visualization
+    title: "Default gateway per VLAN"
+    component: inter_vlan_routing
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: vlan_gateway
+      section: gateway_per_vlan
+
+  - type: visualization
+    title: "Inter-VLAN routing"
+    component: inter_vlan_routing
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: vlan_ivr_concept
+      section: inter_vlan_concept
+
+  - type: visualization
+    title: "Packet journey: VLAN 10 → VLAN 20"
+    component: inter_vlan_routing
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: vlan_packet_journey
+      section: packet_journey
+
+  - type: visualization
+    title: "Router-on-a-stick"
+    component: inter_vlan_routing
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: vlan_ros
+      section: router_on_a_stick
+
+  - type: visualization
+    title: "Router-on-a-stick: full packet journey"
+    component: inter_vlan_routing
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: vlan_ros_journey
+      section: router_stick_journey
+
+  - type: visualization
+    title: "Layer-3 switching / SVI"
+    component: inter_vlan_routing
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: vlan_svi
+      section: l3_switching_svi
+
+  - type: choice
+    question: "A router-on-a-stick packet crossing from VLAN 10 to VLAN 20 crosses the 802.1Q trunk how many times?"
+    options:
+      - "Zero - it stays within the switch"
+      - "Once"
+      - "Twice - once each direction"
+      - "It depends on the packet size"
+    correct: 2
+    explanation: "The packet travels from the switch to the router (tagged VLAN 10), then back from the router to the switch (tagged VLAN 20) - the trunk carries both legs of the journey."
+
+  # ===========================================================================
+  # INTEGRATION
+  # ===========================================================================
+  - type: visualization
+    title: "VLAN + DHCP"
+    component: vlan_integration
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: vlan_dhcp
+      section: vlan_dhcp
+
+  - type: visualization
+    title: "DHCP relay + VLAN"
+    component: vlan_integration
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: vlan_dhcp_relay
+      section: dhcp_relay_vlan
+
+  - type: visualization
+    title: "VLAN + Firewall/ACL"
+    component: vlan_integration
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: vlan_firewall
+      section: vlan_firewall
+
+  - type: visualization
+    title: "VLAN security"
+    component: vlan_integration
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: vlan_security
+      section: vlan_security
+
+  - type: visualization
+    title: "Preview: what about redundant links?"
+    component: vlan_integration
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: vlan_stp_preview
+      section: stp_preview
+
+  - type: concept
+    title: "VLAN + Subnet Design Example"
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      A quick worked example connecting everything so far, reusing the Subnetting Lab's own
+      methodology.
+    sections:
+      - title: "Mapping departments to VLANs and subnets"
+        content: >
+          Students (400 hosts) → VLAN 10 → an appropriately-sized subnet from the Subnetting Lab's
+          own minimum-prefix method. Faculty (100 hosts) → VLAN 20. Administration (60 hosts) →
+          VLAN 30. Guests (500 hosts) → VLAN 40. VLAN numbering and IP addressing are independent
+          design choices - they're often intentionally aligned (VLAN 10 ↔ the "10" subnet) purely
+          for administrative clarity, not because the numbers must match.
+
+  # ===========================================================================
+  # TROUBLESHOOTING + FINAL CHALLENGE
+  # ===========================================================================
+  - type: visualization
+    title: "VLAN troubleshooting workflow"
+    component: vlan_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: vlan_workflow
+      section: troubleshooting_workflow
+
+  - type: visualization
+    title: "Guided failure: wrong access VLAN"
+    component: vlan_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: vlan_fail_1
+      section: guided_failure_1
+
+  - type: visualization
+    title: "Guided failure: VLAN not on trunk"
+    component: vlan_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: vlan_fail_2
+      section: guided_failure_2
+
+  - type: visualization
+    title: "Guided failure: access/trunk mismatch"
+    component: vlan_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: vlan_fail_3
+      section: guided_failure_3
+
+  - type: visualization
+    title: "Guided failure: wrong gateway"
+    component: vlan_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: vlan_fail_4
+      section: guided_failure_4
+
+  - type: challenge
+    title: "Diagnose the VLAN Fault"
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      A partially-built campus network has a device that can't reach where it should. Investigate
+      port configuration, gateway configuration, firewall status, and a live link test - in
+      whatever order you choose - before diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-labeled - it could be a Layer-2, Layer-3, or policy problem."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: vlan_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: vlan_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: VLANs and Trunking"
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A consolidated reference for this Lab's Layer-2 concepts.
+    sections:
+      - title: "VLANs"
+        content: >
+          A **VLAN** is a logical Layer-2 segmentation mechanism - one physical switch, multiple
+          logical broadcast domains. A **VLAN ID** is an administrative identifier with no inherent
+          universal meaning. **VLAN membership** is determined by port configuration. VLANs and
+          subnets are often mapped one-to-one but are not the same thing - a VLAN is Layer-2, a
+          subnet is Layer-3.
+      - title: "Access and trunk ports"
+        content: >
+          An **access port** carries one VLAN's traffic, untagged, toward an end device. A
+          **trunk port** carries multiple VLANs' traffic between switches (or a switch and a
+          router), using **802.1Q tagging** to identify each frame's VLAN. A trunk's
+          **allowed-VLAN list** is an independent policy gate. **Native VLAN** handling for
+          untagged trunk traffic is configuration-dependent, not universal.
+
+  - type: concept
+    title: "📚 Reference: Inter-VLAN Routing"
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Reference material for crossing VLAN boundaries.
+    sections:
+      - title: "Why Layer 3 is required"
+        content: >
+          A plain Layer-2 switch cannot forward traffic between different VLANs - **inter-VLAN
+          routing** requires a Layer-3 device. **Router-on-a-stick** uses one physical router
+          interface with per-VLAN subinterfaces, reached via a trunk (crossed twice per
+          cross-VLAN packet). **Layer-3 switching/SVI** performs the same job inside the switch
+          itself using Switched Virtual Interfaces - no separate router or double trunk traversal
+          needed.
+      - title: "VLANs, DHCP, and firewalls"
+        content: >
+          DHCP scopes are assigned per VLAN/subnet, exactly as in the DHCP Puzzle; a relay can
+          still centralize the DHCP server itself. VLAN segmentation and firewall/ACL policy are
+          distinct, complementary controls - correct routing between VLANs never guarantees
+          traffic is actually permitted.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A dedicated correction for beliefs this Lab directly contradicts.
+    sections:
+      - title: "\"VLAN and subnet are the same thing\""
+        content: "**False.** A VLAN is Layer-2 logical segmentation; a subnet is a Layer-3 IP address space. They're often paired, never identical."
+      - title: "\"Devices on the same physical switch can always communicate directly\""
+        content: "**False.** You saw this directly in the access-port experiment - different VLANs block direct Layer-2 communication regardless of physical proximity."
+      - title: "\"Different VLANs can communicate through Layer 2\""
+        content: "**Not normally.** Layer-3 routing is required - the entire premise of inter-VLAN routing."
+      - title: "\"Trunk ports are faster ports\""
+        content: "**False.** Trunk vs. access describes what a port carries (multiple VLANs vs. one), not its speed."
+      - title: "\"Every Ethernet frame has an 802.1Q tag\""
+        content: "**False.** Tagging happens on trunk links; ordinary access-port traffic to end hosts is untagged."
+      - title: "\"VLAN 10 means a 10.x.x.x subnet\""
+        content: "**False.** VLAN IDs and IP addressing are independent - any numbering alignment is a deliberate administrative choice, not a rule."
+      - title: "\"Native VLAN always means VLAN 1\""
+        content: "**False.** Native VLAN is configuration-dependent, not a fixed universal default."
+      - title: "\"VLANs provide complete security\""
+        content: "**False.** VLAN segmentation and firewall/ACL policy are complementary, not substitutes - you saw this directly in the VLAN + Firewall section."
+      - title: "\"Creating a VLAN automatically creates an IP subnet\""
+        content: "**Not necessarily.** A VLAN is purely a Layer-2 construct until Layer-3 addressing is separately configured for it."
+      - title: "\"Inter-VLAN routing and routing to the Internet are the same thing\""
+        content: "**Not exactly.** Inter-VLAN routing moves traffic between local VLANs; reaching the Internet additionally involves NAT and an upstream connection."
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive"
+    journey:
+      title: "🔀 Separate the Network"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Optional context connecting VLANs to modern networking - none of this is required to
+      understand the core skills already covered.
+    sections:
+      - title: "Beyond traditional VLANs"
+        content: >
+          **Private VLANs** further restrict communication even within one VLAN. **Voice VLAN**
+          and **management VLAN** are common dedicated-purpose VLAN roles. **QinQ/VLAN stacking**
+          nests one 802.1Q tag inside another for service-provider scenarios, conceptually.
+      - title: "Data-center and cloud scale"
+        content: >
+          **VXLAN** extends VLAN-like segmentation across Layer-3 networks at much larger scale
+          than traditional 802.1Q's ~4000 VLAN limit allows. **EVPN** and modern **SDN-controlled
+          fabrics** manage this segmentation programmatically. Cloud **VPC/VNet** segmentation
+          uses conceptually similar isolation principles, even though the underlying mechanism
+          differs from on-premises VLANs.
+
+  - type: completion
+    title: "VLAN Design Complete"
+    content: >
+      ✓ VLANs and VLAN IDs
+
+      ✓ VLAN membership and access ports
+
+      ✓ Broadcast domains
+
+      ✓ 802.1Q tagging and trunk ports
+
+      ✓ Trunk allowed VLANs and native VLAN
+
+      ✓ VLAN vs. subnet
+
+      ✓ Inter-VLAN routing
+
+      ✓ Router-on-a-stick and Layer-3 switching/SVI
+
+      ✓ DHCP and firewall/ACL integration
+
+      ✓ Systematic VLAN troubleshooting
+
+
+      You can now take a subnet and turn it into a logical switched network, connect multiple
+
+      VLANs, and route between them.
+
+
+      But once we add redundant links between switches, another problem appears: Layer-2 loops.
+    next_action: "Continue to the next learning experience when you're ready."

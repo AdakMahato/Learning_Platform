@@ -1,0 +1,145 @@
+id: MLX-13.8
+
+type: capstone
+
+arc: "Arc 13 — The ML Incident Room"
+
+experience_number: "13.8"
+
+experience_index_in_arc: 8
+
+experience_count_in_arc: 8
+
+title: "The Final Hearing"
+
+short_description: "Can you defend your final recommendation under pressure?"
+
+difficulty: advanced
+
+estimated_time: 70
+
+prerequisites: []
+
+objectives:
+  - "Reveal the locked test result only after every prior decision is genuinely final."
+  - "Answer stakeholder questions from five different professional perspectives, several adapted to your own recorded decisions."
+  - "Choose a final recommendation (Deploy / Pilot / Revise / Reject / Collect more data) backed by evidence, uncertainty, and risk."
+  - "Produce a complete, fact-and-judgment-separated final investigation report."
+
+concepts:
+  - "Test-set reveal discipline"
+  - "Stakeholder communication"
+  - "Evidence-based final recommendation"
+  - "Professional reporting"
+
+stages:
+  - type: visualization
+    title: "Case Header"
+    component: ml_incident_dashboard
+    config:
+      instance_id: arc13_header
+      mode: header
+      incident_title: "PulseMart — Conflicting Quarterly Analytics Reports"
+
+  - type: text
+    title: "The Final Hearing"
+    content: >
+      Leadership has convened a hearing. Five stakeholders will question your investigation from five different
+      angles. Before that happens, one thing needs to happen first — the thing you've protected since MLX-13.4.
+
+  - type: concept
+    title: "Reveal the Locked Test Result"
+    content: "Only do this once framing, data policy, feature strategy, model family, and hyperparameters are truly final."
+  - type: visualization
+    title: "Final Test Reveal"
+    component: ml_model_trials_lab
+    require_completion: true
+    config:
+      instance_id: arc13_final_test
+      mode: final_test
+
+  - type: concept
+    title: "The Hearing Panel"
+    content: "Operations Lead, Data Science Lead, Compliance/Risk Lead, Finance Lead, and a Skeptical Analyst are waiting. Some questions below only appear because of decisions YOU made earlier."
+  - type: visualization
+    title: "Stakeholder Questions"
+    component: ml_final_hearing_lab
+    require_completion: true
+    config:
+      instance_id: arc13_hearing
+      mode: hearing
+      questions:
+        - {persona: "Operations Lead", text: "What problem did you actually solve?"}
+        - {persona: "Operations Lead", text: "Why is that a useful framing for our business?"}
+        - {persona: "Data Science Lead", text: "Why did you choose this metric?"}
+        - {persona: "Data Science Lead", text: "What did you discover about the data before modeling anything?"}
+        - {persona: "Compliance / Risk Lead", text: "What feature did you distrust, and why?"}
+        - {persona: "Compliance / Risk Lead", text: "Could leakage have influenced your results, even the ones you kept?"}
+        - {persona: "Data Science Lead", text: "Why this model over the others?"}
+        - {persona: "Skeptical Analyst", text: "Why not the strongest-looking alternative you tried?"}
+        - {persona: "Data Science Lead", text: "What happened during validation that shaped your decision?"}
+        - {persona: "Skeptical Analyst", text: "What experiment did you run that failed or didn't help?"}
+        - {persona: "Finance Lead", text: "What would happen to your conclusions if customer behavior shifted next quarter?"}
+        - {persona: "Operations Lead", text: "What is the biggest limitation of your recommendation?"}
+        - {persona: "Skeptical Analyst", text: "What would make you change your recommendation?"}
+        - {persona: "Finance Lead", text: "Would you deploy this today? Why or why not?"}
+        - {persona: "Compliance / Risk Lead", text: "What can you confidently claim?"}
+        - {persona: "Compliance / Risk Lead", text: "What can you NOT claim?"}
+        - {persona: "Operations Lead", text: "What would you investigate next?"}
+        - {persona: "Skeptical Analyst", text: "You prioritized accuracy on a dataset where most customers don't cancel — why is that defensible, or is it?", condition: "metric_is_accuracy"}
+        - {persona: "Data Science Lead", text: "Your PCA experiment retained a meaningful share of the variance — why doesn't that automatically mean it's a better representation for THIS prediction task?", condition: "used_pca"}
+        - {persona: "Skeptical Analyst", text: "A single decision tree can look great on training data. What did you actually do to guard against that here?", condition: "used_tree"}
+        - {persona: "Data Science Lead", text: "Why trust a forest of 200 trees over one interpretable model — what did that complexity actually buy you?", condition: "used_forest"}
+        - {persona: "Finance Lead", text: "A neural network is more expensive to explain and maintain than a logistic regression. Was the added complexity actually justified here?", condition: "used_neural_network"}
+        - {persona: "Skeptical Analyst", text: "You ran a clustering side-check — how do you know those groups are actually useful, rather than just mathematically real?", condition: "used_clustering"}
+
+  - type: concept
+    title: "Final Decision"
+    content: "Choose your recommendation and back it with evidence, uncertainty, and risk — not just a score."
+  - type: visualization
+    title: "Final Recommendation"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_final_decision
+      mode: board
+      final_recommendation: true
+      fields:
+        - {key: evidence, label: "Evidence supporting this recommendation", type: text}
+        - {key: uncertainty, label: "What remains uncertain", type: text}
+        - {key: risk, label: "Biggest risk if this recommendation is wrong", type: text}
+        - {key: next_action, label: "Recommended next action", type: text}
+
+  - type: concept
+    title: "The Final Report"
+    content: "Your complete ML Field Investigation Report — auto-compiled facts from your real case, plus your own judgment where judgment is required."
+  - type: visualization
+    title: "ML Field Investigation Report"
+    component: ml_final_hearing_lab
+    require_completion: true
+    config:
+      instance_id: arc13_report
+      mode: report
+
+  - type: text
+    title: "Case Closed"
+    content: >
+      You investigated an unfamiliar problem without being told the algorithm, task, or metric. You audited real
+      data, found a subtle and realistic leakage risk, ran fair experiments, tuned with validation evidence only,
+      diagnosed a failure you weren't warned about, accepted a real non-improvement as evidence, defended your
+      reasoning against a red team, and protected your test set until the very end. That is the complete,
+      transferable shape of independent ML practice this entire course was built toward.
+
+  - type: completion
+    title: "CASE CLOSED — INVESTIGATION COMPLETE"
+    content: >
+      ✓ Revealed the locked test result only after every decision was genuinely final
+
+      ✓ Answered stakeholder questions from five perspectives, several adapted to your own real decisions
+
+      ✓ Chose a final recommendation backed by evidence, uncertainty, and risk — not a raw score
+
+      ✓ Produced a complete, fact-and-judgment-separated final investigation report
+
+
+      This closes Arc 13 — The ML Incident Room, and the Machine Learning course.

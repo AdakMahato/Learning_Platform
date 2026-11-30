@@ -1,0 +1,235 @@
+id: MLX-5.1
+
+type: investigation
+
+arc: "Arc 5 — Classification"
+
+experience_number: "5.1"
+
+experience_index_in_arc: 1
+
+experience_count_in_arc: 7
+
+title: "Is This a Yes or No?"
+
+short_description: "The manager doesn't want an exact delivery time anymore. She wants one word: Late, or On Time."
+
+difficulty: beginner
+
+estimated_time: 28
+
+prerequisites: []
+
+objectives:
+  - "Distinguish a classification problem (categorical target) from a regression problem (numerical target)."
+  - "Define binary and multiclass classification and classify unfamiliar problem statements correctly."
+  - "Recognize that a numeric class label (0/1) encodes membership, not a measurable quantity."
+
+concepts:
+  - "Classification"
+  - "Binary classification"
+  - "Multiclass classification"
+  - "Class labels"
+
+stages:
+  - type: text
+    title: "A New Request From DashDrop"
+    content: |
+      You're back at DashDrop. The manager has a new request:
+
+      **"I don't need the exact delivery time anymore. I need to know whether the delivery is likely to be late."**
+
+      Here's a slice of the data your team has been collecting:
+
+      | distance_km | traffic | weather | vehicle_type | delivery_time |
+      |---|---|---|---|---|
+      | 3 | Low | Clear | Bike | 18 |
+      | 9 | High | Rain | Car | 52 |
+      | 5 | Medium | Clear | Bike | 27 |
+      | 12 | High | Rain | Van | 61 |
+      | 2 | Low | Clear | Bike | 14 |
+      | 7 | Medium | Rain | Car | 39 |
+      | 10 | High | Clear | Van | 48 |
+      | 4 | Low | Clear | Car | 20 |
+
+  - type: question
+    question: "Given the manager's request, what new column do you think needs to be added to this table - and what kind of values would it contain?"
+    feedback: >
+      A column like `late` (Yes/No) is exactly what's needed - not a number like delivery_time, but a
+      label describing which of two categories each delivery falls into.
+
+  - type: text
+    title: "The Full Table"
+    content: |
+      Here's the same data with that column added:
+
+      | distance_km | traffic | weather | vehicle_type | delivery_time | late |
+      |---|---|---|---|---|---|
+      | 3 | Low | Clear | Bike | 18 | No |
+      | 9 | High | Rain | Car | 52 | Yes |
+      | 5 | Medium | Clear | Bike | 27 | No |
+      | 12 | High | Rain | Van | 61 | Yes |
+      | 2 | Low | Clear | Bike | 14 | No |
+      | 7 | Medium | Rain | Car | 39 | No |
+      | 10 | High | Clear | Van | 48 | Yes |
+      | 4 | Low | Clear | Car | 20 | No |
+
+  - type: choice
+    question: "Compare 'Predict: 42 minutes' with 'Predict: Late / On Time.' What actually changed?"
+    options:
+      - "The features used to make the prediction changed"
+      - "The TARGET changed - from a numerical quantity to a category"
+      - "Nothing meaningful changed - they're the same kind of problem"
+    correct: 1
+    feedback_correct: "Right. The features (distance, traffic, weather...) could stay exactly the same - what changed is what we're asking the model to output: a number, or a category."
+    feedback_incorrect: "The features can stay identical. What changed is the target itself: delivery_time (a number) became late (a category) - that's the entire difference between regression and classification."
+
+  - type: concept
+    title: "Regression vs. Classification"
+    content: >
+      **Regression**: the target is a numerical quantity (e.g. `delivery_time` in minutes - could be
+      27.4, 52.1, any real number).
+
+
+      **Classification**: the target is categorical (e.g. `late` - only ever "Yes" or "No", never a
+      number in between).
+
+
+      Same kind of data, same kind of features, a genuinely different kind of question.
+
+  - type: concept
+    title: "Binary Classification"
+    content: >
+      A classification problem with exactly **two** possible classes is called **binary classification**.
+
+
+      `late` (Yes / No) is binary. So are:
+    sections:
+      - title: "More binary examples"
+        content: "Spam / Not Spam · Pass / Fail · Fraud / Not Fraud · Churn / Stay - every one of these has exactly two possible outcomes, even though the topics are completely different."
+
+  - type: choice
+    question: "Which of these is a binary classification problem?"
+    options:
+      - "Predicting a house's sale price"
+      - "Predicting whether an email is spam or not spam"
+      - "Predicting a student's exact exam score"
+    correct: 1
+    feedback_correct: "Right - spam/not-spam has exactly two possible categories, making it binary classification."
+    feedback_incorrect: "Spam/not-spam is the binary classification example - exactly two categories. The other two are both numerical targets (regression)."
+
+  - type: text
+    title: "Numeric Labels, Not Numeric Meaning"
+    content: >
+      To store class labels efficiently, they're often written as numbers: **On Time = 0, Late = 1**.
+
+  - type: question
+    question: "Does 'Late = 1' mean a late delivery is somehow twice as late as an on-time delivery (which is '0')? Explain your answer."
+    feedback: >
+      No. 0 and 1 here are just labels for two categories - not a measurable scale. This is exactly the
+      Arc 3 encoding lesson (ML-041/ML-044) applied to a target instead of a feature: a numeric code can
+      represent group membership without representing a meaningful quantity. "1" isn't "more" than "0" in
+      any numerical sense here.
+
+  - type: visualization
+    title: "Predict Before There's a Model"
+    component: ml_boundary_lab
+    require_completion: true
+    config:
+      instance_id: ml051_intuition
+      boundary_type: vertical
+      show_dataset_picker: false
+      class_names: ["On Time", "Late"]
+      x_label: "distance_km"
+      default_dataset: deliveries
+      min_tries: 2
+      datasets:
+        deliveries:
+          label: "DashDrop deliveries"
+          x: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+          classes: [0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1]
+          note: "One delivery at distance=8 is still on time despite the distance - real data has noise, exactly like Arc 1 taught."
+
+  - type: question
+    question: "A new delivery arrives: distance = 8 km. Before any formal model exists, what would you guess - Late or On Time - and why?"
+    feedback: >
+      Reasonable guesses point to "Late," since most deliveries past distance ≈ 7-8 in this data are late
+      - but the noisy exception at distance=8 (still on time) shows why a single feature won't always get
+      it right. That's exactly the kind of boundary-drawing problem the rest of this arc tackles formally.
+
+  - type: concept
+    title: "Multiclass Classification"
+    content: >
+      Not every classification problem has just two classes. If DashDrop wanted to predict delivery-time
+      **category** instead of just late/on-time, they might use:
+    sections:
+      - title: "Low / Medium / High"
+        content: "Three classes instead of two - this is multiclass classification: classification with more than two possible categories. The rest of this arc focuses mainly on binary classification, since the core ideas (boundaries, probabilities, thresholds, confusion matrices) are easiest to build there - but everything transfers to the multiclass case."
+
+  - type: choice
+    question: "A weather app predicts tomorrow's condition as one of: Sunny, Cloudy, Rainy, Snowy. What kind of problem is this?"
+    options:
+      - "Regression"
+      - "Binary classification"
+      - "Multiclass classification"
+    correct: 2
+    feedback_correct: "Right - four possible categories makes this multiclass classification."
+    feedback_incorrect: "Four possible weather categories (not two, not a number) makes this multiclass classification."
+
+  - type: choice
+    question: "TRANSFER 1: A bank wants to flag whether a transaction is fraudulent or not. What kind of problem?"
+    options:
+      - "Regression"
+      - "Binary classification"
+      - "Multiclass classification"
+    correct: 1
+    feedback_correct: "Right - Fraud / Not Fraud is exactly two categories."
+    feedback_incorrect: "Fraud / Not Fraud has exactly two possible outcomes - binary classification."
+
+  - type: choice
+    question: "TRANSFER 2: A hospital wants to predict a patient's exact recovery time in days. What kind of problem?"
+    options:
+      - "Regression"
+      - "Binary classification"
+      - "Multiclass classification"
+    correct: 0
+    feedback_correct: "Right - 'exact recovery time in days' is a numerical quantity, making this regression."
+    feedback_incorrect: "An exact numerical quantity (days) makes this regression, not classification at all."
+
+  - type: choice
+    question: "TRANSFER 3: A hospital wants to categorize a patient's condition as Mild, Moderate, or Severe. What kind of problem?"
+    options:
+      - "Regression"
+      - "Binary classification"
+      - "Multiclass classification"
+    correct: 2
+    feedback_correct: "Right - three disease-severity categories makes this multiclass classification."
+    feedback_incorrect: "Three categories (not two, not a number) makes this multiclass classification."
+
+  - type: choice
+    question: "TRANSFER 4: A subscription service wants to predict whether a customer will cancel (churn) or stay next month. What kind of problem?"
+    options:
+      - "Regression"
+      - "Binary classification"
+      - "Multiclass classification"
+    correct: 1
+    feedback_correct: "Right - Churn / Stay is exactly two categories, binary classification."
+    feedback_incorrect: "Churn / Stay has exactly two outcomes - binary classification."
+
+  - type: completion
+    title: "YOU CAN NOW TELL REGRESSION FROM CLASSIFICATION"
+    content: >
+      ✓ Recognized when a target is categorical instead of numerical
+
+      ✓ Defined binary and multiclass classification, with real examples
+
+      ✓ Rejected "1 means twice as much as 0" for class labels
+
+      ✓ Classified five unfamiliar scenarios correctly
+
+
+      Regression predicts a numerical quantity. Classification predicts a class. Now we need to figure out
+      how a model actually decides which class a new example belongs to.
+
+
+      Continuing this investigation: **Where Should the Boundary Go?**

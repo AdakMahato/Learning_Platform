@@ -1,0 +1,841 @@
+_milestones: &milestones
+  - Ports & Streams
+  - Sequence & ACKs
+  - Handshake
+  - Segmentation
+  - Flow Control
+  - Congestion Control
+  - Termination
+  - Diagnosis
+  - Complete
+
+id: tcp_workshop
+
+type: workshop
+
+section: "Transport Layer"
+
+title: "🌐 How Does TCP Actually Work?"
+
+short_description: "An application needs a reliable byte stream, but the network underneath can lose and reorder packets. Discover exactly how TCP makes that gap disappear."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 120
+
+objectives:
+  - "Calculate sequence numbers, cumulative ACKs, MSS, and segment counts by hand."
+  - "Distinguish flow control (rwnd) from congestion control (cwnd), and calculate the effective window."
+  - "Explain slow start, congestion avoidance, duplicate ACKs, and fast retransmit/recovery."
+  - "Explain the three-way handshake, TCP states, and connection termination."
+  - "Diagnose a realistic transport-layer performance problem independently."
+
+concepts:
+  - "Ports and sockets"
+  - "TCP sequence numbers and cumulative ACKs"
+  - "Three-way handshake and TCP states"
+  - "MSS and segmentation"
+  - "Flow control (rwnd) vs. congestion control (cwnd)"
+  - "Slow start, congestion avoidance, and fast retransmit"
+  - "Connection termination and TIME-WAIT"
+
+modern_connections:
+  - "QUIC and HTTP/3"
+  - "Head-of-line blocking"
+  - "TCP Cubic and BBR"
+
+stages:
+  # ===========================================================================
+  # PORTS & STREAMS
+  # ===========================================================================
+  - type: visualization
+    title: "Applications need ports"
+    component: tcp_ports_sockets
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: tcp_why_ports
+      section: why_ports
+
+  - type: visualization
+    title: "Source and destination ports"
+    component: tcp_ports_sockets
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: tcp_src_dest_ports
+      section: source_dest_ports
+
+  - type: visualization
+    title: "The socket concept"
+    component: tcp_ports_sockets
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: tcp_socket_concept
+      section: socket_concept
+
+  - type: visualization
+    title: "TCP vs. UDP"
+    component: tcp_ports_sockets
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: tcp_vs_udp_intro
+      section: tcp_vs_udp_intro
+
+  - type: visualization
+    title: "TCP is a byte stream"
+    component: tcp_ports_sockets
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: tcp_byte_stream
+      section: byte_stream
+
+  - type: choice
+    question: "An application writes \"HELLO\" then \"WORLD\" to a TCP socket. What does the receiving application see?"
+    options:
+      - "Two separate messages: \"HELLO\" and \"WORLD\""
+      - "An ordered byte stream that may simply read as \"HELLOWORLD\""
+      - "Whichever message arrives first, then the other is dropped"
+      - "TCP always preserves one write per segment"
+    correct: 1
+    explanation: "TCP does not preserve application message boundaries - it delivers an ordered byte stream. The receiver has no built-in way to know where one write ended and the next began, unless the application itself adds that information."
+
+  # ===========================================================================
+  # SEQUENCE & ACKS
+  # ===========================================================================
+  - type: visualization
+    title: "Why TCP needs sequence numbers"
+    component: tcp_sequence_ack
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: tcp_why_seq
+      section: why_sequence_numbers
+
+  - type: visualization
+    title: "Sequence number calculations"
+    component: tcp_sequence_ack
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: tcp_seq_calc
+      section: sequence_calc
+
+  - type: visualization
+    title: "Acknowledgements"
+    component: tcp_sequence_ack
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: tcp_acks
+      section: acks
+
+  - type: visualization
+    title: "Cumulative ACKs"
+    component: tcp_sequence_ack
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: tcp_cum_acks
+      section: cumulative_acks
+
+  - type: visualization
+    title: "Out-of-order arrival"
+    component: tcp_sequence_ack
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: tcp_ooo
+      section: out_of_order
+
+  - type: visualization
+    title: "Packet loss"
+    component: tcp_sequence_ack
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: tcp_packet_loss
+      section: packet_loss
+
+  - type: visualization
+    title: "RTT"
+    component: tcp_sequence_ack
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: tcp_rtt
+      section: rtt
+
+  - type: visualization
+    title: "Retransmission timeout concept"
+    component: tcp_sequence_ack
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: tcp_rto_concept
+      section: rto_concept
+
+  - type: visualization
+    title: "TCP RTT estimation"
+    component: tcp_sequence_ack
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: tcp_rtt_estimation
+      section: rtt_estimation
+
+  - type: choice
+    question: "A receiver has bytes 1000–1499 and 2000–2499, but 1500–1999 is still missing. What ACK does it send?"
+    options:
+      - "2500"
+      - "1500"
+      - "2000"
+      - "1000"
+    correct: 1
+    explanation: "Cumulative ACK indicates the next byte expected, continuously from the start - the gap at 1500-1999 means the ACK stays at 1500, even though later bytes (2000-2499) have already arrived."
+
+  # ===========================================================================
+  # HANDSHAKE
+  # ===========================================================================
+  - type: visualization
+    title: "The three-way handshake"
+    component: tcp
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: tcp_workshop_handshake
+      client_port: "51544"
+      server_port: "443"
+
+  - type: concept
+    title: "Why Three Steps?"
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      You just watched SYN, SYN-ACK, and ACK complete a connection. Why not just SYN and ACK?
+    sections:
+      - title: "Both sides need synchronization"
+        content: >
+          Both sides need to establish knowledge of sequence-number synchronization and confirm
+          bidirectional communication actually works. A two-step exchange would only confirm the
+          client can reach the server - not that the server's reply can reach back. The third step
+          closes that gap.
+      - title: "SYN and sequence numbers"
+        content: >
+          Each side chooses its own **Initial Sequence Number (ISN)**. In the handshake you just
+          ran: the client's SYN carries its ISN; the server's SYN-ACK carries its own ISN *and*
+          acknowledges the client's (ISN + 1) - since **SYN itself consumes one sequence number**.
+          The final ACK confirms the server's ISN + 1 in return. This exact detail is one students
+          very often get wrong - both sides advance their sequence number by 1 just to send the SYN.
+
+  # ===========================================================================
+  # SEGMENTATION
+  # ===========================================================================
+  - type: visualization
+    title: "Data transfer after the handshake"
+    component: tcp_mss_segmentation
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: tcp_data_after_hs
+      section: data_after_handshake
+
+  - type: visualization
+    title: "MSS"
+    component: tcp_mss_segmentation
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: tcp_mss
+      section: mss
+
+  - type: visualization
+    title: "Segmentation calculation"
+    component: tcp_mss_segmentation
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: tcp_seg_calc
+      section: segmentation_calc
+
+  # ===========================================================================
+  # FLOW CONTROL
+  # ===========================================================================
+  - type: visualization
+    title: "TCP flow control"
+    component: tcp_flow_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: tcp_flow_intro
+      section: flow_control_intro
+
+  - type: visualization
+    title: "Flow control calculation"
+    component: tcp_flow_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: tcp_flow_calc
+      section: flow_control_calc
+
+  - type: visualization
+    title: "Zero window"
+    component: tcp_flow_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: tcp_zero_window
+      section: zero_window
+
+  - type: visualization
+    title: "Flow control vs. congestion control"
+    component: tcp_flow_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: tcp_flow_v_cong
+      section: flow_vs_congestion
+
+  - type: choice
+    question: "rwnd is large, but throughput is still low because cwnd is small. What kind of problem is this?"
+    options:
+      - "Flow control - the receiver can't keep up"
+      - "Congestion control - the network path is the constraint"
+      - "Both equally"
+      - "Neither - this can't happen"
+    correct: 1
+    explanation: "cwnd being the binding constraint (smaller than rwnd) means the network, not the receiver, is limiting throughput - a congestion-control problem, not a flow-control problem."
+
+  # ===========================================================================
+  # CONGESTION CONTROL
+  # ===========================================================================
+  - type: visualization
+    title: "The congestion window (cwnd)"
+    component: tcp_congestion_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: tcp_cwnd_intro
+      section: cwnd_intro
+
+  - type: visualization
+    title: "Effective sending window"
+    component: tcp_congestion_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: tcp_eff_window
+      section: effective_window_calc
+
+  - type: visualization
+    title: "Bandwidth-delay product, once more"
+    component: tcp_congestion_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: tcp_bdp
+      section: bdp_connection
+
+  - type: visualization
+    title: "Slow start"
+    component: tcp_congestion_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: tcp_slow_start
+      section: slow_start
+
+  - type: visualization
+    title: "Slow start calculation"
+    component: tcp_congestion_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: tcp_ss_calc
+      section: slow_start_calc
+
+  - type: visualization
+    title: "Slow-start threshold (ssthresh)"
+    component: tcp_congestion_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: tcp_ssthresh
+      section: ssthresh
+
+  - type: visualization
+    title: "Congestion avoidance"
+    component: tcp_congestion_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: tcp_cong_avoid
+      section: congestion_avoidance
+
+  - type: visualization
+    title: "Duplicate ACKs"
+    component: tcp_congestion_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: tcp_dup_acks
+      section: duplicate_acks
+
+  - type: visualization
+    title: "Fast retransmit"
+    component: tcp_congestion_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: tcp_fast_retransmit
+      section: fast_retransmit
+
+  - type: visualization
+    title: "Fast recovery"
+    component: tcp_congestion_control
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: tcp_fast_recovery
+      section: fast_recovery
+
+  - type: choice
+    question: "cwnd is 12 MSS when a loss is detected. Under the classic Reno-style model, what happens?"
+    options:
+      - "cwnd resets to 1 MSS, ssthresh stays at 12"
+      - "ssthresh becomes 6 MSS, and cwnd drops to 6 MSS"
+      - "Nothing changes - TCP ignores isolated losses"
+      - "cwnd doubles to 24 MSS to compensate"
+    correct: 1
+    explanation: "Classic Reno-style loss response: ssthresh = cwnd / 2 = 6 MSS, and cwnd drops to the new ssthresh (fast recovery) - not all the way back to the slow-start minimum."
+
+  # ===========================================================================
+  # TERMINATION
+  # ===========================================================================
+  - type: visualization
+    title: "The four-way close"
+    component: tcp_termination
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: tcp_four_way
+      section: four_way_close
+
+  - type: visualization
+    title: "Termination states"
+    component: tcp_termination
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: tcp_term_states
+      section: termination_states
+
+  - type: visualization
+    title: "TIME-WAIT"
+    component: tcp_termination
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: tcp_time_wait
+      section: time_wait
+
+  - type: visualization
+    title: "RST — Reset"
+    component: tcp_termination
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: tcp_rst
+      section: rst
+
+  - type: visualization
+    title: "SACK and window scaling"
+    component: tcp_termination
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: tcp_sack_ws
+      section: sack_window_scaling
+
+  - type: visualization
+    title: "TCP throughput"
+    component: tcp_termination
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: tcp_throughput
+      section: throughput
+
+  - type: visualization
+    title: "Data-Link vs. TCP vs. QoS"
+    component: tcp_termination
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: tcp_layer_comparison
+      section: layer_comparison
+
+  - type: visualization
+    title: "TCP vs. UDP: a practical comparison"
+    component: tcp_udp_comparison
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: tcp_workshop_udp_compare
+
+  - type: visualization
+    title: "QUIC"
+    component: tcp_termination
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: tcp_quic
+      section: quic_intro
+
+  # ===========================================================================
+  # DIAGNOSIS
+  # ===========================================================================
+  - type: visualization
+    title: "Transport troubleshooting workflow"
+    component: tcp_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: tcp_ts_workflow
+      section: workflow
+
+  - type: visualization
+    title: "Guided incident: handshake failed"
+    component: tcp_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: tcp_ts_incident_handshake
+      section: guided_incident_handshake
+
+  - type: visualization
+    title: "Guided incident: congestion-limited"
+    component: tcp_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: tcp_ts_incident_congestion
+      section: guided_incident_congestion
+
+  - type: visualization
+    title: "Guided incident: receiver-limited"
+    component: tcp_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: tcp_ts_incident_receiver
+      section: guided_incident_receiver
+
+  - type: challenge
+    title: "The Connection Is Established, But the Transfer Is Slow"
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 7
+    description: >
+      DNS works, the TCP handshake succeeded, the application is running - but throughput is far
+      below expected. Investigate the handshake log, cwnd vs. rwnd analysis, retransmission log,
+      and MSS/MTU check - in whatever order you choose - before diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-labeled - a successful handshake doesn't mean the connection is healthy."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: tcp_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: tcp_ts_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Ports, Streams, and Reliability"
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      A consolidated reference for this Workshop's foundational concepts.
+    sections:
+      - title: "Ports, sockets, and byte streams"
+        content: >
+          **Ports** let one IP address host many simultaneous applications; a **socket** is
+          commonly identified by IP + port + protocol. **TCP is a byte stream** - it does not
+          preserve application message boundaries, only ordered bytes.
+      - title: "Sequence numbers and ACKs"
+        content: >
+          TCP **sequence numbers count bytes, not packets**. A **cumulative ACK** indicates the
+          next byte expected - not the last byte received - and stops advancing at the first gap,
+          even if later data has already arrived. **RTT/RTO** determine how long the sender waits
+          before assuming a segment was lost; real TCP's RTO calculation is more sophisticated than
+          any single fixed multiple of RTT.
+
+  - type: concept
+    title: "📚 Reference: Handshake Through Termination"
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      Reference material for connection lifecycle and window behavior.
+    sections:
+      - title: "Handshake, MSS, and windows"
+        content: >
+          The **three-way handshake** (SYN, SYN-ACK, ACK) synchronizes sequence numbers on both
+          sides - SYN itself consumes one sequence number. **MSS** = MTU - IP header - TCP header
+          in the common case. **Effective sending window = min(cwnd, rwnd)** - rwnd protects the
+          receiver (flow control); cwnd protects the network (congestion control) - genuinely
+          separate mechanisms.
+      - title: "Congestion control and termination"
+        content: >
+          **Slow start** roughly doubles cwnd each round until **ssthresh**, then **congestion
+          avoidance** grows roughly linearly. **3 duplicate ACKs** trigger **fast retransmit**; the
+          classic Reno-style **fast recovery** halves ssthresh and drops cwnd to match, rather than
+          resetting to the slow-start minimum. Connections close via a **four-way exchange**
+          (FIN/ACK/FIN/ACK), passing through **TIME-WAIT** for real protocol-correctness reasons -
+          not simply "so the server can close."
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      A dedicated correction for beliefs this Workshop directly contradicts.
+    sections:
+      - title: "\"TCP sends packets directly to the application\""
+        content: "**False.** TCP provides an ordered byte stream to the application - not discrete packets, as the byte-stream section demonstrated directly."
+      - title: "\"ACK equals the last byte received\""
+        content: "**False.** Under the cumulative-ACK model this Workshop teaches, ACK indicates the next byte *expected* - a distinction you applied directly in the cumulative-ACK exercise."
+      - title: "\"Sequence numbers count packets\""
+        content: "**False.** TCP sequence numbers count bytes in the stream, not packets or segments."
+      - title: "\"Flow control and congestion control are the same\""
+        content: "**False.** rwnd protects the receiver; cwnd protects the network - you worked through scenarios where each was independently the binding constraint."
+      - title: "\"cwnd and rwnd are the same\""
+        content: "**False.** Effective window is min(cwnd, rwnd) precisely because they're different limits from different sides of the connection."
+      - title: "\"One packet loss always means congestion\""
+        content: "**False.** TCP interprets certain loss/feedback conditions as a *potential* sign of congestion - not proof that every loss is congestion-caused."
+      - title: "\"TCP retransmission fixes congestion\""
+        content: "**False.** Retransmission recovers lost data; congestion *control* (cwnd reduction) is the separate mechanism that actually responds to congestion."
+      - title: "\"Data-link ARQ makes TCP reliability unnecessary\""
+        content: "**False.** Data-link reliability, where implemented, covers one local hop - TCP's reliability is end-to-end, across every hop in the path."
+      - title: "\"UDP has no checksum\""
+        content: "**Too absolute.** UDP includes checksum behavior, with IPv4/IPv6 details differing - it simply lacks TCP's retransmission/ordering/window mechanisms."
+      - title: "\"QUIC is simply TCP over UDP\""
+        content: "**False.** QUIC provides its own reliability and multiplexed streams with meaningfully different loss-handling behavior (no cross-stream head-of-line blocking) - not just TCP repackaged."
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive"
+    journey:
+      title: "🌐 How Does TCP Actually Work?"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      Optional context connecting classic TCP to modern implementations - none of this is required
+      to understand the core skills already covered.
+    sections:
+      - title: "Modern congestion control"
+        content: >
+          This Workshop taught the classic **Reno-style** educational model. Modern systems commonly
+          use algorithms like **Cubic** or **BBR**, with different growth/loss-response behavior -
+          the underlying goals (probe capacity, react to congestion signals) remain the same, but
+          the specifics differ meaningfully from the classic model.
+      - title: "Other TCP refinements"
+        content: >
+          **Delayed ACK** batches acknowledgments to reduce overhead. **Nagle's algorithm** batches
+          small writes to avoid many tiny segments. **ECN** lets routers signal congestion by marking
+          packets instead of dropping them. **TCP Fast Open** and **MPTCP** address handshake latency
+          and multi-path connections respectively - both meaningful departures from the single-path,
+          handshake-per-connection model this Workshop covered.
+
+  - type: completion
+    title: "Transport Layer Mastery Complete"
+    content: >
+      ✓ Ports and sockets
+
+      ✓ TCP as a byte stream
+
+      ✓ Sequence numbers and cumulative ACKs
+
+      ✓ RTT and RTO
+
+      ✓ The three-way handshake and TCP states
+
+      ✓ MSS and segmentation
+
+      ✓ Flow control (rwnd) vs. congestion control (cwnd)
+
+      ✓ Slow start, congestion avoidance, duplicate ACKs, fast retransmit/recovery
+
+      ✓ Connection termination and TIME-WAIT
+
+      ✓ TCP vs. Data-Link vs. QoS
+
+      ✓ Diagnosing a real transport-layer problem independently
+
+
+      You now understand how TCP turns an unreliable packet-switched network into a reliable
+
+      end-to-end byte stream, while adapting to both receiver limits and network congestion.
+
+
+      TCP and UDP carry application data, but networks contain many application-layer services. The
+
+      next step is to understand how those services actually communicate.
+    next_action: "Continue to the next learning experience when you're ready."

@@ -1,0 +1,106 @@
+id: TOC-4.1
+type: lab
+arc: Arc 4 — What If There Are Multiple Possibilities?
+experience_number: '4.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 6
+title: The Machine Doesn't Have to Choose Yet
+short_description: Confront deterministic commitment head-on - what happens when more than one destination is genuinely legal? Discover nondeterminism through a real branching computation tree, and learn why it is not randomness.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-3.6
+objectives:
+  - Recall why a DFA requires exactly one destination per state/symbol pair.
+  - Observe a genuinely legal situation with two possible destinations.
+  - Name and define nondeterminism precisely.
+  - Explain why nondeterminism is not randomness.
+  - Explore a real computation tree, including a branch that dies and a branch that succeeds.
+concepts:
+  - Nondeterminism
+  - NFA
+stages:
+  - type: text
+    title: "What If There Are Multiple Possibilities?"
+    content: >
+      Every machine you've built so far has exactly one legal next state for every situation. This
+      investigation asks: what if that were no longer required? What changes when a machine can
+      keep more than one possibility alive at once?
+
+  - type: visualization
+    title: "Retrieve: Exactly One Destination"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: retrieve_determinism
+
+  - type: visualization
+    title: "Two Legal Destinations"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: two_destinations
+
+  - type: visualization
+    title: "Nondeterministic"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: name_nondeterministic
+
+  - type: visualization
+    title: "Not Random"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: not_random
+
+  - type: visualization
+    title: "Explore the Computation Tree"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: computation_tree
+      instance_id: toc41_tree1
+      nfa_ref: intro_branching
+      title: "🌳 Build the Computation Tree"
+      input_options: ["ab", "aa", "ba"]
+
+  - type: visualization
+    title: "Watch a Branch Die, Watch a Branch Succeed"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: computation_tree
+      instance_id: toc41_tree2
+      nfa_ref: intro_branching
+      title: "🌳 Same Machine, Input 'ab'"
+      input_options: ["ab"]
+      focus: succeeds
+
+  - type: visualization
+    title: "One State, or Several"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: consolidate
+
+  - type: completion
+    title: "Nondeterminism, Introduced"
+    content: >
+      ✓ Retrieved why DFA determinism exists
+
+
+      ✓ Observed a genuinely legal situation with two possible destinations
+
+
+      ✓ Named nondeterminism precisely
+
+
+      ✓ Confirmed nondeterminism is not randomness
+
+
+      ✓ Explored a real computation tree, including a dying branch and a succeeding branch
+
+
+      Continuing this investigation: **Keep All the Possibilities**.

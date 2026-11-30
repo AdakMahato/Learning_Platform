@@ -1,0 +1,130 @@
+id: CC0-M7
+type: lab
+arc: "Arc 0 — The Case of Aster's Unreliable Alarm"
+experience_number: '0.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "The First Response Prototype"
+short_description: Configure, run and compare a small, transparent, layered response policy. It is better specified than the threshold rule - and still not proven safe. Find what can still fool it.
+difficulty: intermediate
+estimated_time: 14
+objectives:
+  - State what a deterministic teaching policy is, and is not.
+  - Configure bounded policy settings and see each one change real engine output.
+  - Step through a decision trace and compare the layered policy with the threshold-only rule.
+  - Identify a plausible failure mode that remains.
+stages:
+  - type: concept
+    design_id: M7-S1
+    title: "What this prototype is - and is not"
+    content: >
+      The goal is **not** "make the red light go away." The goal is to route evidence to an appropriate next step while avoiding
+      unsupported certainty, and while keeping the chance to detect a real developing problem.
+
+
+      The prototype is a small, **deterministic teaching policy**. It is not a machine-learned classifier, not a complete fire
+      detector, and not a deployable safety system. It has three response classes:
+
+
+      - **MONITOR** — no current pattern warrants an alert under this policy; keep collecting observations.
+
+      - **INSPECT / VERIFY** — evidence is anomalous, conflicting or insufficient; verify the source or gather another observation.
+
+      - **URGENT INVESTIGATION** — strong or corroborated evidence calls for immediate human investigation in the synthetic scenario.
+
+
+      These labels describe software decision structure in a fictional exercise. They do not prescribe real safety actions.
+
+  - type: visualization
+    design_id: M7-S2
+    title: "Configure the baseline"
+    component: aster_policy_lab
+    require_completion: true
+    config:
+      mode: configure_policy
+
+  - type: text
+    design_id: M7-S3a
+    title: "Inspect the starter policy"
+    content: >
+      The starter policy is transparent: six rules, evaluated together, and the **highest fired level wins**.
+
+
+      1. A **fresh smoke detection** routes to *URGENT INVESTIGATION*.
+
+      2. A **corroborated combination** — a rising trend, abnormal load and a concerning operator report — also routes to *URGENT
+      INVESTIGATION*, even if the temperature threshold has not been crossed.
+
+      3. A **threshold crossing, concerning trend, abnormal load, concerning report, or large sensor difference** routes at least to
+      *INSPECT / VERIFY*. A discrepancy never silently cancels an alert.
+
+      4. **Missing or stale critical evidence stays UNKNOWN** and prompts verification and continued monitoring. It is not treated as a
+      negative measurement. If other independent risk signals are present, the policy may recommend urgent investigation while
+      explicitly retaining the unknown state.
+
+      5. **No current anomaly and no critical unknowns** routes to *MONITOR*.
+
+
+      The few extra numbers it needs — a large-disagreement size, a concerning-rise rate, the station's usual load range — are
+      **illustrative teaching constants**, not safety-calibrated standards.
+
+  - type: visualization
+    design_id: M7-S3b
+    title: "Predict the policy"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m7_predict
+
+  - type: visualization
+    design_id: M7-S4
+    title: "Run the scenario set"
+    component: aster_policy_lab
+    require_completion: true
+    config:
+      mode: scenario_trace
+
+  - type: visualization
+    design_id: M7-S5
+    title: "Compare the legacy and layered policies"
+    component: aster_policy_lab
+    require_completion: true
+    config:
+      mode: policy_comparison
+
+  - type: visualization
+    design_id: M7-S6
+    title: "Conduct a counterexample test"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m7_counterexample
+
+  - type: visualization
+    design_id: M7-S7
+    title: "Save the experiment record"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m7_save
+
+  - type: completion
+    title: "A Prototype, Not a Proof"
+    content: >
+      ✓ Configured bounded settings and saw each change real engine output
+
+
+      ✓ Stepped through deterministic decision traces and compared the layered policy with the legacy rule
+
+
+      ✓ Named a failure mode that still remains
+
+
+      ✓ Saved the policy version, settings, scenario runs and conclusion to your Blueprint
+
+
+      *The first prototype is better specified, not proven safe. The next engineer must be able to reconstruct why you made these
+      choices and test whether the reasoning transfers to a new case.*

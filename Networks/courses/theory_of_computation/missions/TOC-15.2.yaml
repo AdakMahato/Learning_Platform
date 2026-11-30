@@ -1,0 +1,112 @@
+id: TOC-15.2
+type: lab
+arc: Arc 15 — Can Any Program Answer This?
+experience_number: '15.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Recognize, Even When You Cannot Decide
+short_description: Meet machines that accept every member of a language and never answer no, see exactly why swapping accept
+  and reject cannot recognize the complement, and classify real machines.
+difficulty: intermediate
+estimated_time: 65
+prerequisites:
+- TOC-15.1
+objectives:
+- Distinguish a recognizer from a decider using real machine behavior and rules.
+- Separate watching a run from an argument that it never halts.
+- Show with a real run why swapping accept and reject does not recognize the complement.
+- Preview how two recognizers can cooperate.
+concepts:
+- Turing-Recognizable Language
+- Nonhalting Behavior
+- Complement Recognizability
+stages:
+- type: visualization
+  title: A Machine That Never Says No
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: never_says_no
+    instance_id: toc152_never_says_no
+- type: visualization
+  title: Watch the Loop
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: watch_the_loop
+    instance_id: toc152_watch_the_loop
+- type: visualization
+  title: Recognizer Behavior
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: recognizer_behavior
+    instance_id: toc152_recognizer_behavior
+- type: visualization
+  title: Decider vs Recognizer
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: decider_vs_recognizer
+    instance_id: toc152_decider_vs_recognizer
+- type: visualization
+  title: What Happens to the Complement?
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: complement_question
+    instance_id: toc152_complement_question
+- type: visualization
+  title: The Naive Complement Trick
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: naive_complement
+    instance_id: toc152_naive_complement
+- type: visualization
+  title: Why the Swap Fails
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: why_swap_fails
+    instance_id: toc152_why_swap_fails
+- type: visualization
+  title: Two Recognizers Can Cooperate
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: recognizers_cooperate
+    instance_id: toc152_recognizers_cooperate
+- type: visualization
+  title: The Decision Race Preview
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: race_preview
+    instance_id: toc152_race_preview
+- type: visualization
+  title: Classify the Machine
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: classify_machine
+    instance_id: toc152_classify_machine
+- type: visualization
+  title: Recognition Review
+  component: tm_recognizer_behavior_lab
+  require_completion: true
+  config:
+    mode: recognition_review
+    instance_id: toc152_recognition_review
+- type: completion
+  title: Recognition Contract Filed
+  content: '✓ Ran recognizers that never say no
+
+
+    ✓ Saw why swapping accept and reject does not recognize the complement
+
+
+    ✓ Previewed two recognizers cooperating
+
+
+    Next: make that cooperation exact.'

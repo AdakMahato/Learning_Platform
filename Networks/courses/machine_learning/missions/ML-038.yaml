@@ -1,0 +1,127 @@
+id: ML-038
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Delete, Fill, or Ask Why?"
+
+short_description: "There is no single correct way to handle a missing value. Context decides."
+
+difficulty: intermediate
+
+estimated_time: 25
+
+prerequisites: []
+
+objectives:
+  - "Weigh the tradeoffs between removing, filling, flagging, investigating, or categorizing missing data."
+  - "Recognize that the right missing-value strategy depends on context, not a fixed rule."
+
+concepts:
+  - "Cleaning"
+  - "Missing-value handling"
+  - "Imputation"
+
+stages:
+  - type: text
+    title: "How Many Are Missing, Column by Column?"
+    content: >
+      Before deciding what to do about missing values, you'd first want to know how many there
+      are - and where.
+
+
+      **"How many missing values does each column contain?"**
+
+  - type: concept
+    title: "Asking Pandas Directly"
+    content: >
+      Pandas can answer this in one line:
+    sections:
+      - title: "df.isna().sum()"
+        content: >
+          `df.isna()` marks every cell True (missing) or False (present). `.sum()` then adds up
+          the Trues, column by column - giving you a missing-value count per column in one step.
+
+  - type: text
+    title: "Five Options, No Default Answer"
+    content: >
+      When you find missing values, you generally have five options:
+
+
+      **Remove** the rows. **Fill** them with a reasonable value. **Flag** them (keep, but mark
+      as uncertain). **Investigate** why they're missing before deciding anything. **Treat missing
+      itself as a meaningful category.**
+
+
+      None of these is automatically correct. The right choice depends on *how much* is missing,
+      *why* it's missing, and *what the data will be used for*.
+
+  - type: question
+    question: >
+      Scenario A — 2 ages are missing out of 10,000 rows. What would you do, and why?
+    feedback: >
+      Deleting these 2 rows is very reasonable here: the amount is tiny relative to the dataset,
+      so losing them barely affects anything, and there's no reason to believe they're missing
+      for a meaningful reason. This is one of the few cases where simple deletion is low-risk.
+
+  - type: question
+    question: >
+      Scenario B — 50% of salaries are missing. What would you do, and why?
+    feedback: >
+      This is a red flag, not a routine cleaning task. Half the values missing usually points to
+      a systematic problem - a broken form, a survey question people skipped, or a whole group
+      that was never asked. Deleting half your data (or guessing half your salaries) would be
+      risky. The right first step is usually to investigate *why* so much is missing before
+      choosing a fix.
+
+  - type: question
+    question: >
+      Scenario C — temperature readings are missing because a sensor failed for a few hours. What would you do, and why?
+    feedback: >
+      Here, imputation (filling in a reasonable estimate) is often defensible - e.g. the median
+      or mean temperature for that time of day, or an interpolation between the readings just
+      before and after the gap. The missingness has a known, understood cause (sensor failure),
+      and a reasonable estimate is unlikely to badly mislead anyone.
+
+  - type: question
+    question: >
+      Scenario D — a survey field says "not applicable" for some respondents. What would you do, and why?
+    feedback: >
+      "Not applicable" is itself information - it's not the same as "we don't know." Rather than
+      imputing a numeric value, it's often better to keep it as its own category (e.g. a
+      "not applicable" label), so the model or analysis can treat it distinctly rather than
+      being forced into a misleading number.
+
+  - type: choice
+    question: "In Scenario C, filling a temperature gap with the column's median value is an example of which technique?"
+    options:
+      - "Deletion"
+      - "Imputation"
+      - "Flagging"
+      - "Categorical encoding"
+    correct: 1
+    feedback_correct: "Right - replacing a missing value with a computed estimate (like the median) is called imputation."
+    feedback_incorrect: "Replacing a missing value with an estimate like the median is called imputation - that's the term for 'filling in' a plausible value."
+
+  - type: concept
+    title: "Reinforcement: Why Median, Often, Over Mean"
+    content: >
+      Recall from Arc 2: the median is less affected by outliers than the mean. When imputing a
+      missing numeric value, the median is frequently a safer default than the mean for exactly
+      that reason - a single extreme value elsewhere in the column won't drag the median as far
+      off-center.
+
+  - type: completion
+    title: "YOU CAN NOW REASON ABOUT MISSING-VALUE STRATEGY"
+    content: >
+      ✓ Weighed remove / fill / flag / investigate / categorize against real scenarios
+
+      ✓ Connected imputation back to Arc 2's median vs. mean lesson
+
+
+      Missing values were just one kind of problem. Next: what happens when the *same* real-world
+      event shows up twice?
+
+
+      Next: **Duplicate Detective**

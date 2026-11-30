@@ -1,0 +1,328 @@
+id: MLX-11.4
+
+type: investigation
+
+arc: "Arc 11 — Find the Hidden Directions"
+
+experience_number: "11.4"
+
+experience_index_in_arc: 4
+
+experience_count_in_arc: 7
+
+title: "Meet the Principal Components"
+
+short_description: "How does PCA find the directions mathematically?"
+
+difficulty: advanced
+
+estimated_time: 60
+
+prerequisites: []
+
+objectives:
+  - "Define PC1 as the direction of maximum variance in centered data, and PC2 as the highest-variance direction orthogonal to PC1."
+  - "Distinguish covariance from correlation, and build a real covariance matrix by hand from a small dataset."
+  - "Explain the eigen equation Cw = λw geometrically, and connect larger eigenvalues to more variance captured."
+  - "Compute cumulative explained variance from a short list of eigenvalues."
+  - "Read real sklearn PCA output (components_, explained_variance_, explained_variance_ratio_) as concrete, explained quantities."
+
+concepts:
+  - "Principal component (PC1, PC2, ...)"
+  - "Orthogonality"
+  - "Covariance vs correlation"
+  - "Covariance matrix"
+  - "Eigenvector / eigenvalue"
+  - "Sign ambiguity"
+  - "sklearn PCA API"
+
+stages:
+  - type: text
+    title: "The Mathematical Centerpiece"
+    content: >
+      You already know how to project onto ANY direction and measure its variance. PCA's job is to find the
+      directions actually worth keeping. This is the longest investigation in the arc for a reason - every new
+      idea here (covariance, eigenvectors, eigenvalues) is what makes that search efficient instead of a blind
+      angle-by-angle sweep.
+
+  - type: concept
+    title: "PC1, Restated"
+    content: >
+      Review the pipeline from MLX-11.2/11.3: center -> choose a unit direction -> project -> measure variance ->
+      maximize variance. **PC1 is defined as the direction of maximum variance in the centered data.**
+
+  - type: concept
+    title: "Why PC2?"
+    content: >
+      PC1 captures the single strongest direction of spread - but real clouds usually have variation left over in
+      other directions too. What variation is still unexplained after PC1 is removed?
+
+  - type: concept
+    title: "Orthogonality"
+    content: >
+      PCA's answer: look only among directions **perpendicular** to PC1. Two unit directions w1 and w2 are
+      orthogonal when **w1 · w2 = 0** - visually, a 90° angle between them.
+  - type: visualization
+    title: "Find the Direction Orthogonal to PC1"
+    component: ml_covariance_eigen_lab
+    require_completion: true
+    config:
+      instance_id: ml114_orthogonality
+      mode: orthogonality
+      angle_options: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170]
+      points:
+        - [-3.0, -2.179]
+        - [-2.647, -2.508]
+        - [-2.294, -2.041]
+        - [-1.941, -1.611]
+        - [-1.588, -1.652]
+        - [-1.235, -1.097]
+        - [-0.882, -0.781]
+        - [-0.529, -0.989]
+        - [-0.176, 0.16]
+        - [0.176, 0.353]
+        - [0.529, 0.303]
+        - [0.882, 0.756]
+        - [1.235, 1.277]
+        - [1.588, 1.365]
+        - [1.941, 1.688]
+        - [2.294, 1.643]
+        - [2.647, 2.563]
+        - [3.0, 2.751]
+
+  - type: concept
+    title: "PC2, Precisely"
+    content: >
+      **PC2 is the highest-variance direction subject to being orthogonal to PC1.** In 2D there is only one such
+      direction (up to sign); in higher dimensions, PC3 continues the pattern - highest variance among directions
+      orthogonal to BOTH PC1 and PC2, and so on. Each component captures a distinct orthogonal direction of
+      variation.
+
+  - type: concept
+    title: "Covariance, Not Yet Correlation"
+    content: >
+      To find these directions without a blind angle sweep, PCA needs to describe how every pair of features
+      varies together: **covariance**. Three real small datasets below show positive, negative, and near-zero
+      covariance - alongside their correlation, for direct contrast.
+  - type: visualization
+    title: "Covariance Patterns"
+    component: ml_covariance_eigen_lab
+    require_completion: true
+    config:
+      instance_id: ml114_covpairs
+      mode: covariance_pairs
+      datasets:
+        - label: "Positive covariance"
+          x_label: "X"
+          y_label: "Y"
+          x: [1, 2, 3, 4, 5, 6, 7, 8]
+          y: [1.94, 2.67, 6.93, 5.75, 7.61, 10.58, 9.59, 11.41]
+        - label: "Negative covariance"
+          x_label: "X"
+          y_label: "Y"
+          x: [1, 2, 3, 4, 5, 6, 7, 8]
+          y: [-1.01, -2.73, -4.79, -5.0, -6.36, -6.6, -10.06, -10.3]
+        - label: "Near-zero covariance"
+          x_label: "X"
+          y_label: "Y"
+          x: [1, 2, 3, 4, 5, 6, 7, 8]
+          y: [4.17, 4.89, 0.73, 8.28, 1.41, 3.32, 6.01, 2.51]
+  - type: question
+    question: "Covariance and correlation agreed on the SIGN (positive/negative/near-zero) in all three cases above. Are covariance and correlation the same measurement?"
+    feedback: >
+      No. Covariance is scale-dependent - multiply every Y value by 100 and the covariance number changes
+      dramatically, even though the underlying relationship hasn't. Correlation standardizes that relationship
+      onto a fixed -1 to 1 scale, which is why Arc 2 used correlation for comparing relationship strength, while
+      PCA specifically needs covariance's UNSTANDARDIZED scale information to find real variance-maximizing
+      directions.
+
+  - type: concept
+    title: "The Covariance Matrix"
+    content: >
+      For multiple features, all pairwise covariances (and each feature's own variance) are collected into one
+      matrix:
+
+      C_ij = Cov(X_i, X_j)
+
+      For two features: the diagonal holds each feature's own variance; the off-diagonal holds their covariance
+      (symmetric, since Cov(X1,X2) = Cov(X2,X1)).
+  - type: visualization
+    title: "Build a Real Covariance Matrix"
+    component: ml_covariance_eigen_lab
+    require_completion: true
+    config:
+      instance_id: ml114_covmatrix
+      mode: covariance_matrix
+      feature_names: ["X1", "X2"]
+      points:
+        - [2, 3]
+        - [3, 5]
+        - [5, 6]
+        - [6, 8]
+
+  - type: concept
+    title: "The Eigen Equation, Visually First"
+    content: >
+      Now the key move: **Cw = λw**. C is the covariance matrix - it describes how the data's variation is
+      structured. Most directions w, when "transformed" by C, would come out pointing a different way. An
+      **eigenvector** w is special: applying C to it only rescales it (by a factor λ) without changing its
+      direction. Think of it like this: some directions in the data get stretched more strongly than others when
+      you account for the data's covariance structure - eigenvectors are the directions that keep pointing the
+      same way while getting stretched, and **λ (the eigenvalue) is exactly how much stretch/variance that
+      direction carries.**
+
+  - type: concept
+    title: "Eigenvalue Ordering"
+    content: >
+      For PCA specifically: **larger eigenvalue = more variance captured along that direction.** So the
+      eigenvector with the largest eigenvalue λ1 is PC1, the next-largest λ2 gives PC2, and so on:
+      λ1 ≥ λ2 ≥ λ3 ≥ ...
+
+  - type: text
+    title: "The Simplest Possible Case"
+    content: "C = [[3, 0], [0, 1]] - already diagonal, so the arithmetic is trivial and the geometry is obvious."
+  - type: visualization
+    title: "Eigenvalues of a Diagonal Matrix"
+    component: ml_covariance_eigen_lab
+    require_completion: true
+    config:
+      instance_id: ml114_eigendiag
+      mode: eigen_diagonal
+  - type: question
+    question: "Given C = [[3,0],[0,1]], which axis is PC1 and why?"
+    feedback: "The x-axis, because its eigenvalue (3) is larger than the y-axis's eigenvalue (1) - PC1 is always the eigenvector with the LARGEST eigenvalue, regardless of which axis it happens to be."
+
+  - type: text
+    title: "Now a Correlated Case"
+    content: >
+      Real covariance matrices are rarely diagonal. Rather than forcing a difficult manual eigen-decomposition,
+      here are the REAL computer-generated eigenvectors and eigenvalues for the same elongated cloud from
+      MLX-11.2, overlaid directly on the data.
+  - type: visualization
+    title: "Real Eigenvectors on a Real Data Cloud"
+    component: ml_covariance_eigen_lab
+    require_completion: true
+    config:
+      instance_id: ml114_eigenoverlay
+      mode: eigen_overlay
+      points:
+        - [-3.0, -2.179]
+        - [-2.647, -2.508]
+        - [-2.294, -2.041]
+        - [-1.941, -1.611]
+        - [-1.588, -1.652]
+        - [-1.235, -1.097]
+        - [-0.882, -0.781]
+        - [-0.529, -0.989]
+        - [-0.176, 0.16]
+        - [0.176, 0.353]
+        - [0.529, 0.303]
+        - [0.882, 0.756]
+        - [1.235, 1.277]
+        - [1.588, 1.365]
+        - [1.941, 1.688]
+        - [2.294, 1.643]
+        - [2.647, 2.563]
+        - [3.0, 2.751]
+
+  - type: concept
+    title: "Sign Ambiguity, Formally"
+    content: >
+      Notice: nothing about the eigen equation Cw = λw pins down whether w or -w is "the" eigenvector - both
+      satisfy the equation with the same λ. **The sign of a principal component is not an absolute property of
+      the data.** Different software, or the same software run twice with a different internal ordering, can
+      legitimately flip a component's sign. Only the axis itself is meaningful.
+
+  - type: text
+    title: "Mini Numerical Practice"
+    content: "Three eigenvalues, already ranked: 7, 2, 1."
+  - type: question
+    question: "Which component comes first?"
+    feedback: "The one with eigenvalue 7 - PC1 is always the largest eigenvalue, PC2 the next, and so on."
+  - type: visualization
+    title: "What Proportion of Variance Does PC1 Explain?"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml114_evr_practice
+      metric: evr
+      mode: guided
+      inputs: {eigenvalues: [7, 2, 1], index: 1}
+
+  - type: concept
+    title: "Only Now: Real PCA Code"
+    content: |
+      Every idea above is exactly what this call does:
+
+      ```python
+      from sklearn.decomposition import PCA
+
+      pca = PCA(n_components=2)
+      X_pca = pca.fit_transform(X)
+      ```
+
+      `fit` learns the principal directions from the data (an eigen-decomposition of the covariance matrix, done
+      for you). `transform` projects observations into that new coordinate system. `fit_transform` does both in
+      one call.
+  - type: visualization
+    title: "Inspect Real PCA Output"
+    component: ml_pca_pipeline_lab
+    require_completion: true
+    config:
+      instance_id: ml114_fitinspect
+      mode: fit_inspect
+      n_components: 2
+      feature_names: ["x1", "x2"]
+      X:
+        - [-3.0, -2.179]
+        - [-2.647, -2.508]
+        - [-2.294, -2.041]
+        - [-1.941, -1.611]
+        - [-1.588, -1.652]
+        - [-1.235, -1.097]
+        - [-0.882, -0.781]
+        - [-0.529, -0.989]
+        - [-0.176, 0.16]
+        - [0.176, 0.353]
+        - [0.529, 0.303]
+        - [0.882, 0.756]
+        - [1.235, 1.277]
+        - [1.588, 1.365]
+        - [1.941, 1.688]
+        - [2.294, 1.643]
+        - [2.647, 2.563]
+        - [3.0, 2.751]
+
+  - type: question
+    question: "pca.explained_variance_ratio_ came out approximately [0.99, 0.01] for this cloud. Does that mean PC2 is useless?"
+    feedback: >
+      Not necessarily useless - it means PC2 captures very little of THIS dataset's variance, because the cloud is
+      strongly elongated along one direction. A different, more circular cloud would split variance more evenly
+      across both components. The ratio describes THIS data's shape, not a universal rule.
+
+  - type: text
+    title: "Debrief"
+    content: >
+      PCA is the computational version of the geometric idea you just built: find orthogonal directions ordered by
+      how much variance they capture. The eigen-decomposition is simply the efficient way to find ALL of those
+      directions at once, instead of sweeping through angles one at a time.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN HOW PCA FINDS ITS DIRECTIONS"
+    content: >
+      ✓ Defined PC1 (max variance) and PC2 (max variance, orthogonal to PC1) precisely
+
+      ✓ Distinguished covariance from correlation using three real computed examples
+
+      ✓ Built a real 2x2 covariance matrix from raw data, arithmetic included
+
+      ✓ Explained Cw = λw geometrically and confirmed the simple diagonal case (λ=3 -> x-axis, λ=1 -> y-axis) by hand
+
+      ✓ Read real eigenvectors/eigenvalues overlaid on an actual data cloud, including the sign-ambiguity caveat
+
+      ✓ Calculated cumulative explained variance from ranked eigenvalues (7/10 = 70%)
+
+      ✓ Connected every idea above to real sklearn PCA output: components_, explained_variance_, explained_variance_ratio_
+
+
+      Continuing this investigation: **How Much Information Did We Keep?**

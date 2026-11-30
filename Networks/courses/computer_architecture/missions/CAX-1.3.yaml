@@ -1,0 +1,115 @@
+id: CAX-1.3
+type: investigation
+arc: Arc 1 — Speaking in Bits
+experience_number: '1.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 10
+title: How Big Can a Number Get?
+short_description: A real machine's switch count is fixed in hardware. What does that actually limit, and what does a bare pattern even mean?
+difficulty: beginner
+estimated_time: 25
+prerequisites:
+  - CAX-1.2
+objectives:
+  - State the exact unsigned range of an n-bit field, for any n.
+  - Explain why a bit pattern is meaningless without a stated width and interpretation.
+  - Distinguish "more bits give more range" from "more bits give more precision."
+concepts:
+  - Fixed Width
+  - Unsigned Representation
+  - Magnitude
+  - Value vs Representation vs Interpretation
+stages:
+  - type: text
+    title: Switches Are Not Free to Add
+    content: >
+      Every example so far has quietly used exactly as many switches as fit the problem - four here,
+      eight there. A real machine doesn't get that luxury. Its switch count for a given piece of memory
+      is decided once, when it's built, and every number that memory will ever hold has to fit.
+
+
+      That fixed count is called the **width** of the field. Let's find out exactly what it limits.
+
+  - type: visualization
+    title: Change the width, watch the range
+    component: bit_playground
+    require_completion: true
+    config:
+      instance_id: cax1_range
+      mode: range
+      width: 4
+
+  - type: concept
+    title: The Unsigned Range Formula
+    content: >
+      Counting only ("how much," never "which direction") is called **unsigned** representation. Its
+      range follows directly from Experience 1's 2ⁿ rule.
+    sections:
+      - title: The formula
+        content: >
+          For a width of **n** bits, an unsigned field represents every whole number from **0 to 2ⁿ − 1**
+          - the "−1" is there because the count starts at 0, not 1. There are exactly 2ⁿ distinct values
+          (0 through 2ⁿ−1 inclusive), matching Experience 1's pattern count exactly.
+      - title: Worked - 4 bits
+        content: '2⁴ = 16 patterns, so the range is 0 to 16 − 1 = **0 to 15**.'
+      - title: Worked - 8 bits
+        content: '2⁸ = 256 patterns, so the range is 0 to 256 − 1 = **0 to 255**.'
+      - title: "How much, not which direction: magnitude"
+        content: >
+          The size of an unsigned value - ignoring any notion of direction or sign, since unsigned values
+          have none - is called its **magnitude**. Every unsigned value's magnitude is just its plain
+          decimal value.
+
+  - type: question
+    question: Using the same formula, what is the unsigned range for a 16-bit field? Show your calculation.
+    feedback: >
+      2¹⁶ = 65,536 patterns, so the range is 0 to 65,536 − 1 = **0 to 65,535**. The formula doesn't change
+      with width - only the arithmetic does.
+
+  - type: concept
+    title: More Bits Widens Range, Not Precision
+    content: >
+      It's tempting to assume "more bits" is a single, generic upgrade. For whole numbers, it specifically
+      buys **range** - how large a number can get - not precision in the sense of finer detail between
+      values. Every unsigned integer is still exact; a wider field just lets it count higher before running
+      out of room. (Precision in the sense of "gaps between representable values" becomes a real, different
+      question later in this arc, once fractional values are introduced - it does not apply the same way
+      to whole numbers.)
+
+  - type: text
+    title: A Pattern With No Context
+    content: 'Consider this 8-bit pattern, shown completely on its own, with nothing else stated:'
+
+  - type: visualization
+    title: The pattern in question
+    component: bit_playground
+    require_completion: false
+    config:
+      instance_id: cax1_ambiguous
+      mode: single_value
+      width: 8
+      allow_width_change: false
+
+  - type: question
+    question: >
+      Set the switches above to `11111111`. Before assuming this means "255": is there any other value
+      this exact same pattern could represent? What information would you need to know for certain?
+    feedback: >
+      There genuinely isn't enough information yet to say for certain - and that's the point, not an
+      oversight. As an 8-bit unsigned value it's 255. You'll see very soon (Experience 5) that the exact
+      same 8 bits, under a different agreed interpretation, is used to represent −1. A pattern of bits
+      has no meaning on its own - only a stated width AND a stated interpretation make it a specific
+      number.
+
+  - type: completion
+    title: Width and Interpretation, Established
+    content: >
+      ✓ The unsigned range formula, 0 to 2ⁿ − 1, verified at three widths
+
+      ✓ The core theme of this entire arc, stated for the first time: a bit pattern means nothing without
+      an agreed width and interpretation
+
+
+      Every pattern so far has meant "how much" - never "which direction." What happens when the machine
+      needs to represent a debt, a temperature below zero, or a step backward? Continuing this
+      investigation: **Needing Negative Numbers**.

@@ -1,0 +1,87 @@
+id: ML-077
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "RMSE: Back to the Original Units"
+
+short_description: "MSE ≈ 5.67. Take the square root, and you're back in minutes."
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Apply RMSE = √MSE and understand why the square root returns error to the target's original units."
+  - "Connect RMSE back to Arc 1's MAE as another way of summarizing prediction error."
+
+concepts:
+  - "Root Mean Squared Error"
+
+stages:
+  - type: text
+    title: "One More Step"
+    content: >
+      From the last activity: `MSE ≈ 5.67` (minutes²). To get back to plain minutes, take the
+      square root.
+
+  - type: concept
+    title: "The Formula"
+    content: "`RMSE = √MSE`"
+    sections:
+      - title: "Why square root undoes squaring"
+        content: >
+          MSE squared the units when it squared each residual. Taking the square root of the
+          whole thing reverses that - RMSE lands back in the target's original units (minutes,
+          here), not squared minutes.
+
+  - type: visualization
+    title: "Continue the Worked Example"
+    component: ml_mse_rmse_lab
+    require_completion: true
+    config:
+      instance_id: ml077_rmse
+      section: rmse_guided
+
+  - type: concept
+    title: "Interpreting RMSE Carefully"
+    content: >
+      RMSE ≈ 2.38 minutes is a genuine, in-units error summary - but it's still a single overall
+      number, not a per-prediction guarantee.
+    sections:
+      - title: "What it does NOT mean"
+        content: "It does NOT mean \"every single prediction is off by exactly 2.38 minutes.\" Some predictions are closer, some are further - RMSE (like MSE) especially reflects the influence of any larger individual errors."
+
+  - type: visualization
+    title: "Independent Practice: A New Triple"
+    component: ml_mse_rmse_lab
+    require_completion: true
+    config:
+      instance_id: ml077_practice
+      section: practice
+
+  - type: concept
+    title: "Reinforcement: RMSE vs. MAE"
+    content: >
+      Recall MAE from Arc 1 - the average of |actual − predicted|, also in the target's original
+      units. RMSE and MAE both answer "how big is the typical error?", but they answer it
+      differently: MAE treats every error equally per unit, while RMSE (through its MSE
+      foundation) reacts more strongly to a few large errors.
+
+  - type: completion
+    title: "YOU CAN NOW CALCULATE AND INTERPRET RMSE"
+    content: >
+      ✓ Applied RMSE = √MSE and returned to the target's original units
+
+      ✓ Avoided treating RMSE as a per-prediction guarantee
+
+      ✓ Connected RMSE back to MAE from Arc 1
+
+
+      Next: MAE, MSE, or RMSE - when would you reach for each?
+
+
+      Next: **MAE, MSE, or RMSE?**

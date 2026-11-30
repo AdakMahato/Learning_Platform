@@ -1,0 +1,138 @@
+id: CAX-7.5
+type: investigation
+arc: Arc 7 — Keep the CPU Fed
+experience_number: '7.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 7
+title: What Happens When the Cache Is Full?
+short_description: Associativity resolved conflicts by giving each block more than one home - but a set can still fill up completely. Predict the real eviction, compare replacement policies, then learn to tell misses apart by their real cause.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-7.4
+objectives:
+  - Predict, then verify, which block a set evicts under LRU before the policy is named.
+  - Compare LRU, FIFO, and random replacement on the identical access sequence and explain that none is universally optimal.
+  - Correctly classify a real miss as compulsory, capacity, or conflict, using the evidence, not intuition alone.
+concepts:
+  - LRU Replacement
+  - FIFO Replacement
+  - Random Replacement
+  - Compulsory Miss
+  - Capacity Miss
+  - Conflict Miss
+stages:
+  - type: text
+    title: "A Full Set Still Needs an Answer"
+    content: >
+      Even a 2-way, 4-way, or fully-associative set eventually fills completely. When a new block needs a way that
+      is already occupied, something resident has to leave. Which one?
+
+  - type: visualization
+    title: Predict the eviction before "LRU" is named
+    component: replacement_policy_lab
+    require_completion: true
+    config:
+      instance_id: cax7_5_lru
+      mode: lru_discovery
+
+  - type: concept
+    title: "LRU (Least Recently Used)"
+    content: >
+      **LRU** evicts whichever resident block was accessed longest ago. It is built on a real assumption: temporal
+      locality, from Experience 7.1, means a recently-touched block is more likely to be touched again soon than one
+      that has sat untouched.
+    sections:
+      - title: The real cost of implementing it
+        content: >
+          Tracking exact recency for every way, every access, requires real per-way bookkeeping. For a 2-way set this
+          is cheap; for a highly-associative cache with dozens of ways, exact LRU becomes expensive enough that real
+          designs often approximate it instead of tracking it perfectly.
+
+  - type: visualization
+    title: Compare LRU, FIFO, and random on the identical sequence
+    component: replacement_policy_lab
+    require_completion: true
+    config:
+      instance_id: cax7_5_compare
+      mode: policy_compare
+      blocks: [0, 1, 0, 2, 1, 3]
+
+  - type: concept
+    title: "FIFO and Random, and Why None Is Universal"
+    content: >
+      **FIFO** evicts whichever resident block arrived first, regardless of recent use - cheaper to track than LRU (a
+      simple counter, not per-access recency) but blind to reuse patterns LRU would catch. **Random** evicts an
+      arbitrary resident way - nearly free to implement, and surprisingly competitive on some workloads precisely
+      because it has no systematic blind spot for an adversarial access pattern to exploit.
+    sections:
+      - title: The real tradeoff
+        content: >
+          Your own comparison just showed these policies can produce genuinely different hit counts on the identical
+          sequence. The "best" policy is workload-dependent - there is no policy that dominates every access pattern,
+          only ones that cost more or less hardware to approximate real recency.
+
+  - type: choice
+    question: "A design with dozens of ways per set often uses an APPROXIMATION of LRU rather than exact LRU. Why?"
+    options:
+      - Exact LRU is mathematically impossible with more than 4 ways
+      - "Exact LRU requires tracking a full, precise recency ordering across every way on every single access - the bookkeeping cost grows quickly with way count, so real designs trade a small amount of eviction accuracy for a cheaper approximate scheme"
+      - Approximate LRU always performs strictly better than exact LRU
+    correct: 1
+    explanation: >
+      Exact recency tracking is a real hardware cost that scales with associativity - approximation schemes exist
+      specifically to keep most of LRU's benefit without paying for perfect tracking at high way-counts.
+
+  - type: text
+    title: "Not Every Miss Has the Same Cause"
+    content: >
+      A miss is a miss on the outside - but internally, three genuinely different situations can produce one. Telling
+      them apart tells you what would actually fix it.
+
+  - type: visualization
+    title: Diagnose real misses by cause, before the classification is revealed
+    component: replacement_policy_lab
+    require_completion: true
+    config:
+      instance_id: cax7_5_misstype
+      mode: miss_type_diagnosis
+      blocks: [0, 8, 16, 0, 8, 16]
+
+  - type: concept
+    title: "The Three Cs: Compulsory, Capacity, Conflict"
+    content: >
+      A **compulsory miss** happens the first time any block is ever referenced - unavoidable, regardless of cache
+      design. A **capacity miss** happens when the working set genuinely does not fit in the cache's total size, even
+      with perfect (fully-associative) placement. A **conflict miss** happens when the block WOULD have fit in a
+      same-size fully-associative cache, but this cache's limited associativity forced an eviction anyway.
+    sections:
+      - title: Why the distinction is practical, not academic
+        content: >
+          A compulsory miss cannot be fixed by any cache design change. A capacity miss is only fixed by a bigger
+          cache. A conflict miss can be fixed WITHOUT growing the cache at all - by adding associativity, exactly as
+          Experience 7.4 demonstrated.
+
+  - type: choice
+    question: "A team wants to reduce a workload's miss rate but cannot afford more total cache capacity. Which miss type, if it dominates, tells them associativity alone could still help?"
+    options:
+      - Compulsory misses
+      - Capacity misses
+      - "Conflict misses - these occur even though a same-size fully-associative cache would have fit the data, meaning more WAYS per set (not more total capacity) could eliminate them"
+    correct: 2
+    explanation: >
+      Conflict misses are specifically the ones a same-size, more-associative cache can eliminate - which is exactly
+      why classifying misses correctly changes what fix is worth trying.
+
+  - type: completion
+    title: "You Can Diagnose a Miss's Real Cause"
+    content: >
+      ✓ Predicted, then verified, a real LRU eviction before the policy was named
+
+
+      ✓ Compared LRU, FIFO, and random replacement, and explained why none is universally optimal
+
+
+      ✓ Classified real misses as compulsory, capacity, or conflict from the evidence
+
+
+      Continuing this investigation: **What Does a Cache Miss Really Cost?**

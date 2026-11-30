@@ -1,0 +1,177 @@
+# UCS619 QC0-M1 - The Brief: What Is a Quantum Computer Actually Computing?
+# Source: UCS619_ARC0_DESIGN_CONTRACTED.md section 3 (QC0-M1) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.1 and 4.
+mission:
+  id: QC0-M1
+  title: "The Brief: What Is a Quantum Computer Actually Computing?"
+  entry: >-
+    A logistics team says a quantum computer can solve its planning problem instantly. You are assigned to inspect the claim, not to accept it.
+  exit: >-
+    Put problem, encoding, quantum state, operations, measurement, classical post-processing and evaluation in the correct relationship.
+stages:
+  - id: QC0-M1-S1
+    cls: F
+    title: The claim on your desk
+    teaching: |
+      **Computation** here means a transformation from a specified input to a result under a stated model. A claim such as *"our quantum computer solves the planning problem instantly"* is only a claim until each part of it can be inspected.
+
+      For contrast, an ordinary workload: sorting 1,000 invoices by date on a laptop. Its input, method, result and cost are all easy to state. The logistics claim names none of them.
+    interaction:
+      kind: board_select
+      prompt: "Which part of the claim most needs evidence before you could believe it?"
+      options:
+        problem: "The problem: what exactly is being solved, for what input?"
+        hardware: "The hardware: which device was used?"
+        algorithm: "The algorithm: which procedure produced the answer?"
+        result: "The result: how good is the answer and how was it checked?"
+      board:
+        problem: "Missing: a precise problem statement, input size and what counts as a correct plan."
+        hardware: "Missing: device description, run conditions and how the device was used in a larger workflow."
+        algorithm: "Missing: the procedure, the resources it needs (for example oracle calls) and what is measured."
+        result: "Missing: output quality, success probability, verification and comparison with a capable classical method."
+      note: "No score here. Your choice only changes the investigation board; every item is worth asking about."
+  - id: QC0-M1-S2
+    cls: G
+    title: The system map
+    teaching: |
+      Real quantum computing is a pipeline, and part of it is ordinary classical computing:
+
+      1. a classical **input** (the problem instance),
+      2. **encoding** the problem into a quantum register,
+      3. the **quantum register / state**,
+      4. **allowed operations** applied to that state,
+      5. **measurement**, which gives classical outcomes,
+      6. **classical post-processing** of those outcomes,
+      7. **output verification** (is the answer actually good?).
+
+      Arrange the seven blocks in the order the information flows from problem to checked result.
+    interaction:
+      kind: order_cards
+      cards:
+        input: "Classical input (problem instance)"
+        encoding: "Problem encoding"
+        state: "Quantum register / state"
+        operations: "Allowed operations"
+        measurement: "Measurement"
+        post: "Classical post-processing"
+        verification: "Output verification"
+      initial: [measurement, input, verification, operations, post, state, encoding]
+    gate:
+      kind: order
+      key: [input, encoding, state, operations, measurement, post, verification]
+      hints:
+        - "Follow the information from the problem to the result."
+        - "Measurement must come before classical post-processing, and verification is last."
+      reveal: "Input -> encoding -> quantum register/state -> allowed operations -> measurement -> classical post-processing -> output verification. Measurement produces classical data, so everything after it is classical."
+  - id: QC0-M1-S3
+    cls: F
+    title: A four-candidate search toy
+    teaching: |
+      A tiny unstructured search: one marked item hides among *N* candidates. A classical scan checks candidates one by one and stops on a hit.
+
+      With the target equally likely to be anywhere, the scan makes between 1 and *N* checks: on average **(N + 1) / 2** and in the worst case **N**. For *N* = 4 that is a mean of 2.5 and a worst case of 4.
+
+      A quantum search statement is different in kind. It must specify the **oracle** (what is being asked), how many oracle calls are used, how many items are marked, the success probability and the overhead. It is not "magic guessing", and this toy does not claim any wall-clock speed-up.
+    interaction:
+      kind: search_toy
+      n_min: 2
+      n_max: 16
+      n_default: 4
+      classify:
+        prompt: "Label each quantity in the toy."
+        categories: {input: "Input", step: "Algorithm step", output: "Measured / returned output"}
+        items:
+          number of candidates: input
+          marked item: input
+          oracle query: step
+          check of one candidate: step
+          returned candidate index: output
+      note: "Formative. Your labels are checked for feedback only and carry no mission credit."
+  - id: QC0-M1-S4
+    cls: F
+    title: Prediction
+    teaching: |
+      Before the next board, commit to a prediction. The phrase **"uses quantum mechanics"** describes how a device works. Whether it is *faster* depends on the workload, the baseline it is compared with and the metric.
+    interaction:
+      kind: predict
+      question: 'Does the phrase "uses quantum mechanics" alone establish a speed advantage?'
+      options:
+        enough: "Yes, it is enough."
+        not_enough: "No, the workload and baseline are essential."
+      confidence_label: "How confident are you? (1 = guessing, 5 = certain)"
+      reflect:
+        enough: "Revisit this after S5: a device can use quantum mechanics and still lose to a good classical method on the same task."
+        not_enough: "Consistent with the course position. The next board shows which evidence fields are needed."
+      note: "Your prediction is kept for reflection. Confidence is never scored."
+  - id: QC0-M1-S5
+    cls: G
+    title: Investigation board
+    teaching: |
+      Two different things are easy to confuse: **theoretical query complexity** (how many oracle calls an algorithm needs under a stated model) and **end-to-end runtime** (everything a user waits for, including data loading, compilation and measurement repetitions).
+
+      Toggle the view below, then audit the evidence card: which fields that a fair comparison needs are **not** on it?
+    interaction:
+      kind: evidence_card
+      card:
+        workload: "Workload: vehicle-routing instance"
+        input_size: "Input size: 200 delivery stops"
+        hardware_brand: "Hardware: brand of device named in the press release"
+      algorithm_only_rows:
+        - "Stated resource: oracle calls (value quoted, assumptions not given)"
+      end_to_end_rows:
+        - "Data loading: not reported"
+        - "Compilation to device operations: not reported"
+        - "Measurement repetitions and classical post-processing: not reported"
+      options:
+        workload: "Workload"
+        input_size: "Input size"
+        hardware_brand: "Hardware brand named"
+        baseline: "A comparable, capable classical baseline"
+        quality: "Output quality / success probability / error"
+        runtime: "End-to-end wall-clock time including overhead"
+        scaling: "Scaling with input size"
+      prompt: "Select the fields the card is missing (at least two are needed to pass; a complete audit finds all four)."
+    gate:
+      kind: multiselect
+      correct: [baseline, quality, runtime, scaling]
+      decoy: [workload, input_size, hardware_brand]
+      min_true: 2
+      hints:
+        - "Check fairness, quality and cost: what would you need to compare two methods?"
+        - "Name one baseline field and one output-quality or end-to-end field."
+      misconception: "A hardware brand alone is not evidence of advantage."
+      reveal: "Missing: a capable classical baseline, output quality or success probability, end-to-end runtime including overhead, and how the result scales with input size. The workload, input size and hardware name are present but do not by themselves establish an advantage."
+  - id: QC0-M1-S6
+    cls: G
+    title: Debrief - classify six statements
+    teaching: |
+      "Quantum" names a **computational model**, not an automatic performance guarantee. Machine components (what the pipeline contains) are different from the evidence needed to judge a claim, and some statements are simply unsupported.
+
+      Classify each statement.
+    interaction:
+      kind: classify_cards
+      categories:
+        component: "System component"
+        evidence: "Evidence required"
+        unsupported: "Unsupported claim"
+      items:
+        register: "quantum register/state"
+        measurement: "measurement"
+        post: "classical post-processing"
+        workload: "workload definition"
+        baseline: "capable classical baseline"
+        faster: "any quantum circuit is faster"
+    gate:
+      kind: classify
+      key: {register: component, measurement: component, post: component, workload: evidence, baseline: evidence, faster: unsupported}
+      hints:
+        - "Separate the machine pipeline from the validity of a benchmark."
+        - "The register, measurement and classical post-processing are pipeline components; the problem and baseline are evidence."
+      reveal: "Components: quantum register/state, measurement, classical post-processing. Evidence required: workload definition, capable classical baseline. Unsupported: any quantum circuit is faster."
+worked_example:
+  title: Four-item unstructured search
+  text: "A classical scan needs 1-4 checks; mean 2.5 under a uniform target with stop-on-hit, worst case 4. A quantum-search statement must specify oracle calls, number of marked items, success probability and overhead. No wall-clock speed-up is claimed."
+misconceptions:
+  - '"Quantum computer" is a faster CPU.'
+  - Quantum hardware directly returns all answers.
+  - Measurement is the same as reading internal memory.
+  - Any quantum circuit provides an advantage.

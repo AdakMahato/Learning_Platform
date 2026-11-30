@@ -1,0 +1,216 @@
+id: CAX-5.5
+type: lab
+arc: Arc 5 — Upgrade the Brain
+experience_number: '5.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 9
+title: "CALL and RETURN, Built From What You Already Have"
+short_description: A shared block of instructions is needed from three different places. Predict - then actually watch - whether a plain JUMP can send execution back to the right caller. It can't, so CALL and RETURN are built from exactly the stack you already have, traced through nested calls and genuine self-calling recursion.
+difficulty: advanced
+estimated_time: 75
+prerequisites:
+  - CAX-5.4
+objectives:
+  - Explain why an unconditional JUMP cannot correctly return to a variable, runtime-determined caller.
+  - Connect the LIFO stack directly to the problem of remembering a return address.
+  - Trace CALL and RETURN as explicit stack operations plus a PC change, using isa_model_v2 directly.
+  - Verify a nested call returns to the correct caller at each level, not just the outermost one.
+  - Trace a genuinely self-calling program and count active stack frames at a specified depth.
+  - Explain recursion as an ordinary procedure call whose target happens to be its own code.
+concepts:
+  - Procedure Call
+  - Return Address
+  - Nested Calls
+  - Stack Frame
+  - Recursion
+stages:
+  # --- Part 1 — The Same Code, Needed From Everywhere --------------------
+  - type: text
+    title: A Real Problem This Course Hasn't Solved Yet
+    content: >
+      Three different places in a program need the exact same five instructions. Copying those instructions three
+      times would work, but wastes memory and invites the copies to drift out of sync. The obvious alternative: write
+      the block ONCE, and JUMP to it from all three places.
+
+  - type: visualization
+    title: Predict whether JUMP alone can solve this
+    component: call_return_lab
+    require_completion: true
+    config:
+      instance_id: cax5_5_motivate
+      mode: motivate_procedure
+
+  - type: concept
+    title: "The Real Requirement, Named"
+    content: >
+      Returning correctly needs the ACTUAL return address remembered at the moment of the call - not hardcoded in
+      advance, because it genuinely differs depending on which caller called it this time. A fixed JUMP target can
+      never vary based on runtime history; something else has to remember it.
+    sections:
+      - title: You already built exactly this mechanism
+        content: >
+          A call PUSHES its own return address before jumping to the shared code; the shared code POPS that address
+          back when it's done. Whichever caller called MOST RECENTLY is exactly what the stack remembers on top -
+          Experiences 5.3-5.4's LIFO stack, applied to a problem you hadn't even seen yet when you built it.
+
+  - type: choice
+    question: "Why can't the shared code's own final instruction simply be 'JUMP back to whoever called me'?"
+    options:
+      - It can - JUMP just needs the right syntax
+      - "JUMP's target is fixed at assembly time, baked into that one instruction - it has no mechanism to vary based on which caller happened to arrive this time"
+      - Shared code can never return anywhere
+    correct: 1
+    explanation: >
+      A JUMP instruction's target address is part of its own encoding, fixed once and for all when the program is
+      assembled - it cannot read "who called me this time" and adjust itself, because it has no memory of history at
+      all. The activity above just showed this concretely: whichever fixed target you picked, it was only ever
+      correct for one caller.
+
+  - type: concept
+    title: "Checkpoint — You Found Exactly What a Procedure Call Needs"
+    content: >
+      ✓ Explained precisely why a plain JUMP cannot correctly return to a variable, runtime-determined caller
+
+
+      ✓ Connected the LIFO stack directly to the problem of remembering a return address
+
+
+      ✓ Ran a real fixed-target JUMP against a second caller and watched it land at the wrong address - not just
+      argued abstractly that it would
+
+
+      The problem is fully understood, and you've watched it actually fail. Part 2 traces the real fix.
+
+  # --- Part 2 — CALL and RETURN, Built From What You Already Have --------
+  - type: text
+    title: "CALL and RETURN, Defined Precisely"
+    content: |
+      CALL target:  SP <- SP - 1  ;  Memory[SP] <- return address (the address AFTER this CALL)  ;  PC <- target
+      RET:          PC <- Memory[SP]  ;  SP <- SP + 1
+
+      Notice: RET is built from EXACTLY the same PUSH/POP mechanism as Experience 5.4 - nothing new is happening at
+      the hardware level, only a new NAME for "push/pop applied specifically to PC."
+
+  - type: visualization
+    title: Step through a call nested inside another call
+    component: call_return_lab
+    require_completion: true
+    config:
+      instance_id: cax5_6_trace
+      mode: call_return_trace
+      pc: 100
+      program:
+        100: "CALL 200"
+        101: "HALT"
+        200: "ADDI R1, R0, #1"
+        201: "CALL 210"
+        202: "ADDI R2, R0, #2"
+        203: "RET"
+        210: "ADDI R3, R0, #3"
+        211: "RET"
+      sp: 999
+      stack_limit: 990
+      show_recursion_note: false
+
+  - type: choice
+    question: "Right after the INNER call (to address 210) executes its own RET, where does execution land?"
+    options:
+      - Back at address 100, the very start
+      - "Back at address 202 - the instruction right after the inner CALL, exactly as that inner call's own return address specifies"
+      - Back at address 210 again, looping forever
+    correct: 1
+    explanation: >
+      Each RET pops exactly the return address ITS OWN matching CALL pushed - the inner call's RET returns to 202
+      (right after CALL 210), completely independent of the outer call's own, separately-saved return address (101).
+
+  - type: choice
+    question: "While the inner procedure (starting at 210) is running, how many return addresses are sitting on the stack?"
+    options:
+      - "None - only the most recent one matters"
+      - "Two - the outer call's return address (101) AND the inner call's return address (202), both still waiting"
+      - "One - they overwrite each other"
+    correct: 1
+    explanation: >
+      Every active, not-yet-returned-from call keeps its own return address on the stack simultaneously - that's
+      precisely what makes nesting (and, one level further, recursion) work correctly: the stack has room for as many
+      pending returns as there are calls currently in progress.
+
+  - type: concept
+    title: Recursion Is Not a New Mechanism
+    content: >
+      **Recursion** is simply a procedure whose own code happens to CALL itself. Each recursive call pushes ANOTHER
+      return address onto the exact same stack you just traced - there is no special "recursion stack" or dedicated
+      hardware feature. The ordinary CALL/RET mechanism, applied to code that calls its own address, is the entire
+      story.
+    sections:
+      - title: What would actually go wrong without a real stack
+        content: >
+          If return addresses were stored in a single fixed location instead of a stack, a second (recursive, or
+          simply nested) call would immediately overwrite the first call's saved return address - the outer call
+          could never find its way back. The stack's LIFO ordering is precisely what keeps every pending return
+          intact until it's actually used, in exactly the reverse order the calls were made.
+
+  - type: text
+    title: "Prove It: a Procedure That Actually Calls Itself"
+    content: >
+      The trace above nested two DIFFERENT procedures (200 calling 210) - genuine recursion needs a procedure calling
+      its OWN address. Below, the procedure at address 200 does exactly that: it runs one instruction, then CALLs 200
+      again. Step through it and watch the frame view grow with each self-call, not just assert that it would.
+      (This program has no way to stop itself yet - recognizing when to stop calling needs a conditional check, which
+      is exactly what the next investigation, A Real Loop, introduces. For now, just step a few times and watch the
+      stack.)
+
+  - type: visualization
+    title: Step through a procedure calling itself
+    component: call_return_lab
+    require_completion: true
+    config:
+      instance_id: cax5_6_recursion
+      mode: call_return_trace
+      pc: 100
+      program:
+        100: "CALL 200"
+        101: "HALT"
+        200: "ADDI R1, R0, #1"
+        201: "CALL 200"
+        202: "RET"
+      sp: 999
+      stack_limit: 990
+      show_recursion_note: false
+
+  - type: choice
+    question: >
+      Starting the program above from address 100: the outer CALL 200 executes, and then the procedure at 200 calls
+      itself two more times (three CALL instructions have now executed in total). How many return addresses are on
+      the stack at that point?
+    options:
+      - "One - self-calls don't push a new address, they reuse the existing one"
+      - "Three - every CALL, including a call to the procedure's own address, pushes its own separate return address, exactly like calling any other procedure"
+      - "Zero - recursion doesn't use the stack, it uses a separate mechanism"
+    correct: 1
+    explanation: >
+      CALL's own definition doesn't know or care whether its target happens to be "a different procedure" or "the
+      same procedure currently running" - it always pushes a return address and jumps. Three executed CALLs means
+      three pushed return addresses, exactly matching what you just stepped through: 101 from the outer call, then
+      202 twice more from each self-call (each pushed independently, at a different stack slot).
+
+  - type: completion
+    title: You Traced CALL and RETURN, Including Real Recursion
+    content: >
+      ✓ Traced CALL/RETURN as explicit stack operations plus a PC change, using this course's real teaching ISA
+
+
+      ✓ Verified a nested call returns to the correct caller at each level, using two independently-tracked return
+      addresses
+
+
+      ✓ Explained recursion as an ordinary procedure call whose target happens to be its own code - no new mechanism
+
+
+      ✓ Traced a genuinely self-calling program (not just two distinct nested procedures) and confirmed each self-call
+      pushes its own independent return address
+
+
+      Calling and returning correctly, even nested and self-referential, is now fully explained - except for how the
+      machine would ever decide to STOP calling itself. Continuing this investigation: **A Real Loop: CMP + BEQ +
+      JUMP**.

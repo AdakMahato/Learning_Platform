@@ -1,0 +1,164 @@
+# UCS619 QC1-M3 - Build and Scale Vectors
+# Source: UCS619_ARC1_DESIGN_CONTRACTED.md section 3 (QC1-M3) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.2 and 5.
+mission:
+  id: QC1-M3
+  title: Build and Scale Vectors
+  entry: >-
+    A quantum state is a vector of complex amplitudes. Before we can use one we must be able to build vectors, add them, scale them and measure them, always keeping the dimension in view.
+  exit: >-
+    Perform vector addition, scalar multiplication and norms over complex entries, and refuse dimension-mismatched operations.
+stages:
+  - id: QC1-M3-S1
+    cls: F
+    title: A vector is an ordered list
+    teaching: |
+      A **vector** is an *ordered* list of coordinates in a specified space, not a bag of values: `(1, 2)` and `(2, 1)` are different vectors. The number of coordinates is its **dimension**. In a complex vector space the coordinates are complex numbers, so `C^2` (two complex coordinates) has *real* dimension 4. Choose a dimension and set the coordinates.
+    interaction:
+      kind: form
+      lab: vec
+      lab_args: {op: coords}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "How many real numbers does it take to specify a vector in C^2?"
+          options: {a: "2", b: "4", c: "1"}
+          feedback: {a: "Two complex coordinates, each with a real and an imaginary part.", b: "Correct: 2 coordinates x 2 real numbers each.", c: "No: there are two complex coordinates."}
+      note: "Formative. Nothing here is scored."
+  - id: QC1-M3-S2
+    cls: G
+    title: Vector addition
+    teaching: |
+      Add vectors **coordinate by coordinate**: `(u1, u2) + (v1, v2) = (u1 + v1, u2 + v2)`. Only vectors of the *same dimension* can be added. Compute `(1, 2) + (3, -1)` and state its dimension.
+    interaction:
+      kind: form
+      lab: vec
+      lab_args: {op: add, u: "(1, i)", v: "(i, 1)"}
+      blocks:
+        - name: sum
+          type: grid
+          label: "Sum, a column vector of dimension 2"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: dim
+          type: numeric
+          fields: {n: "Dimension of the sum"}
+    gate:
+      kind: composite
+      parts:
+        sum: {kind: numeric, key: {r0c0: 4, r1c0: 1}, tol: 1.0e-9}
+        dim: {kind: numeric, key: {n: 2}, tol: 1.0e-9}
+      hints:
+        - "Add the first coordinates together and the second coordinates together."
+        - "1 + 3 and 2 + (-1)."
+      reveal: "(1, 2) + (3, -1) = (1+3, 2-1) = (4, 1). Dimension 2."
+  - id: QC1-M3-S3
+    cls: G
+    title: Scalar multiplication
+    teaching: |
+      A scalar multiplies **every** coordinate: `c (v1, v2) = (c v1, c v2)`. The scalar may be real or complex and the dimension is unchanged. For example `i (1, 2) = (i, 2i)`. Compute `(2 - i)(1, i)` component by component, using `i^2 = -1`.
+    interaction:
+      kind: form
+      lab: vec
+      lab_args: {op: scale, v: "(i, 1)", c: "1+i"}
+      blocks:
+        - name: prod
+          type: grid
+          label: "Result (2-i)(1, i), a column vector of dimension 2"
+          rows: 2
+          cols: 1
+          complex: true
+    gate:
+      kind: numeric
+      key: {r0c0_re: 2, r0c0_im: -1, r1c0_re: 1, r1c0_im: 2}
+      tol: 1.0e-9
+      hints:
+        - "Multiply the same scalar into each component separately."
+        - "First: (2-i)(1) = 2 - i. Second: (2-i)(i) = 2i - i^2 = 1 + 2i."
+      misconception: "Using the scalar on only one component."
+      reveal: "First component: (2-i)(1) = 2 - i. Second: (2-i)(i) = 2i - i^2 = 1 + 2i. Result (2-i, 1+2i), dimension 2."
+  - id: QC1-M3-S4
+    cls: G
+    title: Norm of a vector
+    teaching: |
+      The **norm** (length) of a vector is the square root of the sum of the squared *magnitudes* of its components: `||v|| = sqrt(|v1|^2 + |v2|^2 + ...)`. Use magnitudes, so complex entries give a real, nonnegative length. The connection to the inner product follows in M5. Compute the norms of `(3, 4)` and `(1, i)`.
+    interaction:
+      kind: form
+      lab: vec
+      lab_args: {op: norm, v: "(2, 1)"}
+      blocks:
+        - name: n
+          type: numeric
+          fields: {n1: "Norm of (3, 4)", n2: "Norm of (1, i)"}
+    gate:
+      kind: numeric
+      key: {n1: 5, n2: 1.4142135623730951}
+      tol: 1.0e-9
+      hints:
+        - "Sum the squared magnitudes first, then take the square root."
+        - "|1|^2 + |i|^2 = 1 + 1 = 2."
+      misconception: "Squaring the complex entry instead of its magnitude (for (1, i), 1 + i^2 = 1 - 1 = 0 would wrongly give a zero-length vector)."
+      reveal: "||(3, 4)|| = sqrt(9 + 16) = 5. ||(1, i)|| = sqrt(|1|^2 + |i|^2) = sqrt(2) = 1.414214..."
+  - id: QC1-M3-S5
+    cls: G
+    title: Dimension and orientation clinic
+    teaching: |
+      Some operations are invalid. Vectors of *different dimension* cannot be added. A column (ket) and a row of the same vector have different **shapes** (`2x1` versus `1x2`) but the same number of coordinates; going from a ket to a bra also conjugates (see M7).
+    interaction:
+      kind: form
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "Classify each expression."
+          items:
+            ok: "(1, 2) + (3, 4)"
+            bad: "(1, 2) + (1, 2, 3)"
+            sc: "i (1, 2)"
+            tr: "Writing the column (1, 2) as a row"
+          categories: {valid: "Valid operation", invalid: "Invalid operation (dimension mismatch)", shape: "Changes orientation (shape) only, not the number of coordinates"}
+    gate:
+      kind: classify
+      key: {ok: valid, bad: invalid, sc: valid, tr: shape}
+      hints:
+        - "Compare the dimensions before you operate."
+        - "2 versus 3 coordinates cannot be added; i(1, 2) = (i, 2i) keeps 2 coordinates; a row has the same coordinate count as the column."
+      item_feedback: {bad: "A 2-component and a 3-component vector have different dimensions: the interface refuses this sum."}
+      misconception: "Confusing row and column representations."
+      reveal: "(1,2)+(3,4) is valid. (1,2)+(1,2,3) is invalid (dimension 2 versus 3). i(1,2) = (i, 2i) is valid and keeps dimension 2. Writing a column as a row changes the shape (2x1 versus 1x2), not the number of coordinates."
+  - id: QC1-M3-S6
+    cls: G
+    title: Vector construction gate
+    teaching: |
+      Build a vector from basis instructions. With `e1 = (1, 0)` and `e2 = (0, 1)`, a combination `a e1 + b e2` is the vector `(a, b)`. Build `2 e1 - e2` and identify the expression that constructs it.
+    interaction:
+      kind: form
+      lab: vec
+      lab_args: {op: build, a: 3, b: 1}
+      blocks:
+        - name: v
+          type: grid
+          label: "The vector 2 e1 - e2, a column of dimension 2"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: expr
+          type: choice
+          prompt: "Which expression builds it?"
+          options: {ok: "2(1, 0) - (0, 1)", sw: "2(0, 1) - (1, 0)", add: "(2, 1)"}
+    gate:
+      kind: composite
+      parts:
+        v: {kind: numeric, key: {r0c0: 2, r1c0: -1}, tol: 1.0e-9}
+        expr: {kind: choice, key: ok}
+      hints:
+        - "Scale each basis vector, then add."
+        - "2 e1 = (2, 0) and -e2 = (0, -1)."
+      wrong_feedback: {sw: "That scales e2 by 2 and subtracts e1: it builds (-1, 2).", add: "(2, 1) is 2 e1 + e2; the sign of e2 is negative."}
+      reveal: "2 e1 - e2 = 2(1, 0) - (0, 1) = (2, 0) + (0, -1) = (2, -1). Two components."
+worked_example:
+  title: i (1, 2)
+  text: "i(1, 2) = (i, 2i), same dimension."
+misconceptions:
+  - A vector is an unordered bag of numbers.
+  - A complex scalar changes the dimension.
+  - Row and column representations are the same object.

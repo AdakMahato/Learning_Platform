@@ -1,0 +1,173 @@
+id: MLX-6.6
+
+type: investigation
+
+arc: "Arc 6 — Let the Data Reveal the Groups"
+
+experience_number: "6.6"
+
+experience_index_in_arc: 6
+
+experience_count_in_arc: 7
+
+title: "Beyond the Dots"
+
+short_description: "K-means handed you three colored clusters. It did not hand you what they mean."
+
+difficulty: intermediate
+
+estimated_time: 40
+
+prerequisites: []
+
+objectives:
+  - "Explain that cluster numbering is arbitrary and carries no inherent meaning or ranking."
+  - "Read cluster profiles to identify which features actually distinguish groups, using non-causal language."
+  - "Evaluate whether a mathematically valid clustering is stable, useful, and responsibly interpretable."
+
+concepts:
+  - "Cluster interpretation"
+  - "Cluster stability"
+  - "Responsible interpretation"
+
+stages:
+  - type: text
+    title: "Cluster 0, Cluster 1, Cluster 2"
+    content: >
+      K-means just handed back three groups from the customer data: Cluster 0, Cluster 1, Cluster 2.
+
+  - type: question
+    question: "Which of these three clusters is the 'best' one?"
+    feedback: >
+      None of them - "best" isn't a meaningful question here. Cluster numbering is completely arbitrary:
+      it's just the order the algorithm happened to assign labels in. Re-running K-means (especially with a
+      different initialization) could easily produce the exact same groups renumbered 2, 0, 1 instead.
+      Nothing about "Cluster 0" makes it first, best, or most important.
+
+  - type: visualization
+    title: "Cluster Profiles"
+    component: ml_cluster_profile
+    require_completion: true
+    config:
+      instance_id: ml066_profile
+      feature_names: [monthly_spend, visits_per_month, support_calls, days_since_last_purchase]
+      clusters:
+        "Cluster 0":
+          monthly_spend: 393
+          visits_per_month: 13
+          support_calls: 0.6
+          days_since_last_purchase: 3.4
+        "Cluster 1":
+          monthly_spend: 51
+          visits_per_month: 2.4
+          support_calls: 2.4
+          days_since_last_purchase: 18
+        "Cluster 2":
+          monthly_spend: 150
+          visits_per_month: 2.4
+          support_calls: 5.0
+          days_since_last_purchase: 35
+
+  - type: question
+    question: "Which features make Cluster 1 different from Cluster 2, given they have almost identical visits_per_month?"
+    feedback: >
+      support_calls (2.4 vs. 5.0) and days_since_last_purchase (18 vs. 35) are what actually separate
+      them - visits_per_month alone wouldn't tell them apart at all. **These features are associated with
+      the observed difference between the clusters** - that's a description, not a causal claim about why
+      any individual customer behaves the way they do.
+
+  - type: question
+    question: "Propose a short, descriptive name for each of the three clusters, based on their profiles."
+    feedback: >
+      Reasonable names: Cluster 0 → \"Frequent High-Value\" (high spend, high visits, almost no support
+      issues). Cluster 1 → \"Occasional Low-Touch\" (low spend, low visits, moderate support calls). Cluster
+      2 → \"Infrequent, Support-Heavy\" (moderate spend, low visits, most support calls, longest time since
+      purchase). These names come from YOUR interpretation of the profile - the algorithm never produced
+      them and has no concept of what any of these numbers mean in business terms.
+
+  - type: text
+    title: "Are They Useful?"
+    content: >
+      A different scenario: mathematically, K-means finds three genuinely clean, well-separated clusters in
+      a dataset. But the marketing team looks at the profiles and realizes they'd run the exact same
+      campaign for all three groups regardless.
+
+  - type: question
+    question: "Is this clustering useful, even though it's mathematically valid?"
+    feedback: >
+      Not really - **mathematical structure does not guarantee business value.** A clustering can be
+      completely valid (tight, well-separated, stable) and still be useless if nobody can or will act
+      differently based on which group a customer falls into. Usefulness is a separate question from
+      mathematical validity.
+
+  - type: text
+    title: "Stability"
+    content: >
+      The same customer data, clustered five separate times with five different random initializations.
+
+  - type: choice
+    question: "If all five runs produce nearly the same three groups (just possibly renumbered), what does that suggest? If the group memberships change substantially between runs, what does THAT suggest?"
+    options:
+      - "Stable results across runs suggest a genuine, reliable structure; unstable results suggest the 'clusters' may be more an artifact of one particular run than a real pattern"
+      - "It doesn't matter either way - any single K-means run is equally trustworthy"
+    correct: 0
+    feedback_correct: "Right - stability across multiple runs is real evidence the structure is genuine, not a fluke of one initialization. Instability is a warning sign, not proof of failure, but it should lower your confidence."
+    feedback_incorrect: "It matters a great deal - stable results across different initializations are evidence of a genuine pattern; highly unstable results suggest the grouping may be more coincidental than real. Perfect stability isn't an absolute requirement, but it's important evidence either way."
+
+  - type: concept
+    title: "Responsible Interpretation"
+    content: >
+      A cluster is not automatically a real "type of person."
+    sections:
+      - title: "Prefer this"
+        content: "\"Cluster 2 contains observations with these observed feature patterns: lower spend, more support calls, longer time since purchase.\""
+      - title: "Avoid this"
+        content: "\"Cluster 2 is the type of person who...\" - clusters describe patterns in the specific features you chose to measure. They do not reveal personality, morality, or any protected/sensitive characteristic, and treating a mathematical grouping as a definitive statement about who someone \"is\" goes well beyond what the data actually supports."
+
+  - type: visualization
+    title: "TRANSFER: A New Dataset"
+    component: ml_cluster_profile
+    require_completion: true
+    config:
+      instance_id: ml066_transfer
+      feature_names: [session_length_min, pages_viewed, cart_abandon_rate]
+      clusters:
+        "Cluster 0":
+          session_length_min: 12
+          pages_viewed: 8
+          cart_abandon_rate: 0.1
+        "Cluster 1":
+          session_length_min: 3
+          pages_viewed: 2
+          cart_abandon_rate: 0.7
+
+  - type: question
+    question: "For this new website-visitor dataset, what would make you actually TRUST these two clusters as meaningful, rather than just accepting them because the algorithm produced them?"
+    feedback: >
+      Reasonable evidence includes: the clusters remaining stable across different runs/initializations, the
+      profile differences being large and clearly interpretable (not noisy or marginal), the grouping
+      matching something a domain expert would find plausible, and the segmentation actually being
+      actionable for a real decision - not evidence like "the algorithm ran without an error," which proves
+      nothing about meaningfulness.
+
+  - type: completion
+    title: "YOU CAN NOW INTERPRET CLUSTERS RESPONSIBLY"
+    content: >
+      ✓ Confirmed cluster numbering is arbitrary and carries no ranking
+
+      ✓ Read cluster profiles to find which features actually distinguish groups
+
+      ✓ Named clusters from interpretation, understanding the algorithm never names anything
+
+      ✓ Recognized that mathematical structure does not guarantee business usefulness
+
+      ✓ Used stability across runs as evidence for (or against) a genuine pattern
+
+      ✓ Committed to describing clusters by observed feature patterns, never as a "type of person"
+
+
+      The algorithm discovers structure. Humans still have to decide whether the structure is meaningful,
+      stable, useful, and responsibly interpretable. Now you must do the whole investigation yourself.
+
+
+      Continuing this investigation: **Discover the Customer Segments**

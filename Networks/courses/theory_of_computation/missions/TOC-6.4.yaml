@@ -1,0 +1,135 @@
+id: TOC-6.4
+type: workshop
+arc: Arc 6 — Turn One Machine Into Another
+experience_number: '6.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 6
+title: Remove What We Don't Need
+short_description: Which DFA states actually have different future behavior? Remove unreachable states first, then merge reachable states that no continuation can ever tell apart - DFA minimization.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-6.3
+objectives:
+  - Explain why unreachable states can be removed without changing the language.
+  - Build and read a state-pair distinguishability table, including the base case and propagation.
+  - Explain why one distinguishing continuation is enough to mark a pair.
+  - Minimize an unfamiliar DFA independently and defend why a remaining pair cannot be merged.
+concepts:
+  - Distinguishable States
+  - Equivalent States
+  - State-Pair Table
+  - Table Filling
+  - Partition Refinement
+  - Minimized DFA
+stages:
+  - type: visualization
+    title: "A Redundant DFA"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: redundant_dfa
+      instance_id: toc64_redundant
+
+  - type: visualization
+    title: "Reachability First"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: reachability_first
+      instance_id: toc64_reachfirst
+
+  - type: visualization
+    title: "Remove Unreachable States"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: remove_unreachable
+      instance_id: toc64_removeunreach
+
+  - type: visualization
+    title: "Compare Two States by Future Behavior"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: compare_future_behavior
+      instance_id: toc64_future
+
+  - type: visualization
+    title: "The State-Pair Table"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: pair_table
+      instance_id: toc64_pairtable
+
+  - type: visualization
+    title: "Initial Marking"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: initial_marking
+      instance_id: toc64_initmark
+
+  - type: visualization
+    title: "Propagating Distinguishability"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: propagate
+      instance_id: toc64_propagate
+
+  - type: visualization
+    title: "Why One Witness Is Enough"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: one_witness_enough
+      instance_id: toc64_onewitness
+
+  - type: visualization
+    title: "Merge the Unmarked Pairs"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: merge
+      instance_id: toc64_merge
+
+  - type: visualization
+    title: "Verify the Reduced DFA"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: verify_reduced
+      instance_id: toc64_verifyreduced
+
+  - type: visualization
+    title: "Partition Refinement — an Alternate View"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: partition_refinement
+      instance_id: toc64_partition
+
+  - type: visualization
+    title: "Defend the Minimal Machine"
+    component: minimization_lab
+    require_completion: true
+    config:
+      mode: defend_minimal
+      instance_id: toc64_defend
+      dfa_ref: case_c
+
+  - type: completion
+    title: "Remove What We Don't Need — Complete"
+    content: >
+      ✓ Removed unreachable states, then built the full state-pair distinguishability table
+
+
+      ✓ Propagated distinguishability using witness symbols, and merged what remained equivalent
+
+
+      ✓ Cross-validated table-filling against partition refinement, and defended an independent minimization
+
+      You can now reduce any DFA to its minimum number of states, safely. Next: turn that minimal machine
+      back into a regular expression.

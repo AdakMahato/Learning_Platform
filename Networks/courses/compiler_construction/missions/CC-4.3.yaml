@@ -1,0 +1,109 @@
+id: CC-4.3
+type: investigation
+arc: Arc 4 — Predicting What Comes Next
+experience_number: '4.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: The Vanishing Symbol
+short_description: When a grammar symbol can disappear without consuming input, how does prediction reason about that? Formalize nullable with real fixed-point iteration.
+difficulty: advanced
+estimated_time: 50
+objectives:
+  - Distinguish direct nullability (A → ε) from indirect nullability (A depends on a nullable chain).
+  - Show, with a real derivation, exactly why one non-nullable symbol blocks a whole sequence from vanishing.
+  - Watch a real fixed-point computation converge, iteration by iteration, and connect nullable directly to FIRST.
+concepts:
+  - Nullable
+  - Nullable Propagation
+  - Fixed-Point Computation
+stages:
+  - type: visualization
+    title: "The Empty Production"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: empty_production
+
+  - type: visualization
+    title: "Define Nullable"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: define_nullable
+
+  - type: visualization
+    title: "Direct Nullability"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: direct_nullability
+
+  - type: visualization
+    title: "Indirect Nullability"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: indirect_nullability
+
+  - type: visualization
+    title: "Sequence Nullability"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: sequence_nullability
+
+  - type: visualization
+    title: "One Blocker Prevents Nullability"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: one_blocker
+
+  - type: visualization
+    title: "Nullable Dependency Graph"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: dependency_graph
+
+  - type: visualization
+    title: "Fixed-Point Iteration"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: fixed_point
+
+  - type: visualization
+    title: "Why Nullable Matters to FIRST"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: why_nullable_matters
+
+  - type: visualization
+    title: "Nullable Test Bench"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: nullable_test_bench
+
+  - type: visualization
+    title: "Break the Analysis"
+    component: cc_arc4_vanishing_symbol
+    require_completion: true
+    config:
+      mode: break_the_analysis
+
+  - type: completion
+    title: "The Vanishing Symbol: Complete"
+    content: >
+      ✓ Distinguished direct from indirect nullability, with real derivations
+
+
+      ✓ Watched a real fixed-point computation converge, iteration by iteration
+
+
+      ✓ Broke and compared a bounded experimental grammar without ever touching the canonical one
+
+
+      Next: formalize what can come AFTER a nullable structure - FOLLOW.

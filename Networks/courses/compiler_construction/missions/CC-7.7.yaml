@@ -1,0 +1,113 @@
+id: CC-7.7
+type: workshop
+arc: Arc 7 — Finding Meaning in Code
+experience_number: '7.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "Build the Semantic Pass"
+short_description: "Semantic analysis is a sequence of real passes. Walk one program through every pass, repair it, re-run it, and checkpoint what the Forge should remember."
+difficulty: advanced
+estimated_time: 75
+objectives:
+  - "Predict and inspect each pass's output: scopes, declarations, bindings, types, statement checks, diagnostics."
+  - "Trace dependent diagnostics back to their primary causes."
+  - "Repair, re-run and persist a compact semantic checkpoint."
+concepts:
+  - Semantic Pass
+  - Semantic Model
+  - Cascading Error
+stages:
+  - type: visualization
+    title: "Meaning Is Missing"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: meaning_is_missing
+
+  - type: visualization
+    title: "Pass 1: Build Scopes"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: build_scopes
+
+  - type: visualization
+    title: "Pass 2: Collect Declarations"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: collect_declarations
+
+  - type: visualization
+    title: "Pass 3: Resolve Names"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: resolve_names
+
+  - type: visualization
+    title: "Pass 4: Compute Expression Types"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: compute_types
+
+  - type: visualization
+    title: "Pass 5: Check Statements"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: check_statements
+
+  - type: visualization
+    title: "Pass 6: Collect Diagnostics"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: collect_diagnostics
+
+  - type: visualization
+    title: "Inspect Dependencies"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: inspect_dependencies
+
+  - type: visualization
+    title: "Repair One Semantic Problem"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: repair_one
+
+  - type: visualization
+    title: "Re-run the Semantic Pass"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: rerun_pass
+
+  - type: visualization
+    title: "Whole-Program Semantic Audit"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: whole_audit
+
+  - type: visualization
+    title: "Forge Semantic Checkpoint"
+    component: cc_arc7_m7_pass
+    require_completion: true
+    config:
+      mode: forge_checkpoint
+
+  - type: completion
+    title: "Build the Semantic Pass: Complete"
+    content: >
+      ✓ Predicted and inspected every semantic pass on a real program
+
+      ✓ Traced dependent diagnostics to their primary causes
+
+      ✓ Repaired, re-ran and persisted a compact semantic checkpoint
+
+      Next: the semantic code review.

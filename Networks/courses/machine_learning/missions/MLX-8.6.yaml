@@ -1,0 +1,485 @@
+id: MLX-8.6
+
+type: investigation
+
+arc: "Arc 8 — The Complete Workflow"
+
+experience_number: "8.6"
+
+experience_index_in_arc: 6
+
+experience_count_in_arc: 6
+
+title: "The ML Case File"
+
+short_description: "VoltHome, a utility company. Raw, messy property data. No one will tell you what kind of ML problem this is. That's for you to determine."
+
+difficulty: advanced
+
+estimated_time: 85
+
+prerequisites: []
+
+objectives:
+  - "Independently take an unfamiliar business problem from raw data to a defensible, evidence-based recommendation."
+  - "Choose the correct ML problem type from the business question alone, and defend the choice against three plausible alternatives."
+  - "Detect a subtle, target-derived leakage feature - not just an obviously future one - and show its real effect on the evidence."
+  - "Make at least one genuine, evidence-based revision to the analysis and show the before/after result."
+  - "Communicate a final recommendation that accounts for uncertainty, not just the headline metric."
+
+concepts:
+  - "End-to-end ML workflow"
+  - "Independent problem framing"
+  - "Leakage audit"
+  - "Iteration"
+  - "Uncertainty communication"
+
+stages:
+  - type: text
+    title: "PHASE 1 — Business Interview"
+    content: >
+      VoltHome, a regional electric utility, sends you their brief, unedited: **"We want to understand and
+      estimate how much electricity a household will use each month, so we can plan grid capacity ahead of
+      demand and proactively offer efficiency programs to the households that would benefit most."**
+      That's it. No mention of an algorithm, a target column, or a dataset structure.
+
+  - type: question
+    question: "Extract from that one paragraph: the business objective, the decision it will inform, what needs to be predicted or discovered, when that's needed, and the consequence of getting it wrong."
+    feedback: >
+      Objective: estimate household electricity usage. Decision informed: grid capacity planning AND which
+      households get efficiency outreach. What's needed: a usage estimate PER HOUSEHOLD (not just an
+      overall trend). Timing: ahead of the month in question, using information already available.
+      Consequence of error: under-provisioned grid capacity (real operational risk) or wasted/misdirected
+      efficiency outreach (real cost) - both are genuine, non-trivial risks, which is exactly why "just
+      eyeball it" isn't good enough here.
+
+  - type: text
+    title: "PHASE 2 — Raw Data Audit"
+    content: "24 property-months, plus a few records that turned up during a closer look. Nothing has been cleaned."
+
+  - type: visualization
+    title: "The Raw Export"
+    component: ml_messy_table
+    require_completion: true
+    config:
+      instance_id: ml086_messy
+      columns: [home, sqft, occupants, appliance_age, temp_dev, has_solar, monthly_kwh]
+      table_rows:
+        - {id: P001, home: house, sqft: 1156, occupants: 1, appliance_age: 14.8, temp_dev: 2.3, has_solar: 1, monthly_kwh: 286.4}
+        - {id: P002, home: House, sqft: 2933, occupants: 1, appliance_age: 11.8, temp_dev: 4.0, has_solar: 1, monthly_kwh: 386.0}
+        - {id: P003, home: Condo, sqft: 2769, occupants: 5, appliance_age: 0.5, temp_dev: 1.0, has_solar: 0, monthly_kwh: 608.1}
+        - {id: P004, home: House, sqft: 2418, occupants: 2, appliance_age: 9.0, temp_dev: 3.3, has_solar: 0, monthly_kwh: 554.3}
+        - {id: P005, home: House, sqft: 2431, occupants: 3, appliance_age: 5.6, temp_dev: 1.5, has_solar: 0, monthly_kwh: 495.8}
+        - {id: P006, home: House, sqft: 1079, occupants: "", appliance_age: 1.9, temp_dev: 20.4, has_solar: 0, monthly_kwh: 507.7}
+        - {id: P007, home: APARTMENT, sqft: 2581, occupants: 5, appliance_age: 2.5, temp_dev: 22.7, has_solar: 1, monthly_kwh: 575.0}
+        - {id: P008, home: Apartment, sqft: 2181, occupants: 5, appliance_age: 3.8, temp_dev: 2.9, has_solar: 0, monthly_kwh: 584.6}
+        - {id: P009, home: Apartment, sqft: 1026, occupants: 2, appliance_age: 17.3, temp_dev: 6.4, has_solar: 0, monthly_kwh: 401.2}
+        - {id: P010, home: Condo, sqft: 1366, occupants: 3, appliance_age: 7.1, temp_dev: 15.1, has_solar: 0, monthly_kwh: 518.6}
+        - {id: P011, home: Apartment, sqft: 992, occupants: 5, appliance_age: 12.7, temp_dev: 11.0, has_solar: 1, monthly_kwh: 384.4}
+        - {id: P012, home: Condo, sqft: 2254, occupants: 3, appliance_age: 19.8, temp_dev: 14.2, has_solar: 0, monthly_kwh: 603.6}
+        - {id: P013, home: Apartment, sqft: 2028, occupants: "", appliance_age: 4.6, temp_dev: 4.0, has_solar: 0, monthly_kwh: 419.6}
+        - {id: P014, home: House, sqft: 971, occupants: 2, appliance_age: 18.3, temp_dev: 12.0, has_solar: 0, monthly_kwh: 376.1}
+        - {id: P015, home: House, sqft: 2744, occupants: 4, appliance_age: 17.7, temp_dev: 14.3, has_solar: 1, monthly_kwh: 468.4}
+        - {id: P016, home: "condo ", sqft: 1710, occupants: 6, appliance_age: 11.2, temp_dev: 2.9, has_solar: 0, monthly_kwh: 553.6}
+        - {id: P017, home: House, sqft: 2335, occupants: 3, appliance_age: 4.4, temp_dev: 24.9, has_solar: 0, monthly_kwh: 591.6}
+        - {id: P018, home: Condo, sqft: 892, occupants: 1, appliance_age: 3.1, temp_dev: 0.2, has_solar: 0, monthly_kwh: 291.4}
+        - {id: P019, home: Condo, sqft: 960, occupants: 4, appliance_age: 7.6, temp_dev: 24.9, has_solar: 0, monthly_kwh: 519.9}
+        - {id: P020, home: Apartment, sqft: 747, occupants: 6, appliance_age: 14.4, temp_dev: 15.5, has_solar: 0, monthly_kwh: 521.3}
+        - {id: P021, home: Condo, sqft: 2093, occupants: 1, appliance_age: 5.9, temp_dev: 0.3, has_solar: 1, monthly_kwh: 343.0}
+        - {id: P022, home: Condo, sqft: 1778, occupants: 5, appliance_age: 15.2, temp_dev: 10.2, has_solar: 1, monthly_kwh: 448.5}
+        - {id: P023, home: House, sqft: 1922, occupants: 6, appliance_age: 10.2, temp_dev: 1.0, has_solar: 0, monthly_kwh: 582.5}
+        - {id: P024, home: House, sqft: 2909, occupants: 5, appliance_age: 18.4, temp_dev: 13.0, has_solar: 0, monthly_kwh: 681.4}
+        - {id: P025, home: Condo, sqft: 2769, occupants: 5, appliance_age: 0.5, temp_dev: 1.0, has_solar: 0, monthly_kwh: 608.1}
+        - {id: P026, home: House, sqft: 1500, occupants: 2, appliance_age: 5.0, temp_dev: 10.0, has_solar: 0, monthly_kwh: 2400.0}
+      flagged_cells:
+        - {row_id: P006, column: occupants, value: "(empty)", why: "Missing, not zero - this property's occupant count simply wasn't recorded."}
+        - {row_id: P013, column: occupants, value: "(empty)", why: "A second missing occupant count - worth checking if these two share a common cause (e.g. a specific data source that omits this field)."}
+        - {row_id: P025, column: sqft, value: "2769 (identical to P003 in every column)", why: "An exact duplicate of P003 - almost certainly the same property-month logged twice, not two different observations."}
+        - {row_id: P026, column: monthly_kwh, value: 2400.0, why: "Nearly 4x the next-highest usage in the dataset - worth investigating (a home business, server room, or EV charging setup could genuinely explain it) before deciding whether to keep, adjust, or exclude it."}
+        - {row_id: P007, column: home, value: APARTMENT, why: "All-caps 'APARTMENT' alongside 'Apartment' elsewhere - the same category, entered inconsistently."}
+        - {row_id: P001, column: home, value: house, why: "Lowercase 'house' alongside 'House' elsewhere - the same category, entered inconsistently."}
+        - {row_id: P016, column: home, value: "condo (trailing space)", why: "A trailing space makes this technically a different string from 'Condo' even though it means the same thing."}
+
+  - type: question
+    question: "P025 and P026 are NOT in the same category of problem. Explain the difference in how you'd handle each."
+    feedback: >
+      P025 is a duplicate (same property-month, logged twice) - it should be removed before any modeling,
+      or it will silently double-count that observation. P026 is a genuine outlier candidate, not
+      necessarily an error - it needs investigation (is there a real explanation, like a home business?)
+      before deciding whether to keep it as real signal, treat it separately, or exclude it as
+      unrepresentative of typical household usage.
+
+  - type: visualization
+    title: "How Many Home Types, Really?"
+    component: ml_category_cleaner
+    require_completion: true
+    config:
+      instance_id: ml086_categories
+      raw_values: [house, House, Condo, APARTMENT, Apartment, "condo "]
+      canonical_hint: {house: House, APARTMENT: Apartment, "condo ": Condo}
+      ambiguous: []
+
+  - type: text
+    title: "PHASE 3 — Choose the ML Task"
+    content: "No one has told you what kind of ML problem this is. Decide, using only the business interview from Phase 1."
+  - type: choice
+    question: "What ML problem type actually fits VoltHome's request?"
+    options:
+      - "Regression - monthly_kwh is a genuine numerical quantity, and the business explicitly needs a specific per-household estimate for planning and outreach"
+      - "Classification - predict the high_usage_flag column (yes/no) instead"
+      - "Clustering - group households by usage pattern, with no target"
+      - "Association - find appliances that tend to be used together"
+    correct: 0
+    feedback_correct: >
+      Right, and here's why the other three fall short: Classification (using high_usage_flag) would
+      collapse a specific, useful number into a coarse yes/no - and worse, that flag is DERIVED from
+      monthly_kwh itself, so it's not an independent target at all, just a leakage-flavored shortcut.
+      Clustering would produce groups, not a specific estimate for any one household - useless for grid
+      capacity planning, which needs actual numbers. Association requires transactions and co-occurring
+      items, and nothing in this data has that shape at all. Regression is the only formulation that
+      matches both the business need (a specific number, per household) and the data (a genuine numeric
+      target).
+    feedback_incorrect: >
+      Re-read the business request: VoltHome needs a specific per-household USAGE ESTIMATE for planning -
+      not a yes/no flag (that throws away precision AND is derived from the very number needed), not
+      groups (useless for per-household planning), and there's no transactional/co-occurrence structure
+      here for association. Regression is the only fit.
+
+  - type: text
+    title: "PHASE 4 — Data Design"
+    content: "Commit to X and y before the next stage confirms it."
+  - type: choice
+    question: "Which is y? Which columns are the strongest candidate features?"
+    options:
+      - "y = monthly_kwh. X = sqft, occupants, appliance_age, temp_dev, has_solar (home type considered separately; identifiers and leakage columns excluded)"
+      - "y = sqft. X = everything else"
+      - "y = monthly_kwh. X = everything available, including next_month_kwh and estimated_kwh_from_bill"
+    correct: 0
+    feedback_correct: "Right - monthly_kwh is what VoltHome actually needs predicted. The next stage investigates exactly why next_month_kwh and estimated_kwh_from_bill don't belong in X."
+    feedback_incorrect: "y must be monthly_kwh - that's the business's actual target. Including next_month_kwh or estimated_kwh_from_bill in X would be exactly the leakage risk the next phase investigates."
+
+  - type: text
+    title: "PHASE 5 — Leakage Audit"
+    content: "Three more columns turned up in the full export: `next_month_kwh`, `estimated_kwh_from_bill`, and `high_usage_flag`."
+  - type: visualization
+    title: "Legal Features, or Leakage?"
+    component: ml_leakage_classifier
+    require_completion: true
+    config:
+      instance_id: ml086_leakage
+      options: [legal, illegal]
+      labels: {legal: "✅ Legal feature", illegal: "🚫 Leakage"}
+      cases:
+        - id: c1
+          text: "next_month_kwh - the following month's usage, logged for trend-tracking purposes."
+          answer: illegal
+          explanation: "Obviously future information relative to THIS month's prediction - not available at the time an estimate is needed."
+        - id: c2
+          text: "estimated_kwh_from_bill - a figure the billing system calculates FROM the household's actual metered usage, after the fact."
+          answer: illegal
+          explanation: "This is the subtle one: it doesn't sound like 'the answer,' but it's derived almost directly from the actual usage - using it would let the model see a near-perfect proxy for the very number it's supposed to predict independently."
+        - id: c3
+          text: "high_usage_flag - a yes/no flag set to 1 whenever monthly_kwh crosses a fixed threshold."
+          answer: illegal
+          explanation: "This is computed FROM the target itself - it's not an independent piece of information at all, just monthly_kwh recoded. Using it as a feature would be circular."
+
+  - type: text
+    title: "PHASE 6 — Preprocessing"
+    content: "occupants is missing for two rows. home type has inconsistent casing. Feature scales range from ~700-3200 (sqft) down to 0-6 (occupants)."
+  - type: visualization
+    title: "Feature Decisions"
+    component: ml_feature_selector
+    require_completion: true
+    config:
+      instance_id: ml086_features
+      show_counts: true
+      require_reasoning: true
+      features:
+        - {name: sqft, description: "Property square footage."}
+        - {name: occupants, description: "Number of people living in the property (2 missing values)."}
+        - {name: appliance_age, description: "Average age of major appliances, in years."}
+        - {name: temp_dev, description: "How far the average outdoor temperature deviates from a comfortable baseline."}
+        - {name: has_solar, description: "Whether the property has solar panels."}
+        - {name: home, description: "Property type (House/Apartment/Condo) - inconsistent casing found."}
+        - {name: next_month_kwh, description: "Next month's usage - flagged as leakage in Phase 5."}
+        - {name: estimated_kwh_from_bill, description: "Billing-derived usage estimate - flagged as leakage in Phase 5."}
+  - type: question
+    question: "For the two rows missing 'occupants,' would you impute, remove, or investigate - and why, specifically for THIS feature and THIS small a dataset?"
+    feedback: >
+      With only 24 clean rows total, removing 2 outright (over 8% of the data) is costly. A reasonable,
+      defensible choice is to impute with the median occupant count (robust to any skew) and note the
+      imputation explicitly - or investigate whether both missing rows share a common source worth fixing
+      at the root. There's no single forced answer, but "silently treat missing as 0 occupants" is wrong
+      regardless of which defensible option you pick.
+  - type: choice
+    question: "home type is categorical with three values and inconsistent casing. What's the safe way to use it as a feature, IF it's included?"
+    options:
+      - "Standardize the casing first, then one-hot encode - never an arbitrary 1/2/3 ordinal mapping, which would invent a false ranking between House/Apartment/Condo"
+      - "Leave the casing as-is and assign House=1, Apartment=2, Condo=3"
+    correct: 0
+    feedback_correct: "Right - this is Arc 3's and Arc 8.3's exact encoding lesson: fix inconsistent labels first, then one-hot encode categories with no natural order."
+    feedback_incorrect: "An arbitrary numeric mapping invents a false order (is Condo really '3x' House?) - standardize casing, then one-hot encode. This dataset's primary model in this investigation proceeds WITHOUT home type at all, for simplicity, but a real analysis could add it this way."
+  - type: choice
+    question: "sqft ranges into the thousands; occupants ranges 1-6. The chosen method is ordinary LinearRegression. Does this method mathematically REQUIRE scaling to fit correctly?"
+    options:
+      - "No - ordinary least squares finds a valid fit regardless of raw scale (unlike distance-based or gradient-sensitive methods); scaling here would mainly help interpretability, not correctness"
+      - "Yes - without scaling, LinearRegression cannot fit at all"
+    correct: 0
+    feedback_correct: >
+      Right - this is a genuinely different answer than Arc 5's logistic regression case. Ordinary least
+      squares solves for coefficients that already account for each feature's own scale mathematically -
+      unlike K-means (Arc 6) or gradient-sensitive methods, it doesn't need scaling to produce a CORRECT
+      fit. Scaling can still help with interpretability or numerical stability, but "always scale" is not
+      a universal rule even within regression.
+    feedback_incorrect: >
+      Ordinary least squares (plain LinearRegression) actually fits correctly regardless of raw feature
+      scale - this is different from distance-based methods like K-means, which genuinely require it.
+      "Always scale, no matter the method" is exactly the misconception Arc 3 and Arc 8.3 both warned about.
+
+  - type: text
+    title: "Resolved: The Two Missing Occupant Counts"
+    content: >
+      Follow-up with VoltHome's account records confirmed both missing values: P006 has 4 occupants, P013
+      has 1. Investigation - not silent imputation - was the right call here, and it paid off with the
+      actual true values rather than an estimate.
+
+  - type: text
+    title: "PHASE 7 — Splitting"
+    content: "24 clean property-months (after removing the P025 duplicate and setting aside the P026 outlier for investigation, not automatic deletion). Each row is one property's typical month - not a single ordered time series, so there's no temporal-ordering risk to reason about here, unlike Arc 8.5's Case 10."
+  - type: visualization
+    title: "Run the Real Split"
+    component: ml_split_code_lab
+    require_completion: true
+    config:
+      instance_id: ml086_split
+      mode: run
+      ids: [P001, P002, P003, P004, P005, P006, P007, P008, P009, P010, P011, P012, P013, P014, P015, P016, P017, P018, P019, P020, P021, P022, P023, P024]
+      test_size: 0.25
+
+  - type: text
+    title: "PHASE 8 — Baseline"
+    content: "Mean monthly_kwh across the 18 training properties: 487.87 kWh. A baseline that predicts this exact number for every property, always."
+  - type: question
+    question: "Using the 6 test properties' actual values (401.2, 591.6, 286.4, 519.9, 603.6, 518.6), roughly how large would you expect the baseline's average error to be, just from eyeballing the spread around 487.87?"
+    feedback: >
+      Several test values sit 100-200 kWh away from 487.87 (e.g. 286.4 and 603.6) - so a baseline MAE
+      somewhere in the 80-110 range is a reasonable estimate before computing it exactly. (The real value,
+      computed properly, is 95.06 - confirmed in the next phase.)
+
+  - type: text
+    title: "PHASE 9 — Model/Method Selection"
+    content: "Two plausible approaches from this course's existing toolkit."
+  - type: question
+    question: "Option A: Multiple linear regression (Arc 4) on sqft/occupants/appliance_age/temp_dev/has_solar. Option B: K-means (Arc 6) to group properties, then report each group's average usage. Which fits VoltHome's actual need better, and why NOT the other?"
+    feedback: >
+      Multiple linear regression fits better: VoltHome needs a SPECIFIC number per household, and
+      regression produces exactly that from each property's own features. K-means would only offer a
+      handful of group averages - every property in a cluster would get the SAME estimate, throwing away
+      exactly the individual precision the grid-planning and outreach-targeting decisions need. Clustering
+      isn't wrong as a technique, it's wrong for THIS specific business need.
+
+  - type: text
+    title: "PHASE 10 — Validation"
+    content: "18 training properties - enough for 4-fold cross-validation, giving a more stable estimate than one small validation split."
+  - type: visualization
+    title: "4-Fold Cross-Validation, Real Scores"
+    component: ml_validation_lab
+    require_completion: true
+    config:
+      instance_id: ml086_cv
+      mode: kfold
+      fold_examples:
+        - ["P014", "P002", "P022", "P006", "P003"]
+        - ["P013", "P016", "P004", "P005"]
+        - ["P023", "P018", "P021", "P024"]
+        - ["P008", "P011", "P015", "P020", "P007"]
+      fold_scores: [0.974, 0.676, 0.961, 0.800]
+  - type: question
+    question: "The fold scores (R²) vary quite a bit - 0.974, 0.676, 0.961, 0.800. Is that variation itself useful information?"
+    feedback: >
+      Yes - it tells you the model's performance depends somewhat on which properties happen to be in the
+      training/validation split (fold 2's 0.676 is noticeably weaker), which is exactly the fragility
+      single-split validation would have hidden completely. The MEAN (0.853) is a more honest summary than
+      any single fold, but the spread itself is a genuine signal about how much to trust that mean.
+
+  - type: text
+    title: "PHASE 11 — Final Test (Before Investigating Leakage)"
+    content: "Fit the model with ALL the candidate features that survived Phase 6's initial pass - including estimated_kwh_from_bill, just to see what happens if the Phase 5 leakage flag is ignored."
+  - type: visualization
+    title: "Model WITH the Leakage Feature"
+    component: ml_regression_eval_lab
+    require_completion: true
+    config:
+      instance_id: ml086_eval_leak
+      feature_names: [sqft, occupants, appliance_age, temp_dev, has_solar, estimated_kwh_from_bill]
+      train_x:
+        - [971, 2, 18.3, 12.0, 0, 370.2]
+        - [2933, 1, 11.8, 4.0, 1, 386.3]
+        - [1778, 5, 15.2, 10.2, 1, 446.3]
+        - [1079, 4, 1.9, 20.4, 0, 506.8]
+        - [2769, 5, 0.5, 1.0, 0, 604.6]
+        - [2028, 1, 4.6, 4.0, 0, 420.2]
+        - [1710, 6, 11.2, 2.9, 0, 554.2]
+        - [2418, 2, 9.0, 3.3, 0, 555.4]
+        - [2431, 3, 5.6, 1.5, 0, 494.0]
+        - [1922, 6, 10.2, 1.0, 0, 581.1]
+        - [892, 1, 3.1, 0.2, 0, 291.9]
+        - [2093, 1, 5.9, 0.3, 1, 338.6]
+        - [2909, 5, 18.4, 13.0, 0, 684.6]
+        - [2181, 5, 3.8, 2.9, 0, 590.2]
+        - [992, 5, 12.7, 11.0, 1, 386.9]
+        - [2744, 4, 17.7, 14.3, 1, 464.4]
+        - [747, 6, 14.4, 15.5, 0, 520.4]
+        - [2581, 5, 2.5, 22.7, 1, 573.2]
+      train_y: [376.1, 386.0, 448.5, 507.7, 608.1, 419.6, 553.6, 554.3, 495.8, 582.5, 291.4, 343.0, 681.4, 584.6, 384.4, 468.4, 521.3, 575.0]
+      test_x:
+        - [1026, 2, 17.3, 6.4, 0, 401.2]
+        - [2335, 3, 4.4, 24.9, 0, 593.8]
+        - [1156, 1, 14.8, 2.3, 1, 284.8]
+        - [960, 4, 7.6, 24.9, 0, 519.6]
+        - [2254, 3, 19.8, 14.2, 0, 599.9]
+        - [1366, 3, 7.1, 15.1, 0, 515.4]
+      test_y: [401.2, 591.6, 286.4, 519.9, 603.6, 518.6]
+
+  - type: text
+    title: "PHASE 12 — Diagnosis"
+    content: "Test R² came out around 0.999 - almost perfectly explaining every test property's usage."
+  - type: question
+    question: "Is R² ≈ 0.999 something to celebrate, or something to investigate? What's your evidence either way?"
+    feedback: >
+      Investigate, immediately - this is far beyond what sqft/occupants/appliance_age/temp_dev/solar alone
+      should be able to explain given the CV evidence from Phase 10 (mean R² ≈ 0.85, with real fold-to-fold
+      variation). A jump to near-perfect performance the moment one more feature is added is exactly the
+      suspiciously-good-result pattern from Arc 8.5's Case 2 - and Phase 5 already flagged
+      estimated_kwh_from_bill as a leakage risk. The evidence points directly at that one feature.
+
+  - type: text
+    title: "PHASE 13 — One Iteration: Remove the Leakage Feature"
+    content: "Refit the exact same model, same train/test rows, with estimated_kwh_from_bill removed."
+  - type: visualization
+    title: "Model WITHOUT the Leakage Feature"
+    component: ml_regression_eval_lab
+    require_completion: true
+    config:
+      instance_id: ml086_eval_clean
+      feature_names: [sqft, occupants, appliance_age, temp_dev, has_solar]
+      train_x:
+        - [971, 2, 18.3, 12.0, 0]
+        - [2933, 1, 11.8, 4.0, 1]
+        - [1778, 5, 15.2, 10.2, 1]
+        - [1079, 4, 1.9, 20.4, 0]
+        - [2769, 5, 0.5, 1.0, 0]
+        - [2028, 1, 4.6, 4.0, 0]
+        - [1710, 6, 11.2, 2.9, 0]
+        - [2418, 2, 9.0, 3.3, 0]
+        - [2431, 3, 5.6, 1.5, 0]
+        - [1922, 6, 10.2, 1.0, 0]
+        - [892, 1, 3.1, 0.2, 0]
+        - [2093, 1, 5.9, 0.3, 1]
+        - [2909, 5, 18.4, 13.0, 0]
+        - [2181, 5, 3.8, 2.9, 0]
+        - [992, 5, 12.7, 11.0, 1]
+        - [2744, 4, 17.7, 14.3, 1]
+        - [747, 6, 14.4, 15.5, 0]
+        - [2581, 5, 2.5, 22.7, 1]
+      train_y: [376.1, 386.0, 448.5, 507.7, 608.1, 419.6, 553.6, 554.3, 495.8, 582.5, 291.4, 343.0, 681.4, 584.6, 384.4, 468.4, 521.3, 575.0]
+      test_x:
+        - [1026, 2, 17.3, 6.4, 0]
+        - [2335, 3, 4.4, 24.9, 0]
+        - [1156, 1, 14.8, 2.3, 1]
+        - [960, 4, 7.6, 24.9, 0]
+        - [2254, 3, 19.8, 14.2, 0]
+        - [1366, 3, 7.1, 15.1, 0]
+      test_y: [401.2, 591.6, 286.4, 519.9, 603.6, 518.6]
+  - type: question
+    question: "R² dropped from ≈0.999 to ≈0.857, and MAE rose from ≈2.4 to ≈36.3, once the leakage feature was removed. Is this a worse model now?"
+    feedback: >
+      No - it's a HONEST model now. The 0.999 version was never actually going to work in production
+      (estimated_kwh_from_bill doesn't exist until AFTER usage is metered - the same problem as
+      MLX-8.2/8.3's illegal features). R² ≈ 0.857 - clearing the 95.06-MAE baseline by a wide margin, and
+      roughly matching the Phase 10 cross-validation estimate (≈0.853) - is the real, trustworthy, and
+      still genuinely strong result. This is what iteration in real ML actually looks like: not
+      necessarily a bigger number, but a truer one.
+
+  - type: text
+    title: "PHASE 14 — Decision Log"
+    content: "Record the key decisions from this investigation, with evidence - this becomes part of the permanent case file."
+  - type: visualization
+    title: "Decision Log"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: ml086_log
+      mode: log
+      labels: {decision: "Decision", reason: "Reason", evidence: "Evidence", risk: "Risk / remaining uncertainty"}
+      min_entries: 3
+
+  - type: text
+    title: "PHASE 15 — The ML Case File"
+    content: "Complete the full case file. Use your actual findings from this investigation - not generic answers."
+  - type: visualization
+    title: "The ML Case File"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: ml086_casefile
+      mode: board
+      final_recommendation: true
+      fields:
+        - {key: business_problem, label: "1. Business problem", type: text}
+        - {key: ml_problem_type, label: "2. ML problem type", type: select, options: ["Regression", "Classification", "Clustering", "Association"]}
+        - {key: target, label: "3. Target / discovery objective", type: text}
+        - {key: prediction_time, label: "4. Prediction time", type: text}
+        - {key: data_quality, label: "5. Data-quality findings", type: text}
+        - {key: leakage_risks, label: "6. Leakage risks found", type: text}
+        - {key: preprocessing, label: "7. Preprocessing decisions", type: text}
+        - {key: split_strategy, label: "8. Split strategy", type: text}
+        - {key: baseline, label: "9. Baseline (value + metric)", type: text}
+        - {key: candidate_methods, label: "10. Candidate methods considered", type: text}
+        - {key: validation_strategy, label: "11. Validation strategy", type: text}
+        - {key: method_selected, label: "12. Method selected", type: text}
+        - {key: final_test_result, label: "13. Final test result", type: text}
+        - {key: main_risk, label: "14. Main failure/risk found", type: text}
+        - {key: iteration, label: "15. Iteration performed", type: text}
+        - {key: evidence_after, label: "16. Evidence after iteration", type: text}
+        - {key: uncertainty, label: "17. Remaining uncertainty", type: text}
+        - {key: recommendation_summary, label: "18. Final recommendation summary", type: text}
+
+  - type: question
+    question: "Defend your case file: why did you trust the metric you chose? What would still make you nervous about deploying this? Would you deploy it?"
+    feedback: >
+      A strong defense names R² and MAE specifically because the business needs a usage ESTIMATE in real
+      kWh units (MAE) plus an overall sense of explained variation relative to just guessing the mean (R²)
+      - not accuracy or a confusion matrix, which don't apply to a numeric target. A genuinely strong
+      answer also names real remaining uncertainty: only 24 properties total, one still-uninvestigated
+      outlier (P026), home type never tested as a feature, and a 6-row test set that - like MLX-8.4's
+      4-row test set - is encouraging but not enormous. A defensible recommendation is a PILOT with more
+      properties before full-scale deployment, not blind full deployment on this evidence alone, and not
+      rejection of a model that clearly and honestly beats its baseline.
+
+  - type: completion
+    title: "YOU CAN NOW TAKE AN ML PROBLEM FROM QUESTION TO EVIDENCE-BASED RECOMMENDATION"
+    content: >
+      ✓ Extracted a real problem framing from an unedited business paragraph
+
+      ✓ Audited raw data for missing values, a duplicate, an outlier, and inconsistent categories
+
+      ✓ Chose regression as the correct ML task from the business need alone, and explained why classification, clustering, and association each fall short here
+
+      ✓ Identified THREE leakage columns, including one subtle, target-derived feature that doesn't look like an answer at first glance
+
+      ✓ Made real preprocessing decisions (imputation, encoding, and a nuanced "does this method need scaling" call) with justification
+
+      ✓ Ran a real, reproducible split and a real 4-fold cross-validation
+
+      ✓ Chose regression over a plausible clustering alternative, explaining why the alternative falls short for this specific business need
+
+      ✓ Diagnosed a suspiciously perfect result and traced it to its actual cause
+
+      ✓ Performed a genuine, evidence-based iteration - removing the leakage feature - and showed the real before/after result
+
+      ✓ Delivered a complete, 18-field case file ending in a pilot recommendation that accounts for real remaining uncertainty, not just the headline metric
+
+
+      You can now take a machine-learning problem from question to evidence-based recommendation. The next
+      challenge is to build models that can handle more complex patterns and representations.

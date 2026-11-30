@@ -1,0 +1,104 @@
+id: CC3-M2
+type: investigation
+arc: Arc 3 — Context Has a Memory
+experience_number: '3.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: What Flows Around the Loop
+short_description: 'From the feedforward network of Arc 1 to the Elman recurrent network: the carried state, the equations one term at a time, matrix shapes, timestep lanes,
+  and what stays fixed.'
+difficulty: beginner
+estimated_time: 16
+objectives:
+- Identify the input, hidden, recurrent and output paths of an Elman network.
+- Explain the role of W_x, W_h, b_h, W_y and b_y and check their shapes.
+- Order the computation z → h → o → y inside one step.
+- Distinguish fixed weights from changing hidden state and outputs.
+stages:
+- type: visualization
+  design_id: CC3-M2-S1
+  title: Recall the feedforward network
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: architecture
+    view: feedforward
+    intro: Arc 1's networks only moved forward. Re-identify the paths.
+- type: visualization
+  design_id: CC3-M2-S2
+  title: Add the recurrent edge
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: architecture
+    view: build
+    intro: Choose the connections of an Elman network.
+- type: visualization
+  design_id: CC3-M2-S3
+  title: The state handoff
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: architecture
+    view: handoff
+    intro: Follow h from step t−1 into step t.
+- type: visualization
+  design_id: CC3-M2-S4
+  title: The equations, term by term
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: architecture
+    view: terms
+    intro: Match each term of the update to its job.
+- type: visualization
+  design_id: CC3-M2-S5
+  title: Dimensions
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: architecture
+    view: dims
+    intro: Match each matrix and vector to its shape.
+- type: visualization
+  design_id: CC3-M2-S6
+  title: Timestep lanes
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: architecture
+    view: lanes
+    intro: Place the quantities of one step in computation order.
+- type: visualization
+  design_id: CC3-M2-S7
+  title: Weights versus state
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: architecture
+    view: weight_state
+    intro: Which quantities are fixed, and which change as the sequence runs?
+- type: visualization
+  design_id: CC3-M2-S8
+  title: Mechanism check
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: architecture
+    view: mechanism
+    intro: Explain what is carried through time and what is not.
+- type: completion
+  title: The Loop, Mapped
+  content: '✓ The recurrent edge carries the previous hidden state, nothing more
+
+
+    ✓ z = W_x x + W_h h_prev + b_h, then h = tanh(z), o = W_y h + b_y, y = sigmoid(o)
+
+
+    ✓ Shapes: W_x (d_h, d_x), W_h (d_h, d_h), W_y (d_y, d_h)
+
+
+    ✓ Weights stay fixed; the state and outputs change at every step
+
+
+    *Next: compute the first updates by hand.*'

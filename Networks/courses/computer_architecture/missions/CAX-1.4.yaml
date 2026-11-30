@@ -1,0 +1,267 @@
+id: CAX-1.4
+type: lab
+arc: Arc 1 — Speaking in Bits
+experience_number: '1.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 10
+title: Needing Negative Numbers, Solved
+short_description: Invent a negative-number scheme yourself and watch it break - then build the real fix, two's complement, and confirm it with real addition, its range, and sign extension.
+difficulty: intermediate
+estimated_time: 60
+prerequisites:
+  - CAX-1.3
+objectives:
+  - Build a positive and negative value using sign-magnitude representation.
+  - Personally observe ordinary binary addition fail on a sign-magnitude pair that should sum to zero.
+  - Explain, using the observed failure, why sign-magnitude is unsuitable for ordinary arithmetic hardware.
+  - Convert a positive value to its two's-complement negative by hand, showing invert-then-add-one.
+  - Confirm the process is reversible by running it again on the result.
+  - Use ordinary binary addition on a two's-complement pair and confirm it produces the correct signed result with no special case.
+  - State the exact signed range for an n-bit two's-complement field and explain why it is asymmetric.
+  - Sign-extend a value into a wider field and explain why the sign bit, not zero, fills the new positions.
+concepts:
+  - Signed Representation
+  - Sign Bit
+  - Sign-Magnitude
+  - Two's Complement
+  - Signed Range
+  - Sign Extension
+stages:
+  - type: text
+    title: "Part 1 — Invent It, Break It"
+    content: >
+      This investigation starts the way it always has: by inventing a scheme for negative numbers
+      yourself, before being shown the standard answer.
+
+  - type: text
+    title: A Real Requirement
+    content: >
+      Every value so far has meant "how much" - never "which direction." A real machine needs both: a
+      temperature can drop below zero, an account can go into debt, a step can go backward.
+
+
+      Before being shown the standard answer, try inventing one yourself. The most obvious idea: reserve
+      one bit to mean the sign, and use the rest for the plain magnitude - "0 means positive, 1 means
+      negative," exactly like a plus or minus sign written in front of a decimal number.
+
+  - type: visualization
+    title: Build +5 and -5, then add them
+    component: twos_complement_builder
+    require_completion: true
+    config:
+      instance_id: cax1_signmag
+      mode: sign_magnitude_failure
+      width: 8
+      magnitude: 5
+
+  - type: question
+    question: >
+      You just added +5 and -5, in this scheme, using ordinary addition - the same addition that worked
+      perfectly on every unsigned example so far. In your own words, explain exactly why the result wasn't
+      zero.
+    feedback: >
+      Ordinary binary addition has no idea that the leftmost bit is special - it added the sign bit as
+      if it were just another magnitude bit, producing nonsense. Making this scheme work would require
+      arithmetic hardware to specially detect and handle the sign bit as a completely different case -
+      real extra complexity, for every single addition.
+
+  - type: concept
+    title: Two Failures, Not One
+    content: >
+      The broken addition you just watched is the more serious problem, but it's not the only one.
+    sections:
+      - title: Broken arithmetic
+        content: >
+          Ordinary addition hardware can't be reused as-is - sign-magnitude needs its own special-case
+          logic just to add two numbers correctly, doubling the complexity of the simplest operation a
+          machine performs.
+      - title: Two zeros
+        content: >
+          "+0" and "-0" are two genuinely different bit patterns under this scheme, both claiming to mean
+          the same value. Any code checking "is this exactly zero?" now has two patterns to check instead
+          of one - a second, independent flaw.
+
+  - type: text
+    title: A Different Approach Is Needed
+    content: >
+      Sign-magnitude isn't a bad idea because it's unintuitive - it's specifically wrong for hardware
+      because it breaks the one thing that has to stay simple: addition. Whatever scheme replaces it has
+      to fix exactly these two problems, using the exact same addition hardware already built.
+
+  - type: text
+    title: "Checkpoint — The Problem Is Now Yours to Solve"
+    content: >
+      ✓ A real negative-number scheme, built and tested by hand
+
+      ✓ Its specific, concrete failure - broken addition and two zeros - personally observed, not just
+      described
+
+
+      There is a way to represent negative numbers where the exact same addition hardware just works,
+      with no special case, and where zero has exactly one representation. Part 2, immediately below,
+      builds exactly that fix.
+
+  - type: text
+    title: "Part 2 — Build the Real Fix"
+    content: >
+      Sign-magnitude broke in exactly two ways: addition needed a special case, and zero had two
+      representations. **Two's complement** is the scheme that fixes both, using the exact same addition
+      hardware you already have.
+
+  - type: concept
+    title: Constructing a Negative Value
+    content: 'The process has two steps, applied to the positive value''s ordinary binary form.'
+    sections:
+      - title: The rule
+        content: 'Invert every bit, then add 1 to the result.'
+      - title: Why this fixes zero
+        content: >
+          Applying this to 0 itself (`00000000`) inverts to `11111111`, then adding 1 wraps back around
+          to `00000000` - the exact same pattern. There is only ever one representation of zero.
+
+  - type: visualization
+    title: 'Watch it happen: +5 to -5'
+    component: twos_complement_builder
+    require_completion: true
+    config:
+      instance_id: cax1_negate
+      mode: negate
+      width: 8
+      value: 5
+
+  - type: question
+    question: >
+      Using the same two steps, convert +12 to its 8-bit two's-complement negative by hand. Show the
+      original bits, the inverted bits, and the final result.
+    feedback: >
+      +12 = `00001100`. Invert: `11110011`. Add 1: `11110100`. That's -12 in 8-bit two's complement.
+
+  - type: visualization
+    title: Confirm it reverses cleanly
+    component: twos_complement_builder
+    require_completion: true
+    config:
+      instance_id: cax1_reverse
+      mode: reverse
+      width: 8
+      value: 5
+
+  - type: concept
+    title: The Real Payoff - Ordinary Addition
+    content: >
+      Sign-magnitude's actual, hardware-breaking flaw was that addition needed special-case logic. This
+      is the moment that problem disappears.
+    sections:
+      - title: What to expect
+        content: >
+          5 + (-3) should equal 2. Watch what happens when the two's-complement patterns for 5 and -3 are
+          simply added together, bit by bit, with no special handling for either sign.
+
+  - type: visualization
+    title: 5 + (-3), ordinary addition
+    component: twos_complement_builder
+    require_completion: true
+    config:
+      instance_id: cax1_add
+      mode: addition
+      width: 8
+      a: 5
+      b: -3
+
+  - type: concept
+    title: Why the Carry Bit Gets Discarded
+    content: >
+      The addition produced a 9-bit raw sum in an 8-bit field. The extra leading bit - the carry-out - is
+      simply dropped, keeping only the rightmost 8 bits.
+    sections:
+      - title: An important warning
+        content: >
+          That discarded carry-out is **not** how signed overflow is detected. It's tempting to assume
+          "a carry happened, so something must be wrong" - that assumption is false, and Experience 6 will
+          show a concrete case where it fails. The real signed-overflow rule is a separate, more precise
+          test, covered fully next arc's continuation.
+
+  - type: concept
+    title: The Representable Range
+    content: >
+      An n-bit two's-complement field represents every value from **−2ⁿ⁻¹ to 2ⁿ⁻¹−1**. For 8 bits, that's
+      **−128 to 127** - notice it is *not* symmetric around zero; there is one more negative value than
+      positive values.
+
+  - type: visualization
+    title: Why the range is asymmetric
+    component: twos_complement_builder
+    require_completion: true
+    config:
+      instance_id: cax1_asym
+      mode: asymmetry
+      width: 8
+
+  - type: choice
+    question: Based on what you just saw, why does an 8-bit two's-complement field have no representable value of +128?
+    options:
+      - Because 128 is too large to fit in any 8-bit field
+      - Because negating -128 using invert-and-add-one produces -128 again, not +128 - there is no bit pattern left to represent +128
+      - Because two's complement doesn't support even numbers above 100
+    correct: 1
+    explanation: >
+      -128 has no positive counterpart within 8 bits - attempting to negate it via the standard process
+      loops back to itself. This asymmetry is a genuine, permanent property of two's complement, not an
+      implementation bug.
+
+  - type: concept
+    title: Sign Extension
+    content: >
+      A value is often stored in a field wider than where it was first computed - a byte's value moving
+      into a 16-bit space, for instance. Widening it has to preserve both its magnitude and its sign.
+    sections:
+      - title: The rule
+        content: >
+          Fill every new upper bit with a **copy of the existing sign bit** - never with zero. Zero-filling
+          would make the new leading bit 0, which two's complement always reads as non-negative, silently
+          flipping a negative value's sign.
+
+  - type: visualization
+    title: Sign-extend -5 from 8 bits to 16 bits
+    component: twos_complement_builder
+    require_completion: true
+    config:
+      instance_id: cax1_extend
+      mode: sign_extension
+      width: 8
+      new_width: 16
+      value: -5
+
+  - type: text
+    title: Confirming the Bit Pattern
+    content: >
+      This matches exactly what real bitwise arithmetic already does, silently, every time:
+
+
+      ```python
+      value = -5
+      print(bin(value & 0xFF))   # 0b11111011
+      ```
+
+  - type: question
+    question: >
+      A classmate converted +9 to two's complement, wrote `11110111` as their inverted step, then said
+      the final answer (after adding 1) was `11110111` unchanged. What step did they skip, and what is
+      the actual correct 8-bit two's-complement value for -9?
+    feedback: >
+      They stopped after inverting and never added 1 - a well-known off-by-one mistake. +9 = `00001001`.
+      Invert: `11110110`. Add 1: **`11110111`**. (Their inverted step was actually correct - they just
+      reported it as the final answer instead of adding 1 to it.)
+
+  - type: completion
+    title: Two's Complement, Mastered
+    content: >
+      ✓ Construction, reversal, and real addition - all verified by hand, not asserted
+
+      ✓ The exact signed range and why it's asymmetric
+
+      ✓ Sign extension, and why it must replicate the sign bit, not zero
+
+
+      Every example so far stayed safely inside the field's range. What happens the moment an addition
+      doesn't fit? Continuing this investigation: **When the Machine Lies About the Answer**.

@@ -1,0 +1,185 @@
+id: MLX-6.2
+
+type: investigation
+
+arc: "Arc 6 — Let the Data Reveal the Groups"
+
+experience_number: "6.2"
+
+experience_index_in_arc: 2
+
+experience_count_in_arc: 7
+
+title: "How Close Is Close?"
+
+short_description: "Before a machine can group anything, it needs an actual number for 'how far apart' two observations are."
+
+difficulty: intermediate
+
+estimated_time: 38
+
+prerequisites: []
+
+objectives:
+  - "Derive Euclidean distance from a single-dimension difference to the full two-dimensional formula."
+  - "Calculate Euclidean distance by hand, with complete substitution and arithmetic, on multiple problems."
+  - "Explain why feature scale can distort distance, and why this connects directly to Arc 3's scaling lesson."
+
+concepts:
+  - "Euclidean distance"
+  - "Feature scaling"
+
+stages:
+  - type: text
+    title: "One Dimension First"
+    content: >
+      Customer A made 4 visits this month. Customer B made 7. How far apart are they?
+
+  - type: visualization
+    title: "On a Number Line"
+    component: ml_number_line
+    config:
+      label: "visits_per_month"
+      values: [4, 7]
+      x_range: [0, 10]
+
+  - type: question
+    question: "How far apart are 4 and 7? Write the calculation, not just the answer."
+    feedback: "|7 − 4| = 3. In one dimension, distance is just the absolute difference - nothing more complicated yet."
+
+  - type: text
+    title: "Two Dimensions"
+    content: >
+      Now two features at once: Customer A = (2, 3), Customer B = (6, 6) - say, (visits, satisfaction
+      score). A single subtraction isn't enough anymore - there are two directions to account for.
+
+  - type: visualization
+    title: "See Both Differences"
+    component: ml_distance_lab
+    require_completion: true
+    config:
+      instance_id: ml062_intro
+      mode: drag
+      point_a: [2, 3]
+      point_b: [6, 6]
+      target: 5
+
+  - type: concept
+    title: "The Pythagorean Connection"
+    content: >
+      **d = √((x₂−x₁)² + (y₂−y₁)²)**
+    sections:
+      - title: "What each symbol means"
+        content: "d is the distance. x₁,y₁ are point A's coordinates. x₂,y₂ are point B's coordinates. The horizontal and vertical differences form the two legs of a right triangle - the straight-line distance between the points is exactly that triangle's hypotenuse, from the Pythagorean theorem."
+
+  - type: question
+    question: "Work through A=(2,3), B=(6,6) step by step: x difference, y difference, then the full calculation under the square root."
+    feedback: >
+      x difference = 6 − 2 = 4. y difference = 6 − 3 = 3. d = √(4² + 3²) = √(16 + 9) = √25 = **5** - matching
+      exactly what you saw on the draggable version above.
+
+  - type: question
+    question: "Can you drag the points above to make the distance closer than 2? What has to be true about A and B for that to happen?"
+    feedback: "Both coordinate differences have to be small at once - if either the x or y gap is large on its own, the total distance grows quickly because of the squaring."
+
+  - type: visualization
+    title: "Which Point Is Nearest?"
+    component: ml_distance_lab
+    require_completion: true
+    config:
+      instance_id: ml062_nearest
+      mode: nearest
+      reference: [5, 5]
+      candidates:
+        - {label: "P1", point: [7, 6]}
+        - {label: "P2", point: [2, 3]}
+        - {label: "P3", point: [6, 4]}
+        - {label: "P4", point: [8, 8]}
+
+  - type: text
+    title: "More Than Two Features"
+    content: >
+      Real datasets often have 3, 10, 100, even 1000+ features. We can't draw 100 dimensions on a screen -
+      but the exact same mathematical idea extends directly: square every coordinate difference, add them
+      all up, take the square root. Two dimensions is simply the version we can actually see.
+
+  - type: text
+    title: "The Scale Problem Returns"
+    content: >
+      Two features on wildly different scales: `age` (typically 20-60) and `income` (typically 20,000 -
+      500,000). Two customers: Customer X = (age 30, income 40,000), Customer Y = (age 55, income 45,000).
+
+  - type: question
+    question: "Using raw values, which feature will almost completely determine the distance between X and Y - age, or income? Why?"
+    feedback: >
+      Income - a difference of 5,000 in income completely dwarfs a difference of 25 in age once both are
+      squared and added. Age becomes nearly irrelevant to the distance calculation, purely because of its
+      smaller numeric scale - not because it's actually less important.
+
+  - type: visualization
+    title: "Raw vs. Scaled Geometry"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml062_scaling
+      mode: scaling
+      x_label: age
+      y_label: income
+      points:
+        - [22, 25000]
+        - [28, 32000]
+        - [35, 41000]
+        - [45, 60000]
+        - [55, 450000]
+        - [58, 470000]
+        - [50, 430000]
+        - [60, 500000]
+
+  - type: text
+    title: "Why This Isn't a New Lesson"
+    content: >
+      This is not a brand-new idea - it's Arc 3's scaling lesson (`MLX-3.3`) showing up again in a new
+      context. Scaling was never just an arbitrary preprocessing checkbox: **distance-based methods can be
+      strongly affected by feature scale**, and clustering is a fundamentally distance-based method.
+      Scaling changes the representation used when computing distance - it does not automatically improve
+      every clustering problem, but ignoring scale when features differ wildly in range is a real risk.
+
+  - type: choice
+    question: "For features `age`, `income`, `city`, `vehicle_type` - would ordinary Euclidean distance make sense for all four without any additional decisions?"
+    options:
+      - "No - city and vehicle_type are categorical, not numerical, so Euclidean distance doesn't directly apply to them"
+      - "Yes - Euclidean distance works identically on any column"
+    correct: 0
+    feedback_correct: "Right - Euclidean distance is a numerical formula. Categorical features like city need an encoding decision (Arc 3) before any distance calculation makes sense of them at all."
+    feedback_incorrect: "City and vehicle_type are categorical - Euclidean distance has no direct meaning on them without an encoding decision first, exactly like Arc 3's preprocessing and feature-selection work."
+
+  - type: visualization
+    title: "Independent Practice"
+    component: ml_distance_lab
+    require_completion: true
+    config:
+      instance_id: ml062_practice
+      mode: practice
+      problems:
+        - {label: "Same x-coordinate", a: [3, 2], b: [3, 9]}
+        - {label: "Same y-coordinate", a: [1, 5], b: [8, 5]}
+        - {label: "A 3-4-5 triangle", a: [0, 0], b: [3, 4]}
+        - {label: "A non-integer result", a: [1, 1], b: [4, 2]}
+
+  - type: completion
+    title: "YOU CAN NOW MEASURE DISTANCE"
+    content: >
+      ✓ Extended a one-dimensional difference into the full Euclidean-distance formula
+
+      ✓ Calculated distance by hand with complete substitution: √(4²+3²) = 5
+
+      ✓ Confirmed feature scale can dominate a distance calculation, connecting directly back to Arc 3
+
+      ✓ Solved four independent distance problems, including a non-integer result
+
+
+      Clustering needs a way to decide which observations are close. Now let's actually use that distance to
+      discover groups.
+
+
+      Continuing this investigation: **How Does K-Means Actually Work?**

@@ -1,0 +1,195 @@
+id: ML-006
+
+type: workshop
+
+section: "Arc 0 — Welcome to the ML World"
+
+title: "When Is a Learning Problem Well-Posed?"
+
+short_description: "A client says 'use AI to improve deliveries.' Before you can build anything, you have real work to do first."
+
+difficulty: intermediate
+
+estimated_time: 17
+
+prerequisites: []
+
+objectives:
+  - "Turn a vague request into a specific, well-posed learning problem: task, experience, output, and performance measure."
+  - "Explain why 'performs well' needs a concrete performance measure, not just a feeling."
+  - "Apply this structure to unfamiliar, genuinely ambiguous problems."
+
+concepts:
+  - "Task"
+  - "Experience"
+  - "Performance Measure"
+  - "Well-Posed Learning Problem"
+
+stages:
+  - type: text
+    title: "\"Use AI to Improve Deliveries\""
+    content: >
+      A DashDrop executive walks over to your desk and says:
+
+
+      **"Use AI to improve deliveries."**
+
+
+      Can you build a model from that, right now?
+
+  - type: question
+    question: "Can you build a model directly from 'use AI to improve deliveries'? Why or why not?"
+    feedback: >
+      Not yet - and that's the right instinct. "Improve deliveries" isn't a learning task; it's a
+      goal. Before any model gets built, someone has to turn it into something specific enough to
+      actually learn from. That's the whole point of this workshop.
+
+  - type: text
+    title: "Stage 1: Define the Task"
+    content: >
+      A learning task has to be specific: what, exactly, is being predicted (or discovered)?
+      "Predict whether a delivery will be late" is a real task. "Improve deliveries" is not.
+
+  - type: choice
+    question: "Which of these is actually a specific, well-defined learning task?"
+    options:
+      - "Improve deliveries"
+      - "Predict whether a delivery will be late"
+      - "Make the app better"
+      - "Use AI"
+    correct: 1
+    explanation: >
+      "Predict whether a delivery will be late" names exactly what's being predicted. The other
+      three are goals, not tasks - none of them tell you what a model would actually output.
+
+  - type: text
+    title: "Stage 2: Define the Experience (Data)"
+    content: >
+      Now that the task is specific, what data will the machine actually learn from?
+
+  - type: choice
+    question: "Which data would actually let you learn 'predict whether a delivery will be late'?"
+    options:
+      - "Historical delivery records (distance, weather, traffic, actual outcome)"
+      - "Customer complaint emails"
+      - "Future deliveries (that haven't happened yet)"
+      - "Random data from the internet"
+    correct: 0
+    explanation: >
+      Historical delivery records are examples the model can actually learn a pattern from -
+      complete with the real outcome for each. Complaint emails are related but don't directly
+      capture the pattern; future deliveries don't exist yet to learn from; unrelated data
+      teaches nothing about this task.
+
+  - type: text
+    title: "Stage 3: Define the Output"
+    content: >
+      Given the task and the data, what should the model actually produce for a new delivery?
+
+  - type: choice
+    question: "For 'predict whether a delivery will be late,' what should the output be?"
+    options:
+      - "Late / On-time"
+      - "Which customer group this order belongs to"
+      - "The store's total monthly sales"
+    correct: 0
+    explanation: >
+      The output has to match the task you defined in Stage 1. "Customer group" and "total
+      sales" are reasonable outputs - for completely different tasks.
+
+  - type: text
+    title: "Stage 4: Define Performance"
+    content: >
+      One question is easy to skip past without really answering: **how will we know the system
+      is actually useful?**
+
+  - type: choice
+    question: "How will we know the system is actually useful?"
+    options:
+      - "It looks impressive in a demo"
+      - "It uses a fancy, well-known algorithm"
+      - "It performs well on new examples it hasn't seen before"
+      - "Someone on the team feels confident about it"
+    correct: 2
+    explanation: >
+      Looking impressive and using a well-known algorithm say nothing about whether it actually
+      works. What matters is a concrete **performance measure**: how well the system does its
+      job on genuinely new examples - not the ones it was trained on.
+
+  - type: visualization
+    title: "Assembling the Pieces"
+    component: pipeline_diagram
+    config:
+      instance_id: ml006_assemble
+      orientation: vertical
+      steps:
+        - {icon: "🎯", label: "Task", caption: "Predict whether a delivery will be late"}
+        - {icon: "🗂️", label: "Experience", caption: "Historical delivery records"}
+        - {icon: "📥", label: "Input", caption: "Distance, weather, traffic, vehicle"}
+        - {icon: "📤", label: "Output", caption: "Late / On-time"}
+        - {icon: "📏", label: "Performance", caption: "Accuracy on new deliveries"}
+
+  - type: concept
+    title: "The Formal Terms, Now That You've Built One"
+    content: >
+      You just defined all three pieces of a **well-posed learning problem** - here are their
+      formal names.
+    sections:
+      - title: "Task"
+        content: "What the system is being asked to do - predict, classify, group, decide."
+      - title: "Experience"
+        content: "The data the system learns from."
+      - title: "Performance Measure"
+        content: "A concrete way to check whether the system is actually doing its task well - not a feeling, a measurement."
+
+  - type: text
+    title: "A Tiny Performance Check"
+    content: >
+      Two candidate systems were tested on the exact same 100 new deliveries:
+
+
+      - **Model A:** 82 correct predictions out of 100
+
+      - **Model B:** 74 correct predictions out of 100
+
+
+      Which performs better, under this measure?
+
+  - type: choice
+    question: "Which model performs better under this measure?"
+    options: ["Model A", "Model B", "Can't tell from this", "They perform equally"]
+    correct: 0
+    explanation: >
+      82 out of 100 beats 74 out of 100, under this particular measure. That's genuinely all
+      there is to it at this stage - no formula needed, just a clear way of counting.
+
+  - type: text
+    title: "Final Challenge: Sharpen Three Vague Requests"
+    content: >
+      Three more requests, each as vague as "use AI to improve deliveries" was. For each one,
+      write your own specific version: what's the task, what data would you use, and what output
+      would you want?
+
+  - type: question
+    question: "\"Use ML to improve hospital operations.\" — turn this into a specific learning problem."
+    feedback: "There's no single right answer - what matters is that your version names a specific task, data source, and output, the same shape you just practiced."
+
+  - type: question
+    question: "\"Find useful customer groups.\" — turn this into a specific learning problem."
+    feedback: "Notice this one doesn't need a target at all - what data would a system group customers by?"
+
+  - type: question
+    question: "\"Predict next year's crop yield.\" — turn this into a specific learning problem."
+    feedback: "What historical data would actually let a system learn this pattern?"
+
+  - type: completion
+    title: "You Can Pose a Learning Problem"
+    content: >
+      ✓ Task, experience, and performance measure
+
+      ✓ Why "looks impressive" isn't a performance measure
+
+      ✓ Turning a vague request into something specific enough to actually build
+
+
+      Next up: **The ML Briefing** - your final Arc 0 challenge.

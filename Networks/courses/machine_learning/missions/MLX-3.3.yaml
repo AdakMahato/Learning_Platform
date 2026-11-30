@@ -1,0 +1,692 @@
+id: MLX-3.3
+type: investigation
+arc: Arc 3 — The Messy Dataset
+experience_number: '3.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 6
+title: Put Everything on the Same Playing Field
+short_description: One feature ranges from 0 to 5, another from 0 to 500,000 - and that alone can quietly
+  break a model.
+difficulty: intermediate
+estimated_time: 110
+prerequisites: []
+objectives:
+- Recognize that features on very different numeric scales can distort distance-based comparisons.
+- Build intuition for why feature scaling exists, before naming any specific algorithm.
+- Apply the min-max normalization formula by hand, with every intermediate step shown.
+- Interpret a normalized value in terms of its original position within the range.
+- Apply the z-score standardization formula by hand, with every intermediate step shown.
+- Interpret a z-score in terms of standard deviations above or below the mean.
+- Prevent the misconception that normalization and standardization are interchangeable.
+- Practice choosing between them based on context, not a fixed rule.
+- Interpret a z-score as a location relative to the mean, measured in standard-deviation units.
+- Correct common misreadings of z-scores (treating them as raw points, or treating 0 as 'no score').
+- 'Compute z-scores independently across the full range of cases: at the mean, above, below, and at exactly
+  ±1 SD.'
+- Avoid the common arithmetic mistakes that produce a wrong sign or wrong magnitude.
+- Distinguish normalization from standardization by what each one actually controls.
+- Choose between them (or neither) based on the problem, not a fixed rule.
+concepts:
+- Feature scaling
+- Normalization
+- Standardization
+- Standard deviation
+- Z-score interpretation
+- Z-score
+source_activity_ids:
+- ML-045
+- ML-046
+- ML-047
+- ML-048
+- ML-054
+- ML-055
+- ML-056
+stages:
+- type: text
+  title: Two Features, Two Very Different Scales
+  content: 'Two features about customers: `age` (roughly 18 to 65) and `income` (roughly 20,000 to 500,000).
+    Look at how differently these two ranges stretch out.
+
+    '
+- type: visualization
+  title: Age Range
+  component: ml_number_line
+  config:
+    label: 'age: 18 – 65'
+    values:
+    - 18
+    - 65
+    x_range:
+    - 0
+    - 550000
+- type: visualization
+  title: Income Range
+  component: ml_number_line
+  config:
+    label: 'income: 20,000 – 500,000'
+    values:
+    - 20000
+    - 500000
+    x_range:
+    - 0
+    - 550000
+- type: text
+  title: On the Same Axis, Age Nearly Disappears
+  content: 'Plotted on the same scale, the entire spread of `age` (18 to 65) is a tiny sliver compared
+    to `income`''s spread. That''s the problem in a nutshell.
+
+    '
+- type: text
+  title: Comparing Two Customers
+  content: 'Person A: age = 20, income = 50,000. Person B: age = 25, income = 60,000.
+
+
+    A simple way to compare "how different" two people are is to look at the difference in each feature:
+    age differs by |20 − 25| = **5**. Income differs by |50,000 − 60,000| = **10,000**.
+
+    '
+- type: question
+  question: Which feature can dominate a comparison between these two people, simply because its numbers
+    are larger — and why is that a problem?
+  feedback: 'Income dominates - a difference of 10,000 completely swamps a difference of 5, even though
+    neither feature is inherently "more important." Any calculation that combines these two differences
+    (like a distance calculation) would end up almost entirely driven by income, no matter how relevant
+    age actually is to the question being asked.
+
+    '
+- type: concept
+  title: Feature Scaling
+  content: '**Feature scaling** is the general idea of putting features on comparable numeric ranges,
+    so that no feature dominates a calculation purely because of the units or range it happens to be measured
+    in.
+
+    '
+  sections:
+  - title: We haven't named an algorithm yet
+    content: 'This problem shows up for many kinds of models, especially ones that compare data points
+      by distance. The next two activities teach two concrete ways to fix it.
+
+      '
+- type: text
+  title: YOU CAN NOW EXPLAIN THE SCALE PROBLEM
+  content: '✓ Saw two features with very different ranges plotted on the same axis
+
+    ✓ Calculated how one feature can numerically dominate a comparison
+
+
+    Next: the first concrete fix - squeezing every feature into the same 0–1 range.
+
+
+    Continuing this investigation: **Put Every Feature on the Same Starting Line**
+
+    '
+- type: text
+  title: 'One Fix for the Scale Problem: Normalization'
+  content: 'One way to solve the scale problem from the last activity: rescale every value in a column
+    so it falls between 0 and 1, based on that column''s own minimum and maximum.
+
+    '
+- type: concept
+  title: The Formula
+  content: '`x'' = (x − min) / (max − min)`'
+  sections:
+  - title: x
+    content: The original value you're normalizing.
+  - title: min
+    content: The smallest value in that column.
+  - title: max
+    content: The largest value in that column.
+  - title: x'
+    content: The normalized result - always between 0 and 1 for a value inside [min, max].
+- type: visualization
+  title: Original Scale
+  component: ml_number_line
+  config:
+    label: Temperatures — original scale (10 – 30)
+    values:
+    - 10
+    - 15
+    - 20
+    - 25
+    - 30
+    highlight: 20
+    x_range:
+    - 5
+    - 35
+- type: visualization
+  title: Work Through x = 20
+  component: ml_normalization_lab
+  require_completion: true
+  config:
+    instance_id: ml046_guided
+    section: guided
+- type: visualization
+  title: Normalized Scale
+  component: ml_number_line
+  config:
+    label: Normalized scale (0 – 1) — 20 maps to 0.5
+    values:
+    - 0.5
+    x_range:
+    - -0.1
+    - 1.1
+- type: visualization
+  title: Now Try Three More
+  component: ml_normalization_lab
+  require_completion: true
+  config:
+    instance_id: ml046_practice
+    section: practice
+- type: concept
+  title: What Normalization Does (and Doesn't) Do
+  content: 'Normalization maps values into a chosen range - commonly [0, 1] - based purely on the minimum
+    and maximum.
+
+    '
+  sections:
+  - title: What it doesn't do
+    content: 'It doesn''t remove skew, doesn''t handle outliers specially (a single extreme outlier can
+      compress every other value into a tiny sliver of the [0,1] range, since min/max are exactly the
+      values being used), and doesn''t change the shape of the distribution - only its scale.
+
+      '
+- type: text
+  title: YOU CAN NOW NORMALIZE DATA
+  content: '✓ Applied x'' = (x − min) / (max − min) with every step shown
+
+    ✓ Normalized three additional values independently
+
+    ✓ Understood what normalization does and doesn''t fix
+
+
+    Next: a different way to rescale - one that uses the mean and spread instead of the range.
+
+
+    Continuing this investigation: **Center, Then Measure**
+
+    '
+- type: text
+  title: A Different Way to Rescale
+  content: '`study_hours` and `score` are measured on different scales. Normalization rescales using the
+    min and max. **Standardization** rescales using the mean and standard deviation instead - concepts
+    you already calculated by hand back in Arc 2.
+
+    '
+- type: concept
+  title: The Formula
+  content: '`z = (x − μ) / σ`'
+  sections:
+  - title: x
+    content: The original value you're standardizing.
+  - title: μ (mu)
+    content: The mean of the column.
+  - title: σ (sigma)
+    content: The standard deviation of the column - how spread out the values typically are.
+  - title: z
+    content: The standardized value - how many standard deviations x is from the mean.
+- type: visualization
+  title: Work Through x = 8, μ = 5, σ = 2
+  component: ml_standardization_lab
+  require_completion: true
+  config:
+    instance_id: ml047_guided
+    section: guided
+- type: visualization
+  title: See It on a Number Line
+  component: ml_number_line
+  config:
+    label: 'z-scores: −2 · −1 · 0 · +1 · +2 — this observation lands at z = 1.5'
+    values:
+    - 1.5
+    highlight: 1.5
+    x_range:
+    - -2.5
+    - 2.5
+- type: text
+  title: Reading z = 1.5 Correctly
+  content: '"This observation is 1.5 standard deviations above the mean." Not 1.5 units above the mean
+    in the original scale (hours, points, dollars) - 1.5 **standard deviations**, a scale that means the
+    same thing regardless of what was originally being measured.
+
+    '
+- type: visualization
+  title: Two More to Practice
+  component: ml_standardization_lab
+  require_completion: true
+  config:
+    instance_id: ml047_practice
+    section: practice
+- type: concept
+  title: 'Reinforcement: Where μ and σ Come From'
+  content: 'Both symbols here are exactly what Arc 2 taught you to calculate by hand: μ is the mean (sum
+    of values ÷ count), and σ is the standard deviation - the square root of the variance, itself the
+    average squared deviation from the mean.
+
+    '
+- type: text
+  title: YOU CAN NOW STANDARDIZE DATA
+  content: '✓ Applied z = (x − μ) / σ with every step shown
+
+    ✓ Correctly interpreted a z-score as "standard deviations from the mean"
+
+    ✓ Standardized two additional values independently
+
+
+    You now have two rescaling tools. Next: how do you know which one to reach for?
+
+
+    Continuing this investigation: **Normalization or Standardization?**
+
+    '
+- type: text
+  title: Same Goal, Different Math
+  content: 'Both normalization and standardization put features on a more comparable scale. That''s where
+    the similarity ends.
+
+    '
+- type: visualization
+  title: See Both, Side by Side
+  component: ml_scale_compare
+  require_completion: true
+  config:
+    instance_id: ml048_compare
+    section: compare
+    columns:
+    - study_hours
+    - score
+    rows:
+    - study_hours: 2
+      score: 55
+    - study_hours: 4
+      score: 62
+    - study_hours: 5
+      score: 70
+    - study_hours: 7
+      score: 78
+    - study_hours: 9
+      score: 91
+- type: concept
+  title: The Real Difference
+  content: Notice what each transformation actually controls.
+  sections:
+  - title: Normalization controls the range
+    content: Guarantees every value lands inside a fixed range, usually [0, 1] - based on min and max.
+  - title: Standardization controls the center and spread
+    content: Re-centers around a mean of 0, measured in standard-deviation units - based on μ and σ, with
+      no guaranteed fixed range.
+- type: visualization
+  title: Which Transformation Fits?
+  component: ml_scale_compare
+  require_completion: true
+  config:
+    instance_id: ml048_scenarios
+    section: scenarios
+    scenarios:
+    - id: fixed_range
+      text: '**Scenario 1:** A method genuinely requires every feature to fall strictly between 0 and
+        1.'
+      answer: normalization
+    - id: centered_mean
+      text: '**Scenario 2:** You want a feature centered around a mean of 0, so ''above average'' and
+        ''below average'' are easy to compare across features.'
+      answer: standardization
+    - id: scale_sensitive
+      text: '**Scenario 3:** A distance-based method is sensitive to scale, and your features are all
+        roughly bell-shaped with no extreme outliers.'
+      answer: standardization
+    - id: extreme_values
+      text: '**Scenario 4:** A column has a few unusually extreme values that would otherwise squeeze
+        every normal value into a tiny sliver of [0, 1] under min-max scaling.'
+      answer: neither
+- type: question
+  question: For Scenario 4 (extreme values), why might neither plain normalization nor plain standardization
+    be the ideal first move?
+  feedback: 'Extreme values distort both: min-max normalization gets dragged by the extreme min/max directly,
+    squeezing all the normal values together; standardization''s mean and standard deviation are also
+    pulled by extreme values, though usually less severely. The more careful first step is often to investigate
+    those extreme values (recall ML-030''s outlier lesson) before deciding how - or whether - to rescale.
+
+    '
+- type: concept
+  title: No Universal Winner
+  content: 'Neither transformation is "always better." The right choice depends on the data''s shape,
+    whether extreme values are present, and what the downstream method actually needs.
+
+    '
+- type: text
+  title: YOU CAN NOW CHOOSE BETWEEN SCALING METHODS
+  content: '✓ Compared raw, normalized, and standardized views of the same real data
+
+    ✓ Correctly matched four scenarios to the transformation that actually fits
+
+
+    Scaling is done. Next: do you even need every column you have?
+
+
+    Continuing this investigation: **Too Many Features?**
+
+    '
+- type: text
+  title: Two Students, One Question
+  content: '**Student A** scored 82 on a test where the class mean was 72 and the standard deviation was
+    5.
+
+    **Student B** scored 92 on a *different* test where the class mean was 82 and the standard deviation
+    was 10.
+
+
+    Who performed further above their class average? Before you calculate anything, the raw scores alone
+    make Student B look like the stronger performer — 92 beats 82. But raw scores from different tests
+    aren''t directly comparable. Let''s find out what the standardized comparison actually shows.
+
+    '
+- type: question
+  question: 'Calculate Student A''s z-score: z = (82 − 72) / 5 = ?'
+  feedback: z = 10 / 5 = 2. Student A scored 2 standard deviations above their class mean.
+- type: question
+  question: 'Calculate Student B''s z-score: z = (92 − 82) / 10 = ?'
+  feedback: z = 10 / 10 = 1. Student B scored 1 standard deviation above their class mean.
+- type: question
+  question: Given these z-scores (A = 2, B = 1), who performed further above their class average in standardized
+    terms — and why does this contradict the raw-score impression?
+  feedback: 'Student A performed further above average, even though their raw score (82) was lower than
+    Student B''s (92). Raw scores only mean something in the context of the test''s own mean and spread
+    — a z-score strips that context out and puts both students on the same scale.
+
+    '
+- type: visualization
+  title: The Standard-Deviation Number Line
+  component: ml_number_line
+  config:
+    label: Each point is a z-score - its position relative to 0 (the mean) is what matters, not its raw
+      value.
+    values:
+    - -2
+    - -1
+    - 0
+    - 1
+    - 2
+    mean_marker: 0
+    x_range:
+    - -3
+    - 3
+- type: text
+  title: What a Z-Score Actually Means
+  content: '**"A z-score tells us how far an observation is from the mean, measured in standard-deviation
+    units."**
+
+
+    Unpacking every word:
+
+    - **"how far"** → a distance from the mean — it says nothing about the observation''s raw value on
+    its own.
+
+    - **"standard-deviation units"** → that distance isn''t in the original units (points, dollars, centimeters)
+    — it''s rescaled by how spread out the *whole dataset* is, so it means something even when comparing
+    two totally different datasets (like Student A''s and Student B''s tests).
+
+
+    z = 0 sits exactly at the mean. Positive z is above the mean; negative z is below it. The further
+    from 0, the more unusual the observation is *relative to its own dataset*.
+
+    '
+- type: visualization
+  title: Interpretation Check
+  component: ml_zscore_interpreter
+  require_completion: true
+  config:
+    instance_id: ml054_interpret
+    intro: 'For each case, choose the interpretation that''s actually correct - watch for the two common
+      mistakes: treating z like a raw score, and treating z=0 like ''no score.'''
+    cases:
+    - id: z0
+      prompt: '**z = 0** for an observation. What does this mean?'
+      options:
+      - The observation equals the mean
+      - The observation equals zero
+      - The observation is the lowest value in the dataset
+      correct_index: 0
+      explanation: z=0 means the observation IS the mean - not that its raw value is literally zero.
+    - id: z1
+      prompt: '**z = 1** for an observation. What does this mean?'
+      options:
+      - The observation is 1 point above the mean
+      - The observation is about 1 standard deviation above the mean
+      - The observation is the highest value in the dataset
+      correct_index: 1
+      explanation: z=1 means roughly 1 standard-deviation unit above the mean - a common mistake is reading
+        it as '1 point/unit above the mean' in the raw scale.
+    - id: zneg2
+      prompt: '**z = -2** for an observation. What does this mean?'
+      options:
+      - The observation is about 2 standard deviations below the mean
+      - The observation is a negative number
+      - The observation is 2 points below the mean
+      correct_index: 0
+      explanation: The sign tells direction (below the mean); the magnitude (2) tells distance in standard-deviation
+        units - the original value itself might not even be negative.
+    - id: z2_5
+      prompt: '**z = 2.5** for an observation. What does this mean?'
+      options:
+      - The observation is unusually far above the mean - about 2.5 standard deviations
+      - The observation is 2.5 times the mean
+      - The value must be invalid, since z-scores can't exceed 2
+      correct_index: 0
+      explanation: z-scores have no fixed maximum - 2.5 just means the observation is quite far above
+        the mean relative to this dataset's typical spread.
+    - id: compare_highest
+      prompt: Three employees have z-scores of **0.5**, **-1.2**, and **2.1** relative to their team's
+        sales performance. Which performed relatively **highest**?
+      options:
+      - z = 0.5
+      - z = -1.2
+      - z = 2.1
+      correct_index: 2
+      explanation: The highest z-score (2.1) is furthest above the mean - relative comparison doesn't
+        need the original sales numbers at all.
+    - id: compare_closest
+      prompt: Using the same three employees (z = 0.5, -1.2, 2.1), which is **closest to their team's
+        mean**?
+      options:
+      - z = 0.5
+      - z = -1.2
+      - z = 2.1
+      correct_index: 0
+      explanation: Closest to the mean means closest to z=0 - 0.5 has the smallest distance from zero,
+        even though it isn't the smallest z-score.
+- type: text
+  title: YOU CAN NOW INTERPRET A Z-SCORE
+  content: '✓ Read a z-score as a distance from the mean, in standard-deviation units
+
+    ✓ Corrected the "z is a raw score" and "z=0 means zero" misconceptions
+
+    ✓ Compared observations from entirely different datasets on the same standardized scale
+
+
+    You know what standardization *produces*. Next: get real, independent practice calculating it.
+
+
+    Continuing this investigation: **Standardization Practice Lab**
+
+    '
+- type: text
+  title: Real Independent Practice
+  content: 'ML-053 walked you through standardization step by step. This lab doesn''t repeat that walkthrough
+    - it gives you six fresh cases and asks you to work through the full process yourself, including two
+    cases designed to test whether you truly understand what z=0 and z=±1 mean, not just how to punch
+    numbers into a formula.
+
+    '
+- type: text
+  title: The Workflow
+  content: 'For every problem:
+
+    1. Identify x (the observation)
+
+    2. Identify μ (the mean)
+
+    3. Identify σ (the standard deviation)
+
+    4. Write the formula: z = (x − μ) / σ
+
+    5. Substitute the numbers
+
+    6. Calculate the numerator first, then divide
+
+    7. Interpret: what does the resulting sign and magnitude actually mean?
+
+    '
+- type: visualization
+  title: Six Cases
+  component: ml_standardization_lab
+  require_completion: true
+  config:
+    instance_id: ml055_practice
+    section: practice
+    items:
+    - x: 6
+      mu: 6
+      sigma: 2
+    - x: 10
+      mu: 6
+      sigma: 2
+    - x: 2
+      mu: 6
+      sigma: 2
+    - x: 8
+      mu: 6
+      sigma: 2
+    - x: 4
+      mu: 6
+      sigma: 2
+    - x: 17
+      mu: 12
+      sigma: 4
+- type: choice
+  question: Which of these is a genuine, common standardization mistake?
+  options:
+  - Computing (x − μ) / σ, then reporting that result as 'z'
+  - Reversing x and μ - computing (μ − x) / σ instead - which flips the sign of the result
+  - Rounding z to two decimal places
+  correct: 1
+  feedback_correct: 'Right - reversing x and μ silently flips the sign, turning ''above the mean'' into
+    ''below the mean'' and vice versa. Other real mistakes: forgetting parentheses (so only part of the
+    numerator gets divided), treating σ as if it were variance, and reporting the original x value instead
+    of z.'
+  feedback_incorrect: 'The mistake is reversing x and μ: (μ − x) / σ instead of (x − μ) / σ silently flips
+    the sign of every result. Watch also for forgetting parentheses, confusing σ with variance, and reporting
+    x itself instead of z.'
+- type: question
+  question: 'Fresh example, no hints: x = 54, μ = 60, σ = 3. What is z, and what does it mean?'
+  feedback: z = (54 − 60) / 3 = −6 / 3 = −2. This observation is 2 standard deviations below the mean.
+- type: text
+  title: YOU CAN NOW STANDARDIZE INDEPENDENTLY
+  content: '✓ Computed z across the mean, above, below, and exactly ±1 SD
+
+    ✓ Avoided the sign-reversal and formula mistakes that trip up beginners
+
+    ✓ Interpreted an unfamiliar case with no guided scaffolding
+
+
+    Next: is standardization always the right transformation? Compare it directly with normalization.
+
+
+    Continuing this investigation: **Normalization or Standardization?**
+
+    '
+- type: question
+  question: 'Quick recall: what did normalization do to a feature''s values?'
+  feedback: Normalization (min-max) typically maps values into a fixed range, most commonly [0, 1], based
+    on the feature's own minimum and maximum.
+- type: question
+  question: 'Quick recall: what does standardization do to a feature''s values?'
+  feedback: Standardization centers values around the mean (subtracting μ) and rescales by the standard
+    deviation (dividing by σ) - the result is expressed in standard-deviation units, with no fixed range.
+- type: visualization
+  title: Same Data, Three Views
+  component: ml_scale_compare
+  require_completion: true
+  config:
+    instance_id: ml056_compare
+    section: compare
+    columns:
+    - session_minutes
+    - purchases
+    rows:
+    - - 12
+      - 1
+    - - 45
+      - 3
+    - - 30
+      - 2
+    - - 500
+      - 40
+    - - 20
+      - 1
+- type: text
+  title: What the Extreme Value Reveals
+  content: 'Notice `session_minutes = 500` in that dataset - a huge outlier compared to the rest. Toggle
+    back and forth: normalization squeezes every other value into a tiny sliver near 0 because it has
+    to stretch the scale to fit that one extreme point. Standardization also reacts to it (through μ and
+    σ), but doesn''t forcibly compress everything into a fixed box.
+
+
+    Neither transformation removes or fixes that outlier - it''s still the same real observation underneath.
+    Both transformations just change how it''s *represented*, which is an important distinction: scaling
+    is not a substitute for actually investigating suspicious values (Arc 3''s earlier lesson).
+
+    '
+- type: visualization
+  title: Which Transformation Fits?
+  component: ml_scale_compare
+  require_completion: true
+  config:
+    instance_id: ml056_scenarios
+    section: scenarios
+    scenarios:
+    - id: fixed_range
+      text: '**Case A:** "I need every feature''s values to fall inside a fixed [0, 1] interval for this
+        algorithm to behave correctly."'
+      answer: normalization
+    - id: relative_to_mean
+      text: '**Case B:** "I want each observation expressed relative to the dataset''s mean, not squeezed
+        into a fixed box."'
+      answer: standardization
+    - id: scale_sensitive
+      text: '**Case C:** "My feature ranges are wildly different (one column is 0-1, another is 0-500,000)
+        and my method is sensitive to scale."'
+      answer: standardization
+    - id: already_clean
+      text: '**Case D:** "My features are already on comparable, small scales, and my method doesn''t
+        care about scale at all."'
+      answer: neither
+- type: choice
+  question: Which statement about normalization and standardization is actually TRUE?
+  options:
+  - They're two names for the same transformation
+  - Either one automatically makes the data follow a normal (bell-curve) distribution
+  - Scaling never removes an outlier - it just changes how that same observation is represented
+  - Scaling can fix bad or invalid data on its own
+  correct: 2
+  feedback_correct: Right. Normalization and standardization are genuinely different transformations,
+    neither one makes data 'normal' by shape, and neither one fixes bad data - all four surrounding claims
+    are common misconceptions.
+  feedback_incorrect: 'The true statement is: scaling never removes an outlier - it only changes representation.
+    Normalization ≠ standardization, neither produces a normal distribution automatically, and neither
+    one fixes genuinely bad/invalid data - that still requires the cleaning steps from earlier in Arc
+    3.'
+- type: completion
+  title: YOU CAN NOW CHOOSE BETWEEN NORMALIZATION AND STANDARDIZATION
+  content: '✓ Distinguished what each transformation actually controls
+
+    ✓ Chose the right fit for four different situations, including "neither"
+
+    ✓ Corrected four common scaling misconceptions
+
+
+    Next: scaling was about the values in your columns. Now: do you even need every column?
+
+
+    Continuing this investigation: **What Should We Remove?**
+
+    '

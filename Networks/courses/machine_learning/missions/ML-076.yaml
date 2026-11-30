@@ -1,0 +1,84 @@
+id: ML-076
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Mean Squared Error"
+
+short_description: "MSE = (1/n) Σ(y − ŷ)². One number that summarizes every squared residual at once."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Apply the MSE formula by hand, with every intermediate step shown."
+  - "Correctly interpret MSE as an average SQUARED error, not a direct error-units number."
+
+concepts:
+  - "Mean Squared Error"
+
+stages:
+  - type: text
+    title: "One Number for the Whole Model"
+    content: >
+      The last activity squared individual errors. **Mean Squared Error (MSE)** takes this
+      further: square every residual in the whole dataset, then average them into a single
+      number that summarizes the model's overall error.
+
+  - type: concept
+    title: "The Formula"
+    content: "`MSE = (1/n) Σ(y − ŷ)²`"
+    sections:
+      - title: "n"
+        content: "The number of observations."
+      - title: "y"
+        content: "Each actual value."
+      - title: "ŷ (y-hat)"
+        content: "Each predicted value."
+      - title: "Σ (sigma)"
+        content: "Sum across all observations - add up every squared residual."
+      - title: "MSE"
+        content: "The mean (average) of all those squared residuals."
+
+  - type: visualization
+    title: "Work Through a Worked Example"
+    component: ml_mse_rmse_lab
+    require_completion: true
+    config:
+      instance_id: ml076_mse
+      section: mse_guided
+
+  - type: concept
+    title: "The Interpretation Trap"
+    content: >
+      **MSE is measured in squared units.** If delivery_time is in minutes, MSE is in
+      minutes². It is NOT correct to say "the model is off by 5.67 minutes" - that number is in
+      the wrong units entirely, and mixing them up is one of the most common regression
+      misconceptions.
+
+  - type: choice
+    question: "MSE = 5.67 for a model predicting delivery_time in minutes. Which statement is correct?"
+    options:
+      - "The model's predictions are off by 5.67 minutes on average"
+      - "5.67 is a squared-units summary of error - it needs a further step before it means 'X minutes'"
+      - "5.67 means the model is 94.33% accurate"
+    correct: 1
+    feedback_correct: "Right - MSE stays in squared units. Turning it back into minutes is exactly what the next activity does."
+    feedback_incorrect: "MSE is in squared units (minutes², here) - it can't be read directly as 'off by 5.67 minutes.' That conversion needs one more step, coming next."
+
+  - type: completion
+    title: "YOU CAN NOW CALCULATE MSE"
+    content: >
+      ✓ Applied MSE = (1/n)Σ(y−ŷ)² with every step shown
+
+      ✓ Avoided the "MSE = minutes of error" misconception
+
+
+      Next: get back to the original units.
+
+
+      Next: **RMSE: Back to the Original Units**

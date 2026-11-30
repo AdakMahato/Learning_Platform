@@ -1,0 +1,1582 @@
+# Shared network topologies, reused via YAML anchors across stages.
+# (Unchanged from the previous version - only the STAGE ORDER and some
+# stage wording changed in this revision, not the underlying topologies.)
+
+_overview_network: &overview_network
+  nodes:
+    - id: laptop
+      type: host
+      label: Laptop
+      ip: 192.168.1.42
+      mac: "AA:BB:CC:11:22:33"
+    - id: phone
+      type: host
+      label: Phone
+      ip: 192.168.1.46
+      mac: "AA:BB:CC:11:22:77"
+    - id: pc
+      type: host
+      label: Office PC
+      ip: 192.168.1.43
+      mac: "AA:BB:CC:11:22:44"
+    - id: access_point
+      type: access_point
+      label: Wi-Fi Access Point
+    - id: switch
+      type: switch
+      label: Switch
+    - id: router
+      type: router
+      label: Router
+      ip: 192.168.1.1
+      mac: "AA:BB:CC:00:00:FF"
+    - id: server
+      type: server
+      label: Server
+      ip: 192.168.1.50
+      mac: "AA:BB:CC:00:00:50"
+    - id: internet
+      type: internet
+      label: Internet
+  links:
+    - source: laptop
+      target: access_point
+      type: wifi
+    - source: phone
+      target: access_point
+      type: wifi
+    - source: access_point
+      target: switch
+      type: ethernet
+    - source: pc
+      target: switch
+      type: ethernet
+    - source: switch
+      target: router
+      type: ethernet
+    - source: router
+      target: server
+      type: ethernet
+    - source: router
+      target: internet
+      type: wan
+
+_router_demo_network: &router_demo_network
+  nodes:
+    - id: host_a
+      type: host
+      label: Host A
+      ip: 192.168.1.10
+      mac: "AA:BB:CC:00:0A:01"
+    - id: switch_a
+      type: switch
+      label: Switch A
+    - id: router
+      type: router
+      label: Router
+      ip: 192.168.1.1
+      mac: "AA:BB:CC:00:00:FF"
+    - id: switch_b
+      type: switch
+      label: Switch B
+    - id: host_b
+      type: host
+      label: Host B
+      ip: 192.168.2.20
+      mac: "AA:BB:CC:00:0B:01"
+  links:
+    - source: host_a
+      target: switch_a
+      type: ethernet
+    - source: switch_a
+      target: router
+      type: ethernet
+    - source: router
+      target: switch_b
+      type: ethernet
+    - source: switch_b
+      target: host_b
+      type: ethernet
+
+_ap_demo_network: &ap_demo_network
+  nodes:
+    - id: laptop
+      type: host
+      label: Laptop
+      ip: 192.168.1.42
+      mac: "AA:BB:CC:11:22:33"
+    - id: phone
+      type: host
+      label: Phone
+      ip: 192.168.1.44
+      mac: "AA:BB:CC:11:22:55"
+    - id: tablet
+      type: host
+      label: Tablet
+      ip: 192.168.1.45
+      mac: "AA:BB:CC:11:22:66"
+    - id: access_point
+      type: access_point
+      label: Wi-Fi Access Point
+    - id: switch
+      type: switch
+      label: Switch
+    - id: router
+      type: router
+      label: Router
+      ip: 192.168.1.1
+      mac: "AA:BB:CC:00:00:FF"
+    - id: internet
+      type: internet
+      label: Internet
+  links:
+    - source: laptop
+      target: access_point
+      type: wifi
+    - source: phone
+      target: access_point
+      type: wifi
+    - source: tablet
+      target: access_point
+      type: wifi
+    - source: access_point
+      target: switch
+      type: ethernet
+    - source: switch
+      target: router
+      type: ethernet
+    - source: router
+      target: internet
+      type: wan
+
+_same_network_demo: &same_network_demo
+  nodes:
+    - id: host_a
+      type: host
+      label: Host A
+      ip: 192.168.1.10
+      mac: "AA:BB:CC:00:0A:01"
+    - id: switch
+      type: switch
+      label: Switch
+    - id: host_b
+      type: host
+      label: Host B
+      ip: 192.168.1.20
+      mac: "AA:BB:CC:00:0B:01"
+  links:
+    - source: host_a
+      target: switch
+      type: ethernet
+    - source: host_b
+      target: switch
+      type: ethernet
+
+_different_network_demo: &different_network_demo
+  nodes:
+    - id: host_a
+      type: host
+      label: Host A
+      ip: 192.168.1.10
+      mac: "AA:BB:CC:00:0A:01"
+    - id: switch_a
+      type: switch
+      label: Switch A
+    - id: router
+      type: router
+      label: Router
+      ip: 192.168.1.1
+      mac: "AA:BB:CC:00:00:FF"
+    - id: switch_b
+      type: switch
+      label: Switch B
+    - id: host_b
+      type: host
+      label: Host B
+      ip: 192.168.2.20
+      mac: "AA:BB:CC:00:0B:01"
+  links:
+    - source: host_a
+      target: switch_a
+      type: ethernet
+    - source: switch_a
+      target: router
+      type: ethernet
+    - source: router
+      target: switch_b
+      type: ethernet
+    - source: switch_b
+      target: host_b
+      type: ethernet
+
+_journey_network: &journey_network
+  nodes:
+    - id: laptop
+      type: host
+      label: Laptop
+      ip: 192.168.1.42
+      mac: "AA:BB:CC:11:22:33"
+    - id: switch
+      type: switch
+      label: Switch
+    - id: router
+      type: router
+      label: Router
+      ip: 192.168.1.1
+      mac: "AA:BB:CC:00:00:FF"
+    - id: server
+      type: server
+      label: Server
+      ip: 203.0.113.10
+      mac: "AA:BB:CC:00:00:50"
+  links:
+    - source: laptop
+      target: switch
+      type: ethernet
+    - source: switch
+      target: router
+      type: ethernet
+    - source: router
+      target: server
+      type: wan
+
+# A deliberately LIGHT device roster for the very first "meet the devices"
+# pass - no "addressing" field and no jargon in tagline/role, since neither
+# MAC nor IP addressing has been taught yet at that point in the mission.
+# The full, detailed roster (_device_terms, below) covers every one of
+# these devices again in complete technical depth once MAC/IP/frames have
+# all been introduced - nothing here is a permanently simplified account,
+# just a deliberately sequenced first touch.
+_device_basics: &device_basics
+  - id: host
+    icon: "💻"
+    name: "Host"
+    tagline: "Any device that's an endpoint on a network - where information starts or ends."
+    role: "Endpoint - originates or receives information"
+    scope: "Any network"
+    example: "A laptop, phone, printer, or smart camera"
+  - id: server
+    icon: "🖥️"
+    name: "Server"
+    tagline: "A system that provides a service to other devices (clients)."
+    role: "Provides a service to clients"
+    scope: "Any network"
+    example: "A web server, a file server, a game server"
+  - id: hub
+    icon: "🔗"
+    name: "Hub"
+    tagline: "Repeats every signal out every other connection - a legacy device."
+    role: "Repeats signals everywhere (Historical / Legacy)"
+    scope: "Local segment"
+    example: "An old-fashioned Ethernet hub (rarely seen today)"
+  - id: repeater
+    icon: "📶"
+    name: "Repeater"
+    tagline: "Regenerates a weakening signal so it can travel further."
+    role: "Signal regeneration"
+    scope: "Local segment"
+    example: "A Wi-Fi range extender"
+  - id: bridge
+    icon: "🌉"
+    name: "Bridge"
+    tagline: "Connects two network segments more selectively than a hub does."
+    role: "Segments a LAN (Historical Concept)"
+    scope: "Two LAN segments"
+    example: "An early Ethernet bridge joining two office segments"
+  - id: switch
+    icon: "🔀"
+    name: "Switch"
+    tagline: "Connects devices in a local network and directs local traffic to the right destination."
+    role: "Local network forwarding"
+    scope: "Local network (LAN)"
+    example: "The switch in an office wiring closet"
+  - id: router
+    icon: "📡"
+    name: "Router"
+    tagline: "Connects different networks together."
+    role: "Forwards traffic between different networks"
+    scope: "Multiple networks"
+    example: "A home router connecting your local network to the internet"
+  - id: access_point
+    icon: "📶"
+    name: "Access Point"
+    tagline: "Lets wireless devices join a wired local network."
+    role: "Wireless network access"
+    scope: "Local network (LAN)"
+    example: "A Wi-Fi access point in an office or a home router's built-in Wi-Fi radio"
+
+# The FULL device roster - used only late in the mission (the vocabulary
+# checkpoint glossary), once every technical term it references has
+# already been properly taught. Kept as one complete, detailed reference
+# so nothing about the earlier simplified pass loses depth permanently.
+_device_terms: &device_terms
+  - id: host
+    icon: "💻"
+    name: "Host"
+    tagline: "Any device that's an endpoint on a network - where data starts or ends."
+    role: "Endpoint - originates or receives data"
+    scope: "Any network"
+    layer: "N/A (a role, not a layer)"
+    addressing: "Has both an IP and a MAC address"
+    example: "A laptop, phone, printer, or smart camera"
+    details: >
+      A host is anything that sits at the "edge" of a network as a source
+      or destination of data, as opposed to devices in the middle whose
+      job is to move other devices' traffic along. Laptops, PCs, phones,
+      tablets, printers, and IoT devices like smart cameras or thermostats
+      are all hosts - what they have in common isn't their shape, it's
+      that they're endpoints, not intermediaries.
+    related: ["Server", "IP address", "MAC address"]
+  - id: server
+    icon: "🖥️"
+    name: "Server"
+    tagline: "A system that provides a service to other devices (clients)."
+    role: "Provides a service to clients"
+    scope: "Any network"
+    layer: "N/A (a role, not a layer)"
+    addressing: "Has both an IP and a MAC address, like any host"
+    example: "A web server, a file server, a game server"
+    details: >
+      "Server" describes a *role*, not a specific kind of hardware. A
+      server is fundamentally a system that provides a service that other
+      systems (clients) request - it doesn't have to be a special
+      physical box in a data center. A laptop running a small file-sharing
+      program is, in that moment, acting as a file server for whoever
+      connects to it. The relationship that matters is client/server:
+      "Laptop → Web Server", "Laptop → File Server", "Phone → Application
+      Server" - one side asks, the other side provides.
+    related: ["Host", "Client/server relationship"]
+  - id: hub
+    icon: "🔗"
+    name: "Hub"
+    tagline: "Repeats every signal out every other port - a legacy device."
+    role: "Repeats signals to all ports (Historical / Legacy)"
+    scope: "Local segment"
+    layer: "Physical"
+    addressing: "None - doesn't look at addresses at all"
+    example: "An old-fashioned Ethernet hub (rarely seen today)"
+    details: >
+      A hub is a purely physical-layer device: it doesn't read addresses
+      or understand frames at all, it just repeats whatever electrical
+      signal arrives on one port out to every other port. All devices
+      attached to a hub share the same **collision domain** - if two
+      devices transmit at the same time, their signals interfere. This is
+      simple but wasteful and doesn't scale, which is why hubs have been
+      almost entirely replaced by switches in modern networks.
+    related: ["Switch", "Repeater", "Collision domain"]
+  - id: repeater
+    icon: "📶"
+    name: "Repeater"
+    tagline: "Regenerates a weakening signal so it can travel further."
+    role: "Signal regeneration"
+    scope: "Local segment"
+    layer: "Physical"
+    addressing: "None"
+    example: "A Wi-Fi range extender"
+    details: >
+      Signals degrade over distance and pick up noise along the way. A
+      repeater listens to an incoming signal and retransmits a clean,
+      regenerated copy of it, extending how far it can travel. Like a
+      hub, a repeater operates purely at the physical layer - it has no
+      concept of addresses, frames, or packets; it only cares about the
+      signal itself, not what it means.
+    related: ["Hub"]
+  - id: bridge
+    icon: "🌉"
+    name: "Bridge"
+    tagline: "Connects two LAN segments using MAC addresses - the ancestor of the switch."
+    role: "Segments a LAN using MAC addresses (Historical Concept)"
+    scope: "Two LAN segments"
+    layer: "Data link"
+    addressing: "MAC address"
+    example: "An early Ethernet bridge joining two office segments"
+    details: >
+      A bridge connects two LAN segments and forwards traffic between them
+      based on MAC addresses, rather than blindly repeating every signal
+      the way a hub does. This was a genuine leap forward: a bridge
+      understands frames well enough to keep traffic that doesn't need to
+      cross between segments from doing so. A modern switch can be
+      understood as the direct evolution of this idea: a switch is
+      essentially a multi-port bridge, with one "segment" per port instead
+      of just two.
+    related: ["Switch", "MAC address"]
+  - id: switch
+    icon: "🔀"
+    name: "Switch"
+    tagline: "Learns which MAC address is on which port, and forwards frames only where they need to go."
+    role: "LAN forwarding using learned MAC addresses"
+    scope: "Local network (LAN)"
+    layer: "Data link"
+    addressing: "MAC address"
+    example: "The switch in an office wiring closet"
+    details: >
+      A switch forwards Ethernet frames within a LAN. Unlike a hub, it
+      builds a MAC address table by watching which port each frame's
+      source address arrives on, then uses that table to forward future
+      frames to only the correct port instead of flooding every port.
+      This dramatically cuts down unnecessary traffic and lets multiple
+      conversations happen on the same switch simultaneously without
+      interfering with each other, which is exactly why switches replaced
+      hubs in essentially every modern wired LAN.
+    related: ["Hub", "Bridge", "MAC address", "Router"]
+  - id: router
+    icon: "📡"
+    name: "Router"
+    tagline: "Forwards IP packets between different networks."
+    role: "Forwards packets between IP networks"
+    scope: "Multiple networks"
+    layer: "Network"
+    addressing: "IP address"
+    example: "A home router connecting your LAN to the internet"
+    details: >
+      Where a switch forwards frames *within* one LAN using MAC addresses,
+      a router forwards packets *between* different IP networks using IP
+      addresses. Each network a router connects to is attached through one
+      of its interfaces, and the router makes a forwarding decision - which
+      interface (and which next device, or "next hop") should this packet
+      go toward - for every packet that needs to leave its own network.
+      This is the core distinction to hold onto: **a switch operates
+      within a LAN; a router operates between networks.**
+    related: ["Switch", "Gateway", "IP address"]
+  - id: access_point
+    icon: "📶"
+    name: "Access Point"
+    tagline: "Lets wireless devices join a wired LAN."
+    role: "Wireless LAN access"
+    scope: "Local network (LAN)"
+    layer: "Data link (bridges wireless to wired)"
+    addressing: "MAC address"
+    example: "A Wi-Fi access point in an office or a home router's built-in Wi-Fi radio"
+    details: >
+      An access point (AP) lets wireless devices join the same LAN that
+      wired devices connect to, effectively bridging the wireless and
+      wired worlds. It's important to be precise here: **Wi-Fi doesn't
+      automatically mean internet access** - an access point gets a
+      device onto the local network, but whether that network can reach
+      the internet is a separate question, decided by whatever's beyond
+      the AP (usually a router). Many home devices combine a router, a
+      switch, and an access point into one physical box, which is why
+      people often use "router" loosely to mean "the box Wi-Fi comes
+      from" - but they're still three distinct roles.
+    related: ["Router", "Switch", "WLAN"]
+  - id: gateway
+    icon: "🚪"
+    name: "Gateway (role)"
+    tagline: "The device a host sends traffic to when leaving its own local network."
+    role: "Exit point to other networks"
+    scope: "Local network boundary"
+    layer: "Network"
+    addressing: "IP address"
+    example: "192.168.1.1, commonly a home router's LAN-facing address"
+    details: >
+      "Gateway" describes a *role*, not a specific type of device -
+      **it doesn't necessarily mean a separate physical box.** A host's
+      default gateway is simply the address it sends traffic to whenever
+      the destination isn't on its own local network. A router very
+      commonly acts as the default gateway, since routing between
+      networks is exactly what a router does - but "gateway" and "router"
+      aren't strictly identical terms: gateway describes what a device is
+      being used *for* in this context, router describes what kind of
+      device it *is*.
+    related: ["Router", "Default gateway"]
+  - id: layer3_switch
+    icon: "🔀📡"
+    name: "Layer 3 Switch"
+    tagline: "A switch that can also route between networks."
+    role: "Switching + routing in one device"
+    scope: "Campus/data-center network"
+    layer: "Data link + Network"
+    addressing: "MAC address and IP address"
+    example: "A campus network's core switch"
+    details: >
+      A Layer 3 switch combines the LAN-forwarding behavior of a switch
+      with the inter-network forwarding behavior of a router, in one
+      device. These are common in larger campus and data-center networks,
+      where traffic needs both fast local switching and routing between
+      many internal subnets, without necessarily needing a full,
+      separate router for that internal traffic.
+    related: ["Switch", "Router"]
+  - id: firewall
+    icon: "🔥"
+    name: "Firewall"
+    tagline: "Applies rules to allow or block traffic."
+    role: "Traffic filtering / security policy"
+    scope: "Network boundary or host"
+    layer: "Varies (commonly network and above)"
+    addressing: "Can filter on IP, port, and more"
+    example: "A firewall between a company's internal network and the internet"
+    details: >
+      A firewall inspects traffic and applies a policy - a set of rules -
+      to decide what's allowed through and what's blocked. A typical
+      simple policy might allow outbound web traffic while blocking
+      unsolicited inbound connections from the internet. Firewalls can sit
+      at the boundary of a network, protecting everything behind them, or
+      run on an individual host, protecting just that device.
+    related: ["Load balancer"]
+  - id: load_balancer
+    icon: "⚖️"
+    name: "Load Balancer"
+    tagline: "Distributes incoming requests across multiple servers."
+    role: "Distributes traffic for scalability and availability"
+    scope: "In front of a group of servers"
+    layer: "Varies (commonly transport and above)"
+    addressing: "Directs traffic based on IP/port or higher-level rules"
+    example: "A load balancer in front of a website's server farm"
+    details: >
+      When one server isn't enough to handle demand - or when you don't
+      want a single server to be a single point of failure - a load
+      balancer sits in front of several servers and distributes incoming
+      requests among them. This improves both **scalability** (handling
+      more total traffic than one server could) and **availability** (if
+      one server goes down, requests just go to the others).
+    related: ["Server", "Firewall"]
+  - id: modem
+    icon: "📞"
+    name: "Modem / ONT"
+    tagline: "Connects your home network to your internet provider's network."
+    role: "Connects the home network to the ISP"
+    scope: "Home/ISP boundary"
+    layer: "Physical"
+    addressing: "N/A (media conversion)"
+    example: "A cable modem, DSL modem, or fiber ONT"
+    details: >
+      A modem (or, for fiber connections, an ONT - Optical Network
+      Terminal) converts between the signal format your home network
+      uses and whatever format your internet service provider's
+      infrastructure uses (cable, DSL phone lines, or fiber-optic light
+      signals). A simplified home setup looks like: **Home Network →
+      Router → Modem/ONT → ISP**. Many modern devices combine a modem and
+      a router into one box, similar to how home routers often also
+      include a switch and an access point.
+    related: ["Router"]
+  - id: forward_proxy
+    icon: "➡️"
+    name: "Forward Proxy"
+    tagline: "Sits between clients and the internet, on the client's behalf."
+    role: "Intermediary for outgoing client requests"
+    scope: "Between clients and external services"
+    layer: "Application"
+    addressing: "N/A (application-level intermediary)"
+    example: "A company proxy that all employee web traffic passes through"
+    details: >
+      A forward proxy sits between a client and the internet, forwarding
+      the client's requests on its behalf: **Client → Proxy → Internet**.
+      It can be used for things like content filtering, caching frequently
+      requested content, or hiding the client's identity from the
+      destination server.
+    related: ["Reverse proxy"]
+  - id: reverse_proxy
+    icon: "⬅️"
+    name: "Reverse Proxy"
+    tagline: "Sits in front of servers, on the server's behalf."
+    role: "Intermediary for incoming requests to servers"
+    scope: "In front of application servers"
+    layer: "Application"
+    addressing: "N/A (application-level intermediary)"
+    example: "A reverse proxy in front of a website's application servers"
+    details: >
+      A reverse proxy is the mirror image of a forward proxy: it sits in
+      front of one or more servers and handles incoming requests on their
+      behalf: **Internet → Reverse Proxy → Application Servers**. Modern
+      web systems commonly use reverse proxies for load balancing, TLS
+      termination (handling encryption so individual servers don't have
+      to), and hiding the details of the internal server setup from the
+      outside world.
+    related: ["Forward proxy", "Load balancer"]
+
+id: meet_the_network
+
+title: "🌐 Meet the Network"
+
+type: mission
+
+section: "Foundations"
+
+short_description: "Your first step into Computer Networks."
+
+difficulty: beginner
+
+prerequisites: []
+
+estimated_time: 30
+
+objectives:
+  - "Recognize the major devices in a network and explain what each one does."
+  - "Distinguish a switch from a router, and a hub from a switch."
+  - "Understand the difference between IP addresses and MAC addresses."
+  - "Understand the difference between communicating locally and communicating with a different network."
+  - "Follow a basic packet's journey from a host, through a LAN, through a router, to a destination."
+
+concepts:
+  - "Hosts, endpoints, and servers"
+  - "Endpoints vs. intermediary devices"
+  - "Wired vs. wireless connections"
+  - "LAN, WLAN, and WAN"
+  - "Hubs and collision domains"
+  - "Bridges"
+  - "How messages find their way across a network"
+
+modern_connections:
+  - "Virtual routers and switches"
+  - "Cloud VPC/VNet and security groups"
+
+stages:
+  # ===========================================================================
+  # 1. WHAT IS A NETWORK?
+  # ===========================================================================
+  - type: text
+    title: "🌐 What Is a Network?"
+    content: >
+      A network is simply a group of connected devices that can exchange
+      information.
+
+
+      ```
+      Laptop ───── PC
+      ```
+
+
+      That's already a network - two devices, connected, able to share
+      information back and forth. Add one more device, and it's still a
+      network:
+
+
+      ```
+      Laptop ── PC ── Printer
+      ```
+
+
+      Every network you'll ever use - from a two-computer home setup all
+      the way to the entire internet - builds on this same basic idea:
+      devices, connected, exchanging information. This mission builds that
+      idea up piece by piece, starting now.
+
+  # ===========================================================================
+  # 2. HOSTS / ENDPOINTS
+  # ===========================================================================
+  - type: concept
+    title: "Hosts and Endpoints"
+    content: >
+      "Server" is a word that trips up a lot of beginners - it sounds like
+      it must mean special hardware, but it doesn't. Let's start with what
+      these devices actually are.
+    sections:
+      - title: "What a host is"
+        content: >
+          A host is any endpoint on a network - the source or destination
+          of data. Laptops, PCs, phones, tablets, printers, and IoT
+          devices (like a smart camera) are all hosts.
+      - title: "What a server actually is"
+        content: >
+          A server is fundamentally a system that **provides a service**
+          that other systems (clients) request. It does not have to be a
+          special physical box sitting in a data center - what matters is
+          the relationship, not the hardware: `Laptop → Web Server`,
+          `Laptop → File Server`, `Phone → Application Server`. A laptop
+          temporarily sharing a folder over the network is, in that
+          moment, acting as a file server.
+
+  # ===========================================================================
+  # 3. WHAT KINDS OF DEVICES HELP NETWORKS WORK?
+  # ===========================================================================
+  - type: concept
+    title: "Meet the Devices"
+    content: >
+      Before going further, a few foundational ideas will make everything
+      else easier to follow.
+    sections:
+      - title: "Endpoints vs. intermediary devices"
+        content: >
+          Some devices are **endpoints** - the actual source or
+          destination of data, like a laptop or a server. Others are
+          **intermediary devices** - their job is to move other devices'
+          traffic along, like switches and routers. Keeping this
+          distinction in mind makes the rest of this mission much easier
+          to follow.
+      - title: "Wired vs. wireless"
+        content: >
+          The same network can include both wired connections (cables)
+          and wireless connections (Wi-Fi) - they're just different ways
+          of physically carrying the same kind of traffic.
+      - title: "LAN, WLAN, and WAN"
+        content: >
+          **LAN** (Local Area Network) - a network confined to one
+          physical area, like an office or home. **WLAN** (Wireless Local
+          Area Network) - a LAN that uses Wi-Fi instead of, or alongside,
+          cables. **WAN** (Wide Area Network) - a network spanning a much
+          larger area, connecting multiple LANs together; the internet is
+          the largest WAN there is.
+
+  - type: visualization
+    title: "Explore the devices"
+    component: term_browser
+    config:
+      instance_id: mtn_device_gallery
+      mode: cards
+      terms: *device_basics
+
+  - type: visualization
+    title: "Task 1: Find the local connector"
+    component: guided_network_task
+    require_completion: true
+    config:
+      instance_id: mtn_task_switch
+      network: *overview_network
+      task:
+        kind: select_node
+        target: switch
+        instruction: "Find the device that connects the local wired computers - Office PC and Server - to each other."
+        why: "We want to identify which device forwards traffic directly between wired devices on the same local network."
+        success: "That's the switch. A switch connects devices within a local network and directs local traffic to the right destination - it's the hub of everyday local communication."
+        next_hint: "Find the device that connects this network to other networks."
+
+  - type: visualization
+    title: "Task 2: Find the connector to other networks"
+    component: guided_network_task
+    require_completion: true
+    config:
+      instance_id: mtn_task_router
+      network: *overview_network
+      task:
+        kind: select_node
+        target: router
+        instruction: "Now find the device that connects this local network to other networks - including the internet."
+        why: "Getting beyond your own local network always requires a specific kind of device."
+        success: "That's the router. A router forwards traffic between different networks - it's the doorway out of the local network and, eventually, to the internet."
+        next_hint: "Find the device that lets the phone join wirelessly."
+
+  - type: visualization
+    title: "Task 3: Find the wireless connector"
+    component: guided_network_task
+    require_completion: true
+    config:
+      instance_id: mtn_task_ap
+      network: *overview_network
+      task:
+        kind: select_node
+        target: access_point
+        instruction: "Which device allows the Phone and Laptop to join the network wirelessly?"
+        why: "Wireless devices need a specific way onto the same local network wired devices use."
+        success: "That's the access point. It lets wireless devices join the same local network that Office PC and Server are wired into."
+        next_hint: "Time to see what happens when a message actually gets sent."
+
+  # ===========================================================================
+  # 4. LOCAL COMMUNICATION
+  # ===========================================================================
+  - type: text
+    title: "How does a message find its way?"
+    content: >
+      You've now met the switch, the router, and the access point. Here's
+      the question that makes the rest of this mission matter:
+
+
+      **How does the network know which connected device should receive
+      the information?**
+
+
+      Let's find out by actually sending something.
+
+  - type: visualization
+    title: "Task 4: Send a message"
+    component: guided_network_task
+    require_completion: true
+    config:
+      instance_id: mtn_task_send
+      network: *overview_network
+      task:
+        kind: send
+        source: laptop
+        destination: pc
+        instruction: "Send a message from the Laptop to the Office PC."
+        why: "Watching where a message actually goes ties everything together."
+        success: "The path went Laptop → Access Point → Switch → Office PC. The Laptop and Office PC are on the same local network, so the message only needed the access point and switch - no router required."
+        next_hint: "So how did the switch know exactly where to send it? Let's look closer at these devices."
+
+  # ===========================================================================
+  # 5. HUB / REPEATER / BRIDGE / SWITCH
+  # ===========================================================================
+  - type: concept
+    title: "The Hub: History's Simplest Connector"
+    content: >
+      The earliest way to connect several wired devices together was
+      about as simple as it gets - and understanding its limitation is
+      what makes the switch make sense.
+    sections:
+      - title: "What a hub does"
+        content: >
+          A hub is a purely **physical-layer** device: when a signal
+          arrives on one port, the hub repeats it out to every other
+          port, without looking at where it's actually meant to go.
+      - title: "Shared medium and collision domain"
+        content: >
+          Because every device attached to a hub receives every signal,
+          they all effectively share one medium. If two devices transmit
+          at the same time, their signals collide and corrupt each other -
+          this shared space is called a **collision domain**.
+      - title: "Historical / Legacy"
+        content: >
+          Hubs are essentially obsolete in modern networks, replaced by
+          switches. They're covered here so the switch's behavior in the
+          next stage stands out clearly by contrast.
+      - title: "The Bridge: an important stepping stone"
+        content: >
+          Before switches existed, **bridges** solved the hub's biggest
+          problem: a bridge connects two LAN segments and forwards
+          traffic between them more selectively - it can tell which
+          device is on which side, instead of blindly repeating every
+          signal everywhere. `LAN A ─── Bridge ─── LAN B`. This was a
+          genuine leap forward in capability. A modern switch can be
+          understood as the direct evolution of this idea - essentially a
+          multi-port bridge, with one "segment" per port instead of just
+          two.
+
+  - type: visualization
+    title: "Try a hub: send a signal from PC1 to PC3"
+    component: forwarding_demo
+    config:
+      instance_id: mtn_hub_demo
+      mode: hub
+
+  - type: concept
+    title: "The Switch: Directing Local Traffic"
+    content: >
+      A switch looks like a hub from the outside - a box with several
+      ports - but behaves completely differently.
+    sections:
+      - title: "It learns where things are"
+        content: >
+          Unlike a hub, a switch pays attention to where information comes
+          from and remembers which connection each device is reachable
+          through. Over time, it builds up a picture of exactly where
+          every connected device actually is.
+      - title: "It sends information only where it needs to go"
+        content: >
+          Once a switch knows where a destination device is, it sends
+          information to **only that one connection** - not everywhere,
+          the way a hub would. If it doesn't know yet, it falls back to
+          sending it everywhere, just like a hub, until it learns.
+      - title: "Why switches replaced hubs"
+        content: >
+          Once you compare the two side by side, the answer becomes
+          obvious: a switch sends traffic only where it needs to go,
+          dramatically cutting down unnecessary traffic and letting
+          multiple conversations happen on the same switch at once
+          without interfering with each other. A hub can't do either.
+      - title: "How, exactly? We'll come back to this."
+        content: >
+          You've just seen *what* a switch does. A little later in this
+          mission - once you know what the network actually uses to tell
+          devices apart - we'll come back and see exactly *how* it makes
+          that decision.
+
+  - type: visualization
+    title: "Try a switch: send information and watch it learn"
+    component: forwarding_demo
+    config:
+      instance_id: mtn_switch_demo
+      mode: switch
+
+  # ===========================================================================
+  # 6. ROUTER AND DIFFERENT NETWORKS (motivator only - detail comes later)
+  # ===========================================================================
+  - type: concept
+    title: "Sometimes, the Destination Isn't Local"
+    content: >
+      Everything so far - the hub, the bridge, the switch - operates
+      within one local network. But what happens when the device you want
+      to reach isn't on your local network at all?
+    sections:
+      - title: "A different kind of device is needed"
+        content: >
+          `Network A  ↔  Router  ↔  Network B`. Getting from one network
+          to a genuinely different one needs a device built specifically
+          for that job: a **router**. A switch can't do this - its job
+          stops at the edge of one local network.
+      - title: "More on this soon"
+        content: >
+          To really understand what a router does, we first need a way to
+          tell *"same network"* apart from *"different network"* in the
+          first place - which means it's time to talk about addressing.
+
+  # ===========================================================================
+  # 7. THE IDEA OF ADDRESSING
+  # ===========================================================================
+  - type: concept
+    title: "The Idea of Addressing"
+    content: >
+      As the number of devices on a network grows, there needs to be a
+      way to identify exactly where information is going - the same way
+      a house address lets mail find one specific building among millions.
+    sections:
+      - title: "Why networks need addresses"
+        content: >
+          Without some kind of address, a device receiving information
+          would have no way to tell whether it was actually the intended
+          recipient, or to know where a reply should go.
+      - title: "More than one kind of address"
+        content: >
+          Here's something that surprises a lot of beginners: networks
+          actually use **more than one kind of address** at the same
+          time - because different layers of networking solve different
+          problems. You've already used one of them without a formal
+          name, back when the switch had to figure out exactly which
+          connected device to send information to. Let's give that one a
+          name first.
+
+  # ===========================================================================
+  # 8. MAC ADDRESSES
+  # ===========================================================================
+  - type: concept
+    title: "MAC Addresses"
+    content: >
+      **MAC** stands for **Media Access Control**. A MAC address is the
+      address a local network uses to identify one specific device's
+      network interface.
+    sections:
+      - title: "An example"
+        content: >
+          `Laptop` — `MAC: AA:BB:CC:11:22:33`. That string of
+          hexadecimal (base-16) pairs is this laptop's MAC address - and
+          it's exactly what the switch was using earlier to figure out
+          where to send information.
+      - title: "Tied to the interface, not the device"
+        content: >
+          A MAC address is technically associated with a specific
+          **network interface** - the physical hardware a device uses to
+          connect - not the device as a whole. A laptop with both Wi-Fi
+          and a wired Ethernet port actually has two separate MAC
+          addresses, one per interface. Most people just think of it as
+          "the device's address," which is close enough for everyday
+          purposes.
+      - title: "Local, link-layer addressing"
+        content: >
+          A MAC address only matters for delivery *within* the local
+          network - it's how devices on the same local link identify each
+          other directly. It doesn't mean anything to a device on a
+          different network far away.
+      - title: "Physical and (usually) permanent"
+        content: >
+          A MAC address is normally burned into the network hardware
+          itself at the factory and doesn't change, unlike some other
+          kinds of address you'll meet very soon.
+
+  # ===========================================================================
+  # 9. ETHERNET FRAMES
+  # ===========================================================================
+  - type: concept
+    title: "The Ethernet Frame"
+    content: >
+      Information doesn't travel across a local network as raw, unlabeled
+      data - it gets wrapped in something called a frame first.
+    sections:
+      - title: "What a frame is"
+        content: >
+          An **Ethernet frame** is the container information actually
+          travels in in a local network. Every frame carries, among other
+          things:
+
+
+          ```
+          Ethernet Frame
+          ───────────────
+          Source MAC
+          Destination MAC
+          Payload
+          ```
+
+
+          The **source** and **destination** are MAC addresses - exactly
+          the kind of address you just learned about. The **payload** is
+          the actual information being carried inside the frame.
+      - title: "Why MAC addresses appear in the frame"
+        content: >
+          Every device on the local network can see every frame that
+          passes by (at least until it reaches a switch that's learned
+          otherwise). The destination MAC address is what lets a device -
+          or a switch - recognize "this one is/isn't meant for me" or
+          "this one needs to go out that specific connection."
+
+  # ===========================================================================
+  # SWITCH DEEP DIVE (now that MAC + frame are known)
+  # ===========================================================================
+  - type: concept
+    title: "Switch Deep Dive: How It Really Decides"
+    content: >
+      Now that you know what a MAC address and an Ethernet frame are,
+      here's exactly how the switch you tried earlier makes its
+      forwarding decision.
+    sections:
+      - title: "1. A frame arrives"
+        content: >
+          A frame arrives on one of the switch's ports, carrying a source
+          MAC address and a destination MAC address.
+      - title: "2. The switch learns the source"
+        content: >
+          The switch notes which port that source MAC address just came
+          in on, and records it in its **MAC address table** - a simple
+          lookup of MAC address → port.
+      - title: "3. The switch checks the destination"
+        content: >
+          The switch looks up the frame's destination MAC address in that
+          same table.
+      - title: "4. The switch forwards or floods"
+        content: >
+          If the destination MAC is in the table, the frame goes out
+          **only that one port**. If it isn't in the table yet, the frame
+          is flooded out every other port - just like a hub - until that
+          device's MAC address gets learned too.
+
+  - type: visualization
+    title: "Revisit the switch: watch the MAC table build"
+    component: forwarding_demo
+    config:
+      instance_id: mtn_switch_demo_deep_dive
+      mode: switch
+
+  # ===========================================================================
+  # WIRELESS NETWORKING AND ACCESS POINTS
+  # ===========================================================================
+  - type: concept
+    title: "Wireless Networking and Access Points"
+    content: >
+      So far every connection has been a cable. Wireless devices need a
+      different way in.
+    sections:
+      - title: "What an access point does"
+        content: >
+          An access point (AP) lets wireless devices join the same LAN
+          that wired devices connect to - it bridges the wireless and
+          wired worlds, so a laptop on Wi-Fi and a PC on Ethernet can be
+          on the exact same local network.
+      - title: "Wi-Fi is not the same as internet access"
+        content: >
+          This is one of the most common beginner misconceptions worth
+          fixing early: **connecting to Wi-Fi only gets you onto the
+          local network** - whether that network can reach the internet
+          depends entirely on what's beyond the access point (usually a
+          router). A laptop can show "Connected" to Wi-Fi with zero
+          internet access.
+      - title: "One box, several roles"
+        content: >
+          Many home devices combine a router, a switch, and an access
+          point into a single physical box - which is exactly why people
+          often say "router" to mean "the box Wi-Fi comes from," even
+          though those are still three separate roles working together.
+
+  - type: visualization
+    title: "Connect and disconnect wireless devices"
+    component: network_graph
+    config:
+      <<: *ap_demo_network
+      instance_id: mtn_ap_demo
+
+  # ===========================================================================
+  # 10. IP ADDRESSES
+  # ===========================================================================
+  - type: concept
+    title: "IP Addresses"
+    content: >
+      MAC addresses work beautifully within one local network - but they
+      don't scale to something the size of the entire internet, where
+      there are billions of devices and no single shared local link
+      connecting all of them.
+    sections:
+      - title: "Why MAC addressing alone isn't enough"
+        content: >
+          A MAC address doesn't tell you anything about *where* a device
+          is - it's not organized by location or network at all, so there
+          would be no efficient way to find one specific device among
+          billions using MAC addresses alone.
+      - title: "IP: logical addressing"
+        content: >
+          **IP** stands for **Internet Protocol**. An IP address is a
+          **logical** address - it identifies where a device is on a
+          network in a way that can be organized, grouped, and routed
+          between networks. Unlike a MAC address, it isn't tied to
+          specific hardware: it can change (new network, new Wi-Fi, a new
+          DHCP lease) without the device itself changing at all.
+      - title: "An example: IPv4"
+        content: >
+          `Laptop` — `IP: 192.168.1.42`. This is an **IPv4** address -
+          four numbers between 0 and 255, separated by dots. Every device
+          communicating over IP has one.
+      - title: "The network/host idea, briefly"
+        content: >
+          Part of an IP address effectively identifies *which network* a
+          device belongs to, and part identifies the specific device
+          *within* that network - a bit like a street name plus a house
+          number. The exact mechanics of that split (subnet masks, CIDR)
+          are covered properly in Mission 1; for now, just the idea that
+          an IP address organizes devices into networks matters.
+
+  - type: visualization
+    title: "This laptop's IP configuration"
+    component: ip_configuration
+    config:
+      instance_id: mtn_ip_intro
+      ip: 192.168.1.42
+      prefix: 24
+      gateway: 192.168.1.1
+      dns: 192.168.1.1
+
+  # ===========================================================================
+  # 11. IP vs. MAC
+  # ===========================================================================
+  - type: concept
+    title: "IP Address vs. MAC Address"
+    content: >
+      This laptop has both a MAC address (`AA:BB:CC:11:22:33`) and an IP
+      address (`192.168.1.42`) - two completely different kinds of
+      address, each answering a different question.
+    sections:
+      - title: "The question each one answers"
+        content: >
+          **MAC**: *"Which local interface should receive this frame?"*
+          **IP**: *"Where is the destination in the network of
+          networks?"* Both questions get answered for essentially every
+          piece of data sent on a modern network.
+      - title: "Physical vs. logical, one more time"
+        content: >
+          MAC addressing is physical and local - burned into hardware,
+          only meaningful on the local link. IP addressing is logical and
+          can span the whole internet - assigned, changeable, and
+          organized by network.
+      - title: "How does a device find the MAC that goes with an IP?"
+        content: >
+          Given a known IP address, how does a device figure out the
+          matching MAC address it needs to actually send a frame? That's
+          a fascinating process called **ARP**, which the next mission
+          covers in depth - for now, just know the question exists.
+
+  # ===========================================================================
+  # Same Network vs. Different Network (now with real IPs)
+  # ===========================================================================
+  - type: text
+    title: "Same network, or different network?"
+    content: >
+      `Host A: 192.168.1.10` and `Host B: 192.168.1.20` - are these two
+      hosts on the same IP network? Look closely at both addresses before
+      moving on.
+
+  - type: visualization
+    title: "Same network: Host A ↔ Host B"
+    component: path_tutorial
+    config:
+      <<: *same_network_demo
+      instance_id: mtn_same_network
+
+  - type: text
+    title: "Now Host B moves to a different network"
+    content: >
+      Same question, new address: `Host B` is now `192.168.2.20` instead
+      of `192.168.1.20`. Notice that only one number changed - but it's
+      the number that matters most here.
+
+  - type: visualization
+    title: "Different network: Host A ↔ Host B"
+    component: path_tutorial
+    config:
+      <<: *different_network_demo
+      instance_id: mtn_different_network
+
+  - type: concept
+    title: "Local Network vs. IP Network"
+    content: >
+      The pattern you just saw is one of the most important ideas in
+      networking so far.
+    sections:
+      - title: "Same network"
+        content: >
+          `Host A → Switch → Host B`. When two hosts share the same IP
+          network, they can communicate directly across a switch - no
+          router required.
+      - title: "Different networks"
+        content: >
+          `Host A → Router → Host B`. The moment hosts are on different IP
+          networks, a router becomes necessary to get traffic from one to
+          the other - a switch alone can't do it.
+      - title: "The subnet boundary, briefly"
+        content: >
+          How exactly you determine "same network" vs. "different
+          network" from the numbers involves subnet masks and CIDR
+          notation - covered properly, with real calculations, in Mission
+          1. For now, the important habit is just asking the question at
+          all: *are these two addresses on the same network, or not?*
+
+  # ===========================================================================
+  # 11 (cont.). ROUTER AND DEFAULT GATEWAY (full detail, now that IP is known)
+  # ===========================================================================
+  - type: concept
+    title: "What Does a Router Do?"
+    content: >
+      Now that you understand IP addresses and same-vs-different
+      networks, here's exactly what the router you found earlier is
+      doing.
+    sections:
+      - title: "IP addressing and different networks"
+        content: >
+          Every device on a network has an IP address, and that address
+          identifies which network it belongs to. `Host A: 192.168.1.10`
+          is on a different network from `Host B: 192.168.2.20` - notice
+          the second number differs (`.1.` vs `.2.`).
+      - title: "Routing and forwarding"
+        content: >
+          A router forwards **IP packets** between different IP networks.
+          When Host A sends something to Host B, it can't go directly over
+          a switch - it has to pass through a router that connects both
+          networks: `Host A → Router → Host B`.
+      - title: "Interfaces and next-hop, at a beginner level"
+        content: >
+          A router typically has multiple **interfaces**, each connected
+          to a different network. For each packet, it decides which
+          interface - and which next device, or "next hop" - the packet
+          should go toward next. (The details of how routers calculate the
+          *best* path come much later in this course - for now, just the
+          idea that a decision gets made.)
+      - title: "The core distinction"
+        content: >
+          **A switch primarily forwards local Ethernet frames within a
+          LAN. A router forwards IP packets between different IP
+          networks.** Nearly everything else about routers builds on this
+          one idea.
+
+  - type: visualization
+    title: "Send data from Host A to Host B"
+    component: path_tutorial
+    config:
+      <<: *router_demo_network
+      instance_id: mtn_router_demo
+
+  # ===========================================================================
+  # 12. DEFAULT GATEWAY
+  # ===========================================================================
+  - type: concept
+    title: "Gateways and Network Roles"
+    content: >
+      One more role-based term worth locking in, now that routers and IP
+      networks make sense.
+    sections:
+      - title: "The default gateway"
+        content: >
+          A host's default gateway is the device it sends traffic to
+          whenever the destination isn't on its own local network: `Laptop
+          → Default Gateway (192.168.1.1) → Other Networks`.
+      - title: "Why a router commonly plays this role"
+        content: >
+          Since a router's entire job is forwarding traffic between
+          networks, it's the natural device to act as a network's default
+          gateway - but "gateway" and "router" are related, not identical,
+          terms.
+      - title: "The misconception to avoid"
+        content: >
+          **"Gateway" does not necessarily mean a separate physical box.**
+          It describes what a device is being used *for* (the exit point
+          from a local network), not what kind of device it *is*. The same
+          router can simultaneously be "the router," "the default
+          gateway," and (if it has built-in Wi-Fi) "the access point."
+
+  # ===========================================================================
+  # 13. PACKETS AND OTHER DATA UNITS
+  # ===========================================================================
+  - type: visualization
+    title: "What is actually being sent?"
+    component: data_units_demo
+    config:
+      instance_id: mtn_data_units
+
+  # ===========================================================================
+  # 14. COMPLETE PACKET JOURNEY
+  # ===========================================================================
+  - type: text
+    title: "Your first packet journey"
+    content: >
+      Time to put it all together. You already understand every piece of
+      this - a host, a switch, MAC addresses, Ethernet frames, IP
+      addresses, a router, and a gateway. Watch a laptop send something to
+      a server, and this time it should genuinely make sense:
+
+
+      ```
+      Laptop
+         ↓
+      Switch
+         ↓
+      Router
+         ↓
+      Server
+      ```
+
+
+      **Laptop** - creates the data and prepares it for transmission.
+
+      **Switch** - forwards the local Ethernet frame toward the router,
+      using the destination MAC address.
+
+      **Router** - makes a forwarding decision toward the server's IP
+      network.
+
+      **Server** - receives the data.
+
+
+      This is an intentionally simplified preview - much deeper packet
+      simulations, covering exactly how each step works, are coming in
+      Mission 1 and beyond.
+
+  - type: visualization
+    title: "Trace the path from Laptop to Server"
+    component: path_tutorial
+    config:
+      <<: *journey_network
+      instance_id: mtn_journey_graph
+
+  # ===========================================================================
+  # 15. MODERN NETWORK INFRASTRUCTURE
+  # ===========================================================================
+  - type: concept
+    title: "Modern Network Infrastructure"
+    content: >
+      A few more roles you'll see constantly in real networks - kept brief
+      here, since each easily deserves its own future lesson.
+    sections:
+      - title: "Layer 3 switch"
+        content: >
+          `Switching + Routing → Layer 3 Switch`. A device that combines a
+          switch's LAN forwarding with a router's inter-network
+          forwarding, common in larger campus and data-center networks
+          that need both fast local switching and internal routing.
+      - title: "Modem / ONT"
+        content: >
+          `Home Network → Router → Modem/ONT → ISP`. Converts between your
+          home network's signal format and whatever your internet
+          provider's infrastructure uses (cable, DSL, or fiber). Often
+          combined into the same box as the router.
+      - title: "Forward proxy"
+        content: >
+          `Client → Proxy → Internet`. Sits between clients and the
+          internet, forwarding their requests on their behalf - useful for
+          content filtering, caching, or hiding client identity.
+      - title: "Reverse proxy"
+        content: >
+          `Internet → Reverse Proxy → Application Servers`. The mirror
+          image of a forward proxy: sits in front of servers, handling
+          incoming requests on their behalf. Modern web systems commonly
+          use these for load balancing and handling encryption centrally.
+
+  - type: visualization
+    title: "🔥 Firewall: try some traffic rules"
+    component: traffic_rule_demo
+    config:
+      instance_id: mtn_firewall_demo
+      mode: firewall
+
+  - type: visualization
+    title: "⚖️ Load Balancer: distribute some requests"
+    component: traffic_rule_demo
+    config:
+      instance_id: mtn_lb_demo
+      mode: load_balancer
+
+  - type: concept
+    title: "🔵 Modern Networking: Virtual and Cloud Infrastructure"
+    content: >
+      One more shift worth knowing about before you go further: not every
+      "device" in a modern network is physical hardware at all.
+    sections:
+      - title: "Physical vs. virtual"
+        content: >
+          `Physical Router vs. Virtual Router`, `Physical Switch vs.
+          Virtual Switch`. Many networking functions today run as software
+          instead of dedicated hardware boxes - a virtual router or
+          virtual switch behaves the same way conceptually, just running
+          inside a bigger computing system rather than as its own device.
+      - title: "Software-defined networking, briefly"
+        content: >
+          This idea - controlling and reconfiguring network behavior
+          through software rather than physically rewiring hardware - is
+          broadly known as **SDN (Software-Defined Networking)**. Cloud
+          networks are built almost entirely this way.
+      - title: "Cloud networking, briefly"
+        content: >
+          Cloud providers let you build **virtual networks** (often called
+          a VPC or VNet) with virtual routers, virtual switches, and
+          **security groups** (essentially firewall rules) - all without
+          touching physical hardware yourself. This isn't a cloud-
+          computing course, but it's worth knowing these concepts have
+          direct virtual counterparts to everything you just learned.
+
+  # ===========================================================================
+  # Practical device-choice challenges
+  # ===========================================================================
+  - type: choice
+    question: "You have 20 PCs in one office LAN, and they all just need to talk to each other locally. What should you normally use?"
+    options: ["Switch", "Router", "Firewall", "Load Balancer"]
+    correct: 0
+    explanation: >
+      A switch is exactly what a single LAN needs for local forwarding
+      between devices - no different networks are involved yet, so
+      routing isn't the issue here.
+
+  - type: choice
+    question: "You need to connect two different IP networks together."
+    options: ["Switch", "Router", "Access Point", "Hub"]
+    correct: 1
+    explanation: >
+      Connecting different IP networks is specifically a router's job -
+      a switch only operates within a single LAN.
+
+  - type: choice
+    question: "Several phones need wireless access to the office LAN."
+    options: ["Router", "Access Point", "Modem", "Firewall"]
+    correct: 1
+    explanation: >
+      An access point is what lets wireless devices join a LAN in the
+      first place - whether that LAN also reaches the internet is a
+      separate question.
+
+  - type: choice
+    question: "You need to block unauthorized incoming traffic while still allowing normal outbound web browsing."
+    options: ["Load Balancer", "Switch", "Firewall", "Repeater"]
+    correct: 2
+    explanation: >
+      This is a traffic-filtering policy decision - exactly what a
+      firewall is for.
+
+  - type: choice
+    question: "You have three web servers and want incoming requests spread across all of them."
+    options: ["Firewall", "Load Balancer", "Bridge", "Gateway"]
+    correct: 1
+    explanation: >
+      Distributing requests across multiple servers for scalability and
+      availability is specifically what a load balancer does.
+
+  - type: choice
+    question: "A signal needs to travel further than one cable run allows without degrading."
+    options: ["Repeater", "Router", "Firewall", "Load Balancer"]
+    correct: 0
+    explanation: >
+      Regenerating a weakening signal is a repeater's one job - it works
+      purely at the physical layer, with no awareness of addresses at
+      all.
+
+  # ===========================================================================
+  # 16. NETWORK VOCABULARY CHECKPOINT
+  # ===========================================================================
+  - type: concept
+    title: "Network Vocabulary Checkpoint"
+    content: >
+      Here's every term this mission introduced, now in one searchable
+      place with full technical detail - worth bookmarking, since later
+      missions build directly on top of all of it.
+
+  - type: visualization
+    title: "Glossary"
+    component: term_browser
+    config:
+      instance_id: mtn_glossary
+      mode: glossary
+      terms: *device_terms
+
+  # ===========================================================================
+  # 17. FINAL BEGINNER CHALLENGE (no hints - answer, then explanation)
+  # ===========================================================================
+  - type: challenge
+    title: "Final Beginner Challenge"
+    description: >
+      You have an office with PCs, phones, a printer, a server, and an
+      internet connection. Before this mission ends, let's confirm the
+      pieces all click into place - on your own this time, no guidance
+      panels.
+    instructions:
+      - "Answer each question below using what you've learned - you'll get an explanation after each answer, not before."
+
+  - type: choice
+    question: "Which device connects local hosts within the LAN?"
+    options: ["Switch", "Router", "Modem", "Firewall"]
+    correct: 0
+    explanation: "A switch forwards Ethernet frames within a single LAN, connecting local hosts to each other."
+
+  - type: choice
+    question: "Which device connects different IP networks?"
+    options: ["Access Point", "Router", "Repeater", "Load Balancer"]
+    correct: 1
+    explanation: "A router forwards IP packets between different networks - that's its defining job."
+
+  - type: choice
+    question: "Which device provides wireless access to the LAN?"
+    options: ["Access Point", "Bridge", "Gateway", "Hub"]
+    correct: 0
+    explanation: "An access point is specifically what lets wireless devices join a wired LAN."
+
+  - type: choice
+    question: "Which address is used for local/link-layer delivery?"
+    options: ["IP address", "MAC address", "DNS name", "Port number"]
+    correct: 1
+    explanation: "MAC addresses are link-layer addresses, used to deliver Ethernet frames within the local network."
+
+  - type: choice
+    question: "Which address is used for logical IP communication between networks?"
+    options: ["MAC address", "IP address", "Physical port number", "Hostname alone"]
+    correct: 1
+    explanation: "IP addresses are logical addresses that identify which network a device belongs to, which is exactly what routing decisions are based on."
+
+  - type: question
+    question: "In your own words - what is a frame, and what is a packet? How are they different?"
+    feedback: >
+      An Ethernet frame is the local, link-layer container information
+      travels in on a LAN, carrying source/destination MAC addresses. An
+      IP packet is the container used for routing between networks,
+      carrying source/destination IP addresses. A frame typically carries
+      a packet inside it on its way across one local link.
+
+  - type: question
+    question: "In your own words - why does a gateway matter?"
+    feedback: >
+      A gateway is the device a host sends traffic to when the destination
+      isn't on its own local network - most often, a router acting in
+      that role. Without a working default gateway, a host can talk to
+      other devices on its own local network, but nothing beyond it.
+
+  # ===========================================================================
+  # 18. MISSION COMPLETION
+  # ===========================================================================
+  - type: completion
+    title: "You're Ready to Enter the Network"
+    content: >
+      ✓ Hosts
+
+      ✓ Switches
+
+      ✓ Routers
+
+      ✓ Access Points
+
+      ✓ Servers
+
+      ✓ Gateways
+
+      ✓ Hub / Bridge / Repeater
+
+      ✓ Firewalls
+
+      ✓ Load Balancers
+
+      ✓ MAC addresses
+
+      ✓ Ethernet frames
+
+      ✓ IP addresses
+
+      ✓ Local vs. remote networks
+
+      ✓ Packets and frames
+
+      ✓ Basic packet journey
+
+      ✓ Modern/virtual networking concepts
+
+
+      You now know the pieces of a network - and, just as importantly, the
+      order they build on each other in. Now let's investigate what
+      happens when something stops working.
+    next_action: "📶 Start Mission 1 — The Wi-Fi Investigation"
+    next_mission_id: wifi_troubleshooting

@@ -1,0 +1,100 @@
+id: CC6-M8
+type: capstone
+arc: Arc 6 — Don't Drop the Thread · BPTT and gated sequence memory
+experience_number: '6.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: The Missing Beacon Case
+short_description: Produce an evidence-based sequence architecture recommendation. Commit settings, results, and an explicit scope limitation.
+difficulty: advanced
+estimated_time: 26
+objectives:
+- Commit settings, results, and an explicit scope limitation.
+- 'Work through real computations in: Set the Delay; Select the Baseline; Train the Elman Reference; Inspect Gate Mechanics.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC6-M8-S1
+  title: Open the Case File
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: hypothesis
+    intro: Choose a sequence/delay and predict failure risk. Select a predefined capstone scenario.
+- type: visualization
+  design_id: CC6-M8-S2
+  title: Set the Delay
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: delay
+    intro: Choose delay within bounds. Set readout step.
+- type: visualization
+  design_id: CC6-M8-S3
+  title: Select the Baseline
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: baseline
+    intro: Evaluate majority/persistent baseline. Pick baseline to display.
+- type: visualization
+  design_id: CC6-M8-S4
+  title: Train the Elman Reference
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: train
+    intro: Run bounded training with a fixed seed. Choose settings and train.
+- type: visualization
+  design_id: CC6-M8-S5
+  title: Inspect Gate Mechanics
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: gates
+    intro: Choose an LSTM/GRU profile and explain its trace. Run controlled forward simulator.
+- type: visualization
+  design_id: CC6-M8-S6
+  title: Compare Failure Cases
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: failure
+    intro: Choose one failure mode and quantify it. Change delay or reset policy.
+- type: visualization
+  design_id: CC6-M8-S7
+  title: Write the Limitation
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: limit
+    intro: Separate evidence from inference. Choose claim and caveat.
+- type: visualization
+  design_id: CC6-M8-S8
+  title: Commit the Recall Dossier
+  component: cc6_trial_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: commit
+    intro: Commit settings and validated evidence. Review artifact summary and confirm.
+- type: completion
+  title: Case Closed
+  content: '✓ Calculated: With the default settings (delay 6, hidden 1, η = 0.1, 150 epochs) validation recall is 0.750 against 0.5 for guessing; your own dossier is recomputed
+    from your own settings.
+
+
+    ✓ Interpretation: A recommendation compares a trained cell with baselines on the same sequences and states what the evidence supports.
+
+
+    ✓ Limitation: Synthetic data, one seed, hand-set gated diagnostics: nothing here proves that any architecture fixes forgetting.
+
+
+    *Next: spikes and events.*'

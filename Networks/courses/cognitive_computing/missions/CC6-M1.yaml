@@ -1,0 +1,100 @@
+id: CC6-M1
+type: story
+arc: Arc 6 — Don't Drop the Thread · BPTT and gated sequence memory
+experience_number: '6.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The Message That Fades
+short_description: 'From fading recurrent context to gated sequence memory. Create the reason for sequence memory: a cue must survive distractors. Explain hidden state as a
+  summary of history and set up a falsifiable recall hypothesis.'
+difficulty: beginner
+estimated_time: 14
+objectives:
+- Explain hidden state as a summary of history and set up a falsifiable recall hypothesis.
+- 'Work through real computations in: Immediate Versus Delayed; What the Hidden State Holds; A Distractor Arrives; Readout Timing.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC6-M1-S1
+  title: The Delayed Cue
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: cue
+    view: opener
+    intro: 'From fading recurrent context to gated sequence memory. Ungraded opener: predict which cue survives a delay. Select an early cue and final readout time.'
+- type: visualization
+  design_id: CC6-M1-S2
+  title: Immediate Versus Delayed
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: cue
+    view: delay
+    intro: Compare the same cue at delay 1 and delay 6. Change readout step.
+- type: visualization
+  design_id: CC6-M1-S3
+  title: What the Hidden State Holds
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: cue
+    view: state
+    intro: Inspect h_t as a summary of prior input. Scrub time step.
+- type: visualization
+  design_id: CC6-M1-S4
+  title: A Distractor Arrives
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: cue
+    view: distractor
+    intro: See how a later input modifies the state. Toggle distractor presence.
+- type: visualization
+  design_id: CC6-M1-S5
+  title: Readout Timing
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: cue
+    view: readout
+    intro: Separate state at input time from state at answer time. Move readout marker.
+- type: visualization
+  design_id: CC6-M1-S6
+  title: Reset or Carry?
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: cue
+    view: reset
+    intro: Contrast carrying h across sequences with resetting it. Toggle reset policy.
+- type: visualization
+  design_id: CC6-M1-S7
+  title: Baseline Challenge
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: cue
+    view: baseline
+    intro: Compare always-guess and persistent-cue baselines. Choose baseline for balanced labels.
+- type: visualization
+  design_id: CC6-M1-S8
+  title: Write the Failure Hypothesis
+  component: cc6_cue_lab
+  require_completion: true
+  config:
+    mode: cue
+    view: hypothesis
+    intro: State a testable reason for poor delayed recall. Select cause and evidence needed.
+- type: completion
+  title: Message Tracked
+  content: '✓ Calculated: With the hand-set cell the cue''s footprint at the readout (contrast y(+cue) − y(−cue)) is 0.9341 at delay 1 but 0.0506 at delay 6.
+
+
+    ✓ Interpretation: Recall at a long delay is a falsifiable question about a specific cell, not a statement that recurrent networks always forget.
+
+
+    ✓ Limitation: One hand-set cell and eight validation sequences; the explanation is a hypothesis to test in the next missions.
+
+
+    *Next: unroll the recurrence and trace the gradient.*'

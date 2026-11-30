@@ -1,0 +1,98 @@
+id: CC13-M4
+type: lab
+arc: Arc 13 — The Structure Beneath Language · Grammar, parsing, ambiguity, semantic representation, and interpretation
+experience_number: '13.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Make the Parser Do Its Work
+short_description: Derivation proves a sentence is in the language; parsing *finds* the derivation from the words. Run a recursive-descent parser, watch it guess and backtrack, and read its failure reports.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- A parser-contract classification, three traces with metrics, the furthest-failure rule, error diagnostics for three bad strings, the cost to the first parse of an ambiguous sentence, a left-recursion diagnosis and a parser report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC13-M4-S1
+  title: What Is a Parser?
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M4-S1
+    view: contract
+    intro: State the parser's contract.
+- type: visualization
+  design_id: CC13-M4-S2
+  title: Trace s1
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M4-S2
+    view: trace_s1
+    intro: Read a trace with no backtracking.
+- type: visualization
+  design_id: CC13-M4-S3
+  title: A Backtrack
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M4-S3
+    view: trace_s2
+    intro: Find the abandoned production in s2.
+- type: visualization
+  design_id: CC13-M4-S4
+  title: Where Did It Fail?
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M4-S4
+    view: failure_location
+    intro: Report the furthest failure.
+- type: visualization
+  design_id: CC13-M4-S5
+  title: Error Messages That Help
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M4-S5
+    view: diagnostics
+    intro: Produce three diagnostics.
+- type: visualization
+  design_id: CC13-M4-S6
+  title: The Price of Finding the First Parse
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M4-S6
+    view: first_parse_cost
+    intro: Measure an ambiguous sentence.
+- type: visualization
+  design_id: CC13-M4-S7
+  title: Why Left Recursion Breaks It
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M4-S7
+    view: left_recursion
+    intro: Detect a left-recursive production.
+- type: visualization
+  design_id: CC13-M4-S8
+  title: File the Parser Report
+  component: cc13_parse_lab
+  require_completion: true
+  config:
+    stage: CC13-M4-S8
+    view: parser_report
+    intro: Construct a report for three sentences.
+- type: completion
+  title: Parser Running
+  content: '✓ Calculated: s1 costs 3 tries / 3 matches / 0 fails; s2 needs one backtrack (P4 → P5): 5 tries, 6 matches; ''the operator closed the'' fails at position 4 (<end>) expecting N after 11 tries, 11 matches, 5 fails.
+
+
+    ✓ Interpretation: a parser''s trace is evidence for where a sentence goes wrong.
+
+
+    ✓ Limitation: recursive descent cannot handle left recursion.
+
+
+    *Next: two trees, two meanings.*'

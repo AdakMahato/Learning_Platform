@@ -1,0 +1,236 @@
+id: MLX-10.1
+
+type: investigation
+
+arc: "Arc 10 — Make the Model Better"
+
+experience_number: "10.1"
+
+experience_index_in_arc: 1
+
+experience_count_in_arc: 7
+
+title: "Is the Data Good Enough?"
+
+short_description: "Before changing the model, should we change what the model sees?"
+
+difficulty: intermediate
+
+estimated_time: 36
+
+prerequisites: []
+
+objectives:
+  - "Diagnose a mediocre model's likely cause before jumping to a fix."
+  - "Compare a raw and an engineered representation on the SAME model using real validation evidence."
+  - "Classify candidate features by usefulness, leakage risk, and availability, with reasoning."
+  - "Explain why feature engineering can both leak and overfit, connecting to Arc 3 and Arc 1."
+
+concepts:
+  - "Diagnosis before intervention"
+  - "Representation"
+  - "Feature usefulness"
+  - "Feature-driven leakage and overfitting"
+
+stages:
+  - type: text
+    title: "A Mediocre Model"
+    content: >
+      A colleague built a model predicting whether a subscriber will renew. Validation accuracy: **64%**.
+      The majority-class baseline: **60%**. Barely better than guessing the same answer every time.
+
+  - type: question
+    question: "What should happen next? Pick the FIRST thing you'd actually do, not everything you'd eventually try."
+    feedback: >
+      There's no single forced answer here, but jumping straight to "try a different algorithm" skips the
+      step that actually tells you WHAT to fix. The strongest first move is investigating the errors and
+      the data itself - the model, the features, the preprocessing, and the amount of data are all still
+      on the table, but diagnosis should come before any of them gets picked.
+
+  - type: text
+    title: "Diagnose Before You Change Anything"
+    content: "Seven possible causes for a mediocre result. For each symptom below, classify which cause it's actually pointing to."
+  - type: visualization
+    title: "Diagnosis Board"
+    component: ml_leakage_classifier
+    require_completion: true
+    config:
+      instance_id: ml101_diagnosis
+      options: [data_quality, weak_features, representation, model_limitation, complexity, evaluation_problem, insufficient_signal]
+      labels:
+        data_quality: "🧹 Data quality"
+        weak_features: "📉 Weak features"
+        representation: "🔧 Representation problem"
+        model_limitation: "🤖 Model limitation"
+        complexity: "⚖️ Complexity"
+        evaluation_problem: "📏 Evaluation problem"
+        insufficient_signal: "🔍 Insufficient signal"
+      cases:
+        - id: c1
+          text: "Training accuracy is 99%, validation accuracy is 61% - a huge gap."
+          answer: complexity
+          explanation: "A large train/validation gap is the classic signature of a model (or feature set) with more flexibility than the data can support - a complexity problem, not a data problem."
+        - id: c2
+          text: "Both training and validation accuracy sit around 60%, barely above the baseline, with no gap between them."
+          answer: insufficient_signal
+          explanation: "No gap AND a low ceiling suggests the features simply don't contain enough information to predict the target well - more complexity wouldn't help, because there's nothing more to extract."
+        - id: c3
+          text: "The available columns are customer_id, signup_date, and account_status - nothing that plausibly relates to renewal behavior."
+          answer: weak_features
+          explanation: "None of these columns describe behavior, usage, or engagement - exactly the kind of information that would actually predict renewal. The features themselves are weak."
+        - id: c4
+          text: "The raw column 'plan_price_cents' ranges from 999 to 29999 while 'num_logins' ranges from 0 to 40 - and the model being used is distance-sensitive."
+          answer: representation
+          explanation: "This isn't bad data or a weak signal - it's a representation problem: the raw scales are mismatched for a method sensitive to them, exactly Arc 3's scaling lesson."
+        - id: c5
+          text: "The test set was accidentally built by randomly shuffling rows from a naturally time-ordered log."
+          answer: evaluation_problem
+          explanation: "The MODEL might be fine - but if the evaluation itself doesn't reflect how the model will actually be used (Arc 8.5's temporal-split lesson), the measured score can't be trusted either way."
+        - id: c6
+          text: "A single straight-line boundary is being asked to separate a pattern that only makes sense as a combination of two features together."
+          answer: model_limitation
+          explanation: "This is a genuine mismatch between the chosen model's structure and the shape of the real pattern - a model limitation, not a data issue."
+        - id: c7
+          text: "Several columns have inconsistent category casing and a handful of impossible values that were never cleaned."
+          answer: data_quality
+          explanation: "Uncleaned inconsistencies and invalid values are a straightforward data quality problem - Arc 3's territory, and worth fixing before touching anything else."
+
+  - type: text
+    title: "Same Model, Different Representation"
+    content: >
+      A shipping-cost problem: predict `cost` from a package's `length` and `width`. The real relationship
+      involves **area = length × width** - but that's not one of the raw columns.
+
+  - type: visualization
+    title: "Raw Columns vs. One Engineered Column"
+    component: ml_feature_engineering_lab
+    require_completion: true
+    config:
+      instance_id: ml101_representation
+      mode: representation_compare
+      task: regression
+      raw_feature_names: [length, width]
+      eng_feature_names: [length, width, area]
+      X_train_raw: [[1.59,4.85],[3.97,4.15],[5.95,3.03],[2.21,8.14],[8.07,7.31],[4.92,1.96],[4.78,2.98],[4.85,4.93],[5.45,5.5],[5.55,6.1],[1.87,7.99],[6.57,2.82],[6.59,5.55],[2.66,2.46],[1.72,4.07],[2.84,5.21]]
+      X_train_eng: [[1.59,4.85,7.7],[3.97,4.15,16.48],[5.95,3.03,18.04],[2.21,8.14,18.01],[8.07,7.31,58.95],[4.92,1.96,9.65],[4.78,2.98,14.27],[4.85,4.93,23.93],[5.45,5.5,29.97],[5.55,6.1,33.86],[1.87,7.99,14.93],[6.57,2.82,18.51],[6.59,5.55,36.56],[2.66,2.46,6.55],[1.72,4.07,7.0],[2.84,5.21,14.81]]
+      y_train: [36.97,89.36,93.59,101.76,303.7,58.96,89.34,133.84,162.43,173.89,90.53,101.95,187.71,39.37,45.35,81.03]
+      X_val_raw: [[3.7,6.76],[8.69,9.68],[4.92,2.14],[8.62,9.01],[5.76,4.48],[3.4,5.35],[5.62,6.22],[1.23,6.37]]
+      X_val_eng: [[3.7,6.76,25.0],[8.69,9.68,84.09],[4.92,2.14,10.56],[8.62,9.01,77.62],[5.76,4.48,25.83],[3.4,5.35,18.19],[5.62,6.22,34.97],[1.23,6.37,7.86]]
+      y_val: [138.49,430.12,67.69,381.78,143.2,111.18,169.98,49.67]
+
+  - type: question
+    question: "The raw model scored a real 0.910 validation R². Adding just ONE engineered column (area) pushed it to 0.996. Why would a LINEAR model struggle with length and width alone here?"
+    feedback: >
+      A plain linear model can only combine length and width by ADDING scaled versions of them together
+      (m₁×length + m₂×width + b) - it can never form their PRODUCT on its own. Since the true cost
+      genuinely depends on length×width, the raw model is structurally unable to represent that
+      relationship no matter how it's fit. Supplying area directly hands the model exactly the combination
+      it couldn't construct itself.
+
+  - type: concept
+    title: "Representation Isn't Automatically Better"
+    content: >
+      This example genuinely improved. That will NOT always happen - an engineered feature can just as
+      easily do nothing, or make things worse (you'll see a real case of that in the next investigation).
+      The lesson here is narrower and more honest: **the model can only work with the information you give
+      it, and sometimes the useful combination isn't sitting in a single raw column.**
+
+  - type: text
+    title: "Four Candidate Features"
+    content: "For a delivery-lateness model: `distance` (known at order time), `random_id_digit` (a meaningless digit from the order ID), `promised_days` (already used elsewhere in the model), and `actual_delivery_days` (only known after delivery)."
+  - type: visualization
+    title: "Use, Investigate, or Exclude?"
+    component: ml_leakage_classifier
+    require_completion: true
+    config:
+      instance_id: ml101_feature_verdict
+      options: [use, investigate, exclude]
+      labels: {use: "✅ Use", investigate: "🔎 Investigate", exclude: "🚫 Exclude"}
+      cases:
+        - id: f1
+          text: "distance - the distance from warehouse to delivery address, known the instant an order is placed."
+          answer: use
+          explanation: "Legitimate, available at prediction time, and plausibly predictive - a genuine candidate feature."
+        - id: f2
+          text: "random_id_digit - the last digit of the order ID number, which carries no real-world meaning."
+          answer: exclude
+          explanation: "An arbitrary digit from an identifier has no genuine relationship to the outcome - including it only adds noise and a spurious opportunity to overfit."
+        - id: f3
+          text: "promised_days - already one of the model's existing features."
+          answer: investigate
+          explanation: "Not wrong to reuse, but worth checking for redundancy with other features already in the model before assuming it adds anything new here specifically."
+        - id: f4
+          text: "actual_delivery_days - the real, final duration of the delivery."
+          answer: exclude
+          explanation: "Only known AFTER the delivery finishes - illegal at prediction time, exactly Arc 3/8/9's leakage rule."
+
+  - type: text
+    title: "Feature Engineering Doesn't Bypass Prediction Time"
+    content: >
+      A tempting engineered feature: `actual_delivery_days − promised_days` (how far off the delivery
+      actually was).
+  - type: question
+    question: "Would this engineered feature exist at the moment a NEW order is placed, before it's been delivered?"
+    feedback: >
+      No - it's built directly from actual_delivery_days, which doesn't exist until the delivery is
+      already over. Engineering a NEW feature from an illegal one doesn't make it legal - the
+      prediction-time constraint applies to derived features exactly as strictly as it applies to raw
+      ones.
+
+  - type: concept
+    title: "Feature Complexity Can Overfit Too"
+    content: >
+      Arc 1 taught that MODEL complexity can overfit - a model flexible enough to fit training noise stops
+      generalizing. The exact same risk exists on the feature side: **every new engineered column is
+      another opportunity for the model to fit an accidental pattern that happens to exist in this
+      particular training set but isn't real.** More engineered features is not automatically safer than
+      more model flexibility - both are complexity, just entering through a different door.
+
+  - type: text
+    title: "Feature Decision Board"
+    content: "For each candidate feature below, decide: use, exclude, or investigate - and justify it."
+  - type: visualization
+    title: "Evaluate the Candidates"
+    component: ml_feature_selector
+    require_completion: true
+    config:
+      instance_id: ml101_board
+      show_counts: true
+      require_reasoning: true
+      features:
+        - {name: "price × quantity", description: "Total order value - meaningful, available at order time."}
+        - {name: "orders / customer_tenure_days", description: "Order frequency - meaningful, but requires tenure to be tracked accurately."}
+        - {name: "support_calls / orders", description: "A rate, not a raw count - available if both source columns are tracked per customer."}
+        - {name: "hour_of_day", description: "When the order was placed - available, but is it actually predictive here?"}
+        - {name: "days_since_last_purchase", description: "Recency - meaningful for many behavioral predictions, available at order time."}
+        - {name: "average_order_value", description: "A customer-level aggregate - meaningful, but requires historical order data to compute."}
+
+  - type: text
+    title: "Why Might Each of These Make Sense?"
+    content: >
+      None of the six features above are universally good - each makes sense (or doesn't) depending on the
+      specific business question. `hour_of_day` might matter for predicting late-night support call
+      volume and matter far less for predicting annual churn. Domain reasoning, not a fixed checklist,
+      decides which of these are worth trying for any given problem.
+
+  - type: completion
+    title: "YOU CAN NOW DIAGNOSE BEFORE YOU INTERVENE"
+    content: >
+      ✓ Chose diagnosis over blind model-switching for a mediocre result
+
+      ✓ Classified seven realistic symptoms to their actual likely cause
+
+      ✓ Compared a raw and an engineered representation on the SAME model using real validation R² (0.910 → 0.996)
+
+      ✓ Classified four candidate features by legitimate use, leakage, and redundancy risk
+
+      ✓ Confirmed that engineered features are still bound by prediction-time constraints
+
+      ✓ Connected feature complexity to Arc 1's model-complexity overfitting risk
+
+
+      A model can only learn from the information we give it. But giving it more information is not
+      automatically better. Now let's deliberately construct better representations.
+
+
+      Continuing this investigation: **Give the Model Better Information**

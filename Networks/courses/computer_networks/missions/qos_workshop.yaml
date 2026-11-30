@@ -1,0 +1,716 @@
+_milestones: &milestones
+  - Contention
+  - Delay
+  - Classification
+  - Scheduling
+  - Shaping & Policing
+  - Integration
+  - Diagnosis
+  - Complete
+
+id: qos_workshop
+
+type: workshop
+
+section: "Performance & Connectivity"
+
+title: "📡 Everyone Wants the Network at Once"
+
+short_description: "A 100 Mbps link, five applications wanting 137 Mbps combined. Learn how QoS manages contention - without ever creating bandwidth out of nothing."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 105
+
+objectives:
+  - "Calculate offered load, excess traffic, transmission delay, and queue backlog growth."
+  - "Explain classification, marking, and DSCP, and why marking alone doesn't change scheduling."
+  - "Compare priority and weighted scheduling, including real starvation trade-offs."
+  - "Explain traffic shaping, token bucket, policing, and queue management (tail drop, RED, ECN)."
+  - "Diagnose a realistic QoS problem and design a policy that meets stated objectives."
+
+concepts:
+  - "Offered load vs. link capacity"
+  - "Queueing and congestion"
+  - "Traffic classification and marking (DSCP)"
+  - "Priority scheduling and starvation"
+  - "Weighted/fair scheduling"
+  - "Traffic shaping (token bucket)"
+  - "Traffic policing"
+  - "Queue management (tail drop, RED, ECN)"
+
+modern_connections:
+  - "DiffServ and PHB"
+  - "SD-WAN QoS"
+  - "CoDel/FQ-CoDel"
+
+stages:
+  # ===========================================================================
+  # CONTENTION
+  # ===========================================================================
+  - type: visualization
+    title: "100 Mbps, five applications, one link"
+    component: qos_fundamentals
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: qos_opening
+      section: opening_scenario
+
+  - type: visualization
+    title: "Offered load vs. capacity"
+    component: qos_fundamentals
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: qos_offered_load
+      section: offered_load
+
+  - type: visualization
+    title: "What happens to excess traffic?"
+    component: qos_fundamentals
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: qos_the_queue
+      section: the_queue
+
+  - type: visualization
+    title: "Queue growth calculation"
+    component: qos_fundamentals
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: qos_queue_growth
+      section: queue_growth
+
+  - type: visualization
+    title: "Congestion vs. QoS"
+    component: qos_fundamentals
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: qos_cong_v_qos
+      section: congestion_vs_qos
+
+  - type: visualization
+    title: "Why applications care differently"
+    component: qos_fundamentals
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: qos_why_apps_differ
+      section: why_apps_differ
+
+  - type: choice
+    question: "A 100 Mbps link has 137 Mbps offered. Can QoS make all 137 Mbps pass through instantly?"
+    options:
+      - "Yes, that's exactly what QoS is for"
+      - "No - QoS manages contention, it cannot create bandwidth"
+      - "Only with priority queuing"
+      - "Only if the traffic is UDP"
+    correct: 1
+    explanation: "QoS decides how a fixed amount of capacity is shared and treated - it cannot violate physical link capacity. A 100 Mbps link stays 100 Mbps no matter what policy runs on it."
+
+  # ===========================================================================
+  # DELAY
+  # ===========================================================================
+  - type: visualization
+    title: "Transmission (serialization) delay"
+    component: qos_delay
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: qos_trans_delay
+      section: transmission_delay
+
+  - type: visualization
+    title: "Queueing delay"
+    component: qos_delay
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: qos_queue_delay
+      section: queueing_delay
+
+  - type: visualization
+    title: "The problem with first-come-first-served"
+    component: qos_delay
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: qos_fifo_problem
+      section: fifo_problem
+
+  - type: visualization
+    title: "Bandwidth-delay product"
+    component: qos_delay
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: qos_bdp
+      section: bdp
+
+  # ===========================================================================
+  # CLASSIFICATION
+  # ===========================================================================
+  - type: visualization
+    title: "Classification"
+    component: qos_classification
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: qos_class_intro
+      section: classification_intro
+
+  - type: visualization
+    title: "Packet classification workshop"
+    component: qos_classification
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: qos_class_workshop
+      section: classification_workshop
+
+  - type: visualization
+    title: "Marking"
+    component: qos_classification
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: qos_marking
+      section: marking
+
+  - type: visualization
+    title: "DSCP"
+    component: qos_classification
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: qos_dscp
+      section: dscp
+
+  - type: visualization
+    title: "Marking is not scheduling"
+    component: qos_classification
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: qos_marking_not_sched
+      section: marking_not_scheduling
+
+  # ===========================================================================
+  # SCHEDULING
+  # ===========================================================================
+  - type: visualization
+    title: "Priority queuing"
+    component: qos_scheduling
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: qos_priority_intro
+      section: priority_queuing
+
+  - type: visualization
+    title: "Priority scheduling: watch starvation happen"
+    component: qos_scheduling
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: qos_priority_calc
+      section: priority_calculation
+
+  - type: visualization
+    title: "Weighted / fair scheduling"
+    component: qos_scheduling
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: qos_weighted
+      section: weighted_scheduling
+
+  - type: visualization
+    title: "Fairness vs. latency"
+    component: qos_scheduling
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: qos_fairness
+      section: fairness_vs_latency
+
+  - type: choice
+    question: "Strict priority is giving voice traffic 100% of a 100 Mbps link with no limit. What happens to a competing bulk-download class?"
+    options:
+      - "It shares the link equally with voice"
+      - "It can be completely starved - zero service"
+      - "It automatically gets a guaranteed minimum"
+      - "Nothing changes for bulk traffic"
+    correct: 1
+    explanation: "Unrestricted strict priority serves the highest class fully before anything else - if that class alone consumes all capacity, lower classes can receive zero service. This is a real trade-off, not a hypothetical."
+
+  # ===========================================================================
+  # SHAPING & POLICING
+  # ===========================================================================
+  - type: visualization
+    title: "Traffic shaping"
+    component: qos_shaping_policing
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: qos_shaping
+      section: traffic_shaping
+
+  - type: visualization
+    title: "Token bucket"
+    component: qos_shaping_policing
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: qos_token_bucket
+      section: token_bucket
+
+  - type: visualization
+    title: "Traffic policing"
+    component: qos_shaping_policing
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: qos_policing
+      section: traffic_policing
+
+  - type: visualization
+    title: "Shaping vs. policing"
+    component: qos_shaping_policing
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: qos_shape_v_police
+      section: shaping_vs_policing
+
+  - type: visualization
+    title: "Queue management and tail drop"
+    component: qos_shaping_policing
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: qos_tail_drop
+      section: queue_management
+
+  - type: visualization
+    title: "RED — Random Early Detection"
+    component: qos_shaping_policing
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: qos_red
+      section: red
+
+  - type: visualization
+    title: "ECN"
+    component: qos_shaping_policing
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: qos_ecn
+      section: ecn
+
+  # ===========================================================================
+  # INTEGRATION
+  # ===========================================================================
+  - type: visualization
+    title: "QoS does not create capacity"
+    component: qos_integration
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: qos_not_capacity
+      section: qos_not_capacity
+
+  - type: visualization
+    title: "The end-to-end nature of QoS"
+    component: qos_integration
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: qos_e2e
+      section: end_to_end
+
+  - type: visualization
+    title: "QoS and Wi-Fi"
+    component: qos_integration
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: qos_wifi
+      section: qos_wifi
+
+  - type: visualization
+    title: "QoS, VoIP, and video"
+    component: qos_integration
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: qos_voip_video
+      section: voip_video
+
+  - type: visualization
+    title: "QoS and TCP vs. UDP"
+    component: qos_integration
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: qos_tcp_udp
+      section: qos_tcp_udp
+
+  - type: visualization
+    title: "DSCP across IPv4 and IPv6"
+    component: qos_integration
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: qos_dscp_ipver
+      section: dscp_ip_version
+
+  - type: visualization
+    title: "QoS + VLANs, firewall, and routing"
+    component: qos_integration
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: qos_vlan_fw_routing
+      section: vlan_firewall_routing
+
+  - type: visualization
+    title: "Oversubscription"
+    component: qos_integration
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: qos_oversub
+      section: oversubscription
+
+  # ===========================================================================
+  # DIAGNOSIS
+  # ===========================================================================
+  - type: visualization
+    title: "QoS diagnostic workflow"
+    component: qos_troubleshooting
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: qos_workflow
+      section: workflow
+
+  - type: visualization
+    title: "Guided incident: voice not classified"
+    component: qos_troubleshooting
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: qos_incident_not_classified
+      section: guided_incident_not_classified
+
+  - type: visualization
+    title: "Guided incident: FIFO causes latency"
+    component: qos_troubleshooting
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: qos_incident_fifo
+      section: guided_incident_fifo
+
+  - type: visualization
+    title: "Guided incident: strict priority starvation"
+    component: qos_troubleshooting
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: qos_incident_starvation
+      section: guided_incident_starvation
+
+  - type: challenge
+    title: "The Network Is Fast, But the Calls Are Terrible"
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 6
+    description: >
+      A campus has a 1 Gbps core but a 100 Mbps WAN bottleneck. VoIP jitter is high, video
+      occasionally freezes, file transfers are fast, and average bandwidth looks fine. Investigate
+      offered load, classification, scheduling, and per-class stats - in whatever order you choose
+      - before diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-labeled - the symptoms alone don't tell you which layer is at fault."
+      - "Submit a diagnosis and a proposed fix (with its trade-off) for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: qos_troubleshooting
+    require_completion: true
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: qos_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Contention and Delay"
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A consolidated reference for this Workshop's core concepts.
+    sections:
+      - title: "Offered load and queues"
+        content: >
+          When **offered load** exceeds link **capacity**, the **excess** must go somewhere - into
+          a growing **queue**, and eventually, if the queue is finite, into dropped packets. QoS
+          does not create bandwidth; it manages how a fixed amount of capacity is shared under
+          contention.
+      - title: "Delay components"
+        content: >
+          **Transmission (serialization) delay** = packet size / link rate - shrinks with faster
+          links. **Queueing delay** = time waiting before transmission even begins - grows sharply
+          as utilization approaches 100%. Plain **FIFO** scheduling treats every class identically,
+          regardless of application need.
+
+  - type: concept
+    title: "📚 Reference: Classification Through Policing"
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Reference material for the core QoS mechanisms.
+    sections:
+      - title: "Classification, marking, and scheduling"
+        content: >
+          **Classification** identifies traffic type (by IP, protocol, port, VLAN, or existing
+          marking). **Marking** (DSCP) records that decision on the packet so downstream devices
+          don't need to reclassify. **Marking is not scheduling** - a marked packet still needs a
+          scheduler that actually acts on the marking. **Priority queuing** minimizes latency for
+          the prioritized class but risks starving others if unrestricted. **Weighted/fair
+          scheduling** guarantees every class some service, proportional to its weight.
+      - title: "Shaping, policing, and queue management"
+        content: >
+          **Shaping** buffers/delays excess traffic to smooth it toward a target rate. **Policing**
+          drops or remarks excess immediately, with no buffering. A **token bucket** models
+          controlled bursts against a long-term average rate. **Tail drop** discards new packets
+          once a queue is completely full; **RED** begins probabilistic early dropping/marking
+          before the queue is full; **ECN** marks packets to signal congestion instead of dropping
+          them, when both endpoints support it.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A dedicated correction for beliefs this Workshop directly contradicts.
+    sections:
+      - title: "\"QoS increases bandwidth\""
+        content: "**False.** QoS manages a fixed amount of capacity - it cannot violate physical link limits, as this Workshop's opening scenario demonstrated directly."
+      - title: "\"Priority means everyone gets faster service\""
+        content: "**False.** Priority helps the prioritized class specifically - and can come at the direct expense of everything else, as you watched happen live in the starvation demonstration."
+      - title: "\"If I prioritize voice, all other traffic is unaffected\""
+        content: "**False.** Every scheduling decision is a trade-off - improving one class's outcomes under contention necessarily affects others' share of the same fixed capacity."
+      - title: "\"DSCP guarantees treatment across the Internet\""
+        content: "**False.** DSCP is a marking mechanism - actual treatment depends on policy at each hop, and your local marking has no authority beyond networks you control."
+      - title: "\"UDP automatically gets priority\""
+        content: "**False.** UDP has no inherent QoS advantage - transport protocol and traffic treatment are independent concerns."
+      - title: "\"Shaping and policing are the same\""
+        content: "**False.** Shaping buffers/delays excess; policing drops/remarks it immediately - genuinely different treatments of the same excess traffic, as you saw directly."
+      - title: "\"More buffering always improves performance\""
+        content: "**False.** Larger buffers reduce drops but can increase queueing delay - the bufferbloat problem from the earlier performance story, still true here."
+      - title: "\"Tail drop is a scheduling algorithm\""
+        content: "**False.** Tail drop is a queue-full behavior, not a scheduling algorithm - scheduling decides transmission order; queue management decides what happens when the queue itself is full."
+      - title: "\"QoS fixes a slow server\""
+        content: "**Not necessarily.** QoS manages network-path contention - it cannot fix an overloaded server or a broken application, exactly the distinction the final diagnostic challenge tested."
+      - title: "\"More bandwidth always solves application performance\""
+        content: "**Not necessarily.** Sometimes the correct engineering answer is more bandwidth; other times it's better QoS policy, or fixing something else entirely - this Workshop's final challenge required distinguishing between these."
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive"
+    journey:
+      title: "📡 Everyone Wants the Network at Once"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Optional context connecting QoS to modern architecture - none of this is required to
+      understand the core skills already covered.
+    sections:
+      - title: "DiffServ and modern queue management"
+        content: >
+          **DiffServ** formalizes classification into **Per-Hop Behaviors (PHB)** like **EF**
+          (Expedited Forwarding, commonly used for voice) and the **AF** (Assured Forwarding)
+          classes. Modern queue-management algorithms like **CoDel** and **FQ-CoDel** address
+          bufferbloat more directly than classic RED, by tracking actual queueing delay rather than
+          just occupancy.
+      - title: "QoS at scale"
+        content: >
+          **SD-WAN** platforms apply QoS policy across multiple WAN paths dynamically, often based
+          on real-time path quality. Cloud environments frequently have **limited QoS control** at
+          the network layer, since much of the underlying infrastructure isn't directly managed by
+          the tenant. **MPLS** networks can carry QoS markings across provider infrastructure using
+          their own mechanisms, conceptually related to DSCP but not identical.
+
+  - type: completion
+    title: "QoS Workshop Complete"
+    content: >
+      ✓ Congestion, offered load, and excess traffic
+
+      ✓ Transmission and queueing delay
+
+      ✓ Classification and marking
+
+      ✓ DSCP
+
+      ✓ Priority queuing and its starvation trade-off
+
+      ✓ Weighted/fair scheduling
+
+      ✓ Traffic shaping and the token bucket
+
+      ✓ Traffic policing
+
+      ✓ Queue management: tail drop, RED, ECN
+
+      ✓ QoS's relationship to VLANs, firewalls, routing, Wi-Fi, and IPv4/IPv6
+
+      ✓ Diagnosing a real QoS problem independently
+
+
+      You now understand how networks manage competing traffic when capacity is limited. QoS does
+
+      not create bandwidth - it helps determine how scarce network resources are shared.
+
+
+      The networks you've built so far have mostly been under your control. The next step is to
+
+      understand how modern networks extend into cloud platforms and large-scale distributed
+
+      infrastructure.
+    next_action: "Continue to the next learning experience when you're ready."

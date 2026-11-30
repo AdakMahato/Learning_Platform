@@ -1,0 +1,179 @@
+# UCS619 QC3-M3 - Observables and the Born Rule
+# Source: UCS619_ARC3_DESIGN_REVISED.md section 3 (QC3-M3) and section 10 gate registry. P(j) = |<b_j|psi>|^2 (conjugate-first).
+mission:
+  id: QC3-M3
+  title: Observables and the Born Rule
+  entry: >-
+    A measurement is defined by an observable: a Hermitian operator whose eigenvalues are the recordable values and whose eigenvectors define the outcomes. The Born rule turns a state and an outcome into a probability.
+  exit: >-
+    Identify observables, eigenvalues and projectors, derive Born probabilities step by step, and apply the probability axioms.
+stages:
+  - id: QC3-M3-S1
+    cls: G
+    title: Observables, outcomes and basis
+    teaching: |
+      A finite-dimensional **observable** is a **Hermitian** operator `A` (`A-dagger = A`). Its **eigenvalues** are the possible recorded values; its eigenvectors define the measurement basis, and the projectors onto the eigenspaces define the outcomes. Worked example (shown in the lab): `A = X = [[0, 1], [1, 0]]` has the eigenpairs `(+1, |+>)` and `(-1, |->)`. Diagonal entries of a diagonal observable are **eigenvalues** (recorded values), not amplitudes. **Your task:** `A = 0|0><0| + 1|1><1| = diag(0, 1)`: its eigenvalues and projectors.
+    interaction:
+      kind: form
+      lab: qc3_born
+      lab_args: {op: observable, obs: "X"}
+      blocks:
+        - name: herm
+          type: choice
+          prompt: "Is A = diag(0, 1) Hermitian?"
+          options: {herm: "Yes: A-dagger = A.", notherm: "No."}
+        - name: eig
+          type: numeric
+          fields: {e0: "Eigenvalue for eigenvector |0>", e1: "Eigenvalue for eigenvector |1>"}
+        - name: P0
+          type: grid
+          label: "P0 = |0><0|"
+          rows: 2
+          cols: 2
+          complex: false
+        - name: P1
+          type: grid
+          label: "P1 = |1><1|"
+          rows: 2
+          cols: 2
+          complex: false
+    gate:
+      kind: composite
+      parts:
+        herm: {kind: choice, key: herm}
+        eig: {kind: numeric, key: {e0: 0, e1: 1}, tol: 1.0e-10}
+        P0: {kind: numeric, key: {r0c0: 1, r0c1: 0, r1c0: 0, r1c1: 0}, tol: 1.0e-10}
+        P1: {kind: numeric, key: {r0c0: 0, r0c1: 0, r1c0: 0, r1c1: 1}, tol: 1.0e-10}
+      hints:
+        - "The diagonal entries are eigenvalues/outcome values in this observable."
+        - "A projector |j><j| has a single 1 on the diagonal at position j."
+      misconception: "Calling the diagonal entries amplitudes."
+      reveal: "A is real and symmetric, so A-dagger = A. Eigenpairs: (0, |0>), (1, |1>). P0 = |0><0| = diag(1, 0), P1 = |1><1| = diag(0, 1)."
+  - id: QC3-M3-S2
+    cls: G
+    title: The Born rule step by step
+    teaching: |
+      **Born rule.** For an orthonormal measurement basis `{b_j}`, the probability of outcome `j` in state `psi` is `P(j) = |<b_j|psi>|^2`. Do it in separate steps: the amplitude `psi_j`, the conjugate bra `<b_j|`, the inner product (a complex **overlap**), and finally the modulus squared. Worked example: `psi = (3/5, 4i/5)` in the Z basis and `b_1 = |1>`: `<1|psi> = 4i/5`, so `P(1) = |4i/5|^2 = 16/25`. **Your task:** `psi = (sqrt(3)/2, i/2)` in the Z basis and `b_1 = |1>`: give `<1|psi>` and `P(1)`.
+    interaction:
+      kind: form
+      lab: qc3_born
+      lab_args: {op: steps, s: "(3/5, 4i/5)"}
+      blocks:
+        - name: ov
+          type: complex
+          complexes: {z: "<1|psi>"}
+        - name: p
+          type: numeric
+          fields: {p1: "P(1) = |<1|psi>|^2"}
+    gate:
+      kind: composite
+      parts:
+        ov: {kind: numeric, key: {z_re: 0, z_im: 0.5}, tol: 1.0e-9}
+        p: {kind: numeric, key: {p1: 0.25}, tol: 1.0e-9}
+      hints:
+        - "Probability is the modulus squared, not the amplitude and not its algebraic square."
+        - "|i/2|^2 = (i/2)(-i/2) = 1/4."
+      item_feedback: {"p:p1": "i/2 or -1/4 is not a probability: take the modulus squared."}
+      misconception: "Squaring i/2 algebraically gives -1/4."
+      reveal: "<1|psi> = i/2. P(1) = |i/2|^2 = (i/2)(-i/2) = 1/4."
+  - id: QC3-M3-S3
+    cls: G
+    title: Probability axioms for Born probabilities
+    teaching: |
+      Born probabilities are **non-negative**, **sum to 1** for a complete measurement, and **add** for mutually exclusive outcomes (the union of both outcomes has probability 1). In a two-outcome measurement the probability of "not outcome 0" is `1 - p0`. With `p0 = 3/4`, `p1 = 1/4`, check these; and note that an incomplete family of outcomes (only outcome 0) is not a complete measurement.
+    interaction:
+      kind: form
+      lab: qc3_born
+      lab_args: {op: axioms, p: [0.6, 0.4]}
+      blocks:
+        - name: v
+          type: numeric
+          fields: {sum: "p0 + p1", comp: "Probability of not outcome 0", union: "Probability that outcome 0 or outcome 1 occurs"}
+        - name: fam
+          type: classify
+          prompt: "Is each outcome family a complete measurement?"
+          items: {full: "Outcomes 0 and 1", part: "Outcome 0 only"}
+          categories: {complete: "A complete measurement", incomplete: "Not a complete measurement"}
+    gate:
+      kind: composite
+      parts:
+        v: {kind: numeric, key: {sum: 1, comp: 0.25, union: 1}, tol: 1.0e-9}
+        fam: {kind: classify, key: {full: complete, part: incomplete}}
+      hints:
+        - "Apply the probability rules to the Born probabilities, not to amplitudes."
+        - "The complement of outcome 0 is outcome 1; both together are certain."
+      misconception: "Amplitudes sum to 1."
+      reveal: "p0 + p1 = 3/4 + 1/4 = 1; the complement of outcome 0 is 1/4; the union of the exclusive outcomes has probability 1. Outcome 0 alone does not cover every basis state (its projector alone is not the identity), so it is not a complete measurement; for this state its probability is also only 3/4."
+  - id: QC3-M3-S4
+    cls: G
+    title: A worked complex example
+    teaching: |
+      Worked example: `psi = (5/13, 12i/13)` in the computational basis: `P(0) = |5/13|^2 = 25/169` and `P(1) = |12i/13|^2 = 144/169`, and `25 + 144 = 169`. The imaginary unit has magnitude 1: it does not make a probability negative. **Your task:** the same three quantities for `psi = (sqrt(3)/2, i/2)`.
+    interaction:
+      kind: form
+      lab: qc3_born
+      lab_args: {op: complex, s: "(5/13, 12i/13)"}
+      blocks:
+        - name: p
+          type: numeric
+          fields: {p0: "P(0)", p1: "P(1)", s: "P(0) + P(1)"}
+    gate:
+      kind: numeric
+      key: {p0: 0.75, p1: 0.25, s: 1}
+      tol: 1.0e-9
+      hints:
+        - "An imaginary amplitude still has a positive modulus squared."
+        - "(sqrt(3)/2)^2 = 3/4 and |i/2|^2 = 1/4."
+      misconception: "An imaginary amplitude gives a negative probability."
+      reveal: "P(0) = 3/4, P(1) = |i/2|^2 = 1/4, sum 1."
+  - id: QC3-M3-S5
+    cls: G
+    title: A different measurement basis
+    teaching: |
+      The computational basis is not the only possible measurement. For `|0>` measured in the X basis `{|+>, |->}`: `<+|0> = 1/sqrt 2` and `<-|0> = 1/sqrt 2`, so the probabilities are `(1/2, 1/2)`. (The circuit that implements this arrives in M5.)
+    interaction:
+      kind: form
+      lab: qc3_born
+      lab_args: {op: overlap}
+      blocks:
+        - name: v
+          type: numeric
+          fields: {o0: "<+|0>", o1: "<-|0>", p0: "P(+)", p1: "P(-)"}
+    gate:
+      kind: numeric
+      key: {o0: 0.7071067811865476, o1: 0.7071067811865476, p0: 0.5, p1: 0.5}
+      tol: 1.0e-9
+      hints:
+        - "Calculate the overlaps with the selected basis, not the Z basis."
+        - "<+|0> = (1/sqrt 2)(1) = 1/sqrt 2."
+      misconception: "Treating Z as the only possible measurement."
+      reveal: "<+|0> = 1/sqrt 2 and <-|0> = 1/sqrt 2, so P(+) = P(-) = 1/2."
+  - id: QC3-M3-S6
+    cls: G
+    title: Born-rule challenge
+    teaching: |
+      A new normalized state: `psi = ((1 + i)/sqrt 6, 2/sqrt 6)`. Check the norm, then give both Z probabilities and their sum. Careful: `|1 + i|^2 = 2`.
+    interaction:
+      kind: form
+      lab: qc3_born
+      lab_args: {op: steps}
+      blocks:
+        - name: v
+          type: numeric
+          fields: {nsq: "Squared norm", p0: "P(0)", p1: "P(1)", s: "P(0) + P(1)"}
+    gate:
+      kind: numeric
+      key: {nsq: 1, p0: 0.3333333333333333, p1: 0.6666666666666666, s: 1}
+      tol: 1.0e-9
+      hints:
+        - "The modulus squared of 1 + i is 2, not 1."
+        - "|(1+i)/sqrt 6|^2 = 2/6."
+      misconception: "|1+i| = 1."
+      reveal: "|(1+i)/sqrt 6|^2 = 2/6 = 1/3 and |2/sqrt 6|^2 = 4/6 = 2/3. Norm^2 = 1/3 + 2/3 = 1."
+worked_example:
+  title: psi = (sqrt(3)/2, i/2)
+  text: "P(0) = 3/4, P(1) = 1/4."
+misconceptions:
+  - Probabilities are amplitudes.
+  - Z is the only measurement basis.
+  - An imaginary amplitude gives a negative probability.

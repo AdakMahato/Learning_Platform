@@ -1,0 +1,101 @@
+id: CAX-10.5
+type: investigation
+arc: Arc 10 — The Address Isn't What You Think
+experience_number: '10.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Translation Is Now the Bottleneck
+short_description: A page-table walk is a real memory access. If every single memory access now needs an extra memory access just to translate, haven't we made things worse? Meet the TLB.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - CAX-10.4
+objectives:
+  - Predict the consequence of every access requiring a page-table memory access, before any relief mechanism exists.
+  - Distinguish the TLB from both the cache and the page table, precisely.
+  - Predict TLB hit/miss one real access at a time, connected to translation locality.
+  - Derive effective translation access time step by step, and apply it to a fresh scenario.
+concepts:
+  - Translation Lookaside Buffer
+  - TLB Hit
+  - TLB Miss
+  - Translation Locality
+  - TLB Refill
+stages:
+  - type: visualization
+    title: "Every Translation Needs Its Own Memory Access?"
+    component: tlb_lab
+    require_completion: true
+    config:
+      instance_id: cax10_5_motivate
+      mode: motivate_bottleneck
+      memory_time_ns: 50
+
+  - type: concept
+    title: "Translation Lookaside Buffer (TLB)"
+    content: >
+      A **TLB** is a small, fast cache of RECENT VPN → PFN translations - distinct from both the data cache and the
+      page table.
+
+  - type: visualization
+    title: "Cache, Page Table, TLB - Match Each One"
+    component: tlb_lab
+    require_completion: true
+    config:
+      instance_id: cax10_5_compare
+      mode: structure_comparison
+
+  - type: visualization
+    title: "Predict the TLB, One Access at a Time"
+    component: tlb_lab
+    require_completion: true
+    config:
+      instance_id: cax10_5_trace
+      mode: trace_predict
+      tlb_capacity: 2
+      vpn_trace: [3, 3, 3, 7, 3, 8, 7, 3]
+
+  - type: choice
+    question: "The TLB just missed for a given VPN. Does that mean the page itself is not present?"
+    options:
+      - "Yes - a TLB miss means the page is gone"
+      - "No - a TLB miss only means the translation wasn't cached; the page table might still say the page is present, in which case a walk and a refill are all that's needed"
+    correct: 1
+    explanation: >
+      TLB miss and page fault are genuinely different events - Experience 10.6 makes this distinction the centerpiece.
+      A TLB miss alone never tells you whether the page is present.
+
+  - type: visualization
+    title: "Effective Translation Access Time"
+    component: tlb_lab
+    require_completion: true
+    config:
+      instance_id: cax10_5_eat
+      mode: eat_numerical
+      tlb_lookup_time_ns: 1
+      memory_time_ns: 50
+      tlb_hit_rate: 0.95
+
+  - type: concept
+    title: "A Note on Modern TLBs"
+    content: >
+      Real modern processors often use multiple TLB levels and dedicated hardware page-walk mechanisms. This
+      teaching model keeps the core architectural idea visible - cache recent translations so most accesses skip the
+      full mapping lookup - without claiming to be any specific real design.
+
+  - type: completion
+    title: "Translation Now Has Its Own Fast Path"
+    content: >
+      ✓ Predicted the real cost of translating every access without any caching
+
+
+      ✓ Distinguished cache, page table, and TLB precisely, by what each stores and answers
+
+
+      ✓ Predicted TLB hits and misses one real access at a time, connected to locality
+
+
+      ✓ Derived effective translation access time step by step and applied it fresh
+
+
+      Continuing this investigation: **The Page Isn't There**.

@@ -1,0 +1,102 @@
+id: CC8-M1
+type: story
+arc: Arc 8 — The Time-Window Machine · state-space window memory and Legendre read-out
+experience_number: '8.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: How Much Past Fits?
+short_description: A compact dynamical state for recent continuous-time history. Motivate a sliding history window and finite memory budget. Explain horizon, sampling interval,
+  and why compact state is approximate.
+difficulty: beginner
+estimated_time: 14
+objectives:
+- Explain horizon, sampling interval, and why compact state is approximate.
+- 'Work through real computations in: Choose θ; Sample Rate; Buffer Baseline; What Is a State?.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC8-M1-S1
+  title: The Unkept Past
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: window
+    view: opener
+    intro: 'A compact dynamical state for recent continuous-time history. Ungraded opener: inspect a signal with a sliding window. Move window edge; mark in-window and expired
+      samples.'
+- type: visualization
+  design_id: CC8-M1-S2
+  title: Choose θ
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: window
+    view: theta
+    intro: Set a window length in seconds. Change θ within a declared interval.
+- type: visualization
+  design_id: CC8-M1-S3
+  title: Sample Rate
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: window
+    view: rate
+    intro: Relate Δt to samples per second. Change sample interval.
+- type: visualization
+  design_id: CC8-M1-S4
+  title: Buffer Baseline
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: window
+    view: buffer
+    intro: Compare exact ring-buffer history to a compact state. Toggle storage mode.
+- type: visualization
+  design_id: CC8-M1-S5
+  title: What Is a State?
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: window
+    view: state
+    intro: Read a state vector as a compressed summary. Inspect one state update.
+- type: visualization
+  design_id: CC8-M1-S6
+  title: Short Versus Long Window
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: window
+    view: compare
+    intro: Observe how window size changes retained history. Compare two θ settings.
+- type: visualization
+  design_id: CC8-M1-S7
+  title: Memory Budget
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: window
+    view: budget
+    intro: Compare number of stored values with state dimension. Choose horizon and d.
+- type: visualization
+  design_id: CC8-M1-S8
+  title: Design the Question
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: window
+    view: plan
+    intro: Choose a reconstruction test and error measure. Select target lag and metric.
+- type: completion
+  title: Window Framed
+  content: '✓ Calculated: A θ = 2.0 s window sampled every 0.05 s holds 41 values (both ends included); a d = 6 state keeps 6 numbers, a ratio of 6.83 - but only the buffer
+    is exact.
+
+
+    ✓ Interpretation: A window has a horizon and a sample interval; a compact state trades exactness for a small, fixed memory budget.
+
+
+    ✓ Limitation: The state is an approximate summary of the window, never a copy of it.
+
+
+    *Next: turn time into a state update.*'

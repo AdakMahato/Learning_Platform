@@ -1,0 +1,103 @@
+id: CC1-M2
+type: lab
+arc: "Arc 1 — From Signal to Decision"
+experience_number: '1.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "Bias Moves the Starting Line"
+short_description: Keep the weights fixed and change only the bias. See, in numbers and on a plot, what a bias shifts - and what it leaves alone.
+difficulty: beginner
+estimated_time: 11
+objectives:
+  - Separate the effect of a bias from the effect of a weight.
+  - Compute z for different biases with the same inputs and weights.
+  - Derive and draw the line where a single unit's pre-activation is zero.
+  - Explain that bias shifts the boundary without changing its slope.
+stages:
+  - type: visualization
+    design_id: CC1-M2-S1
+    title: "Same wires, different baseline"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: bias_explorer
+      view: side_by_side
+      intro: >
+        Two neurons receive the same inputs through the same weights. They differ in exactly one number - the bias. Before you move the
+        selector, predict which rows of the two calculation tables will differ.
+  - type: visualization
+    design_id: CC1-M2-S2
+    title: "The bias explorer"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: bias_explorer
+      view: slider
+      intro: >
+        Slide the bias through a bounded range with the weights held fixed. The equation, the circuit and the numbers come from one calculation,
+        so they cannot disagree.
+  - type: visualization
+    design_id: CC1-M2-S3
+    title: "A line in input space"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: bias_explorer
+      view: line
+      intro: >
+        Every possible pair (x₁, x₂) is a point on the plot. For one unit, the points where **z = 0** form a line - the **decision boundary** -
+        and the convention *class 1 when z ≥ 0* splits the plane into two regions, marked by shading **and** by text and symbols.
+  - type: visualization
+    design_id: CC1-M2-S4
+    title: "Rearrange the boundary"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: bias_explorer
+      view: algebra
+      intro: >
+        Rearranging 1.5x₁ − 0.5x₂ + b = 0 into the familiar x₂ = (slope)·x₁ + (intercept) form shows exactly what the bias controls. Step through
+        the algebra and watch the plotted line stay in sync.
+  - type: visualization
+    design_id: CC1-M2-S5
+    title: "The bias calculation"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: bias_explorer
+      view: calc
+      intro: >
+        Three biases, one input. Compute z and the ReLU output for each. Note how the weighted sum, 0.9, is the same every time.
+  - type: visualization
+    design_id: CC1-M2-S6
+    title: "Predict the shift"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: bias_explorer
+      view: shift
+      intro: >
+        Predict what happens to the boundary when the bias is **increased** and the weights stay fixed, then use the slider to test your prediction.
+  - type: visualization
+    design_id: CC1-M2-S7
+    title: "Parameter diagnosis"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: bias_explorer
+      view: diag
+      intro: >
+        A diagnosis task: one parameter was edited. Work out which quantities could possibly have changed - and which cannot.
+  - type: completion
+    title: "The Baseline Moves, the Slope Stays"
+    content: >
+      ✓ Weights multiply inputs; the bias is a separate additive offset
+
+
+      ✓ A bias change shifts z and the boundary's intercept, but not the contributions or the slope
+
+
+      ✓ A ReLU output of 0 only says z ≤ 0 - it is not a universal 'negative' label
+
+
+      *The neuron's output depends on a second ingredient we have only named so far: the activation function. Next, a switchboard of four.*

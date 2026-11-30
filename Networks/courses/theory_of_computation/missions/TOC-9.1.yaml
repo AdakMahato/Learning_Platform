@@ -1,0 +1,111 @@
+id: TOC-9.1
+type: puzzle
+arc: Arc 9 — Give It a Stack
+experience_number: '9.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 7
+title: The Memory Upgrade
+short_description: 0^n1^n is not regular - no fixed number of states can ever be enough. What kind of memory would actually fix that, without jumping straight to unrestricted computation?
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-8.7
+objectives:
+  - Identify the unbounded-count information a correct 0^n1^n checker must track.
+  - Confirm that adding more DFA states can never fix an unbounded-count problem.
+  - Compare memory models and understand why a stack (not unrestricted memory) is the right next step.
+  - Perform real push/pop operations and connect finite control's role to the stack's role.
+concepts:
+  - Stack
+  - LIFO
+  - Finite Control
+  - Pushdown Automaton
+stages:
+  - type: visualization
+    title: "What Finite State Couldn't Preserve"
+    component: memory_upgrade
+    require_completion: true
+    config:
+      mode: recall_0n1n
+      instance_id: toc91_recall
+
+  - type: visualization
+    title: "Adding More States"
+    component: memory_upgrade
+    require_completion: true
+    config:
+      mode: more_states_fails
+      instance_id: toc91_morestates
+
+  - type: visualization
+    title: "A Memory That Can Grow"
+    component: memory_upgrade
+    require_completion: true
+    config:
+      mode: growing_memory
+      instance_id: toc91_growing
+
+  - type: visualization
+    title: "Comparing Memory Models"
+    component: memory_upgrade
+    require_completion: true
+    config:
+      mode: compare_memory_and_scope
+      instance_id: toc91_compare
+
+  - type: visualization
+    title: "Last In, First Out"
+    component: memory_upgrade
+    require_completion: true
+    config:
+      mode: stack_concept_intro
+      instance_id: toc91_stackintro
+
+  - type: visualization
+    title: "Push and Pop, For Real"
+    component: memory_upgrade
+    require_completion: true
+    config:
+      mode: push_pop_experiment
+      instance_id: toc91_pushpop
+
+  - type: visualization
+    title: "Finite-State Memory vs Stack Memory"
+    component: memory_upgrade
+    require_completion: true
+    config:
+      mode: compare_finite_vs_stack
+      instance_id: toc91_comparefinal
+
+  - type: visualization
+    title: "Your Proposal"
+    component: memory_upgrade
+    require_completion: true
+    config:
+      mode: propose_obligations
+      instance_id: toc91_propose
+
+  - type: visualization
+    title: "Finite Control + Stack = Pushdown Automaton"
+    component: memory_upgrade
+    require_completion: true
+    config:
+      mode: introduce_pda_name
+      instance_id: toc91_introduce
+
+  - type: completion
+    title: "The Memory Upgrade — Complete"
+    content: >
+      ✓ Identified the unbounded-count information a correct 0^n1^n checker must track
+
+
+      ✓ Confirmed that more DFA states can never fix an unbounded-count problem
+
+
+      ✓ Compared memory models and chose a stack over unrestricted memory
+
+
+      ✓ Performed real push/pop operations and understood finite control's role vs the stack's role
+
+      A machine with finite control PLUS a stack is called a Pushdown Automaton. Next, we meet the
+      stack's own operations in full detail.

@@ -1,0 +1,101 @@
+id: CC2-M5
+type: investigation
+arc: Arc 2 — Memory That Finds Its Way Back
+experience_number: '2.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: When Memory Misremembers
+short_description: 'Investigate a recovery that ends in the wrong place: store several patterns, map where cues end up, find a spurious attractor and an inverse memory,
+  break the energy argument with a synchronous update, and diagnose from the trace.'
+difficulty: advanced
+estimated_time: 22
+objectives:
+- Identify a spurious attractor and an inverse-pattern stable state.
+- Explain interference between stored patterns.
+- Show with a counter-example that synchronous updates need not lower the energy.
+- Diagnose a failure using evidence from the trace.
+stages:
+- type: visualization
+  design_id: CC2-M5-S1
+  title: The wrong recovery
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: failure_explorer
+    view: wrong
+    intro: A damaged cue settles, no unit wants to change - and the result is not the pattern it came from. Decide who or what is at fault.
+- type: visualization
+  design_id: CC2-M5-S2
+  title: Store more than one pattern
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: failure_explorer
+    view: store
+    intro: Add patterns to the same Hebbian matrix and compare the weights. Every pattern contributes to every weight.
+- type: visualization
+  design_id: CC2-M5-S3
+  title: Explore the basins
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: failure_explorer
+    view: basins
+    intro: Corrupt each stored pattern one unit at a time and map where each cue ends, for different memory sets and update orders.
+- type: visualization
+  design_id: CC2-M5-S4
+  title: Spurious attractors
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: failure_explorer
+    view: spurious
+    intro: Some stable states are not stored patterns. Find one before it is revealed, then check it by hand.
+- type: visualization
+  design_id: CC2-M5-S5
+  title: The inverse-memory surprise
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: failure_explorer
+    view: inverse
+    intro: With bipolar coding and no biases, the negative of a stored pattern is also stable. Is that an error?
+- type: visualization
+  design_id: CC2-M5-S6
+  title: Update all at once?
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: failure_explorer
+    view: sync
+    intro: 'A two-unit counter-example: update both units at the same moment, each from the old state.'
+- type: visualization
+  design_id: CC2-M5-S7
+  title: Capacity and interference
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: failure_explorer
+    view: capacity
+    intro: Compare one, two and three stored patterns in the same eight units - qualitatively.
+- type: visualization
+  design_id: CC2-M5-S8
+  title: Diagnose the failure
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: failure_explorer
+    view: diagnose
+    intro: Name the problem, point to the trace evidence, and propose a defensible change.
+- type: completion
+  title: Memory Can Misremember
+  content: '✓ A stable state can be a spurious attractor, or the inverse of a stored pattern
+
+
+    ✓ Several patterns share one matrix and can interfere; recovery depends on the stored set and the update order
+
+
+    ✓ Synchronous updates can cycle at constant energy - the descent argument needs one unit at a time
+
+
+    *Next: replace deterministic settling with probabilities.*'

@@ -1,0 +1,98 @@
+id: CC9-M1
+type: story
+arc: Arc 9 — Reasoning with Uncertain Evidence · Bayesian networks, conditional probability, independence, and posterior inference
+experience_number: '9.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The Alarm That Keeps Crying Wolf
+short_description: Pump Station 7's vibration alarm has fired. The shift lead says '95 % reliable, send a crew'. Find out how often an alarm like this is a real fault.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- A recorded posterior for BAYES-A, the four-role vocabulary, the natural-frequency counts, the prior/likelihood sensitivity comparisons and a base-rate triage note.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC9-M1-S1
+  title: Does an Alarm Mean a Fault?
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M1-S1
+    view: prior_guess
+    intro: Elicit the learner's intuition before any calculation, so the later number is a surprise worth explaining.
+- type: visualization
+  design_id: CC9-M1-S2
+  title: Four Roles, Four Numbers
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M1-S2
+    view: roles
+    intro: Name the four quantities a Bayesian update needs so later arithmetic has labelled slots.
+- type: visualization
+  design_id: CC9-M1-S3
+  title: Count Like a Station Manager
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M1-S3
+    view: counts
+    intro: Compute alarm counts in each population, the quantities that make the posterior a simple ratio.
+- type: visualization
+  design_id: CC9-M1-S4
+  title: From Counts to a Posterior
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M1-S4
+    view: posterior_from_counts
+    intro: Turn counts into P(F|A) and compare it with the guess made in S1.
+- type: visualization
+  design_id: CC9-M1-S5
+  title: Same Answer, Probability Language
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M1-S5
+    view: bayes_rule
+    intro: Derive the identical result by Bayes' rule using joint products and the law of total probability.
+- type: visualization
+  design_id: CC9-M1-S6
+  title: Move the Prior
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M1-S6
+    view: prior_sweep
+    intro: See how strongly the base rate controls the posterior.
+- type: visualization
+  design_id: CC9-M1-S7
+  title: Better Sensor or Rarer False Alarms?
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M1-S7
+    view: sensor_compare
+    intro: Compare two engineering fixes by computing their effect on the posterior.
+- type: visualization
+  design_id: CC9-M1-S8
+  title: File the Base-Rate Triage Note
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M1-S8
+    view: triage_note
+    intro: Construct a short evidence statement that another engineer can audit.
+- type: completion
+  title: Cry Wolf, Count Wolves
+  content: '✓ Calculated: with P(F)=0.02, P(A|F)=0.95 and P(A|¬F)=0.10 the posterior P(F|A) is 0.1624 (19/117).
+
+
+    ✓ Interpretation: a sensitive alarm is mostly false when faults are rare.
+
+
+    ✓ Limitation: the rates are teaching values for one station type.
+
+
+    *Next: draw the dependencies.*'

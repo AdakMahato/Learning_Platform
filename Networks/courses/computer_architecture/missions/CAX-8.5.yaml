@@ -1,0 +1,154 @@
+id: CAX-8.5
+type: investigation
+arc: Arc 8 — Make the Machine Multiply
+experience_number: '8.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Restore the Remainder
+short_description: Trace restoring division one iteration at a time - every trial subtraction genuinely performed, kept when valid, undone (restored) when not. Work a full numerical example end to end, then diagnose a real machine control decision about divide-by-zero.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-8.4
+objectives:
+  - Trace restoring division's shift/trial-subtract/test/keep-or-restore cycle one iteration at a time.
+  - Work one complete restoring-division problem through givens, algorithm, iteration-by-iteration state, and verification.
+  - Explain divide-by-zero as a real, checked control-level condition rather than an undefined silent behavior.
+  - Diagnose the first wrong state in a faulty restoring-division trace from evidence alone.
+concepts:
+  - Restoring Division
+  - Divide-by-Zero
+  - Control Unit
+stages:
+  - type: text
+    title: "Every Trial Subtraction Genuinely Happens"
+    content: >
+      Restoring division's rule: shift the next dividend bit in, ALWAYS attempt the subtraction (never skip it just
+      because it might go negative), check whether the result is valid, and only THEN decide whether to keep it or
+      undo it.
+
+  - type: visualization
+    title: "Step Through 13 ÷ 3, Restoring Division"
+    component: division_lab
+    require_completion: true
+    config:
+      instance_id: cax8_5_trace
+      mode: restoring
+      dividend: 13
+      divisor: 3
+      width: 8
+
+  - type: choice
+    question: "When a trial subtraction goes negative, what does 'restore' actually mean?"
+    options:
+      - Set the remainder to zero and move on
+      - "Undo the subtraction - the remainder reverts to exactly the value it had BEFORE the trial, as if the subtraction never happened, and the quotient bit for this position is 0"
+      - Subtract the divisor again to make it positive
+    correct: 1
+    explanation: >
+      "Restore" is literally that: revert to the pre-trial value. The trial subtraction genuinely tested whether the
+      divisor fit at this scale (it's real evidence, not skipped) - it didn't fit, so there's nothing to record here,
+      and undoing it keeps the running remainder meaningful for the next iteration's test.
+
+  - type: choice
+    question: "New case, not the one you just traced: partial remainder = 2, divisor = 5. The trial subtraction is 2 - 5 = -3. Why will the quotient bit be 0?"
+    options:
+      - Because subtracting two positive numbers and getting a negative result always produces a quotient bit of 0, as a rule
+      - "Because 5 does not fit into 2 at this scale - the divisor is bigger than what's actually available here, so this position genuinely contributes nothing to the quotient, and the trial must be undone to keep the running remainder meaningful"
+      - Because the quotient bit is assigned randomly whenever the trial happens to go negative
+      - Because the remainder is now negative, and negative values are always sign-extended to 0
+    correct: 1
+    explanation: >
+      The quotient bit isn't a rule being applied to a negative number - it's the answer to a real question: did the
+      divisor fit? Here it plainly doesn't (5 > 2), so the honest answer is 0, and undoing the trial is what keeps
+      the partial remainder correct for the next bit position - not an arbitrary bookkeeping step.
+
+  - type: text
+    title: "A Full Worked Problem: 41 ÷ 5"
+    content: >
+      **Givens:** dividend = 41, divisor = 5, width = 8 bits.
+
+
+      **What is asked:** quotient and remainder.
+
+
+      **Algorithm:** restoring division - shift, trial-subtract, test, keep-or-restore, record the quotient bit,
+      repeat once per bit.
+
+
+      **Symbols:** R = running (partial) remainder, D = divisor, q = the quotient bit produced this iteration.
+
+  - type: visualization
+    title: "Trace 41 ÷ 5, Every Iteration"
+    component: division_lab
+    require_completion: true
+    config:
+      instance_id: cax8_5_worked
+      mode: restoring
+      dividend: 41
+      divisor: 5
+      width: 8
+
+  - type: choice
+    question: "41 ÷ 5 = 8 remainder 1. Verify: does 5 × 8 + 1 = 41, and does the remainder condition 0 <= 1 < 5 hold?"
+    options:
+      - "Yes to both - 40+1=41, and 0<=1<5 is true"
+      - "Only the first check passes"
+      - Neither check passes
+    correct: 0
+    explanation: >
+      Both conditions hold, which is exactly what makes 8 remainder 1 the genuinely correct, complete answer - not
+      merely "a" pair of numbers that happens to multiply out close to 41.
+
+  - type: visualization
+    title: "What Happens When the Divisor Is Zero?"
+    component: division_lab
+    require_completion: true
+    config:
+      instance_id: cax8_5_divzero
+      mode: divide_by_zero
+      dividend: 41
+      width: 8
+
+  - type: choice
+    question: "Why must control check for a zero divisor BEFORE starting the restoring-division loop, rather than just letting the loop run?"
+    options:
+      - "Because dividing by zero is against the rules"
+      - "Because the algorithm's own correctness relies on eventually finding 0 <= remainder < divisor - if divisor is 0, no remainder can ever satisfy remainder < 0, so the loop would run to completion having produced a genuinely meaningless, unverifiable result rather than an error"
+      - Because it would take too many cycles
+    correct: 1
+    explanation: >
+      This mirrors Arc 5's stack pointer underflow/exhaustion guard: a real control unit must check for a condition
+      that would make its own core invariant impossible to satisfy, and handle it explicitly, rather than let the
+      normal algorithm run and silently produce nonsense.
+
+  - type: visualization
+    title: "Diagnose a Broken Restoring Divider"
+    component: division_lab
+    require_completion: true
+    config:
+      instance_id: cax8_5_debug
+      mode: restoring_debug
+      dividend: 41
+      divisor: 5
+      width: 8
+      fault: missing_restore
+
+  - type: completion
+    title: "Restoring Division, Fully Traced"
+    content: >
+      ✓ Traced the shift/trial-subtract/test/keep-or-restore cycle across two complete problems, iteration by
+      iteration
+
+
+      ✓ Worked 41 ÷ 5 through givens, algorithm, symbol definitions, iteration states, final result, and
+      verification
+
+
+      ✓ Established divide-by-zero as a real, explicitly-checked control condition, not undefined silent behavior
+
+
+      ✓ Diagnosed a genuinely broken restoring divider from evidence
+
+
+      Continuing this investigation: **Can We Stop Restoring?**.

@@ -1,0 +1,109 @@
+id: TOC-4.2
+type: lab
+arc: Arc 4 — What If There Are Multiple Possibilities?
+experience_number: '4.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 6
+title: Keep All the Possibilities
+short_description: Move from "one possible path" to "a set of possible states" - the active state set as the operational way to think about NFA execution, including merging, disappearing branches, and the empty set.
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - TOC-4.1
+objectives:
+  - Compare a DFA's single current state to an NFA's set of possible current states.
+  - Name the active state set precisely.
+  - Update the active state set for one input symbol.
+  - Explain why duplicate destinations merge into one set entry.
+  - Explain why one branch's missing transition only removes that branch, not the whole machine.
+  - Interpret an empty active state set as a normal, well-defined reject.
+  - Execute a real NFA by tracking its active state set across a full input.
+concepts:
+  - Active State Set
+  - NFA Acceptance
+stages:
+  - type: text
+    title: "Keep All the Possibilities"
+    content: >
+      A computation tree shows every branch individually. But there is a more compact, operational
+      way to think about the same thing: track the SET of states that are still possible right now,
+      after however much input has been read so far.
+
+  - type: visualization
+    title: "One State, or a Set of States"
+    component: toc_nfa_active_sets
+    require_completion: true
+    config:
+      mode: one_vs_many
+
+  - type: visualization
+    title: "Active State Set"
+    component: toc_nfa_active_sets
+    require_completion: true
+    config:
+      mode: name_active_set
+
+  - type: visualization
+    title: "Frontier Update"
+    component: toc_nfa_active_sets
+    require_completion: true
+    config:
+      mode: frontier_update
+
+  - type: visualization
+    title: "Duplicate Destinations Merge"
+    component: toc_nfa_active_sets
+    require_completion: true
+    config:
+      mode: duplicate_merge
+
+  - type: visualization
+    title: "One Branch, No Transition"
+    component: toc_nfa_active_sets
+    require_completion: true
+    config:
+      mode: branch_no_transition
+
+  - type: visualization
+    title: "The Empty Active Set"
+    component: toc_nfa_active_sets
+    require_completion: true
+    config:
+      mode: empty_active_set
+
+  - type: visualization
+    title: "Complete Execution: Contains 101"
+    component: toc_nfa_synchronized_view
+    require_completion: true
+    config:
+      mode: execute
+      nfa_ref: contains_101
+      allow_custom_input: true
+      input_options: ["", "101", "010", "1101", "0011"]
+
+  - type: visualization
+    title: "Thinking in Active Sets"
+    component: toc_nfa_active_sets
+    require_completion: true
+    config:
+      mode: consolidate
+
+  - type: completion
+    title: "The Active Set Model"
+    content: >
+      ✓ Compared a DFA's single state to an NFA's set of states
+
+
+      ✓ Named and updated the active state set for a real input symbol
+
+
+      ✓ Confirmed duplicate destinations merge, and a missing transition only removes one branch
+
+
+      ✓ Interpreted an empty active set as a normal reject
+
+
+      ✓ Executed a real NFA by tracking its active state set start to finish
+
+
+      Continuing this investigation: **When a Path Is Enough**.

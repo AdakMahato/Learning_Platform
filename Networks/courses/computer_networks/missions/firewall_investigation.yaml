@@ -1,0 +1,680 @@
+# Milestone list for this investigation's persistent journey tracker.
+_milestones: &milestones
+  - Mystery
+  - Rule Basics
+  - Rule Builder
+  - State
+  - Integration
+  - Diagnosis
+  - Complete
+
+id: firewall_investigation
+
+type: investigation
+
+section: "Security"
+
+title: "🛡️ Why Is My Connection Being Blocked?"
+
+short_description: "HTTPS works, DNS works, ping works - but SSH is blocked. Investigate how firewalls and ACLs decide what traffic is actually allowed."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 75
+
+objectives:
+  - "Explain what a firewall evaluates and decides, and how that differs from routing and NAT."
+  - "Build and evaluate firewall rules by hand, including source/destination and protocol/port filtering."
+  - "Explain rule ordering, first-match behavior, and implicit/default deny."
+  - "Distinguish stateless from stateful filtering."
+  - "Explain how NAT, routing, and firewall policy interact at the same network boundary."
+  - "Independently diagnose a realistic blocked-connection incident using evidence."
+
+concepts:
+  - "What a firewall does"
+  - "Firewall rule matching criteria"
+  - "Rule order and first-match evaluation"
+  - "Source and destination filtering"
+  - "Host vs. network-level filtering"
+  - "Allow vs. deny actions"
+
+modern_connections:
+  - "Next-generation firewalls and application-aware filtering"
+  - "Cloud security groups"
+  - "Zero trust and microsegmentation"
+
+stages:
+  # ===========================================================================
+  # OPENING + RULE BASICS
+  # ===========================================================================
+  - type: visualization
+    title: "The Internet works, but this connection doesn't"
+    component: firewall_basics
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: fw_mystery
+      section: opening_mystery
+
+  - type: text
+    title: "One More Question About Traffic That Reaches the Network"
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      You've now learned how traffic gets **routed** to its destination, and how **NAT** lets
+      private devices communicate through a public connection. Both answer "how does traffic get
+      there?"
+
+
+      Neither answers a different, equally important question:
+
+
+      > **"NAT tells us how traffic is translated. But who decides whether that traffic should be
+      > allowed at all?"**
+
+
+      - **NAT** → translates address/port information
+
+      - **Firewall** → evaluates policy and decides whether traffic is allowed
+
+      - **ACL** → a list of rules used to permit or deny traffic
+
+
+      NAT working correctly does not mean traffic is permitted. This investigation is about that
+      second, separate decision.
+
+  - type: visualization
+    title: "What is a firewall?"
+    component: firewall_basics
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: fw_what_is
+      section: what_is_firewall
+
+  - type: visualization
+    title: "What information can a firewall use?"
+    component: firewall_basics
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: fw_fields
+      section: packet_fields
+
+  - type: visualization
+    title: "Build the first simple rule"
+    component: firewall_basics
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: fw_first_rule
+      section: first_rule
+
+  - type: visualization
+    title: "Rule matching, step by step"
+    component: firewall_basics
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: fw_matching
+      section: rule_matching
+
+  - type: choice
+    question: "A rule reads 'ALLOW · TCP · destination port 443'. A packet arrives: UDP, destination port 443. Does it match?"
+    options:
+      - "Yes, because the port matches"
+      - "No, because the protocol doesn't match, even though the port does"
+      - "Yes, because port 443 is always HTTPS"
+      - "It depends on the source address"
+    correct: 1
+    explanation: "Every condition on a rule has to hold for it to match - the port matching alone isn't enough if the protocol condition fails. This packet would fall through to whatever rule (or implicit deny) comes next."
+
+  # ===========================================================================
+  # RULE BUILDER
+  # ===========================================================================
+  - type: visualization
+    title: "Build a rule: allow HTTPS to the web server"
+    component: firewall_rule_builder
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: fw_builder_intro
+      section: builder_intro
+
+  - type: visualization
+    title: "Source and destination filtering"
+    component: firewall_rule_builder
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: fw_source_dest
+      section: source_dest_filtering
+
+  - type: visualization
+    title: "One host vs. an entire network"
+    component: firewall_rule_builder
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: fw_host_subnet
+      section: host_vs_subnet
+
+  - type: visualization
+    title: "Rule order"
+    component: firewall_rule_builder
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: fw_rule_order
+      section: rule_order
+
+  - type: concept
+    title: "Standard vs. Extended-Style Filtering"
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      You've now built rules using source, destination, protocol, and port together - it's worth
+      naming that distinction explicitly.
+    sections:
+      - title: "Two common styles"
+        content: >
+          **Standard-style filtering** is primarily source-address based - simple, but limited.
+          **Extended-style filtering** can consider source, destination, protocol, *and* ports
+          together - exactly what every rule you've built in this investigation has used. Real ACL
+          platforms differ in exactly how they name and implement this distinction - the underlying
+          idea (a rule can be narrow or can consider many fields at once) is what matters here, not
+          matching any one vendor's exact terminology.
+
+  - type: visualization
+    title: "Implicit / default deny"
+    component: firewall_rule_builder
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: fw_implicit_deny
+      section: implicit_deny
+
+  - type: visualization
+    title: "Allow-list vs. block-list"
+    component: firewall_rule_builder
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: fw_allow_block
+      section: allow_vs_block_list
+
+  - type: concept
+    title: "🔵 Optional Deep Dive: Wildcard Masks"
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      Some ACL platforms (notably Cisco-style ACLs) express address ranges using a **wildcard
+      mask** instead of a subnet mask directly - the inverse of what you're used to. This is
+      platform-specific syntax, not a universal firewall concept, and isn't required for the rest
+      of this investigation.
+    sections:
+      - title: "How a wildcard mask is derived"
+        content: >
+          A subnet mask of `255.255.255.0` inverts to a wildcard mask of `0.0.0.255`:
+          ```
+          255 - 255 = 0
+          255 - 255 = 0
+          255 - 255 = 0
+          255 -   0 = 255
+          ```
+          So `192.168.10.0` with wildcard `0.0.0.255` matches every address from `192.168.10.0`
+          through `192.168.10.255` - the exact same range `192.168.10.0/24` describes, just
+          expressed as "which bits are allowed to vary" instead of "how many bits must match
+          exactly."
+
+  # ===========================================================================
+  # STATE
+  # ===========================================================================
+  - type: visualization
+    title: "Stateless filtering"
+    component: firewall_state
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: fw_stateless
+      section: stateless
+
+  - type: visualization
+    title: "Stateful firewalling"
+    component: firewall_state
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: fw_stateful
+      section: stateful
+
+  - type: visualization
+    title: "Stateless vs. stateful"
+    component: firewall_state
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: fw_state_comparison
+      section: comparison
+
+  - type: visualization
+    title: "Inbound vs. outbound"
+    component: firewall_state
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: fw_inbound_outbound
+      section: inbound_outbound
+
+  # ===========================================================================
+  # INTEGRATION WITH NAT, ROUTING, AND POLICY DESIGN
+  # ===========================================================================
+  - type: visualization
+    title: "NAT and firewall, working together"
+    component: firewall_integration
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: fw_nat_firewall
+      section: nat_firewall
+
+  - type: visualization
+    title: "Port forwarding + firewall"
+    component: firewall_integration
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: fw_pf_firewall
+      section: port_forward_firewall
+
+  - type: visualization
+    title: "Routing + firewall"
+    component: firewall_integration
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: fw_routing_firewall
+      section: routing_firewall
+
+  - type: visualization
+    title: "Router vs. NAT vs. firewall"
+    component: firewall_integration
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: fw_function_comparison
+      section: function_comparison
+
+  - type: concept
+    title: "Network Segmentation"
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      Everything you've learned about rules, source/destination filtering, and policy comes
+      together in how real campus networks are actually organized.
+    sections:
+      - title: "The university network, segmented"
+        content: >
+          A campus network commonly separates **Student**, **Faculty**, **Administration**, and
+          **Server** subnets - then uses exactly the rule-matching mechanism from this
+          investigation to enforce which can reach which. For example: Students → Internet ✅,
+          Students → Faculty systems ❌, Students → the public web server ✅, Administration →
+          Faculty systems ✅. The VLAN/subnet structure and the firewall policy are separate
+          concepts that work together - the subnet defines the *group*, the firewall rules define
+          what that group is actually allowed to do.
+
+  - type: visualization
+    title: "Least privilege"
+    component: firewall_integration
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: fw_least_privilege
+      section: least_privilege
+
+  - type: visualization
+    title: "Rule shadowing"
+    component: firewall_integration
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: fw_shadowing
+      section: rule_shadowing
+
+  - type: visualization
+    title: "Firewall logging"
+    component: firewall_integration
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: fw_logging
+      section: logging
+
+  - type: concept
+    title: "🔵 Deep Dive: Beyond Basic Packet Filtering"
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      This investigation's core simulator intentionally models packet filtering - the foundation
+      everything else builds on. Real modern firewalls commonly do considerably more.
+    sections:
+      - title: "What modern firewalls may also inspect"
+        content: >
+          Beyond IP, port, and protocol, modern firewalls may examine **connection state** in much
+          more depth, **application identity** (recognizing specific applications regardless of
+          port), **TLS metadata**, **user identity**, and **content** or **threat indicators** -
+          collectively sometimes called deep packet inspection or next-generation firewall
+          capabilities. This investigation doesn't attempt to implement any of this - the core
+          rule-matching lesson underlies all of it regardless.
+      - title: "Firewall vs. IDS vs. IPS"
+        content: >
+          A **firewall** controls/filters traffic according to policy. An **IDS (Intrusion
+          Detection System)** detects suspicious activity without necessarily blocking it. An
+          **IPS (Intrusion Prevention System)** can actively block traffic it identifies as a
+          threat. These are related but distinct functions - detecting and blocking are genuinely
+          different capabilities, even though modern devices often combine several of them.
+      - title: "Cloud security groups"
+        content: >
+          Cloud providers commonly use their own terminology (like "security groups" or "network
+          ACLs") with their own specific semantics - but the core lesson remains identical: traffic
+          is matched against policy, and the decision is allow or deny.
+
+  # ===========================================================================
+  # KNOWLEDGE CHECK
+  # ===========================================================================
+  - type: text
+    title: "Knowledge Check"
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      Before the guided incidents and final independent investigation, a quick checkpoint -
+      explanations follow every answer either way.
+
+  - type: choice
+    question: "A port-forwarding rule correctly maps public port 8080 to an internal server. The connection still fails. What's a plausible explanation this investigation covered?"
+    options:
+      - "This can never happen if NAT is configured correctly"
+      - "A firewall rule may still deny the traffic - NAT and firewall are independent decisions, and both have to permit it"
+      - "Port forwarding always overrides firewall rules"
+      - "The internal server must be misconfigured"
+    correct: 1
+    explanation: "You saw this directly in the port-forwarding + firewall section - a completely correct NAT mapping says nothing about whether the firewall actually permits the resulting traffic."
+
+  - type: choice
+    question: "Rule 1 is 'DENY 192.168.10.0/24'. Rule 2 is 'ALLOW 192.168.10.50'. In a first-match system, what happens to traffic from 192.168.10.50?"
+    options:
+      - "It's allowed, because Rule 2 specifically mentions it"
+      - "It's denied - Rule 1 matches first and Rule 2 is never reached (rule shadowing)"
+      - "Both rules apply and the results are combined"
+      - "The more specific rule always wins regardless of order"
+    correct: 1
+    explanation: "This is exactly rule shadowing - Rule 2 is not wrong on its own, but it's unreachable because the broader Rule 1 already matches the same traffic first."
+
+  # ===========================================================================
+  # GUIDED INCIDENTS + FINAL CHALLENGE
+  # ===========================================================================
+  - type: visualization
+    title: "Guided incident 1: HTTPS works, SSH doesn't"
+    component: firewall_troubleshooting
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: fw_incident_1
+      section: guided_incident_1
+
+  - type: visualization
+    title: "Guided incident 2: external users can't reach a server"
+    component: firewall_troubleshooting
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: fw_incident_2
+      section: guided_incident_2
+
+  - type: visualization
+    title: "Guided incident 3: don't assume it's the firewall"
+    component: firewall_troubleshooting
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: fw_incident_3
+      section: guided_incident_3
+
+  - type: challenge
+    title: "Diagnose the Blocked Connection"
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      A realistic connectivity incident, with no guidance this time. Investigate the routing
+      status, NAT/port-forwarding configuration, firewall rules, and a live packet test - in
+      whatever order you choose - before diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-highlighted - and it might not even be a firewall problem at all."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: firewall_troubleshooting
+    require_completion: true
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: fw_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Firewall Fundamentals"
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A consolidated reference for this investigation's core concepts.
+    sections:
+      - title: "Firewall and ACL"
+        content: >
+          A **firewall** applies traffic-control policy to decide whether traffic is permitted,
+          blocked, or otherwise handled. An **ACL (Access Control List)** is a list of rules/entries
+          used to classify and permit/deny traffic - behavior differs by platform. A rule matches
+          when every one of its conditions (protocol, source, destination, port) holds; unspecified
+          conditions default to matching anything.
+      - title: "Rule order and default behavior"
+        content: >
+          Many ACL/packet-filter systems evaluate rules in order and stop at the **first match** -
+          not necessarily the most specific one (this is platform-dependent, not universal).
+          **Implicit/default deny** means traffic matching no explicit rule is denied by default in
+          many systems. **Rule shadowing** occurs when an earlier rule matches the same traffic as
+          a later rule, making the later rule unreachable.
+      - title: "Stateless vs. stateful"
+        content: >
+          **Stateless filtering** evaluates every packet independently. **Stateful filtering**
+          tracks connection state, so return traffic on an already-permitted connection can be
+          recognized automatically. Neither is universally better - stateful is more convenient and
+          aware but more resource-intensive to maintain.
+
+  - type: concept
+    title: "📚 Reference: Firewall's Relationship to NAT and Routing"
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Reference material for how firewall policy fits alongside what you already know.
+    sections:
+      - title: "Three distinct functions"
+        content: >
+          **Routing** answers "where should this packet go?" **NAT** answers "what address/port
+          should this traffic use?" **Firewall** answers "should this traffic be allowed at all?"
+          These can all exist in one physical device, but remain conceptually distinct - a
+          successful route or a correct NAT mapping says nothing about whether a firewall will
+          permit the traffic.
+      - title: "Least privilege"
+        content: >
+          Allow only the minimum traffic necessary for the required function, rather than broad
+          rules that happen to also accomplish the goal. A rule scoped to exactly what's needed
+          limits exposure even when nothing ever actually misuses the extra access a broader rule
+          would have granted.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🛡️ Why Is My Connection Being Blocked?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A dedicated correction for beliefs this investigation directly contradicts.
+    sections:
+      - title: "\"Firewall = router\""
+        content: "**False.** A router determines forwarding/path; a firewall applies traffic policy - genuinely different questions, as the function-comparison section showed directly."
+      - title: "\"Firewall = NAT\""
+        content: "**False.** NAT translates addressing information; a firewall decides whether traffic is allowed - independent functions that commonly operate together."
+      - title: "\"If NAT works, traffic is allowed\""
+        content: "**False.** You saw this directly - a correct port-forward mapping with a DENY firewall rule still fails."
+      - title: "\"If the server is online, clients should be able to reach it\""
+        content: "**Not necessarily.** Routing, NAT, and firewall policy all have to independently permit the connection."
+      - title: "\"Firewall rules only look at IP addresses\""
+        content: "**Not necessarily.** Rules in this investigation matched on protocol and port too, and real firewalls can consider much more."
+      - title: "\"Port 443 is automatically safe\""
+        content: "**False.** A port number alone says nothing about whether the traffic using it is legitimate or safe."
+      - title: "\"Allowing HTTPS means allowing all traffic\""
+        content: "**False.** A rule matching TCP/443 specifically permits only that - nothing else automatically follows."
+      - title: "\"The first rule doesn't matter because every rule gets checked\""
+        content: "**Not in first-match systems.** You saw this directly in the rule-order section - evaluation stops at the first match."
+      - title: "\"Adding more rules always improves security\""
+        content: "**False.** More rules can introduce shadowing, conflicts, and unintended broad access just as easily as they can tighten a policy."
+      - title: "\"Default deny means nothing works\""
+        content: "**False.** It means only explicitly permitted traffic is allowed - a deliberate, common security posture, not a broken one."
+      - title: "\"Stateful firewalls automatically allow everything related to a connection\""
+        content: "**Not guaranteed.** Their exact behavior depends on policy and implementation, not a universal automatic rule."
+      - title: "\"More restrictive rules are always better\""
+        content: "**Not necessarily.** Overly restrictive policies can break required legitimate services - least privilege means matching scope to actual need, not maximizing restriction."
+
+  - type: completion
+    title: "Firewall Investigation Complete"
+    content: >
+      ✓ Firewall purpose and packet filtering
+
+      ✓ Rules and ACLs
+
+      ✓ Source/destination and protocol/port filtering
+
+      ✓ Rule ordering and first-match behavior
+
+      ✓ Default/implicit deny
+
+      ✓ Stateful and stateless filtering
+
+      ✓ Inbound/outbound policy
+
+      ✓ NAT, routing, and firewall interaction
+
+      ✓ Rule logging and rule shadowing
+
+      ✓ Least privilege
+
+      ✓ Independently diagnosing a blocked connection
+
+
+      You now know how a network can decide not only where traffic goes, but whether that traffic
+      should be allowed at all.
+
+
+      But a network can still be attacked even when its firewall rules look correct. The next step
+      is understanding how real attacks exploit networks, protocols, and endpoints.
+    next_action: "Continue to the next learning experience when you're ready."

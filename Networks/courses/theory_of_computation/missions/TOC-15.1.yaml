@@ -1,0 +1,105 @@
+id: TOC-15.1
+type: lab
+arc: Arc 15 — Can Any Program Answer This?
+experience_number: '15.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: When Does a Machine Decide?
+short_description: Run real machines, separate a verdict from a bounded observation, test the 'just wait longer' strategy,
+  and build a machine that decides a language.
+difficulty: intermediate
+estimated_time: 60
+prerequisites:
+- TOC-14.8
+objectives:
+- Separate a verdict, a bounded observation and an argument about every input.
+- 'State what it takes to decide a language: halt on every input and answer correctly.'
+- Show that a fixed step budget cannot turn a recognizer into a decider.
+- Build and verify a decider from a rule table.
+concepts:
+- Decidability
+- Decision Problem
+- Nonhalting Behavior
+stages:
+- type: visualization
+  title: You Can Run It. Can You Trust It to Finish?
+  component: tm_decision_lab
+  require_completion: true
+  config:
+    mode: trust_to_finish
+    instance_id: toc151_trust_to_finish
+- type: visualization
+  title: A Yes/No Question Is a Language
+  component: tm_decision_lab
+  require_completion: true
+  config:
+    mode: question_is_language
+    instance_id: toc151_question_is_language
+- type: visualization
+  title: The Three Possible Endings
+  component: tm_decision_lab
+  require_completion: true
+  config:
+    mode: three_endings
+    instance_id: toc151_three_endings
+- type: visualization
+  title: What Makes a Decider?
+  component: tm_decision_lab
+  require_completion: true
+  config:
+    mode: what_makes_decider
+    instance_id: toc151_what_makes_decider
+- type: visualization
+  title: '"Just Wait Longer"'
+  component: tm_decision_lab
+  require_completion: true
+  config:
+    mode: wait_longer
+    instance_id: toc151_wait_longer
+- type: visualization
+  title: Build the Decision Machine
+  component: tm_decision_lab
+  require_completion: true
+  config:
+    mode: build_decider
+    instance_id: toc151_build_decider
+- type: visualization
+  title: Decision Evidence Board
+  component: tm_decision_lab
+  require_completion: true
+  config:
+    mode: evidence_board
+    instance_id: toc151_evidence_board
+- type: visualization
+  title: Total Means Every Input
+  component: tm_decision_lab
+  require_completion: true
+  config:
+    mode: total_every_input
+    instance_id: toc151_total_every_input
+- type: visualization
+  title: Decision Procedure or Simulation?
+  component: tm_decision_lab
+  require_completion: true
+  config:
+    mode: procedure_or_simulation
+    instance_id: toc151_procedure_or_simulation
+- type: visualization
+  title: Forge Your Own Decider
+  component: tm_decision_lab
+  require_completion: true
+  config:
+    mode: forge_decider
+    instance_id: toc151_forge_decider
+- type: completion
+  title: Decision Procedure Filed
+  content: '✓ Ran real machines and separated verdicts, bounded observations and arguments
+
+
+    ✓ Showed that no fixed step budget decides a language
+
+
+    ✓ Built and verified a decider that halts on every input
+
+
+    A decider answers every question put to it. Next: machines that only ever say yes.'

@@ -1,0 +1,76 @@
+id: ML-073
+
+type: story
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Why Doesn't the Line Just Hit Every Point?"
+
+short_description: "Could one perfect line pass through every single delivery in this dataset?"
+
+difficulty: intermediate
+
+estimated_time: 14
+
+prerequisites: []
+
+objectives:
+  - "Understand that real-world data contains noise and variation no single line can perfectly capture."
+  - "Connect residual error to Arc 1's ideas about unseen data and generalization."
+
+concepts:
+  - "Model approximation"
+
+stages:
+  - type: text
+    title: "A Reasonable-Sounding Question"
+    content: >
+      Look again at distance vs. delivery_time: `(1, 13), (2, 16), (3, 21), (4, 24), (5, 27), (6,
+      32), (7, 34), (8, 40), (9, 42), (10, 47)`.
+
+
+      Could a single straight line pass through every one of these ten points exactly?
+
+  - type: choice
+    question: "Could one perfectly straight line hit all ten of these points exactly?"
+    options:
+      - "Yes, if we just find the right slope and intercept"
+      - "No - the points don't form a perfectly straight pattern, no matter what line we choose"
+    correct: 1
+    feedback_correct: "Right - look at the jumps between consecutive points: they're not perfectly consistent (13→16 is +3, 16→21 is +5, 21→24 is +3...). No single straight line can hit every one of these exactly."
+    feedback_incorrect: "Check the gaps between consecutive y-values - they're not perfectly consistent. That inconsistency is exactly why no straight line can pass through all ten points."
+
+  - type: concept
+    title: "Real Data Has Noise"
+    content: >
+      Real-world measurements vary for reasons a simple model can't capture: traffic on a
+      particular day, a driver taking a slightly different route, a slow customer at the door.
+      This variation is often called **noise** - and it means a regression line is always an
+      **approximation**, not a perfect fit.
+    sections:
+      - title: "This isn't a failure"
+        content: >
+          A useful model doesn't need to be perfect - it needs to capture the real underlying
+          trend well enough to make good predictions on new data. The gap between the
+          approximation and each real point is exactly the residual error from the last activity.
+
+  - type: text
+    title: "Connecting to Arc 1"
+    content: >
+      This is the same idea Arc 1 introduced with generalization: a model that memorizes every
+      training point exactly (zero residuals everywhere) is often WORSE at predicting new,
+      unseen data than a model that captures the general trend with some residual error. Chasing
+      a perfect fit on the data you have is not the goal.
+
+  - type: completion
+    title: "YOU UNDERSTAND WHY MODELS APPROXIMATE, NOT MEMORIZE"
+    content: >
+      ✓ Confirmed that this real dataset has no perfectly-fitting line
+
+      ✓ Connected residual error to noise, approximation, and Arc 1's generalization lesson
+
+
+      Given that no line is perfect, how do we pick the BEST imperfect one?
+
+
+      Next: **The Least-Squares Idea**

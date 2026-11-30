@@ -1,0 +1,116 @@
+id: CC-11.7
+type: lab
+arc: Arc 11 — Teaching the Machine to Execute
+experience_number: '11.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "Run the Whole Machine"
+short_description: "The entire pipeline: source, IR, storage map, machine, trace and output, reconciled with the source's meaning."
+difficulty: advanced
+estimated_time: 80
+objectives:
+  - "Follow a program from source text to machine output."
+  - "Run to a breakpoint and inspect a live state snapshot."
+  - "Reconcile the machine's output with the source-level behavior."
+concepts:
+  - Source, IR and Execution
+  - Execution Provenance
+  - Breakpoint
+  - Deterministic Replay
+  - Behavioral Equivalence
+  - Execution Dossier
+stages:
+  - type: visualization
+    title: "From Source to Machine"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: source_to_machine
+
+  - type: visualization
+    title: "Inspect the Generated IR"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: inspect_ir
+
+  - type: visualization
+    title: "Inspect the Storage Map"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: inspect_storage
+
+  - type: visualization
+    title: "Initialize the Machine"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: initialize_machine
+
+  - type: visualization
+    title: "Step Through the First Half"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: step_first_half
+
+  - type: visualization
+    title: "Run to a Breakpoint"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: run_to_breakpoint
+
+  - type: visualization
+    title: "Inspect a Live State Snapshot"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: live_snapshot
+
+  - type: visualization
+    title: "Follow the Actual Path"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: actual_path
+
+  - type: visualization
+    title: "Compare Output With Source Meaning"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: compare_output
+
+  - type: visualization
+    title: "Reset and Replay"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: reset_replay
+
+  - type: visualization
+    title: "Switch to a Second Program"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: second_program
+
+  - type: visualization
+    title: "Integrated Execution Evidence Report"
+    component: cc_arc11_m7_whole_machine
+    require_completion: true
+    config:
+      mode: execution_report
+
+  - type: completion
+    title: "Run the Whole Machine: Complete"
+    content: >
+      ✓ You reconciled source behavior with machine execution.
+
+      ✓ You controlled a live run with steps, breakpoints, reset and replay.
+
+      ✓ You filled an integrated execution evidence report.
+
+      Next: the capstone asks you to investigate an execution that has gone wrong.

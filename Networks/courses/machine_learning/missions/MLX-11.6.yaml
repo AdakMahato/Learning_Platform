@@ -1,0 +1,343 @@
+id: MLX-11.6
+
+type: investigation
+
+arc: "Arc 11 — Find the Hidden Directions"
+
+experience_number: "11.6"
+
+experience_index_in_arc: 6
+
+experience_count_in_arc: 7
+
+title: "Compress, Reconstruct, and Question"
+
+short_description: "What happens to the data when we keep fewer components?"
+
+difficulty: advanced
+
+estimated_time: 50
+
+prerequisites: []
+
+objectives:
+  - "Compute reconstruction x_hat = W_k z + μ and reconstruction error E = ||x - x_hat||², and distinguish reconstruction error from a model's prediction error."
+  - "Verify that full-component PCA reconstructs data losslessly (up to numerical precision) and that error is non-increasing as more components are retained."
+  - "Explain why PCA is not feature selection, using component loadings and the sign-ambiguity rule together."
+  - "Demonstrate, with a real supervised example, that PCA's variance criterion can discard a low-variance feature that is actually predictive."
+
+concepts:
+  - "Reconstruction"
+  - "Reconstruction error"
+  - "Compression tradeoff"
+  - "Component loadings"
+  - "PCA vs feature selection"
+  - "Variance ≠ predictive usefulness"
+
+stages:
+  - type: text
+    title: "Compression Is Not Free"
+    content: >
+      Every prior investigation in this arc has been about keeping variance. This one asks what gets LOST -
+      preventing the misconception that PCA compression comes with no cost.
+
+  - type: concept
+    title: "Full Components: (Nearly) Lossless"
+    content: >
+      With every component retained, PCA is just a rotation of the data - no information should be discarded.
+  - type: visualization
+    title: "Verify Full Reconstruction"
+    component: ml_pca_reconstruction_lab
+    require_completion: true
+    config:
+      instance_id: ml116_full
+      mode: full_reconstruct
+      feature_names: ["f1", "f2", "f3", "f4", "f5"]
+      X:
+        - [5.248, 4.272, 1.2, 1.736, 0.874]
+        - [-0.858, 0.046, 1.391, 1.43, 0.072]
+        - [-1.454, -1.806, 2.175, 0.622, -1.639]
+        - [-7.96, -6.546, 1.068, -0.073, -0.647]
+        - [-0.025, -0.594, 0.79, -1.434, 0.818]
+        - [-0.959, -0.971, 0.246, 0.835, 0.037]
+        - [-1.61, -1.774, 2.418, -0.372, -0.049]
+        - [0.946, 0.571, -1.686, -0.133, 1.792]
+        - [1.263, 0.63, -0.284, 1.676, 2.202]
+        - [-3.197, -2.468, 0.771, -0.599, -0.037]
+        - [-2.659, -2.063, -3.155, -2.577, 1.933]
+        - [-1.427, -0.845, 2.622, 1.097, -1.994]
+        - [2.069, 3.058, -1.586, -0.121, -2.049]
+        - [1.684, -0.2, -0.143, -0.949, 0.867]
+        - [-3.917, -1.838, 4.313, 2.457, -0.262]
+        - [-3.358, -2.924, -1.659, -1.518, 0.579]
+        - [2.211, 0.536, -1.059, -0.887, 0.517]
+        - [4.724, 3.607, 3.123, 3.165, -0.089]
+        - [-0.093, 0.017, -2.16, -2.26, 0.682]
+        - [-2.05, -0.573, -0.864, -0.447, 0.151]
+        - [3.287, 1.568, 1.032, 0.891, -1.532]
+        - [-0.929, -0.526, 0.911, 1.405, 0.219]
+        - [2.177, 1.86, 1.187, -0.552, 0.186]
+        - [4.647, 2.034, 0.741, 1.559, 1.833]
+        - [1.89, 0.326, 2.691, 2.049, -1.129]
+
+  - type: concept
+    title: "One Component: What's Actually Lost"
+    content: >
+      Now drop to a single component on a 2D cloud, so the reconstruction gap is visible as an actual line segment
+      on the plot.
+  - type: visualization
+    title: "2D -> 1D Reconstruction"
+    component: ml_pca_reconstruction_lab
+    require_completion: true
+    config:
+      instance_id: ml116_one
+      mode: one_component
+      points:
+        - [-3.0, -2.179]
+        - [-2.647, -2.508]
+        - [-2.294, -2.041]
+        - [-1.941, -1.611]
+        - [-1.588, -1.652]
+        - [-1.235, -1.097]
+        - [-0.882, -0.781]
+        - [-0.529, -0.989]
+        - [-0.176, 0.16]
+        - [0.176, 0.353]
+        - [0.529, 0.303]
+        - [0.882, 0.756]
+        - [1.235, 1.277]
+        - [1.588, 1.365]
+        - [1.941, 1.688]
+        - [2.294, 1.643]
+        - [2.647, 2.563]
+        - [3.0, 2.751]
+
+  - type: concept
+    title: "Reconstruction, the Formula"
+    content: >
+      For centered data, x_hat = z w reconstructs a point from a single-component projection (as previewed in
+      MLX-11.3). With k components: **x_hat = W_k z**, then restore the mean: **x_hat_original = W_k z + μ**. W_k
+      is the matrix of the k retained direction vectors, z is the projected coordinates, and μ is the mean vector
+      subtracted at the start.
+
+  - type: concept
+    title: "Reconstruction Error"
+    content: >
+      **E = ||x - x_hat||²** - squared distance between the ORIGINAL point x and its RECONSTRUCTED version x_hat.
+      This is explicitly NOT a model's prediction error: no target variable is involved anywhere in this
+      calculation, only the geometric gap left by discarding components.
+
+  - type: text
+    title: "The Strongest Visual: Compression Slider"
+    content: >
+      Drag components retained and watch reconstruction error and cumulative explained variance move together,
+      live, on the same 5-feature dataset from MLX-11.5.
+  - type: visualization
+    title: "Compression / Reconstruction Tradeoff"
+    component: ml_pca_reconstruction_lab
+    require_completion: true
+    config:
+      instance_id: ml116_slider
+      mode: compression_slider
+      feature_names: ["f1", "f2", "f3", "f4", "f5"]
+      X:
+        - [5.248, 4.272, 1.2, 1.736, 0.874]
+        - [-0.858, 0.046, 1.391, 1.43, 0.072]
+        - [-1.454, -1.806, 2.175, 0.622, -1.639]
+        - [-7.96, -6.546, 1.068, -0.073, -0.647]
+        - [-0.025, -0.594, 0.79, -1.434, 0.818]
+        - [-0.959, -0.971, 0.246, 0.835, 0.037]
+        - [-1.61, -1.774, 2.418, -0.372, -0.049]
+        - [0.946, 0.571, -1.686, -0.133, 1.792]
+        - [1.263, 0.63, -0.284, 1.676, 2.202]
+        - [-3.197, -2.468, 0.771, -0.599, -0.037]
+        - [-2.659, -2.063, -3.155, -2.577, 1.933]
+        - [-1.427, -0.845, 2.622, 1.097, -1.994]
+        - [2.069, 3.058, -1.586, -0.121, -2.049]
+        - [1.684, -0.2, -0.143, -0.949, 0.867]
+        - [-3.917, -1.838, 4.313, 2.457, -0.262]
+        - [-3.358, -2.924, -1.659, -1.518, 0.579]
+        - [2.211, 0.536, -1.059, -0.887, 0.517]
+        - [4.724, 3.607, 3.123, 3.165, -0.089]
+        - [-0.093, 0.017, -2.16, -2.26, 0.682]
+        - [-2.05, -0.573, -0.864, -0.447, 0.151]
+        - [3.287, 1.568, 1.032, 0.891, -1.532]
+        - [-0.929, -0.526, 0.911, 1.405, 0.219]
+        - [2.177, 1.86, 1.187, -0.552, 0.186]
+        - [4.647, 2.034, 0.741, 1.559, 1.833]
+        - [1.89, 0.326, 2.691, 2.049, -1.129]
+  - type: question
+    question: "Did reconstruction error ever go UP as you retained MORE components?"
+    feedback: "No - and it structurally can't: adding another orthogonal direction can only recover more of the original variation, never less. Fewer components means more compression but (weakly) more reconstruction error; more components means the reverse."
+
+  - type: concept
+    title: "PCA vs Feature Selection"
+    content: >
+      Feature selection (Arc 10) keeps a SUBSET of the original columns unchanged. PCA constructs entirely NEW
+      features from linear combinations of all of them.
+  - type: question
+    question: "If PCA keeps 3 components out of 12 original features, did it keep 3 of the original columns?"
+    feedback: >
+      No. Each retained component is a weighted combination of ALL 12 original features (via its loadings) - none
+      of the original columns survive individually. This is a structurally different operation from feature
+      selection, not just a smaller version of it.
+
+  - type: concept
+    title: "Component Loadings"
+    content: >
+      A loading shows how strongly each ORIGINAL variable contributes to a component - not a causal effect, and
+      not a verdict on whether that feature is "good" or "bad."
+  - type: visualization
+    title: "PC1 / PC2 Loadings"
+    component: ml_pca_reconstruction_lab
+    require_completion: true
+    config:
+      instance_id: ml116_loadings
+      mode: loadings
+      feature_names: ["f1", "f2", "f3", "f4", "f5"]
+      X:
+        - [5.248, 4.272, 1.2, 1.736, 0.874]
+        - [-0.858, 0.046, 1.391, 1.43, 0.072]
+        - [-1.454, -1.806, 2.175, 0.622, -1.639]
+        - [-7.96, -6.546, 1.068, -0.073, -0.647]
+        - [-0.025, -0.594, 0.79, -1.434, 0.818]
+        - [-0.959, -0.971, 0.246, 0.835, 0.037]
+        - [-1.61, -1.774, 2.418, -0.372, -0.049]
+        - [0.946, 0.571, -1.686, -0.133, 1.792]
+        - [1.263, 0.63, -0.284, 1.676, 2.202]
+        - [-3.197, -2.468, 0.771, -0.599, -0.037]
+        - [-2.659, -2.063, -3.155, -2.577, 1.933]
+        - [-1.427, -0.845, 2.622, 1.097, -1.994]
+        - [2.069, 3.058, -1.586, -0.121, -2.049]
+        - [1.684, -0.2, -0.143, -0.949, 0.867]
+        - [-3.917, -1.838, 4.313, 2.457, -0.262]
+        - [-3.358, -2.924, -1.659, -1.518, 0.579]
+        - [2.211, 0.536, -1.059, -0.887, 0.517]
+        - [4.724, 3.607, 3.123, 3.165, -0.089]
+        - [-0.093, 0.017, -2.16, -2.26, 0.682]
+        - [-2.05, -0.573, -0.864, -0.447, 0.151]
+        - [3.287, 1.568, 1.032, 0.891, -1.532]
+        - [-0.929, -0.526, 0.911, 1.405, 0.219]
+        - [2.177, 1.86, 1.187, -0.552, 0.186]
+        - [4.647, 2.034, 0.741, 1.559, 1.833]
+        - [1.89, 0.326, 2.691, 2.049, -1.129]
+
+  - type: concept
+    title: "PCA as Visualization vs Preprocessing"
+    content: >
+      Two legitimate but distinct uses: **PCA as visualization** - 2D PCA can make high-dimensional structure
+      visually inspectable, though a 2D picture can still hide structure and never by itself proves clusters or
+      causality exist. **PCA as preprocessing** - a lower-dimensional representation handed to another model,
+      which MLX-11.7 will test directly.
+
+  - type: concept
+    title: "The Mandatory Failure Case"
+    content: >
+      Here is a real supervised dataset with three high-variance noise features and one genuinely LOW-variance
+      feature that actually determines the target.
+  - type: visualization
+    title: "When PCA's Criterion Backfires"
+    component: ml_pca_reconstruction_lab
+    require_completion: true
+    config:
+      instance_id: ml116_failure
+      mode: failure_case
+      k_reduced: 1
+      feature_names: ["noise_a", "noise_b", "noise_c", "weak_signal"]
+      X_train:
+        - [0.64, -5.27, 5.18, 0.23]
+        - [7.65, -10.23, 3.59, -0.65]
+        - [-4.58, -28.6, -11.32, -0.18]
+        - [-17.47, 19.03, 30.94, 0.25]
+        - [-1.34, -5.05, -13.88, 0.68]
+        - [-0.13, 5.16, 10.59, 0.02]
+        - [15.68, -1.29, -11.55, 0.41]
+        - [18.46, 5.08, 9.67, 0.65]
+        - [-19.84, 4.24, 5.76, -0.73]
+        - [2.97, 9.46, -11.56, -0.05]
+        - [8.52, 7.65, -7.03, -0.57]
+        - [12.44, 3.77, 4.81, 0.29]
+        - [-2.76, -5.68, 2.19, -0.65]
+        - [-0.52, 4.15, -12.48, -0.4]
+        - [-2.35, -1.16, -0.31, 0.13]
+        - [7.47, 3.28, 3.83, 0.55]
+        - [11.28, 11.69, -5.55, -0.3]
+        - [4.03, 2.1, 0.92, 0.86]
+        - [10.42, -3.93, -20.68, 0.02]
+        - [-10.62, 10.68, -11.01, 1.28]
+        - [-11.81, 0.31, -18.27, 0.49]
+        - [7.45, -3.86, -8.05, -0.85]
+        - [2.21, -7.51, -2.24, -0.14]
+        - [-2.06, -4.48, -17.83, 0.48]
+        - [-12.57, -4.06, 2.98, 0.73]
+        - [9.53, 26.03, -10.5, -0.78]
+        - [-13.84, -3.69, 16.98, 0.17]
+        - [-1.11, 7.48, 10.99, -0.45]
+        - [6.92, 4.34, 5.68, 0.14]
+        - [-17.11, 10.01, -7.08, -0.12]
+        - [2.57, 25.2, 2.66, 0.21]
+        - [-6.13, -2.58, -5.66, 0.2]
+        - [13.74, 2.85, -10.9, 0.51]
+        - [11.79, -11.81, 6.88, -0.67]
+        - [13.25, -3.12, -7.9, -0.02]
+        - [-3.33, -9.97, 3.21, -0.3]
+        - [6.97, -10.54, -1.24, 0.21]
+        - [5.74, -9.52, -15.62, -1.03]
+        - [16.11, -14.05, -12.01, -0.8]
+        - [-4.48, 27.55, -3.49, 0.22]
+        - [5.6, -3.52, 0.5, -0.32]
+        - [-4.23, -7.94, -3.84, -0.16]
+      y_train: [1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0]
+      X_test:
+        - [-4.64, 3.46, 5.39, 0.98]
+        - [1.62, 20.11, 16.59, 0.12]
+        - [2.45, -19.83, 15.17, -0.1]
+        - [16.8, -10.06, -3.51, -0.34]
+        - [4.8, -12.1, 6.14, 0.07]
+        - [-5.58, 6.83, -1.27, 0.37]
+        - [-2.85, -8.56, -3.49, 0.35]
+        - [-9.89, -11.95, 1.0, -0.34]
+        - [-0.24, -6.94, 17.09, 0.54]
+        - [-10.41, 7.53, 1.63, -0.18]
+        - [-14.76, 10.34, 6.33, 0.3]
+        - [6.44, 15.5, 10.77, -0.08]
+        - [2.32, 7.05, -1.09, 0.12]
+        - [9.2, 7.48, -10.68, -0.21]
+        - [2.24, -9.27, -16.61, 0.04]
+        - [-14.27, -9.18, 9.33, -1.19]
+        - [-6.89, -15.09, 9.57, -0.43]
+        - [-12.75, 5.7, -2.94, 0.44]
+      y_test: [1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1]
+
+  - type: question
+    question: "The single retained component kept ~37% of this dataset's variance. Yet accuracy DROPPED compared to using all four original features. Why?"
+    feedback: >
+      Because that ~37% of variance was dominated by the three noisy features (each with much larger raw spread
+      than weak_signal), while weak_signal - the one feature that actually determines y - has low variance and
+      gets scattered thinly across components instead of concentrated in PC1. PCA maximized variance exactly as
+      designed; it simply was never told which feature mattered for THIS target, because PCA never sees y at all.
+
+  - type: text
+    title: "Debrief"
+    content: >
+      PCA preserves high-variance directions, not necessarily the directions that matter most for your target.
+      The next investigation puts every tool from this arc together on one dataset, and asks you to decide - with
+      evidence - whether PCA actually helps.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN WHAT PCA COMPRESSION COSTS"
+    content: >
+      ✓ Verified real full-component reconstruction is (numerically) lossless
+
+      ✓ Watched a real 2D->1D reconstruction and its per-point error vectors
+
+      ✓ Confirmed reconstruction error never increases as more components are retained
+
+      ✓ Explained why PCA constructs new features rather than selecting original columns
+
+      ✓ Read real component loadings with the correct (non-causal) interpretation
+
+      ✓ Ran a real failure case proving variance ≠ predictive usefulness, with real accuracy numbers
+
+
+      Continuing this investigation: **Build the PCA Investigation**

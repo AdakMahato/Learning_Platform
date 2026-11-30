@@ -1,0 +1,128 @@
+id: ML-014
+
+type: lab
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "The Generalization Test"
+
+short_description: "A delivery company wants to know how far off its predictions really are. Time to calculate it by hand."
+
+difficulty: intermediate
+
+estimated_time: 20
+
+prerequisites: []
+
+objectives:
+  - "Calculate a residual by hand: actual minus predicted."
+  - "Calculate an absolute error by hand, and explain why direction doesn't matter."
+  - "Calculate Mean Absolute Error (MAE) by hand, one arithmetic step at a time."
+  - "Interpret MAE in plain language, and connect it to why unseen data matters."
+
+concepts:
+  - "Prediction Error"
+  - "Residual"
+  - "Absolute Error"
+  - "Mean Absolute Error"
+  - "Test Error"
+
+stages:
+  - type: text
+    title: "How Far Off, Exactly?"
+    content: >
+      A delivery company's model predicted delivery times for 4 orders. Now they want a genuine
+      answer to a simple question: **on average, how far off were the predictions?**
+
+
+      Not "good" or "bad" - an actual number.
+
+  - type: text
+    title: "Step 1: What Are We Comparing?"
+    content: >
+      | Order | Actual (minutes) | Predicted (minutes) |
+      |---|---|---|
+      | 1 | 30 | 29 |
+      | 2 | 42 | 44 |
+      | 3 | 35 | 34 |
+      | 4 | 50 | 53 |
+
+
+      **Actual value** = what really happened. **Predicted value** = what the model estimated,
+      before the delivery actually occurred.
+
+  - type: question
+    question: "For Order 2, what was the actual value, and what was the predicted value?"
+    feedback: "Actual = 42 minutes, predicted = 44 minutes. Keep these two columns straight - the next steps depend on not mixing them up."
+
+  - type: visualization
+    title: "Step 2: Calculate the Residuals"
+    component: ml_error_calculator
+    require_completion: true
+    config:
+      instance_id: ml014_calc
+      section: residuals
+
+  - type: visualization
+    title: "Steps 3 & 4: Absolute Error and MAE"
+    component: ml_error_calculator
+    require_completion: true
+    config:
+      instance_id: ml014_calc
+      section: errors_and_mae
+
+  - type: text
+    title: "Step 5: What Does This Number Actually Mean?"
+    content: >
+      You calculated an MAE of **1.75**. In plain language: **on average, the model's predictions
+      were off by about 1.75 minutes.** Not perfect, not terrible - a genuine, calculable measure
+      of how far off the model tends to be.
+
+  - type: text
+    title: "Step 6: But Which Data Should We Trust?"
+    content: >
+      Here's a second, smaller set of predictions - this time from deliveries the model had never
+      seen before:
+
+
+      | Order | Actual | Predicted |
+      |---|---|---|
+      | 5 | 38 | 45 |
+      | 6 | 27 | 26 |
+
+  - type: question
+    question: "Would you rather evaluate this model using only the 4 examples it learned from, or using unseen examples like these? Why?"
+    feedback: >
+      Unseen examples, every time - this connects directly back to Train or Test? and The
+      Memorization Trap. A model can look excellent on the data it learned from and still be
+      genuinely bad at its actual job. MAE calculated on unseen data is a real test error, not
+      just a training error.
+
+  - type: text
+    title: "A Python Bridge"
+    content: >
+      Here's the exact calculation you just did by hand, in Python:
+
+
+      ```python
+      errors = [1, 2, 1, 3]
+      mae = sum(errors) / len(errors)
+      ```
+
+
+      Python is doing exactly the calculation you just performed: adding up the absolute errors,
+      then dividing by how many there are. Nothing more mysterious than that.
+
+  - type: completion
+    title: "You Can Calculate Prediction Error"
+    content: >
+      ✓ Residual = actual − predicted
+
+      ✓ Absolute error = |residual|
+
+      ✓ MAE = (sum of absolute errors) ÷ (number of observations)
+
+      ✓ Why MAE means more when calculated on unseen data
+
+
+      Next up: **A Model That Looks Smarter Than It Is**

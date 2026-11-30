@@ -1,0 +1,139 @@
+id: TOC-11.2
+type: puzzle
+arc: Arc 11 — Make the Rules Computable
+experience_number: '11.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Clean Up the Grammar
+short_description: Nullable symbols, epsilon-elimination, unit productions, productive symbols, and reachable symbols - five ideas, each discovered before it's formalized.
+difficulty: intermediate
+estimated_time: 50
+prerequisites:
+  - TOC-11.1
+objectives:
+  - Identify nullable symbols transitively, using a real fixed-point computation.
+  - Correctly eliminate epsilon productions for one and multiple simultaneous nullable variables.
+  - Identify and remove unit productions, including cycles, without duplicating work.
+  - Distinguish productive symbols from reachable symbols using concrete counterexamples.
+  - Formally define a useless symbol as one that is not both reachable and productive.
+concepts:
+  - Nullable Symbol
+  - Epsilon Production
+  - Unit Production
+  - Productive Symbol
+  - Reachable Symbol
+stages:
+  - type: visualization
+    title: "A Symbol That Can Vanish"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: nullable_discover
+      instance_id: toc112_nulldiscover
+
+  - type: visualization
+    title: "Formal Definition: Nullable"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: nullable_formalize
+      instance_id: toc112_nullformalize
+
+  - type: visualization
+    title: "Removing One Nullable Variable"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: epsilon_elim_single
+      instance_id: toc112_epssingle
+
+  - type: visualization
+    title: "Two Nullable Variables at Once"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: epsilon_elim_multi
+      instance_id: toc112_epsmulti
+
+  - type: visualization
+    title: "Rules That Carry No Terminal Structure"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: unit_discover
+      instance_id: toc112_unitdiscover
+
+  - type: visualization
+    title: "Removing Unit Productions"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: unit_removal
+      instance_id: toc112_unitremoval
+
+  - type: visualization
+    title: "Which Symbols Can Actually Produce a String?"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: productive_discover
+      instance_id: toc112_proddiscover
+
+  - type: visualization
+    title: "Is Every Recursive Symbol Productive?"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: productive_verify
+      instance_id: toc112_prodverify
+
+  - type: visualization
+    title: "What Can We Actually Reach From S?"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: reachable_discover
+      instance_id: toc112_reachdiscover
+
+  - type: visualization
+    title: "Reachable vs Productive"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: distinguish_reachable_productive
+      instance_id: toc112_distinguish
+
+  - type: visualization
+    title: "Formal Definition: Useless Symbol"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: useless_symbol_definition
+      instance_id: toc112_uselessdef
+
+  - type: visualization
+    title: "Cleanup Recap"
+    component: grammar_cleanup_lab
+    require_completion: true
+    config:
+      mode: cleanup_recap
+      instance_id: toc112_recap
+
+  - type: completion
+    title: "Clean Up the Grammar — Complete"
+    content: >
+      ✓ Identified nullable symbols transitively via a real fixed point
+
+
+      ✓ Correctly eliminated epsilon productions for single and multiple nullable variables
+
+
+      ✓ Removed unit productions, including cycles, safely
+
+
+      ✓ Distinguished productive from reachable symbols with concrete counterexamples
+
+
+      ✓ Formally defined a useless symbol
+
+      You now have five individual cleanup skills. Next, we combine them into one systematic pipeline.

@@ -1,0 +1,78 @@
+id: CAX-5.9
+type: lab
+arc: Arc 5 — Upgrade the Brain
+experience_number: '5.9'
+experience_index_in_arc: 7
+experience_count_in_arc: 9
+title: "RISC and CISC: Two Real Tendencies, Not a Winner and a Loser"
+short_description: A side-by-side comparison of two real, still-coexisting instruction-set design tendencies - using this course's own ISA as one honest, labelled data point, with no "good" or "bad" verdict anywhere.
+difficulty: advanced
+estimated_time: 30
+prerequisites:
+  - CAX-5.8
+objectives:
+  - Compare RISC and CISC across concrete, named dimensions rather than vague reputation.
+  - Reject the framing that either tendency is simply superior.
+concepts:
+  - RISC
+  - CISC
+stages:
+  - type: text
+    title: Two Names You've Probably Already Heard
+    content: >
+      The last investigation measured ONE concrete tradeoff (density vs. hardware complexity) on this course's own
+      ISA. "RISC" and "CISC" are the named DICHOTOMY that tradeoff is one instance of - get used constantly, often as
+      if one were obviously the smart choice. Before accepting that, look at what the two tendencies actually mean,
+      concretely - not by reputation.
+
+  - type: visualization
+    title: Compare RISC and CISC across real dimensions
+    component: isa_design_lab
+    require_completion: true
+    config:
+      instance_id: cax5_9_compare
+      mode: risc_cisc_compare
+
+  - type: choice
+    question: "This course's own teaching ISA: fixed-width instructions, strict load-store split, simple single-purpose opcodes. Which tendency does it match?"
+    options:
+      - CISC
+      - RISC
+      - Neither - it's a third, separate category
+    correct: 1
+    explanation: >
+      Every one of those design choices - fixed width, load-store, simple opcodes - is exactly what defines the RISC
+      tendency. This wasn't stated as "RISC" back in Arc 4 because the vocabulary to name it didn't exist yet.
+
+  - type: text
+    title: A Misconception Worth Closing Directly
+    content: >
+      Modern high-performance x86 chips (a historically CISC-tendency instruction set) internally translate their own
+      instructions into simpler, RISC-like micro-operations before executing them. The two tendencies aren't even
+      fully separate in real, current hardware - which is itself evidence against treating either one as a simple,
+      permanent "winner."
+
+  - type: choice
+    question: "Given real chips blend both tendencies internally, what's the accurate way to describe RISC vs. CISC?"
+    options:
+      - "Two competing camps, one clearly obsolete"
+      - "Two real design tendencies with genuine tradeoffs, both remaining in successful use, and often blended even within a single real processor"
+      - A historical debate with no remaining relevance
+    correct: 1
+    explanation: >
+      Both tendencies remain genuinely, commercially successful today (ARM/RISC-V vs. x86), and the cleanest modern
+      chips borrow techniques from both - the honest description is coexistence and tradeoff, not a resolved contest.
+
+  - type: completion
+    title: You Compared RISC and CISC Honestly
+    content: >
+      ✓ Compared RISC and CISC across concrete dimensions - instruction width, operand locations, decode complexity
+
+
+      ✓ Identified this course's own ISA as a real RISC-tendency data point
+
+
+      ✓ Rejected the "RISC is simply better" framing, backed by a real fact about modern CISC-tendency chips
+
+
+      Continuing this investigation: **The ISA Is a Contract, Not an Implementation**.

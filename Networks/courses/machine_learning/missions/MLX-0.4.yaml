@@ -1,0 +1,329 @@
+id: MLX-0.4
+type: workshop
+arc: Arc 0 — Welcome to the ML World
+experience_number: '0.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 4
+title: The ML Briefing
+short_description: Before any model gets built, someone has to turn a vague business request into a well-defined
+  learning problem.
+difficulty: intermediate
+estimated_time: 20
+prerequisites: []
+objectives:
+- 'Turn a vague request into a specific, well-posed learning problem: task, experience, output, and performance
+  measure.'
+- Explain why 'performs well' needs a concrete performance measure, not just a feeling.
+- Apply this structure to unfamiliar, genuinely ambiguous problems.
+- Apply everything from Arc 0 - task, features, target, learning paradigm, performance - to unfamiliar
+  scenarios.
+- Correctly classify real scenarios as supervised, unsupervised, or reinforcement learning problems.
+concepts:
+- Task
+- Experience
+- Performance Measure
+- Well-Posed Learning Problem
+- Machine Learning
+- Supervised Learning
+- Unsupervised Learning
+- Reinforcement Learning
+source_activity_ids:
+- ML-006
+- ML-007
+stages:
+- type: text
+  title: '"Use AI to Improve Deliveries"'
+  content: 'A DashDrop executive walks over to your desk and says:
+
+
+    **"Use AI to improve deliveries."**
+
+
+    Can you build a model from that, right now?
+
+    '
+- type: question
+  question: Can you build a model directly from 'use AI to improve deliveries'? Why or why not?
+  feedback: 'Not yet - and that''s the right instinct. "Improve deliveries" isn''t a learning task; it''s
+    a goal. Before any model gets built, someone has to turn it into something specific enough to actually
+    learn from. That''s the whole point of this workshop.
+
+    '
+- type: text
+  title: 'Stage 1: Define the Task'
+  content: 'A learning task has to be specific: what, exactly, is being predicted (or discovered)? "Predict
+    whether a delivery will be late" is a real task. "Improve deliveries" is not.
+
+    '
+- type: choice
+  question: Which of these is actually a specific, well-defined learning task?
+  options:
+  - Improve deliveries
+  - Predict whether a delivery will be late
+  - Make the app better
+  - Use AI
+  correct: 1
+  explanation: '"Predict whether a delivery will be late" names exactly what''s being predicted. The other
+    three are goals, not tasks - none of them tell you what a model would actually output.
+
+    '
+- type: text
+  title: 'Stage 2: Define the Experience (Data)'
+  content: 'Now that the task is specific, what data will the machine actually learn from?
+
+    '
+- type: choice
+  question: Which data would actually let you learn 'predict whether a delivery will be late'?
+  options:
+  - Historical delivery records (distance, weather, traffic, actual outcome)
+  - Customer complaint emails
+  - Future deliveries (that haven't happened yet)
+  - Random data from the internet
+  correct: 0
+  explanation: 'Historical delivery records are examples the model can actually learn a pattern from -
+    complete with the real outcome for each. Complaint emails are related but don''t directly capture
+    the pattern; future deliveries don''t exist yet to learn from; unrelated data teaches nothing about
+    this task.
+
+    '
+- type: text
+  title: 'Stage 3: Define the Output'
+  content: 'Given the task and the data, what should the model actually produce for a new delivery?
+
+    '
+- type: choice
+  question: For 'predict whether a delivery will be late,' what should the output be?
+  options:
+  - Late / On-time
+  - Which customer group this order belongs to
+  - The store's total monthly sales
+  correct: 0
+  explanation: 'The output has to match the task you defined in Stage 1. "Customer group" and "total sales"
+    are reasonable outputs - for completely different tasks.
+
+    '
+- type: text
+  title: 'Stage 4: Define Performance'
+  content: 'One question is easy to skip past without really answering: **how will we know the system
+    is actually useful?**
+
+    '
+- type: choice
+  question: How will we know the system is actually useful?
+  options:
+  - It looks impressive in a demo
+  - It uses a fancy, well-known algorithm
+  - It performs well on new examples it hasn't seen before
+  - Someone on the team feels confident about it
+  correct: 2
+  explanation: 'Looking impressive and using a well-known algorithm say nothing about whether it actually
+    works. What matters is a concrete **performance measure**: how well the system does its job on genuinely
+    new examples - not the ones it was trained on.
+
+    '
+- type: visualization
+  title: Assembling the Pieces
+  component: step_sequence
+  config:
+    instance_id: ml006_assemble
+    steps:
+    - icon: 🎯
+      title: Task
+      description: Predict whether a delivery will be late
+    - icon: 🗂️
+      title: Experience
+      description: Historical delivery records
+    - icon: 📥
+      title: Input
+      description: Distance, weather, traffic, vehicle
+    - icon: 📤
+      title: Output
+      description: Late / On-time
+    - icon: 📏
+      title: Performance
+      description: Accuracy on new deliveries
+- type: concept
+  title: The Formal Terms, Now That You've Built One
+  content: 'You just defined all three pieces of a **well-posed learning problem** - here are their formal
+    names.
+
+    '
+  sections:
+  - title: Task
+    content: What the system is being asked to do - predict, classify, group, decide.
+  - title: Experience
+    content: The data the system learns from.
+  - title: Performance Measure
+    content: A concrete way to check whether the system is actually doing its task well - not a feeling,
+      a measurement.
+- type: text
+  title: A Tiny Performance Check
+  content: 'Two candidate systems were tested on the exact same 100 new deliveries:
+
+
+    - **Model A:** 82 correct predictions out of 100
+
+    - **Model B:** 74 correct predictions out of 100
+
+
+    Which performs better, under this measure?
+
+    '
+- type: choice
+  question: Which model performs better under this measure?
+  options:
+  - Model A
+  - Model B
+  - Can't tell from this
+  - They perform equally
+  correct: 0
+  explanation: '82 out of 100 beats 74 out of 100, under this particular measure. That''s genuinely all
+    there is to it at this stage - no formula needed, just a clear way of counting.
+
+    '
+- type: text
+  title: 'Final Challenge: Sharpen Three Vague Requests'
+  content: 'Three more requests, each as vague as "use AI to improve deliveries" was. For each one, write
+    your own specific version: what''s the task, what data would you use, and what output would you want?
+
+    '
+- type: question
+  question: '"Use ML to improve hospital operations." — turn this into a specific learning problem.'
+  feedback: There's no single right answer - what matters is that your version names a specific task,
+    data source, and output, the same shape you just practiced.
+- type: question
+  question: '"Find useful customer groups." — turn this into a specific learning problem.'
+  feedback: Notice this one doesn't need a target at all - what data would a system group customers by?
+- type: question
+  question: '"Predict next year''s crop yield." — turn this into a specific learning problem.'
+  feedback: What historical data would actually let a system learn this pattern?
+- type: text
+  title: You Can Pose a Learning Problem
+  content: '✓ Task, experience, and performance measure
+
+    ✓ Why "looks impressive" isn''t a performance measure
+
+    ✓ Turning a vague request into something specific enough to actually build
+
+
+    Continuing this investigation: **The ML Briefing** - your final Arc 0 challenge.
+
+    '
+- type: text
+  title: Three Briefings
+  content: 'You''re acting as a junior ML analyst today. Three requests just landed on your desk - work
+    through each one the way you''ve been practicing all through Arc 0.
+
+    '
+- type: text
+  title: 'Briefing A: Smart Homes'
+  content: 'A smart-home company wants to **predict whether a household''s electricity use will be high
+    tomorrow**, using each home''s past usage, weather forecasts, and number of occupants - each past
+    day already has a recorded actual usage level.
+
+    '
+- type: choice
+  question: Briefing A — which learning paradigm fits?
+  options:
+  - Supervised Learning
+  - Unsupervised Learning
+  - Reinforcement Learning
+  correct: 0
+  explanation: 'Every past day already has a known usage level attached - that''s a target label, so this
+    is supervised. Features: past usage, weather forecast, occupants. Target: tomorrow''s usage level.
+
+    '
+- type: text
+  title: 'Briefing B: Student Communities'
+  content: 'A university wants to **group students based on study behavior** - login times, resource usage,
+    forum activity - to design better support programs. Nobody has predefined what the groups should be.
+
+    '
+- type: choice
+  question: Briefing B — which learning paradigm fits?
+  options:
+  - Supervised Learning
+  - Unsupervised Learning
+  - Reinforcement Learning
+  correct: 1
+  explanation: 'No predefined target exists - the university wants the system to discover natural groupings
+    on its own. That''s unsupervised learning.
+
+    '
+- type: text
+  title: 'Briefing C: Delivery Robot'
+  content: 'DashDrop wants to **teach a delivery robot to choose good routes**, using rewards for efficient
+    deliveries and penalties for delays or collisions - the exact loop you drove yourself in an earlier
+    activity.
+
+    '
+- type: choice
+  question: Briefing C — which learning paradigm fits?
+  options:
+  - Supervised Learning
+  - Unsupervised Learning
+  - Reinforcement Learning
+  correct: 2
+  explanation: 'Rewards and penalties after actions, not labeled correct routes in advance - state, action,
+    reward, all present. Reinforcement learning.
+
+    '
+- type: text
+  title: 'Final Briefing: An Unfamiliar Case'
+  content: 'One more - genuinely unfamiliar this time, with no hints about which paradigm fits.
+
+
+    A farming company has: **historical weather data, soil data, and past crop yield data.** They want
+    to use machine learning to help plan next season.
+
+
+    There''s no single right wording here - answer in your own words. What matters is that your reasoning
+    covers the task, the data, the output, the learning paradigm, and how you''d know it''s working.
+
+    '
+- type: question
+  question: What is the task, and what could the inputs/features be?
+  feedback: 'A reasonable task: predict next season''s crop yield. Features could include past weather,
+    soil measurements, and past yields.'
+- type: question
+  question: What is the target - or is there one?
+  feedback: If predicting yield, the target is the crop yield amount itself. If instead grouping similar
+    fields by soil/weather pattern, there may be no target at all.
+- type: question
+  question: Which learning paradigm fits, and how would you know the system is working?
+  feedback: Predicting a specific yield number from historical examples is supervised learning; its performance
+    measure would be how close its predictions come to actual yields on new seasons it wasn't trained
+    on.
+- type: completion
+  title: YOU'VE LEARNED
+  content: '✓ What Machine Learning is trying to do
+
+    ✓ Why examples matter
+
+    ✓ What a model is
+
+    ✓ Training vs prediction
+
+    ✓ Features and targets
+
+    ✓ Supervised learning
+
+    ✓ Unsupervised learning
+
+    ✓ Reinforcement learning
+
+    ✓ How to define a learning problem
+
+
+    But there''s a problem.
+
+
+    A model is only as good as the information we give it.
+
+
+    So what does "learning from data" actually mean?
+
+
+    Continuing this investigation: **Arc 1 — A Machine That Learns**
+
+    '

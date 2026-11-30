@@ -1,0 +1,282 @@
+id: MLX-12.7
+
+type: investigation
+
+arc: "Arc 12 — Teach the Machine to See"
+
+experience_number: "12.7"
+
+experience_index_in_arc: 7
+
+experience_count_in_arc: 8
+
+title: "Make the Network Learn"
+
+short_description: "How does one backward pass become learning over an entire dataset?"
+
+difficulty: advanced
+
+estimated_time: 65
+
+prerequisites: []
+
+objectives:
+  - "Distinguish batch, iteration, and epoch precisely."
+  - "Explain learning-rate effects (too small/sensible/too large) using a real gradient-descent trajectory."
+  - "Explain initialization's symmetry problem and reproducibility via random_state."
+  - "Read a real training/validation curve and identify where overfitting begins."
+  - "Explain early stopping, dropout, and L2 weight regularization as related-but-different generalization strategies."
+  - "Fit a real MLPClassifier and map its parameters to the mathematics already learned."
+
+concepts:
+  - "Batch"
+  - "Iteration"
+  - "Epoch"
+  - "Learning rate"
+  - "Initialization"
+  - "Reproducibility"
+  - "Overfitting"
+  - "Early stopping"
+  - "Dropout"
+  - "Adam (conceptual)"
+
+stages:
+  - type: text
+    title: "One Update Is Not Learning Yet"
+    content: >
+      MLX-12.6 computed one full backward pass and one parameter update, for one example. Real learning means
+      repeating this over an entire dataset, many times. This investigation covers the mechanics of that
+      repetition.
+
+  - type: concept
+    title: "Review: One Example"
+    content: "forward → loss → backward → update - exactly what MLX-12.5 and MLX-12.6 did by hand."
+
+  - type: concept
+    title: "Multiple Examples"
+    content: "A real dataset has many examples, each participating in learning - not just one fruit."
+
+  - type: concept
+    title: "Batch"
+    content: "A batch is the subset of training examples used for one update."
+  - type: visualization
+    title: "Batch Sizes"
+    component: ml_training_loop_lab
+    require_completion: true
+    config:
+      instance_id: ml127_batch
+      mode: batch_epoch
+      n_examples: 8
+
+  - type: concept
+    title: "Epoch"
+    content: >
+      An epoch is one complete pass through the entire training dataset. **Iteration** (one update) and
+      **batch** (the examples used in that update) combine to define an epoch: with batch_size=1 on 8 examples,
+      one epoch takes 8 iterations; with the full batch, one epoch takes exactly 1 iteration.
+
+  - type: concept
+    title: "Learning Rate"
+    content: "w_new = w_old - η∇L. Too small: painfully slow. Too large: overshoot or instability. A sensible range: real progress."
+  - type: visualization
+    title: "Learning Rate Comparison"
+    component: ml_gradient_descent_sim
+    require_completion: true
+    config:
+      instance_id: ml127_lr_compare
+      mode: compare
+      optimal: 4.0
+      start: 0.0
+  - type: question
+    question: "Is there one exact learning-rate value that is universally optimal for every network and dataset?"
+    feedback: "No - the useful range depends on the loss landscape, the data, and the architecture. What matters is recognizing the SYMPTOMS of too-small (slow) or too-large (unstable) rather than memorizing one magic number."
+
+  - type: concept
+    title: "Loss Landscape, Explored Freely"
+    content: "Pick your own learning rate and step count on the same 1D loss curve."
+  - type: visualization
+    title: "Explore the Landscape"
+    component: ml_gradient_descent_sim
+    require_completion: true
+    config:
+      instance_id: ml127_landscape
+      mode: explore
+      optimal: 4.0
+      start: 0.0
+
+  - type: concept
+    title: "Training Curves"
+    content: >
+      Plotting epoch vs. training loss shows whether learning is progressing. Plotting training loss ALONGSIDE
+      validation loss (Arc 1's core generalization question) reveals something training loss alone cannot.
+
+  - type: concept
+    title: "Initialization"
+    content: >
+      Network parameters need starting values before training begins. If every hidden neuron in a layer starts
+      IDENTICAL, they receive identical gradients forever - the symmetry problem, where extra neurons add no
+      real capacity. Varied initial weights break that symmetry.
+  - type: visualization
+    title: "Initialization and Reproducibility"
+    component: ml_training_loop_lab
+    require_completion: true
+    config:
+      instance_id: ml127_init
+      mode: init_repro
+
+  - type: concept
+    title: "Reproducibility"
+    content: >
+      Connect to Arc 6's random_state: because initialization (and sometimes the training procedure itself) can
+      be stochastic, the SAME seed reproduces the same run, while a DIFFERENT seed can produce a genuinely
+      different result.
+
+  - type: concept
+    title: "Overfitting, For Real"
+    content: >
+      A real MLPClassifier trained on FreshCheck-style data: training loss keeps falling toward 0, but validation
+      loss bottoms out and then RISES - even while validation accuracy stays roughly flat.
+  - type: visualization
+    title: "Real Training / Validation Curves"
+    component: ml_training_loop_lab
+    require_completion: true
+    config:
+      instance_id: ml127_overfit
+      mode: overfitting_curve
+      epochs: [1, 10, 20, 30, 50, 75, 100, 125, 150]
+      train_loss: [1.1342, 0.4762, 0.2867, 0.1715, 0.0433, 0.0644, 0.0001, 0.0, 0.0]
+      val_loss: [0.6944, 0.5193, 0.4348, 0.478, 1.5683, 1.23, 2.5893, 3.0617, 3.0596]
+      val_acc: [0.7333, 0.7667, 0.8333, 0.8, 0.7333, 0.7667, 0.8, 0.8, 0.8]
+  - type: question
+    question: "Should training continue all the way to epoch 150, since training loss keeps improving?"
+    feedback: >
+      Not necessarily - validation loss is already climbing sharply well before epoch 150, a real sign of
+      overfitting, even though validation ACCURACY barely moved. Loss can reveal a problem that a coarser metric
+      like accuracy hides.
+
+  - type: concept
+    title: "Early Stopping"
+    content: >
+      Stop training once validation performance stops improving, using a patience strategy (wait some number of
+      epochs for improvement before giving up). It is a genuinely useful safeguard, but not universally
+      sufficient by itself - the RIGHT patience value and monitored metric still matter.
+
+  - type: concept
+    title: "Dropout"
+    content: >
+      During TRAINING, randomly deactivate a subset of hidden activations on each step - this discourages the
+      network from relying too heavily on any single pathway. At INFERENCE time, all units are used (typically
+      with rescaling) - dropout is a training-only mechanism.
+  - type: visualization
+    title: "Dropout, Conceptually"
+    component: ml_training_loop_lab
+    require_completion: true
+    config:
+      instance_id: ml127_dropout
+      mode: dropout_concept
+
+  - type: concept
+    title: "L2 Weight Regularization Callback"
+    content: >
+      Recall Arc 10's Ridge (L2) regularization penalizing large regression coefficients. Neural networks can use
+      the same idea - an L2 penalty on weight magnitudes (`alpha` in sklearn's MLPClassifier) - without needing
+      the full Ridge derivation retaught here. Early stopping, dropout, and L2 weight regularization all pursue
+      the SAME broad goal (control effective complexity, improve generalization) through genuinely DIFFERENT
+      mechanisms.
+
+  - type: concept
+    title: "The Training Loop, As a Diagram"
+    content: "The whole repeating cycle, made visible."
+  - type: visualization
+    title: "Training Loop"
+    component: step_sequence
+    config:
+      steps:
+        - {icon: "🎯", label: "Sample a batch", caption: "a subset of training examples"}
+        - {icon: "➡️", label: "Forward pass", caption: "compute predictions (MLX-12.5)"}
+        - {icon: "📉", label: "Loss", caption: "how wrong were those predictions (MLX-12.4)"}
+        - {icon: "⬅️", label: "Backward pass", caption: "compute gradients via the chain rule (MLX-12.6)"}
+        - {icon: "🧮", label: "Gradient", caption: "dL/dw for every parameter"}
+        - {icon: "🔧", label: "Update", caption: "w_new = w_old - η∇L"}
+        - {icon: "🔁", label: "Next batch...", caption: "repeat until one epoch is complete"}
+        - {icon: "🔄", label: "Next epoch...", caption: "repeat for many epochs"}
+
+  - type: concept
+    title: "Real Code, Only Now"
+    content: |
+      ```python
+      from sklearn.neural_network import MLPClassifier
+
+      model = MLPClassifier(
+          hidden_layer_sizes=(8, 8),
+          activation="relu",
+          solver="adam",
+          learning_rate_init=0.001,
+          max_iter=500,
+          random_state=42,
+      )
+      model.fit(X_train, y_train)
+      ```
+      `solver="adam"` is an ADAPTIVE gradient-based optimizer - it still uses the real gradients from
+      backpropagation, but adjusts each parameter's effective step size using running information about past
+      gradients. Adam does not replace the gradient-descent story you just learned; it refines HOW the update
+      step is scaled.
+  - type: visualization
+    title: "Fit the Real Network"
+    component: ml_training_loop_lab
+    require_completion: true
+    config:
+      instance_id: ml127_mlp
+      mode: mlp_code
+      X_train:
+        - [8, 3, 90, 60]
+        - [9, 2, 92, 55]
+        - [7, 4, 85, 65]
+        - [2, 7, 30, 20]
+        - [3, 8, 25, 15]
+        - [2, 6, 35, 25]
+        - [5, 5, 55, 45]
+        - [6, 4, 60, 50]
+        - [4, 6, 40, 30]
+        - [8, 2, 88, 58]
+        - [3, 7, 28, 18]
+        - [6, 5, 58, 48]
+      y_train: [1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1]
+      X_val:
+        - [8, 4, 87, 57]
+        - [2, 8, 27, 17]
+        - [6, 4, 57, 47]
+        - [3, 7, 32, 22]
+      y_val: [1, 0, 1, 0]
+
+  - type: concept
+    title: "Code-to-Math Map"
+    content: >
+      `hidden_layer_sizes`/weights → the network's internal parameters. `activation` → f() (MLX-12.2).
+      `solver` → the optimization procedure (gradient descent, adapted by Adam). `learning_rate_init` → η,
+      the step-size control. The loss sklearn minimizes internally → the objective from MLX-12.4. Code is an
+      implementation of the math you already derived by hand - not a separate, unrelated system.
+
+  - type: text
+    title: "Debrief"
+    content: >
+      Learning is repeated forward and backward computation, parameter updates, and evaluation over many
+      examples. Now give FreshCheck the complete problem.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN HOW ONE UPDATE BECOMES LEARNING"
+    content: >
+      ✓ Distinguished batch, iteration, and epoch precisely
+
+      ✓ Compared real too-small/sensible/too-large learning-rate trajectories
+
+      ✓ Explained initialization's symmetry problem and random_state reproducibility
+
+      ✓ Read a real training/validation curve and located where overfitting begins
+
+      ✓ Explained early stopping, dropout, and L2 regularization as related-but-different mechanisms
+
+      ✓ Trained a real MLPClassifier and mapped every parameter back to the mathematics already learned
+
+
+      Continuing this investigation: **Teach FreshCheck**

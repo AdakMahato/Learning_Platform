@@ -1,0 +1,113 @@
+id: CAX-1.2
+type: investigation
+arc: Arc 1 — Speaking in Bits
+experience_number: '1.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 10
+title: Reading in Groups of Four
+short_description: Thirty-two raw switches are unreadable to a human. Hexadecimal is binary, read four bits at a time.
+difficulty: beginner
+estimated_time: 20
+prerequisites:
+  - CAX-1.1
+objectives:
+  - Convert an 8-bit binary pattern to hexadecimal and back, by hand, in groups of four.
+  - Name 8 bits a "byte."
+  - Diagnose a misaligned bit-grouping error.
+concepts:
+  - Byte
+  - Hexadecimal
+stages:
+  - type: text
+    title: Too Many Switches to Read
+    content: >
+      Four switches were easy to write down as `1010`. A real machine's memory has millions of them.
+      Writing out `01001101` is already getting hard to read at a glance - and that's only 8 bits.
+
+
+      Humans need a shorthand. It has to be a shorthand that doesn't hide anything - every bit must still
+      be recoverable exactly.
+
+  - type: concept
+    title: The Group of Four
+    content: >
+      You already know that 4 bits produce exactly 2⁴ = 16 distinct patterns (Experience 1). That number
+      - 16 - is not a coincidence here.
+    sections:
+      - title: One digit per group
+        content: >
+          If a single symbol could represent all 16 possible 4-bit patterns, then every group of 4 bits
+          could be written as exactly one of those symbols. **Hexadecimal** does exactly this: the digits
+          0-9 cover ten of the sixteen patterns, and A, B, C, D, E, F cover the remaining six.
+      - title: A byte
+        content: >
+          8 bits - two groups of four - is common enough to have its own name: a **byte**. Every byte
+          can be written as exactly two hexadecimal digits.
+
+  - type: concept
+    title: Worked Example
+    content: 'Take the byte `10101101` and read it in groups of four, right to left as always.'
+    sections:
+      - title: Split into groups
+        content: '`1010 1101` - two groups of four bits each.'
+      - title: Convert each group
+        content: '`1010` = 8+0+2+0 = 10 decimal = **A**. `1101` = 8+4+0+1 = 13 decimal = **D**.'
+      - title: Assemble
+        content: 'So `10101101₂` = **AD₁₆**. Nothing was lost - every one of the original 8 bits is still fully recoverable from "AD."'
+
+  - type: visualization
+    title: Try it both directions
+    component: hex_binary_lens
+    require_completion: true
+    config:
+      instance_id: cax1_hexlens
+
+  - type: question
+    question: >
+      Using the same method, convert `01110010` to hexadecimal by hand, showing your two groups and the
+      hex digit for each.
+    feedback: >
+      `0111 0010` → 0111 = 7, 0010 = 2 → **72₁₆**. If you got something else, re-check which end you
+      started grouping from - grouping always starts from the right.
+
+  - type: text
+    title: Spot the Misalignment
+    content: >
+      A classmate converted `10110100` and got "6C₁₆." Their scratch work shows they grouped it as
+      `1 0110 100` - starting a new group at the very first bit instead of from the right.
+
+  - type: choice
+    question: What is the actual correct hexadecimal value of `10110100`, grouped correctly?
+    options:
+      - "6C₁₆ (their answer)"
+      - "B4₁₆"
+      - "AD₁₆"
+    correct: 1
+    explanation: >
+      Grouping must always start from the rightmost bit, in fours, all the way to the left:
+      `1011 0100` → 1011 = B, 0100 = 4 → **B4₁₆**. Starting from the wrong end produces uneven,
+      meaningless groups and a wrong answer.
+
+  - type: text
+    title: Confirming It's Not a Classroom Trick
+    content: >
+      This is exactly what a real system does with the same byte - not a simplified teaching version of
+      it:
+
+
+      ```python
+      value = 0b10101101
+      print(bin(value))   # 0b10101101
+      print(hex(value))   # 0xad
+      ```
+
+  - type: completion
+    title: You Can Read in Hex
+    content: >
+      ✓ Byte, hexadecimal, and binary-to-hex grouping - all derived, not memorized
+
+      ✓ Bidirectional conversion, plus a diagnosed misalignment error
+
+
+      Every pattern so far has meant "how much." None of them have had a fixed limit to worry about yet.
+      Continuing this investigation: **How Big Can a Number Get?**

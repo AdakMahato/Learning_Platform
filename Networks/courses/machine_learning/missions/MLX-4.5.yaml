@@ -1,0 +1,448 @@
+id: MLX-4.5
+type: investigation
+arc: 'Arc 4 — Regression: Predicting Numbers'
+experience_number: '4.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 6
+title: When One Feature Isn't Enough
+short_description: The residuals are trying to tell you something the R² score never will.
+difficulty: intermediate
+estimated_time: 100
+prerequisites: []
+objectives:
+- Read a residual-vs-predicted plot and identify healthy vs. concerning patterns.
+- Understand residual diagnostics as a standard part of evaluating a regression model.
+- 'Connect a systematic residual pattern to a specific model inadequacy: a linear model on a nonlinear
+  relationship.'
+- Recognize that model form itself is a choice, not a fixed constraint.
+- Understand that a regression model can use more than one input feature to predict a single target.
+- See a single-feature and multi-feature model fit side by side on real data.
+- Read and apply the multiple linear regression equation for a concrete example.
+- Interpret coefficients as conditional on the model and the other included inputs.
+- Interpret positive, negative, and near-zero coefficients using careful, non-causal language.
+- Consistently include the phrase 'holding the other included inputs fixed.'
+- Understand polynomial regression as a feature transformation, not a fundamentally different kind of
+  learner.
+- Observe underfitting, a useful fit, and overfitting as the polynomial degree increases.
+- Compare training and test error across model complexity levels.
+- Choose model complexity based on test performance, not training performance alone.
+concepts:
+- Residual diagnostics
+- Model form
+- Multiple linear regression
+- Coefficient interpretation
+- Polynomial regression
+- Model complexity
+source_activity_ids:
+- ML-087
+- ML-088
+- ML-089
+- ML-090
+- ML-091
+- ML-092
+- ML-093
+stages:
+- type: text
+  title: Beyond a Single Number
+  content: 'MAE, MSE, RMSE, and R² each summarize error into one number. A residual plot - residuals on
+    the y-axis, predicted values on the x-axis - shows the whole shape of the error at once, and shape
+    can reveal things a single number hides.
+
+    '
+- type: visualization
+  title: Diagnose Four Patterns
+  component: ml_residual_diagnostics
+  require_completion: true
+  config:
+    instance_id: ml087_residuals
+- type: concept
+  title: What to Look For
+  content: 'Four patterns worth recognizing on sight:'
+  sections:
+  - title: Random scatter around zero
+    content: Healthy - no obvious pattern, just noise.
+  - title: Curvature
+    content: The model is systematically wrong in a predictable way - often a sign the true relationship
+      isn't a straight line.
+  - title: Funnel (widening spread)
+    content: The model gets less reliable as predictions get larger (or smaller) - error isn't consistent
+      across the range.
+  - title: Isolated large residuals
+    content: A few specific observations the model handles very badly - worth investigating individually,
+      not just averaging away.
+- type: concept
+  title: A Caution
+  content: 'This is a practical diagnostic habit, not a full course in formal statistical assumptions.
+    Seeing a concerning pattern means "investigate further," not "the model is automatically invalid."
+
+    '
+- type: text
+  title: YOU CAN NOW DIAGNOSE RESIDUAL PATTERNS
+  content: '✓ Correctly identified random, curved, funnel, and outlier-dominated residual patterns
+
+    ✓ Understood residual diagnostics as a standard evaluation habit
+
+
+    Next: what does a systematic residual pattern actually tell you the model is missing?
+
+
+    Continuing this investigation: **What Is the Model Missing?**
+
+    '
+- type: text
+  title: A Genuinely Curved Relationship
+  content: 'Vehicle speed vs. fuel consumption doesn''t behave like distance vs. delivery time - fuel
+    use is high at low speeds (idling, inefficiency), drops to a sweet spot, then rises again at high
+    speeds (drag). Try to fit this with a straight line.
+
+    '
+- type: visualization
+  title: Try Your Best Straight Line
+  component: ml_draggable_line
+  require_completion: true
+  config:
+    instance_id: ml088_line
+    x:
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    - 110
+    y:
+    - 9.8
+    - 8.1
+    - 7.0
+    - 6.4
+    - 6.2
+    - 6.5
+    - 7.2
+    - 8.3
+    - 9.9
+    - 11.8
+    x_label: speed (km/h)
+    y_label: fuel consumption (L/100km)
+    slope_range:
+    - -0.15
+    - 0.15
+    intercept_range:
+    - 0
+    - 15
+    default_slope: 0.0
+    default_intercept: 7.0
+- type: question
+  question: No matter how you angled the line, what did the residual pattern look like — and what does
+    that pattern suggest is happening?
+  feedback: 'No straight line can avoid a systematic pattern here: the residuals form a curve (large in
+    one direction at the extremes, the opposite in the middle, or vice versa depending on the angle chosen).
+    This systematic curvature - not random scatter - is the signature of a linear model applied to a genuinely
+    nonlinear relationship.
+
+    '
+- type: concept
+  title: Model Form Matters
+  content: 'A residual pattern like this doesn''t mean you did the fitting wrong - it means the **model
+    form itself** (a straight line) is a poor match for this relationship, no matter how well it''s fit.
+    Choosing the right kind of model - not just the right parameters - is itself part of the job.
+
+    '
+- type: text
+  title: YOU CAN NOW SPOT A MODEL-FORM PROBLEM
+  content: '✓ Confirmed no straight line avoids a systematic residual pattern on curved data
+
+    ✓ Connected that pattern to model form, not just poor fitting
+
+
+    Next: what if a straight line still might work, just needs more inputs?
+
+
+    Continuing this investigation: **More Than One Feature**
+
+    '
+- type: text
+  title: One Feature Isn't the Whole Story
+  content: 'Every model so far predicted `delivery_time` from `distance_km` alone. But DashDrop actually
+    has more information: traffic, weather, vehicle type. What if the model used more than one of them?
+
+    '
+- type: visualization
+  title: One Feature vs. Two Features
+  component: ml_coefficient_explorer
+  require_completion: true
+  config:
+    instance_id: ml089_compare
+    section: single_vs_multi
+- type: concept
+  title: Still One Target, Now Several Inputs
+  content: 'Nothing about the target changed - it''s still `delivery_time`, a single number. What changed
+    is the number of input features contributing to each prediction: one becomes two (and, in principle,
+    could become many more).
+
+    '
+- type: question
+  question: Why might adding traffic_score as a second feature change the model's training error compared
+    to using distance alone?
+  feedback: 'If traffic genuinely affects delivery time independently of distance, giving the model access
+    to that information lets it explain patterns that distance alone couldn''t - often (though not guaranteed)
+    reducing error, since the model now has more relevant evidence to work with.
+
+    '
+- type: text
+  title: YOU UNDERSTAND MULTIPLE INPUT FEATURES
+  content: '✓ Compared a single-feature and a two-feature model on the same target
+
+    ✓ Recognized one target can be predicted from several inputs at once
+
+
+    Next: the actual equation for a model with several inputs.
+
+
+    Continuing this investigation: **Multiple Linear Regression**
+
+    '
+- type: text
+  title: Extending the Equation
+  content: '`y = mx + b` had one input. With several inputs, the same idea extends naturally.
+
+    '
+- type: concept
+  title: The Multiple Regression Equation
+  content: '`y = β₀ + β₁x₁ + β₂x₂ + ... + βₖxₖ`'
+  sections:
+  - title: y
+    content: The prediction, same as before.
+  - title: β₀ (beta-zero)
+    content: The intercept - the same role as b in the simple case.
+  - title: x₁, x₂, ..., xₖ
+    content: Each individual input feature.
+  - title: β₁, β₂, ..., βₖ
+    content: Each feature's own coefficient - its own slope, specifically for that feature.
+- type: visualization
+  title: A Tiny Worked Example
+  component: ml_coefficient_explorer
+  require_completion: true
+  config:
+    instance_id: ml090_equation
+    section: equation
+- type: concept
+  title: One Important Caution
+  content: '**Coefficient interpretation is conditional on the model and the other included inputs.**
+    What a coefficient "means" depends on which other features are in the model alongside it - the same
+    feature can get a different coefficient if other relevant inputs are added or removed. Avoid simplistic
+    causal language like "distance causes X minutes of delay" - the next activity practices this carefully.
+
+    '
+- type: text
+  title: YOU CAN NOW APPLY THE MULTIPLE REGRESSION EQUATION
+  content: '✓ Read every term of y = β₀ + β₁x₁ + β₂x₂ + ... + βₖxₖ
+
+    ✓ Calculated a prediction from a concrete multi-feature equation by hand
+
+
+    Next: interpret each coefficient carefully, one at a time.
+
+
+    Continuing this investigation: **Read the Coefficients Carefully**
+
+    '
+- type: text
+  title: The Exact Wording Matters
+  content: 'A coefficient''s number is easy to read. Saying what it *means*, without overclaiming, is
+    the actual skill.
+
+    '
+- type: concept
+  title: The Correct Template
+  content: '**"Holding the other model inputs fixed, a one-unit increase in [feature] is associated with
+    a [coefficient]-unit increase (or decrease) in the model''s predicted target."**
+
+    '
+  sections:
+  - title: Why this exact wording
+    content: '"Holding other inputs fixed" acknowledges the coefficient''s meaning depends on the rest
+      of the model. "Associated with" - not "causes" - acknowledges that a fitted association is not proof
+      of a causal mechanism.
+
+      '
+- type: visualization
+  title: Interpret Three Coefficients
+  component: ml_coefficient_explorer
+  require_completion: true
+  config:
+    instance_id: ml091_interpret
+    section: interpret
+- type: question
+  question: A coefficient could be nearly zero even if the underlying feature genuinely matters in reality.
+    Why might that happen?
+  feedback: 'A few reasons: the feature might be redundant with another feature already in the model (its
+    unique contribution gets absorbed elsewhere), the relationship might be nonlinear (a linear coefficient
+    can''t capture a genuinely curved effect), or the feature''s real-world effect might simply be small
+    in this particular dataset.
+
+    '
+- type: concept
+  title: Association, Not Causation
+  content: 'This deserves repeating: a regression coefficient describes a pattern the model found in data.
+    It does not, on its own, prove that changing the input would actually cause the target to change in
+    the real world.
+
+    '
+- type: text
+  title: YOU CAN NOW INTERPRET COEFFICIENTS CAREFULLY
+  content: '✓ Interpreted positive, negative, and near-zero coefficients correctly
+
+    ✓ Used "holding other inputs fixed" consistently
+
+    ✓ Avoided causal language throughout
+
+
+    Next: what if the real relationship isn''t a straight line at all?
+
+
+    Continuing this investigation: **Polynomial Curves**
+
+    '
+- type: text
+  title: Back to Speed and Fuel
+  content: 'ML-088 showed a straight line can''t capture the speed/fuel-consumption relationship well.
+    What if the model were allowed to curve?
+
+    '
+- type: visualization
+  title: Increase the Degree
+  component: ml_polynomial_viewer
+  require_completion: true
+  config:
+    instance_id: ml092_poly
+    section: explore
+    x:
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    - 110
+    y:
+    - 9.8
+    - 8.1
+    - 7.0
+    - 6.4
+    - 6.2
+    - 6.5
+    - 7.2
+    - 8.3
+    - 9.9
+    - 11.8
+- type: concept
+  title: Polynomial Regression Is Still Linear Regression
+  content: 'This isn''t a fundamentally new kind of model. **Polynomial regression is a feature transformation**:
+    instead of giving the model just `x`, you also give it `x²`, `x³`, and so on, then fit an ordinary
+    linear model on those transformed features.
+
+    '
+  sections:
+  - title: Linear model on original feature vs. linear model on polynomial features
+    content: y = m·x + b is linear in x. y = a·x² + m·x + b is still LINEAR in its coefficients (a, m,
+      b) - it's just being applied to a transformed input (x²) alongside the original one.
+- type: question
+  question: Describe what happened as you increased the degree from 1 to 5 - specifically, what changed
+    about how well the curve fit versus how it looked.
+  feedback: 'Degree 1 (a straight line) clearly underfits - it can''t follow the real U-shape at all.
+    Degree 2 or 3 track the real shape well. By degree 5, the curve starts bending in ways that seem to
+    chase individual points rather than the overall trend - a visual sign of overfitting, even though
+    its training error looks the best of all.
+
+    '
+- type: concept
+  title: 'Reinforcement: Underfitting and Overfitting'
+  content: 'This is exactly Arc 1''s underfitting/overfitting lesson, now visible as an actual curve:
+    too simple (straight line) misses real structure; too flexible (very high degree) starts fitting noise
+    instead of signal.
+
+    '
+- type: text
+  title: YOU UNDERSTAND POLYNOMIAL REGRESSION CONCEPTUALLY
+  content: '✓ Increased polynomial degree and watched underfitting turn into overfitting
+
+    ✓ Understood polynomial regression as a feature transformation, not a new kind of learner
+
+
+    Next: don''t just eyeball it - measure which degree actually generalizes best.
+
+
+    Continuing this investigation: **How Complex Should the Model Be?**
+
+    '
+- type: text
+  title: Eyeballing Isn't Enough
+  content: 'The last activity let you eyeball degree 1 through 5. This time, measure it properly: train
+    on half the data, test on the other half, for each degree.
+
+    '
+- type: visualization
+  title: Compare Training vs. Test Error by Degree
+  component: ml_polynomial_viewer
+  require_completion: true
+  config:
+    instance_id: ml093_compare
+    section: compare
+    x:
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    - 70
+    - 80
+    - 90
+    - 100
+    - 110
+    y:
+    - 9.8
+    - 8.1
+    - 7.0
+    - 6.4
+    - 6.2
+    - 6.5
+    - 7.2
+    - 8.3
+    - 9.9
+    - 11.8
+- type: question
+  question: Based on the table, does training MSE keep dropping as degree increases? Does test MSE do
+    the same thing?
+  feedback: 'Training MSE typically keeps dropping (or staying flat) as degree increases - a higher-degree
+    polynomial can always fit the training points at least as well. Test MSE usually does NOT keep dropping
+    - past some point, added flexibility starts hurting performance on data the model wasn''t fit to.
+
+    '
+- type: concept
+  title: Connecting Three Arcs
+  content: 'This single comparison ties together: **Arc 1** (underfitting/overfitting, generalization),
+    **Arc 3** (train/test splitting, never trusting training performance alone), and this arc''s own cost-function
+    and complexity ideas. This same train-vs-test comparison is exactly what MLX-4.3''s validation and
+    cross-validation material formalized - a single train/test split here, repeated k-fold splits there,
+    same underlying discipline.
+
+    '
+- type: completion
+  title: YOU CAN NOW CHOOSE MODEL COMPLEXITY RESPONSIBLY
+  content: '✓ Compared training and test error across five complexity levels
+
+    ✓ Chose a degree based on test performance, not the most flexible option by default
+
+
+    You now have a complete regression toolkit. Next: use all of it, start to finish, on a real project.
+
+
+    Continuing this investigation: **The Regression Lab**
+
+    '

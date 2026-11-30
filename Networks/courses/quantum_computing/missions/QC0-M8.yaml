@@ -1,0 +1,69 @@
+id: QC0-M8
+type: capstone
+arc: 'Arc 0 — The Quantum Briefing: Beyond the Bit'
+experience_number: '0.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: 'Readiness Check: Explain a Qubit Without the Myths'
+short_description: The briefing is almost over. Before the team starts the mathematical workshop, each member must be able
+  to explain a qubit without the myths, and to know which maths to refresh.
+difficulty: beginner
+estimated_time: 26
+objectives:
+- Explain a qubit operationally and correctly, and identify the maths that may need refreshing before Arc 1.
+stages:
+- type: visualization
+  design_id: M8-S1
+  title: 'S1: Back to the original claim'
+  component: qc_stage
+  config:
+    stage_id: QC0-M8-S1
+- type: visualization
+  design_id: M8-S2
+  title: 'S2: Myth triage'
+  component: qc_stage
+  config:
+    stage_id: QC0-M8-S2
+  require_completion: true
+- type: visualization
+  design_id: M8-S3
+  title: 'S3: Explain a qubit'
+  component: qc_stage
+  config:
+    stage_id: QC0-M8-S3
+  require_completion: true
+- type: visualization
+  design_id: M8-S4
+  title: 'S4: Probability readiness'
+  component: qc_stage
+  config:
+    stage_id: QC0-M8-S4
+- type: visualization
+  design_id: M8-S5
+  title: 'S5: Complex and vector readiness (optional)'
+  component: qc_stage
+  config:
+    stage_id: QC0-M8-S5
+- type: visualization
+  design_id: M8-S6
+  title: 'S6: Transfer challenge'
+  component: qc_stage
+  config:
+    stage_id: QC0-M8-S6
+  require_completion: true
+- type: visualization
+  design_id: M8-S7
+  title: 'S7: Arc synthesis - concept map'
+  component: qc_stage
+  config:
+    stage_id: QC0-M8-S7
+  require_completion: true
+- type: visualization
+  design_id: M8-S8
+  title: 'S8: Arc 0 complete - hand-off to Arc 1'
+  component: qc_stage
+  config:
+    stage_id: QC0-M8-S8
+- type: completion
+  title: QC0-M8 complete
+  content: You passed the 4 assessed gate(s) of this mission. You can explain a qubit operationally, without the myths.

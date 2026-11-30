@@ -1,0 +1,85 @@
+id: ML-059
+
+type: lab
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "The Split You Must Make"
+
+short_description: "100 examples. Before you train anything, decide how to divide them - and why each piece exists."
+
+difficulty: beginner
+
+estimated_time: 20
+
+prerequisites: []
+
+objectives:
+  - "Allocate data across train / validation / test and explain the distinct role each piece plays."
+  - "Reject the idea that one fixed split proportion is always correct."
+
+concepts:
+  - "Train/validation/test split"
+
+stages:
+  - type: text
+    title: "100 Examples. Now What?"
+    content: >
+      You have 100 historical examples ready to use. Before training anything, what should you do with them
+      first? Experiment with dividing them below.
+
+  - type: visualization
+    title: "Allocate the Data"
+    component: ml_data_split_lab
+    require_completion: true
+    config:
+      instance_id: ml059_split
+      total: 100
+
+  - type: text
+    title: "Three Roles, Not Three Copies"
+    content: >
+      - **Training** — used to learn the model's parameters directly.
+
+      - **Validation** — used to compare and tune choices (which settings, which features, which model)
+      without ever touching the test set.
+
+      - **Test** — the final, untouched check on how the finished system performs on data it has genuinely
+      never seen or influenced.
+
+
+      The exact percentages (70/15/15, 80/10/10, or others) depend on the problem and how much data you have
+      - there's no single number that's always correct.
+
+  - type: choice
+    question: "True or False: the test set is basically a second training set you can use if you run out of training data."
+    options:
+      - "True - more data is more data"
+      - "False - using it to train would destroy its ability to serve as an honest final check"
+    correct: 1
+    feedback_correct: "Right. The test set's entire value comes from being untouched during development - folding it into training would make the final evaluation meaningless."
+    feedback_incorrect: "False. The test set's value depends entirely on staying untouched during development - using it for training would remove its ability to serve as an honest final check."
+
+  - type: choice
+    question: "True or False: there is one universally correct train/validation/test proportion that should always be used."
+    options:
+      - "True - always use 70/15/15"
+      - "False - the right split depends on the problem and how much data is available"
+    correct: 1
+    feedback_correct: "Right. 70/15/15 is a common starting point, not a law - with very little data, you might use a different balance, and some workflows skip a separate validation set entirely in favor of cross-validation."
+    feedback_incorrect: "False. There's no universal proportion - the right split depends on the problem and how much data you actually have."
+
+  - type: completion
+    title: "YOU CAN NOW SPLIT DATA WITH PURPOSE"
+    content: >
+      ✓ Allocated data across train / validation / test with a clear reason for each share
+
+      ✓ Explained the distinct role each split plays
+
+      ✓ Rejected the idea of one universally correct split proportion
+
+
+      Next: what actually happens if the test set doesn't stay untouched?
+
+
+      Next: **Why the Test Set Must Wait**

@@ -1,0 +1,82 @@
+id: ML-011
+
+type: story
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "The Memorization Trap"
+
+short_description: "A school's model scored 100% on training data. Then it met real new students."
+
+difficulty: intermediate
+
+estimated_time: 16
+
+prerequisites: []
+
+objectives:
+  - "Observe, by direct manipulation, how test error can rise even as training error keeps falling."
+  - "Explain overfitting in plain language, without using the phrase 'too intelligent.'"
+
+concepts:
+  - "Model Complexity"
+  - "Overfitting"
+  - "Generalization Gap"
+  - "Training Error"
+  - "Test Error"
+
+stages:
+  - type: text
+    title: "A School's New Model"
+    content: >
+      A school built a model to identify students who may need additional academic support.
+
+
+      **Training accuracy = 100%.** The team celebrates.
+
+
+      Then they try it on this year's actual new students: **Accuracy = 58%.**
+
+
+      Something went badly wrong. You're the investigator.
+
+  - type: visualization
+    title: "Turn the complexity dial yourself"
+    component: ml_complexity_dial
+    require_completion: true
+    config:
+      instance_id: ml011_dial
+      x_max: 10
+      scenario_label: "The School's Model — Simple to Complex"
+
+  - type: question
+    question: "At what point did the model stop capturing the general pattern and start fitting peculiarities of the training examples? What did you notice happen to the two lines?"
+    feedback: "Training error kept falling the whole time - more complexity always fits the training data at least as well. Test error fell for a while, then turned back up. That turn is the moment worth remembering."
+
+  - type: concept
+    title: "Overfitting"
+    content: >
+      What you just watched has a name.
+    sections:
+      - title: "Overfitting"
+        content: >
+          **The model has become too closely adapted to the training data for the amount and
+          quality of evidence available.** Past a certain complexity, it stops learning the general
+          pattern and starts fitting quirks specific to the training examples - quirks that don't
+          hold up for genuinely new students, which is exactly why the school's real-world accuracy
+          collapsed to 58% despite a perfect training score.
+      - title: "Not \"too intelligent\""
+        content: >
+          It's tempting to say the model got "too smart" - resist that. It didn't get smarter; it
+          got *less useful*, by focusing on the wrong thing: matching training examples exactly,
+          instead of learning what generalizes.
+
+  - type: completion
+    title: "You've Met Overfitting"
+    content: >
+      ✓ Watched training error and test error diverge, live
+
+      ✓ Overfitting, explained correctly - not "too smart," but too closely fit to training data
+
+
+      Next up: **Too Simple, Too Complicated**

@@ -1,0 +1,97 @@
+id: CC-1.1
+type: investigation
+arc: Arc 1 — Design Your Own Language
+experience_number: '1.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 7
+title: The Language Detective
+short_description: The Foundry has a compiler architecture but no precise definition of the language it compiles. Investigate what makes a string belong to a language.
+difficulty: beginner
+estimated_time: 45
+objectives:
+  - Explain that a programming language is a set of strings defined by rules, not "some text."
+  - Determine language membership under a given rule and recognize when a question is not yet decidable.
+  - Apply the membership idea to ForgeLang.
+concepts:
+  - Formal Language
+  - Language Membership
+stages:
+  - type: visualization
+    title: "Foundry Assignment"
+    component: cc_language_detective
+    require_completion: true
+    config:
+      mode: foundry_assignment
+
+  - type: visualization
+    title: "Language or Random Text?"
+    component: cc_language_detective
+    require_completion: true
+    config:
+      mode: language_or_random
+
+  - type: visualization
+    title: "Formal Language Introduction"
+    component: cc_language_detective
+    require_completion: true
+    config:
+      mode: formal_intro
+
+  - type: visualization
+    title: "Language Membership Game"
+    component: cc_language_detective
+    require_completion: true
+    config:
+      mode: membership_game
+
+  - type: visualization
+    title: "Change the Rule"
+    component: cc_language_detective
+    require_completion: true
+    config:
+      mode: change_the_rule
+
+  - type: visualization
+    title: "Apply to ForgeLang"
+    component: cc_language_detective
+    require_completion: true
+    config:
+      mode: apply_to_forgelang
+
+  - type: visualization
+    title: "What We Know / Don't Know"
+    component: cc_language_detective
+    require_completion: true
+    config:
+      mode: know_dont_know
+
+  - type: visualization
+    title: "Language Detective Case"
+    component: cc_language_detective
+    require_completion: true
+    config:
+      mode: detective_case
+
+  - type: visualization
+    title: "Compiler Forge Project: Updated"
+    component: cc_language_detective
+    require_completion: true
+    config:
+      mode: artifact_update
+
+  - type: completion
+    title: "A Language Is a Set of Rules"
+    content: >
+      ✓ Discovered that language membership depends on rules, not intuition
+
+
+      ✓ Played the membership game and swapped rules to see the model genuinely change
+
+
+      ✓ Connected the membership idea to ForgeLang
+
+
+      ✓ Solved a brand-new Language Detective Case
+
+
+      Next: **Inside a String** - the precise vocabulary this investigation will need.

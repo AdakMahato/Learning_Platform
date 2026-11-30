@@ -1,0 +1,116 @@
+id: CC-12.6
+type: investigation
+arc: Arc 12 — Making Programs Better
+experience_number: '12.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "When Optimization Goes Wrong"
+short_description: "Optimizer debugging: an optimized program is wrong - find the first behavioral difference, the failing precondition and the false assumption, then repair or reject and verify."
+difficulty: advanced
+estimated_time: 90
+objectives:
+  - "Locate the first behavioral difference between a baseline and its optimized version."
+  - "Find the failing precondition and the invalid assumption behind it."
+  - "Repair or reject the candidate, verify the repair and file the incident."
+concepts:
+  - Optimization Debugging
+  - Transformation Provenance
+  - Optimization Fingerprint
+  - Stale Candidate
+  - Optimization Regression
+  - Optimization Validation
+stages:
+  - type: visualization
+    title: "The Optimized Program Is Wrong"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: wrong_result
+
+  - type: visualization
+    title: "Original vs Optimized"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: original_vs_optimized
+
+  - type: visualization
+    title: "Find the First Behavioral Difference"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: first_difference
+
+  - type: visualization
+    title: "Inspect the Transformation"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: inspect_transformation
+
+  - type: visualization
+    title: "Check Its Preconditions"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: check_preconditions
+
+  - type: visualization
+    title: "Find the Invalid Assumption"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: invalid_assumption
+
+  - type: visualization
+    title: "Build the Counterexample"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: build_counterexample
+
+  - type: visualization
+    title: "Classify the Optimizer Bug"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: classify_bug
+
+  - type: visualization
+    title: "Repair the Rule or Reject the Candidate"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: repair_or_reject
+
+  - type: visualization
+    title: "Re-run Both Versions"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: rerun_both
+
+  - type: visualization
+    title: "Verify Behavior Preservation"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: verify_preservation
+
+  - type: visualization
+    title: "File the Optimization Incident"
+    component: cc_arc12_m6_when_optimization_goes_wrong
+    require_completion: true
+    config:
+      mode: file_incident
+
+  - type: completion
+    title: "When Optimization Goes Wrong: Complete"
+    content: >
+      ✓ You diagnosed a wrong optimization from real evidence.
+
+      ✓ You repaired the candidate and verified it against the unchanged baseline.
+
+      ✓ You kept an old verification from posing as current.
+
+      Next: the next mission puts the whole pipeline together.

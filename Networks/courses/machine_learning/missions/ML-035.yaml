@@ -1,0 +1,128 @@
+id: ML-035
+
+type: workshop
+
+section: "Arc 2 — The Language of Data"
+
+title: "The Data Briefing"
+
+short_description: "Five things the DashDrop manager should know before anyone builds a model."
+
+difficulty: intermediate
+
+estimated_time: 30
+
+prerequisites: []
+
+objectives:
+  - "Synthesize Arc 2's toolkit into a short, professional-style data briefing."
+  - "Explain, without being fed exact wording, why understanding data matters before modeling it."
+
+concepts:
+  - "Dataset"
+  - "Feature"
+  - "Mean"
+  - "Standard Deviation"
+  - "Distribution"
+  - "Outlier"
+
+stages:
+  - type: text
+    title: "You're Presenting to the Manager"
+    content: >
+      You're back with DashDrop's operations manager - the same one who first opened
+      `deliveries.csv` with you, all the way back in Open the Dataset.
+
+
+      Your job now: **"Here are five things you should know about this dataset before we build a
+      model."**
+
+
+      There's no single correct list - build your own briefing using what you actually found.
+
+  - type: question
+    question: "1. Dataset size: how many observations and how many variables does the deliveries dataset have?"
+    feedback: "The full dataset has 842 deliveries (observations) and 7 variables - the same numbers from Open the Dataset."
+
+  - type: question
+    question: "2. Variable roles: which variables would most plausibly be features, and which would be the target, if the task were 'predict delivery time'?"
+    feedback: "delivery_time is the natural target. distance_km, weather, traffic, vehicle_type, and order_value are all plausible features. delivery_id is an identifier, not a feature."
+
+  - type: question
+    question: "3. Center: state at least one center measure (mean, median, or mode) for delivery time, and what it tells you."
+    feedback: "Any of the three is acceptable here, as long as you can say what it represents - e.g. 'the median delivery time tells us what a typical delivery looks like, without being pulled by a few unusually long ones.'"
+
+  - type: question
+    question: "4. Spread: state at least one spread measure (range or standard deviation) for delivery time, and what it tells you."
+    feedback: "Either is acceptable - the key is explaining that spread tells you how consistent (or inconsistent) delivery times are, which the center alone can't tell you."
+
+  - type: question
+    question: "5. Distribution: describe one insight about the shape of delivery times - is it symmetric, skewed, anything unusual?"
+    feedback: "Delivery times commonly skew right in this kind of data - most deliveries cluster in a normal range, with a smaller number stretching out much longer."
+
+  - type: question
+    question: "6. Data quality: describe one outlier or data-quality observation worth mentioning, and how you'd want to investigate it rather than just deleting it."
+    feedback: "Any specific unusual observation you noticed (e.g. an unusually long delivery time) is acceptable, as long as your answer treats it as worth investigating rather than automatically removing."
+
+  - type: question
+    question: "7. An original finding: state one relationship or pattern you discovered using a chart, a filter, or a group-by - something not simply handed to you."
+    feedback: "Anything genuinely investigated is acceptable here - for example, 'deliveries appear to take longer in rainy weather' or 'car deliveries average less time per kilometer than bike deliveries on longer routes.'"
+
+  - type: text
+    title: "One Last Question"
+    content: >
+      Before we move on, one more thing worth asking yourself.
+
+  - type: question
+    question: "Why should we understand a dataset before training a model?"
+    feedback: >
+      Strong answers touch on: identifying data-quality issues before they mislead a model,
+      understanding distributions so results can be interpreted correctly, identifying which
+      variables are actually useful evidence, recognizing suspicious data before it's blindly
+      trusted, understanding exactly what the model will actually learn from, and avoiding fitting
+      a model to data nobody has actually looked at. Exact wording doesn't matter - the reasoning
+      does.
+
+  - type: completion
+    title: "YOU CAN NOW INVESTIGATE A DATASET"
+    content: >
+      ✓ Identify observations and variables
+
+      ✓ Distinguish features and targets
+
+      ✓ Recognize basic data types
+
+      ✓ Calculate mean, median and mode
+
+      ✓ Understand range and variance
+
+      ✓ Calculate and interpret standard deviation
+
+      ✓ Read distributions
+
+      ✓ Investigate outliers
+
+      ✓ Choose useful visualizations
+
+      ✓ Inspect a DataFrame
+
+      ✓ Filter data
+
+      ✓ Group and aggregate data
+
+      ✓ Produce a basic data briefing
+
+
+      You understand the data now.
+
+
+      But there's a problem.
+
+
+      Real-world data is rarely this clean.
+
+
+      Let's prepare it.
+
+
+      Next: **Arc 3 — The Messy Dataset**

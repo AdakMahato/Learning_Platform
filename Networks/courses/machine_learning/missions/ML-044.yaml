@@ -1,0 +1,107 @@
+id: ML-044
+
+type: lab
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Teach the Machine About Categories"
+
+short_description: "Bike, Car, Scooter — a model can't add, subtract, or compare words. What do we do?"
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Recognize why naive numeric labels create a false ordering among categories."
+  - "Understand and apply one-hot encoding as a safe alternative."
+
+concepts:
+  - "Encoding"
+  - "One-hot encoding"
+
+stages:
+  - type: text
+    title: "A Column That Isn't a Number"
+    content: >
+      `vehicle_type` can be Bike, Car, or Scooter. Most models expect numbers, not words. How do
+      we turn this into something a model can use?
+
+  - type: visualization
+    title: "The Tempting Shortcut"
+    component: ml_encoding_lab
+    require_completion: true
+    config:
+      instance_id: ml044_bad
+      section: bad
+      categories: ["Bike", "Car", "Scooter"]
+
+  - type: question
+    question: "What's wrong with assigning Bike=1, Car=2, Scooter=3?"
+    feedback: >
+      It invents a numeric ordering and distance that doesn't exist in reality - the model may
+      now "believe" Car is closer to Bike than Scooter is, or that Scooter is somehow "more" than
+      Bike, purely because of the arbitrary numbers we chose. Nothing about real vehicle types
+      supports that.
+
+  - type: concept
+    title: "One-Hot Encoding"
+    content: >
+      Instead of one column with an artificial order, give each category its own column,
+      filled with 1 (present) or 0 (absent).
+    sections:
+      - title: "The mapping"
+        content: "Bike → [1, 0, 0]  ·  Car → [0, 1, 0]  ·  Scooter → [0, 0, 1]"
+      - title: "Why this fixes the problem"
+        content: >
+          No column is numerically "bigger" than another, and no category is closer to any other
+          category than any other pair - exactly matching the fact that these are just different
+          labels with no natural order.
+
+  - type: visualization
+    title: "Try It Yourself"
+    component: ml_encoding_lab
+    require_completion: true
+    config:
+      instance_id: ml044_onehot
+      section: onehot
+      categories: ["Bike", "Car", "Scooter"]
+
+  - type: concept
+    title: "Optional: When Isn't One-Hot the Answer?"
+    content: "One-hot isn't the only encoding technique - and it isn't always the best fit."
+    sections:
+      - title: "Binary categories"
+        content: "A category with only two values (e.g. is_weekend: yes/no) can just become a single 0/1 column - one-hot on two categories is redundant."
+      - title: "Ordinal categories"
+        content: "Some categories genuinely have an order - e.g. delivery_priority: Low, Medium, High. Here, label encoding (Low=0, Medium=1, High=2) can be appropriate, because the order is real, not invented."
+      - title: "Many categories"
+        content: "One-hot encoding a column with hundreds of unique categories creates hundreds of new columns - other techniques exist for that case, but they're beyond this course's core path."
+
+  - type: choice
+    question: "delivery_priority has values Low, Medium, High, with a genuine real-world order. Which encoding fits best?"
+    options:
+      - "One-hot encoding, exactly like vehicle_type"
+      - "Label encoding (e.g. Low=0, Medium=1, High=2), since the order is real"
+      - "No encoding is possible for this column"
+    correct: 1
+    feedback_correct: "Right - when categories have a genuine order, encoding that preserves the order (label encoding) is appropriate, unlike vehicle_type where no such order exists."
+    feedback_incorrect: "vehicle_type had no real order, which is why one-hot made sense there. Low/Medium/High genuinely IS ordered, so label encoding is a better fit here."
+
+  - type: completion
+    title: "YOU CAN NOW ENCODE CATEGORICAL DATA"
+    content: >
+      ✓ Identified the false-ordering problem with naive label encoding
+
+      ✓ Applied one-hot encoding forward and in reverse
+
+      ✓ Recognized when label encoding is actually appropriate
+
+
+      Categories are handled. Next: what happens when numeric columns are on wildly different
+      scales?
+
+
+      Next: **The Scale Problem**

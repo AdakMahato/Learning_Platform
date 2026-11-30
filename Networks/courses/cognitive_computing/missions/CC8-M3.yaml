@@ -1,0 +1,100 @@
+id: CC8-M3
+type: lab
+arc: Arc 8 — The Time-Window Machine · state-space window memory and Legendre read-out
+experience_number: '8.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: The Legendre Lens
+short_description: Use low-order shifted Legendre basis functions to encode shape. Evaluate P0/P1/P2 under a declared convention.
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- Evaluate p0/p1/p2 under a declared convention.
+- 'Work through real computations in: Normalize the Window; Constant Mode; Linear Mode; Quadratic Curvature.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC8-M3-S1
+  title: Legendre Shape Zoo
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: basis
+    view: zoo
+    intro: Inspect P0, P1 and P2 on normalized look-back coordinate r∈[0,1]. Change polynomial order.
+- type: visualization
+  design_id: CC8-M3-S2
+  title: Normalize the Window
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: basis
+    view: normalize
+    intro: Map physical look-back τ to r=τ/θ. Choose τ and θ.
+- type: visualization
+  design_id: CC8-M3-S3
+  title: Constant Mode
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: basis
+    view: constant
+    intro: Interpret P0=1 as a constant component. Change signal offset.
+- type: visualization
+  design_id: CC8-M3-S4
+  title: Linear Mode
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: basis
+    view: linear
+    intro: Interpret P1=2r−1 across the window. Move look-back position.
+- type: visualization
+  design_id: CC8-M3-S5
+  title: Quadratic Curvature
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: basis
+    view: quadratic
+    intro: Inspect P2(r)=6r²−6r+1 under the stated shifted basis convention. Compare P0/P1/P2 contributions.
+- type: visualization
+  design_id: CC8-M3-S6
+  title: Orthogonal-Shape Intuition
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: basis
+    view: shapes
+    intro: Explore how basis modes differ over the interval. Overlay basis curves.
+- type: visualization
+  design_id: CC8-M3-S7
+  title: Dimension Adds Detail
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: basis
+    view: dimension
+    intro: Compare low- and higher-order basis sets. Set d from 1 to 6.
+- type: visualization
+  design_id: CC8-M3-S8
+  title: Basis Audit
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: basis
+    view: audit
+    intro: Check polynomial values against independent reference. Select r and d.
+- type: completion
+  title: Lens Ground
+  content: '✓ Calculated: P₁(0.25) = −0.5, P₂(0.25) = −0.125 and P₂(0.5) = −0.5 in the shifted convention (r = τ/θ in [0, 1]); a constant input of 1 settles at m ≈ (1, 0, 0,
+    …).
+
+
+    ✓ Interpretation: Higher-order modes add curvature to the read-out, and a constant signal lives entirely in the constant mode.
+
+
+    ✓ Limitation: A few smooth basis functions cannot represent arbitrary detail, and nothing is defined beyond r = 1.
+
+
+    *Next: build the recurrence itself.*'

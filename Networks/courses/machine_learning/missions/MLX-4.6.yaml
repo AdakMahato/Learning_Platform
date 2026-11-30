@@ -1,0 +1,769 @@
+id: MLX-4.6
+type: workshop
+arc: 'Arc 4 — Regression: Predicting Numbers'
+experience_number: '4.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 6
+title: Build the Regression System
+short_description: 'Real code, a real dataset, and a manager who wants a straight answer: can we trust
+  this model?'
+difficulty: intermediate
+estimated_time: 125
+prerequisites: []
+objectives:
+- Fit a real scikit-learn LinearRegression on a small dataset.
+- Connect fit() and predict() explicitly back to Arc 1's introduction of those exact terms.
+- Inspect a fitted model's slope and intercept via model.coef_ and model.intercept_.
+- Confirm a manual y = mx + b calculation against model.predict() on the same input.
+- 'Order and execute a complete regression workflow: inspect, fit, predict, evaluate, diagnose.'
+- Reuse Arc 3 preprocessing discipline rather than re-learning it from scratch.
+- Diagnose common regression pipeline failures from symptoms and evidence.
+- Practice professional debugging reasoning rather than recalling a fixed checklist.
+- Synthesize scatter-plot inspection, metrics, R², and residual diagnostics into one coherent review.
+- Justify each judgment with reasoning rather than a memorized checklist.
+- Independently construct a complete regression workflow on an unfamiliar dataset.
+- Justify a final recommendation based on the full body of evidence, not a single metric.
+concepts:
+- fit()
+- predict()
+- Coefficient
+- Regression workflow
+- Data leakage
+- Model diagnosis
+- Model review
+- Baseline
+- R²
+source_activity_ids:
+- ML-082
+- ML-083
+- ML-094
+- ML-095
+- ML-096
+- ML-097
+stages:
+- type: text
+  title: From Concept to Code
+  content: 'Everything so far - the line, the residuals, least squares, the cost function, gradient descent
+    - is what actually happens inside a single line of code: `model.fit(X, y)`.
+
+    '
+- type: concept
+  title: Introducing scikit-learn
+  content: 'scikit-learn is a widely-used Python machine-learning library. We''ll use one very small piece
+    of it: `LinearRegression`.
+
+    '
+  sections:
+  - title: X and y
+    content: X holds the input feature(s) (here, study_hours). y holds the target (exam_score).
+  - title: fit()
+    content: Learns the best slope and intercept from the training data - exactly the fitting process
+      from the last three activities, done automatically.
+  - title: predict()
+    content: Uses the learned line to produce predictions for new inputs.
+- type: visualization
+  title: Fit and Predict
+  component: ml_regression_fit_lab
+  require_completion: true
+  config:
+    instance_id: ml082_fit
+    section: fit_predict
+    x:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    y:
+    - 42
+    - 48
+    - 55
+    - 58
+    - 63
+    - 68
+    - 74
+    - 78
+    - 84
+    - 90
+    x_label: study_hours
+    y_label: exam_score
+- type: concept
+  title: 'Reinforcement: Same fit()/predict() From Arc 1'
+  content: 'This is exactly the same two-step pattern Arc 1 first introduced: `fit()` learns from training
+    data, `predict()` produces outputs for new inputs. The only thing that''s changed is what''s being
+    predicted - a genuine number, instead of a category.
+
+    '
+- type: text
+  title: YOU'VE FIT A REAL REGRESSION MODEL
+  content: '✓ Ran a real LinearRegression fit() on real data
+
+    ✓ Generated a real prediction with predict()
+
+    ✓ Connected this directly back to Arc 1''s fit()/predict() introduction
+
+
+    Next: look inside the model you just fit.
+
+
+    Continuing this investigation: **Read the Model**
+
+    '
+- type: text
+  title: What Did fit() Actually Learn?
+  content: '`model.fit(X, y)` didn''t just make predictions appear - it found specific numbers for slope
+    and intercept. You can read them directly.
+
+    '
+- type: visualization
+  title: Inspect and Verify
+  component: ml_regression_fit_lab
+  require_completion: true
+  config:
+    instance_id: ml083_read
+    section: read_model
+    x:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    y:
+    - 42
+    - 48
+    - 55
+    - 58
+    - 63
+    - 68
+    - 74
+    - 78
+    - 84
+    - 90
+    x_label: study_hours
+    y_label: exam_score
+- type: concept
+  title: Coefficients Are Learned, Not Chosen
+  content: '`model.coef_` and `model.intercept_` are the exact m and b from `y = mx + b` - but neither
+    was picked by a person. Both were found by the fitting process (least squares, via gradient descent
+    or an equivalent closed-form method) minimizing cost on the training data.
+
+    '
+- type: question
+  question: If you retrained this same model on a different (but similar) dataset of study hours and exam
+    scores, would you expect model.coef_ to be exactly the same number?
+  feedback: 'Not necessarily exactly the same - coefficients are learned from whatever specific data they''re
+    fit on. A different (even similar) dataset would likely produce a somewhat different slope and intercept,
+    since the fitting process depends entirely on the training data it sees.
+
+    '
+- type: text
+  title: YOU CAN NOW READ A FITTED MODEL
+  content: '✓ Inspected model.coef_ and model.intercept_ directly
+
+    ✓ Verified a hand calculation against model.predict()
+
+    ✓ Understood coefficients as learned, not chosen
+
+
+    Next: is this model actually any good?
+
+
+    Continuing this investigation: **How Good Is the Model?**
+
+    '
+- type: text
+  title: 'A New Context: House Prices'
+  content: 'A real-estate team wants to predict `price` (in $1000s) from `size` (in 100s of square feet).
+    You''ve done every individual piece of this before - now do all of it, in order, on a dataset you
+    haven''t seen yet.
+
+    '
+- type: concept
+  title: The Full Workflow
+  content: 'Twelve steps, always in this order:'
+  sections:
+  - title: inspect → identify target → choose features
+    content: Understand the data before touching it (Arc 2/3 habits).
+  - title: preprocessing → train/test split
+    content: Clean and prepare, then split BEFORE fitting anything (Arc 3's leakage lesson).
+  - title: fit → predict
+    content: Learn parameters from training data, then generate predictions.
+  - title: calculate MAE/MSE/RMSE → inspect R² → inspect residuals → compare with baseline
+    content: Evaluate from multiple angles, never trusting one number alone.
+  - title: explain model quality
+    content: Communicate what you found - the actual point of doing all of this.
+- type: visualization
+  title: Put the Workflow in Order
+  component: ml_pipeline_builder
+  require_completion: true
+  config:
+    instance_id: ml094_workflow
+    slot_count: 12
+    required_ids:
+    - inspect
+    - identify_target
+    - choose_features
+    - preprocessing
+    - split
+    - fit
+    - predict
+    - calc_metrics
+    - inspect_r2
+    - inspect_residuals
+    - compare_baseline
+    - explain_quality
+    distractor_feedback: {}
+    precedence:
+    - - inspect
+      - identify_target
+      - Understand the data before deciding what you're even predicting.
+    - - identify_target
+      - choose_features
+      - Know the target before choosing which inputs might help predict it.
+    - - choose_features
+      - preprocessing
+      - Decide on candidate features before cleaning/transforming them.
+    - - preprocessing
+      - split
+      - Non-parameterized cleaning (Arc 3) happens before splitting.
+    - - split
+      - fit
+      - Fit only on the training side of the split - never before splitting.
+    - - fit
+      - predict
+      - You need a fitted model before you can predict anything.
+    - - predict
+      - calc_metrics
+      - You need predictions before you can measure error against them.
+    - - calc_metrics
+      - inspect_r2
+      - Look at MAE/MSE/RMSE, then bring in R² for a different angle.
+    - - inspect_r2
+      - inspect_residuals
+      - After the summary numbers, look at the shape of the errors.
+    - - inspect_residuals
+      - compare_baseline
+      - Check residual shape, then confirm the model actually beats a simple baseline.
+    - - compare_baseline
+      - explain_quality
+      - Only after all of the above can you honestly explain the model's quality.
+    items:
+    - id: inspect
+      label: Inspect the data
+      icon: 🔍
+    - id: identify_target
+      label: Identify the target
+      icon: 🎯
+    - id: choose_features
+      label: Choose candidate features
+      icon: 🧮
+    - id: preprocessing
+      label: Preprocess (clean, encode, scale as needed)
+      icon: 🧹
+    - id: split
+      label: Train/test split
+      icon: 🔀
+    - id: fit
+      label: Fit the regression model
+      icon: 🏋️
+    - id: predict
+      label: Generate predictions
+      icon: 🔮
+    - id: calc_metrics
+      label: Calculate MAE / MSE / RMSE
+      icon: 📏
+    - id: inspect_r2
+      label: Inspect R²
+      icon: 📊
+    - id: inspect_residuals
+      label: Inspect residuals
+      icon: 🔎
+    - id: compare_baseline
+      label: Compare with a baseline
+      icon: ⚖️
+    - id: explain_quality
+      label: Explain model quality
+      icon: 📝
+- type: visualization
+  title: Fit and Predict
+  component: ml_regression_fit_lab
+  require_completion: true
+  config:
+    instance_id: ml094_fit
+    section: fit_predict
+    x:
+    - 8
+    - 10
+    - 12
+    - 14
+    - 15
+    - 18
+    - 20
+    - 22
+    - 24
+    - 26
+    y:
+    - 150
+    - 175
+    - 205
+    - 230
+    - 240
+    - 275
+    - 305
+    - 320
+    - 360
+    - 385
+    x_label: size (100s sqft)
+    y_label: price ($1000s)
+- type: visualization
+  title: Evaluate on Held-Out Data
+  component: ml_regression_eval_lab
+  require_completion: true
+  config:
+    instance_id: ml094_eval
+    train_x:
+    - 8
+    - 10
+    - 12
+    - 14
+    - 15
+    - 18
+    - 20
+    train_y:
+    - 150
+    - 175
+    - 205
+    - 230
+    - 240
+    - 275
+    - 305
+    test_x:
+    - 22
+    - 24
+    - 26
+    test_y:
+    - 320
+    - 360
+    - 385
+    x_label: size (100s sqft)
+    y_label: price ($1000s)
+- type: visualization
+  title: Beat the Baseline?
+  component: ml_baseline_challenge
+  require_completion: true
+  config:
+    instance_id: ml094_baseline
+    actual:
+    - 150
+    - 175
+    - 205
+    - 230
+    - 240
+    - 275
+    - 305
+    - 320
+    - 360
+    - 385
+    model_predicted:
+    - 155
+    - 172
+    - 200
+    - 227
+    - 240
+    - 270
+    - 298
+    - 325
+    - 355
+    - 390
+- type: question
+  question: Write a short, honest summary of this model's quality - as if reporting to the real-estate
+    team. Cover error size, whether it beats a baseline, and anything you'd want to check next.
+  feedback: 'A strong summary states the error in real units (from MAE/RMSE), confirms whether the model
+    clearly beats the mean-price baseline, and names at least one thing worth checking further (residual
+    shape, whether more features could help, or whether the size range tested generalizes to very different
+    house sizes).
+
+    '
+- type: text
+  title: YOU'VE RUN A COMPLETE REGRESSION WORKFLOW
+  content: '✓ Ordered a full inspect-to-explain regression workflow correctly
+
+    ✓ Fit, predicted, and evaluated a real model on an unfamiliar dataset
+
+    ✓ Compared it against a baseline and communicated your findings
+
+
+    Next: not every regression pipeline is built correctly. Time to find the broken ones.
+
+
+    Continuing this investigation: **Regression Failure Investigation**
+
+    '
+- type: text
+  title: 'Seven Cases, One Job: Diagnose'
+  content: 'You''re the reviewer. Each case below describes a regression system with a real problem. For
+    each, identify what''s wrong, name the evidence that gives it away, and suggest a safer next step.
+
+    '
+- type: question
+  question: 'CASE 1: A model predicting delivery_time gets 99.5% R² on test data. Investigation reveals
+    one of the input features was "actual_delivery_timestamp minus order_timestamp" - almost identical
+    to the target itself. What''s wrong, and what''s the safer next step?
+
+    '
+  feedback: 'Target leakage: a feature that''s essentially a restatement of the target (or derived from
+    information only available after the outcome is known) makes the model look perfect without having
+    learned anything generalizable. The safer next step: remove any feature that couldn''t realistically
+    be known at prediction time, before the outcome has happened.
+
+    '
+- type: question
+  question: 'CASE 2: A team tried five different feature combinations, checking test-set R² after each
+    one, then reported the best result as "the model''s performance." What''s wrong?
+
+    '
+  feedback: 'The test set was used repeatedly during tuning/selection - exactly the leakage pattern from
+    Arc 3 and ML-050. Once the test set influences a choice, it''s no longer a fair, final check. The
+    safer next step: use a separate validation set for comparing options, and touch the test set only
+    once, at the very end.
+
+    '
+- type: question
+  question: 'CASE 3: A model''s overall MSE looks terrible, but MAE looks reasonable. Investigation shows
+    2 of 500 predictions were wildly wrong (errors of 500+ units) while the rest were quite close. What''s
+    happening, and what would you check first?
+
+    '
+  feedback: 'A few extreme outlier errors are dominating MSE because of the squaring, while MAE is far
+    less affected by them (exactly the ML-078 lesson). Check those 2 specific observations first - they
+    may be genuine data errors, unusual edge cases, or a sign the model badly mishandles a specific input
+    range.
+
+    '
+- type: question
+  question: 'CASE 4: A linear model''s residual-vs-predicted plot shows a clear curved pattern, not random
+    scatter. What''s the likely problem?
+
+    '
+  feedback: 'The true relationship is probably nonlinear, and a straight line is systematically missing
+    that curvature (exactly ML-088''s lesson). Worth investigating: a polynomial transformation, a different
+    feature, or a fundamentally different model form.
+
+    '
+- type: question
+  question: 'CASE 5: A model includes 40 features, several of which are near-duplicates of each other
+    (e.g. "region_code" and "region_name" carrying identical information). What''s the concern, and what
+    would Arc 3''s feature-reduction lesson suggest?
+
+    '
+  feedback: 'Redundant features add no new information while increasing complexity - exactly ML-049''s
+    lesson. The safer next step is removing genuinely redundant or irrelevant features rather than assuming
+    "more features is always better."
+
+    '
+- type: question
+  question: 'CASE 6: Training R² = 0.96. Test R² = 0.41. What does this gap suggest, and what would you
+    investigate?
+
+    '
+  feedback: 'A large train/test gap like this is a classic overfitting signal - the model fit the training
+    data (including its noise) far better than it generalizes to new data. Worth checking: model complexity
+    (is it too flexible for the amount of data available?), whether the train/test split is representative,
+    and whether more data or regularization-style techniques might help.
+
+    '
+- type: question
+  question: 'CASE 7: A report states "R² = 0.62, so the model is 62% accurate." What''s wrong with this
+    statement, and how would you correct it?
+
+    '
+  feedback: 'This is exactly the R²-as-accuracy misconception from ML-085. The correction: R² = 0.62 means
+    the model explains a substantial share of the target''s variation relative to a mean-only baseline
+    - it says nothing about a percentage of "correct" predictions, since regression doesn''t have a notion
+    of individual predictions being flatly "correct" or "wrong."
+
+    '
+- type: text
+  title: YOU CAN NOW DIAGNOSE REGRESSION FAILURES
+  content: '✓ Diagnosed leakage, outlier-dominated error, model-form mismatch, redundant features, overfitting,
+    and metric misinterpretation
+
+    ✓ Practiced stating evidence and a concrete next step for each case
+
+
+    Next: put your reviewer instincts together into one integrated assessment.
+
+
+    Continuing this investigation: **The Regression Review**
+
+    '
+- type: text
+  title: You're the Reviewer Now
+  content: 'A colleague hands you their finished work: a scatter plot of `study_hours` vs. `exam_score`,
+    a fitted regression line, train/test metrics, a residual plot, a coefficient table, an R² value, and
+    baseline metrics.
+
+
+    **Training:** MAE = 3.1, MSE = 14.2, RMSE = 3.8
+
+    **Test:** MAE = 3.6, MSE = 17.5, RMSE = 4.2
+
+    **Baseline (predict the mean):** MAE = 12.4, MSE = 198.0
+
+    **R² (test) = 0.87**
+
+    **Coefficient:** study_hours = 5.3 (intercept = 38.1)
+
+    **Residual plot:** a random scatter around zero, no visible curve or funnel.
+
+    '
+- type: question
+  question: 1. Is this a regression problem? How do you know?
+  feedback: Yes - exam_score is a numerical quantity, which makes this regression by definition, regardless
+    of the specific model used.
+- type: choice
+  question: 2. Is the target, exam_score, numerical or categorical?
+  options:
+    - "Numerical - a real number, not a fixed set of labels"
+    - "Categorical - one of a fixed set of labels"
+  correct: 0
+  feedback_correct: Right - exam_score is a number, not a category, satisfying regression's core requirement.
+  feedback_incorrect: exam_score is a number (not one of a fixed set of labels), which is exactly what makes this a regression problem rather than classification.
+- type: question
+  question: 3. Does the scatter plot suggest a useful relationship?
+  feedback: A visible upward trend between study_hours and exam_score (as described) suggests the relationship
+    is genuinely worth modeling - this is exactly the ML-067 scatter-plot habit.
+- type: choice
+  question: 4. Is the model better than the baseline (predict-the-mean) approach?
+  options:
+    - "Yes - both MAE and MSE drop sharply from baseline to the model"
+    - "No - the numbers are too close to tell"
+    - "Can't tell without seeing R²"
+  correct: 0
+  feedback_correct: Right - MAE drops from 12.4 (baseline) to 3.6 (test), and MSE drops from 198.0 to 17.5. The model clearly earns its complexity here.
+  feedback_incorrect: MAE drops from 12.4 (baseline) to 3.6 (test), and MSE drops from 198.0 to 17.5 - a sharp, unambiguous improvement over baseline.
+- type: question
+  question: 5. How large is the prediction error, in plain terms?
+  feedback: RMSE (test) ≈ 4.2 - roughly a few points of exam score, on average, expressed back in the
+    target's real units.
+- type: question
+  question: 6. Is the train/test gap concerning?
+  feedback: The gap is modest (MAE 3.1 → 3.6, RMSE 3.8 → 4.2) - some increase from training to test is
+    normal and expected; this doesn't look like the dramatic overfitting pattern from ML-095's Case 6.
+- type: choice
+  question: 7. What does R² = 0.87 actually tell us here?
+  options:
+    - "87% of the model's individual predictions are exactly correct"
+    - "The model explains a large share of exam_score's variation, relative to a mean-only baseline"
+    - "The model is 87% accurate"
+  correct: 1
+  feedback_correct: Right. R² compares the model's error to a mean-only baseline's error - it says nothing about any single prediction being "correct," and it is not an accuracy percentage.
+  feedback_incorrect: R² = 0.87 means the model explains a large share of exam_score's variation relative to a mean-only baseline - NOT that 87% of predictions are correct, and NOT an accuracy score. That's the exact misconception ML-085 warned against.
+- type: question
+  question: 8. Are the residuals suspicious?
+  feedback: No - a random scatter around zero, with no curve or funnel, is exactly the healthy pattern
+    from ML-087. Nothing here suggests a hidden model-form or heteroscedasticity problem.
+- type: question
+  question: 9. Does the relationship appear linear?
+  feedback: The described scatter plot and the healthy (non-curved) residual pattern both support a genuinely
+    linear relationship here - no evidence pointing toward needing a polynomial term.
+- type: choice
+  question: 10. Given a healthy, non-curved residual plot, is a more flexible (e.g. polynomial) model justified here?
+  options:
+    - "Yes - more flexibility always improves a regression model"
+    - "No - the residuals show no curvature, so added flexibility would risk overfitting without fixing a real problem"
+  correct: 1
+  feedback_correct: Right - flexibility should be a response to evidence of underfitting (like curved residuals), not a default upgrade. Here it would risk the ML-092/093 overfitting pattern for no real benefit.
+  feedback_incorrect: The residuals here show no curvature, so there's no evidence a straight line is missing something - adding flexibility would risk the ML-092/093 overfitting pattern without fixing any real problem.
+- type: question
+  question: 11. What would you investigate next, if anything?
+  feedback: 'Reasonable answers include: checking whether a second relevant feature (e.g. attendance,
+    prior grades) could further reduce error, confirming the train/test split is representative, or simply
+    noting that this model looks solid and ready for its intended use - not every review needs to end
+    with a red flag.
+
+    '
+- type: text
+  title: YOU CAN NOW CONDUCT A FULL REGRESSION REVIEW
+  content: '✓ Synthesized scatter plot, metrics, R², and residuals into one coherent judgment
+
+    ✓ Justified each answer with specific evidence, not memorized rules
+
+
+    One more challenge - this time, you build every piece yourself, from scratch.
+
+
+    Continuing this investigation: **Predict the Future**
+
+    '
+- type: text
+  title: A New Team, A New Question
+  content: 'A city utility team asks: **"Can we predict daily electricity use from the average daily temperature?"**
+    They hand you a season''s worth of readings. No scaffolding this time - you drive the whole process.
+
+    '
+- type: question
+  question: 'PROBLEM DEFINITION and TARGET: state the problem in your own words, and name the target variable.'
+  feedback: 'The target is electricity_use (in kWh) - a numerical quantity, making this a regression problem:
+    predict electricity_use from temperature.'
+- type: question
+  question: 'FEATURES: what feature(s) do you have available, and are there any you''d want but don''t
+    have?'
+  feedback: 'temperature is the given feature. You might reasonably wish for others - day of week, whether
+    it''s a holiday, humidity - but you work with what''s actually available: temperature alone.'
+- type: question
+  question: 'DATA INSPECTION: before fitting anything, what would you look at first, and why?'
+  feedback: A scatter plot of temperature vs. electricity_use (the ML-067 habit) - to see whether the
+    relationship looks linear, curved, weak, or absent before committing to any model.
+- type: question
+  question: 'PREPROCESSING and TRAIN/TEST SPLIT: what preprocessing (if any) does this simple dataset
+    need, and when should you split?'
+  feedback: With just one clean numerical feature, little preprocessing may be needed beyond checking
+    for missing/invalid values (Arc 3). Splitting must happen before any fitting - never after, to avoid
+    leakage.
+- type: visualization
+  title: SIMPLE BASELINE and REGRESSION MODEL
+  component: ml_regression_fit_lab
+  require_completion: true
+  config:
+    instance_id: ml097_fit
+    section: fit_predict
+    x:
+    - 5
+    - 10
+    - 15
+    - 20
+    - 22
+    - 25
+    - 28
+    - 30
+    - 33
+    - 35
+    y:
+    - 42
+    - 35
+    - 30
+    - 28
+    - 29
+    - 33
+    - 38
+    - 44
+    - 50
+    - 58
+    x_label: temperature (°C)
+    y_label: electricity_use (kWh)
+- type: visualization
+  title: PREDICTIONS, MAE/MSE/RMSE
+  component: ml_regression_eval_lab
+  require_completion: true
+  config:
+    instance_id: ml097_eval
+    train_x:
+    - 5
+    - 10
+    - 15
+    - 20
+    - 22
+    - 25
+    - 28
+    - 33
+    train_y:
+    - 42
+    - 35
+    - 30
+    - 28
+    - 29
+    - 33
+    - 38
+    - 50
+    test_x:
+    - 30
+    - 35
+    test_y:
+    - 44
+    - 58
+    x_label: temperature (°C)
+    y_label: electricity_use (kWh)
+- type: visualization
+  title: COMPARE WITH A BASELINE
+  component: ml_baseline_challenge
+  require_completion: true
+  config:
+    instance_id: ml097_baseline
+    actual:
+    - 42
+    - 35
+    - 30
+    - 28
+    - 29
+    - 33
+    - 38
+    - 44
+    - 50
+    - 58
+    model_predicted:
+    - 40
+    - 34
+    - 30
+    - 29
+    - 30
+    - 33
+    - 37
+    - 42
+    - 49
+    - 56
+- type: question
+  question: 'R² and RESIDUAL ANALYSIS: based on the metrics you just computed, would you expect R² to
+    be closer to 0 or closer to 1? What would you check in a residual plot for this data, given that electricity
+    use often rises at BOTH very low and very high temperatures?'
+  feedback: 'If the model''s error is much smaller than the baseline''s (which it should be, given the
+    metrics above), R² should be well above 0, likely closer to 1. Given that heating AND cooling both
+    drive electricity use up, a straight line risks missing curvature at the extremes - exactly the ML-088
+    pattern - so checking the residual plot specifically at the lowest and highest temperatures would
+    be a smart, targeted next step.
+
+    '
+- type: question
+  question: 'MODEL REVIEW: pulling everything together, what''s this model''s biggest strength, and its
+    biggest limitation?'
+  feedback: 'Strong answers cite a specific number as the strength (e.g. a clear MAE/RMSE improvement
+    over baseline) and a specific, reasoned limitation (e.g. a small dataset, a single feature, or the
+    possibility of curvature at temperature extremes that a straight line can''t capture).
+
+    '
+- type: question
+  question: 'FINAL RECOMMENDATION: do you trust this model enough to recommend using it? Justify your
+    answer using the actual evidence, not just whichever metric looks best.'
+  feedback: 'There''s no single required answer here. A strong recommendation weighs MULTIPLE pieces of
+    evidence together (baseline comparison, train/test gap, R², residual shape) rather than citing one
+    flattering number in isolation, and is honest about the model''s real limitations rather than overselling
+    it.
+
+    '
+- type: completion
+  title: YOU CAN NOW BUILD A COMPLETE REGRESSION WORKFLOW INDEPENDENTLY
+  content: '✓ Defined a regression problem and its target from scratch
+
+    ✓ Built, evaluated, and reviewed a real model on an unfamiliar dataset
+
+    ✓ Made a final recommendation grounded in the full body of evidence
+
+
+    **You understand how a model learns a numerical relationship - and how to judge whether to trust it.**
+
+
+    Arc 4 complete: scatter plots, lines, residuals, least squares, cost functions, gradient descent,
+    real fitted models, MAE/MSE/RMSE, R², baselines, residual diagnostics, multiple features, and polynomial
+    complexity - all in service of one honest question: *does this model actually work?*
+
+    '

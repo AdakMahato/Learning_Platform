@@ -1,0 +1,99 @@
+id: CC6-M3
+type: lab
+arc: Arc 6 — Don't Drop the Thread · BPTT and gated sequence memory
+experience_number: '6.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: The Gradient Hiking Trail
+short_description: Teach BPTT and the gradient horizon. Explain product chains, vanishing/exploding gradients, clipping and truncated BPTT.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Explain product chains, vanishing/exploding gradients, clipping and truncated bptt.
+- 'Work through real computations in: Multiply Across Time; When Gradients Vanish; When Gradients Explode; Clip the Norm.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC6-M3-S1
+  title: One Link of the Trail
+  component: cc6_bptt_lab
+  require_completion: true
+  config:
+    mode: trail
+    view: local
+    intro: Compute a local recurrent derivative factor. Set recurrent weight and tanh state.
+- type: visualization
+  design_id: CC6-M3-S2
+  title: Multiply Across Time
+  component: cc6_bptt_lab
+  require_completion: true
+  config:
+    mode: trail
+    view: product
+    intro: Use the worked product example. Set local factor and horizon.
+- type: visualization
+  design_id: CC6-M3-S3
+  title: When Gradients Vanish
+  component: cc6_bptt_lab
+  require_completion: true
+  config:
+    mode: trail
+    view: vanish
+    intro: Identify repeated factors with magnitude below one. Compare two activation traces.
+- type: visualization
+  design_id: CC6-M3-S4
+  title: When Gradients Explode
+  component: cc6_bptt_lab
+  require_completion: true
+  config:
+    mode: trail
+    view: explode
+    intro: Identify repeated factors above one. Increase recurrent gain in a toy diagnostic.
+- type: visualization
+  design_id: CC6-M3-S5
+  title: Clip the Norm
+  component: cc6_bptt_lab
+  require_completion: true
+  config:
+    mode: trail
+    view: clip
+    intro: Apply global-norm clipping to a toy gradient vector. Toggle clipping threshold.
+- type: visualization
+  design_id: CC6-M3-S6
+  title: Truncate the Tape
+  component: cc6_bptt_lab
+  require_completion: true
+  config:
+    mode: trail
+    view: truncate
+    intro: Compare full and truncated BPTT windows. Choose truncation length.
+- type: visualization
+  design_id: CC6-M3-S7
+  title: Saturation Detective
+  component: cc6_bptt_lab
+  require_completion: true
+  config:
+    mode: trail
+    view: saturation
+    intro: Inspect tanh derivative when |h| is near one. Move pre-activation across saturation.
+- type: visualization
+  design_id: CC6-M3-S8
+  title: Gradient Audit
+  component: cc6_bptt_lab
+  require_completion: true
+  config:
+    mode: trail
+    view: audit
+    intro: Compare analytic BPTT with finite difference on a tiny sequence. Select a parameter to audit.
+- type: completion
+  title: Trail Hiked
+  content: '✓ Calculated: One link keeps 0.8 × 0.5 = 0.4 of the gradient, so four links keep 0.4⁴ = 0.0256; clipping (6, 8) to norm 5 gives (3, 4).
+
+
+    ✓ Interpretation: Factors below 1 make a path vanish, factors above 1 make it explode; clipping rescales, truncation omits distant terms.
+
+
+    ✓ Limitation: The multiplicative path is an illustrative diagnostic, not an exact claim about every trained network.
+
+
+    *Next: open the gates that carry a cue on purpose.*'

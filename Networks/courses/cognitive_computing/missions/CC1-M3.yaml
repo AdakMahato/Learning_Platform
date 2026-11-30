@@ -1,0 +1,117 @@
+id: CC1-M3
+type: lab
+arc: "Arc 1 — From Signal to Decision"
+experience_number: '1.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "The Activation Switchboard"
+short_description: Send the same pre-activation through identity, ReLU, sigmoid and tanh. Compare ranges, behaviour around zero and roles - and learn why a sigmoid score is not a probability.
+difficulty: beginner
+estimated_time: 13
+objectives:
+  - Evaluate identity, ReLU, sigmoid and tanh at the same z.
+  - State each function's range and its behaviour around zero.
+  - Match an activation to a role by its defining property.
+  - Distinguish a bounded score, a class label and a calibrated probability.
+stages:
+  - type: visualization
+    design_id: CC1-M3-S1
+    title: "Same z, four outcomes"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: activation_switchboard
+      view: same_z
+      intro: >
+        A neuron's pre-activation z must be turned into an output. One common z now feeds four parallel **activation functions**. Predict whether
+        the four outputs agree, then move z and look.
+  - type: visualization
+    design_id: CC1-M3-S2
+    title: "The ReLU gate"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: activation_switchboard
+      view: relu
+      intro: >
+        **ReLU** passes positive values through and replaces negative ones with 0. Test a negative, a zero and a positive input - the bend at zero
+        is what makes this function nonlinear.
+  - type: visualization
+    design_id: CC1-M3-S3
+    title: "The sigmoid window"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: activation_switchboard
+      view: sigmoid
+      intro: >
+        The **sigmoid** squeezes any real z into the open interval (0, 1). Inspect z = −1, 0, 1 and then z = 0.5, where the calculator-style
+        breakdown shows how the output is built from e^(−z).
+  - type: visualization
+    design_id: CC1-M3-S4
+    title: "Tanh and identity"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: activation_switchboard
+      view: tanh_identity
+      intro: >
+        **Tanh** is signed and bounded; **identity** just returns z and is unbounded. Switch between them and compare their ranges and symmetry.
+  - type: visualization
+    design_id: CC1-M3-S5
+    title: "The comparison table"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: activation_switchboard
+      view: compare
+      intro: >
+        All four functions on one axis with the exact values in a table. For z = −0.5, predict the **sign** of each output, then check with the slider.
+  - type: visualization
+    design_id: CC1-M3-S6
+    title: "Which activation for which role?"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: activation_switchboard
+      view: roles
+      intro: >
+        Choosing an activation means choosing a property: range, sign behaviour, or leaving z untouched. Match four requirements to the function that
+        satisfies each. No function wins everywhere.
+  - type: visualization
+    design_id: CC1-M3-S7
+    title: "A score is not the truth"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: activation_switchboard
+      view: score
+      intro: >
+        A sigmoid produced 0.62. What may you conclude? Separate three different things: a *bounded number*, a *class label created by a threshold*, and a
+        *calibrated probability*.
+  - type: visualization
+    design_id: CC1-M3-S8
+    title: "Activation reasoning"
+    component: cc1_neuron_lab
+    require_completion: true
+    config:
+      mode: activation_switchboard
+      view: reason
+      intro: >
+        Evaluate a few activation values yourself and state one property of the sigmoid's range precisely.
+  - type: completion
+    title: "From z to an Output"
+    content: >
+      ✓ An activation φ turns the pre-activation z into the neuron's output
+
+
+      ✓ Identity, ReLU, sigmoid and tanh have different ranges and behave differently around zero
+
+
+      ✓ The right activation depends on the unit's role - there is no universal best
+
+
+      ✓ A sigmoid output from hand-set weights is a bounded score, not a calibrated probability
+
+
+      *One neuron computes one number. Next: how neurons are arranged into layers, and how the numbers keep their shape.*

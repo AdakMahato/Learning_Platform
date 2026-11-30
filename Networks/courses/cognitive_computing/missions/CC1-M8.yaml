@@ -1,0 +1,125 @@
+id: CC1-M8
+type: capstone
+arc: "Arc 1 — From Signal to Decision"
+experience_number: '1.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "Shift Handover: Explain the Model"
+short_description: Produce an evidence-backed neural model card - architecture, a held-back forward pass, a perturbation, XOR, honest limitations and a next experiment - that someone else could reproduce.
+difficulty: intermediate
+estimated_time: 17
+objectives:
+  - Describe a small feedforward network and where its parameters came from.
+  - Run an unfamiliar input through it with every intermediate value.
+  - State what the score does and does not establish.
+  - Record limitations and a sensible next experiment in a reproducible model card.
+stages:
+  - type: text
+    design_id: CC1-M8-S1
+    title: "Handover request"
+    content: >
+      Aster's technical reviewer asks for a **model card** for the feedforward network you have been inspecting. It should let someone else *reproduce* what you computed
+      and see what you are - and are not - claiming.
+
+
+      The card must contain: the architecture, the features, where the parameters came from, a worked forward pass on an input you were not shown before, a controlled
+      parameter experiment, the XOR result, the limitations, and one reasonable next experiment.
+
+
+      Describing a model is different from validating it for a task. Nothing in this card says the network is ready to run Aster's alarm; there is no timer and no score to chase.
+  - type: visualization
+    design_id: CC1-M8-S2
+    title: "Inspect the architecture"
+    component: cc1_handover_lab
+    require_completion: true
+    config:
+      mode: model_card
+      view: architecture
+      intro: >
+        Describe the canonical network exactly as the preview shows it, and state where its parameters came from.
+  - type: visualization
+    design_id: CC1-M8-S3
+    title: "Run an unfamiliar input"
+    component: cc1_handover_lab
+    require_completion: true
+    config:
+      mode: model_card
+      view: predict_run
+      intro: >
+        A held-back input. Predict one sign before you see the trace, then compare your prediction with what the model actually computes.
+  - type: visualization
+    design_id: CC1-M8-S4
+    title: "Numerical explanation"
+    component: cc1_handover_lab
+    require_completion: true
+    config:
+      mode: model_card
+      view: numeric
+      intro: >
+        A reference input for the record. The card keeps your method, not just a final score: give the intermediate values.
+  - type: visualization
+    design_id: CC1-M8-S5
+    title: "Parameter perturbation"
+    component: cc1_handover_lab
+    require_completion: true
+    config:
+      mode: model_card
+      view: perturb
+      intro: >
+        One parameter changes; the input stays the same. Say which layer changes first and why other values move or stay put.
+  - type: visualization
+    design_id: CC1-M8-S6
+    title: "What can the score tell us?"
+    component: cc1_handover_lab
+    require_completion: true
+    config:
+      mode: model_card
+      view: claims
+      intro: >
+        Sort supported claims from unsupported ones, and say why a sigmoid score is not automatically a probability.
+  - type: visualization
+    design_id: CC1-M8-S7
+    title: "Limitations and next experiment"
+    component: cc1_handover_lab
+    require_completion: true
+    config:
+      mode: model_card
+      view: limits
+      intro: >
+        A limitation restricts what you may conclude. Record at least two real ones - and a next experiment that would actually reduce your uncertainty.
+  - type: visualization
+    design_id: CC1-M8-S8
+    title: "Save the neural model card"
+    component: cc1_handover_lab
+    require_completion: true
+    config:
+      mode: model_card
+      view: save
+      intro: >
+        Review what will be saved. The card stores your parameters and answers only; traces, plots and every completion check are recomputed. Earlier evidence that is not yet validated will block the save.
+  - type: visualization
+    design_id: CC1-M8-S9
+    title: "The handover dossier"
+    component: cc1_handover_lab
+    require_completion: true
+    config:
+      mode: model_card
+      view: dossier
+      intro: >
+        The dossier is built from your own evidence. Confirm only what it supports. The ordinary progress backup does not include this card - use the export below to keep a copy.
+  - type: completion
+    title: "Arc 1 Model Study Complete"
+    content: >
+      ✓ You can follow every number of a feedforward pass and reproduce it
+
+
+      ✓ You can say what weights, biases, activations and hidden layers each contribute
+
+
+      ✓ You can state what a hand-set network's score does **not** establish
+
+
+      ✓ Your model card records the evidence behind these claims
+
+
+      *Feedforward evaluation is one mechanism. How a system keeps memory, copes with uncertainty and reasons over time are questions for later in the course.*

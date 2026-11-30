@@ -1,0 +1,107 @@
+id: CAX-1.7
+type: investigation
+arc: Arc 1 — Speaking in Bits
+experience_number: '1.7'
+experience_index_in_arc: 6
+experience_count_in_arc: 10
+title: Numbers That Aren't Whole
+short_description: Positional notation doesn't stop at the ones place - and one very ordinary decimal fraction refuses to terminate in binary.
+difficulty: intermediate
+estimated_time: 20
+prerequisites:
+  - CAX-1.6
+objectives:
+  - Convert a finite binary fraction to decimal and back.
+  - Predict whether a decimal fraction terminates in binary using the reduced-denominator rule.
+concepts:
+  - Binary Fraction
+stages:
+  - type: text
+    title: Past the Point
+    content: >
+      Every position so far has been worth 1, 2, 4, 8, and so on - powers of two increasing to the left.
+      The same idea keeps going in the other direction: positions past the point are worth 2⁻¹ (0.5),
+      2⁻² (0.25), 2⁻³ (0.125), and so on, each one half of the one before it.
+
+  - type: visualization
+    title: Build 0.375
+    component: bit_playground
+    require_completion: true
+    config:
+      instance_id: cax1_frac1
+      mode: fraction
+      fraction_width: 4
+      initial_bits: '0000'
+
+  - type: concept
+    title: Worked Example
+    content: 'Set the bits to `011` (positions 2⁻¹, 2⁻², 2⁻³) and check the result against this derivation.'
+    sections:
+      - title: Substitution
+        content: '0.011₂ = 0×2⁻¹ + 1×2⁻² + 1×2⁻³ = 0 + 0.25 + 0.125'
+      - title: Result
+        content: '= **0.375**'
+
+  - type: question
+    question: 'Using the same method, what decimal value does `0.101₂` represent? Show your substitution.'
+    feedback: '0.101₂ = 1×0.5 + 0×0.25 + 1×0.125 = **0.625**.'
+
+  - type: text
+    title: Now Try an Ordinary Fraction
+    content: >
+      0.375 converted cleanly and finitely. Try building **0.1** - an extremely ordinary decimal value -
+      using the same tool below, and watch what happens as you add more bits trying to get closer to it.
+
+  - type: visualization
+    title: 'Try to build exactly 0.1'
+    component: bit_playground
+    require_completion: true
+    config:
+      instance_id: cax1_frac2
+      mode: fraction
+      fraction_width: 12
+      initial_bits: '000000000000'
+
+  - type: question
+    question: >
+      No matter how many bits you added, did the value ever land on exactly 0.1? What do you think is
+      happening?
+    feedback: >
+      It never lands exactly on 0.1, no matter how many bits are added - the pattern `0001100110011...`
+      repeats forever. Some decimal fractions that terminate cleanly in decimal simply don't terminate at
+      all in binary. This isn't a display limitation - it's a genuine property of the number itself in
+      base two, and it will matter directly once floating-point representation is introduced.
+
+  - type: concept
+    title: The Termination Rule
+    content: >
+      There's a way to predict this without doing the full conversion.
+    sections:
+      - title: The rule
+        content: >
+          A reduced fraction terminates in binary exactly when its denominator's only prime factor is 2.
+          0.375 = 3/8, and 8 = 2³ - only 2 as a factor, so it terminates. 0.1 = 1/10, and 10 = 2×5 - the
+          factor of 5 means it never terminates in binary, no matter how many bits you use.
+
+  - type: visualization
+    title: Predict before checking
+    component: bit_playground
+    require_completion: true
+    config:
+      instance_id: cax1_frac3
+      mode: fraction
+      fraction_width: 4
+      initial_bits: '0000'
+      show_termination_check: true
+
+  - type: completion
+    title: Fractions, Understood Honestly
+    content: >
+      ✓ Binary place value extended past the point, converted both directions
+
+      ✓ The reduced-denominator termination rule, and a real number (0.1) that fails it
+
+
+      Fixed-point notation like this can represent a fraction, but it can't comfortably represent a
+      number as small as an atom's width and as large as a planet's mass using the same fixed bits.
+      Continuing this investigation: **Scientific Notation for a Machine**.

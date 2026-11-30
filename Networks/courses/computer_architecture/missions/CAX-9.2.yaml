@@ -1,0 +1,117 @@
+id: CAX-9.2
+type: investigation
+arc: Arc 9 — Why Is This Machine Faster?
+experience_number: '9.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: The Equation Hiding Inside Every Run
+short_description: Derive the CPU performance equation from first principles - instruction count, CPI, and cycle time - then test it against four genuine "what if" predictions, including the one trap that catches almost everyone.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-9.1
+objectives:
+  - Derive CPU Time = Instruction Count × CPI × Cycle Time from first principles, not as a memorized formula.
+  - Predict the effect of independently changing instruction count, CPI, and clock rate.
+  - Recognize that a clock-rate increase does not guarantee a performance win if CPI rises at the same time.
+  - Evaluate a realistic architecture change that moves all three terms at once.
+concepts:
+  - CPU Performance Equation
+  - Instruction Count
+  - Clock Rate
+  - Clock Cycle Time
+  - CPI (Cycles Per Instruction)
+stages:
+  - type: text
+    title: "What Exactly Is CPU Time Made Of?"
+    content: >
+      "CPU time" isn't a single physical quantity you can point to on the machine - it's built out of three real,
+      separately measurable things. Work out what they are, one real derivation step at a time.
+
+  - type: visualization
+    title: "Derive the CPU Performance Equation"
+    component: cpu_equation_lab
+    require_completion: true
+    config:
+      instance_id: cax9_2_derivation
+      mode: derivation
+      instruction_count: 1000000
+      cpi: 1.2
+      clock_ghz: 3.0
+
+  - type: concept
+    title: "The CPU Performance Equation"
+    content: >
+      **CPU Time = Instruction Count × CPI × Cycle Time**, equivalently **(Instruction Count × CPI) / Clock Rate**.
+      Every term is physical: Instruction Count is workload-dependent work; CPI is hardware-and-workload-dependent
+      efficiency; Cycle Time is purely a hardware property.
+    sections:
+      - title: Where this equation lives for the rest of the course
+        content: >
+          Every remaining Arc 9 experience - branch prediction, ILP, memory interleaving, Amdahl's Law - changes ONE
+          or more of these same three terms. None of them is a separate performance model; they all feed back here.
+
+  - type: text
+    title: "Four Real Predictions"
+    content: >
+      A formula you can only recite isn't understood yet. Predict what happens to CPU time under four real changes -
+      including one where two terms move in opposite directions at once.
+
+  - type: visualization
+    title: "What Happens If...?"
+    component: cpu_equation_lab
+    require_completion: true
+    config:
+      instance_id: cax9_2_variable_change
+      mode: variable_change
+      instruction_count: 1000000
+      cpi: 1.2
+      clock_ghz: 3.0
+
+  - type: choice
+    question: "Clock rate goes up 50% and CPI also goes up 50% in the SAME redesign. What happened to CPU time?"
+    options:
+      - "It must have gotten faster - the clock rate went up"
+      - "It must have gotten slower - the CPI went up"
+      - "It stayed exactly the same - the two changes canceled out mathematically"
+    correct: 2
+    explanation: >
+      CPU Time = IC × CPI / Clock Rate. Multiplying both CPI and Clock Rate by the SAME factor leaves the ratio, and
+      therefore CPU time, completely unchanged - even though clock rate genuinely rose.
+
+  - type: text
+    title: "A Real Redesign Moves All Three Terms"
+    content: >
+      Real architecture changes rarely touch just one term. Here's a realistic OLD vs. NEW design - predict whether
+      it actually got faster before calculating.
+
+  - type: visualization
+    title: "Did the New Design Actually Get Faster?"
+    component: cpu_equation_lab
+    require_completion: true
+    config:
+      instance_id: cax9_2_tradeoff
+      mode: tradeoff_example
+      old:
+        ic: 1000000000
+        cpi: 1.2
+        ghz: 3.0
+      new:
+        ic: 1050000000
+        cpi: 1.0
+        ghz: 3.2
+
+  - type: completion
+    title: "The Equation Is Yours Now"
+    content: >
+      ✓ Derived CPU Time = IC × CPI × Cycle Time from first principles
+
+
+      ✓ Predicted and verified four genuine "what if" changes, including the clock-rate/CPI cancellation trap
+
+
+      ✓ Evaluated a realistic redesign that moved all three terms simultaneously
+
+
+      Every later experience in this arc is really just this equation, one term at a time. Continuing this
+      investigation: **Find Where the Cycles Went**.

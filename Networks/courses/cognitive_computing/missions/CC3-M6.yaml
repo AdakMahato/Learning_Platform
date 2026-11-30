@@ -1,0 +1,104 @@
+id: CC3-M6
+type: investigation
+arc: Arc 3 — Context Has a Memory
+experience_number: '3.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Reset, Carry, or Leak
+short_description: Run sequence A then B with a reset and with a deliberate carry, choose a policy for realistic situations, find a stale-state bug, and repair it - without
+  touching a single weight.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Define a sequence boundary and choose reset or carry for independent and contiguous cases.
+- Show that a reset changes only the hidden state, never the parameters.
+- Diagnose a stale-state leak from the traces and repair it.
+- Verify that independent sequences are isolated and deterministic.
+stages:
+- type: visualization
+  design_id: CC3-M6-S1
+  title: Define the boundary
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: boundary
+    view: define
+    intro: Which situations are independent and which are linked?
+- type: visualization
+  design_id: CC3-M6-S2
+  title: Run sequence A
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: boundary
+    view: run_a
+    intro: Run A and record its final hidden state.
+- type: visualization
+  design_id: CC3-M6-S3
+  title: Reset for B
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: boundary
+    view: reset
+    intro: Start the unrelated incident B from a correct reset.
+- type: visualization
+  design_id: CC3-M6-S4
+  title: Carry into B
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: boundary
+    view: carry
+    intro: Hand A's final state to B deliberately - as a diagnostic.
+- type: visualization
+  design_id: CC3-M6-S5
+  title: Compare the outcomes
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: boundary
+    view: compare
+    intro: Contrast B after a reset with B after a carry.
+- type: visualization
+  design_id: CC3-M6-S6
+  title: Choose a policy
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: boundary
+    view: policy
+    intro: Reset or carry, for each realistic situation.
+- type: visualization
+  design_id: CC3-M6-S7
+  title: Find the leak
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: boundary
+    view: leak
+    intro: A pipeline's second incident looks off. Diagnose it.
+- type: visualization
+  design_id: CC3-M6-S8
+  title: Repair and verify
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: boundary
+    view: repair
+    intro: Reset correctly, rerun and verify isolation and determinism.
+- type: completion
+  title: State Across a Boundary
+  content: '✓ Independent incidents start from a reset hidden state
+
+
+    ✓ A reset changes the state, never the weights or biases
+
+
+    ✓ A stale state makes the leak largest right after the boundary
+
+
+    ✓ An explicit carry is for a deliberately contiguous stream only
+
+
+    *Next: reading a hidden-state vector without over-reading it.*'

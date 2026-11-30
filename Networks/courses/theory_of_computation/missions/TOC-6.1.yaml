@@ -1,0 +1,100 @@
+id: TOC-6.1
+type: lab
+arc: Arc 6 — Turn One Machine Into Another
+experience_number: '6.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 6
+title: Why Convert?
+short_description: If several representations can describe the same regular language, how can we systematically transform one into another without changing the language? Establish semantic equivalence versus structural difference before any construction algorithm.
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - TOC-5.7
+objectives:
+  - Distinguish a structural property of a machine from a semantic property of its language.
+  - State the conversion contract L(source) = L(target) as the property every conversion algorithm preserves.
+  - Explain why bounded agreement between two representations is evidence, not proof, of equivalence.
+  - Choose the right conversion route for a practical situation.
+concepts:
+  - Representation
+  - Conversion
+  - Semantic Equivalence
+  - Invariant
+stages:
+  - type: visualization
+    title: "The Representation Map"
+    component: conversion_map
+    require_completion: true
+    config:
+      mode: representation_map
+      instance_id: toc61_map
+
+  - type: visualization
+    title: "Same Language, Different Shape"
+    component: conversion_map
+    require_completion: true
+    config:
+      mode: same_language_different_shape
+      instance_id: toc61_shape
+
+  - type: visualization
+    title: "Semantic Test"
+    component: conversion_map
+    require_completion: true
+    config:
+      mode: semantic_test
+      instance_id: toc61_semtest
+
+  - type: visualization
+    title: "Structural vs Semantic"
+    component: conversion_map
+    require_completion: true
+    config:
+      mode: classify_structural_semantic
+      instance_id: toc61_classify
+
+  - type: visualization
+    title: "Why Each Representation Exists"
+    component: conversion_map
+    require_completion: true
+    config:
+      mode: why_each_representation
+      instance_id: toc61_why
+
+  - type: visualization
+    title: "What Conversion May Change — and the Conversion Contract"
+    component: conversion_map
+    require_completion: true
+    config:
+      mode: changes_and_contract
+      instance_id: toc61_changes
+
+  - type: visualization
+    title: "Choose the Right Route"
+    component: conversion_map
+    require_completion: true
+    config:
+      mode: route_selection
+      instance_id: toc61_route
+
+  - type: visualization
+    title: "Investigation Brief"
+    component: conversion_map
+    require_completion: true
+    config:
+      mode: investigation_brief
+      instance_id: toc61_brief
+
+  - type: completion
+    title: "Why Convert? — Complete"
+    content: >
+      ✓ Distinguished structural difference from semantic (language) difference
+
+
+      ✓ Stated the conversion contract L(source) = L(target)
+
+
+      ✓ Recorded an investigation brief for the pipeline ahead
+
+      You now know WHY conversion matters and WHAT it must preserve. Next: build the first real conversion -
+      turning a regex into an ε-NFA using Thompson construction.

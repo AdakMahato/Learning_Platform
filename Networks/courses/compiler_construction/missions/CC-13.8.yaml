@@ -1,0 +1,115 @@
+id: CC-13.8
+type: capstone
+arc: Arc 13 — Finding What the Program Needs
+experience_number: '13.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "The Program Analysis Review"
+short_description: "The capstone: a static analysis result was submitted to the compiler pipeline. Reconstruct the facts, find where it diverges, diagnose, judge the decision built on it, repair or reject, re-run and file the review."
+difficulty: advanced
+estimated_time: 110
+objectives:
+  - "Review an unfamiliar analysis from the program, its graph, its definitions and uses, the submitted facts and the decision built on them."
+  - "Decide whether the analysis is correct and whether the decision is safe - two separate questions."
+  - "Repair or reject, re-run the analysis and the optimization check, and file the review."
+concepts:
+  - Analysis Review
+  - Analysis Debugging
+  - Analysis Regression
+  - Analysis Validation
+  - Analysis-Guided Optimization
+stages:
+  - type: visualization
+    title: "Read the Analysis Case"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: read_case
+
+  - type: visualization
+    title: "Inspect the CFG"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: inspect_cfg
+
+  - type: visualization
+    title: "Inspect Definitions and Uses"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: inspect_defuse
+
+  - type: visualization
+    title: "Reconstruct the Baseline Fact"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: reconstruct_fact
+
+  - type: visualization
+    title: "Compare the Submitted Analysis"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: compare_submitted
+
+  - type: visualization
+    title: "Locate the First Difference"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: locate_difference
+
+  - type: visualization
+    title: "Identify the Analysis Error"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: identify_error
+
+  - type: visualization
+    title: "Determine Whether the Optimization Decision Is Safe"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: decide_optimization
+
+  - type: visualization
+    title: "Repair the Analysis or Reject the Optimization"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: repair_or_reject
+
+  - type: visualization
+    title: "Re-run the Analysis"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: rerun_analysis
+
+  - type: visualization
+    title: "Re-run the Execution/Optimization Check"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: rerun_verification
+
+  - type: visualization
+    title: "File the Program Analysis Review"
+    component: cc_arc13_m8_capstone
+    require_completion: true
+    config:
+      mode: file_review
+
+  - type: completion
+    title: "The Program Analysis Review: Complete"
+    content: >
+      ✓ You reviewed a submitted analysis from re-derived evidence.
+
+      ✓ You judged the analysis and the decision separately, then repaired or rejected.
+
+      ✓ You re-ran the analysis and the optimization check and filed the review.
+
+      Next: Arc 14 - now that a compiler can compute information about a whole program, what more powerful transformations become possible?

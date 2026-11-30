@@ -1,0 +1,286 @@
+id: MLX-9.2
+
+type: investigation
+
+arc: "Arc 9 — Trees That Make Decisions"
+
+experience_number: "9.2"
+
+experience_index_in_arc: 2
+
+experience_count_in_arc: 7
+
+title: "How Does a Tree Choose a Split?"
+
+short_description: "There are many possible first questions. What makes one of them mathematically better than another?"
+
+difficulty: advanced
+
+estimated_time: 46
+
+prerequisites: []
+
+objectives:
+  - "Compute Gini impurity by hand for a node, given its class counts."
+  - "Compute weighted impurity across a split's two children and explain why weighting matters."
+  - "Compute information gain and use it to compare two candidate splits."
+  - "Compute entropy by hand and explain how it differs from Gini without claiming they always agree."
+
+concepts:
+  - "Gini impurity"
+  - "Weighted impurity"
+  - "Information gain"
+  - "Entropy"
+
+stages:
+  - type: text
+    title: "Which Node Is Easier to Predict?"
+    content: >
+      **Node A:** 5 late, 5 on-time. **Node B:** 10 late, 0 on-time.
+  - type: question
+    question: "If you had to predict the outcome for a random observation in each node, which node would you feel more confident in, and why?"
+    feedback: >
+      Node B - every single observation is "late," so predicting "late" is always correct there. Node A
+      is a coin flip. Node B is **purer**: its observations mostly (here, entirely) agree on the outcome.
+      We need a number that captures this "how mixed is this node?" feeling precisely.
+
+  - type: concept
+    title: "Gini Impurity"
+    content: >
+      **Gini = 1 − Σ pₖ²**
+    sections:
+      - title: "What each symbol means"
+        content: "pₖ is the proportion of the node's observations belonging to class k. Squaring each proportion and summing across every class, then subtracting from 1, gives a number that is 0 for a perfectly pure node and higher as the node gets more mixed."
+      - title: "Important clarification"
+        content: "Gini is an IMPURITY measure - not accuracy, and not 'the probability the prediction is wrong.' A Gini of 0.5 does not mean 'the model is wrong half the time.'"
+
+  - type: visualization
+    title: "Calculate Node A's Gini"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_gini_a
+      metric: gini
+      mode: worked
+      inputs: {pos: 5, neg: 5}
+
+  - type: visualization
+    title: "Calculate Node B's Gini"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_gini_b
+      metric: gini
+      mode: worked
+      inputs: {pos: 10, neg: 0}
+
+  - type: visualization
+    title: "Explore Every Proportion in Between"
+    component: ml_split_lab
+    require_completion: true
+    config:
+      instance_id: ml092_explorer
+      mode: gini_explorer
+
+  - type: text
+    title: "From One Node to a Split"
+    content: >
+      A parent node: 10 observations, 5 late, 5 on-time (Gini = 0.5, just calculated). Now consider an
+      actual candidate split of this parent.
+
+  - type: text
+    title: "Candidate Split A"
+    content: "Left child: 4 late, 1 on-time. Right child: 1 late, 4 on-time."
+  - type: visualization
+    title: "Gini of the Left Child"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_left_a
+      metric: gini
+      mode: guided
+      inputs: {pos: 4, neg: 1}
+  - type: visualization
+    title: "Gini of the Right Child"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_right_a
+      metric: gini
+      mode: guided
+      inputs: {pos: 1, neg: 4}
+
+  - type: concept
+    title: "Weighted Impurity"
+    content: >
+      **G_split = (n_L/n)·G_L + (n_R/n)·G_R**
+    sections:
+      - title: "What each symbol means"
+        content: "n_L and n_R are how many observations landed in the left and right child; n is the total. Each child's Gini is weighted by its SHARE of the data before being added together."
+      - title: "Why weighting matters"
+        content: "Without weighting, a tiny, perfectly pure child (say, 1 observation) could look just as important as a huge, messy child (say, 999 observations) - which would badly mislead the tree about how good the split actually is. Weighting makes a split's score reflect how it treats ALL the data, not just its most convenient corner."
+
+  - type: visualization
+    title: "Calculate the Weighted Impurity of Split A"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_weighted_a
+      metric: weighted_impurity
+      mode: worked
+      inputs: {n_l: 5, g_l: 0.32, n_r: 5, g_r: 0.32}
+
+  - type: concept
+    title: "Information Gain"
+    content: >
+      **Gain = Impurity_parent − Impurity_split**
+    sections:
+      - title: "Reading it"
+        content: "Information gain measures how much a split actually reduced impurity, under whichever criterion you're using. It is NOT the same thing as classification accuracy - it's purely about impurity reduction."
+
+  - type: visualization
+    title: "Calculate the Information Gain of Split A"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_gain_a
+      metric: information_gain
+      mode: worked
+      inputs: {parent: 0.50, weighted: 0.32}
+
+  - type: text
+    title: "A Second Candidate"
+    content: "Candidate Split B on the same parent: Left child: 3 late, 2 on-time. Right child: 2 late, 3 on-time."
+  - type: visualization
+    title: "Compare Both Candidates Directly"
+    component: ml_split_lab
+    require_completion: true
+    config:
+      instance_id: ml092_compare
+      mode: candidate_compare
+      parent: {pos: 5, neg: 5}
+      candidates:
+        - {name: "Split A", left: {pos: 4, neg: 1}, right: {pos: 1, neg: 4}}
+        - {name: "Split B", left: {pos: 3, neg: 2}, right: {pos: 2, neg: 3}}
+
+  - type: question
+    question: "Which split should the tree prefer, and why - using the actual weighted-impurity numbers, not just intuition?"
+    feedback: >
+      Split A: weighted Gini = 0.32, gain = 0.18. Split B: weighted Gini = 0.48, gain = 0.02. Split A has
+      the LOWER weighted impurity and the HIGHER information gain - both point to the same conclusion. A
+      real tree would choose Split A as this parent's split, because it produces genuinely more separated,
+      more predictable children.
+
+  - type: concept
+    title: "Entropy: A Different Impurity Criterion"
+    content: >
+      **H = −Σ pₖ log₂(pₖ)**
+    sections:
+      - title: "The intuition"
+        content: "Entropy measures uncertainty, or 'disorder' - borrowed from information theory. A pure node has zero uncertainty about its outcome. A perfectly mixed node has maximum uncertainty."
+
+  - type: visualization
+    title: "Entropy of a Balanced Node"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_entropy_balanced
+      metric: entropy
+      mode: worked
+      inputs: {pos: 5, neg: 5}
+  - type: visualization
+    title: "Entropy of a Pure Node"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_entropy_pure
+      metric: entropy
+      mode: worked
+      inputs: {pos: 10, neg: 0}
+
+  - type: concept
+    title: "Gini vs. Entropy"
+    content: >
+      Both measure impurity, on different numeric scales (Gini tops out at 0.5 for a two-class balanced
+      node; entropy tops out at 1.0). In the Split A vs. Split B comparison above, look again at BOTH
+      criteria's gain columns.
+  - type: question
+    question: "Did Gini and entropy agree on which candidate split was better in the comparison above? Is that guaranteed to always happen?"
+    feedback: >
+      In that comparison, yes - both criteria preferred Split A. This is common, since both measures
+      respond to the same underlying idea (how mixed is a node), but it is NOT mathematically guaranteed -
+      Gini and entropy are different formulas, and a small class of splits can invert their ranking. Treat
+      "they usually agree" as a genuine but not universal pattern.
+
+  - type: concept
+    title: "Choosing the Criterion in Code"
+    content: >
+      In real code, this choice is one constructor argument:
+    sections:
+      - title: "The code"
+        content: "```python\nfrom sklearn.tree import DecisionTreeClassifier\n\ntree_gini = DecisionTreeClassifier(criterion=\"gini\")\ntree_entropy = DecisionTreeClassifier(criterion=\"entropy\")\n```"
+      - title: "What criterion does"
+        content: "It tells the fitting algorithm which impurity formula to use when scoring every candidate split at every node - the same weighted-impurity comparison you just did by hand, repeated automatically, at scale."
+
+  - type: text
+    title: "Independent Practice"
+    content: "Four problems. Show your formula, substitution, and arithmetic for each."
+  - type: visualization
+    title: "1. A Pure Node"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_practice1
+      metric: gini
+      mode: independent
+      inputs: {pos: 8, neg: 0}
+  - type: visualization
+    title: "2. A Balanced Node"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_practice2
+      metric: gini
+      mode: independent
+      inputs: {pos: 6, neg: 6}
+  - type: visualization
+    title: "3. An Uneven Node"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_practice3
+      metric: gini
+      mode: independent
+      inputs: {pos: 9, neg: 3}
+  - type: text
+    title: "4. Candidate Split Comparison"
+    content: "Parent: 7 positive, 7 negative (Gini = 0.5). Candidate C: Left 6 positive/1 negative, Right 1 positive/6 negative."
+  - type: visualization
+    title: "Weighted Impurity of Candidate C"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml092_practice4
+      metric: weighted_impurity
+      mode: independent
+      inputs: {n_l: 7, g_l: 0.245, n_r: 7, g_r: 0.245}
+
+  - type: completion
+    title: "YOU CAN NOW SCORE AND COMPARE CANDIDATE SPLITS"
+    content: >
+      ✓ Computed Gini impurity by hand for pure, balanced, and uneven nodes
+
+      ✓ Computed weighted impurity across a split's two children, and explained why weighting matters
+
+      ✓ Computed information gain and used it to choose between two real candidate splits
+
+      ✓ Computed entropy by hand and explained how it differs from Gini without assuming they always agree
+
+      ✓ Read real sklearn code choosing between criterion="gini" and criterion="entropy"
+
+
+      A tree chooses questions that make the resulting groups more predictable according to its impurity
+      criterion. Now let's repeat that process until a complete tree emerges.
+
+
+      Continuing this investigation: **Grow the Tree**

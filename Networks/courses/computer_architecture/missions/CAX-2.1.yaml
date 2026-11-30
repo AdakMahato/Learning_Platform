@@ -1,0 +1,381 @@
+id: CAX-2.1
+type: investigation
+arc: Arc 2 — Make the Machine Choose
+experience_number: '2.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 5
+title: "Logic Fundamentals: From a Real Rule to Composed Decisions"
+short_description: A safety-interlock press must decide, from scratch, whether to run - then AND, OR, NOT, and XOR get their names, and finally a real access-control rule shows that complicated logic is just simple logic, composed.
+difficulty: intermediate
+estimated_time: 100
+prerequisites:
+  - CAX-1.12
+objectives:
+  - Derive a decision rule from a real yes/no scenario by testing every possible input combination.
+  - Build and read a truth table as a record of behavior, not a memorized fact.
+  - Explain why n inputs require checking exactly 2^n combinations, connecting back to Arc 1's bit patterns.
+  - Explain AND, OR, NOT, and XOR by their behavior, not just their symbol.
+  - State precisely why XOR differs from OR at exactly one input row.
+  - Move in both directions between a gate's name and its truth table.
+  - Connect a plain-language requirement, a Boolean expression, a truth table, and a circuit as four views of one rule.
+  - Trace a composite Boolean expression's evaluation step by step.
+  - Verify De Morgan's laws by direct truth-table comparison rather than by citing them.
+concepts:
+  - Boolean Value
+  - Truth Table
+  - Logic Operation
+  - AND
+  - OR
+  - NOT
+  - XOR
+  - Boolean Expression
+  - Combinational Logic
+  - De Morgan's Laws
+stages:
+  # ===================== PART 1 — FIND THE RULE (was CAX-2.1) =====================
+  - type: text
+    title: "Part 1 — A Machine That Has to Decide"
+    content: >
+      Everything in Arc 1 was about *representing* a value - a bit pattern that already existed. Arc 2 starts a different
+      kind of machine behavior: **deciding**. Given some conditions, should the machine do something or not?
+
+
+      Here's a concrete one. An industrial press has a safety guard and a foot pedal. The press should run only under safe
+      conditions - but "safe conditions" isn't a single wire, it's a *combination* of two separate signals. You're about to
+      work out exactly which combinations count as safe, from scratch, by testing all of them.
+
+  - type: visualization
+    title: Test every combination
+    component: logic_gate_lab
+    require_completion: true
+    config:
+      instance_id: cax2_1_discover
+      mode: rule_discovery
+
+  - type: concept
+    title: What You Just Built - a Truth Table
+    content: >
+      The record you just produced - every input combination, alongside the output it caused - is called a **truth table**.
+      It isn't a summary or an approximation of the machine's behavior; for a rule this simple, it *is* the behavior,
+      completely and exactly.
+    sections:
+      - title: Why exactly 4 rows, no more and no fewer
+        content: >
+          You had 2 independent conditions (guard, pedal), each one either 0 or 1. Every *combination* of two independent
+          two-valued things is 2 × 2 = 4 possibilities: 00, 01, 10, 11. This is the exact same counting idea from Arc 1 -
+          n independent bits give 2ⁿ distinct patterns. Two switches gave four patterns there; two conditions give four
+          rows here. Same relationship, new use.
+      - title: A row is a claim, not a coincidence
+        content: >
+          Each row of a truth table says: "when the inputs are exactly this, the output is exactly that - always, with
+          no exceptions." That's a much stronger claim than "it worked when I tried it once," which is exactly why testing
+          every single combination (not just the ones that seem important) is how you actually earn the rule, rather than
+          guessing at it.
+
+  - type: choice
+    question: You tested a guard/pedal press and found it runs only when both the guard is down AND the pedal is pressed. If a THIRD safety condition (a light curtain not being broken) were added, how many rows would the full truth table need?
+    options:
+      - 4 rows, same as before
+      - 6 rows
+      - 8 rows, since 2^3 = 8
+      - 9 rows
+    correct: 2
+    explanation: >
+      Three independent 2-valued conditions give 2³ = 8 combinations. Every additional independent condition doubles the
+      number of rows that must be checked to fully describe the behavior.
+
+  - type: text
+    title: Reading a Rule Back Out of a Table
+    content: >
+      A truth table isn't only something you build - it's something you can *read*. Given someone else's finished table,
+      you should be able to state the general rule in plain language, not just recite the four rows.
+
+  - type: choice
+    question: "Truth table: (guard=0,pedal=0)→0, (0,1)→0, (1,0)→0, (1,1)→1. In plain language, what is this rule?"
+    options:
+      - The output is 1 whenever at least one input is 1
+      - The output is 1 only when both inputs are 1
+      - The output is always the opposite of the guard
+      - There is no discoverable pattern here
+    correct: 1
+    explanation: >
+      Only the (1,1) row produces a 1 - every row missing even one condition produces 0. That is exactly "both must be
+      true," stated as a rule instead of a table.
+
+  - type: concept
+    title: Two Kinds of Two-Valued Things
+    content: >
+      Notice that "guard is down" and "pedal is pressed" aren't numbers - they're statements that are either true or
+      false. A value that is only ever one of exactly two states, true or false, is called a **Boolean value** (after
+      George Boole, who first formalized reasoning about statements this way). It maps directly onto the 1/0 you already
+      know from Arc 1's bits - true, safety-wise, IS 1; false IS 0 - but the *meaning* here is a condition, not a
+      quantity.
+    sections:
+      - title: Why this distinction matters going forward
+        content: >
+          Arc 1's bits mostly represented magnitudes - how big a number is. From here on, a bit more often represents
+          a *condition* - is something true or not. Same physical switch, same 1/0 machinery, genuinely different use.
+
+  - type: text
+    title: "Part 1 Complete — The Rule Has a Name"
+    content: >
+      ✓ Derived a real decision rule from a scenario, by testing all 4 combinations rather than guessing
+
+      ✓ Built and can read a truth table, and connected its 2ⁿ row count back to Arc 1's bit-pattern counting
+
+      ✓ Distinguished a Boolean value (a condition) from Arc 1's magnitude-bits
+
+
+      The rule you found - "output is 1 only when every input is 1" - already has a name and a symbol. This investigation
+      keeps going: **When Two Conditions Become One Decision**.
+
+  # ============ PART 2 — NAME THE RULE (was CAX-2.2) ============
+  - type: visualization
+    title: "Part 2 — AND: a car that needs both conditions"
+    component: logic_gate_lab
+    require_completion: true
+    config:
+      instance_id: cax2_2_and
+      mode: gate_deep_dive
+      gate: AND
+      show_reverse_identify: true
+
+  - type: visualization
+    title: OR - an alarm with two triggers
+    component: logic_gate_lab
+    require_completion: true
+    config:
+      instance_id: cax2_2_or
+      mode: gate_deep_dive
+      gate: OR
+      show_reverse_identify: true
+
+  - type: choice
+    question: A smoke alarm sounds when smoke is detected OR the manual pull station is triggered. Both happen to be active at once during a drill. Does the alarm sound?
+    options:
+      - "No - OR requires exactly one condition, not both"
+      - "Yes - OR only requires at least one condition, and both counts as at least one"
+      - It's undefined behavior when both are true
+    correct: 1
+    explanation: >
+      OR's rule is "at least one," which (1,1) satisfies just as much as (1,0) or (0,1) does. This is exactly the row
+      where OR and the next gate, XOR, will turn out to disagree.
+
+  - type: visualization
+    title: NOT - a single-input inverter
+    component: logic_gate_lab
+    require_completion: true
+    config:
+      instance_id: cax2_2_not
+      mode: gate_deep_dive
+      gate: NOT
+      show_reverse_identify: false
+
+  - type: text
+    title: A Fifth Condition That Isn't Quite OR
+    content: >
+      A hallway has a light with a switch at each end - a common real wiring pattern. Flipping *either* switch changes
+      the light. But if you flip both, the light is back to how it started. Before trying it below, think through what
+      you expect at each of the four switch combinations - then toggle both switches in the visualization and check
+      yourself against the table it builds.
+
+  - type: visualization
+    title: XOR - exactly one, never both
+    component: logic_gate_lab
+    require_completion: true
+    config:
+      instance_id: cax2_2_xor
+      mode: gate_deep_dive
+      gate: XOR
+      show_reverse_identify: true
+
+  - type: concept
+    title: XOR Is Not Just Another Name for OR
+    content: >
+      **XOR = 1 when exactly one input is 1.** That's the complete, precise definition - not "exclusive or" left
+      unexplained, an actual behavioral rule you can check row by row.
+    sections:
+      - title: The one row where it matters
+        content: >
+          OR and XOR agree on three of their four rows: (0,0)→0, (0,1)→1, (1,0)→1. They disagree on exactly one row:
+          (1,1). OR says 1 ("at least one is true, and two counts"). XOR says 0 ("exactly one is true, and two is not
+          exactly one"). That single row is the entire difference between them - and it's exactly the row the two-switch
+          hallway light demonstrates physically.
+      - title: Where this reappears later
+        content: >
+          XOR's "the inputs differ" behavior shows up again the moment addition needs to combine two bits without a
+          carry-in - worth remembering the name and the rule now, even though building that circuit is further ahead
+          than this arc goes.
+
+  - type: choice
+    question: Which of these two-input truth tables belongs to XOR? Row order is (0,0), (0,1), (1,0), (1,1). Table A → 0,1,1,1. Table B → 0,1,1,0.
+    options:
+      - Table A
+      - Table B
+      - Neither is XOR
+    correct: 1
+    explanation: >
+      Table A is OR (1 whenever at least one input is 1, including both). Table B is XOR (1 only when the inputs
+      differ - the (1,1) row drops back to 0).
+
+  - type: choice
+    question: In everyday English, "you can have soup or salad" usually means pick exactly one, not both. Which logic gate does that natural-language "or" actually match?
+    options:
+      - OR - English "or" and logic OR always mean the same thing
+      - XOR - this everyday "or" is exclusive, even though English doesn't mark that with a different word
+      - Neither - natural language has no logical equivalent
+    correct: 1
+    explanation: >
+      This is a genuine, common mismatch: natural-language "or" is ambiguous between inclusive (logic OR) and exclusive
+      (XOR) depending on context, but logic gates never are - each one means exactly one specific rule, always.
+
+  - type: text
+    title: "Part 2 Complete — Four Gates, Four Real Rules"
+    content: >
+      ✓ AND, OR, NOT, and XOR, each anchored in a real situation and operated by hand
+
+      ✓ Moved both directions between a gate's name and its truth table
+
+      ✓ Pinned down precisely where XOR and OR disagree, and why natural-language "or" can be misleading
+
+
+      Single decisions are solid now. This investigation's last part combines several of these into one composite rule:
+      **Build a Decision from Simpler Decisions**.
+
+  # ============ PART 3 — COMPOSE DECISIONS (was CAX-2.3) ============
+  - type: text
+    title: "Part 3 — One Decision, Built From Several Smaller Ones"
+    content: >
+      Real decisions are rarely a single gate. A door-access requirement might be: unlock when the badge is authorized,
+      AND EITHER the PIN is valid OR a supervisor override is active. That's three separate conditions and two different
+      gates, composed into one rule. The key idea this part exists to prove: **complicated logic is just simpler
+      logic, connected together** - nothing new has to be invented to build it.
+
+  - type: visualization
+    title: Operate the access-control requirement
+    component: logic_gate_lab
+    require_completion: true
+    config:
+      instance_id: cax2_3_access
+      mode: composition
+
+  - type: concept
+    title: Four Views of the Same Rule
+    content: >
+      You just saw the same requirement in four connected forms - the same rule, never four different rules.
+    sections:
+      - title: The four views, side by side
+        content: |-
+          - **Plain language:** "unlock when authorized, and either the PIN is valid or there's an override"
+          - **Boolean expression:** `authorized AND (valid_pin OR override)`
+          - **Truth table:** all 8 rows of (authorized, valid_pin, override) → unlock
+          - **Circuit:** an OR gate feeding one input of an AND gate, whose other input is `authorized`
+      - title: Why the parentheses are not decoration
+        content: >
+          `authorized AND (valid_pin OR override)` and `(authorized AND valid_pin) OR override` look almost identical but
+          compute different things - the second would unlock on `override` alone even for an unauthorized badge, which
+          defeats the entire point of the requirement. Grouping determines which gate's output feeds which other gate,
+          exactly like operator precedence in arithmetic.
+
+  - type: choice
+    question: A badge is NOT authorized, but both the PIN is valid and the override is active. Does the door unlock?
+    options:
+      - "Yes - two conditions out of three are satisfied"
+      - "No - authorized is the outer AND's other input, and nothing on the PIN/override side can substitute for it"
+      - It depends on which condition was set most recently
+    correct: 1
+    explanation: >
+      `authorized AND (...)` means the ENTIRE right-hand side is irrelevant if `authorized` is 0 - AND requires both
+      sides, unconditionally. This is the requirement's whole point: no combination of PIN and override can bypass the
+      authorization check.
+
+  - type: concept
+    title: "Discovering an Equivalence: De Morgan's Laws"
+    content: >
+      Now that AND, OR, and NOT are comfortable individually, here's a genuinely useful fact about how they interact:
+      **NOT(A AND B)** computes the exact same thing as **(NOT A) OR (NOT B)**, for every possible A and B - not
+      approximately, not usually, exactly.
+    sections:
+      - title: Don't take this on faith - it's checkable
+        content: >
+          A claim like this about *every* possible input is exactly what a truth table is for: there are only 4 rows to
+          check for two inputs, and if all 4 agree, the equivalence is proven for this case, not just illustrated.
+
+  - type: choice
+    question: "Before checking the table yourself: do you expect NOT(A AND B) to equal (NOT A) OR (NOT B) for every row, or only some rows?"
+    options:
+      - Only some rows - they're different expressions built from different gates
+      - Every row - that's exactly the claim being tested
+    correct: 1
+    explanation: >
+      Whatever you predicted, the next step reveals the actual truth-table check - so you can compare your prediction
+      against real evidence rather than trusting either the claim or your own intuition.
+
+  - type: visualization
+    title: Reveal the check (AND-side law)
+    component: logic_gate_lab
+    require_completion: true
+    config:
+      instance_id: cax2_3_demorgan
+      mode: de_morgan_check
+      law: and_side
+
+  - type: text
+    title: Why This Equivalence Is Useful, Not Just Curious
+    content: >
+      De Morgan's laws let you rewrite "NOT of an AND" as "OR of NOTs" (and the mirror version, NOT of an OR as AND of
+      NOTs) whenever one form is more convenient to build or reason about than the other. Real digital designs use this
+      constantly - for instance, to convert a circuit built entirely from one gate type into an equivalent circuit using
+      only a different, more convenient one. Nothing about the *behavior* changes; only the shape of the expression
+      computing it does.
+
+  - type: choice
+    question: Which of these is the De Morgan equivalent of NOT(A OR B)?
+    options:
+      - (NOT A) OR (NOT B)
+      - (NOT A) AND (NOT B)
+      - NOT A AND B
+    correct: 1
+    explanation: >
+      De Morgan's second law: negating an OR flips it into an AND of the negated pieces - the mirror image of negating
+      an AND flipping it into an OR of the negated pieces.
+
+  - type: choice
+    question: "Before checking THIS one by table too: do you expect NOT(A OR B) to equal (NOT A) AND (NOT B) for every row, or only some rows?"
+    options:
+      - Only some rows - the mirror law doesn't need the same guarantee as the first one
+      - Every row - the second law deserves the same table-by-table proof as the first, not just a citation
+    correct: 1
+    explanation: >
+      The AND-side law was verified by table, row by row, not just asserted. The OR-side law is just as checkable, and
+      deserves exactly the same treatment - a rule you've only ever been told is a rule you haven't actually verified.
+
+  - type: visualization
+    title: Reveal the check (OR-side law - verified, not just cited)
+    component: logic_gate_lab
+    require_completion: true
+    config:
+      instance_id: cax2_3_demorgan_or
+      mode: de_morgan_check
+      law: or_side
+
+  - type: completion
+    title: Complicated Logic Is Just Composed Simple Logic
+    content: >
+      ✓ Derived a decision rule from scratch, then named it, then combined several such rules into one composite
+      requirement
+
+
+      ✓ AND, OR, NOT, and XOR, each anchored in a real situation, moved both directions between name and table
+
+
+      ✓ Connected plain language, Boolean expression, truth table, and circuit as four views of one requirement
+
+
+      ✓ Verified BOTH De Morgan laws by direct truth-table comparison, row by row - not just the first one, and not
+      just by citation
+
+
+      Single decisions and composed decisions are both solid now. But every gate so far has had one output going to one
+      place. The next investigation asks a different question: what if several sources want to share a single
+      destination? Continuing this investigation: **MUX and DEMUX: Routing Data Both Ways**.

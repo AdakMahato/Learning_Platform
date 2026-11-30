@@ -1,0 +1,109 @@
+id: CC-4.4
+type: investigation
+arc: Arc 4 — Predicting What Comes Next
+experience_number: '4.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: FOLLOW the Breadcrumbs
+short_description: If this nonterminal ends here, what token could legally appear next? Trace every FOLLOW contribution back to its real production source.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Formally define FOLLOW as a contextual property, and compute it via real fixed-point iteration.
+  - Trace every FOLLOW contribution to its production, occurrence, and following-region evidence - never a bare final set.
+  - Contrast FIRST and FOLLOW directly, and resolve why the start symbol's FOLLOW always contains EOF.
+concepts:
+  - FOLLOW Set
+  - EOF
+  - FOLLOW Propagation
+stages:
+  - type: visualization
+    title: "The Vanishing Expression Tail"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: vanishing_expression_tail
+
+  - type: visualization
+    title: "Discovering the Context"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: discovering_context
+
+  - type: visualization
+    title: "Introduce FOLLOW"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: introduce_follow
+
+  - type: visualization
+    title: "FIRST of the Following Region"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: first_of_following
+
+  - type: visualization
+    title: "FOLLOW Propagation"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: follow_propagation
+
+  - type: visualization
+    title: "Start Symbol and EOF"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: start_symbol_eof
+
+  - type: visualization
+    title: "FIRST vs FOLLOW"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: first_vs_follow
+
+  - type: visualization
+    title: "FOLLOW Breadcrumb Map"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: breadcrumb_map
+
+  - type: visualization
+    title: "ForgeLang FOLLOW Observatory"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: forgelang_follow_observatory
+
+  - type: visualization
+    title: "Missing EOF Incident"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: missing_eof_incident
+
+  - type: visualization
+    title: "FOLLOW Construction Challenge"
+    component: cc_arc4_follow_breadcrumbs
+    require_completion: true
+    config:
+      mode: follow_challenge
+
+  - type: completion
+    title: "FOLLOW the Breadcrumbs: Complete"
+    content: >
+      ✓ Computed real FOLLOW sets with full production-level provenance for every contribution
+
+
+      ✓ Resolved why FOLLOW(start symbol) always contains EOF, a parser-level sentinel
+
+
+      ✓ Transferred FOLLOW construction to an unfamiliar grammar
+
+
+      Next: combine FIRST and FOLLOW into a single prediction decision.

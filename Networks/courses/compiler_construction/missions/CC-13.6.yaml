@@ -1,0 +1,117 @@
+id: CC-13.6
+type: lab
+arc: Arc 13 — Finding What the Program Needs
+experience_number: '13.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "The Worklist Machine"
+short_description: "Iteration on a cycle: one pass fails, the back edge sends facts back, operate the real worklist block by block, watch a fact return, count iterations, reach a fixed point and detect a worklist bug."
+difficulty: advanced
+estimated_time: 95
+objectives:
+  - "See why a cycle needs iteration and operate the real worklist."
+  - "Read iteration counts, the point after which nothing changes and the meaning of a fixed point."
+  - "Find and repair a worklist bug and operate a cyclic analysis to its fixed point."
+concepts:
+  - Worklist
+  - Iterative Analysis
+  - Analysis Iteration
+  - Fixed Point
+  - Convergence
+  - Finite Fact Domain
+  - Fact Domain
+stages:
+  - type: visualization
+    title: "One Pass Fails"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: one_pass_fails
+
+  - type: visualization
+    title: "The Cycle Sends Facts Back"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: cycle_sends_facts_back
+
+  - type: visualization
+    title: "Meet the Worklist"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: meet_the_worklist
+
+  - type: visualization
+    title: "Process One Block"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: process_one_block
+
+  - type: visualization
+    title: "Enqueue What Changed"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: enqueue_what_changed
+
+  - type: visualization
+    title: "Process the Next Block"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: process_the_next_block
+
+  - type: visualization
+    title: "Watch a Fact Return"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: watch_a_fact_return
+
+  - type: visualization
+    title: "Iteration Counter"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: iteration_counter
+
+  - type: visualization
+    title: "Nothing Changed"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: nothing_changed
+
+  - type: visualization
+    title: "Fixed Point"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: fixed_point
+
+  - type: visualization
+    title: "Detect the Worklist Bug"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: detect_the_worklist_bug
+
+  - type: visualization
+    title: "Build the Analysis Schedule"
+    component: cc_arc13_m6_worklist_machine
+    require_completion: true
+    config:
+      mode: build_the_schedule
+
+  - type: completion
+    title: "The Worklist Machine: Complete"
+    content: >
+      ✓ You operated a real worklist on a cycle.
+
+      ✓ You saw that a fixed point is not program termination.
+
+      ✓ You found and repaired a worklist bug and reached a fixed point.
+
+      Next: Now we have enough information to help optimization.

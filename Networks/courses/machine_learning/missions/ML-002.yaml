@@ -1,0 +1,131 @@
+id: ML-002
+
+type: lab
+
+section: "Arc 0 — Welcome to the ML World"
+
+title: "Teach the Machine"
+
+short_description: "An online learning platform wants to flag students who might need extra support - before they fall behind."
+
+difficulty: beginner
+
+estimated_time: 12
+
+prerequisites: []
+
+objectives:
+  - "Directly manipulate training data and observe how it changes a model's predictions."
+  - "Correctly use the terms training, inference, and prediction."
+  - "Distinguish a model from the raw data it was trained on."
+
+concepts:
+  - "Model"
+  - "Training"
+  - "Prediction"
+  - "Inference"
+
+stages:
+  - type: text
+    title: "A Platform That Wants to Help, Earlier"
+    content: >
+      An online learning platform has a goal: **identify students who may need extra support,
+      before they fall behind** - not after.
+
+
+      For every student, the platform already tracks: practice attempts, average quiz score,
+      time spent studying, and help requests. And for existing students, it already knows the
+      outcome: did they end up needing extra support, or not?
+
+
+      Your job: teach the machine using these existing students, then see what it predicts for
+      someone brand new.
+
+  - type: visualization
+    title: "Teach it, then predict"
+    component: ml_teach_the_machine
+    require_completion: true
+    config:
+      instance_id: ml002_teach
+
+  - type: concept
+    title: "Naming What Just Happened"
+    content: >
+      You just did all three of these, in order - now let's put names to them.
+    sections:
+      - title: "Training"
+        content: "**Training** = using examples to learn the model. That's what happened when you pressed Teach."
+      - title: "Inference"
+        content: "**Inference** = applying the learned model to new input. That's what happened when the model looked at your new student."
+      - title: "Prediction"
+        content: "**Prediction** = the output produced for the new input - 'likely to need support' or not."
+      - title: "Parameters (lightly)"
+        content: "The threshold number the model learned is an example of a **parameter** - an internal value the model learns from data. We won't go deeper than that for now."
+
+  - type: visualization
+    title: "The shape of what you just did"
+    component: pipeline_diagram
+    config:
+      instance_id: ml002_pipeline
+      steps:
+        - {icon: "🗂️", label: "Training Data", caption: "Students you selected"}
+        - {icon: "⚙️", label: "Learning", caption: "Teach"}
+        - {icon: "🧠", label: "Model", caption: "The learned threshold"}
+        - {icon: "🙋", label: "New Input", caption: "The new student"}
+        - {icon: "🔮", label: "Prediction", caption: "Likely to need support?"}
+
+  - type: concept
+    title: "Four Easy Mix-Ups"
+    content: >
+      Now that you've done this hands-on, these mix-ups are worth naming directly so they never
+      trip you up later.
+    sections:
+      - title: "\"The model is the dataset\""
+        content: "False. The dataset is the raw examples. The model is what training *produces from* those examples - in your case, one learned number."
+      - title: "\"Training is the same as testing\""
+        content: "False. Training is teaching the model with known examples. You'll meet testing - checking a model on examples it didn't train on - later in the course."
+      - title: "\"Prediction happens during training\""
+        content: "False. Prediction happens afterward, when the already-trained model is applied to something new."
+      - title: "\"A prediction is a certainty\""
+        content: "False. A prediction is the model's best guess, based on the pattern it learned - not a guarantee."
+
+  - type: text
+    title: "Put the Pipeline in Order"
+    content: >
+      One more check before moving on - four quick questions, same four ideas, no new content.
+
+  - type: choice
+    question: "What comes 1st in the pipeline?"
+    options: ["Training Data", "Model", "New Input", "Prediction"]
+    correct: 0
+    explanation: "Everything starts with the examples you already have."
+
+  - type: choice
+    question: "What comes 2nd in the pipeline?"
+    options: ["Training Data", "Model", "New Input", "Prediction"]
+    correct: 1
+    explanation: "Training the examples produces the model."
+
+  - type: choice
+    question: "What comes 3rd in the pipeline?"
+    options: ["Training Data", "Model", "New Input", "Prediction"]
+    correct: 2
+    explanation: "The trained model is then given something it hasn't seen before."
+
+  - type: choice
+    question: "What comes 4th in the pipeline?"
+    options: ["Training Data", "Model", "New Input", "Prediction"]
+    correct: 3
+    explanation: "Applying the model to the new input is what produces the prediction."
+
+  - type: completion
+    title: "You Taught a Machine"
+    content: >
+      ✓ Training changes the model; the model changes predictions
+
+      ✓ Training, inference, and prediction, correctly used
+
+      ✓ A model is learned from data - it is not the data itself
+
+
+      Next up: **What Exactly Are We Asking the Machine?**

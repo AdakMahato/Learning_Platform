@@ -1,0 +1,214 @@
+id: MLX-12.1
+
+type: investigation
+
+arc: "Arc 12 — Teach the Machine to See"
+
+experience_number: "12.1"
+
+experience_index_in_arc: 1
+
+experience_count_in_arc: 8
+
+title: "One Neuron, One Decision"
+
+short_description: "Can one tiny mathematical unit make a useful decision?"
+
+difficulty: intermediate
+
+estimated_time: 35
+
+prerequisites: []
+
+objectives:
+  - "Compute a weighted sum z = w1x1 + w2x2 + b by hand, with every arithmetic step visible."
+  - "Explain what weights and bias each control, and that bias shifts a boundary rather than measuring feature importance."
+  - "Manipulate w1, w2, and b and observe the resulting linear decision boundary move in feature space."
+  - "Connect one neuron + sigmoid to logistic regression from Arc 5."
+  - "Explain, using a real XOR-style dataset, why one linear boundary cannot solve every problem."
+
+concepts:
+  - "Weighted sum"
+  - "Weight"
+  - "Bias"
+  - "Decision boundary"
+  - "Neuron"
+  - "Linear separability"
+
+stages:
+  - type: text
+    title: "Meet FreshCheck"
+    content: >
+      FreshCheck is a food-quality company that wants a system to classify fruit as **unripe**, **ripe**, or
+      **overripe** using measurements like sweetness and firmness. This arc builds that system from the smallest
+      possible piece upward - by the end, you will have trained and diagnosed a real neural network. We start
+      with an extremely simple question.
+
+  - type: concept
+    title: "A Small Dataset"
+    content: >
+      Ten pieces of fruit, each measured on sweetness (0-10) and firmness (0-10), labeled ripe or not ripe.
+  - type: question
+    question: "Looking at this data, how would YOU decide whether a fruit is ripe - a simple threshold on one feature, some combination of both, or something else?"
+    feedback: >
+      Both are reasonable starting points. A single threshold (e.g. "sweetness > 6") ignores firmness entirely; a
+      COMBINATION of both features - weighting each one and adding them together - is exactly the mathematical
+      idea this investigation builds toward.
+
+  - type: concept
+    title: "The Weighted Sum"
+    content: >
+      **z = w1·x1 + w2·x2 + b**
+
+      x1, x2 are the inputs (sweetness, firmness). w1, w2 are weights - how much each input counts. b is the
+      bias - a constant shift. z is the resulting weighted score, before anything else is done to it.
+
+  - type: text
+    title: "A Complete Numerical Example"
+    content: "sweetness = 8, firmness = 3, w1 = 0.7, w2 = -0.8, b = 1."
+  - type: visualization
+    title: "Compute z Yourself"
+    component: ml_neuron_lab
+    require_completion: true
+    config:
+      instance_id: ml121_weighted_sum
+      mode: weighted_sum
+      x1: 8
+      x2: 3
+      w1: 0.7
+      w2: -0.8
+      b: 1
+
+  - type: concept
+    title: "Weight Interaction, Live"
+    content: >
+      Every weighted sum is really just "input × weight" added up per feature, plus the bias. Change any input or
+      weight below and watch every number update.
+  - type: visualization
+    title: "Contribution Panel"
+    component: ml_neuron_lab
+    require_completion: true
+    config:
+      instance_id: ml121_contribution
+      mode: contribution
+
+  - type: concept
+    title: "Bias Shifts the Boundary"
+    content: >
+      Moving b does not change how much sweetness or firmness matter to each other - it shifts WHERE the decision
+      boundary sits. A larger bias makes "ripe" easier to reach; a smaller (more negative) bias makes it harder.
+      Bias is not a measure of importance - w1 and w2 already carry that role.
+
+  - type: concept
+    title: "The Decision Boundary"
+    content: >
+      Setting z = 0 (w1·x1 + w2·x2 + b = 0) draws a line through feature space: one side predicts ripe, the other
+      not ripe.
+  - type: visualization
+    title: "Move the Boundary"
+    component: ml_neuron_lab
+    require_completion: true
+    config:
+      instance_id: ml121_boundary
+      mode: boundary
+      x_label: "sweetness"
+      y_label: "firmness"
+      points:
+        - {x: [8, 3], label: 1, name: "fruit A"}
+        - {x: [9, 2], label: 1, name: "fruit B"}
+        - {x: [7, 4], label: 1, name: "fruit C"}
+        - {x: [8, 4], label: 1, name: "fruit D"}
+        - {x: [9, 3], label: 1, name: "fruit E"}
+        - {x: [2, 7], label: 0, name: "fruit F"}
+        - {x: [3, 8], label: 0, name: "fruit G"}
+        - {x: [2, 6], label: 0, name: "fruit H"}
+        - {x: [1, 7], label: 0, name: "fruit I"}
+        - {x: [3, 7], label: 0, name: "fruit J"}
+
+  - type: question
+    question: "Can you find w1, w2, and b values above that correctly classify all 10 fruit?"
+    feedback: "Yes - this dataset is deliberately linearly separable, so some combination of sliders correctly classifies all 10 points. Keep that combination in mind - the next section will break it."
+
+  - type: concept
+    title: "The Neuron Diagram"
+    content: >
+      Every calculation above is what one **neuron** does: inputs flow in, each gets weighted, the weighted
+      values sum with the bias, and (next investigation) an activation turns that sum into a useful output.
+  - type: visualization
+    title: "Values Flowing Through One Neuron"
+    component: ml_neuron_lab
+    require_completion: true
+    config:
+      instance_id: ml121_diagram
+      mode: diagram
+      x1: 8
+      x2: 3
+      w1: 0.7
+      w2: -0.8
+      b: 1
+      activation: sigmoid
+
+  - type: concept
+    title: "Callback: You've Seen This Shape Before"
+    content: >
+      Arc 5's logistic regression computed **z = w·x + b**, then passed z through sigmoid to get a probability.
+      One neuron with a sigmoid activation is structurally the SAME mathematical form. Neural networks are not
+      a completely unrelated idea from what you already know - they start exactly here, then grow.
+
+  - type: text
+    title: "A Harder Pattern"
+    content: >
+      Now look at a different dataset, arranged so that low-sweetness/low-firmness AND high-sweetness/
+      high-firmness fruit belong to one class, while the "mixed" combinations belong to the other - a classic
+      XOR pattern.
+  - type: visualization
+    title: "Try to Separate This With One Line"
+    component: ml_neuron_lab
+    require_completion: true
+    config:
+      instance_id: ml121_xor
+      mode: xor
+      x_label: "sweetness"
+      y_label: "firmness"
+      points:
+        - {x: [2, 2], label: 0, name: "p1"}
+        - {x: [3, 2], label: 0, name: "p2"}
+        - {x: [2, 3], label: 0, name: "p3"}
+        - {x: [8, 8], label: 0, name: "p4"}
+        - {x: [9, 8], label: 0, name: "p5"}
+        - {x: [8, 9], label: 0, name: "p6"}
+        - {x: [2, 8], label: 1, name: "p7"}
+        - {x: [3, 9], label: 1, name: "p8"}
+        - {x: [2, 9], label: 1, name: "p9"}
+        - {x: [8, 2], label: 1, name: "p10"}
+        - {x: [9, 2], label: 1, name: "p11"}
+        - {x: [8, 3], label: 1, name: "p12"}
+
+  - type: question
+    question: "Try every slider combination you can. Can any single straight line correctly classify all 12 points?"
+    feedback: >
+      No - and this isn't a search failure on your part. This pattern is mathematically NOT linearly separable:
+      no line exists that puts every "0" on one side and every "1" on the other. One neuron with a linear
+      boundary genuinely cannot solve this - which creates a real need for something more expressive.
+
+  - type: text
+    title: "Debrief"
+    content: >
+      One neuron can compute a weighted decision score, but one boundary is not enough for every problem. How can
+      we transform that score into the shapes we need?
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN ONE NEURON'S DECISION"
+    content: >
+      ✓ Computed a real weighted sum by hand (z = 4.2) with every step visible
+
+      ✓ Explained weights and bias, and why bias is not "importance"
+
+      ✓ Manipulated w1, w2, b and watched a real decision boundary move
+
+      ✓ Connected one neuron + sigmoid to Arc 5's logistic regression
+
+      ✓ Proved to yourself, with a real XOR dataset, that one linear boundary has genuine limits
+
+
+      Continuing this investigation: **Shape the Signal**

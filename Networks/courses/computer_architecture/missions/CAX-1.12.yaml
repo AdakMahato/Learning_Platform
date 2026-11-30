@@ -1,0 +1,87 @@
+id: CAX-1.12
+type: investigation
+arc: Arc 1 — Speaking in Bits
+experience_number: '1.12'
+experience_index_in_arc: 10
+experience_count_in_arc: 10
+title: Everything Is Just Bits Now
+short_description: One raw byte, no context. What could it possibly mean - and why does that question matter more than any single answer?
+difficulty: intermediate
+estimated_time: 15
+prerequisites:
+  - CAX-1.11
+objectives:
+  - Given an arbitrary bit pattern and no other context, enumerate at least three plausible interpretations.
+  - State, in one's own words, that a bit pattern has no inherent meaning without an agreed interpretation.
+concepts:
+  - Value vs Representation vs Interpretation
+stages:
+  - type: text
+    title: One Last Pattern
+    content: >
+      Every experience in this arc has ended by giving you an interpretation before asking you to compute
+      anything - "this is unsigned," "this is two's complement," "this is IEEE 754." This time, none of
+      that is given.
+
+  - type: visualization
+    title: 'What is this?'
+    component: bit_playground
+    require_completion: false
+    config:
+      instance_id: cax1_final
+      mode: single_value
+      width: 8
+      allow_width_change: false
+
+  - type: question
+    question: >
+      Set the switches above to `10110100`. With absolutely no other information given, list every
+      plausible thing this exact pattern could represent. Try to find at least three genuinely different
+      answers before reading on.
+    feedback: >
+      Some real possibilities: an unsigned 8-bit integer (180); a two's-complement signed 8-bit integer
+      (-76); the hexadecimal digit pair B4; the high byte of some larger multi-byte value; a quarter of an
+      IEEE 754 bit pattern whose other three bytes you simply haven't been shown. None of these is "more
+      correct" than the others in the absence of a stated interpretation - that absence is the entire
+      point of this exercise, not an oversight in the question.
+
+  - type: concept
+    title: The One Idea Worth Keeping
+    content: >
+      Every single mechanism in this arc - binary, hex, unsigned, two's complement, IEEE 754 - was really
+      just a different agreed-upon way of answering one question: given this exact same row of bits, what
+      number should a human take it to mean?
+    sections:
+      - title: The distinction, stated precisely
+        content: >
+          A **value** is what a human ultimately cares about. A **representation** is the specific scheme
+          chosen to write that value in bits. **Width** determines how many bits are available at all.
+          **Interpretation** is the agreed rule for reading a specific pattern back into a value. Change
+          any one of these four independently of the others, and the same bits can mean something
+          completely different - or the same value can look like completely different bits.
+
+  - type: completion
+    title: 'Arc 1 Complete: Speaking in Bits'
+    content: >
+      ✓ Bit, binary, hexadecimal - discovered and derived, not announced
+
+      ✓ Fixed width, unsigned range, and the value/representation/width/interpretation distinction
+
+      ✓ Two's complement, completely - construction, reversal, real arithmetic, its one genuine edge case,
+      and sign extension
+
+      ✓ Signed overflow, correctly separated from carry-out and from truncation
+
+      ✓ Binary fractions, scientific notation, and IEEE 754 - encoded and decoded by hand, field by field
+
+      ✓ Representation error, quantified and honestly explained
+
+      ✓ 32-bit vs. 64-bit, with the "everything becomes 64 bits" misconception explicitly closed
+
+
+      You can now write down any number this machine will ever need. But writing a number down and
+      deciding what to do with it are two completely different problems. Right now, nothing you've built
+      can look at a single bit and make a choice.
+
+
+      That's Arc 2.

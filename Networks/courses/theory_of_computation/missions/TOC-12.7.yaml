@@ -1,0 +1,124 @@
+id: TOC-12.7
+type: puzzle
+arc: Arc 12 — Same Language, Different Machine
+experience_number: '12.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Deterministic or Nondeterministic?
+short_description: Real choice-point inspection contrasts a deterministic machine against a genuinely nondeterministic one, building to the strict DPDA-versus-CFL result.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-12.6
+objectives:
+  - Inspect real local choice points and distinguish them from global formal determinism.
+  - Correctly classify real machines as deterministic or nondeterministic using the actual structural check.
+  - Contrast NFA-vs-DFA nondeterminism with NPDA-vs-DPDA nondeterminism.
+  - State the strict DPDA-versus-context-free-language result.
+concepts:
+  - Deterministic Pushdown Automaton
+  - Nondeterministic Pushdown Automaton
+stages:
+  - type: visualization
+    title: "Choice Points"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: choice_point_intro
+      instance_id: toc127_intro
+
+  - type: visualization
+    title: "Choice Points in abc_capstone"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: inspect_configuration_choices
+      instance_id: toc127_inspectdet
+
+  - type: visualization
+    title: "Classify: abc_capstone"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: classify_deterministic
+      instance_id: toc127_classifydet
+
+  - type: visualization
+    title: "Choice Points in palindrome_wwr"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: inspect_configuration_choices_npda
+      instance_id: toc127_inspectnondet
+
+  - type: visualization
+    title: "Classify: palindrome_wwr"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: classify_nondeterministic
+      instance_id: toc127_classifynondet
+
+  - type: visualization
+    title: "A Natural Deterministic Strategy: 0^n1^n"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: positive_case_0n1n
+      instance_id: toc127_positivecase
+
+  - type: visualization
+    title: "The Guessing Case: w wR"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: guessing_case_mirror
+      instance_id: toc127_guessingcase
+
+  - type: visualization
+    title: "NFA Nondeterminism vs NPDA Nondeterminism"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: nfa_vs_npda_contrast
+      instance_id: toc127_nfacontrast
+
+  - type: visualization
+    title: "The Strict Result"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: strict_expressive_power_result
+      instance_id: toc127_strictresult
+
+  - type: visualization
+    title: "Diagnose a Conflict"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: dpda_conflict_diagnosis
+      instance_id: toc127_conflictdiag
+
+  - type: visualization
+    title: "Recap"
+    component: dpda_vs_npda_lab
+    require_completion: true
+    config:
+      mode: misconception_recap
+      instance_id: toc127_recap
+
+  - type: completion
+    title: "Deterministic or Nondeterministic? — Complete"
+    content: >
+      ✓ Distinguished local choice points from global formal determinism
+
+
+      ✓ Correctly classified real machines using the actual structural check
+
+
+      ✓ Contrasted NFA/DFA nondeterminism with NPDA/DPDA nondeterminism
+
+
+      ✓ Stated the strict DPDA-versus-CFL result
+
+      Final investigation next: transfer everything you've built to an unfamiliar language.

@@ -1,0 +1,109 @@
+id: CC-6.4
+type: investigation
+arc: Arc 6 — When the Parser Breaks
+experience_number: '6.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Find a Safe Place to Resume
+short_description: Synchronization and panic-mode recovery - FOLLOW as a real SOURCE of synchronization candidates, never the recovery algorithm itself.
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - Build a real synchronization set as FOLLOW(A) ∪ {EOF}, and distinguish it from FOLLOW itself.
+  - Watch real panic-mode recovery discard tokens and resume through the SAME real Arc 5 parser semantics.
+  - Recognize that panic-mode recovery is safe (bounded, deterministic) but not necessarily perfect (it can discard meaningful input).
+concepts:
+  - Synchronization Set
+  - Panic-Mode Recovery
+  - Token Skipping
+stages:
+  - type: visualization
+    title: "Why Just Continue?"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: why_just_continue
+
+  - type: visualization
+    title: "The Cascade Explosion"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: cascade_explosion
+
+  - type: visualization
+    title: "What Is a Synchronization Token?"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: what_is_sync_token
+
+  - type: visualization
+    title: "FOLLOW Returns"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: follow_returns
+
+  - type: visualization
+    title: "Build a Synchronization Set"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: build_sync_set
+
+  - type: visualization
+    title: "Watch the Token Runway"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: watch_token_runway
+
+  - type: visualization
+    title: "Stop at the Boundary"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: stop_at_boundary
+
+  - type: visualization
+    title: "Resume"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: resume
+
+  - type: visualization
+    title: "Did We Lose Valid Input?"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: did_we_lose_valid_input
+
+  - type: visualization
+    title: "Synchronization Tradeoff"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: sync_tradeoff
+
+  - type: visualization
+    title: "Safe Does Not Mean Perfect"
+    component: cc_arc6_synchronization
+    require_completion: true
+    config:
+      mode: safe_not_perfect
+
+  - type: completion
+    title: "Find a Safe Place to Resume: Complete"
+    content: >
+      ✓ Built real synchronization sets from FOLLOW, understanding FOLLOW as a source, not the algorithm
+
+
+      ✓ Watched real panic-mode recovery discard tokens and resume through the same real parser
+
+
+      ✓ Recognized panic-mode recovery's real safe-but-imperfect tradeoff
+
+
+      Next: repair one step at a time - phrase-level recovery.

@@ -1,0 +1,109 @@
+id: ML-049
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Too Many Features?"
+
+short_description: "200 columns. Do we really want to give all of them to the model?"
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Recognize categories of columns worth removing before modeling: identifiers, redundant, near-constant, irrelevant fields."
+  - "Understand feature reduction as a way to simplify data without necessarily using a technique like PCA."
+
+concepts:
+  - "Data reduction"
+  - "Feature reduction"
+
+stages:
+  - type: text
+    title: "200 Columns"
+    content: >
+      A dataset has 200 columns. Some are duplicated information, some are irrelevant
+      identifiers, some barely ever change, some are redundant with each other. Do we really want
+      to hand all 200 to a model?
+
+  - type: choice
+    question: "customer_id — a unique identifier for each row. KEEP, REMOVE, or INVESTIGATE as a feature?"
+    options:
+      - "KEEP - it might help the model tell customers apart"
+      - "REMOVE - a unique ID carries no generalizable pattern for the model to learn"
+      - "INVESTIGATE - it's unclear without more context"
+    correct: 1
+    feedback_correct: "Right - a unique identifier is different for essentially every row, so there's no repeatable pattern to learn from it. Worse, it can let a model 'memorize' individual rows instead of learning real relationships."
+    feedback_incorrect: "A unique ID (like customer_id) has no repeated pattern across rows - there's nothing generalizable for a model to learn from it, and keeping it risks the model 'memorizing' individual customers instead of learning real relationships."
+
+  - type: choice
+    question: "signup_timestamp — the exact date and time each customer signed up. KEEP, REMOVE, or INVESTIGATE?"
+    options:
+      - "KEEP as-is, unchanged"
+      - "REMOVE immediately, timestamps are never useful"
+      - "INVESTIGATE - it might be genuinely useful, but probably needs transforming first (e.g. into 'days since signup' or 'signup month')"
+    correct: 2
+    feedback_correct: "Right - a raw timestamp is usually too granular to be useful directly, but a transformed version of it (like account age, or signup season) could be a genuinely useful feature. Worth investigating, not an automatic keep or remove."
+    feedback_incorrect: "A raw timestamp on its own is rarely useful directly (too many unique values, like an ID) - but it might be transformed into something useful, like 'account age in days.' That makes this worth investigating, not an automatic call either way."
+
+  - type: choice
+    question: "total_spend — how much a customer has spent in total. KEEP, REMOVE, or INVESTIGATE?"
+    options:
+      - "KEEP - it's a plausible, meaningful signal about customer behavior"
+      - "REMOVE - spending data is never useful"
+      - "INVESTIGATE - too ambiguous to decide"
+    correct: 0
+    feedback_correct: "Right - total_spend is exactly the kind of feature that plausibly carries real predictive information about a customer, and it's a genuine business quantity, not an identifier or artifact of data collection."
+    feedback_incorrect: "total_spend is a plausible, meaningful business quantity - very different from an identifier or a near-constant flag. This is a reasonable KEEP."
+
+  - type: choice
+    question: "repeated_region_code — a region code that turns out to always match a 'city' column already in the dataset. KEEP, REMOVE, or INVESTIGATE?"
+    options:
+      - "KEEP both - more columns can't hurt"
+      - "REMOVE - it's redundant with a column you already have"
+      - "INVESTIGATE further before deciding anything"
+    correct: 1
+    feedback_correct: "Right - if repeated_region_code always matches city, it carries no new information beyond what city already provides. Keeping both adds redundancy without adding signal."
+    feedback_incorrect: "If this column always matches a column you already have (city), it adds no new information - just redundancy. That makes REMOVE the reasonable call, not an automatic keep."
+
+  - type: choice
+    question: "constant_flag — a column where 99.98% of rows have the exact same value. KEEP, REMOVE, or INVESTIGATE?"
+    options:
+      - "KEEP - rare values might matter"
+      - "REMOVE outright, no further thought needed"
+      - "INVESTIGATE why it's nearly constant - and likely remove it, since a feature that almost never varies gives a model almost nothing to learn from"
+    correct: 2
+    feedback_correct: "Right - a near-constant column carries almost no distinguishing information for a model, but jumping straight to REMOVE without asking why it's nearly constant could hide a genuine data-quality signal worth understanding first."
+    feedback_incorrect: "A feature that's nearly always the same value gives a model almost nothing to distinguish rows by - but it's worth briefly asking why before removing, in case the near-constancy itself is a clue about a data problem."
+
+  - type: concept
+    title: "Data Reduction / Feature Reduction"
+    content: >
+      Reducing unnecessary information - identifiers, redundant columns, near-constant columns,
+      irrelevant fields - can make data easier to process and sometimes improve learning, by
+      removing noise the model would otherwise have to sift through.
+    sections:
+      - title: "This isn't PCA"
+        content: >
+          There's a whole family of mathematical feature-reduction techniques (like Principal
+          Component Analysis) that combine features into fewer, denser ones. That's a topic for
+          later - the reasoning you just practiced (identify and remove genuinely unhelpful
+          columns) is the foundation it builds on.
+
+  - type: completion
+    title: "YOU CAN NOW REASON ABOUT FEATURE REDUCTION"
+    content: >
+      ✓ Identified identifiers, redundant columns, and near-constant columns as reduction candidates
+
+      ✓ Recognized that "investigate first" is sometimes safer than an automatic decision
+
+
+      Data is clean, encoded, and scaled. Next: how do we fairly evaluate whether any of this
+      actually worked?
+
+
+      Next: **The Split You Must Make**

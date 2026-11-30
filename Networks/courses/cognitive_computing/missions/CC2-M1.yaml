@@ -1,0 +1,94 @@
+id: CC2-M1
+type: story
+arc: Arc 2 — Memory That Finds Its Way Back
+experience_number: '2.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: Pattern on the Wall
+short_description: A saved symbol grid in Aster's fictional archive no longer matches its thumbnail. Inspect the damage, count it, predict whether a simple network
+  can recover it, then watch what happens.
+difficulty: beginner
+estimated_time: 13
+objectives:
+- Distinguish a damaged value from an unavailable one.
+- 'Explain content-addressable retrieval: the cue is the damaged content, not an address.'
+- Calculate a Hamming distance.
+- Commit a prediction before a retrieval runs.
+stages:
+- type: visualization
+  design_id: CC2-M1-S1
+  title: The damaged archive
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: pattern_recovery
+    view: archive
+    intro: Aster's research archive keeps abstract binary symbol grids. One saved grid no longer matches its archive thumbnail. These are synthetic teaching patterns
+      - not sensor readings and not real safety logic.
+- type: visualization
+  design_id: CC2-M1-S2
+  title: Inspect the cue
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: pattern_recovery
+    view: inspect
+    intro: Select cells of the damaged grid. Each cell is either active (+1) or inactive (−1); the grid itself does not tell you which cells are wrong.
+- type: visualization
+  design_id: CC2-M1-S3
+  title: Is corruption the same as missing?
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: pattern_recovery
+    view: missing
+    intro: A damaged cell still holds a valid value. An unavailable cell holds no value at all. Compare the three situations before you decide how a network should
+      treat each.
+- type: visualization
+  design_id: CC2-M1-S4
+  title: What counts as a memory?
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: pattern_recovery
+    view: cue_gate
+    intro: A file system finds a record from its address. A memory that can recover a pattern from part of itself is used differently.
+- type: visualization
+  design_id: CC2-M1-S5
+  title: Count the damage
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: pattern_recovery
+    view: hamming
+    intro: Before building anything, measure how far apart two patterns are. The Hamming distance counts the positions where they differ.
+- type: visualization
+  design_id: CC2-M1-S6
+  title: Predict the recovery
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: pattern_recovery
+    view: predict
+    intro: A simple deterministic network will now try to recover the glyph. Commit your prediction before it runs.
+- type: visualization
+  design_id: CC2-M1-S7
+  title: A memory is a mechanism
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: pattern_recovery
+    view: reveal
+    intro: Run the retrieval and compare it with what you predicted. The next mission asks where the pattern is actually stored.
+- type: completion
+  title: Why a Cue Can Be Enough
+  content: '✓ A damaged cell is a wrong value; an unavailable cell is no value - they must not be confused
+
+
+    ✓ Retrieval starts from the damaged pattern itself (a cue), not from an address
+
+
+    ✓ Hamming distance counts differing positions, and one example says nothing about all damage
+
+
+    *Next: where in a network is the pattern kept?*'

@@ -1,0 +1,87 @@
+id: ML-069
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Prediction from a Line"
+
+short_description: "y = mx + b. Once you have a line, predicting is just arithmetic."
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Read and apply the line equation y = mx + b to make a prediction."
+  - "Understand a fitted line as a simple model, not a guaranteed truth."
+
+concepts:
+  - "Line equation"
+
+stages:
+  - type: text
+    title: "From a Line to a Number"
+    content: >
+      Whatever line you settled on in the last activity, once you have one, it has an equation:
+      `y = mx + b`. Plug in an x, and you get a prediction.
+
+  - type: concept
+    title: "The Line Equation"
+    content: "`y = mx + b`"
+    sections:
+      - title: "y"
+        content: "The prediction - the model's estimate of the target."
+      - title: "x"
+        content: "The input feature value you're predicting from."
+      - title: "m"
+        content: "The slope - how much y changes per one unit of x."
+      - title: "b"
+        content: "The intercept - the value of y when x = 0."
+
+  - type: text
+    title: "A Worked Example"
+    content: >
+      Suppose a fitted line is `y = 4x + 10`. What does it predict for `x = 5`?
+
+
+      `y = 4(5) + 10`
+
+      `y = 20 + 10`
+
+      `y = 30`
+
+  - type: question
+    question: "Using y = 4x + 10, what would this model predict for x = 8? Show your steps."
+    feedback: "y = 4(8) + 10 = 32 + 10 = 42."
+
+  - type: question
+    question: "Using y = 4x + 10, what would this model predict for x = 0? What does that number represent?"
+    feedback: "y = 4(0) + 10 = 10. This is the intercept itself - the model's prediction exactly at x = 0 (the next activity looks at whether that's always a meaningful number)."
+
+  - type: concept
+    title: "In Context"
+    content: >
+      If `x` is `distance = 5 km`, then `y = 4(5) + 10 = 30` becomes a real, interpretable
+      statement: **"this model predicts a delivery time of 30 minutes for a 5 km delivery."**
+    sections:
+      - title: "This is a fitted model, not a law of nature"
+        content: >
+          `y = 4x + 10` is just one particular line someone (or some fitting process) chose. A
+          different, equally reasonable line might give slightly different predictions. The next
+          few activities dig into what makes one line "better" than another.
+
+  - type: completion
+    title: "YOU CAN NOW PREDICT FROM A LINE"
+    content: >
+      ✓ Applied y = mx + b to make predictions for new inputs
+
+      ✓ Connected an abstract equation to a real, interpretable prediction
+
+
+      Next: what does that "4" in front of x actually mean?
+
+
+      Next: **What Does Slope Actually Mean?**

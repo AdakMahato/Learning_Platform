@@ -1,0 +1,105 @@
+id: CC0-M1
+type: story
+arc: "Arc 0 — The Case of Aster's Unreliable Alarm"
+experience_number: '0.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "02:17 — An Alarm Without an Explanation"
+short_description: An alarm fires at the Aster station, exactly as configured. The duty engineer still does not know what is happening. Establish what is known, what is not, and what to check first.
+difficulty: beginner
+estimated_time: 9
+objectives:
+  - Separate an event, a measurement, a rule's output, and a decision.
+  - Recognise that an alarm result and a physical cause are separate questions.
+  - Record a provisional hypothesis and the evidence behind it.
+stages:
+  - type: visualization
+    design_id: M1-S1
+    title: "The alert arrives"
+    component: aster_incident_room
+    config:
+      mode: incident_header
+      scenario: A
+      narrative: >
+        The night console flashes: **EAST EQUIPMENT TEMPERATURE ALERT**.
+
+
+        Sensor T07 reports 32.4 °C. The alarm rule says to alert when this value reaches 30.0 °C. A second sensor reports 25.1 °C.
+        The smoke detector has a fresh reading of 0. The load meter looks normal. An operator reports warm air near the east vent
+        but no visible smoke.
+
+
+        The alarm has done exactly what it was configured to do. The duty engineer still does not know what is happening.
+
+
+        **Your task:** establish what the station knows, what it does not know yet, and what should be checked before its software
+        makes a stronger claim.
+
+  - type: visualization
+    design_id: M1-S2
+    title: "Make a first call"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m1_first_call
+
+  - type: visualization
+    design_id: M1-S3
+    title: "Read the incident pulse"
+    component: aster_incident_room
+    require_completion: true
+    config:
+      mode: incident_overview
+      scenario: A
+
+  - type: visualization
+    design_id: M1-S4
+    title: "Observation, conclusion, or action?"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m1_classify
+
+  - type: concept
+    design_id: M1-S5
+    title: "The alarm's trace"
+    content: >
+      Here is everything the alarm actually did, written as a trace:
+
+
+      `input T07 = 32.4 °C` → `configured threshold = 30.0 °C` → `comparison 32.4 ≥ 30.0 is true` → `alarm emitted`
+
+
+      Read it carefully. Every step is internally consistent: the alarm followed its rule. But the rule answers one narrow question
+      ("is this reading at least 30.0?"), while the duty engineer needs to answer a different one ("what is going on in the room,
+      and what should we do?").
+
+
+      An output can be perfectly consistent with a rule while the rule is insufficient for the real-world task. Keep that gap in
+      mind: the rest of the arc is about measuring it, and about what a better system needs.
+
+  - type: visualization
+    design_id: M1-S6
+    title: "Record your hypothesis"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m1_hypothesis
+
+  - type: completion
+    title: "The Evidence Is Still Incomplete"
+    content: >
+      ✓ Separated what was measured, what a rule emitted, what is proposed, and what to do
+
+
+      ✓ Read the incident timeline: T07 and T03 coexist at 02:17 and disagree
+
+
+      ✓ Recorded a provisional hypothesis in your Aster Cognitive Systems Blueprint
+
+
+      *The team has a collection of readings and a short report. Before trusting any one of them, we need to know when, where,
+      and how each piece of evidence was obtained.*

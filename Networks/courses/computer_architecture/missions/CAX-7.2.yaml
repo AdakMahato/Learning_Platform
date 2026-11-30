@@ -1,0 +1,169 @@
+id: CAX-7.2
+type: investigation
+arc: Arc 7 — Keep the CPU Fed
+experience_number: '7.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 7
+title: Build a Memory Hierarchy
+short_description: One cache isn't a whole solution by itself. Discover the real hierarchy from registers to storage, catch your first real hit and miss by hand, and find out why a cache moves whole blocks instead of single bytes.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-7.1
+objectives:
+  - Order the real levels of a memory hierarchy by size, speed, and purpose without asserting universal numbers.
+  - Distinguish a cache hit from a cache miss from a real access trace.
+  - Explain, using a real block-size experiment, why a cache moves whole aligned blocks rather than single bytes.
+concepts:
+  - Memory Hierarchy
+  - SRAM
+  - DRAM
+  - Cache Hit
+  - Cache Miss
+  - Memory Block
+  - Cache Line
+  - Block Size
+stages:
+  - type: text
+    title: "One Cache Isn't the Whole Story"
+    content: >
+      The last investigation motivated a single small, fast structure near the CPU. Real systems build a whole
+      ladder of them. Walk the ladder before touching cache mechanics.
+
+  - type: visualization
+    title: Order the real memory hierarchy
+    component: memory_hierarchy_lab
+    require_completion: true
+    config:
+      instance_id: cax7_2_levels
+      mode: hierarchy_levels
+
+  - type: choice
+    question: "Why does the hierarchy get BIGGER as it gets SLOWER, rather than every level just being made large and fast?"
+    options:
+      - It's an arbitrary historical accident with no real cause
+      - "Fast physical storage (closer to the CPU, fewer transistors, less capacitance) is expensive and small per bit; making everything both large AND fast is not a real option, so each level trades some speed for more capacity"
+      - Slower levels are actually cheaper to make fast, but nobody bothered
+    correct: 1
+    explanation: >
+      Speed and capacity trade off against real physical and economic constraints at every level - which is exactly
+      why the hierarchy exists as a ladder instead of one giant, uniformly fast store.
+
+  - type: concept
+    title: "What Actually Makes a Level Fast or Slow?"
+    content: >
+      That speed/capacity tradeoff isn't just an abstract idea - it comes from two genuinely different memory
+      technologies. **SRAM** (static RAM) stores each bit in a small loop of transistors that holds its value as long
+      as power is on, needing no refresh - fast, but each bit takes more transistors, so it's expensive and low-density.
+      **DRAM** (dynamic RAM) stores each bit as a charge on a tiny capacitor - far denser and cheaper per bit, but that
+      charge leaks away and must be periodically refreshed, which costs time SRAM never pays.
+    sections:
+      - title: Where each one is actually used
+        content: >
+          Registers and cache (the small, fast levels you just ordered) are built from SRAM. Main memory (the large,
+          slower level beneath cache) is built from DRAM. This is exactly WHY cache is small and fast while main
+          memory is large and slower - it isn't only design choice, it's two different physical technologies.
+
+  - type: choice
+    question: "Why is main memory built from DRAM instead of the faster SRAM cache already uses?"
+    options:
+      - DRAM is simply an older, obsolete technology being phased out
+      - "DRAM stores each bit far more densely (one capacitor vs. several transistors per bit), so it's cheaper per byte - exactly what a large main memory needs; SRAM's speed advantage isn't worth its much lower density and higher cost at that scale"
+      - There is no real technology difference between them
+    correct: 1
+    explanation: >
+      Density and cost, not obsolescence, decide this. SRAM's per-bit cost would make a main-memory-sized SRAM store
+      impractically expensive - DRAM's density is exactly what a large, cheaper-per-byte level needs.
+
+  - type: text
+    title: "Catch a Hit and a Miss by Hand"
+    content: >
+      With the ladder in view, zoom into just the top: a small cache sitting in front of memory. Access it yourself,
+      address by address.
+
+  - type: visualization
+    title: Access a tiny cache and watch real hits and misses
+    component: memory_hierarchy_lab
+    require_completion: true
+    config:
+      instance_id: cax7_2_hitmiss
+      mode: hit_miss_discovery
+
+  - type: concept
+    title: "Hit and Miss, Named"
+    content: >
+      A **cache hit** is when the data the CPU asked for is already in the cache - answered fast. A **cache miss** is
+      when it isn't - the cache must fetch it from the next level down, which is exactly the slow path Arc 7.1's
+      pipeline-stall investigation showed.
+    sections:
+      - title: What determined which addresses hit for you
+        content: >
+          Every hit you saw was for an address whose data a PREVIOUS access had already pulled in. The very first
+          touch of any new address is always a miss - there is no way around that first cost.
+
+  - type: choice
+    question: "Is it possible for the very first access to a brand-new address to ever be a cache hit?"
+    options:
+      - "No - if the cache has never seen that data before, it cannot possibly already hold it; the first touch is always a miss"
+      - Yes, if the cache is fast enough
+      - Yes, if the address is a round number
+    correct: 0
+    explanation: >
+      A hit requires the data to already be resident. Nothing can make a structure contain data it has genuinely
+      never fetched - this is exactly the "compulsory miss" idea Experience 7.5 will name precisely.
+
+  - type: text
+    title: "Why Move a Whole Block, Not Just One Byte?"
+    content: >
+      When the cache misses, it doesn't just fetch the one byte asked for - it fetches a whole aligned chunk around
+      it, called a memory block (once inside the cache, the same chunk is called a cache line). Find out why by
+      changing the size of that chunk yourself.
+
+  - type: visualization
+    title: Experiment with real block sizes on the same access sequence
+    component: memory_hierarchy_lab
+    require_completion: true
+    config:
+      instance_id: cax7_2_blocksize
+      mode: block_size_experiment
+      sequence: [100, 101, 102, 103, 200, 104, 105, 106, 107]
+      block_sizes: [4, 8, 16, 32]
+
+  - type: concept
+    title: "Memory Block and Cache Line"
+    content: >
+      A **memory block** is the fixed-size, aligned chunk of main memory that moves as one unit on a miss. Once that
+      chunk is sitting inside the cache, the slot holding it is called a **cache line**. Block size is a real design
+      choice with a real tradeoff - your own experiment just showed it.
+    sections:
+      - title: The tradeoff you just measured
+        content: >
+          A bigger block exploits more spatial locality per fetch (fewer future misses on nearby addresses) but wastes
+          more bandwidth and cache space when the surrounding bytes are never actually used, and can even evict useful
+          data to make room for bytes nobody needed.
+
+  - type: choice
+    question: "Your experiment fetched more misses at block size 4 than at block size 16 for the SAME sequential-ish sequence. Why?"
+    options:
+      - Block size 4 is simply a broken configuration
+      - "A larger block pulls in more of the nearby, soon-needed addresses on a single miss - exploiting spatial locality more aggressively per fetch, so fewer separate misses are needed for the same run of nearby addresses"
+      - The cache was different sizes in each test
+      - Larger blocks are always strictly better with no downside
+    correct: 1
+    explanation: >
+      Larger blocks capture more spatial locality per miss - but only up to a point, and only when the extra bytes
+      are genuinely used; the last option overclaims a tradeoff your own experiment did not test to its breaking point.
+
+  - type: completion
+    title: "You Built the Ladder and Caught Real Hits and Misses"
+    content: >
+      ✓ Ordered the real memory hierarchy by size, speed, and purpose
+
+
+      ✓ Distinguished a cache hit from a cache miss from a real access trace, by hand
+
+
+      ✓ Measured why a cache moves whole aligned blocks, and found the real tradeoff in block size
+
+
+      Continuing this investigation: **What Does an Address Actually Point To?**

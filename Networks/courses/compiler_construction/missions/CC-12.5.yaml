@@ -1,0 +1,115 @@
+id: CC-12.5
+type: lab
+arc: Arc 12 — Making Programs Better
+experience_number: '12.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "Collapse the Path"
+short_description: "Control-flow optimization: simplify a branch whose answer is known, remove a block that can never run, and keep 'not executed' apart from 'unreachable'."
+difficulty: advanced
+estimated_time: 85
+objectives:
+  - "Simplify a CJUMP and read the new control-flow graph."
+  - "Remove a statically unreachable block and check the jump targets."
+  - "Repair a broken control-flow edit and justify removing a block."
+concepts:
+  - Branch Simplification
+  - Redundant Jump
+  - Reachability
+  - Unreachable Block
+  - Static Reachability vs Execution
+stages:
+  - type: visualization
+    title: "A Branch With a Known Answer"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: known_branch_answer
+
+  - type: visualization
+    title: "Constant Condition"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: constant_condition
+
+  - type: visualization
+    title: "Predict the Chosen Edge"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: predict_chosen_edge
+
+  - type: visualization
+    title: "Simplify the CJUMP"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: simplify_cjump
+
+  - type: visualization
+    title: "Inspect the New CFG"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: inspect_new_cfg
+
+  - type: visualization
+    title: "Find the Unreachable Block"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: find_unreachable
+
+  - type: visualization
+    title: "Remove the Unreachable Region"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: remove_unreachable
+
+  - type: visualization
+    title: "Check Jump Targets"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: check_jump_targets
+
+  - type: visualization
+    title: "Repair the Control Flow"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: repair_control_flow
+
+  - type: visualization
+    title: "Execute Before and After"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: execute_before_after
+
+  - type: visualization
+    title: "Compare Paths and Behavior"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: compare_paths
+
+  - type: visualization
+    title: "Explain Why the Untaken Block Can Disappear"
+    component: cc_arc12_m5_collapse_the_path
+    require_completion: true
+    config:
+      mode: explain_untaken_disappears
+
+  - type: completion
+    title: "Collapse the Path: Complete"
+    content: >
+      ✓ You simplified a decided branch and removed the block it left behind.
+
+      ✓ You told an untaken block from an unreachable one.
+
+      ✓ You repaired a broken control-flow edit and verified it.
+
+      Next: the next mission is about what happens when an optimization goes wrong.

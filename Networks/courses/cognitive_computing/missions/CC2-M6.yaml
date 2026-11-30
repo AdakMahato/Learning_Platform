@@ -1,0 +1,104 @@
+id: CC2-M6
+type: lab
+arc: Arc 2 — Memory That Finds Its Way Back
+experience_number: '2.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Put Randomness in the Loop
+short_description: 'Meet a three-unit Boltzmann machine: derive its energy, compute all eight state energies, turn energies into weights q = exp(−E/T), normalise
+  with the partition function Z, and separate joint from marginal probabilities.'
+difficulty: advanced
+estimated_time: 19
+objectives:
+- Compute the energy of a state of a small binary energy-based model.
+- Turn energies into normalised probabilities with q = exp(−E/T) and Z.
+- Explain visible versus hidden units and marginalisation.
+- State clearly that the toy parameters are hand-set, not trained.
+stages:
+- type: visualization
+  design_id: CC2-M6-S1
+  title: Predictable or probabilistic?
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: energy_table
+    view: predict
+    intro: Compare a Hopfield step with a proposed stochastic update that includes a random draw.
+- type: visualization
+  design_id: CC2-M6-S2
+  title: Meet the Boltzmann machine
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: energy_table
+    view: meet
+    intro: Two visible units and one hidden unit, with hand-set pairwise weights and biases. Inspect them.
+- type: visualization
+  design_id: CC2-M6-S3
+  title: Inspect the energy formula
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: energy_table
+    view: formula
+    intro: Read the energy function term by term, including the sign discipline for a negative weight. Then compute three energies yourself.
+- type: visualization
+  design_id: CC2-M6-S4
+  title: Eight possible states
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: energy_table
+    view: table
+    intro: All 2³ = 8 states, in the order v₁ v₂ h, with energies generated from the formula.
+- type: visualization
+  design_id: CC2-M6-S5
+  title: Turn energy into weight
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: distribution
+    view: weights
+    intro: q = exp(−E/T) is an unnormalised, positive weight. Compute it for several states.
+- type: visualization
+  design_id: CC2-M6-S6
+  title: Normalise with Z
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: distribution
+    view: normalize
+    intro: Add all eight weights to get Z, divide, and check that the probabilities sum to 1.
+- type: visualization
+  design_id: CC2-M6-S7
+  title: Visible and hidden together
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: distribution
+    view: marginal
+    intro: Select a visible configuration and sum the joint probability over the hidden unit.
+- type: visualization
+  design_id: CC2-M6-S8
+  title: Energy-to-probability gate
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: distribution
+    view: table_gate
+    intro: Do the whole energy → weight → Z → probability calculation on a small supplied table.
+- type: completion
+  title: Energy Becomes Probability
+  content: '✓ E(x) = −Σ_(i<j) w_ij x_i x_j − Σ_i b_i x_i, so a negative weight gives a positive term
+
+
+    ✓ P(x) = exp(−E/T) / Z, and the eight probabilities sum to 1
+
+
+    ✓ A hidden unit is summed over, not set to zero
+
+
+    ✓ These weights are hand-set for teaching - nothing was trained
+
+
+    *Next: change the temperature and take samples.*'

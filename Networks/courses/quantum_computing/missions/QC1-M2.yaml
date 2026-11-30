@@ -1,0 +1,59 @@
+id: QC1-M2
+type: lab
+arc: Arc 1 — The Complex-Amplitude Workshop
+experience_number: '1.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: 'Euler''s Identity: Phase as Rotation'
+short_description: A complex number can be described by how far it is from the origin and by which way it points. Euler's
+  identity turns the direction into a rotation, which is how phase will appear in every quantum state.
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Use Euler's identity, interpret phase as rotation on the unit circle, and convert between degrees, radians and exact complex
+  values.
+stages:
+- type: visualization
+  design_id: M2-S1
+  title: 'S1: The unit circle'
+  component: qc_stage
+  config:
+    stage_id: QC1-M2-S1
+- type: visualization
+  design_id: M2-S2
+  title: 'S2: Euler''s identity'
+  component: qc_stage
+  config:
+    stage_id: QC1-M2-S2
+  require_completion: true
+- type: visualization
+  design_id: M2-S3
+  title: 'S3: Standard angles, exact values'
+  component: qc_stage
+  config:
+    stage_id: QC1-M2-S3
+  require_completion: true
+- type: visualization
+  design_id: M2-S4
+  title: 'S4: Phase difference'
+  component: qc_stage
+  config:
+    stage_id: QC1-M2-S4
+- type: visualization
+  design_id: M2-S5
+  title: 'S5: Global versus relative phase (preview)'
+  component: qc_stage
+  config:
+    stage_id: QC1-M2-S5
+  require_completion: true
+- type: visualization
+  design_id: M2-S6
+  title: 'S6: Phase conversion challenge'
+  component: qc_stage
+  config:
+    stage_id: QC1-M2-S6
+  require_completion: true
+- type: completion
+  title: QC1-M2 complete
+  content: You passed the 4 assessed gate(s) of this mission. Use Euler's identity, interpret phase as rotation on the unit
+    circle, and convert between degrees, radians and exact complex values.

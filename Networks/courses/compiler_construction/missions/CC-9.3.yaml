@@ -1,0 +1,113 @@
+id: CC-9.3
+type: puzzle
+arc: Arc 9 — Turning Code into Instructions
+experience_number: '9.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "The Temporary Ledger"
+short_description: "Give every computed value a fresh, deterministic temporary; match each definition to its uses; catch reuse and undefined temporaries."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Allocate fresh temporaries in a deterministic order."
+  - "Match every temporary's definition to its uses."
+  - "Detect and repair reuse and undefined temporaries."
+concepts:
+  - Temporary
+  - Temporary Ledger
+  - Definition and Use
+stages:
+  - type: visualization
+    title: "Why Do Intermediate Values Need Names?"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: why_names
+
+  - type: visualization
+    title: "Match Definitions to Uses"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: def_use_matching
+
+  - type: visualization
+    title: "Generate the Next Temporary"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: next_temporary
+
+  - type: visualization
+    title: "Build a Temporary Ledger"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: build_ledger
+
+  - type: visualization
+    title: "Lower a Nested Expression"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: nested_expression
+
+  - type: visualization
+    title: "Which Temporary Does It Consume?"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: which_consumed
+
+  - type: visualization
+    title: "Detect Temporary Reuse"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: detect_reuse
+
+  - type: visualization
+    title: "Repair Temporary Reuse"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: repair_reuse
+
+  - type: visualization
+    title: "Trace Source Expression → Temporary → Consumer"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: trace_value
+
+  - type: visualization
+    title: "A Temporary Is Not a Source Variable"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: temp_vs_variable
+
+  - type: visualization
+    title: "Diagnose an Undefined Temporary"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: undefined_temp
+
+  - type: visualization
+    title: "Every Computed Result Has an Explicit Destination"
+    component: cc_arc9_m3_temporaries
+    require_completion: true
+    config:
+      mode: every_result
+
+  - type: completion
+    title: "The Temporary Ledger: Complete"
+    content: >
+      ✓ Allocate fresh temporaries in a deterministic order.
+
+      ✓ Match every temporary's definition to its uses.
+
+      ✓ Detect and repair reuse and undefined temporaries.
+
+      Next: the following mission builds on this.

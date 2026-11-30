@@ -1,0 +1,104 @@
+id: CC4-M6
+type: investigation
+arc: Arc 4 — Let the Network Grow
+experience_number: '4.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Bigger Is Not Automatically Better
+short_description: Compare snapshots, set an error target, maximum units and patience, watch a real run where training error falls while validation error rises, compare complexity
+  with fit, rerun with new settings and select a model by explicit constraints.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Read a growth dashboard with a best-validation checkpoint and a stopping reason.
+- Explain how error target, maximum units and patience each stop growth.
+- Show that falling training error is not evidence of better generalisation.
+- Select a model by stated constraints, not by training error.
+stages:
+- type: visualization
+  design_id: CC4-M6-S1
+  title: Baseline and grown snapshots
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: stopping
+    view: compare
+    intro: Training and validation MSE against the number of hidden units.
+- type: visualization
+  design_id: CC4-M6-S2
+  title: Choose the stopping settings
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: stopping
+    view: settings
+    intro: Error target, maximum units and patience, with a live run.
+- type: visualization
+  design_id: CC4-M6-S3
+  title: Patience-based stopping
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: stopping
+    view: patience
+    intro: Stop when validation has not improved for a set number of installs.
+- type: visualization
+  design_id: CC4-M6-S4
+  title: Training down, validation up
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: stopping
+    view: gap
+    intro: A genuine run from the engine - not a stored picture.
+- type: visualization
+  design_id: CC4-M6-S5
+  title: Complexity versus fit
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: stopping
+    view: complexity
+    intro: 'Complexity is explicit: output coefficients plus every frozen incoming parameter.'
+- type: visualization
+  design_id: CC4-M6-S6
+  title: Change a setting and rerun
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: stopping
+    view: rerun
+    intro: Every rerun is a fresh deterministic trace.
+- type: visualization
+  design_id: CC4-M6-S7
+  title: Select a model by constraints
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: stopping
+    view: select
+    intro: Compare actual snapshots against a validation limit and a complexity preference.
+- type: visualization
+  design_id: CC4-M6-S8
+  title: Does growth guarantee the best model?
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: stopping
+    view: claim
+    intro: Test a teammate's claim against your runs.
+- type: completion
+  title: Bigger Is Not Better
+  content: '✓ Growth stops for an explicit, testable reason
+
+
+    ✓ The lowest training error and the lowest validation error are different snapshots
+
+
+    ✓ Complexity grows faster than the unit count in a cascade
+
+
+    ✓ Select models by stated constraints
+
+
+    *Next: when the growth process goes wrong.*'

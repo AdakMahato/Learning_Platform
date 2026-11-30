@@ -1,0 +1,480 @@
+_milestones: &milestones
+  - Brief & Constraints
+  - Addressing
+  - Topology
+  - Services
+  - Security & QoS
+  - Review
+  - Failure Lab
+  - Defense
+  - Complete
+
+id: network_engineering_capstone
+
+type: workshop
+
+section: "Capstone Project"
+
+title: "🏛️ You Are the Network Engineer"
+
+short_description: "Northstar University has commissioned a new campus network. Design it, validate it, break it, repair it, and defend your decisions - using everything you've learned across this entire course."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 150
+
+objectives:
+  - "Translate plain-language client requirements into concrete technical objectives."
+  - "Design a real, validated IPv4/IPv6 address plan using genuine VLSM allocation."
+  - "Design VLANs, redundancy, and routing, and understand what actually changes when they're wrong."
+  - "Design and genuinely test a firewall policy, understanding why rule order matters."
+  - "Diagnose an injected network failure using evidence, not guesswork."
+  - "Defend design decisions with real engineering reasoning."
+
+concepts:
+  - "Requirements analysis and technical translation"
+  - "VLSM address planning"
+  - "IPv6 /64 allocation"
+  - "VLAN design and STP redundancy"
+  - "Longest-prefix-match routing"
+  - "Firewall policy design and rule ordering"
+  - "QoS classification and congestion"
+  - "Requirement traceability and engineering trade-offs"
+  - "Failure diagnosis and repair"
+
+modern_connections:
+  - "Software-defined networking and intent-based design"
+  - "Infrastructure as code for network configuration"
+
+stages:
+  # ===========================================================================
+  # BRIEF & CONSTRAINTS
+  # ===========================================================================
+  - type: visualization
+    title: "The project brief"
+    component: capstone_brief
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: cap_brief
+      section: project_brief
+
+  - type: visualization
+    title: "Project constraints"
+    component: capstone_brief
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: cap_constraints
+      section: constraints
+
+  - type: visualization
+    title: "Requirements → technical objectives"
+    component: capstone_brief
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: cap_requirements
+      section: requirements_translation
+
+  - type: choice
+    question: "\"Guest Wi-Fi must not access administration or internal servers.\" What technical objective does this map to?"
+    options:
+      - "A faster WAN link"
+      - "Segmentation (VLANs) plus a firewall policy enforcing the isolation"
+      - "A different DNS server"
+      - "A larger IPv4 allocation"
+    correct: 1
+    explanation: "Isolating one group from another requires both a segmentation mechanism (VLANs, giving each group its own broadcast domain) and a policy mechanism (firewall rules) that actually enforces the boundary between them."
+
+  # ===========================================================================
+  # ADDRESSING
+  # ===========================================================================
+  - type: visualization
+    title: "How many host bits does Engineering need?"
+    component: capstone_addressing
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: cap_ipv4_calc
+      section: ipv4_calculation
+
+  - type: visualization
+    title: "The full address plan"
+    component: capstone_addressing
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: cap_vlsm
+      section: vlsm_allocation
+
+  - type: visualization
+    title: "IPv6 /64 planning"
+    component: capstone_addressing
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: cap_ipv6
+      section: ipv6_planning
+
+  - type: choice
+    question: "Engineering needs 600 hosts. Which prefix provides just enough capacity?"
+    options:
+      - "/24 (254 usable hosts)"
+      - "/23 (510 usable hosts)"
+      - "/22 (1022 usable hosts)"
+      - "/21 (2046 usable hosts)"
+    correct: 2
+    explanation: "2^10 - 2 = 1022 >= 600, while 2^9 - 2 = 510 is not enough. /22 (host bits = 10) is the smallest prefix that satisfies the requirement without wasting excessive address space."
+
+  # ===========================================================================
+  # TOPOLOGY
+  # ===========================================================================
+  - type: visualization
+    title: "VLAN design"
+    component: capstone_topology
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: cap_vlan
+      section: vlan_design
+
+  - type: visualization
+    title: "Trunk validation"
+    component: capstone_topology
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: cap_trunk
+      section: trunk_validation
+
+  - type: visualization
+    title: "Redundancy and STP"
+    component: capstone_topology
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: cap_redundancy
+      section: redundancy
+
+  - type: visualization
+    title: "Routing table review"
+    component: capstone_topology
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: cap_routing
+      section: routing
+
+  # ===========================================================================
+  # SERVICES
+  # ===========================================================================
+  - type: visualization
+    title: "DHCP scope design"
+    component: capstone_services
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: cap_dhcp
+      section: dhcp_design
+
+  - type: visualization
+    title: "Internal DNS design"
+    component: capstone_services
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: cap_dns
+      section: dns_design
+
+  - type: visualization
+    title: "Internet access via NAT"
+    component: capstone_services
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: cap_nat
+      section: nat_design
+
+  # ===========================================================================
+  # SECURITY & QOS
+  # ===========================================================================
+  - type: visualization
+    title: "Firewall policy"
+    component: capstone_security_qos
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: cap_firewall
+      section: firewall_policy
+
+  - type: visualization
+    title: "Why rule order matters"
+    component: capstone_security_qos
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: cap_rule_order
+      section: rule_order
+
+  - type: visualization
+    title: "QoS: classification and congestion"
+    component: capstone_security_qos
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: cap_qos
+      section: qos_design
+
+  - type: choice
+    question: "A broad 'Allow internal to Internet' rule is accidentally placed BEFORE the specific 'Deny Guest to Administration' rule. What happens?"
+    options:
+      - "Nothing - the more specific rule always wins regardless of position"
+      - "The broad rule shadows the specific one - Guest traffic to Administration gets allowed"
+      - "The firewall detects the conflict and asks for clarification"
+      - "Both rules apply simultaneously"
+    correct: 1
+    explanation: "First-match evaluation means whichever rule matches first wins - a broad rule placed too early can completely shadow a more specific rule beneath it, exactly as you demonstrated live in the rule-order section."
+
+  # ===========================================================================
+  # REVIEW
+  # ===========================================================================
+  - type: visualization
+    title: "Requirement traceability"
+    component: capstone_review
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: cap_traceability
+      section: traceability
+
+  - type: visualization
+    title: "Budget review"
+    component: capstone_review
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: cap_budget
+      section: budget
+
+  - type: visualization
+    title: "Engineering review"
+    component: capstone_review
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: cap_review
+      section: engineering_review
+
+  # ===========================================================================
+  # FAILURE LAB
+  # ===========================================================================
+  - type: challenge
+    title: "Failure Lab"
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 6
+    description: >
+      Your design just passed engineering review. Now a real failure is injected into it - you
+      don't get to see what it is. Investigate the symptoms, form a hypothesis, and diagnose which
+      part of the design is actually affected.
+    instructions:
+      - "Nothing is revealed automatically - use evidence."
+      - "This tests whether your design (and your understanding of it) actually holds up under failure."
+
+  - type: visualization
+    title: "Failure Lab"
+    component: capstone_failure_lab
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: cap_failure_lab
+      section: failure_lab
+
+  # ===========================================================================
+  # DEFENSE
+  # ===========================================================================
+  - type: visualization
+    title: "Defend your design"
+    component: capstone_defense
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: cap_defense
+      section: design_defense
+
+  - type: visualization
+    title: "Final design report"
+    component: capstone_defense
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: cap_report
+      section: final_report
+
+  - type: visualization
+    title: "Transfer challenge: Riverside Regional Hospital"
+    component: capstone_defense
+    require_completion: true
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: cap_transfer
+      section: transfer_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Engineering Design Principles"
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      A consolidated reference for this Capstone's core engineering principles.
+    sections:
+      - title: "Requirements, trade-offs, and validation"
+        content: >
+          Every design decision should trace back to a real client requirement - not to what feels
+          technically impressive. A good design satisfies requirements, capacity, resilience,
+          security, manageability, scalability, and cost simultaneously; no design is perfect, and
+          trade-offs are real. A design is validated by whether it actually satisfies its
+          requirements under test - not by matching one specific reference topology. Multiple valid
+          designs can satisfy the same requirements.
+      - title: "What you actually reused"
+        content: >
+          Every validator in this Capstone genuinely called the same engines from earlier in this
+          course: VLSM allocation (Subnetting Lab), VLAN/trunk logic (VLAN Lab), loop detection and
+          root-bridge election (STP Story), longest-prefix-match routing (Inside the Router),
+          first-match firewall evaluation (Firewall Investigation), and offered-load/congestion
+          checking (QoS Workshop) - this Capstone is a composition, not a rewrite.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🏛️ You Are the Network Engineer"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      A dedicated correction for beliefs this Capstone directly contradicts.
+    sections:
+      - title: "Design and validation misconceptions"
+        content: >
+          **\"A cheaper design is always better\"** - false; a cheaper network that violates a
+          critical requirement (like Guest Wi-Fi reaching Administration) should still fail review,
+          regardless of cost savings. **\"QoS can create bandwidth\"** - false; QoS manages
+          contention for existing capacity, it cannot manufacture bandwidth that doesn't exist -
+          you demonstrated this directly when 530 Mbps of offered load still exceeded a 500 Mbps
+          link. **\"Firewall rule order doesn't matter as long as the right rules exist\"** - false;
+          first-match evaluation means a broad rule placed too early can completely shadow a more
+          specific rule beneath it, exactly as you demonstrated live.
+
+  - type: completion
+    title: "Network Engineer Certified"
+    content: >
+      ✓ Requirements analysis and technical translation
+
+      ✓ VLSM address planning (validated, not just calculated)
+
+      ✓ IPv6 /64 allocation
+
+      ✓ VLAN design, trunk validation, and STP redundancy
+
+      ✓ Longest-prefix-match routing
+
+      ✓ DHCP, DNS, and NAT service design
+
+      ✓ Firewall policy design and genuine rule-order testing
+
+      ✓ QoS classification and congestion analysis
+
+      ✓ Requirement traceability and budget review
+
+      ✓ Diagnosing a real injected failure
+
+      ✓ Defending design decisions with real engineering reasoning
+
+      ✓ Transferring these principles to an independent, unguided scenario
+
+
+      You did not just learn how networks work. You designed one, tested it, broke it, repaired it,
+
+      and defended your decisions.
+
+
+      This is the final learning experience in this course - the individual technologies you've
+
+      learned are no longer isolated topics. They are parts of one network you built yourself.
+    next_action: "You've completed the Computer Networks course."

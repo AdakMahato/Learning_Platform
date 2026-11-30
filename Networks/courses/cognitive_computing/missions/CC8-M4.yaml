@@ -1,0 +1,100 @@
+id: CC8-M4
+type: lab
+arc: Arc 8 — The Time-Window Machine · state-space window memory and Legendre read-out
+experience_number: '8.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Build the Recurrence
+short_description: Calculate A/B and apply a bounded LMU-style update. Compute matrix and input contributions for a small state.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Compute matrix and input contributions for a small state.
+- 'Work through real computations in: Read the Sign Convention; Compute A m; Add B u; Euler Step.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC8-M4-S1
+  title: Build A and B
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: build
+    intro: Inspect the documented A/B coefficient rule. Select dimension up to six.
+- type: visualization
+  design_id: CC8-M4-S2
+  title: Read the Sign Convention
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: sign
+    intro: Distinguish i<j and i≥j cases in A. Select an (i,j) cell.
+- type: visualization
+  design_id: CC8-M4-S3
+  title: Compute A m
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: amul
+    intro: Perform a small matrix-vector product. Enter a two-state fixture.
+- type: visualization
+  design_id: CC8-M4-S4
+  title: Add B u
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: bu
+    intro: Compute the input contribution. Change input u.
+- type: visualization
+  design_id: CC8-M4-S5
+  title: Euler Step
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: euler
+    intro: Calculate m_t=m_prev+(Δt/θ)(A m_prev+B u). Advance a step.
+- type: visualization
+  design_id: CC8-M4-S6
+  title: Stability Guard
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: guard
+    intro: Stay within supported ratio and finite settings. Raise Δt/θ toward warning threshold.
+- type: visualization
+  design_id: CC8-M4-S7
+  title: Replay a Sequence
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: replay
+    intro: Run fixed input samples through state. Play/pause and scrub the state.
+- type: visualization
+  design_id: CC8-M4-S8
+  title: Engine Versus Oracle
+  component: cc8_basis_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: oracle
+    intro: Compare a tiny sequence against independent scalar code. Choose reference case.
+- type: completion
+  title: Recurrence Built
+  content: '✓ Calculated: A₂₀ = -5 for d = 3; one Euler step from m = (0.5, 0.2) with u = 0.8 and ρ = 0.05 gives (0.505, 0.125); the d = 2 stability indicator at ρ = 0.05 is
+    0.9028.
+
+
+    ✓ Interpretation: The coefficient rule fixes A and B for any d up to six, and the main path refuses step ratios above 0.05 before anything runs.
+
+
+    ✓ Limitation: Matching an independent implementation shows the code follows the formula, not that the formula is the right model.
+
+
+    *Next: replay the recent past from the state.*'

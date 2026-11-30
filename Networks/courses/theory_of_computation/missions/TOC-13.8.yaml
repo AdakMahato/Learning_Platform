@@ -1,0 +1,106 @@
+id: TOC-13.8
+type: capstone
+arc: Arc 13 — When a Stack Isn't Enough
+experience_number: '13.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: 'Case Files: Crossing the CFL Boundary'
+short_description: The capstone - diagnose the memory requirements of an unfamiliar language, defeat a plausible false strategy, choose a proof strategy, produce a witness, exhaustively discharge every case, and record a complete, defended conclusion.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-13.7
+objectives:
+  - Diagnose the full memory requirement of an unfamiliar language before attempting anything.
+  - Test and defeat a plausible but incorrect strategy using real evidence.
+  - Identify the same underlying memory-coordination pressure in a new surface form.
+  - Choose and justify a proof strategy for the specific case at hand.
+  - Produce a valid witness and exhaustively discharge every decomposition case.
+  - Record a complete, structurally-defended final conclusion.
+concepts:
+  - CFL Pumping Lemma
+  - Decomposition Case Analysis
+stages:
+  - type: visualization
+    title: "Diagnose Memory Requirements"
+    component: arc13_capstone
+    require_completion: true
+    config:
+      mode: diagnose_memory_requirements
+      instance_id: toc138_diagnose
+
+  - type: visualization
+    title: "Attempt a Construction"
+    component: arc13_capstone
+    require_completion: true
+    config:
+      mode: attempt_construction
+      instance_id: toc138_attempt
+
+  - type: visualization
+    title: "Identify the Construction Pressure"
+    component: arc13_capstone
+    require_completion: true
+    config:
+      mode: identify_construction_pressure
+      instance_id: toc138_identifypressure
+
+  - type: visualization
+    title: "Choose a Proof Strategy"
+    component: arc13_capstone
+    require_completion: true
+    config:
+      mode: choose_proof_strategy
+      instance_id: toc138_choosestrategy
+
+  - type: visualization
+    title: "Produce a Witness"
+    component: arc13_capstone
+    require_completion: true
+    config:
+      mode: produce_witness
+      instance_id: toc138_producewitness
+
+  - type: visualization
+    title: "Discharge Every Case"
+    component: arc13_capstone
+    require_completion: true
+    config:
+      mode: discharge_cases_or_closure
+      instance_id: toc138_discharge
+
+  - type: visualization
+    title: "Defend Against the False Strategy"
+    component: arc13_capstone
+    require_completion: true
+    config:
+      mode: defend_against_false_strategy
+      instance_id: toc138_defend
+
+  - type: visualization
+    title: "Record the Final Conclusion"
+    component: arc13_capstone
+    require_completion: true
+    config:
+      mode: record_final_conclusion
+      instance_id: toc138_recordfinal
+
+  - type: completion
+    title: 'Case Files: Crossing the CFL Boundary — Complete'
+    content: >
+      ✓ Diagnosed the full memory requirement of an unfamiliar language
+
+
+      ✓ Tested and defeated a plausible false strategy with real evidence
+
+
+      ✓ Chose and justified a proof strategy
+
+
+      ✓ Produced a witness and exhaustively discharged every decomposition case
+
+
+      ✓ Recorded a complete, structurally-defended final conclusion
+
+      Arc 13 is complete. A single stack coordinates at most one obligation family at a time - the CFL
+      Pumping Lemma and closure properties now let you prove, not just suspect, exactly where that limit falls.

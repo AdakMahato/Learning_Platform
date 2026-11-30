@@ -1,0 +1,130 @@
+id: CC7-M7
+type: investigation
+arc: Arc 7 — Every Spike Tells a Story · leaky integrate-and-fire neurons and spike codes
+experience_number: '7.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Find the Preferred Signal
+short_description: Construct tuning curves over a fixed stimulus sweep. Identify preferred stimulus from observations and assess finite-sample caveats.
+difficulty: advanced
+estimated_time: 22
+objectives:
+- Identify preferred stimulus from observations and assess finite-sample caveats.
+- 'Work through real computations in: Measure Each Trial; Find the Peak; Gain and Offset; Noisy Trials.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC7-M7-S1
+  title: Sweep the Stimulus
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: tuning
+    view: sweep
+    intro: Build a fixed set of stimulus values. Choose sweep range and number of values within bounds.
+- type: visualization
+  design_id: CC7-M7-S2
+  title: Measure Each Trial
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: tuning
+    view: measure
+    intro: Compute spikes/rate for every stimulus. Run deterministic trials.
+- type: visualization
+  design_id: CC7-M7-S3
+  title: Find the Peak
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: tuning
+    view: peak
+    intro: Identify the most responsive stimulus. Move across tuning curve.
+- type: visualization
+  design_id: CC7-M7-S4
+  title: Gain and Offset
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: tuning
+    view: gain
+    intro: Compare response-curve gain/offset changes. Adjust one parameter at a time.
+- type: visualization
+  design_id: CC7-M7-S5
+  title: Noisy Trials
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: tuning
+    view: noisy
+    intro: Estimate average rate over repeated trials. Choose sample count and noise level.
+- type: visualization
+  design_id: CC7-M7-S6
+  title: Nearest-Code Decoder
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: tuning
+    view: nearest
+    intro: Classify by nearest reference rate/latency signature. Choose feature and reference codebook.
+- type: visualization
+  design_id: CC7-M7-S7
+  title: Generalise Carefully
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: tuning
+    view: extrapolate
+    intro: Audit how an untested stimulus falls outside sweep range. Inspect extrapolation case.
+- type: visualization
+  design_id: CC7-M7-S8
+  title: Tuning Report
+  component: cc7_decode_lab
+  require_completion: true
+  config:
+    mode: tuning
+    view: report
+    intro: Produce a supported summary. Choose plot and claim.
+- type: visualization
+  design_id: CC7-M7-B1
+  title: Encode the Pulses
+  component: ccbench_snn_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC7-M7-B1
+    view: encode
+    intro: Turn two sensor pulses into spikes with LIF neurons and compare a rate code with a latency code on the training cases.
+- type: visualization
+  design_id: CC7-M7-B2
+  title: Train and Judge the Spiking Classifier
+  component: ccbench_snn_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC7-M7-B2
+    view: train
+    intro: Train a spiking network in NengoDL, then judge two designs on the held-out cases.
+- type: visualization
+  design_id: CC7-M7-B3
+  title: Tune Before You Test
+  component: ccbench_nengo_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC7-M7-B3
+    view: tune
+    intro: Choose between spiking-network designs on validation cases only, then score the chosen one once on the test cases.
+- type: completion
+  title: Tuning Mapped
+  content: '✓ Calculated: Over the default sweep the strongest response is at s = 0.4 with rate 0.14 per step; shifting the centre moves the peak, scaling the gain changes
+    its height.
+
+
+    ✓ Interpretation: A tuning curve is a finite set of measured rates: the peak, the silent region and the sweep range are all part of what it supports.
+
+
+    ✓ Limitation: Values outside the sweep are extrapolations, and a finite number of noisy trials only estimates the mean.
+
+
+    *Next: the pulse forensics case.*'

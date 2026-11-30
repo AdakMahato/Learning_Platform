@@ -1,0 +1,575 @@
+# The single network this entire mission's journey travels across - reused
+# via YAML anchor so every stage (TCP, TLS, HTTP, the final test) shares
+# the exact same client/router/server topology and addresses, rather than
+# each tool inventing its own disconnected demo values.
+_journey_network: &journey_network
+  nodes:
+    - id: client
+      type: host
+      label: Laptop
+      ip: 192.168.1.42
+      mac: "AA:BB:CC:11:22:33"
+    - id: router
+      type: router
+      label: Router
+      ip: 192.168.1.1
+      mac: "AA:BB:CC:00:00:FF"
+    - id: server
+      type: server
+      label: "www.example.com"
+      ip: 93.184.216.34
+      mac: "AA:BB:CC:00:00:50"
+  links:
+    - source: client
+      target: router
+      type: ethernet
+    - source: router
+      target: server
+      type: wan
+
+# The one journey milestone list every stage's "journey" field references,
+# so the persistent timeline (components.journey_tracker, invoked
+# generically by core.mission_engine) always shows the exact same sequence.
+_milestones: &milestones
+  - URL
+  - DNS
+  - TCP
+  - TLS
+  - HTTP
+  - Response
+  - Encapsulation
+  - Complete
+
+id: website_request
+
+title: "🌍 What Happens When You Open a Website?"
+
+type: mission
+
+section: "Foundations"
+
+short_description: "Web communication: follow one request end to end."
+
+difficulty: intermediate
+
+estimated_time: 45
+
+objectives:
+  - "Follow one website request as a single investigation, from typed URL to delivered content."
+  - "Explain what a URL, DNS resolution, a TCP connection, TLS protection, and an HTTP request/response each contribute."
+  - "Recognize how the request gets encapsulated for transmission and decapsulated on arrival."
+  - "Diagnose a new, previously-unseen web-request failure using the same investigative process."
+
+concepts:
+  - "DNS resolution"
+  - "Ports and application multiplexing"
+  - "TCP three-way handshake"
+  - "TLS/HTTPS and secure sessions"
+  - "HTTP request and response"
+  - "Encapsulation across the stack"
+
+modern_connections:
+  - "HTTP/2 multiplexing and header compression"
+  - "HTTP/3 over QUIC over UDP"
+  - "CDN / edge delivery"
+
+stages:
+  # ===========================================================================
+  # STAGE 1 - THE REQUEST
+  # ===========================================================================
+  - type: text
+    title: "🌍 What Happens When You Open a Website?"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      You open a browser and type:
+
+
+      ```
+      https://www.example.com/products?id=42
+      ```
+
+
+      and press Enter.
+
+
+      **What happens next?**
+
+
+      A lot, actually - more than a dozen distinct steps, most of them in
+      well under a second. This mission follows this one request as a
+      single investigation, from the moment you press Enter to the moment
+      the page appears - not as a series of separate lessons, but as one
+      continuous story. Let's find out everything that happened.
+
+  # ===========================================================================
+  # STAGE 2 - UNDERSTAND THE WEB ADDRESS
+  # ===========================================================================
+  - type: visualization
+    title: "Take apart the address"
+    component: url
+    require_completion: true
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: website_url
+      url: "https://www.example.com/products?id=42"
+
+  - type: text
+    title: "What we know so far"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      ```
+      Scheme:    https
+      Hostname:  www.example.com
+      Path:      /products
+      Query:     id=42
+      ```
+
+
+      The browser now knows *what* it's asking for, and *what protocol*
+      to use. But it still can't send anything anywhere - `www.example.com`
+      is a name, not something a network can route to. We need an address.
+
+  # ===========================================================================
+  # STAGE 3 - FIND THE SERVER
+  # ===========================================================================
+  - type: concept
+    title: "Finding the Server"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 1
+    content: >
+      As you learned in Mission 1, networks route using IP addresses, not
+      names - the hostname has to be resolved first.
+    sections:
+      - title: "A quick DNS refresher"
+        content: >
+          DNS (Domain Name System) is exactly the lookup process you
+          already investigated: the resolver walks the hierarchy (or
+          checks its cache) and returns an IP address for the name. We
+          won't re-teach the whole hierarchy here - just watch this one
+          specific lookup happen.
+
+  - type: visualization
+    title: "Resolve www.example.com"
+    component: guided_activity
+    require_completion: true
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: website_dns
+      component: dns
+      component_config:
+        domain: "www.example.com"
+        record_type: A
+        simulate_mode: "Normal"
+      task:
+        instruction: "Look up the IP address for www.example.com."
+        why: "The browser needs a real destination address before it can connect to anything."
+        look_for: "The resolved IPv4 address in the final answer."
+      result:
+        success: >
+          `www.example.com` resolves to `93.184.216.34`. That address becomes the destination
+          for every packet in the rest of this journey - the browser now has somewhere to
+          actually send traffic.
+        next_hint: "Now let's figure out which application on that server should receive it."
+
+  # ===========================================================================
+  # STAGE 4 - WHICH APPLICATION IS COMMUNICATING?
+  # ===========================================================================
+  - type: concept
+    title: "Which Application Is Communicating?"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      An IP address identifies the host at the IP layer - but a host can
+      run many network applications at the same time.
+    sections:
+      - title: "One address, many applications"
+        content: >
+          `Laptop` → `Browser`, `Game`, `Messaging app`, `Other network applications`.
+          All of these can be communicating over the network simultaneously, on the
+          exact same IP address. Something else has to distinguish between them.
+      - title: "Port: the missing piece"
+        content: >
+          A **port** is a number that identifies a specific transport endpoint on a
+          host - which application or connection context a piece of traffic belongs
+          to. Ports don't identify physical devices or sockets; they're a purely
+          logical way of separating simultaneous conversations on the same IP address.
+      - title: "This request's ports"
+        content: >
+          `Browser` — `Source port: 53124`. `Web Server` — `Destination port: 443`.
+          The source port is essentially arbitrary, chosen by the operating system for
+          this one connection. The destination port is *not* arbitrary: **HTTPS
+          commonly uses TCP port 443** in traditional HTTP-over-TCP web communication -
+          it's how the server's operating system knows to hand this traffic to the web
+          server application, not some other service listening on a different port.
+
+  # ===========================================================================
+  # STAGE 5 - ESTABLISH THE TCP CONNECTION
+  # ===========================================================================
+  - type: text
+    title: "Before any data can move..."
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      The browser now has a destination IP address and a destination port. But it
+      can't just start sending web data yet - as you saw when building the
+      Encapsulation/Decapsulation Explorer, TCP is **connection-oriented**: before
+      the browser can exchange application data over TCP, a TCP connection has to be
+      established first.
+
+  - type: visualization
+    title: "Establish the TCP connection"
+    component: tcp
+    require_completion: true
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: website_tcp
+      source: client
+      destination: server
+      network: *journey_network
+      client_port: "53124"
+      server_port: "443"
+
+  # ===========================================================================
+  # STAGE 6 - SECURE THE COMMUNICATION
+  # ===========================================================================
+  - type: concept
+    title: "Securing the Communication"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 3
+    content: >
+      The TCP connection is open, but nothing about it is protected yet - anyone
+      along the path could read or tamper with whatever travels over it. The browser
+      is about to exchange real web data. How can that communication be protected?
+    sections:
+      - title: "What protection actually means here"
+        content: >
+          **Confidentiality** - nobody eavesdropping can read the actual content.
+          **Integrity** - nobody can silently tamper with it in transit without that
+          being detected. **Authentication** - the browser gets proof it's actually
+          talking to the real `www.example.com`, not an impostor. TLS provides all
+          three.
+
+  - type: visualization
+    title: "Establish the secure session"
+    component: tls
+    require_completion: true
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: website_tls
+      source: client
+      destination: server
+      network: *journey_network
+      domain: "www.example.com"
+
+  - type: text
+    title: "HTTPS, precisely"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 3
+    content: >
+      ```
+      HTTPS = HTTP + TLS protection
+      ```
+
+
+      HTTPS is **not** a separate application protocol from HTTP - it's the exact
+      same HTTP you're about to use, just carried over the TLS-protected connection
+      you just established. Everything from here on is regular HTTP, protected.
+
+  # ===========================================================================
+  # STAGE 7 & 8 - ASK THE SERVER, AND ITS RESPONSE
+  # ===========================================================================
+  - type: text
+    title: "Ready to ask"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      The browser now has a destination, a transport connection, and a secure
+      channel. Time to actually ask the server for `/products?id=42` - and see
+      what it sends back.
+
+  - type: visualization
+    title: "Request the resource, and inspect the response"
+    component: http
+    require_completion: true
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: website_http
+      host: "www.example.com"
+      path: "/products"
+      query: "?id=42"
+
+  # ===========================================================================
+  # STAGE 9 & 10 - ENCAPSULATION AND DECAPSULATION
+  # ===========================================================================
+  - type: text
+    title: "What is actually crossing the network?"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      That HTTP request didn't travel across the network as-is - exactly like you
+      saw in the Encapsulation/Decapsulation Explorer, it got wrapped in a TCP
+      segment, then an IP packet, then an Ethernet frame, before it ever left the
+      laptop. Let's watch that happen to *this specific request* - and then watch
+      the server unwrap it in reverse.
+
+  - type: visualization
+    title: "Encapsulate the request, then decapsulate it at the server"
+    component: encapsulation
+    require_completion: true
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: website_encapsulation
+
+  # ===========================================================================
+  # STAGE 11 - PUT EVERYTHING TOGETHER
+  # ===========================================================================
+  - type: concept
+    title: "The Complete Journey"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      You just walked through every single one of these steps yourself, with real
+      values that stayed consistent the whole way through. Here's the complete
+      sequence, one more time, now that you understand every piece of it:
+    sections:
+      - title: "The full sequence"
+        content: >
+          1. **URL interpreted** - `https://www.example.com/products?id=42` broken into
+          scheme, hostname, path, and query.
+
+          2. **DNS resolution** - `www.example.com` → `93.184.216.34`.
+
+          3. **TCP connection** - SYN → SYN-ACK → ACK established client port 53124 ↔
+          server port 443.
+
+          4. **TLS protection** - ClientHello → ServerHello → Certificate → secure
+          session.
+
+          5. **HTTP request** - `GET /products?id=42 HTTP/1.1` sent over the protected
+          connection.
+
+          6. **HTTP response** - the server replies with a status code, headers, and
+          (usually) a body.
+
+          7. **Encapsulation** - the response's data gets wrapped in a TCP segment, an
+          IP packet, and an Ethernet frame for transmission.
+
+          8. **Network transmission** - the frame physically crosses the network back
+          to the laptop.
+
+          9. **Decapsulation** - the laptop strips Ethernet, then IP, then TCP, in
+          reverse order.
+
+          10. **Web content delivered** - the browser has the original response data
+          and can render the page.
+      - title: "Why this matters"
+        content: >
+          Every one of these steps solves a genuinely different problem: URLs
+          identify *what*, DNS finds *where*, TCP establishes *a reliable channel*,
+          TLS makes it *safe*, HTTP defines *the conversation*, and
+          encapsulation/decapsulation is *how it physically travels*. None of these
+          layers could do each other's job - which is exactly why there are this
+          many of them.
+
+  # ===========================================================================
+  # STAGE 12 - DETAILED CONCEPT REVIEW
+  # ===========================================================================
+  - type: concept
+    title: "Concept Review"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A concise but detailed review of everything this mission introduced, worth
+      bookmarking before the final challenge.
+    sections:
+      - title: "URL: scheme, hostname, path, query"
+        content: >
+          A URL identifies a web resource in four parts: the **scheme** (which
+          protocol - `http`/`https`), the **hostname** (which server, resolved via
+          DNS), the **path** (which resource on that server), and the **query**
+          (extra parameters). Common misconception: people often think the whole
+          string is "the address" - really, only the hostname resolves to an IP
+          address; the rest is interpreted entirely by the server.
+      - title: "Client/server: client, server, request, response"
+        content: >
+          A **client** initiates communication; a **server** provides a service in
+          response. HTTP's request/response model means the browser (client) always
+          speaks first with a **request**, and the server always answers with a
+          **response** - never the other way around.
+      - title: "Ports: transport endpoints"
+        content: >
+          A **port** identifies a specific transport endpoint on a host, letting
+          many applications share one IP address. Common web ports: 80 (HTTP), 443
+          (HTTPS). Worked example: this mission's request used source port 53124
+          (arbitrary, chosen per-connection) and destination port 443 (fixed, because
+          that's the port the server's HTTPS service listens on).
+      - title: "TCP: connection, handshake, sequence/acknowledgement, flags"
+        content: >
+          TCP is **connection-oriented** - a three-way handshake (SYN → SYN-ACK →
+          ACK) establishes the connection before any application data flows.
+          Sequence and acknowledgment numbers track exactly which bytes each side
+          has sent and confirmed receiving. Common misconception: TCP itself doesn't
+          know or care about HTTP, TLS, or ports 80/443 being "special" - it just
+          reliably delivers bytes between two endpoints.
+      - title: "TLS/HTTPS: confidentiality, integrity, authentication, certificate"
+        content: >
+          TLS provides confidentiality (unreadable to eavesdroppers), integrity
+          (tamper-evident), and authentication (proof of server identity via a
+          **certificate** issued by a trusted **certificate authority**). Worked
+          example: the certificate for `www.example.com` had to actually say
+          `www.example.com` - a certificate for the wrong domain would be rejected
+          even if it was otherwise perfectly valid.
+      - title: "HTTP: request/response, GET, headers, body, status codes, redirects"
+        content: >
+          HTTP messages have a request/response structure with headers (metadata)
+          and an optional body (content). `GET` retrieves a resource. Status codes
+          summarize the result: `200` (success), `301`/`302` (moved - the browser
+          automatically follows), `404` (doesn't exist), `500` (server-side error).
+          Common misconception: a redirect or a 404 is *not* a connectivity failure -
+          the server responded just fine; it's telling you something specific about
+          the resource itself.
+      - title: "Encapsulation: header, payload, layered communication"
+        content: >
+          Each layer wraps the one above it in its own header (and, for Ethernet, a
+          trailer): `HTTP → [TCP Header][HTTP] → [IP Header][...] → [Ethernet
+          Header][...][Trailer]`. **Decapsulation** on arrival is exactly the reverse,
+          each layer stripping its own header and handing the remainder up to the
+          next one. This layering is what lets TCP, IP, and Ethernet each stay
+          completely ignorant of what the layers above them actually contain.
+
+  # ===========================================================================
+  # STAGE 13 - MODERN WEB (clearly labeled deep dive)
+  # ===========================================================================
+  - type: concept
+    title: "🔵 Modern Networking: Beyond HTTP/1.1"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Everything in this mission used the traditional HTTP/1.1-over-TCP stack -
+      still extremely common, and the right foundation to learn first. Modern
+      browsers and servers often use newer variants, briefly previewed here.
+    sections:
+      - title: "HTTP/2: multiplexing"
+        content: >
+          HTTP/2 lets a browser send many requests over a **single** TCP connection
+          at once (**multiplexing**, using multiple **streams**), instead of needing
+          one connection per request. It also compresses headers, since the same
+          headers (like `Host`) repeat on nearly every request.
+      - title: "HTTP/3 and QUIC"
+        content: >
+          `HTTP/3 → QUIC → UDP → IP`. HTTP/3 doesn't run over TCP at all - it runs
+          over **QUIC**, a modern transport protocol built on UDP. QUIC integrates
+          encryption directly (no separate TLS handshake bolted on afterward),
+          multiplexes streams without one lost packet blocking all of them (a real
+          limitation of HTTP/2 over TCP), and supports **connection migration** -
+          a connection can survive a phone switching from Wi-Fi to cellular mid-request.
+          None of this is a prerequisite for understanding the core journey you just
+          completed - it's a different way of solving the same problems.
+      - title: "CDN / Edge delivery"
+        content: >
+          `User → DNS → Nearby CDN/Edge → Content`. Large websites often don't serve
+          every request from one central server - DNS can direct different users to
+          different, geographically nearby servers (a **CDN**, or Content Delivery
+          Network) holding a copy of the same content. This reduces distance-related
+          delay and spreads load across many servers instead of one.
+
+  # ===========================================================================
+  # FINAL TEST - INDEPENDENT (guidance intentionally removed)
+  # ===========================================================================
+  - type: challenge
+    title: "A New Website Problem"
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 7
+    description: >
+      You've walked one website request through its entire journey, one guided
+      step at a time. Here's a **different** request, on a **different** day, with
+      a problem somewhere in that same journey. This time you don't know where.
+    instructions:
+      - "Use the URL Explorer, Network Graph, DNS, TCP, TLS, and HTTP tools below to gather evidence, in whatever order you choose."
+      - "All six tools are always available, regardless of what's actually wrong - the interface won't hint at the answer."
+      - "Investigate before you diagnose, then submit your root-cause diagnosis for feedback."
+
+  - type: visualization
+    title: "Diagnose the website request"
+    component: website_diagnostic_challenge
+    require_completion: true
+    journey:
+      title: "🌍 Website Request Journey"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: website_diagnostic
+
+  # ===========================================================================
+  # MISSION COMPLETION
+  # ===========================================================================
+  - type: completion
+    title: "You've Traced the Whole Journey"
+    content: >
+      ✓ URL structure (scheme, hostname, path, query)
+
+      ✓ DNS resolution, in context
+
+      ✓ Ports and transport endpoints
+
+      ✓ TCP three-way handshake
+
+      ✓ TLS/HTTPS and certificates
+
+      ✓ HTTP request/response, methods, headers, status codes
+
+      ✓ Encapsulation and decapsulation
+
+      ✓ HTTP/2, HTTP/3, QUIC, and CDNs
+
+
+      You now understand, end to end, everything that happens between typing a web
+      address and seeing a page appear - and you diagnosed a brand-new failure
+      somewhere in that journey entirely on your own.
+    next_action: "More missions are on the way."

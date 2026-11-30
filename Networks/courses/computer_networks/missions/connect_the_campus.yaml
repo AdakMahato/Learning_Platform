@@ -1,0 +1,1206 @@
+# The milestone list this story's persistent journey tracker uses -
+# reused via anchor so every stage's "journey" field stays in sync.
+_milestones: &milestones
+  - Requirements
+  - Media Basics
+  - Copper
+  - Fiber
+  - Wireless
+  - Long-Range
+  - Signal Quality
+  - Decision
+  - Complete
+
+id: connect_the_campus
+
+type: story
+
+section: "Network Architecture"
+
+title: "📡 Connect the Campus"
+
+short_description: "A junior network engineer's first real design decision: connect a new building to campus."
+
+difficulty: intermediate
+
+estimated_time: 60
+
+prerequisites: []
+
+objectives:
+  - "Explain what a transmission medium is and compare the major wired and wireless options."
+  - "Explain why distance, interference, and environment affect copper, fiber, and wireless differently."
+  - "Distinguish cable categories and Ethernet standards from the raw idea of 'faster cable.'"
+  - "Compare single-mode and multimode fiber, and explain why fiber suits long-distance backbone links."
+  - "Compare Wi-Fi frequency bands and generations, and explain the range-vs-capacity trade-off."
+  - "Explain point-to-point microwave, satellite, and cellular as distinct long-range wireless options."
+  - "Explain SNR, and how attenuation/noise/interference relate to signal quality and bit errors."
+  - "Distinguish nominal link rate from actual application throughput."
+  - "Make and justify an evidence-based network design decision under realistic constraints."
+
+concepts:
+  - "Transmission media types"
+  - "Twisted-pair copper (UTP)"
+  - "Cable distance limitations"
+  - "Cat5e/Cat6/Cat6a/Cat8 comparison"
+  - "Fiber vs. copper trade-offs"
+  - "Campus/building wiring design"
+
+modern_connections:
+  - "Fiber-to-the-home and passive optical networks"
+  - "Wi-Fi 6E/7 and private 5G"
+  - "LEO satellite constellations"
+
+stages:
+  # ===========================================================================
+  # STORY OPENING - THE UNIVERSITY EXPANSION
+  # ===========================================================================
+  - type: text
+    title: "📡 Connect the Campus"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      You've just joined the university's networking team as a junior network engineer.
+
+
+      ```
+      Main Building
+          │
+          │  600 meters
+          │
+      New Academic Building
+      ```
+
+
+      The university is expanding. A new academic building is under construction, about 600
+      meters from the existing main building. It will need:
+
+
+      - 500+ simultaneous users
+      - Wi-Fi coverage throughout
+      - Computer labs, IP cameras, VoIP phones, and local servers
+      - A high-capacity backbone connection to the existing campus network
+      - Room for future expansion
+
+
+      **The building is 600 meters away. How should we connect it to the existing campus
+      network?**
+
+
+      Your team lead doesn't hand you an answer - just the problem. Let's investigate what's
+      actually possible, one option at a time, the same way you'd approach this on the job.
+
+  # ===========================================================================
+  # STORY EVENT 1 - WHAT CAN CARRY DATA?
+  # ===========================================================================
+  - type: concept
+    title: "What Can Carry a Signal?"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 1
+    content: >
+      Before comparing specific technologies, it helps to name what we're actually comparing.
+    sections:
+      - title: "Signal and transmission medium"
+        content: >
+          A **signal** is the electrical, optical, or radio representation of information as it
+          actually travels. A **transmission medium** is the physical or wireless pathway that
+          signal travels through:
+
+
+          ```
+          Sender
+            │
+          Network interface
+            │
+          Transmission medium
+            │
+          Network interface
+            │
+          Receiver
+          ```
+
+
+          Everything in this story comes down to one question, asked about several different
+          media: **what actually happens to a signal on this pathway, at this distance, in this
+          environment?**
+
+  - type: visualization
+    title: "What are the options?"
+    component: transmission_media
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: campus_media_overview
+      section: overview
+
+  # ===========================================================================
+  # STORY EVENT 2 - THE FIRST OPTION: COPPER
+  # ===========================================================================
+  - type: text
+    title: "\"Can we just run Ethernet cable?\""
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      The facilities team has a simple question: **"Can we just run Ethernet cable between the
+      buildings?"**
+
+
+      ```
+      Main Building ─────────────────── New Building
+                          600 m
+      ```
+
+
+      It's the most familiar option, and the cheapest per meter of cable. Let's actually
+      investigate whether it works at this distance - not just assume the answer either way.
+
+  - type: visualization
+    title: "Investigate twisted-pair copper"
+    component: copper_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: campus_copper_experiment
+      section: twisted_pair
+
+  - type: text
+    title: "600 meters is a lot further than 150"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      Notice that the experiment above only lets you test up to 150 meters - and even there,
+      signal quality was already degrading well before that limit. Standard Ethernet-over-copper
+      is specified for runs up to about **100 meters**. Our building is **600 meters** away - six
+      times that limit. A direct copper run isn't realistic here without repeaters at multiple
+      points, which starts to defeat the point of "just run a cable."
+
+
+      Copper isn't ruled out everywhere in this story, though - it's still exactly the right
+      choice for connecting individual devices *within* each building. Let's make sure we
+      understand *why* before moving past it.
+
+  # ===========================================================================
+  # STORY EVENT 3 - CABLE CATEGORIES
+  # ===========================================================================
+  - type: text
+    title: "\"What about Cat6a, or Cat8?\""
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      Someone on the team asks: **"What about higher cable categories - Cat6a, Cat7, Cat8?
+      Wouldn't a better cable fix the distance problem?"**
+
+
+      It's a reasonable question - let's find out exactly what a cable category does and doesn't
+      change.
+
+  - type: visualization
+    title: "Compare cable categories"
+    component: copper_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: campus_cable_categories
+      section: cable_categories
+
+  - type: text
+    title: "A New Building, More Locations to Wire"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      The new engineering building isn't the only place that needs cabling. The university also
+      has student dormitories, existing computer labs, research labs handling large datasets, and
+      a data center - each with genuinely different requirements. Time to put what you just
+      learned to practical use.
+
+  - type: visualization
+    title: "Choose the right cable for each location"
+    component: cable_selection_challenge
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: campus_cable_selection
+
+  - type: concept
+    title: "The Misconception to Avoid"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      **Higher category does not simply mean the cable is always faster in every situation.**
+    sections:
+      - title: "What actually determines link capability"
+        content: >
+          Real link performance depends on the **standard** you're actually trying to run, the
+          **equipment** on both ends, the **cable's own construction and quality**, the
+          **distance**, the **installation** (bend radius, connector quality, untwisting at
+          terminations), and the **environment** (nearby interference sources). A higher-category
+          cable *permits* higher performance under the right conditions - it doesn't guarantee it
+          regardless of everything else. And critically for our problem: **no cable category
+          changes the fundamental ~100 m practical limit of Ethernet-over-copper standards.**
+          Cat8 is rated for extraordinary bandwidth, and it's *still* specified for short runs
+          (around 30 m at full speed) - a higher category solved a completely different problem
+          (data-center short-reach high speed) than ours (building-to-building long reach).
+
+  # ===========================================================================
+  # STORY EVENT 4 - ETHERNET STANDARDS
+  # ===========================================================================
+  - type: text
+    title: "How did we get here?"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      Before moving on from copper, it's worth seeing the bigger picture: how Ethernet's copper
+      standards got from 10 Mbps to 10 Gbps over three decades, and what actually changed at each
+      step.
+
+  - type: visualization
+    title: "Ethernet standards, over time"
+    component: ethernet_standards
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: campus_ethernet_standards
+
+  - type: text
+    title: "Reading a Standard's Name"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      You've now seen names like `1000BASE-T` and `10GBASE-T` several times. Before going further,
+      let's make sure you can actually decode one on sight - the pattern is completely consistent
+      across the whole family.
+
+  - type: visualization
+    title: "What does the name actually mean?"
+    component: ethernet_standards
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: campus_ethernet_naming
+      section: naming_breakdown
+
+  # ===========================================================================
+  # STORY EVENT 5 & 6 - FIBER
+  # ===========================================================================
+  - type: text
+    title: "Copper Is Not the Only Wired Option"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 3
+    content: >
+      Back to the campus map:
+
+
+      ```
+      Main Building
+          │
+          │  600 m
+          │
+      New Building
+      ```
+
+
+      **If copper has distance limitations, what could carry the signal over much longer
+      distances - while staying wired, with all the reliability that implies?**
+
+  - type: visualization
+    title: "Electrical vs. optical signaling"
+    component: fiber_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: campus_fiber_explorer
+
+  - type: concept
+    title: "Fiber: Addressing the Misconception"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 3
+    content: >
+      A common misconception is worth naming directly, now that you understand how fiber
+      actually works.
+    sections:
+      - title: "\"Fiber is fast because light is fast\""
+        content: >
+          This is true, but it's not the *reason* fiber performs so well for links like ours. "The
+          speed light travels" mostly determines propagation delay (which matters, but electrical
+          signals in copper travel at a comparable fraction of light speed too). What actually
+          makes fiber the right choice for a 600 m high-capacity backbone is a combination of
+          factors: very high available capacity, extremely low signal loss per kilometer compared
+          to copper (letting it run much further before needing regeneration), and complete
+          immunity to electromagnetic interference. The specific transceivers, modulation/signaling
+          technique, exact distance, and installation quality all still matter for what a given
+          fiber link actually achieves - "fiber" alone doesn't guarantee a specific performance
+          number any more than "copper" does.
+
+  # ===========================================================================
+  # STORY EVENT 7 - WIRELESS
+  # ===========================================================================
+  - type: text
+    title: "\"What if installing a cable is difficult?\""
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      Fiber looks promising for the backbone - but the university also asks a separate question:
+      **"What if installing a cable is difficult or slow, or we just need to cover the new
+      building's interior without wiring every desk?"**
+
+
+      Time to investigate wireless.
+
+  - type: visualization
+    title: "Wireless / radio basics"
+    component: wireless_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: campus_wireless_basics
+      section: radio_basics
+
+  # ===========================================================================
+  # STORY EVENT 8 - 2.4/5/6 GHz
+  # ===========================================================================
+  - type: visualization
+    title: "Compare the Wi-Fi bands"
+    component: wireless_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: campus_frequency_bands
+      section: frequency_bands
+
+  - type: text
+    title: "Not an absolute rule"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      Notice the experiment above showed 2.4 GHz outperforming 6 GHz at the *same* distance and
+      obstacles - but that's not an absolute law. Transmit power, antenna design, channel width,
+      and the specific materials in a wall all shift the exact numbers. The *general tendency*
+      (lower frequencies penetrate obstacles and travel further; higher frequencies offer more
+      capacity but shorter effective range) holds broadly, but "5 GHz always has less range" as a
+      flat statement oversimplifies real deployments.
+
+  # ===========================================================================
+  # STORY EVENT 9 - WI-FI EVOLUTION
+  # ===========================================================================
+  - type: visualization
+    title: "How did Wi-Fi get here?"
+    component: wireless_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: campus_wifi_generations
+      section: wifi_generations
+
+  - type: text
+    title: "Peak rate is not guaranteed throughput"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      Every Wi-Fi generation's headline number - "up to X Gbps" - is a **nominal peak PHY rate**
+      under ideal conditions, not a guarantee of real application throughput. With 500+ users
+      sharing access points throughout the new building, real-world throughput per device will be
+      well below any generation's peak number - which is exactly why Wi-Fi 6/6E's *efficiency*
+      improvements (serving many devices well) matter more for this building than the peak-speed
+      number alone.
+
+  # ===========================================================================
+  # STORY EVENT 10 - BUILDING-TO-BUILDING WIRELESS
+  # ===========================================================================
+  - type: text
+    title: "Back to the Backbone Question"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      Local Wi-Fi solves coverage *inside* the new building - but we still need to connect that
+      building back to the main campus. Fiber is one strong wired option. Are there wireless
+      options for the 600 m backbone link itself, not just for local device coverage?
+
+  - type: visualization
+    title: "Point-to-point microwave"
+    component: long_range_wireless
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: campus_microwave
+      section: microwave
+
+  # ===========================================================================
+  # STORY EVENT 11 - SATELLITE
+  # ===========================================================================
+  - type: visualization
+    title: "Satellite: a different class of option"
+    component: long_range_wireless
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: campus_satellite
+      section: satellite
+
+  - type: text
+    title: "Why satellite probably isn't it here"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      Satellite exists to reach places with no other option at all - a research station, a ship,
+      a remote village. Our two buildings are 600 meters apart on the same campus, with fiber,
+      copper, and microwave all physically achievable. Keep satellite in mind as a tool for a
+      *different* kind of problem, not necessarily this one.
+
+  # ===========================================================================
+  # STORY EVENT 12 - CELLULAR
+  # ===========================================================================
+  - type: text
+    title: "What About Mobile Users?"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      One more piece of the puzzle: students and staff won't just use fixed devices in the new
+      building - phones and mobile devices will move around campus, sometimes between buildings.
+      That's a cellular problem, not a Wi-Fi-coverage problem.
+
+  - type: visualization
+    title: "Cellular: cells and handover"
+    component: long_range_wireless
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: campus_cellular
+      section: cellular
+
+  # ===========================================================================
+  # STORY EVENT 13 - WHEN THE SIGNAL GETS WORSE
+  # ===========================================================================
+  - type: text
+    title: "\"The Link Works, But Users Are Seeing Errors\""
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A few weeks into a pilot deployment, a new problem shows up: **the link is technically
+      working, but users are seeing occasional errors and glitches.** Something is degrading
+      signal quality - let's figure out what, and how to reason about it.
+
+  - type: visualization
+    title: "Signal quality and SNR"
+    component: signal_quality_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: campus_signal_quality
+
+  # ===========================================================================
+  # STORY EVENT 14 - DUPLEX
+  # ===========================================================================
+  - type: visualization
+    title: "Simplex, half-duplex, full-duplex"
+    component: transmission_media
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: campus_duplex
+      section: duplex
+
+  - type: text
+    title: "Feeling the Difference"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      You've compared these three modes conceptually - now try them directly. A walkie-talkie
+      really does force you to wait for the other person to release the button before you can
+      speak; a phone call really doesn't.
+
+  - type: visualization
+    title: "Simplex, hands-on"
+    component: communication_modes
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: campus_comm_simplex
+      section: simplex
+
+  - type: visualization
+    title: "Half-duplex, hands-on"
+    component: communication_modes
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: campus_comm_half
+      section: half_duplex
+
+  - type: visualization
+    title: "Full-duplex, hands-on"
+    component: communication_modes
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: campus_comm_full
+      section: full_duplex
+
+  - type: visualization
+    title: "Comparing the cost of waiting"
+    component: communication_modes
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: campus_comm_comparison
+      section: comparison
+
+  - type: text
+    title: "Why Modern Ethernet Is Full-Duplex"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Older Ethernet hubs forced every device on a segment to share one half-duplex channel,
+      exactly like the walkie-talkie experiment - and collisions happened whenever two devices
+      transmitted at once. Modern switches give every device its own dedicated full-duplex
+      connection, which is exactly why switched Ethernet doesn't have this problem at all.
+
+  # ===========================================================================
+  # STORY EVENT 15 - LINK RATE VS. THROUGHPUT
+  # ===========================================================================
+  - type: visualization
+    title: "Nominal rate vs. what you'll actually see"
+    component: link_rate_throughput
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: campus_link_rate
+      nominal_rate: "10 Gbit/s"
+      observed_throughput: "6.4 Gbit/s"
+
+  - type: text
+    title: "A preview, not the full story"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      You now understand *why* nominal rate and real throughput differ - that's enough to reason
+      about today's decision. **We'll investigate these performance effects in much more depth in
+      a later story**, once the new building is actually up and running and its traffic patterns
+      are real.
+
+  # ===========================================================================
+  # KNOWLEDGE CHECK (not the final challenge)
+  # ===========================================================================
+  - type: text
+    title: "Knowledge Check"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Before the final engineering decision, a quick checkpoint - explanations follow every
+      answer either way.
+
+  - type: choice
+    question: "Why is fiber often chosen for building-to-building backbone links?"
+    options:
+      - "It's the cheapest option to install"
+      - "High capacity, very low signal loss over distance, and immunity to electromagnetic interference"
+      - "It doesn't require any transceivers or equipment"
+      - "It's the only medium that can carry data at all"
+    correct: 1
+    explanation: "Fiber is rarely the cheapest to install - its advantage is capacity, distance, and interference immunity, exactly what a backbone link needs."
+
+  - type: choice
+    question: "Why does increasing distance affect copper and fiber so differently?"
+    options:
+      - "Distance doesn't actually matter for either medium"
+      - "Copper and fiber use identical signaling, so they degrade identically"
+      - "Copper's electrical signal attenuates and picks up interference much faster over distance than fiber's optical signal does"
+      - "Fiber is immune to all forms of distance-related signal loss"
+    correct: 2
+    explanation: "Both media do attenuate over distance - fiber's optical signaling just has dramatically lower loss per kilometer than copper's electrical signaling, which is why fiber's practical reach is so much greater."
+
+  - type: choice
+    question: "Why is a Wi-Fi generation's peak PHY rate not automatically your application throughput?"
+    options:
+      - "Peak rate already accounts for every real-world condition"
+      - "It's an ideal-conditions number; real throughput is reduced by distance, obstacles, interference, and how many devices are sharing the access point"
+      - "Application throughput is always higher than the peak PHY rate"
+      - "PHY rate and throughput are just two names for the same measurement"
+    correct: 1
+    explanation: "The peak PHY rate is a best-case number under ideal lab conditions - real deployments with real distance, obstacles, and shared access points always see less."
+
+  - type: choice
+    question: "Why might a point-to-point microwave link need clear line of sight?"
+    options:
+      - "It doesn't - microwave signals bend around any obstacle"
+      - "Microwave frequencies used for these links travel in a fairly direct, narrow beam that doesn't bend around obstacles"
+      - "Line of sight is only needed for satellite links, not microwave"
+      - "It's a historical requirement with no real physical basis today"
+    correct: 1
+    explanation: "Unlike lower-frequency signals that can sometimes diffract around obstacles, these microwave links travel in a narrow, fairly direct beam - a new building or even a tall tree between the two antennas can break the link."
+
+  - type: choice
+    question: "Why aren't 2.4, 5, and 6 GHz simply interchangeable?"
+    options:
+      - "They're actually identical in every practical way"
+      - "They make a real range-vs-capacity trade-off: lower frequencies generally reach further through obstacles, higher frequencies generally offer more capacity but shorter effective range"
+      - "Only 2.4 GHz can be used indoors"
+      - "6 GHz is simply a faster version of 2.4 GHz with no other differences"
+    correct: 1
+    explanation: "Each band makes a genuine physical trade-off between range/penetration and available capacity - which one is 'better' depends entirely on the specific deployment."
+
+  - type: choice
+    question: "Why does SNR (signal-to-noise ratio) matter?"
+    options:
+      - "It has no real effect on network performance"
+      - "It only matters for wireless links, never for wired ones"
+      - "A lower SNR means the useful signal is closer in strength to unwanted noise, making it harder for the receiver to correctly interpret the signal, increasing bit errors"
+      - "SNR only matters for audio equipment, not networking"
+    correct: 2
+    explanation: "SNR directly relates to how reliably a receiver can distinguish real signal from noise - low SNR means more misread bits, which is exactly what shows up as application-level errors and glitches."
+
+  # ===========================================================================
+  # NEW CHAPTER A - HOW SHOULD WE ARRANGE OUR CAMPUS NETWORK?
+  # ===========================================================================
+  - type: text
+    title: "One More Building, One More Question"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      The university has just approved a second new building - an engineering building, right
+      next to the one you've been planning. Inside, you'll need to connect computer laboratories,
+      classrooms, administrative offices, a library wing, and a server room.
+
+
+      Picture something simpler first, though: **10 computers, 1 printer, 1 server, and 1 switch.**
+      Before worrying about an entire building, just ask yourself - **how should we connect all of
+      these devices to each other?**
+
+
+      Take a moment to actually think about it before continuing. There's more than one reasonable
+      answer.
+
+  - type: concept
+    title: "Network Topology"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Whatever arrangement you pictured - a line of devices, a central hub, devices connected to
+      several others - you were already thinking about **topology**, even before the term came up.
+    sections:
+      - title: "A formal definition, now that you have the intuition"
+        content: >
+          A **topology** describes how devices are physically or logically connected inside a
+          network. It's a separate question from *what* carries the signal (copper, fiber,
+          wireless - already covered) or *how fast* a link is - it's specifically about the
+          **shape** of the connections between devices. The next several activities let you
+          actually build and break five classic topologies, rather than just reading about them.
+
+  - type: visualization
+    title: "Bus topology"
+    component: topology_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: campus_topology_bus
+      section: bus
+
+  - type: visualization
+    title: "Ring topology"
+    component: topology_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: campus_topology_ring
+      section: ring
+
+  - type: visualization
+    title: "Star topology"
+    component: topology_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: campus_topology_star
+      section: star
+
+  - type: text
+    title: "The Topology Most Students Will Actually Encounter"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Take a moment with that last result: failing one PC's link in the star only affected that
+      PC, while failing the switch took down everything. That trade-off - and accepting it, in
+      exchange for how much easier day-to-day faults become to isolate - is exactly why star
+      topology (built around switches) is what real offices, classrooms, and homes actually use
+      today.
+
+  - type: visualization
+    title: "Mesh topology"
+    component: topology_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: campus_topology_mesh
+      section: mesh
+
+  - type: text
+    title: "A Preview of Routing"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      What you just saw in the mesh experiment - a network automatically continuing to work
+      through an alternate path when a direct one fails - is exactly the core idea behind
+      **routing**, which a future story will cover in depth. Routers make real-time decisions
+      about which of several available paths to actually use, the same idea you just tested by
+      hand.
+
+  - type: visualization
+    title: "Tree topology"
+    component: topology_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: campus_topology_tree
+      section: tree
+
+  - type: visualization
+    title: "Comparing all five topologies"
+    component: topology_explorer
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: campus_topology_comparison
+      section: comparison
+
+  - type: concept
+    title: "⚠️ Topology Misconceptions"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      One belief is worth correcting directly, now that you've tested it yourself.
+    sections:
+      - title: "\"Mesh topology is always better\""
+        content: >
+          **False.** Mesh had the best fault tolerance in your experiments, but look back at the
+          comparison table: it also had the highest cost and complexity, by a wide margin. More
+          redundancy is a genuine trade-off, not a free upgrade - it's exactly why almost no real
+          network is a full mesh, despite mesh's clear reliability advantage.
+
+  # ===========================================================================
+  # STORY CLIMAX - CONNECT THE TWO BUILDINGS
+  # ===========================================================================
+  - type: text
+    title: "Time to Decide"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      ```
+      Main Campus
+            │
+          600 m
+            │
+      New Building
+      ```
+
+
+      You've investigated copper, fiber, Wi-Fi, microwave, satellite, and cellular. You understand
+      distance limitations, interference, cable categories, Ethernet standards, frequency
+      trade-offs, signal quality, and the difference between nominal rate and real throughput.
+
+
+      It's time to make the call. Feel free to revisit the comparison tool below before deciding.
+
+  - type: visualization
+    title: "Compare the candidates one more time"
+    component: media_decision_tool
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: campus_media_decision_tool
+
+  - type: challenge
+    title: "Final Engineering Decision"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    description: >
+      Choose the primary building-to-building medium, an optional backup, and the internal
+      wireless access technology for the new building. Justify your choices using evidence from
+      what you've investigated - you'll get detailed feedback either way, not just
+      correct/incorrect.
+    instructions:
+      - "Consider the 600 m distance, the 500+ user capacity requirement, reliability, and future expansion."
+      - "There isn't hidden guidance here - use what you've already learned."
+
+  - type: visualization
+    title: "Make your decision"
+    component: campus_decision_challenge
+    require_completion: true
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: campus_final_decision
+
+  # ===========================================================================
+  # STORY COMPLETION
+  # ===========================================================================
+  - type: text
+    title: "The New Building, Connected"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      Whatever your reasoning, here's a design consistent with everything the requirements
+      pointed toward:
+
+
+      ```
+      Main Building
+          │
+          │  High-capacity fiber (with microwave backup)
+          │
+      New Building
+          │
+          ├── Access Switch
+          ├── Wi-Fi 6/6E
+          ├── IP Cameras
+          ├── VoIP
+          └── PCs
+      ```
+
+
+      Fiber solves the 600 m distance and capacity requirement that ruled out copper. A
+      point-to-point microwave backup provides a physically independent path if the fiber is ever
+      cut. Inside the building, wired connections still serve fixed devices, while Wi-Fi 6/6E
+      covers the mobility and device-density requirement - exactly the two problems, solved by
+      the two technologies actually built for each of them.
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Transmission Media"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      A consolidated reference for everything this story covered. Full interactive depth for each
+      lives in its own explorer (linked above, and always available in the Sandbox) - this section
+      is the quick-lookup summary.
+    sections:
+      - title: "Copper (twisted-pair)"
+        content: >
+          Electrical signaling over twisted copper pairs. Inexpensive, easy to install, standard
+          Ethernet reach ~100 m. Susceptible to electromagnetic interference and crosstalk;
+          twisting pairs reduces both. Practical use: in-building device connections, not
+          long-distance backbones.
+      - title: "Coaxial"
+        content: >
+          A center conductor with shielding, historically used for early Ethernet and still common
+          for cable TV/internet. Better interference resistance than unshielded twisted pair;
+          largely superseded by twisted-pair and fiber for in-building networking today.
+      - title: "Fiber optic"
+        content: >
+          Optical signaling through glass/plastic. Single-mode: narrow core, one light path, very
+          low dispersion, long distance (kilometers+), precise/costlier transceivers. Multimode:
+          wider core, multiple light paths, more dispersion, shorter practical distance, cheaper
+          transceivers - well-suited to data-center and in-building backbone runs. Immune to
+          electromagnetic interference; ideal for high-capacity, long-distance backbone links.
+      - title: "Wi-Fi / radio"
+        content: >
+          Wireless LAN connectivity using radio waves at defined bands (2.4/5/6 GHz). Range,
+          throughput, and reliability depend heavily on distance, obstacles, and interference.
+          Peak PHY rate is not the same as real application throughput.
+      - title: "Point-to-point microwave"
+        content: >
+          Directional wireless links between two fixed points, generally requiring clear line of
+          sight. Fast to deploy without trenching; sensitive to obstacles and some weather
+          conditions. Common for backhaul and building-to-building links where cabling is
+          impractical.
+      - title: "Cellular"
+        content: >
+          Wide-area wireless built from overlapping cells, each served by a base station, with
+          handover as a device moves between cells. Built for mobility and wide coverage, not as a
+          dedicated high-capacity fixed backbone.
+      - title: "Satellite"
+        content: >
+          Radio links relayed through orbit. GEO: one satellite, fixed position, longer round trip
+          due to distance. LEO: many satellites, closer to Earth, shorter round trip, but needs a
+          large constellation for continuous coverage. Best suited to locations with no other
+          infrastructure available.
+
+  - type: concept
+    title: "📚 Reference: Cabling and Standards"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      Ethernet physical standards and cable categories, summarized.
+    sections:
+      - title: "Ethernet physical standards"
+        content: >
+          `10BASE-T` (10 Mbps) → `100BASE-TX` (100 Mbps) → `1000BASE-T` (1 Gbps) →
+          `2.5GBASE-T`/`5GBASE-T` (NBASE-T stepping stones) → `10GBASE-T` (10 Gbps). All copper,
+          all standardized around a ~100 m maximum run - speed increased over decades, the
+          fundamental distance ceiling for copper Ethernet did not.
+      - title: "Cable categories"
+        content: >
+          Cat5e (100 MHz, 1 Gbps/100 m) → Cat6 (250 MHz, 1 Gbps/100 m or 10 Gbps at reduced
+          distance) → Cat6a (500 MHz, full 10 Gbps/100 m) → Cat7 (600 MHz, non-RJ45 connectors in
+          its original standard) → Cat8 (2000 MHz, 25/40 Gbps but only over ~30 m - built for
+          data centers, not long runs). Higher category permits higher performance under the right
+          conditions; it does not override the ~100 m Ethernet-over-copper ceiling.
+
+  - type: concept
+    title: "📚 Reference: Wireless and Signal Quality"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      Frequency bands, Wi-Fi generations, cellular, and signal-quality concepts, summarized.
+    sections:
+      - title: "2.4 / 5 / 6 GHz"
+        content: >
+          2.4 GHz: broader coverage/obstacle penetration, often more congested (fewer usable
+          channels). 5 GHz: more capacity/channels, shorter effective range through obstacles at
+          equal power. 6 GHz: newest band (Wi-Fi 6E/7), substantial additional spectrum, shortest
+          effective range of the three, following the same higher-frequency trade-off.
+      - title: "Wi-Fi generations"
+        content: >
+          802.11b/a/g (early, now obsolete) → 802.11n/Wi-Fi 4 (MIMO, dual-band) → 802.11ac/Wi-Fi 5
+          (5 GHz focus, wider channels) → 802.11ax/Wi-Fi 6 and 6E (OFDMA efficiency for many
+          devices, adds 6 GHz) → 802.11be/Wi-Fi 7 (Multi-Link Operation, further efficiency). The
+          throughline: increasing efficiency and multi-device capacity, not just peak speed.
+      - title: "Cellular: cell, base station, handover"
+        content: >
+          A cell is one base station's coverage area; handover transfers an active connection
+          between cells as a device moves. 4G LTE and 5G both improve capacity, mobility
+          reliability, and (for 5G especially) latency and device density versus earlier
+          generations.
+      - title: "Signal quality: noise, interference, SNR, bit errors"
+        content: >
+          Attenuation weakens a signal over distance; noise and interference are unwanted
+          energy competing with it. SNR compares useful signal strength to unwanted noise - lower
+          SNR means more bit errors, since the receiver has a harder time telling signal from
+          noise.
+
+  - type: concept
+    title: "📚 Reference: Link Characteristics"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      A few link-level ideas that cut across every medium above.
+    sections:
+      - title: "Bandwidth / link rate vs. throughput"
+        content: >
+          Bandwidth (or nominal link rate) is a link's rated capacity - the theoretical ceiling.
+          Throughput is what's actually delivered, reduced by protocol overhead, contention,
+          errors/retransmission, congestion, equipment limits, and real traffic patterns. Every
+          medium in this story has a nominal rate; none of them deliver that number as sustained
+          real-world throughput.
+      - title: "Duplex modes"
+        content: >
+          Simplex (`A → B`, one direction only), half-duplex (`A ↔ B`, one direction at a time),
+          full-duplex (`A ⇄ B`, both directions simultaneously). Most modern wired Ethernet and
+          phone calls are full-duplex; a walkie-talkie is the classic half-duplex example.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "📡 Connect the Campus"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      A few beliefs worth explicitly correcting - each one directly contradicted by something you
+      tested yourself earlier in this story.
+    sections:
+      - title: "\"Mesh topology is always better\""
+        content: >
+          **False.** Mesh had the best fault tolerance of the five topologies you tested, but also
+          the highest cost and complexity by a wide margin. More redundancy is a real trade-off,
+          not a free upgrade.
+      - title: "\"Higher Ethernet speeds automatically improve everything\""
+        content: >
+          **False.** A faster link only helps if link speed is actually the bottleneck - if the
+          real limit is somewhere else (an overloaded server, Wi-Fi contention, a slow disk), a
+          faster Ethernet standard on one segment does nothing to fix it.
+      - title: "\"Cat8 is always the best cable choice\""
+        content: >
+          **False.** You saw this directly in the cable-selection activity: Cat8's 30 m practical
+          limit makes it a poor fit for anything beyond very short data-center runs, even though
+          it has the highest numbers on paper.
+      - title: "\"More cables automatically create a more reliable network\""
+        content: >
+          **False.** Reliability comes from redundancy that's actually *useful* - alternate
+          physical paths, like in the mesh topology - not simply from cable count. Extra cables
+          run through the same trench or terminating at the same single switch add cost without
+          adding real fault tolerance.
+      - title: "\"Wi-Fi and Ethernet are interchangeable\""
+        content: >
+          **False.** Each has genuine strengths and limitations you've now investigated directly -
+          Wi-Fi trades some reliability and raw capacity for mobility and ease of deployment;
+          wired Ethernet trades that mobility for more predictable, generally higher-capacity,
+          more interference-resistant connections. Neither one is a strict upgrade over the other.
+
+  - type: completion
+    title: "The New Building Is Connected"
+    content: >
+      ✓ Transmission media (copper, fiber, wireless)
+
+      ✓ Cable categories and Ethernet standards
+
+      ✓ Single-mode vs. multimode fiber
+
+      ✓ Wi-Fi frequency bands and generations
+
+      ✓ Point-to-point microwave, satellite, cellular
+
+      ✓ Signal quality, SNR, bit errors
+
+      ✓ Duplex modes
+
+      ✓ Link rate vs. throughput
+
+      ✓ A real, justified engineering decision under realistic constraints
+
+
+      You connected the new building. But now the network team has another problem: **the link
+      is fast, yet users report that applications sometimes feel slow.**
+
+
+      Next story: 🎮 Why Is the Network Lagging?
+    next_action: "The next story is on the way."

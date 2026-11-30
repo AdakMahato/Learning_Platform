@@ -1,0 +1,611 @@
+id: MLX-3.1
+type: puzzle
+arc: Arc 3 — The Messy Dataset
+experience_number: '3.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 6
+title: The Dataset Is Lying
+short_description: The file the manager sent looks fine at a glance - until you start actually checking
+  it.
+difficulty: intermediate
+estimated_time: 80
+prerequisites: []
+objectives:
+- Recognize that raw real-world data is often unsuitable for direct analysis or modeling.
+- Identify at least five concrete data-quality problems in a messy table and explain why each might matter.
+- Distinguish a genuinely missing value from a valid zero, an unknown value, and a not-applicable value.
+- Explain why treating a missing value as zero can silently distort analysis.
+- Weigh the tradeoffs between removing, filling, flagging, investigating, or categorizing missing data.
+- Recognize that the right missing-value strategy depends on context, not a fixed rule.
+- Detect duplicate rows and reason about whether they represent the same real-world event.
+- Avoid deleting rows merely because they look identical.
+- Recognize values that violate domain rules and understand their effect on summary statistics.
+- Avoid the shortcut 'anything unusual should be removed' in favor of investigating what a rule violation
+  actually means.
+- Recognize inconsistent categorical labels and distinguish safe normalization from risky assumption.
+- Practice deciding merge / keep separate / investigate for ambiguous category values.
+concepts:
+- Data preprocessing
+- Missing value
+- Cleaning
+- Missing-value handling
+- Imputation
+- Duplicate detection
+- Invalid values
+- Categorical consistency
+source_activity_ids:
+- ML-036
+- ML-037
+- ML-038
+- ML-039
+- ML-040
+- ML-041
+stages:
+- type: text
+  title: Another File From DashDrop
+  content: 'The DashDrop manager is back.
+
+
+    **"Your last analysis looked useful. I found another file. Unfortunately, I don''t trust it."**
+
+
+    You open it. Something feels off almost immediately.
+
+    '
+- type: visualization
+  title: Find What's Wrong
+  component: ml_messy_table
+  require_completion: true
+  config:
+    instance_id: ml036_messy
+    columns:
+    - age
+    - city
+    - delivery_time
+    table_rows:
+    - id: R1
+      age: 27
+      city: Kathmandu
+      delivery_time: 42
+    - id: R2
+      age: ''
+      city: kathmandu
+      delivery_time: 38
+    - id: R3
+      age: -4
+      city: KTM
+      delivery_time: 45
+    - id: R4
+      age: 31
+      city: Pokhara
+      delivery_time: forty-two
+    - id: R5
+      age: 190
+      city: pokhara
+      delivery_time: 29
+    - id: R6
+      age: 24
+      city: Kathmandu
+      delivery_time: -15
+    - id: R7
+      age: 45
+      city: ''
+      delivery_time: 51
+    flagged_cells:
+    - row_id: R2
+      column: age
+      value: ''
+      why: This is a missing value - the age simply wasn't recorded. It's not zero, and treating it as
+        zero would be wrong.
+    - row_id: R3
+      column: age
+      value: -4
+      why: Age can never be negative. This violates a basic domain rule - something went wrong in collection
+        or entry.
+    - row_id: R3
+      column: city
+      value: KTM
+      why: This is probably an abbreviation for Kathmandu, but 'probably' isn't certain - it needs to
+        be checked, not silently merged.
+    - row_id: R4
+      column: delivery_time
+      value: forty-two
+      why: This is text where we expect a number. A calculation (like an average) would crash or silently
+        fail on this row.
+    - row_id: R5
+      column: age
+      value: 190
+      why: No delivery customer is 190 years old. This is an invalid value - likely a data-entry error
+        (maybe an extra digit).
+    - row_id: R6
+      column: delivery_time
+      value: -15
+      why: A delivery can't take negative minutes. Another domain-rule violation worth investigating.
+    - row_id: R7
+      column: city
+      value: ''
+      why: Another missing value, this time in a text column - just as real a problem as a missing number.
+    - row_id: R2
+      column: city
+      value: kathmandu
+      why: Same city as 'Kathmandu' and 'KTM', but different capitalization. A computer treats these as
+        three different categories unless we fix it.
+- type: concept
+  title: Data Preprocessing
+  content: 'Every problem you just found - missing values, invalid values, inconsistent text, wrong formatting
+    - is common in real-world data. Before a dataset can be trusted for analysis or used to train a machine-learning
+    model, it usually needs to go through **data preprocessing**: the work of finding and fixing these
+    problems.
+
+    '
+  sections:
+  - title: Why does this matter for machine learning specifically?
+    content: 'A model doesn''t know that "-4" is impossible or that "KTM" means "Kathmandu" - it just
+      sees numbers and text and tries to find patterns. Messy data teaches the model messy, misleading
+      patterns. The next several activities build the skills to prevent that.
+
+      '
+- type: question
+  question: List at least five problems you found in this dataset and briefly explain why each one might
+    matter for later analysis.
+  feedback: 'Strong answers name specific issues (missing age, missing city, negative age, an impossibly
+    high age, non-numeric delivery_time, a negative delivery_time, or inconsistent city spelling) and
+    connect each to a real consequence - a broken calculation, a misleading average, or an artificially
+    inflated category count.
+
+    '
+- type: text
+  title: YOU FOUND THE PROBLEMS
+  content: '✓ Spotted missing, invalid, and inconsistent values in a real-looking dataset
+
+    ✓ Connected each problem to a real consequence
+
+
+    Finding problems is step one. Next, we start fixing them - carefully, one category of problem at a
+    time.
+
+
+    Continuing this investigation: **Where Did This Missing Value Go?**
+
+    '
+- type: text
+  title: A Student Performance File
+  content: 'A different dataset this time: `study_hours`, `quiz_score`, `attendance`, `final_result` for
+    a class of students.
+
+
+    Some values are missing. Before we decide what to *do* about that, we need to correctly recognize
+    *what kind* of missing we''re looking at.
+
+    '
+- type: concept
+  title: Zero Is Not the Same as Missing
+  content: '`study_hours = 0` means: we know this student studied for zero hours. That''s real information.
+
+
+    `study_hours = missing` means: we don''t know how many hours this student studied. It could be 0,
+    it could be 10 - we simply don''t have the data.
+
+    '
+  sections:
+  - title: Why this distinction matters
+    content: 'If you treat every missing value as if it were 0, you''re not just filling a gap - you''re
+      inventing a specific, possibly wrong, answer and presenting it as fact. A model trained on that
+      would learn from fabricated data without anyone realizing it.
+
+      '
+- type: choice
+  question: A student's row shows study_hours = 0, quiz_score = 65, attendance = 90%. What does study_hours
+    = 0 most likely mean?
+  options:
+  - The value is missing - we just don't know
+  - This student genuinely reported studying zero hours
+  - This column doesn't apply to this student
+  - There's no way to tell without more context
+  correct: 1
+  feedback_correct: Right - a recorded 0 is a real, specific value. Unlike an empty cell, someone (or
+    something) actually recorded it.
+  feedback_incorrect: A recorded 0 is a real value, not an absence of one - it's different from an empty/NaN
+    cell, which is the actual signal for 'missing'.
+- type: choice
+  question: Another row shows study_hours = NaN (empty), quiz_score = 78, attendance = 91%. What does
+    this most likely mean?
+  options:
+  - The student studied for zero hours
+  - The value simply wasn't recorded - we don't know it
+  - The student is not enrolled in the course
+  - The column is broken for every student
+  correct: 1
+  feedback_correct: Right - an empty/NaN cell means the value is unknown, not that it's zero. This is
+    a genuine missing value.
+  feedback_incorrect: An empty cell (often shown as NaN) means the data simply wasn't captured - it does
+    not mean the true value is zero.
+- type: choice
+  question: A row shows attendance = NaN for a student who transferred in mid-semester, before attendance
+    tracking started for them. Which best describes this missing value?
+  options:
+  - A data-entry mistake that should be treated like any other missing value
+  - Not applicable - attendance tracking genuinely didn't exist yet for this student
+  - The student had 0% attendance
+  - Impossible to interpret at all
+  correct: 1
+  feedback_correct: Exactly - sometimes 'missing' really means 'not applicable,' which is a meaningfully
+    different situation from 'we lost the data.'
+  feedback_incorrect: Think about *why* the value is missing here - it's not that the data was lost, it's
+    that the situation genuinely didn't apply yet.
+- type: concept
+  title: Four Flavors of "Missing"
+  content: Not every empty cell means the same thing. It helps to ask why it's empty before deciding what
+    to do about it.
+  sections:
+  - title: Actually zero
+    content: A real, recorded value that happens to be 0. Not missing at all.
+  - title: Missing (unknown)
+    content: The value exists in reality but wasn't captured - e.g. a sensor failed, a form field was
+      skipped.
+  - title: Unknown by nature
+    content: We may never be able to know this value, even in principle, at this point in time.
+  - title: Not applicable
+    content: The question doesn't make sense for this row - e.g. 'years since last purchase' for a brand-new
+      customer.
+- type: text
+  title: YOU CAN NOW TELL MISSING FROM ZERO
+  content: '✓ Distinguished a genuine zero from a missing value
+
+    ✓ Recognized "not applicable" as its own category, not a data error
+
+
+    Now that we can correctly recognize missing values - what do we actually *do* about them?
+
+
+    Continuing this investigation: **Delete, Fill, or Ask Why?**
+
+    '
+- type: text
+  title: How Many Are Missing, Column by Column?
+  content: 'Before deciding what to do about missing values, you''d first want to know how many there
+    are - and where.
+
+
+    **"How many missing values does each column contain?"**
+
+    '
+- type: concept
+  title: Asking Pandas Directly
+  content: 'Pandas can answer this in one line:
+
+    '
+  sections:
+  - title: df.isna().sum()
+    content: '`df.isna()` marks every cell True (missing) or False (present). `.sum()` then adds up the
+      Trues, column by column - giving you a missing-value count per column in one step.
+
+      '
+- type: text
+  title: Five Options, No Default Answer
+  content: 'When you find missing values, you generally have five options:
+
+
+    **Remove** the rows. **Fill** them with a reasonable value. **Flag** them (keep, but mark as uncertain).
+    **Investigate** why they''re missing before deciding anything. **Treat missing itself as a meaningful
+    category.**
+
+
+    None of these is automatically correct. The right choice depends on *how much* is missing, *why* it''s
+    missing, and *what the data will be used for*.
+
+    '
+- type: question
+  question: 'Scenario A — 2 ages are missing out of 10,000 rows. What would you do, and why?
+
+    '
+  feedback: 'Deleting these 2 rows is very reasonable here: the amount is tiny relative to the dataset,
+    so losing them barely affects anything, and there''s no reason to believe they''re missing for a meaningful
+    reason. This is one of the few cases where simple deletion is low-risk.
+
+    '
+- type: question
+  question: 'Scenario B — 50% of salaries are missing. What would you do, and why?
+
+    '
+  feedback: 'This is a red flag, not a routine cleaning task. Half the values missing usually points to
+    a systematic problem - a broken form, a survey question people skipped, or a whole group that was
+    never asked. Deleting half your data (or guessing half your salaries) would be risky. The right first
+    step is usually to investigate *why* so much is missing before choosing a fix.
+
+    '
+- type: question
+  question: 'Scenario C — temperature readings are missing because a sensor failed for a few hours. What
+    would you do, and why?
+
+    '
+  feedback: 'Here, imputation (filling in a reasonable estimate) is often defensible - e.g. the median
+    or mean temperature for that time of day, or an interpolation between the readings just before and
+    after the gap. The missingness has a known, understood cause (sensor failure), and a reasonable estimate
+    is unlikely to badly mislead anyone.
+
+    '
+- type: question
+  question: 'Scenario D — a survey field says "not applicable" for some respondents. What would you do,
+    and why?
+
+    '
+  feedback: '"Not applicable" is itself information - it''s not the same as "we don''t know." Rather than
+    imputing a numeric value, it''s often better to keep it as its own category (e.g. a "not applicable"
+    label), so the model or analysis can treat it distinctly rather than being forced into a misleading
+    number.
+
+    '
+- type: choice
+  question: In Scenario C, filling a temperature gap with the column's median value is an example of which
+    technique?
+  options:
+  - Deletion
+  - Imputation
+  - Flagging
+  - Categorical encoding
+  correct: 1
+  feedback_correct: Right - replacing a missing value with a computed estimate (like the median) is called
+    imputation.
+  feedback_incorrect: Replacing a missing value with an estimate like the median is called imputation
+    - that's the term for 'filling in' a plausible value.
+- type: concept
+  title: 'Reinforcement: Why Median, Often, Over Mean'
+  content: 'Recall from Arc 2: the median is less affected by outliers than the mean. When imputing a
+    missing numeric value, the median is frequently a safer default than the mean for exactly that reason
+    - a single extreme value elsewhere in the column won''t drag the median as far off-center.
+
+    '
+- type: text
+  title: YOU CAN NOW REASON ABOUT MISSING-VALUE STRATEGY
+  content: '✓ Weighed remove / fill / flag / investigate / categorize against real scenarios
+
+    ✓ Connected imputation back to Arc 2''s median vs. mean lesson
+
+
+    Missing values were just one kind of problem. Next: what happens when the *same* real-world event
+    shows up twice?
+
+
+    Continuing this investigation: **Duplicate Detective**
+
+    '
+- type: text
+  title: Two Identical Rows
+  content: 'You spot two rows in `deliveries.csv`:
+
+
+    `D1048 | 4.2 km | Rain | 41 min`
+
+    `D1048 | 4.2 km | Rain | 41 min`
+
+
+    Same delivery ID, same distance, same weather, same time. Same delivery twice, or a repeated record?
+
+    '
+- type: choice
+  question: What's the most likely explanation for these two identical rows?
+  options:
+  - Two genuinely different deliveries that coincidentally match on every field
+  - The same delivery record got saved or logged twice
+  - There's no way to know without more information
+  correct: 1
+  feedback_correct: Right - a shared delivery_id plus identical values on every other field is a strong
+    signal this is one event, duplicated in the data - not two coincidentally identical events.
+  feedback_incorrect: 'Look at the shared delivery_id: two genuinely different deliveries wouldn''t share
+    the same ID. This is almost certainly one event, recorded twice.'
+- type: concept
+  title: Finding Duplicates in Pandas
+  content: How would you find rows like this automatically, across a whole dataset?
+  sections:
+  - title: df.drop_duplicates()
+    content: '`df.drop_duplicates()` returns the DataFrame with exact duplicate rows removed, keeping
+      the first occurrence by default. It''s a fast way to clean obvious repeats - but as the next two
+      cases show, "identical row" and "should be removed" aren''t always the same thing.
+
+      '
+- type: text
+  title: Now Two Trickier Cases
+  content: Not every pair of similar-looking rows is a duplicate to delete. Look closely.
+- type: choice
+  question: 'Two rows: same customer_id, same delivery city, but order times 6 hours apart and different
+    delivery_id values. Should these be treated as duplicates and one removed?
+
+    '
+  options:
+  - Yes - same customer and city is close enough
+  - No - different delivery_id and different times mean these are two separate, real orders
+  - Only if the order values also match
+  correct: 1
+  feedback_correct: Right - a customer can order more than once. Different delivery_id and different times
+    are strong evidence these are two separate, real events, not a duplicate.
+  feedback_incorrect: A shared customer and city doesn't make two orders the same order - different delivery_id
+    and times point to two separate, real deliveries.
+- type: choice
+  question: 'Two rows: same customer_id, same pickup location, same order time down to the minute, but
+    one row is missing the delivery_time value and the other has it filled in. Should these be treated
+    as duplicates?
+
+    '
+  options:
+  - No - one has more information than the other, so they must be different
+  - Yes - this looks like the same order logged twice, once before and once after delivery completed
+  - Impossible to say without seeing every column
+  correct: 1
+  feedback_correct: Right - identical order time, customer, and location strongly suggest this is one
+    order, captured at two different moments (before and after delivery). Keeping the more complete row
+    (and dropping the other) is reasonable here.
+  feedback_incorrect: An empty delivery_time on one row doesn't make it a different order - it more likely
+    means that row was captured before the delivery finished. Same order, two snapshots.
+- type: concept
+  title: The Real Rule
+  content: 'Don''t teach yourself: **"if two rows are identical, delete one."** Teach yourself: **"determine
+    whether two rows represent the same real-world event."** Identical values are a clue, not a verdict
+    - and rows that *aren''t* perfectly identical can still be the same event captured twice.
+
+    '
+- type: text
+  title: YOU CAN NOW REASON ABOUT DUPLICATES
+  content: '✓ Used delivery_id as evidence of a true duplicate
+
+    ✓ Recognized two cases where "identical-looking" didn''t mean "should be removed"
+
+
+    Next: what about values that are simply impossible?
+
+
+    Continuing this investigation: **Garbage In, Model Out**
+
+    '
+- type: text
+  title: Four Impossible Values
+  content: 'This delivery dataset has rows where the numbers simply can''t be true:
+
+
+    `age = -12` · `distance_km = 9999` · `delivery_time = -40` · `order_value = -500`
+
+
+    None of these can exist in reality. But "impossible" doesn''t automatically mean "delete."
+
+    '
+- type: visualization
+  title: Decide Row by Row
+  component: ml_invalid_value_lab
+  require_completion: true
+  config:
+    instance_id: ml040_invalid
+    summary_column: value
+    rows:
+    - id: age_row
+      label: Customer age
+      column: age
+      value: -12
+    - id: distance_row
+      label: Delivery distance
+      column: distance_km
+      value: 9999
+    - id: time_row
+      label: Delivery time
+      column: delivery_time
+      value: -40
+    - id: value_row
+      label: Order value
+      column: order_value
+      value: -500
+- type: concept
+  title: Not "Delete Anything Unusual"
+  content: 'It''s tempting to say: "anything strange gets removed." That''s too blunt a rule.
+
+    '
+  sections:
+  - title: What a violation might actually mean
+    content: '`age = -12` is probably a typo or a sign-flip bug (maybe it should be 12, or maybe the field
+      got corrupted). `distance_km = 9999` might be a sensor error - or it might be a real but extreme
+      long-haul delivery that got miscategorized. `delivery_time = -40` is almost certainly a timestamp-subtraction
+      bug. `order_value = -500` could be a refund being logged in the same column as a purchase.
+
+      '
+  - title: The actual rule
+    content: 'Values that violate domain rules (an age can''t be negative; a delivery can''t take negative
+      time) need **investigation** - not an automatic verdict. Sometimes the fix is correcting an obvious
+      error (flip the sign). Sometimes it''s understanding a legitimate but unusual case (a genuinely
+      long delivery). Sometimes it''s discovering a data-pipeline bug that needs fixing at the source,
+      not just patching the symptom.
+
+      '
+- type: question
+  question: Which of the four values did you REMOVE, and which did you CORRECT or INVESTIGATE instead?
+    Explain your reasoning for one of each.
+  feedback: 'There''s no single required split here. Strong answers explain the *reasoning*: e.g. correcting
+    an obvious sign error (age = -12 → 12) versus investigating something that could be a real edge case
+    (distance_km = 9999 might be a genuinely long delivery, not junk) versus removing a value with no
+    plausible correction and no clear investigation path.
+
+    '
+- type: text
+  title: YOU CAN NOW HANDLE INVALID VALUES
+  content: '✓ Distinguished correction, investigation, and removal for values that break domain rules
+
+    ✓ Watched a live summary statistic react to each decision
+
+
+    Next: what happens when the same real-world category is spelled four different ways?
+
+
+    Continuing this investigation: **Same City, Four Names**
+
+    '
+- type: text
+  title: Which City Labels Appear?
+  content: 'Someone asks: **"Which city labels appear in this dataset?"**
+
+    '
+- type: concept
+  title: Asking Pandas Directly
+  content: 'One line answers this:'
+  sections:
+  - title: df["city"].value_counts()
+    content: '`.value_counts()` lists every distinct value in a column along with how many times it appears
+      - exactly what you need to spot inconsistent labels.
+
+      '
+- type: visualization
+  title: How Many Cities, Really?
+  component: ml_category_cleaner
+  require_completion: true
+  config:
+    instance_id: ml041_cities
+    raw_values:
+    - Kathmandu
+    - kathmandu
+    - KTM
+    - KATHMANDU
+    - Kathmandu
+    - Pokhara
+    - pokhara
+    - Kathmandu
+    - KTM
+    - Pokhara
+    canonical_hint:
+      Kathmandu: Kathmandu
+      kathmandu: Kathmandu
+      KATHMANDU: Kathmandu
+      KTM: Kathmandu
+      Pokhara: Pokhara
+      pokhara: Pokhara
+    ambiguous:
+    - KTM
+- type: concept
+  title: Formatting Differences vs. Genuine Ambiguity
+  content: '`Kathmandu`, `kathmandu`, and `KATHMANDU` are the same word with different capitalization
+    - merging these is safe, mechanical standardization.
+
+    '
+  sections:
+  - title: Why KTM is different
+    content: '`KTM` is very likely short for Kathmandu - but abbreviations can be genuinely ambiguous
+      (it could, in principle, be a typo for something else, or a code with a different meaning in some
+      other part of the pipeline). The safe move is to verify it, not to silently fold it in just because
+      it "looks like" the others.
+
+      '
+- type: question
+  question: Why is it risky to write a rule like 'always merge any value that looks similar to another'?
+  feedback: 'Because "looks similar" isn''t the same as "is the same." Two genuinely different categories
+    can look alike (e.g. two different neighborhoods with similar names), and blind similarity-based merging
+    can quietly combine them - silently destroying real distinctions in your data without anyone noticing.
+
+    '
+- type: completion
+  title: YOU CAN NOW CLEAN CATEGORICAL LABELS
+  content: '✓ Used value_counts() to see every raw label
+
+    ✓ Distinguished safe formatting fixes from labels that need verification
+
+
+    One dataset wasn''t the whole story. Next: what happens when the answer lives in *two* files?
+
+
+    Continuing this investigation: **Two Files, One Story**
+
+    '

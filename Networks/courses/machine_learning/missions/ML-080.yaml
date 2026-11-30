@@ -1,0 +1,95 @@
+id: ML-080
+
+type: puzzle
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "The Gradient Descent Story"
+
+short_description: "Standing on a hillside of cost, which way is downhill — and how big a step should you take?"
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Build an intuitive understanding of gradient descent as repeatedly stepping toward lower cost."
+  - "Recognize the learning rate as controlling step size, without requiring calculus."
+
+concepts:
+  - "Gradient descent"
+
+stages:
+  - type: text
+    title: "A Landscape of Cost"
+    content: >
+      Picture the cost curve from the last activity as a hillside:
+
+
+      high cost
+
+           ＼
+
+            ＼
+
+             valley (low cost)
+
+            ／
+
+           ／
+
+      high cost
+
+
+      Somewhere in that valley is the parameter value that minimizes cost - exactly what you
+      found by exploring sliders. Gradient descent finds it automatically, by taking repeated
+      steps downhill.
+
+  - type: visualization
+    title: "Run Gradient Descent Yourself"
+    component: ml_gradient_descent_sim
+    require_completion: true
+    config:
+      instance_id: ml080_gd
+      mode: explore
+      optimal: 4.0
+      start: 0.0
+      m_range: [-4, 12]
+
+  - type: concept
+    title: "What Just Happened"
+    content: >
+      **Gradient descent repeatedly moves parameters in a direction that reduces the cost.** At
+      each step, it looks at the local slope of the cost curve (which way is downhill from here)
+      and takes a step in that direction. The size of each step is controlled by the **learning
+      rate**.
+    sections:
+      - title: "No calculus required to understand this"
+        content: >
+          You don't need to compute a derivative by hand to understand the idea: at any point on
+          the curve, there's a direction that makes cost go down, and gradient descent follows it,
+          repeatedly, until it settles near the bottom.
+
+  - type: question
+    question: "Based on your experiments, what happened when your learning rate was very small versus more reasonable?"
+    feedback: >
+      A very small learning rate makes tiny steps - progress toward the minimum is real but
+      slow, and might not get close within a limited number of steps. A more reasonable learning
+      rate reaches the minimum in far fewer steps.
+
+  - type: completion
+    title: "YOU UNDERSTAND GRADIENT DESCENT INTUITIVELY"
+    content: >
+      ✓ Watched parameters move step by step toward lower cost
+
+      ✓ Connected the learning rate to step size
+
+      ✓ Understood the idea without needing calculus
+
+
+      Next: what happens when the learning rate is actually wrong?
+
+
+      Next: **When the Learning Rate Is Wrong**

@@ -1,0 +1,104 @@
+id: CC-3.3
+type: workshop
+arc: Arc 3 — Making Sense of Structure
+experience_number: '3.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: The Sentence Factory
+short_description: How does a grammar actually generate a token sequence? Drive real derivations, one valid structural expansion at a time.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Perform real leftmost and rightmost derivations, choosing productions by hand.
+  - Recognize a sentential form as a partially-expanded structure, not yet all terminals.
+  - Diagnose an invalid production application using the derivation engine's own precise rejection.
+concepts:
+  - Derivation
+  - Sentential Form
+  - Leftmost Derivation
+  - Rightmost Derivation
+  - Derivation Sequence
+stages:
+  - type: visualization
+    title: "Start from Program"
+    component: cc_arc3_derivation_builder
+    require_completion: true
+    config:
+      mode: start_from_program
+
+  - type: visualization
+    title: "First Expansion"
+    component: cc_arc3_derivation_builder
+    require_completion: true
+    config:
+      mode: first_expansion
+
+  - type: visualization
+    title: "Expand the Statement"
+    component: cc_arc3_derivation_builder
+    require_completion: true
+    config:
+      mode: expand_statement
+
+  - type: visualization
+    title: "Build the Print Skeleton"
+    component: cc_arc3_derivation_builder
+    require_completion: true
+    config:
+      mode: build_print_skeleton
+
+  - type: visualization
+    title: "Expand the Expression"
+    component: cc_arc3_derivation_builder
+    require_completion: true
+    config:
+      mode: expand_expression
+
+  - type: visualization
+    title: "Sentential Forms"
+    component: cc_arc3_derivation_builder
+    require_completion: true
+    config:
+      mode: sentential_forms
+
+  - type: visualization
+    title: "Leftmost Derivation"
+    component: cc_arc3_derivation_builder
+    require_completion: true
+    config:
+      mode: leftmost_derivation
+
+  - type: visualization
+    title: "Rightmost Derivation"
+    component: cc_arc3_derivation_builder
+    require_completion: true
+    config:
+      mode: rightmost_derivation
+
+  - type: visualization
+    title: "Invalid Expansion"
+    component: cc_arc3_derivation_builder
+    require_completion: true
+    config:
+      mode: invalid_expansion
+
+  - type: visualization
+    title: "Sentence Factory Challenge"
+    component: cc_arc3_derivation_builder
+    require_completion: true
+    config:
+      mode: sentence_factory_challenge
+
+  - type: completion
+    title: "The Sentence Factory: Complete"
+    content: >
+      ✓ Performed real leftmost and rightmost derivations by hand
+
+
+      ✓ Recognized sentential forms as partial expansions, not yet all terminals
+
+
+      ✓ Produced a complete, independently-validated derivation from the true start symbol
+
+
+      Next: see the tree that every one of these derivations actually encodes.

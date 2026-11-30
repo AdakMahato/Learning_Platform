@@ -1,0 +1,161 @@
+id: TOC-4.6
+type: capstone
+arc: Arc 4 — What If There Are Multiple Possibilities?
+experience_number: '4.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 6
+title: Think in Sets of States
+short_description: Synthesize NFA and epsilon-NFA execution into one coherent model, then build a complete NFA for an unfamiliar language entirely on your own, audit it, and defend every part of your finished machine before this arc closes.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - TOC-4.5
+objectives:
+  - Walk through one input symbol's full closure-consume-closure cycle explicitly.
+  - Contrast how symbol transitions and epsilon transitions affect the input position.
+  - Execute a complete epsilon-NFA run start to finish.
+  - State the final acceptance rule precisely.
+  - Construct a complete NFA for an unfamiliar language entirely on your own.
+  - Justify nondeterminism, existential acceptance, and any epsilon-transitions you used.
+concepts:
+  - Active State Set
+  - Epsilon-NFA
+  - NFA Acceptance
+stages:
+  - type: text
+    title: "Think in Sets of States"
+    content: >
+      Once possibilities branch, what is the machine actually carrying forward? This investigation
+      puts every piece together - active sets, epsilon-closure, and existential acceptance - into
+      one execution model, then asks you to build a complete machine with nothing given at all.
+
+  - type: visualization
+    title: "One Step, Three Moments"
+    component: toc_nfa_synthesis
+    require_completion: true
+    config:
+      mode: full_cycle_walkthrough
+
+  - type: visualization
+    title: "Symbol Moves the Input. ε Never Does."
+    component: toc_nfa_synthesis
+    require_completion: true
+    config:
+      mode: position_contrast
+
+  - type: visualization
+    title: "A Complete ε-NFA Execution"
+    component: toc_nfa_synchronized_view
+    require_completion: true
+    config:
+      mode: execute
+      instance_id: toc46_execute
+      nfa_ref: alternative
+      allow_custom_input: true
+      input_options: ["", "ab", "ba", "aab", "bba", "abba"]
+
+  - type: visualization
+    title: "The Closing Rule"
+    component: toc_nfa_synthesis
+    require_completion: true
+    config:
+      mode: final_acceptance
+
+  - type: visualization
+    title: "Synthesis"
+    component: toc_nfa_synthesis
+    require_completion: true
+    config:
+      mode: synthesis
+
+  - type: text
+    title: "One Last Machine, On Your Own"
+    content: >
+      A final, unfamiliar language: binary strings that **contain 101**, or that **end in 00**. No
+      preset states, no guided scaffolding - just the target language and everything you've built
+      across this entire arc. Decide for yourself whether epsilon-forking two independent checks
+      together is the right approach.
+
+  - type: visualization
+    title: "Build It"
+    component: toc_nfa_construction_workbench
+    require_completion: true
+    config:
+      mode: build
+      instance_id: capstone_build
+      target_ref: capstone
+      guidance: independent
+      allow_epsilon: true
+      alphabet: ["0", "1"]
+      test_strings: ["", "0", "1", "00", "101", "1010", "1101", "111", "1100", "10100", "0101", "110"]
+
+  - type: visualization
+    title: "Audit Your Own Machine"
+    component: toc_nfa_construction_workbench
+    require_completion: true
+    config:
+      mode: audit
+      workbench_instance_id: capstone_build
+
+  - type: visualization
+    title: "Defend Your NFA"
+    component: toc_nfa_capstone
+    require_completion: true
+    config:
+      mode: defense
+      workbench_instance_id: capstone_build
+
+  - type: visualization
+    title: "Case File — Contains 101, or Ends in 00"
+    component: toc_case_file
+    config:
+      case_id: case_101_or_end00
+
+  - type: question
+    question: "Looking back across this entire arc: in your own words, what does it mean for a machine to 'represent a set of possible computations' rather than following just one path?"
+    feedback: >
+      Hold onto this framing - it is the single idea every NFA execution in this arc has been
+      building toward.
+
+  - type: choice
+    question: "Is your capstone machine's correctness tied to the specific state names you chose?"
+    options:
+      - "Yes - different names would produce a different, possibly incorrect machine"
+      - "No - correctness depends only on the transition structure and which states are accepting"
+    correct: 1
+    explanation: >
+      Exactly as with every machine you've built in this course: the names are for your own
+      understanding. Renaming every state would not change whether the machine is correct.
+
+  - type: text
+    title: "What's Next"
+    content: >
+      We now have two ways to describe finite-state behavior: deterministically and
+      nondeterministically. Can these different machine descriptions represent the same languages?
+
+
+      That question is where the next investigation picks up.
+
+  - type: completion
+    title: "Arc 4 Complete: What If There Are Multiple Possibilities?"
+    content: >
+      ✓ Walked through a full closure-consume-closure cycle and contrasted symbol vs ε moves
+
+
+      ✓ Executed a complete ε-NFA run and stated the final acceptance rule precisely
+
+
+      ✓ Built a complete NFA for an unfamiliar language, entirely on your own
+
+
+      ✓ Audited your own finished machine and defended nondeterminism, existential acceptance,
+
+      and every ε-transition you used
+
+
+      ✓ Extended your persistent Case File with a real NFA construction
+
+
+      You can now build, validate, execute, debug, and formally describe a nondeterministic finite
+      automaton - with or without epsilon-transitions - from a plain-language description to a
+      working checker, entirely from scratch.

@@ -1,0 +1,233 @@
+id: MLX-8.5
+
+type: investigation
+
+arc: "Arc 8 — The Complete Workflow"
+
+experience_number: "8.5"
+
+experience_index_in_arc: 5
+
+experience_count_in_arc: 6
+
+title: "Something Went Wrong"
+
+short_description: "Twelve cases. Each one looks fine at a glance. None of them are, once you look closer."
+
+difficulty: advanced
+
+estimated_time: 52
+
+prerequisites: []
+
+objectives:
+  - "Diagnose the specific symptom in a flawed ML result, using evidence rather than naming a memorized concept."
+  - "Distinguish overfitting, leakage, imbalance, threshold misuse, and preprocessing errors from their symptoms alone."
+  - "Recognize that mathematical validity (clean clusters, high confidence, low WCSS) does not guarantee practical usefulness."
+  - "Rearrange a flawed end-to-end workflow into a safe, correctly-ordered one."
+
+concepts:
+  - "Overfitting"
+  - "Leakage"
+  - "Class imbalance"
+  - "Threshold"
+  - "Residual diagnostics"
+  - "Cluster usefulness"
+  - "Rule usefulness"
+  - "Distribution shift"
+
+stages:
+  - type: text
+    title: "This Is a Debugging Lab"
+    content: >
+      Twelve results, each from a different (fictional) team. Every one of them produced a number. Your
+      job isn't to recompute the number - it's to figure out what it's actually telling you.
+
+  - type: text
+    title: "CASE 1 — The Suspiciously Good Model"
+    content: "Train accuracy: 99%. Validation accuracy: 61%. Test accuracy: 59%."
+  - type: choice
+    question: "What's the most likely diagnosis?"
+    options:
+      - "Overfitting - the model memorized training-specific patterns that don't generalize"
+      - "Data leakage - information from the future leaked into training"
+      - "The model is actually excellent and validation/test are just unlucky"
+    correct: 0
+    feedback_correct: "Right - a huge train-vs-validation/test gap, with validation and test agreeing with EACH OTHER, is the classic overfitting signature (Arc 1, reinforced in Arc 4's polynomial-degree work)."
+    feedback_incorrect: "Leakage usually makes validation/test look SUSPICIOUSLY GOOD, not bad - here validation and test agree with each other but disagree sharply with training, which is overfitting, not leakage or bad luck (both other metrics agreeing rules out a one-off fluke)."
+
+  - type: text
+    title: "CASE 2 — The 99.7% Fraud Detector"
+    content: "A fraud model reports 99.7% accuracy AND 99.5% AUC on the test set - astonishingly good. One of the features is `chargeback_filed`, which records whether the bank later reversed the transaction."
+  - type: question
+    question: "What's actually happening here?"
+    feedback: >
+      chargeback_filed almost certainly only exists AFTER a transaction has already been investigated and
+      confirmed fraudulent - it's a target-leakage feature, not a legitimate predictor. The near-perfect
+      score isn't skill, it's the model being handed a feature that essentially already contains the
+      answer.
+
+  - type: text
+    title: "CASE 3 — 97% Accuracy, Useless in Practice"
+    content: "A churn model: 97% accuracy. Recall on the 'will churn' class: 4%."
+  - type: choice
+    question: "What does the accuracy number hide?"
+    options:
+      - "Severe class imbalance - the model is essentially predicting the majority class and getting credit for it"
+      - "Nothing - 97% accuracy is 97% accuracy regardless of context"
+    correct: 0
+    feedback_correct: "Right - this is Arc 5's misleading-accuracy lesson: with a rare minority class, a model can score extremely high on accuracy while catching almost none of the cases that actually matter."
+    feedback_incorrect: "97% accuracy with 4% minority recall is the signature of class imbalance letting accuracy hide near-total failure on the class that matters most."
+
+  - type: text
+    title: "CASE 4 — High Recall, Low Precision"
+    content: "A threshold change pushed recall from 60% to 95% - but precision fell from 80% to 30%."
+  - type: question
+    question: "Is this automatically a bad change? What would you need to know to judge it?"
+    feedback: >
+      Not automatically - it depends on the actual cost of each error type. If missing a real positive
+      (a false negative) is far more costly than a false alarm - a disease screening test, say - trading
+      precision for recall could be exactly the right call. If false alarms are expensive to act on, the
+      opposite might be true. The number alone doesn't tell you if the tradeoff was worth it - the business
+      cost does.
+
+  - type: text
+    title: "CASE 5 — A Suspicious Residual Pattern"
+    content: "A regression model's residuals, plotted against predicted values, form a clear curved shape - not random scatter."
+  - type: choice
+    question: "What does a systematic curve in the residuals suggest?"
+    options:
+      - "The model's FORM is wrong for this relationship - likely a straight line applied to a genuinely nonlinear pattern"
+      - "Nothing important - residual shape doesn't matter as long as the average error is low"
+    correct: 0
+    feedback_correct: "Right - this is Arc 4.5's exact lesson: a systematic (non-random) residual pattern means the model form itself doesn't match the true relationship, no matter how well it's fit."
+    feedback_incorrect: "Residual shape matters a great deal - a systematic curve specifically signals model-form mismatch (often a straight line fit to a nonlinear relationship), which a single average-error number can hide completely."
+
+  - type: text
+    title: "CASE 6 — Beautiful Clusters, No Business Value"
+    content: "K-means produces three tight, well-separated, mathematically clean clusters of customers. The marketing team looks at the profiles and realizes they'd run the identical campaign for all three groups anyway."
+  - type: question
+    question: "Is this clustering a failure?"
+    feedback: >
+      Mathematically, no - it's a clean, valid result. Practically, yes, in the sense that matters for the
+      business: mathematical structure does not guarantee usefulness (Arc 6's exact lesson). A clustering
+      can be completely valid and still not change a single real decision.
+
+  - type: text
+    title: "CASE 7 — 90% Confidence, Lift 1.05"
+    content: "A market-basket rule shows confidence = 90%. Its lift is 1.05."
+  - type: choice
+    question: "Is this an interesting, actionable rule?"
+    options:
+      - "No - lift near 1 means the consequent was already nearly this common everywhere; the antecedent adds almost no real information (Arc 7's common-consequent trap)"
+      - "Yes - 90% confidence is high, so the rule is strong regardless of lift"
+    correct: 0
+    feedback_correct: "Right - high confidence with lift near 1 is exactly the trap Arc 7 warned about: the consequent was already nearly guaranteed, so the antecedent isn't really predicting anything."
+    feedback_incorrect: "Confidence alone is misleading here - a lift near 1 means the consequent was already almost this common on its own. The rule looks strong but isn't actually informative."
+
+  - type: text
+    title: "CASE 8 — Train and Test, Scaled Differently"
+    content: "A colleague fit a StandardScaler on the training set, then fit a SEPARATE, NEW StandardScaler on the test set before transforming it."
+  - type: question
+    question: "What's wrong with fitting a separate scaler on the test set?"
+    feedback: >
+      Train and test are no longer on the same numeric scale in a consistent way - each was centered and
+      scaled using its OWN mean/SD, which can differ from the training set's. The model learned patterns
+      in the training set's scale but is now being evaluated on data transformed by different rules
+      entirely. The fix (Arc 3, reinforced in Arc 8.3): fit the scaler ONCE on training data, then apply
+      that SAME fitted transform to test - never refit on test.
+
+  - type: text
+    title: "CASE 9 — The Model Meets a Different World"
+    content: "A model trained entirely on weekday orders is deployed and now sees weekend orders too, which have a very different distance/order-value pattern."
+  - type: question
+    question: "Is this a bug in the model, or something else?"
+    feedback: >
+      Not a bug in the traditional sense - it's the model facing data that genuinely differs from what it
+      learned from (a distribution shift). The model wasn't wrong when trained; the population it now sees
+      has changed. This isn't something to fully solve here - the key habit is NOTICING when the
+      evaluation population might not match the deployment population, and treating results with
+      appropriate caution when it doesn't.
+
+  - type: text
+    title: "CASE 10 — A Random Split on Time-Ordered Data"
+    content: "Orders are naturally time-ordered (Jan through Dec). A team randomly shuffles all rows before splitting into train/test."
+  - type: question
+    question: "What could go wrong with a random split here, if this model will actually be used to predict FUTURE orders?"
+    feedback: >
+      A random split can let FUTURE orders (e.g. December) end up in training, while PAST orders (e.g.
+      March) end up in test - meaning the model effectively gets to "see the future" during training. Real
+      deployment only ever has the past to learn from. When order matters, evaluation should generally
+      respect time (train on earlier data, test on later data) rather than shuffling it away.
+
+  - type: text
+    title: "CASE 11 — Fix the Workflow"
+    content: >
+      A flawed workflow, as actually practiced by a team: raw data → scale everything → inspect test score
+      → choose best model → report test score.
+  - type: visualization
+    title: "Rearrange It Correctly"
+    component: ml_pipeline_builder
+    require_completion: true
+    config:
+      instance_id: ml085_fix
+      slot_count: 9
+      items:
+        - {id: frame, label: "Frame the problem", icon: "🎯"}
+        - {id: inspect, label: "Inspect the raw data", icon: "🔍"}
+        - {id: split, label: "Split into train/test", icon: "✂️"}
+        - {id: fit_prep, label: "Fit preprocessing on TRAIN only", icon: "📊"}
+        - {id: baseline, label: "Establish a baseline", icon: "📏"}
+        - {id: select, label: "Select a model via validation/CV", icon: "🧪"}
+        - {id: test_once, label: "Check the test set exactly once", icon: "✅"}
+        - {id: diagnose, label: "Diagnose the result", icon: "🩺"}
+        - {id: communicate, label: "Communicate the recommendation", icon: "📝"}
+        - {id: scale_everything, label: "Scale the ENTIRE dataset before splitting", icon: "⚠️"}
+        - {id: peek_test, label: "Inspect test score repeatedly while choosing a model", icon: "⚠️"}
+      required_ids: [frame, inspect, split, fit_prep, baseline, select, test_once, diagnose, communicate]
+      distractor_feedback:
+        scale_everything: "Scaling before splitting leaks the test set's distribution into training - exactly Arc 3's preprocessing-leakage lesson."
+        peek_test: "Repeatedly checking the test score while choosing a model contaminates it - exactly Arc 3/4's test-set-protection lesson."
+      precedence:
+        - [frame, inspect, "Know what you're solving before looking at data with a specific lens."]
+        - [inspect, split, "Understand the raw data before deciding how to split it."]
+        - [split, fit_prep, "Preprocessing statistics must be learned from training data only - split first."]
+        - [fit_prep, baseline, "A baseline should be computed on properly-prepared training data."]
+        - [baseline, select, "You need a baseline to know whether model selection is even worth it."]
+        - [select, test_once, "Finish selecting before ever touching the test set."]
+        - [test_once, diagnose, "You need a test result before you can diagnose what it means."]
+        - [diagnose, communicate, "Diagnosis comes before the final recommendation, not after."]
+
+  - type: text
+    title: "CASE 12 — Root-Cause Report"
+    content: "Pick any TWO of the eleven cases above and file a root-cause report for each."
+  - type: visualization
+    title: "File the Reports"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: ml085_rootcause
+      mode: log
+      labels: {decision: "Symptom", reason: "Likely cause", evidence: "Evidence", risk: "Fix + how you'd verify it"}
+      min_entries: 2
+
+  - type: completion
+    title: "YOU CAN NOW DIAGNOSE A FLAWED ML RESULT"
+    content: >
+      ✓ Told overfitting, leakage, and bad luck apart using the actual pattern of train/validation/test numbers
+
+      ✓ Recognized class imbalance, threshold tradeoffs, and residual-pattern model-form problems from their symptoms
+
+      ✓ Separated mathematical validity from practical usefulness for both clusters and association rules
+
+      ✓ Identified a preprocessing inconsistency and a temporal split risk before either caused real damage
+
+      ✓ Rearranged a flawed nine-step workflow into a safe, correctly-ordered one
+
+      ✓ Filed evidence-based root-cause reports instead of just naming a concept
+
+
+      You've learned how to investigate failures. Now perform the complete workflow independently.
+
+
+      Continuing this investigation: **The ML Case File**

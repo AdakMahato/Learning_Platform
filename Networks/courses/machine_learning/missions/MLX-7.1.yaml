@@ -1,0 +1,195 @@
+id: MLX-7.1
+
+type: investigation
+
+arc: "Arc 7 — Discover the Relationships"
+
+experience_number: "7.1"
+
+experience_index_in_arc: 1
+
+experience_count_in_arc: 7
+
+title: "What Goes Together?"
+
+short_description: "Clustering found groups of similar customers. This time we're not grouping customers at all - we're looking for items that keep showing up together."
+
+difficulty: beginner
+
+estimated_time: 30
+
+prerequisites: []
+
+objectives:
+  - "Define transaction, item, and itemset from a real basket example, without memorizing terminology first."
+  - "Distinguish association discovery (recurring co-occurrence) from clustering (grouping similar observations)."
+  - "Recognize that 'transaction' is a general pattern that applies far beyond grocery baskets."
+
+concepts:
+  - "Transaction"
+  - "Item"
+  - "Itemset"
+  - "Co-occurrence"
+
+stages:
+  - type: text
+    title: "The Store Manager's Question"
+    content: >
+      A grocery store manager pulls you aside: "Customers keep buying certain combinations of products. I
+      wonder whether some combinations happen more often than we'd expect just by chance."
+
+
+      Here are five actual customer receipts from this morning:
+
+
+      **T001:** Bread, Milk, Eggs
+
+      **T002:** Bread, Milk
+
+      **T003:** Coffee, Milk, Bread
+
+      **T004:** Chips, Soda
+
+      **T005:** Bread, Butter, Milk
+
+  - type: visualization
+    title: "Browse the Baskets"
+    component: ml_transaction_explorer
+    require_completion: false
+    config:
+      instance_id: ml071_browse
+      mode: browse
+      transactions:
+        - {id: T001, items: [Bread, Milk, Eggs]}
+        - {id: T002, items: [Bread, Milk]}
+        - {id: T003, items: [Coffee, Milk, Bread]}
+        - {id: T004, items: [Chips, Soda]}
+        - {id: T005, items: [Bread, Butter, Milk]}
+
+  - type: question
+    question: "Look across all five baskets. What's the single most common individual product? What's the most common PAIR of products bought together? Is there a common TRIPLE?"
+    feedback: >
+      Bread and Milk are each in 4 of the 5 baskets - and notably, they're in the SAME 4 baskets (T001, T002,
+      T003, T005), making Bread+Milk a strikingly common pair. A common triple is harder to find here - only
+      T001 has three items together (Bread, Milk, Eggs), so with just five baskets there isn't yet a
+      convincingly "common" triple, just one occurrence.
+
+  - type: question
+    question: "Bread + Milk appears in how many of the 5 baskets? Which ones?"
+    feedback: >
+      4 out of 5: T001, T002, T003, and T005. Only T004 (Chips, Soda) doesn't contain the pair. You just
+      counted co-occurrence by hand - exactly what a machine will need a systematic way to do once there are
+      thousands of baskets instead of five.
+
+  - type: concept
+    title: "Itemset"
+    content: >
+      An **itemset** is simply a set of items considered together - no order, no algorithm yet, just "these
+      items, as a group."
+    sections:
+      - title: "Sizes have names"
+        content: "{Bread} is a 1-itemset (sometimes called a singleton). {Bread, Milk} is a 2-itemset. {Bread, Milk, Eggs} is a 3-itemset. The size is just how many items are in the set - it doesn't imply anything about how common or rare that itemset is."
+
+  - type: concept
+    title: "Transaction"
+    content: >
+      A **transaction** is one observed collection of items from a single event.
+    sections:
+      - title: "Same idea, different words"
+        content: "In grocery language: one basket = one transaction. In e-commerce: one order = one transaction. The word changes with the domain, but the underlying idea - 'here's everything that happened together, once' - stays exactly the same."
+
+  - type: text
+    title: "Transactions Are Everywhere"
+    content: >
+      The same mathematical idea applies to very different kinds of data, as long as you can describe each
+      "event" as a set of items:
+
+
+      - **Movie watches:** one viewing session = one transaction; movies watched = items
+
+      - **App installations:** one phone = one transaction; installed apps = items
+
+      - **Pages visited:** one browsing session = one transaction; pages viewed = items
+
+      - **Products purchased:** one order = one transaction; products = items
+
+
+      None of these examples involve grocery stores at all - but every one of them can be mined for
+      recurring combinations using exactly the same approach.
+
+  - type: choice
+    question: "A streaming service logs which movies each subscriber watched in one week. What is one 'transaction' here?"
+    options:
+      - "One subscriber's set of movies watched that week"
+      - "One single movie, regardless of who watched it"
+      - "The entire week's activity across all subscribers combined"
+    correct: 0
+    feedback_correct: "Right - one transaction is one subscriber's week: the set of movies (items) that occurred together in that one observed event."
+    feedback_incorrect: "A transaction is one observed EVENT's set of items - here, one subscriber's week of viewing. A single movie is an item, not a transaction; the whole week across everyone mixes many separate events together."
+
+  - type: concept
+    title: "Association vs. Clustering: Two Different Questions"
+    content: >
+      Both are unsupervised - no labels are given - but they ask genuinely different questions about the
+      same kind of unlabeled data.
+    sections:
+      - title: "Clustering (Arc 6)"
+        content: "Group similar OBSERVATIONS. 'Which customers are alike?' The answer is a partition of rows (customers) into groups."
+      - title: "Association (Arc 7)"
+        content: "Discover recurring co-occurrence relationships between ITEMS. 'Which products tend to appear together?' The answer is about relationships between columns/items, not about grouping the rows."
+
+  - type: text
+    title: "A Bigger, Messier Basket List"
+    content: >
+      Real stores don't have five receipts a day - they have thousands, with hundreds of different products.
+      Some combinations repeat constantly (bread and milk); others are one-off coincidences (someone bought
+      candles and motor oil together exactly once).
+
+  - type: question
+    question: "If you were the analyst looking at thousands of real receipts, which kinds of combinations would you want to investigate first - and why? Is there one 'correct' combination to start with?"
+    feedback: >
+      There's no single universal answer - a reasonable analyst might start with combinations that are
+      frequent (so any action taken affects many customers), or ones that are surprising (an unexpected pair
+      nobody predicted), or ones tied to a specific business goal (e.g. anything involving a product currently
+      being promoted). Different valid starting points exist; the important habit is picking one deliberately
+      rather than staring at every possible combination at once.
+
+  - type: text
+    title: "TRANSFER: New Territory"
+    content: >
+      Three unfamiliar scenarios:
+
+
+      **1.** A hospital records which symptoms each patient reports during a visit.
+
+      **2.** A music app records which songs get added to the same playlist.
+
+      **3.** A student records which textbook chapters get cited together in one research paper.
+
+  - type: question
+    question: "For EACH of the three scenarios above, identify: what is one transaction? What is an item? Give one example of a plausible 2-itemset."
+    feedback: >
+      (1) Transaction = one patient visit; item = one reported symptom; itemset example = {fever, cough}. (2)
+      Transaction = one playlist; item = one song; itemset example = {SongA, SongB}. (3) Transaction = one
+      research paper; item = one cited chapter; itemset example = {Chapter 3, Chapter 7}. The exact labels
+      differ every time, but the pattern - one event, a set of items belonging to it - never changes.
+
+  - type: completion
+    title: "YOU CAN NOW SEE RECURRING PATTERNS"
+    content: >
+      ✓ Identified transactions, items, and itemsets in real basket data
+
+      ✓ Manually counted how often an itemset co-occurs across transactions
+
+      ✓ Distinguished association discovery from clustering
+
+      ✓ Recognized that "transaction" generalizes far beyond grocery baskets
+
+      ✓ Transferred the vocabulary to three completely unfamiliar scenarios
+
+
+      We can now SEE that certain combinations repeat. But "I noticed it a few times" and "this happens
+      often enough to matter" are two very different claims.
+
+
+      Continuing this investigation: **How Often Does It Happen?**

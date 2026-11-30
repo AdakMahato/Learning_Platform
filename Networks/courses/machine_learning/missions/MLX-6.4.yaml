@@ -1,0 +1,230 @@
+id: MLX-6.4
+
+type: investigation
+
+arc: "Arc 6 — Let the Data Reveal the Groups"
+
+experience_number: "6.4"
+
+experience_index_in_arc: 4
+
+experience_count_in_arc: 7
+
+title: "How Many Groups Are There?"
+
+short_description: "K-means will happily give you any number of groups you ask for. Which number should you actually ask for?"
+
+difficulty: intermediate
+
+estimated_time: 42
+
+prerequisites: []
+
+objectives:
+  - "Observe how the same data looks under-segmented, well-segmented, and over-segmented at different K values."
+  - "Explain WCSS and why a lower WCSS alone cannot justify choosing a larger K."
+  - "Use the elbow method and silhouette intuition together with business context to justify a specific K."
+
+concepts:
+  - "K"
+  - "WCSS"
+  - "Elbow method"
+  - "Silhouette"
+
+stages:
+  - type: text
+    title: "Same Customers, Different K"
+    content: >
+      The 15-customer dataset from earlier - three plausible natural groups by `monthly_spend` and
+      `visits_per_month`. This time, K-means will actually run.
+
+  - type: visualization
+    title: "Try K = 2, 3, 4, 5"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml064_k2
+      mode: kmeans
+      k: 2
+      x_label: monthly_spend
+      y_label: visits_per_month
+      points:
+        - [380, 13]
+        - [420, 14]
+        - [390, 12]
+        - [410, 15]
+        - [365, 11]
+        - [40, 2]
+        - [55, 3]
+        - [65, 2]
+        - [45, 3]
+        - [50, 2]
+        - [150, 2]
+        - [160, 3]
+        - [140, 2]
+        - [155, 3]
+        - [145, 2]
+
+  - type: question
+    question: "At K=2, two of the three natural-looking groups almost certainly got merged into one cluster. Which two, and why do you think those two merged rather than any other pair?"
+    feedback: >
+      The two groups that are closer together in (spend, visits) space merge first - typically the
+      "occasional" (spend ≈ 40-65) and "struggling" (spend ≈ 140-160) groups, since they're both much
+      closer to each other than either is to the "premium" group (spend ≈ 365-420). K=2 forces a choice
+      K-means makes purely on distance, not on what a human would call a meaningful business group.
+
+  - type: visualization
+    title: "K = 7: Too Many"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml064_k7
+      mode: kmeans
+      k: 7
+      x_label: monthly_spend
+      y_label: visits_per_month
+      note: "Notice single natural groups getting split into two or three pieces."
+      points:
+        - [380, 13]
+        - [420, 14]
+        - [390, 12]
+        - [410, 15]
+        - [365, 11]
+        - [40, 2]
+        - [55, 3]
+        - [65, 2]
+        - [45, 3]
+        - [50, 2]
+        - [150, 2]
+        - [160, 3]
+        - [140, 2]
+        - [155, 3]
+        - [145, 2]
+
+  - type: question
+    question: "At K=7 with only 15 customers and 3 natural groups, what's happening to the clusters?"
+    feedback: >
+      Over-segmentation: single natural groups are being split into two or three smaller pieces just to
+      fill up the requested 7 clusters, even though there's no real new structure being found. This is the
+      clustering analog of Arc 1's overfitting - forcing more "explanatory power" than the data actually
+      supports.
+
+  - type: concept
+    title: "Within-Cluster Sum of Squares (WCSS)"
+    content: >
+      **"Good clustering tends to keep points close to their assigned centroids."**
+
+
+      **WCSS = Σ d(xᵢ, c₍cluster(i)₎)²**
+    sections:
+      - title: "What each symbol means"
+        content: "xᵢ is one observation. c₍cluster(i)₎ is the centroid xᵢ is currently assigned to. d(xᵢ, c) is the distance between them (the same Euclidean distance from MLX-6.2). Squaring it and summing across every point gives one number describing how tightly, overall, every point sits around its own centroid."
+      - title: "Remember variance?"
+        content: "Arc 2's variance asked how far observations were from their MEAN: Σ(x−μ)². WCSS asks how far observations are from the CENTROID of their assigned cluster: Σd(xᵢ,c)². Same squared-deviation shape, reused in a new setting - but they are not the same quantity. Variance describes the spread of one single group around one single mean. WCSS sums that same kind of squared-distance idea separately across MULTIPLE clusters at once, and it depends entirely on which cluster each point was assigned to - a choice variance never had to make."
+
+  - type: choice
+    question: "Is WCSS just variance with a new name?"
+    options:
+      - "No - they share the same squared-deviation idea, but WCSS is computed per-cluster, against each point's own assigned centroid, and depends on the clustering choice; variance is computed once, against a single mean"
+      - "Yes - WCSS and variance are exactly the same calculation"
+    correct: 0
+    feedback_correct: "Right - the family resemblance (squared distances from a central point, summed) is real and worth noticing, but WCSS is specifically tied to a clustering assignment in a way plain variance never is."
+    feedback_incorrect: "They're related, not identical: both sum squared distances from a central point, but WCSS does this separately per cluster, against each point's own assigned centroid - and changes depending on how points were clustered, which variance has no equivalent of."
+
+  - type: visualization
+    title: "WCSS Across K"
+    component: ml_elbow_silhouette
+    require_completion: true
+    config:
+      instance_id: ml064_elbow
+      show_silhouette: true
+      x_label: monthly_spend
+      y_label: visits_per_month
+      k_range: [1, 2, 3, 4, 5, 6, 7]
+      points:
+        - [380, 13]
+        - [420, 14]
+        - [390, 12]
+        - [410, 15]
+        - [365, 11]
+        - [40, 2]
+        - [55, 3]
+        - [65, 2]
+        - [45, 3]
+        - [50, 2]
+        - [150, 2]
+        - [160, 3]
+        - [140, 2]
+        - [155, 3]
+        - [145, 2]
+
+  - type: question
+    question: "WCSS keeps falling as K rises, all the way up to K=7. If lower WCSS were the only rule, which K would 'win' every time?"
+    feedback: >
+      The largest K available - at the extreme, K equal to the number of points gives WCSS = 0 (every point
+      is its own cluster, distance zero to itself). That's obviously not useful clustering. **WCSS alone can
+      never select the best K** - it needs to be read for where its improvement slows down, not for its
+      lowest value.
+
+  - type: concept
+    title: "The Elbow Method"
+    content: >
+      Looking at the K-vs-WCSS curve above: WCSS drops sharply at first, then the drop-off slows
+      noticeably - the "elbow" of the curve. The K near that bend is often a reasonable choice: past that
+      point, extra clusters buy increasingly little improvement.
+
+  - type: question
+    question: "Using the elbow curve above, where does the improvement start to level off?"
+    feedback: >
+      For this dataset, the sharpest drop happens from K=1 to K=2 - the single biggest gap in the data is
+      between the "occasional"/"struggling" pair (both low-spend) and "premium" (high-spend). K=2 to K=3
+      still improves WCSS, but by far less. Past K=3, the curve barely moves at all.
+
+  - type: concept
+    title: "Silhouette: Close to Home, Far from Others"
+    content: >
+      A point is well-clustered when it's **close to its own cluster** and **far from other clusters**.
+    sections:
+      - title: "Optional formula"
+        content: "s = (b − a) / max(a, b), where a = average distance to points in its own cluster, and b = the lowest average distance to points in any OTHER cluster. Values near +1 mean well-clustered; values near 0 mean the point sits on a boundary between clusters; negative values suggest it may be in the wrong cluster entirely. You don't need to compute this by hand - the point above already shows the average silhouette score alongside WCSS for each K."
+
+  - type: question
+    question: "Compare the average silhouette score across K=2 through K=7 in the tool above. Which K scores highest? Does that surprise you, given there are 3 visually distinct groups?"
+    feedback: >
+      K=2 actually scores highest here (both by WCSS-drop and by silhouette) - because "occasional" and
+      "struggling" sit closer to each other than either does to "premium," purely mathematically, merging
+      them into one cluster produces very tight, well-separated math. That's a genuinely useful warning:
+      the numbers alone are quietly arguing for FEWER groups than the three a human would find useful for
+      marketing - a perfect example of why elbow/silhouette evidence has to be weighed against business
+      context, not followed blindly.
+
+  - type: question
+    question: "PROFESSIONAL DECISION: the numeric evidence leans toward K=2, but the marketing team has three genuinely different customer behaviors they could act on differently (and can realistically design 3-4 campaigns). Which K would you actually recommend, and why?"
+    feedback: >
+      A defensible answer picks K=3 anyway, explicitly overriding the purely mathematical K=2 signal because
+      "occasional" and "struggling" customers - despite being mathematically close together - call for
+      different real actions (a win-back offer vs. a support/retention outreach). This is exactly the
+      point: **choosing K is a modeling decision that combines evidence with judgment**, not a rule that
+      always picks whatever number the metrics prefer. A learner who instead defends K=2 with a clear
+      business reason (e.g. "we only have budget for two campaigns anyway") should also be considered
+      correct - the reasoning is what's being evaluated, not a single "right" number.
+
+  - type: completion
+    title: "YOU CAN NOW CHOOSE K WITH EVIDENCE"
+    content: >
+      ✓ Watched real groups merge (K too small) and get needlessly split (K too large)
+
+      ✓ Explained WCSS and why it always favors more clusters, alone
+
+      ✓ Used the elbow method to find where added clusters stop paying off
+
+      ✓ Used silhouette intuition as a second, independent signal
+
+      ✓ Chose a K using evidence plus business context, not a single metric
+
+
+      Choosing K is a modeling decision - there is no magic number hidden inside the algorithm. Even a
+      well-chosen K does not guarantee K-means is the right method for the shape of the data.
+
+
+      Continuing this investigation: **When Clustering Goes Wrong**

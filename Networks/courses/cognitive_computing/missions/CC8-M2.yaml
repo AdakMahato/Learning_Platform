@@ -1,0 +1,99 @@
+id: CC8-M2
+type: lab
+arc: Arc 8 — The Time-Window Machine · state-space window memory and Legendre read-out
+experience_number: '8.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Turn Time into State
+short_description: Introduce a discrete state-space update and explicit Euler step. Reproduce the d=1 worked update and compare matched physical times.
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- Reproduce the d=1 worked update and compare matched physical times.
+- 'Work through real computations in: Name the Units; Compute the Ratio; One-Dimensional Update; Carry the State.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC8-M2-S1
+  title: State-Space Story
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: state
+    view: story
+    intro: Understand m_t as a vector summarizing dynamics. Inspect a two-step recurrence.
+- type: visualization
+  design_id: CC8-M2-S2
+  title: Name the Units
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: state
+    view: units
+    intro: Define t, Δt, θ, u, m. Match symbol to unit/role.
+- type: visualization
+  design_id: CC8-M2-S3
+  title: Compute the Ratio
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: state
+    view: ratio
+    intro: Calculate ρ=Δt/θ. Set Δt and θ.
+- type: visualization
+  design_id: CC8-M2-S4
+  title: One-Dimensional Update
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: state
+    view: update
+    intro: Reproduce m₁=0.05 for the worked case. Enter ratio, previous state and input.
+- type: visualization
+  design_id: CC8-M2-S5
+  title: Carry the State
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: state
+    view: carry
+    intro: Calculate m₂ and m₃. Advance one sample at a time.
+- type: visualization
+  design_id: CC8-M2-S6
+  title: Step Size at Same Time
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: state
+    view: matched
+    intro: Compare Euler paths at matched physical times. Choose Δt and replay a constant input.
+- type: visualization
+  design_id: CC8-M2-S7
+  title: State Is Not Output
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: state
+    view: notstate
+    intro: Separate state from reconstructed past estimate. Toggle display variable.
+- type: visualization
+  design_id: CC8-M2-S8
+  title: State Contract
+  component: cc8_window_lab
+  require_completion: true
+  config:
+    mode: state
+    view: contract
+    intro: Specify initial condition and update order. Arrange recurrence operations.
+- type: completion
+  title: Time Turned to State
+  content: '✓ Calculated: For d = 1, ρ = 0.05 and constant input 1: m₁ = 0.05, m₂ = 0.0975, m₃ = 0.1426; at 0.2 s the Δt = 0.05 s and Δt = 0.025 s runs give 0.1855 and 0.1833.
+
+
+    ✓ Interpretation: The state is a leaky summary that moves a fraction ρ toward its drive each step, and different step sizes must be compared at the same physical time.
+
+
+    ✓ Limitation: Explicit Euler is a first-order scheme: its error shrinks with the step ratio but never vanishes.
+
+
+    *Next: the Legendre basis that reads the window back out.*'

@@ -1,0 +1,109 @@
+id: CC-6.3
+type: workshop
+arc: Arc 6 — When the Parser Breaks
+experience_number: '6.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: What Was the Parser Expecting?
+short_description: Turning parser state into expected-token diagnostics, always derived from the real Arc 4 table - never hard-coded per mission.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Derive a real expected set directly from the actual Arc 4 table for a given failure.
+  - Distinguish an expected TOKEN from the CONSTRUCT it signals, and choose honest reporting over false certainty.
+  - Transfer expected-set derivation to a genuinely unfamiliar failure.
+concepts:
+  - Expected Set
+  - Diagnostic Quality
+  - Diagnostic Context
+stages:
+  - type: visualization
+    title: "One Table Row, Many Expectations"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: one_row_many_expectations
+
+  - type: visualization
+    title: "Expected Tokens from the Table"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: expected_from_table
+
+  - type: visualization
+    title: "Why \"Expected Anything\" Is Useless"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: why_expected_anything_useless
+
+  - type: visualization
+    title: "Nonterminal Context"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: nonterminal_context
+
+  - type: visualization
+    title: "Expected-Set Generator"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: expected_set_generator
+
+  - type: visualization
+    title: "Read Prediction Backward"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: read_prediction_backward
+
+  - type: visualization
+    title: "Expected Token vs Expected Construct"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: expected_token_vs_construct
+
+  - type: visualization
+    title: "Build the Message"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: build_the_message
+
+  - type: visualization
+    title: "Honest Uncertainty"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: honest_uncertainty
+
+  - type: visualization
+    title: "Diagnostic Comparison Lab"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: diagnostic_comparison_lab
+
+  - type: visualization
+    title: "Transfer Case"
+    component: cc_arc6_expectation
+    require_completion: true
+    config:
+      mode: transfer_case
+
+  - type: completion
+    title: "What Was the Parser Expecting?: Complete"
+    content: >
+      ✓ Derived real expected sets directly from the actual Arc 4 table
+
+
+      ✓ Distinguished expected tokens from the constructs they signal
+
+
+      ✓ Transferred expected-set derivation to a genuinely unfamiliar failure
+
+
+      Next: find a safe place to resume - synchronization and panic mode.

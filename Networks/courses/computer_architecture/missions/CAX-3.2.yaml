@@ -1,0 +1,92 @@
+id: CAX-3.2
+type: investigation
+arc: Arc 3 — Build the Machine's Calculator
+experience_number: '3.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 7
+title: Pack the Bits Together
+short_description: A register is many flip-flops operating together - but "together" means something precise. Change the input freely; only Load actually changes what's stored.
+difficulty: intermediate
+estimated_time: 25
+prerequisites:
+  - CAX-3.1
+objectives:
+  - Explain a register as many one-bit storage elements sharing one load/clock event, not merely bits placed side by side.
+  - Distinguish a register's current data input from its stored value directly, by observation.
+  - Trace a load event and correctly predict when the stored value does and does not change.
+concepts:
+  - Register
+  - Load
+stages:
+  - type: text
+    title: "Wire, Flip-Flop, Register: What Changed Between Them?"
+    content: >
+      A plain wire has no memory - it just reflects whatever is currently driving it. Arc 2's flip-flop introduced memory: a stored value (Q)
+      that only updates at a clock edge, holding steady otherwise. A register is many flip-flops, wide enough for one whole value - but "many
+      flip-flops operating together" needs to mean something exact, not just "several bits sitting near each other."
+
+  - type: visualization
+    title: Change the input. Does the stored value move?
+    component: register_system_lab
+    require_completion: true
+    config:
+      instance_id: cax3_2_loadhold
+      mode: load_hold
+      width: 8
+      show_no_load_check: true
+
+  - type: concept
+    title: Data Input vs. Stored Value - the Same Distinction, at Register Scale
+    content: >
+      This is exactly Arc 2's D-vs-Q flip-flop distinction, scaled up to a whole register: the **data input** is what's currently being
+      offered, changeable at any time with zero effect by itself. The **stored value** only updates at a **load** event - a clock edge with the
+      register's load signal actively enabled.
+    sections:
+      - title: Why "operating together" specifically means this
+        content: >
+          Every bit cell in the register shares the same load signal and the same clock. That's what makes them a single unit: they all load, or
+          all hold, in the exact same cycle - never some bits updating while others don't. A pile of independent flip-flops with no shared load
+          signal would NOT be a register in this sense, even if you drew a box around all of them.
+
+  - type: choice
+    question: The data input changes three separate times, but Load is never pressed. How many times does the stored register value change?
+    options:
+      - Three times, matching the input
+      - Zero times - nothing is stored until an actual load event occurs
+      - Once, on the first change only
+    correct: 1
+    explanation: >
+      Load-gated storage means exactly this: the data input can wander completely freely, and the stored value doesn't move at all until a load
+      event actually happens. This is not a delay or a filter - it's a hard, complete gate.
+
+  - type: text
+    title: Two Misconceptions This Directly Rules Out
+    content: >
+      "A register is just one (bigger) flip-flop" - not quite: it's several ordinary Arc 2 flip-flops, each still just one bit, sharing one load
+      signal. And "a wider register automatically means greater precision" - width and precision are different ideas (as 3.1 already showed);
+      a wider plain integer register just represents a larger RANGE of whole values, not more precise fractional values.
+
+  - type: choice
+    question: Is a bare, un-clocked wire capable of "holding" a load-gated register value the way a register does?
+    options:
+      - "Yes, as long as the wire is wide enough"
+      - "No - a wire has no memory at all; it always reflects whatever currently drives it, with no load gate of any kind"
+    correct: 1
+    explanation: >
+      A wire's "value" is just whatever's currently on it, instant to instant - there's no stored state to hold between changes, which is
+      precisely the capability a register (built from flip-flops) adds.
+
+  - type: completion
+    title: You Can Now Distinguish Input From Storage, at Register Scale
+    content: >
+      ✓ Explained a register as many flip-flops sharing one load/clock event, not just bits placed side by side
+
+
+      ✓ Directly observed data input changing with zero effect on the stored value, and a load event actually changing it
+
+
+      ✓ Closed two register misconceptions: "just one bigger flip-flop" and "wider automatically means more precise"
+
+
+      A single register can hold and protect one value. The next investigation gives the machine several registers at once, and asks how a
+      value gets from one to another. Continuing this investigation: **Moving a Value Around**.

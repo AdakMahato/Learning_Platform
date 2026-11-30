@@ -1,0 +1,108 @@
+id: TOC-12.6
+type: workshop
+arc: Arc 12 — Same Language, Different Machine
+experience_number: '12.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: When the Machine Needs to Guess
+short_description: L = w-wR via a grammar this time - construct the NPDA yourself, compare it against Arc 9's hand-built machine, and separate machine nondeterminism from grammar ambiguity for good.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-12.5
+objectives:
+  - Construct a genuinely nondeterministic NPDA from a grammar and confirm it via the real structural check.
+  - State existential acceptance precisely.
+  - Confirm a systematically-constructed machine agrees with an independently hand-built one.
+  - Distinguish machine nondeterminism from grammar ambiguity with a concrete counterexample.
+concepts:
+  - Existential Acceptance
+  - Nondeterministic Pushdown Automaton
+stages:
+  - type: visualization
+    title: "L = w wR, via a Grammar This Time"
+    component: npda_choice_lab
+    require_completion: true
+    config:
+      mode: midpoint_problem
+      instance_id: toc126_midpoint
+
+  - type: visualization
+    title: "Construct the NPDA From This Grammar"
+    component: npda_choice_lab
+    require_completion: true
+    config:
+      mode: construct_npda_from_mirror_grammar
+      instance_id: toc126_construct
+
+  - type: visualization
+    title: "Genuine Branching"
+    component: npda_choice_lab
+    require_completion: true
+    config:
+      mode: observe_genuine_branching
+      instance_id: toc126_branching
+
+  - type: visualization
+    title: "Existential Acceptance"
+    component: npda_choice_lab
+    require_completion: true
+    config:
+      mode: existential_acceptance
+      instance_id: toc126_existential
+
+  - type: visualization
+    title: "Two Independently-Built Machines, Same Language"
+    component: npda_choice_lab
+    require_completion: true
+    config:
+      mode: compare_to_arc9_handbuilt
+      instance_id: toc126_comparearc9
+
+  - type: visualization
+    title: "Ambiguity vs Nondeterminism"
+    component: npda_choice_lab
+    require_completion: true
+    config:
+      mode: ambiguity_vs_nondeterminism
+      instance_id: toc126_ambigvsnondeter
+
+  - type: visualization
+    title: "Successful vs Failed Branches"
+    component: npda_choice_lab
+    require_completion: true
+    config:
+      mode: successful_vs_failed_branches
+      instance_id: toc126_successfail
+
+  - type: visualization
+    title: "The Computation Tree"
+    component: npda_choice_lab
+    require_completion: true
+    config:
+      mode: computation_tree_inspection
+      instance_id: toc126_tree
+
+  - type: visualization
+    title: "Why This Matters"
+    component: npda_choice_lab
+    require_completion: true
+    config:
+      mode: why_this_matters
+      instance_id: toc126_whymatters
+
+  - type: completion
+    title: "When the Machine Needs to Guess — Complete"
+    content: >
+      ✓ Constructed a genuinely nondeterministic NPDA and confirmed it structurally
+
+
+      ✓ Stated existential acceptance precisely
+
+
+      ✓ Confirmed a systematic construction agrees with an independently hand-built machine
+
+
+      ✓ Distinguished machine nondeterminism from grammar ambiguity
+
+      Next: can a machine that can never guess still recognize every context-free language?

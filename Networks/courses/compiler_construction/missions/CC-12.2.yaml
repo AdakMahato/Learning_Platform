@@ -1,0 +1,115 @@
+id: CC-12.2
+type: lab
+arc: Arc 12 — Making Programs Better
+experience_number: '12.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "Compute It Before Runtime"
+short_description: "Constant folding: replace an operation on known constants by the constant it computes - with the language's own semantics, and never hiding a fault."
+difficulty: advanced
+estimated_time: 80
+objectives:
+  - "Tell compile-time constants from values that are not yet known."
+  - "Fold real operations and refuse the fold that would hide a fault."
+  - "Write the folding rule from experience."
+concepts:
+  - Constant Folding
+  - Precondition
+  - Behavior Preservation
+  - Runtime-Fault Preservation
+  - Three Levels of Equality
+stages:
+  - type: visualization
+    title: "Known at Compile Time"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: known_at_compile_time
+
+  - type: visualization
+    title: "What Does BIN Need?"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: what_does_bin_need
+
+  - type: visualization
+    title: "Three Values or One?"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: three_values_or_one
+
+  - type: visualization
+    title: "Predict the Fold"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: predict_fold
+
+  - type: visualization
+    title: "Fold a Constant Addition"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: fold_addition
+
+  - type: visualization
+    title: "Fold Another Supported Operation"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: fold_another_operation
+
+  - type: visualization
+    title: "Catch the Unsafe Fold"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: catch_unsafe_fold
+
+  - type: visualization
+    title: "Fold Only Valid Expressions"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: fold_only_valid
+
+  - type: visualization
+    title: "Watch the Trace Shrink"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: watch_trace_shrink
+
+  - type: visualization
+    title: "Prove the Output Survives"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: prove_output_survives
+
+  - type: visualization
+    title: "Transfer to an Unfamiliar Expression"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: transfer_unfamiliar
+
+  - type: visualization
+    title: "Build the Folding Rule"
+    component: cc_arc12_m2_compute_before_runtime
+    require_completion: true
+    config:
+      mode: build_folding_rule
+
+  - type: completion
+    title: "Compute It Before Runtime: Complete"
+    content: >
+      ✓ You folded comparison, logic, negation and division with the machine's own semantics.
+
+      ✓ You refused a fold that would have hidden a division by zero.
+
+      ✓ You wrote the constant-folding rule and its preconditions.
+
+      Next: the next mission passes known values along.

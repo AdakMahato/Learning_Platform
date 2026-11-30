@@ -1,0 +1,285 @@
+id: MLX-12.6
+
+type: investigation
+
+arc: "Arc 12 — Teach the Machine to See"
+
+experience_number: "12.6"
+
+experience_index_in_arc: 6
+
+experience_count_in_arc: 8
+
+title: "Follow the Error Backward"
+
+short_description: "How does one prediction error tell every parameter which way to move?"
+
+difficulty: advanced
+
+estimated_time: 80
+
+prerequisites: []
+
+objectives:
+  - "Explain a derivative as local sensitivity, using finite differences as intuition before exact chain-rule derivatives."
+  - "State and apply the chain rule to compute dL/dw across multiple layers, symbol by symbol."
+  - "Manually compute every gradient in a full backward pass for the MLX-12.5 network, cross-checked against a finite-difference estimate."
+  - "Compute a gradient-descent parameter update by hand."
+  - "Distinguish backpropagation (computing gradients) from gradient descent (using gradients to update parameters)."
+
+concepts:
+  - "Derivative as local sensitivity"
+  - "Finite difference"
+  - "Chain rule"
+  - "Gradient"
+  - "Backpropagation"
+  - "Gradient descent"
+
+stages:
+  - type: text
+    title: "The Deepest Mathematics in This Course"
+    content: >
+      MLX-12.5 computed ŷ≈0.8455 for a fruit that is actually ripe (y=1). The network made a prediction - now we
+      need to know exactly how each of its 9 parameters should change to make that prediction better. Every
+      number below is real, chained arithmetic - nothing is asserted without derivation.
+
+  - type: concept
+    title: "The Loss for This Example"
+    content: "y=1, ŷ≈0.8455. Using BCE: L = -log(0.8455) ≈ 0.1678."
+
+  - type: concept
+    title: "The Computational Graph"
+    content: "weight → z → activation → prediction → loss (forward). Reverse it: loss → prediction → activation → z → weight (backward)."
+  - type: visualization
+    title: "Forward and Backward Graph"
+    component: ml_backward_pass_lab
+    require_completion: true
+    config:
+      instance_id: ml126_graph
+      mode: chain_rule
+      x1: 8
+      x2: 3
+      w11: 0.5
+      w12: -0.4
+      b1: 0.2
+      w21: -0.3
+      w22: 0.8
+      b2: -1
+      v1: 0.9
+      v2: -0.4
+      b3: -1
+      y: 1
+
+  - type: concept
+    title: "Why Derivatives?"
+    content: >
+      A derivative tells us LOCAL SENSITIVITY: how much a tiny change in one quantity affects another. Before
+      applying this to weights, consider any single-variable function f(w) - its derivative at a point tells you
+      the slope of f right there, i.e. which direction increases or decreases f.
+
+  - type: concept
+    title: "Finite-Difference Intuition"
+    content: >
+      Compare loss(w) to loss(w+δ) for a tiny δ. The slope estimate (loss(w+δ)-loss(w-δ))/(2δ) approximates the
+      TRUE derivative. The real gradient (via chain rule) is exact under the mathematical model; finite
+      difference is an intuition-building check, not how networks are actually trained (it would be far too slow
+      per-parameter at scale).
+  - type: visualization
+    title: "Finite Difference vs. Analytic Gradient"
+    component: ml_backward_pass_lab
+    require_completion: true
+    config:
+      instance_id: ml126_fd
+      mode: finite_difference
+      x1: 8
+      x2: 3
+      w11: 0.5
+      w12: -0.4
+      b1: 0.2
+      w21: -0.3
+      w22: 0.8
+      b2: -1
+      v1: 0.9
+      v2: -0.4
+      b3: -1
+      y: 1
+
+  - type: concept
+    title: "The Chain Rule"
+    content: >
+      **dL/dw = dL/dŷ × dŷ/dz × dz/dw** - to find how the loss depends on a weight buried inside the network, MULTIPLY the local
+      derivatives along the path connecting them. Each factor is something you already understand: how loss
+      depends on the prediction, how the prediction depends on the pre-activation score, how that score depends
+      on the weight.
+
+  - type: concept
+    title: "Sigmoid + BCE Simplification"
+    content: >
+      A convenient, well-known simplification: for a sigmoid output with binary cross-entropy loss,
+      **dL/dz = ŷ - y** - the two chained derivatives (dL/dŷ and dŷ/dz) combine into this simple difference.
+      With ŷ≈0.8455, y=1: dL/dz3 ≈ 0.8455 - 1 = **-0.1545**.
+
+  - type: concept
+    title: "Output-Weight Gradients"
+    content: >
+      h1=3, h2=0. dL/dv1 = dL/dz3 × h1 ≈ -0.1545×3 ≈ **-0.4635**. dL/dv2 = -0.1545×0 = **0**. dL/db3 = dL/dz3 ≈
+      **-0.1545**.
+
+  - type: concept
+    title: "Hidden Gradients"
+    content: >
+      dL/dh1 = dL/dz3 × v1 ≈ -0.1545×0.9 ≈ **-0.13905**. Since z1=3>0, ReLU'(z1)=1, so dL/dz1 ≈ **-0.13905**.
+
+  - type: concept
+    title: "Hidden-Weight Gradients"
+    content: >
+      dL/dw11 = dL/dz1 × x1 ≈ -0.13905×8 ≈ **-1.1124**. dL/dw12 = dL/dz1 × x2 ≈ -0.13905×3 ≈ **-0.41715**.
+      dL/db1 ≈ **-0.13905**.
+
+  - type: concept
+    title: "The Second Hidden Neuron"
+    content: >
+      z2=-1<0, so ReLU'(z2)=0. Therefore dL/dz2=0, and every gradient flowing through this neuron (dL/dw21,
+      dL/dw22, dL/db2) is exactly zero FOR THIS EXAMPLE. This does not mean the neuron is permanently useless -
+      a different training example with a different input could easily push z2 positive and make this neuron
+      contribute gradient again.
+
+  - type: concept
+    title: "Complete Backward-Pass Table"
+    content: "Every parameter, its value, upstream gradient, and final gradient - click any parameter to expand its full derivation."
+  - type: visualization
+    title: "The Full Table"
+    component: ml_backward_pass_lab
+    require_completion: true
+    config:
+      instance_id: ml126_table
+      mode: backward_table
+      x1: 8
+      x2: 3
+      w11: 0.5
+      w12: -0.4
+      b1: 0.2
+      w21: -0.3
+      w22: 0.8
+      b2: -1
+      v1: 0.9
+      v2: -0.4
+      b3: -1
+      y: 1
+
+  - type: concept
+    title: "Gradient Flow, Animated"
+    content: "LOSS → output gradient → hidden gradients → parameter gradients - step through each stage."
+  - type: visualization
+    title: "Watch the Gradient Flow"
+    component: ml_backward_pass_lab
+    require_completion: true
+    config:
+      instance_id: ml126_flow
+      mode: gradient_flow
+      x1: 8
+      x2: 3
+      w11: 0.5
+      w12: -0.4
+      b1: 0.2
+      w21: -0.3
+      w22: 0.8
+      b2: -1
+      v1: 0.9
+      v2: -0.4
+      b3: -1
+      y: 1
+
+  - type: concept
+    title: "Gradient Descent"
+    content: >
+      **w_new = w_old - η(dL/dw)**. With w11=0.5, gradient≈-1.1124, η=0.1: w_new = 0.5 - 0.1×(-1.1124) =
+      0.5 + 0.11124 = **0.61124**. The gradient is NEGATIVE, so subtracting η×gradient INCREASES w11 - moving it
+      toward reducing the loss.
+  - type: visualization
+    title: "Update Visualizer"
+    component: ml_backward_pass_lab
+    require_completion: true
+    config:
+      instance_id: ml126_update
+      mode: update
+      x1: 8
+      x2: 3
+      w11: 0.5
+      w12: -0.4
+      b1: 0.2
+      w21: -0.3
+      w22: 0.8
+      b2: -1
+      v1: 0.9
+      v2: -0.4
+      b3: -1
+      y: 1
+
+  - type: concept
+    title: "Gradient Sign Practice"
+    content: "Given a gradient's sign, predict which direction gradient descent will move the parameter."
+  - type: visualization
+    title: "Sign → Direction"
+    component: ml_backward_pass_lab
+    require_completion: true
+    config:
+      instance_id: ml126_sign
+      mode: sign_practice
+
+  - type: concept
+    title: "Backpropagation vs. Gradient Descent"
+    content: >
+      These are two DIFFERENT steps, often blurred together: **backpropagation** computes gradients efficiently
+      via the chain rule (everything above this point). **Gradient descent** then USES those gradients to update
+      parameters (w_new = w_old - η∇L). Backpropagation does not change a single weight by itself - it only
+      calculates how the loss changes with respect to each parameter.
+
+  - type: text
+    title: "Independent Numerical Practice"
+    content: "A smaller one-hidden-neuron network. Compute the forward pass, loss, every gradient, and one update yourself before revealing."
+  - type: visualization
+    title: "Your Turn: Full Forward + Backward + Update"
+    component: ml_backward_pass_lab
+    require_completion: true
+    config:
+      instance_id: ml126_practice
+      mode: practice
+      px: 4
+      pw: 0.6
+      pb: -1.0
+      py: 1
+      peta: 0.1
+
+  - type: concept
+    title: "Limitations, Briefly"
+    content: >
+      Real networks can encounter non-differentiable points (e.g. exactly at ReLU's kink), saturated activations
+      producing very small gradients (MLX-12.2's saturation), or occasionally very large gradients. These are
+      real practical concerns for optimization, not reasons to distrust the chain rule itself - full optimization
+      theory is beyond this investigation's scope.
+
+  - type: text
+    title: "Debrief"
+    content: >
+      Backpropagation does not magically change the weights. It calculates how the loss changes with respect to
+      each parameter. Gradient descent then uses those gradients to update the parameters. One update helps one
+      example - learning requires repeating the process.
+
+  - type: completion
+    title: "YOU CAN NOW COMPUTE A COMPLETE BACKWARD PASS"
+    content: >
+      ✓ Explained derivatives as local sensitivity, using finite differences before exact chain-rule gradients
+
+      ✓ Applied the chain rule symbol by symbol: dL/dz3≈-0.1545, dL/dv1≈-0.4635, dL/dh1≈-0.13905, dL/dw11≈-1.1124
+
+      ✓ Verified an analytic gradient against a real finite-difference estimate
+
+      ✓ Computed a real gradient-descent update (w_new≈0.61124) by hand
+
+      ✓ Clearly distinguished backpropagation (compute gradients) from gradient descent (use gradients to update)
+
+      ✓ Completed an independent forward+backward+update calculation on a second network
+
+
+      Continuing this investigation: **Make the Network Learn**

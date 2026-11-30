@@ -1,0 +1,91 @@
+id: TOC-3.1
+type: workshop
+arc: Arc 3 — Build the Checker
+experience_number: '3.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 6
+title: From Memory to Machine
+short_description: Turn Arc 2's semantic memory model into an actual deterministic transition system - retrieval, update rules, assembling the graph, and discovering why the machine must be deterministic.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-2.5
+objectives:
+  - Reconnect Arc 2's memory design for even-1s binary strings to an actual transition system.
+  - Predict and verify every transition update using the "0 never changes parity, 1 always toggles it" rule.
+  - Assemble a real machine graph from your own transition choices.
+  - Discover determinism by seeing why a state/symbol pair cannot have two destinations.
+concepts:
+  - Determinism
+  - Transition Function
+stages:
+  - type: text
+    title: "Build the Checker"
+    content: >
+      Arc 2 ended with a semantic memory design for binary strings with an even number of 1s -
+      two situations, EVEN and ODD, and update rules for each input symbol.
+
+
+      This arc turns that memory design into an actual, formal, deterministic machine: a
+      Deterministic Finite Automaton (DFA). Nothing about the memory design changes - you're about
+      to see it drawn, formalized, and eventually built from scratch for languages you've never
+      seen a memory design for.
+
+  - type: visualization
+    title: "Retrieve the Memory"
+    component: toc_dfa_foundations
+    require_completion: true
+    config:
+      mode: retrieve_memory
+
+  - type: visualization
+    title: "Update the Memory"
+    component: toc_dfa_foundations
+    require_completion: true
+    config:
+      mode: update_memory
+
+  - type: visualization
+    title: "Graph the Memory"
+    component: toc_dfa_foundations
+    require_completion: true
+    config:
+      mode: graph_the_memory
+
+  - type: visualization
+    title: "One Answer, Not Two"
+    component: toc_dfa_foundations
+    require_completion: true
+    config:
+      mode: discover_determinism
+
+  - type: visualization
+    title: "Look Up a Transition"
+    component: toc_dfa_foundations
+    require_completion: true
+    config:
+      mode: lookup_transition
+
+  - type: visualization
+    title: "What Is the Machine Storing?"
+    component: toc_dfa_foundations
+    require_completion: true
+    config:
+      mode: consolidate_memory_link
+
+  - type: completion
+    title: "Memory Became a Machine"
+    content: >
+      ✓ Retrieved Arc 2's memory design for even-1s binary strings
+
+
+      ✓ Predicted and verified every transition update
+
+
+      ✓ Assembled a machine graph from your own transition choices
+
+
+      ✓ Discovered determinism: exactly one destination per state/symbol pair
+
+
+      Continuing this investigation: **Complete, or It Isn't a Checker**.

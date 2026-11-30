@@ -1,0 +1,98 @@
+id: CC11-M1
+type: story
+arc: Arc 11 — Constraints and Choice · Constraint satisfaction, propagation, search heuristics, consistency, and metareasoning
+experience_number: '11.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The Repair Plan That Cannot Happen
+short_description: Station 7's repair crew has four jobs and three windows. The shift lead's draft has two jobs in the same window. Turn the story into a model a computer can check.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- Variables and domain sizes, constraint translations, a hard-versus-preference classification, a violation check, the solution count by brute force, the best plan by preference and a validated model.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC11-M1-S1
+  title: Try to Schedule It
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M1-S1
+    view: slot_board
+    intro: Attempt a schedule by hand and meet the constraints one violation at a time.
+- type: visualization
+  design_id: CC11-M1-S2
+  title: Variables and Domains
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M1-S2
+    view: vars_domains
+    intro: Name variables and domains and count the search space.
+- type: visualization
+  design_id: CC11-M1-S3
+  title: Say It as a Constraint
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M1-S3
+    view: translate
+    intro: Translate five sentences into constraint types.
+- type: visualization
+  design_id: CC11-M1-S4
+  title: Hard Constraints and Preferences
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M1-S4
+    view: hard_vs_pref
+    intro: Separate what must hold from what is merely preferred.
+- type: visualization
+  design_id: CC11-M1-S5
+  title: Check a Candidate Plan
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M1-S5
+    view: check_plan
+    intro: Evaluate a plan against every constraint.
+- type: visualization
+  design_id: CC11-M1-S6
+  title: Count by Brute Force
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M1-S6
+    view: brute_force
+    intro: Count satisfying plans by enumerating all assignments.
+- type: visualization
+  design_id: CC11-M1-S7
+  title: The Best Plan by Preference
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M1-S7
+    view: best_plan
+    intro: Choose the minimum-cost solution and explain ties.
+- type: visualization
+  design_id: CC11-M1-S8
+  title: Write the Model Down
+  component: cc11_plan_lab
+  require_completion: true
+  config:
+    stage: CC11-M1-S8
+    view: model_builder
+    intro: Construct the validated model of CSP-1.
+- type: completion
+  title: Plan Modelled
+  content: '✓ Calculated: CSP-1 has 4 variables with 3 values each (81 assignments), 54 after the unary filter and 7 satisfying all constraints; the best plan (P,V,S,C)=(1,2,1,2) has total 6.
+
+
+    ✓ Interpretation: a model separates what must hold from what is merely preferred.
+
+
+    ✓ Limitation: a mis-typed constraint changes the answer.
+
+
+    *Next: draw the constraint network.*'

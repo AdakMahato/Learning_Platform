@@ -1,0 +1,100 @@
+id: CC5-M8
+type: capstone
+arc: Arc 5 — Follow the Error Trail · gradient descent and backpropagation
+experience_number: '5.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: The Repair Docket
+short_description: Synthesize a small, reproducible training experiment. You will commit a validated training record with a supported claim and caveat.
+difficulty: advanced
+estimated_time: 26
+objectives:
+- Commit a validated training record with a supported claim and caveat.
+- 'Work through real computations in: Choose a Model; Choose a Step Size; Run Bounded Training; Inspect the Checkpoint.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC5-M8-S1
+  title: Open the Docket
+  component: cc5_repair_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: hypothesis
+    intro: Inspect the synthetic regression task and baseline. Choose a claim to test before training.
+- type: visualization
+  design_id: CC5-M8-S2
+  title: Choose a Model
+  component: cc5_repair_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: model
+    intro: Set hidden width within the allowed range. Choose width 1–8.
+- type: visualization
+  design_id: CC5-M8-S3
+  title: Choose a Step Size
+  component: cc5_repair_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: rate
+    intro: Select η within the declared bounds. Compare two short preview runs.
+- type: visualization
+  design_id: CC5-M8-S4
+  title: Run Bounded Training
+  component: cc5_repair_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: run
+    intro: Train with fixed seed and max epoch. Run/replay deterministic bounded training.
+- type: visualization
+  design_id: CC5-M8-S5
+  title: Inspect the Checkpoint
+  component: cc5_repair_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: checkpoint
+    intro: Select the best validation checkpoint. Move between saved epochs.
+- type: visualization
+  design_id: CC5-M8-S6
+  title: Compare Baselines
+  component: cc5_repair_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: compare
+    intro: Compare trained MLP to scalar baseline on identical split. Toggle models on same axes.
+- type: visualization
+  design_id: CC5-M8-S7
+  title: State the Limitation
+  component: cc5_repair_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: limit
+    intro: Write a supported interpretation. Select evidence-supported claim and caveat.
+- type: visualization
+  design_id: CC5-M8-S8
+  title: Commit the Repair Record
+  component: cc5_repair_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: commit
+    intro: Commit validated settings and evidence to the arc artifact. Review and commit capstone dossier.
+- type: completion
+  title: Docket Closed
+  content: '✓ Calculated: With the default settings (width 3, η = 0.1, 200 epochs) the best checkpoint is epoch 200 with validation loss 0.00943, against 0.01061 for the straight-line
+    baseline; your own record is recomputed from your own settings.
+
+
+    ✓ Interpretation: A fair comparison uses the same split and metric, and the claim stays inside what four validation rows can show.
+
+
+    ✓ Limitation: Synthetic data, one seed, tiny split: nothing here supports a probability, safety or proof claim.
+
+
+    *Next: carry the gradient idea through time.*'

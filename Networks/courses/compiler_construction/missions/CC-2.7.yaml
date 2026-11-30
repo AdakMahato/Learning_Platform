@@ -1,0 +1,107 @@
+id: CC-2.7
+type: lab
+arc: Arc 2 — Teaching the Compiler to Read
+experience_number: '2.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Build the ForgeLang Lexer
+short_description: The first complete practical character-to-token pipeline - real source spans, skip handling, lexical errors, and a saved lexer blueprint.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Run the real ForgeLang lexer end to end, producing a full token trace with source spans.
+  - Distinguish emitted tokens from skipped whitespace/comments, and trigger a genuine lexical error.
+  - Save the canonical lexical specification to the Compiler Forge Project.
+concepts:
+  - Lexical Error
+  - Source Span
+  - Line
+  - Column
+  - Token Stream
+stages:
+  - type: visualization
+    title: "Load the Contract"
+    component: cc_arc2_lexer_build
+    require_completion: true
+    config:
+      mode: load_the_contract
+
+  - type: visualization
+    title: "Convert Rules to Patterns"
+    component: cc_arc2_lexer_build
+    require_completion: true
+    config:
+      mode: convert_rules_to_patterns
+
+  - type: visualization
+    title: "Configure Actions"
+    component: cc_arc2_lexer_build
+    require_completion: true
+    config:
+      mode: configure_actions
+
+  - type: visualization
+    title: "Source Scanner"
+    component: cc_arc2_lexer_build
+    require_completion: true
+    config:
+      mode: source_scanner
+
+  - type: visualization
+    title: "Token Trace"
+    component: cc_arc2_lexer_build
+    require_completion: true
+    config:
+      mode: token_trace
+
+  - type: visualization
+    title: "Whitespace and Comment Removal"
+    component: cc_arc2_lexer_build
+    require_completion: true
+    config:
+      mode: whitespace_comment_removal
+
+  - type: visualization
+    title: "Source Position Accounting"
+    component: cc_arc2_lexer_build
+    require_completion: true
+    config:
+      mode: source_position_accounting
+
+  - type: visualization
+    title: "Lexical Error"
+    component: cc_arc2_lexer_build
+    require_completion: true
+    config:
+      mode: lexical_error
+
+  - type: visualization
+    title: "Lexer Test Bench"
+    component: cc_arc2_lexer_build
+    require_completion: true
+    config:
+      mode: lexer_test_bench
+
+  - type: visualization
+    title: "Save the Lexer Blueprint"
+    component: cc_arc2_lexer_build
+    require_completion: true
+    config:
+      mode: save_lexer_blueprint
+
+  - type: completion
+    title: "Characters Are Now Tokens"
+    content: >
+      ✓ Ran the complete ForgeLang lexer, producing a real token trace with spans
+
+
+      ✓ Distinguished emitted tokens from skipped regions
+
+
+      ✓ Triggered and correctly classified a genuine lexical error
+
+
+      ✓ Saved the canonical lexical specification to the Compiler Forge Project
+
+
+      Next: **Lexer Incident Room** - debug, transfer, and defend the finished lexer.

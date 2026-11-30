@@ -1,0 +1,120 @@
+id: CC-14.5
+type: lab
+arc: Arc 14 — Build, Break, and Rescue the Compiler
+experience_number: '14.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "Survive Register Pressure"
+short_description: "Register allocation: what registers save, live ranges from the real liveness analysis, pressure at every point, the limit that forces a spill, choosing a victim, storing before reuse and reloading before use, and comparing allocation policies."
+difficulty: advanced
+estimated_time: 95
+objectives:
+  - "Read live ranges and register pressure from the Arc 13 liveness and find the limit that forces a spill."
+  - "Choose a spill victim by the farthest-next-use rule and order a spill: store, reuse, reload."
+  - "Compare allocations by cost and by correctness."
+concepts:
+  - Register
+  - Target Cost
+  - Register Allocation
+  - Live Range
+  - Register Pressure
+  - Spill
+  - Spill Victim
+  - Reload
+  - Block-Local Allocation
+  - Value Conflict
+stages:
+  - type: visualization
+    title: "Why Do Registers Matter?"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: why_registers_matter
+
+  - type: visualization
+    title: "Meet the Live Range"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: meet_the_live_range
+
+  - type: visualization
+    title: "Pressure Appears"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: pressure_appears
+
+  - type: visualization
+    title: "Six Registers Is Not Infinite"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: six_registers_is_not_infinite
+
+  - type: visualization
+    title: "Assign the Easy Values"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: assign_the_easy_values
+
+  - type: visualization
+    title: "Two Values Want the Same Register"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: two_values_want_the_same_register
+
+  - type: visualization
+    title: "Choose a Spill"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: choose_a_spill
+
+  - type: visualization
+    title: "Store Before You Lose It"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: store_before_you_lose_it
+
+  - type: visualization
+    title: "Reload Before Use"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: reload_before_use
+
+  - type: visualization
+    title: "Compare Allocations"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: compare_allocations
+
+  - type: visualization
+    title: "Pressure Rescue Lab"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: pressure_rescue_lab
+
+  - type: visualization
+    title: "Register Allocation Review"
+    component: cc_arc14_m5_survive_register_pressure
+    require_completion: true
+    config:
+      mode: register_allocation_review
+
+  - type: completion
+    title: "Register Allocation Filed"
+    content: >
+      ✓ You read live ranges and pressure from the real liveness analysis.
+
+      ✓ You chose a spill victim and ordered the store, the reuse and the reload.
+
+      ✓ You compared allocation policies and filed the allocation contract.
+
+      Next: Now the hardest skill: finding a defect you did not write.

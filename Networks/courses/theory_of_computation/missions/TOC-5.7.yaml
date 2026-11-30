@@ -1,0 +1,193 @@
+id: TOC-5.7
+type: capstone
+arc: Arc 5 — One Rule, Many Views
+experience_number: '5.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 7
+title: One Rule, Many Views
+short_description: What changes when we change representation, and what stays the same? Pull regex, grammar, DFA/NFA, Moore, and Mealy together - then build every representation for an unfamiliar language entirely on your own.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - TOC-5.6
+objectives:
+  - Explain what each representation makes easy to see.
+  - Distinguish language-representations from output-producing machines.
+  - Reason about which representation best fits a stated modeling goal.
+  - Construct a regex, a regular grammar, and a related output machine for an unfamiliar language, entirely on your own.
+concepts:
+  - Representation
+  - Regular Expression
+  - Regular Grammar
+stages:
+  - type: text
+    title: "One Rule, Many Views"
+    content: >
+      Across this arc: the same regular language as a pattern (regex), as generation rules (grammar), and
+      as machine memory (DFA/NFA). The same output behavior as state-attached (Moore) or transition-attached
+      (Mealy) output. What changes when representation changes - and what stays the same?
+
+  - type: visualization
+    title: "The Representation Map"
+    component: toc_representation_synthesis
+    require_completion: true
+    config:
+      mode: representation_map
+      instance_id: toc57_map
+
+  - type: visualization
+    title: "One Language, Three Views"
+    component: toc_representation_synthesis
+    require_completion: true
+    config:
+      mode: integrated_example
+      instance_id: toc57_ex1
+      which: ends_in_1
+
+  - type: visualization
+    title: "When a Compact Regex Gets Awkward"
+    component: toc_representation_synthesis
+    require_completion: true
+    config:
+      mode: integrated_example
+      instance_id: toc57_ex2
+      which: even_ones
+
+  - type: visualization
+    title: "Choose the Right Representation"
+    component: toc_representation_synthesis
+    require_completion: true
+    config:
+      mode: choice_task
+      instance_id: toc57_choice
+
+  - type: visualization
+    title: "No Representation Is Universally Best"
+    component: toc_representation_synthesis
+    require_completion: true
+    config:
+      mode: limits
+      instance_id: toc57_limits
+
+  - type: visualization
+    title: "Synthesis"
+    component: toc_representation_synthesis
+    require_completion: true
+    config:
+      mode: synthesis
+      instance_id: toc57_synthesis
+
+  - type: text
+    title: "One Last Language, On Your Own"
+    content: >
+      A final, unfamiliar language: binary strings that **contain an even number of 1s** AND **end in 1**.
+      No preset answer - build a regex, a regular grammar, inspect a finite-state view, and defend every
+      part of what you build.
+
+  - type: visualization
+    title: "Part A — Regular Expression"
+    component: toc_arc5_capstone
+    require_completion: true
+    config:
+      part: a_regex
+      instance_id: toc57_capstone_a_regex
+
+  - type: visualization
+    title: "Part B — Regular Grammar"
+    component: toc_arc5_capstone
+    require_completion: true
+    config:
+      part: b_grammar
+      instance_id: toc57_capstone_b_grammar
+
+  - type: visualization
+    title: "Part C — Finite-State View"
+    component: toc_arc5_capstone
+    require_completion: true
+    config:
+      part: c_finite_state
+      instance_id: toc57_capstone_c_finite_state
+
+  - type: visualization
+    title: "Part D — Test"
+    component: toc_arc5_capstone
+    require_completion: true
+    config:
+      part: d_test
+      instance_id: toc57_capstone_d_test
+
+  - type: visualization
+    title: "Part E — Representation Analysis"
+    component: toc_arc5_capstone
+    require_completion: true
+    config:
+      part: e_analysis
+      instance_id: toc57_capstone_e_analysis
+
+  - type: visualization
+    title: "Part F — A Related Output Machine"
+    component: toc_arc5_capstone
+    require_completion: true
+    config:
+      part: f_output_machine
+      instance_id: toc57_capstone_f_output_machine
+
+  - type: visualization
+    title: "Part G — Defend Your Work"
+    component: toc_arc5_capstone
+    require_completion: true
+    config:
+      part: g_defense
+      instance_id: toc57_capstone_g_defense
+
+  - type: visualization
+    title: "Case File — Even Number of 1s, Ending in 1"
+    component: toc_case_file
+    config:
+      case_id: case_even1s_end1
+
+  - type: question
+    question: "Looking back across this entire arc: what does it mean for a representation to change what is easiest to see, while the underlying language or behavior stays the same?"
+    feedback: >
+      Hold onto this framing - it is the single idea every comparison in this arc has been building toward.
+
+  - type: choice
+    question: "Do regex, regular grammar, DFA/NFA, Moore, and Mealy all describe exactly the same kind of object?"
+    options:
+      - "Yes - they are five interchangeable notations"
+      - "No - the first three describe languages; Moore and Mealy describe output behavior"
+    correct: 1
+    explanation: >
+      Regex, regular grammar, and DFA/NFA all describe languages. Moore and Mealy describe input/output
+      behavior - a genuinely different category of object, not a fourth and fifth way to recognize a language.
+
+  - type: text
+    title: "What's Next"
+    content: >
+      We now have several ways to describe related behavior. How could we systematically CONVERT one
+      representation into another - turn a regex into an NFA, or an NFA into a DFA?
+
+
+      That question is where the next investigation picks up.
+
+  - type: completion
+    title: "Arc 5 Complete: One Rule, Many Views"
+    content: >
+      ✓ Compared regex, regular grammar, and DFA/NFA as three views of the same language
+
+
+      ✓ Distinguished language-representations from output-producing machines
+
+
+      ✓ Reasoned through representation-choice scenarios, not just vocabulary recall
+
+
+      ✓ Built a regex, a regular grammar, and a related output machine for an unfamiliar language, and
+      defended every part of it
+
+
+      ✓ Extended your persistent Case File with real Arc 5 representations
+
+      You can now describe regular-language behavior through multiple representations, and finite-state
+      output behavior through both Moore and Mealy machines - and you can explain, precisely, what changes
+      and what stays the same when representation changes.

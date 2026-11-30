@@ -1,0 +1,156 @@
+# UCS619 QC3-M5 - Measuring in the X Basis
+# Source: UCS619_ARC3_DESIGN_REVISED.md section 3 (QC3-M5) and section 10 gate registry.
+# Circuit: H then Z measurement. Label map: bit 0 -> '+', bit 1 -> '-'.
+mission:
+  id: QC3-M5
+  title: Measuring in the X Basis
+  entry: >-
+    The computational basis is only one way to measure. The X basis asks a different question of the same state, and the answer depends on the relative phase that the Z basis cannot see.
+  exit: >-
+    Predict and explain X-basis outcome probabilities, including phase-sensitive complex states, and implement an X measurement as H followed by a Z measurement.
+stages:
+  - id: QC3-M5-S1
+    cls: G
+    title: Why another basis?
+    teaching: |
+      The Z basis `{|0>, |1>}` is one valid orthonormal basis. Another is the X basis `{|+>, |->}` with `|+> = (|0> + |1>)/sqrt 2` and `|-> = (|0> - |1>)/sqrt 2`. They are the eigenvectors of the Pauli `X = [[0,1],[1,0]]`: `X|+> = +|+>` and `X|-> = -|->`. Match each vector to its eigenvalue.
+    interaction:
+      kind: form
+      lab: qc3_xbasis
+      lab_args: {op: cards}
+      blocks:
+        - name: ev
+          type: classify
+          prompt: "Match each vector to its X eigenvalue."
+          items: {plus: "|+>", minus: "|->"}
+          categories: {pos: "X v = +v  (eigenvalue +1)", neg: "X v = -v  (eigenvalue -1)"}
+    gate:
+      kind: classify
+      key: {plus: pos, minus: neg}
+      hints:
+        - "Check the action of Pauli X on each vector."
+        - "X swaps the two components: (1, 1) is unchanged, (1, -1) becomes (-1, 1) = -(1, -1)."
+      misconception: "Swapping the signs."
+      reveal: "X|+> = +|+> and X|-> = -|->."
+  - id: QC3-M5-S2
+    cls: G
+    title: Orthonormality of the X basis
+    teaching: |
+      Check orthonormality with the conjugate-first inner product, one overlap at a time: write the conjugate bra, multiply term by term, add. Worked example with a different basis `b0 = (3/5, 4/5)`, `b1 = (-4/5, 3/5)`: `<b0|b0> = 9/25 + 16/25 = 1`, `<b1|b1> = 16/25 + 9/25 = 1`, `<b0|b1> = (3/5)(-4/5) + (4/5)(3/5) = 0`. **Your task:** the X basis `|+> = (1, 1)/sqrt 2`, `|-> = (1, -1)/sqrt 2`: compute `<+|+>`, `<-|->` and `<+|->`.
+    interaction:
+      kind: form
+      blocks:
+        - name: ip
+          type: numeric
+          fields: {pp: "<+|+>", mm: "<-|->", pm: "<+|->"}
+    gate:
+      kind: numeric
+      key: {pp: 1, mm: 1, pm: 0}
+      tol: 1.0e-9
+      hints:
+        - "Apply the conjugate-transpose convention from Arcs 1 and 2."
+        - "1/2 + 1/2 = 1 for the norms; 1/2 - 1/2 = 0 for the overlap."
+      misconception: "Forgetting the conjugate transpose."
+      reveal: "<+|+> = 1/2 + 1/2 = 1, <-|-> = 1/2 + 1/2 = 1, <+|-> = 1/2 - 1/2 = 0."
+  - id: QC3-M5-S3
+    cls: G
+    title: The basis-change operator H
+    teaching: |
+      The Hadamard matrix `H = (1/sqrt 2)[[1,1],[1,-1]]` turns the Z basis into the X basis: `H|0> = |+>` and `H|1> = |->`. Multiply `H` by each basis column to see this.
+    interaction:
+      kind: form
+      lab: qc3_xbasis
+      lab_args: {op: cards}
+      blocks:
+        - name: m
+          type: classify
+          prompt: "What does H produce?"
+          items: {h0: "H|0>", h1: "H|1>"}
+          categories: {plus: "|+>", minus: "|->"}
+    gate:
+      kind: classify
+      key: {h0: plus, h1: minus}
+      hints:
+        - "Multiply the matrix by each basis column in turn."
+        - "H|0> is the first column of H; H|1> is the second."
+      misconception: "The same output for both."
+      reveal: "H|0> = (1, 1)/sqrt 2 = |+> and H|1> = (1, -1)/sqrt 2 = |->."
+  - id: QC3-M5-S4
+    cls: G
+    title: Measure X by H then Z
+    teaching: |
+      Since `H-dagger = H`, applying `H` *before* a Z measurement maps the X basis onto the computational basis: the Z detector's bit **0 means '+'** and **bit 1 means '-'**. Choose a state in the lab and watch the label map. Then give the X-basis probabilities of `|0>` and `|+>`.
+    interaction:
+      kind: form
+      lab: qc3_xbasis
+      lab_args: {op: circuit, s: "|->"}
+      blocks:
+        - name: v
+          type: numeric
+          fields: {z0p: "|0>: P(+)", z0m: "|0>: P(-)", p0p: "|+>: P(+)", p0m: "|+>: P(-)"}
+        - name: lab
+          type: choice
+          prompt: "The label map after H then Z is:"
+          options: {ok: "bit 0 -> '+', bit 1 -> '-'", sw: "bit 0 -> '-', bit 1 -> '+'"}
+    gate:
+      kind: composite
+      parts:
+        v: {kind: numeric, key: {z0p: 0.5, z0m: 0.5, p0p: 1, p0m: 0}, tol: 1.0e-9}
+        lab: {kind: choice, key: ok}
+      hints:
+        - "Preserve the declared basis-change label map."
+        - "H|+> = |0>, so |+> gives bit 0 with certainty."
+      wrong_feedback: {sw: "H maps |+> to |0>, whose Z bit is 0: bit 0 means '+'."}
+      misconception: "Mapping bit 0 to '-'."
+      reveal: "|0> -> H -> |+> -> Z-bit probabilities (1/2, 1/2), i.e. P(+) = P(-) = 1/2. |+> -> H -> |0> -> bit 0 with probability 1, i.e. P(+) = 1. Label map: bit 0 -> '+', bit 1 -> '-'."
+  - id: QC3-M5-S5
+    cls: F
+    title: Experiment and shots
+    teaching: |
+      Compare the exact X-basis probabilities with seeded samples for `|0>`, `|+>` and `|->`. The exact probabilities are shown as numbers and the seeded samples are given as counts, kept separate; a sample of a few shots will not match the theory exactly.
+    interaction:
+      kind: form
+      lab: qc3_xbasis
+      lab_args: {op: shots}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "For |+> measured in X, how many '+' outcomes do you expect in 100 shots?"
+          options: {all: "All 100 (probability 1).", half: "About 50.", none: "None."}
+          feedback: {all: "Correct: |+> is the '+' eigenstate, probability 1.", half: "That is |0>'s X statistics (or |+>'s Z statistics), not the X statistics of |+>.", none: "Check the circuit: H|+> = |0> gives bit 0, i.e. '+'."}
+      note: "Formative stochastic exploration. No exact-count grading and no independent gate."
+  - id: QC3-M5-S6
+    cls: G
+    title: X-basis challenge with a phase
+    teaching: |
+      Now a phase-sensitive state: `psi = (|0> + e^(i phi)|1>)/sqrt 2`. In the Z basis it gives (1/2, 1/2) for every phase. In the X basis the **relative** phase matters: `P(+) = cos^2(phi/2)`, `P(-) = sin^2(phi/2)`. For `phi = pi/2`: `P(+) = cos^2(pi/4) = 1/2` and `P(-) = 1/2`. The phase is on the second component only, so it is a *relative* phase, not a global one. **Your task:** `phi = pi/3`.
+    interaction:
+      kind: form
+      lab: qc3_xbasis
+      lab_args: {op: phase, deg: 90}
+      blocks:
+        - name: v
+          type: numeric
+          fields: {pp: "P(+)", pm: "P(-)"}
+        - name: why
+          type: choice
+          prompt: "Is e^(i pi/3) a global phase here?"
+          options: {rel: "No: it multiplies only the second component, so it is a relative phase.", glob: "Yes: it can be ignored."}
+    gate:
+      kind: composite
+      parts:
+        v: {kind: numeric, key: {pp: 0.75, pm: 0.25}, tol: 1.0e-9}
+        why: {kind: choice, key: rel}
+      hints:
+        - "Apply H and take the modulus squared of the first component."
+        - "(1 + e^(i pi/3))/2 has modulus squared 3/4."
+      wrong_feedback: {glob: "A global phase multiplies every component; this one does not."}
+      misconception: "Treating e^(i pi/3) as a global phase."
+      reveal: "<+|psi> = (1 + e^(i pi/3))/2, |<+|psi>|^2 = (2 + 2cos(pi/3))/4 = 3/4. P(-) = 1/4. H-before-Z gives the same bit probabilities."
+worked_example:
+  title: H then Z
+  text: "|0> -> (1/2, 1/2); |+> -> (1, 0) in the (+, -) labels."
+misconceptions:
+  - The Z basis is the only measurement.
+  - Phase never matters.
+  - bit 0 means '-'.

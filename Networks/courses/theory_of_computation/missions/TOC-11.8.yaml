@@ -1,0 +1,93 @@
+id: TOC-11.8
+type: capstone
+arc: Arc 11 — Make the Rules Computable
+experience_number: '11.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: The Computable Grammar Case File
+short_description: A deliberately awkward grammar. Inspect it, simplify it, normalize it, verify it, run CYK, reconstruct the parse - one genuine, fully-traceable investigation.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-11.7
+objectives:
+  - Diagnose a real grammar's transformation problems (unit productions, unreachable symbols).
+  - Run the real simplification and CNF pipelines end to end on a fresh grammar.
+  - Verify the target normal form and run real CYK on a target string.
+  - Reconstruct a parse tree and record a complete, traceable Case File conclusion.
+concepts:
+  - Computable Grammar
+  - Case File
+stages:
+  - type: visualization
+    title: "A New Case: An Awkward Grammar"
+    component: computable_grammar_case_file
+    require_completion: true
+    config:
+      mode: inspect_awkward_grammar
+      instance_id: toc118_inspect
+
+  - type: visualization
+    title: "What's Wrong With This Grammar?"
+    component: computable_grammar_case_file
+    require_completion: true
+    config:
+      mode: identify_transformation_problems
+      instance_id: toc118_identify
+
+  - type: visualization
+    title: "Simplify"
+    component: computable_grammar_case_file
+    require_completion: true
+    config:
+      mode: simplify_it
+      instance_id: toc118_simplify
+
+  - type: visualization
+    title: "Normalize to CNF"
+    component: computable_grammar_case_file
+    require_completion: true
+    config:
+      mode: normalize_it
+      instance_id: toc118_normalize
+
+  - type: visualization
+    title: "Verify CNF"
+    component: computable_grammar_case_file
+    require_completion: true
+    config:
+      mode: verify_normal_form
+      instance_id: toc118_verify
+
+  - type: visualization
+    title: "Run CYK and Interpret the Result"
+    component: computable_grammar_case_file
+    require_completion: true
+    config:
+      mode: run_cyk_and_interpret
+      instance_id: toc118_runcyk
+
+  - type: visualization
+    title: "Reconstruct and Conclude"
+    component: computable_grammar_case_file
+    require_completion: true
+    config:
+      mode: reconstruct_and_conclude
+      instance_id: toc118_conclude
+
+  - type: completion
+    title: "The Computable Grammar Case File — Complete"
+    content: >
+      ✓ Diagnosed a real grammar's transformation problems
+
+
+      ✓ Ran the full simplification and CNF pipelines end to end
+
+
+      ✓ Verified the target normal form and ran real CYK on a target string
+
+
+      ✓ Reconstructed a parse tree and recorded a complete, traceable conclusion
+
+      Arc 11 is complete. You can now reshape a grammar without changing its language, and use CYK as a genuine
+      computational procedure. Next, we ask how a grammar and a pushdown automaton relate to each other.

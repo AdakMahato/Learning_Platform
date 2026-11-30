@@ -1,0 +1,936 @@
+# Milestone list for this story's persistent journey tracker.
+_milestones: &milestones
+  - Investigation
+  - Basics
+  - Addressing
+  - Static
+  - RIP
+  - OSPF
+  - BGP
+  - Complete Picture
+  - Diagnosis
+  - Complete
+
+id: inside_the_router
+
+type: story
+
+section: "Network Architecture"
+
+title: "📖 Inside the Router"
+
+short_description: "The campus network has grown. Investigate how routers actually decide where every packet goes."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 90
+
+objectives:
+  - "Distinguish routing from forwarding, and explain why the distinction matters."
+  - "Read, build, and troubleshoot a routing table, including CIDR, longest-prefix matching, and default routes."
+  - "Explain why static routing doesn't scale, and what dynamic routing protocols solve."
+  - "Trace RIP's distance-vector propagation and calculate its hop-count metric by hand."
+  - "Explain link-state routing, calculate OSPF cost, and trace Dijkstra's algorithm step by step."
+  - "Explain why BGP is policy-driven, not simply shortest-path, using LOCAL_PREF, AS_PATH, and MED."
+  - "Trace a real packet's 12-step journey through a router, including MAC-vs-IP behavior and TTL."
+  - "Independently diagnose a routing-table fault using evidence, not guesswork."
+
+concepts:
+  - "Routing vs. forwarding"
+  - "Routing tables"
+  - "Connected routes"
+  - "CIDR and prefix length"
+  - "Longest prefix match"
+  - "The default route"
+
+modern_connections:
+  - "ECMP and ECMP-aware load balancing"
+  - "SDN and centralized route control"
+  - "Segment routing and MPLS"
+
+stages:
+  # ===========================================================================
+  # OPENING SCENE - THE ROUTER INVESTIGATION
+  # ===========================================================================
+  - type: text
+    title: "📖 Inside the Router"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      Since you helped connect the new engineering building, the campus network has kept growing.
+      There are now multiple buildings, multiple LANs, several routers, an ISP connection,
+      internal services, and destinations out on the wider Internet.
+
+
+      A new incident lands on your desk:
+
+
+      > **"The computers are connected. The physical links are working. But some destinations
+      > cannot be reached."**
+
+
+      Your network administrator doesn't hand you the answer either:
+
+
+      > **"The routers are forwarding packets. But do you understand HOW they decide where a
+      > packet goes?"**
+
+
+      ```
+      Student PC
+          |
+      Building A switch
+          |
+      Router A
+          |
+      Router B
+          |
+      Router C
+          |
+      Internet / server
+      ```
+
+
+      Router A has just received a packet: source `192.168.1.10`, destination `10.20.30.40`.
+
+
+      **What should Router A actually do with it?**
+
+
+      Don't answer yet - by the end of this investigation, you'll be able to answer that question
+      completely, and diagnose a real routing fault entirely on your own.
+
+  # ===========================================================================
+  # PART 1 - ROUTING VS FORWARDING, WHAT IS A ROUTE, FIRST TABLE, CONNECTED ROUTES
+  # ===========================================================================
+  - type: visualization
+    title: "Routing vs. Forwarding"
+    component: routing_fundamentals
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: router_rvf
+      section: routing_vs_forwarding
+
+  - type: visualization
+    title: "What is a route?"
+    component: routing_fundamentals
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: router_anatomy
+      section: route_anatomy
+
+  - type: visualization
+    title: "Your first routing table"
+    component: routing_fundamentals
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: router_first_table
+      section: first_routing_table
+
+  - type: visualization
+    title: "Connected routes"
+    component: routing_fundamentals
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: router_connected
+      section: connected_routes
+
+  # ===========================================================================
+  # PART 2 - CIDR, BINARY PREFIX, LOOKUP + LONGEST-PREFIX MATCH, DEFAULT ROUTE, SUMMARIZATION
+  # ===========================================================================
+  - type: text
+    title: "Before Looking Anything Up..."
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      Every route you've seen so far has included a prefix, like `/24`. Before a router can
+      compare routes against a real destination, that notation needs to be completely clear -
+      not just "roughly what it means," but precisely.
+
+
+      📚 **You learned this carefully in the Subnetting & IP Planning Lab.** This isn't a new
+      topic - it's the exact same prefix notation, network/broadcast math, and host-count
+      reasoning you already practiced by hand there. Here, we're not re-teaching it - we're
+      putting it to work: a router uses this same math to decide, for every incoming packet,
+      which route actually matches.
+
+  - type: visualization
+    title: "CIDR & prefixes"
+    component: routing_fundamentals
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: router_cidr
+      section: cidr_basics
+
+  - type: visualization
+    title: "Binary prefix visualizer"
+    component: routing_fundamentals
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: router_binary
+      section: binary_prefix
+
+  - type: visualization
+    title: "How a router looks up a destination"
+    component: routing_fundamentals
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: router_lpm
+      section: lookup_and_lpm
+
+  - type: choice
+    question: "A routing table has 10.0.0.0/8, 10.2.0.0/16, and 10.2.15.0/24. A packet arrives for 10.2.100.5. Which route wins?"
+    options:
+      - "10.0.0.0/8, because it was configured first"
+      - "10.2.0.0/16, because it's the most specific route that actually matches"
+      - "10.2.15.0/24, because higher prefix numbers always win regardless of matching"
+      - "None of them - the packet is dropped"
+    correct: 1
+    explanation: "10.2.15.0/24 doesn't actually cover 10.2.100.5 at all (only 10.2.15.0-10.2.15.255 does), so it's not even a candidate. Between the two that DO match, /16 is more specific than /8, so it wins."
+
+  - type: visualization
+    title: "The default route"
+    component: routing_fundamentals
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: router_default
+      section: default_route
+
+  - type: visualization
+    title: "Route summarization"
+    component: routing_fundamentals
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: router_summarization
+      section: route_summarization
+
+  # ===========================================================================
+  # PART 3 - STATIC ROUTING
+  # ===========================================================================
+  - type: text
+    title: "Time to Actually Configure a Route"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 3
+    content: >
+      With addressing solid, it's time to build a real routing table by hand - starting with the
+      most direct approach: telling the router exactly what to do, one route at a time.
+
+  - type: visualization
+    title: "Static route editor"
+    component: static_routing
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: router_static_build
+      section: build_table
+
+  - type: visualization
+    title: "Static routing failure"
+    component: static_routing
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: router_static_fail
+      section: failure
+
+  - type: visualization
+    title: "Why static routing doesn't scale"
+    component: static_routing
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: router_static_scale
+      section: scaling
+
+  # ===========================================================================
+  # PART 4 - RIP / DISTANCE-VECTOR ROUTING
+  # ===========================================================================
+  - type: visualization
+    title: "Dynamic routing & RIP"
+    component: rip_simulator
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: router_rip_intro
+      section: intro
+
+  - type: visualization
+    title: "Route propagation"
+    component: rip_simulator
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: router_rip_prop
+      section: propagation
+
+  - type: visualization
+    title: "RIP hop-count calculation"
+    component: rip_simulator
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: router_rip_calc
+      section: calculation
+
+  - type: visualization
+    title: "Routing loops"
+    component: rip_simulator
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: router_rip_loops
+      section: loops
+
+  # ===========================================================================
+  # PART 5 - OSPF / LINK-STATE ROUTING & DIJKSTRA
+  # ===========================================================================
+  - type: visualization
+    title: "Link-state routing"
+    component: ospf_dijkstra
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: router_ospf_intro
+      section: link_state_intro
+
+  - type: visualization
+    title: "OSPF cost calculator"
+    component: ospf_dijkstra
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: router_ospf_cost
+      section: cost_calculator
+
+  - type: visualization
+    title: "Dijkstra's shortest-path algorithm"
+    component: ospf_dijkstra
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: router_dijkstra
+      section: dijkstra
+
+  - type: visualization
+    title: "From shortest paths to a routing table"
+    component: ospf_dijkstra
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: router_ospf_table
+      section: routing_table
+
+  - type: concept
+    title: "OSPF: The Rest of the Picture"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      OSPF's core mechanism - link-state advertisements building a shared topology view, then
+      Dijkstra calculating shortest paths over it - is exactly what you just traced by hand. A few
+      more pieces complete the picture, kept brief since the fundamental idea is already solid.
+    sections:
+      - title: "Neighbors, LSAs, and the LSDB"
+        content: >
+          Routers first discover directly connected **neighbors**, then exchange **Link-State
+          Advertisements (LSAs)** describing their own local links. Every router collects these into
+          an identical **Link-State Database (LSDB)** - the shared topology information Dijkstra
+          then runs against, exactly like the sample graph you worked through.
+      - title: "Areas and Area 0"
+        content: >
+          Large OSPF networks are divided into **areas** to limit how much topology information
+          every router needs to track - **Area 0** (the "backbone area") is special: every other
+          area must connect back to it, directly or indirectly.
+      - title: "DR/BDR"
+        content: >
+          On networks where many routers share one broadcast segment, OSPF elects a **Designated
+          Router (DR)** and **Backup Designated Router (BDR)** to reduce the number of adjacencies
+          every router needs to maintain, rather than every router exchanging directly with every
+          other router on that segment.
+      - title: "Convergence"
+        content: >
+          **Convergence** is the process by which routing information adapts after a topology
+          change, until every router reaches a new, consistent, usable state - covered further
+          shortly, once static, RIP, and OSPF have all been directly compared.
+
+  - type: concept
+    title: "Static vs. RIP vs. OSPF"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      With all three approaches now covered, compare them directly - not to declare one
+      universally "best," but to understand when each genuinely fits.
+    sections:
+      - title: "Side-by-side comparison"
+        content: >
+          **How routes are learned:** Static = manually typed. RIP = neighbor advertisements. OSPF
+          = shared topology database + calculation.
+
+          **Metric:** Static = none (administrator's choice). RIP = hop count. OSPF = cost (derived
+          from bandwidth).
+
+          **Topology knowledge:** Static = none. RIP = only what neighbors report. OSPF = complete
+          shared view.
+
+          **Convergence after a failure:** Static = manual (an administrator must notice and fix
+          it). RIP = slow, and vulnerable to the loop behavior you saw earlier. OSPF = generally
+          faster, since every router can recalculate directly from the updated topology.
+
+          **Administrative effort:** Static = high, and grows fast (as the scaling experiment
+          showed). RIP = low ongoing effort, but limited scale (that hop-count ceiling). OSPF = more
+          setup complexity, but scales to much larger networks.
+      - title: "There's no universal winner"
+        content: >
+          A small, rarely-changing network might reasonably stay static - no protocol overhead,
+          completely predictable. A larger, more dynamic network generally benefits from OSPF's
+          faster convergence and topology awareness. The "right" choice always depends on the
+          actual network's size, change frequency, and administrative resources - not a fixed rule.
+
+  - type: concept
+    title: "Multiple Routes and Convergence"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      Two more ideas connect directly to what Dijkstra calculates.
+    sections:
+      - title: "Equal-Cost Multi-Path (ECMP)"
+        content: >
+          When Dijkstra finds two or more paths to the same destination with *exactly* the same
+          total cost, a router can potentially use more than one of them - spreading traffic across
+          multiple equal-cost paths instead of picking just one arbitrarily. Real implementation and
+          traffic-sharing behavior (which packets go over which path) genuinely varies between
+          devices and vendors.
+      - title: "Convergence, revisited"
+        content: >
+          When a link fails, routing information has to change, then every affected router has to
+          recalculate, before the network reaches a new usable state - that whole process is
+          convergence. OSPF's shared topology view generally lets this happen faster than RIP's
+          neighbor-by-neighbor propagation, though "how fast" still depends on network size and
+          specific configuration.
+
+  # ===========================================================================
+  # PART 6 - ROUTING FAILURE SCENARIOS (guided, distinct from the final challenge)
+  # ===========================================================================
+  - type: concept
+    title: "How Routing Failures Actually Look"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      Before the final independent challenge, it helps to see - still guided - what several
+      different routing faults actually look like, so you know what evidence to expect.
+    sections:
+      - title: "Missing route"
+        content: "No route in the table covers the destination at all - longest-prefix matching finds nothing, not even a default route."
+      - title: "Wrong next hop"
+        content: "A route matches perfectly, but its next hop isn't a real, reachable neighbor - the lookup succeeds, but the packet still can't actually be delivered."
+      - title: "Incorrect prefix"
+        content: "A route's prefix length doesn't actually cover the intended destination, even though the network address looks right at a glance."
+      - title: "Broken interface"
+        content: "The routing table is entirely correct, but the physical/logical interface the route points to is down - correct information, broken reality."
+      - title: "Routing loop / black hole"
+        content: "A packet either circulates between routers indefinitely (until TTL expiration, as covered shortly) or is silently dropped with no indication why - a black hole."
+      - title: "Incorrect default route"
+        content: "Only relevant for traffic with no more specific match, but for that traffic, it confidently sends it in the wrong direction rather than failing loudly."
+
+  # ===========================================================================
+  # PART 7 - AUTONOMOUS SYSTEMS & BGP
+  # ===========================================================================
+  - type: text
+    title: "Beyond the Campus Network"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Everything so far routes *within* the university's own network. But some of those "external
+      Internet destinations" from the original incident live on entirely different networks, run
+      by entirely different organizations. That needs a different kind of routing altogether.
+
+  - type: visualization
+    title: "Autonomous systems"
+    component: bgp_explorer
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: router_as_intro
+      section: as_intro
+
+  - type: visualization
+    title: "BGP: Border Gateway Protocol"
+    component: bgp_explorer
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: router_bgp_intro
+      section: bgp_intro
+
+  - type: visualization
+    title: "BGP path selection simulator"
+    component: bgp_explorer
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: router_bgp_selector
+      section: path_selector
+
+  - type: concept
+    title: "Where Routes Come From, and Route Sources"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A router may know about the same destination from several different sources at once -
+      connected interfaces, static configuration, RIP, OSPF, and BGP. One more concept explains
+      how a router picks between them.
+    sections:
+      - title: "Administrative distance / route preference"
+        content: >
+          Many real implementations assign each route *source* (not each individual route) a
+          preference value, often called **administrative distance** - when the exact same
+          destination is known from two different sources, the more-trusted source's route
+          typically wins, independent of that protocol's own metric. **This is a common
+          implementation/vendor concept, not a universal Internet-wide routing standard** - exact
+          values and even the concept's existence vary between platforms.
+      - title: "Four separate questions, not one rule"
+        content: >
+          Route selection genuinely involves several distinct questions, worth keeping separate: "1)
+          Which routes are eligible at all? 2) Which route *source* is preferred, if more than one
+          knows this destination? 3) Which protocol's own metric or best-path rules apply, within
+          that source? 4) Which *prefix* is most specific for the actual forwarding lookup?"
+          Collapsing these into one single "best route" rule is exactly what real routers avoid
+          doing.
+
+  # ===========================================================================
+  # PART 8 - THE COMPLETE ROUTER DECISION
+  # ===========================================================================
+  - type: text
+    title: "Every Piece, Together"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Routing table, CIDR, longest-prefix matching, next hop, ARP - every piece is now familiar on
+      its own. Time to see them all operate together, for one real packet, from start to finish.
+
+  - type: visualization
+    title: "The complete router decision"
+    component: packet_forwarding_simulator
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: router_complete_decision
+      section: complete_decision
+
+  - type: visualization
+    title: "MAC vs. IP across hops"
+    component: packet_forwarding_simulator
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: router_mac_ip
+      section: mac_vs_ip
+
+  - type: visualization
+    title: "TTL, hop limit, and traceroute"
+    component: packet_forwarding_simulator
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: router_ttl
+      section: ttl_traceroute
+
+  - type: visualization
+    title: "RIB vs. FIB"
+    component: packet_forwarding_simulator
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 7
+    config:
+      instance_id: router_rib_fib
+      section: rib_fib
+
+  # ===========================================================================
+  # KNOWLEDGE CHECK
+  # ===========================================================================
+  - type: text
+    title: "Knowledge Check"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Before the final independent investigation, a quick checkpoint - explanations follow every
+      answer either way.
+
+  - type: choice
+    question: "Why does OSPF generally converge faster than RIP after a link failure?"
+    options:
+      - "OSPF routers are always physically faster hardware"
+      - "Every OSPF router has a complete shared topology view and can recalculate directly, rather than waiting for neighbor-by-neighbor advertisements to slowly propagate"
+      - "OSPF doesn't need to recalculate anything after a failure"
+      - "RIP doesn't support convergence at all"
+    correct: 1
+    explanation: "RIP's distance-vector approach means information has to propagate hop by hop, exactly like the propagation animation you stepped through - OSPF's shared link-state database lets every router recalculate immediately once it has the updated topology."
+
+  - type: choice
+    question: "Why isn't BGP's best path simply the one with the fewest AS hops?"
+    options:
+      - "BGP always ignores AS_PATH entirely"
+      - "BGP is strongly policy-driven - LOCAL_PREF is checked before AS_PATH length, so a locally-preferred longer path can still win"
+      - "AS_PATH length is only used for IPv6"
+      - "Shortest AS_PATH always wins with no exceptions"
+    correct: 1
+    explanation: "You saw this directly in the path selector - raising one path's LOCAL_PREF made it win even without touching AS_PATH length at all, exactly reflecting real BGP's actual priority ordering."
+
+  - type: choice
+    question: "A routing table has a perfectly correct entry for a destination, but the packet still fails to arrive. What's a plausible cause NOT related to the routing table's contents?"
+    options:
+      - "The prefix length must be wrong"
+      - "The outgoing interface for that route could be physically down"
+      - "This can never happen if the table entry is correct"
+      - "The next hop address must be malformed"
+    correct: 1
+    explanation: "A routing table can be entirely correct on paper while the underlying physical/logical interface is down - routing information and physical reality are two different things that both have to hold true."
+
+  # ===========================================================================
+  # FINAL CHALLENGE - INDEPENDENT INVESTIGATION
+  # ===========================================================================
+  - type: text
+    title: "One Real Fault - On Your Own"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 8
+    content: >
+      You've now built routing tables, calculated RIP and OSPF metrics by hand, traced Dijkstra's
+      algorithm, watched BGP pick a path, and followed one packet through every step of a real
+      routing decision.
+
+
+      Here's a new incident. No step-by-step guidance this time - inspect the topology, the
+      routing table, and the packet's path yourself, then diagnose what's actually wrong.
+
+  - type: challenge
+    title: "Diagnose the Routing Problem"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 8
+    description: >
+      Users in one network report they can't reach a specific destination. Use the routing table
+      and packet-path inspection tools to gather evidence before diagnosing the root cause.
+    instructions:
+      - "Inspect the routing table and test the packet path yourself - nothing is pre-highlighted."
+      - "Submit your diagnosis for detailed, evidence-based feedback."
+
+  - type: visualization
+    title: "Investigate and diagnose"
+    component: routing_diagnostic_challenge
+    require_completion: true
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 8
+    config:
+      instance_id: router_final_diagnosis
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Routing Fundamentals & Addressing"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 9
+    content: >
+      A consolidated reference for this story's foundational concepts. Full interactive depth for
+      each lives in its own explorer - this section is the quick-lookup summary.
+    sections:
+      - title: "Routing fundamentals"
+        content: >
+          **Routing** = learning how destinations can be reached, in general. **Forwarding** =
+          applying that knowledge to one specific packet. A **route** consists of a destination
+          network, prefix, next hop, outgoing interface, and metric. The **default route**
+          (`0.0.0.0/0`) matches any destination with no more specific route, and carries no special
+          priority beyond that.
+      - title: "Routing tables"
+        content: >
+          Routes can be **connected** (auto-derived from a live interface), **static** (manually
+          configured), or **dynamic/learned** (from a routing protocol). The **RIB** is the
+          conceptual collection of all known routing information; the **FIB** is the optimized
+          structure actually used for fast per-packet forwarding lookups.
+      - title: "Addressing"
+        content: >
+          **CIDR** notation (e.g. `/24`) specifies how many of the 32 IPv4 bits are network bits.
+          The **subnet mask**, **network address**, and **broadcast address** are all derived from
+          the IP address and prefix length. **Longest-prefix matching** always selects the most
+          specific (longest-prefix) route that matches a given destination, among every route that
+          matches at all.
+
+  - type: concept
+    title: "📚 Reference: Static, RIP, and OSPF"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 9
+    content: >
+      Reference material for the three routing approaches covered in depth.
+    sections:
+      - title: "Static routing"
+        content: >
+          Routes configured entirely by hand. Simple and predictable for small networks; doesn't
+          scale, and requires manual repair after any topology change - the direct motivation for
+          dynamic routing.
+      - title: "RIP (distance-vector)"
+        content: >
+          Routers advertise destinations and costs to direct neighbors only; hop count is the
+          metric. Vulnerable to **routing loops** and **count-to-infinity**, partially mitigated by
+          **split horizon** (never advertise a route back out the interface it was learned from) and
+          **poison reverse** (actively advertise it back with infinite cost) - neither guarantees
+          loops can never happen, only reduces specific patterns.
+      - title: "OSPF (link-state)"
+        content: >
+          Routers share information about their own direct links; every router builds an identical
+          **Link-State Database (LSDB)** and independently runs **Dijkstra's algorithm** to compute
+          shortest paths. Cost is typically `reference bandwidth / interface bandwidth`, with the
+          reference bandwidth being configurable, not universal. Organized into **areas**, with
+          **Area 0** as the mandatory backbone.
+
+  - type: concept
+    title: "📚 Reference: BGP and Advanced Concepts"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 9
+    content: >
+      Reference material for inter-domain routing and the advanced ideas touched on along the way.
+    sections:
+      - title: "BGP"
+        content: >
+          The primary protocol for exchanging reachability information *between* autonomous
+          systems, strongly **policy**-driven rather than purely shortest-path. Key attributes:
+          **AS_PATH** (sequence of ASes traversed), **NEXT_HOP**, **LOCAL_PREF** (checked first),
+          and **MED** (a lower-priority tiebreaker hint). Real implementations use a longer ordered
+          rule list than this story's simplified three-step model.
+      - title: "Advanced (optional)"
+        content: >
+          **ECMP** - using multiple equal-cost paths at once, with vendor-varying behavior.
+          **Route summarization** - combining multiple contiguous, aligned, same-size networks into
+          one shorter-prefix route. **Route redistribution** - taking routes learned by one protocol
+          and re-advertising them into another. **Administrative distance** - a common
+          implementation concept (not a universal standard) for preferring one route source over
+          another.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 9
+    content: >
+      A dedicated correction for beliefs this story directly contradicts.
+    sections:
+      - title: "\"Routers choose the physically shortest path\""
+        content: "**False.** Routers choose the lowest-*metric* path, which depends on the specific protocol - hop count, cost derived from bandwidth, or policy attributes. None of these directly measure physical distance."
+      - title: "\"A route with fewer hops is always preferred\""
+        content: "**False.** Only true for hop-count-based metrics like RIP's. OSPF prefers lower cost (bandwidth-derived), and BGP checks policy attributes like LOCAL_PREF before AS_PATH length at all."
+      - title: "\"RIP, OSPF, and BGP all work the same way\""
+        content: "**False.** RIP is distance-vector, OSPF is link-state, and BGP is a distinct path-vector, policy-driven protocol built for a different problem (inter-domain routing) entirely."
+      - title: "\"BGP simply chooses the shortest route\""
+        content: "**False.** You saw this directly - a higher LOCAL_PREF overrides AS_PATH length entirely in the path selector."
+      - title: "\"A routing table is just a MAC address table\""
+        content: "**False.** A MAC address table (covered in an earlier mission) maps MAC addresses to switch ports on one local network. A routing table maps IP network prefixes to next hops, operating at a completely different layer."
+      - title: "\"MAC addresses travel end-to-end across routers\""
+        content: "**Normally false.** You watched this directly - MAC addresses are rewritten at every hop; only the IP source/destination remain constant end-to-end in basic routing."
+      - title: "\"IP addresses change at every router\""
+        content: "**Not normally**, in basic IP forwarding without NAT. This is the reverse of the true statement about MAC addresses."
+      - title: "\"The default route always wins\""
+        content: "**False.** It only wins when no more specific route matches - longest-prefix matching always prefers a more specific match over the default route."
+      - title: "\"More routes are always better\""
+        content: "**False.** More routes mean more to search, more to maintain, and more that can be individually wrong - route summarization exists specifically to reduce unnecessary route count."
+      - title: "\"OSPF's cost is universally defined by one fixed formula\""
+        content: "**False.** The formula (reference bandwidth / interface bandwidth) is standard, but the reference bandwidth itself is configurable and varies between networks."
+      - title: "\"Administrative distance is an Internet-wide routing standard\""
+        content: "**False.** It's a common implementation/vendor concept for preferring route sources, not a universal protocol standard."
+      - title: "\"Traceroute shows the exact path every packet takes\""
+        content: "**Not necessarily.** Paths can be asymmetric, devices can filter or rate-limit responses, and the displayed path may not match every packet in the same conversation exactly."
+
+  - type: concept
+    title: "🔵 Modern Networking / Deep Dive"
+    journey:
+      title: "📖 Inside the Router"
+      milestones: *milestones
+      current_index: 9
+    content: >
+      Optional context connecting this story's fundamentals to current networking practice - none
+      of this is required to understand the core routing concepts already covered.
+    sections:
+      - title: "ECMP and Anycast"
+        content: >
+          **ECMP** (already introduced) sees heavy use in modern data-center and Internet
+          infrastructure for load distribution. **Anycast** takes this further: multiple physically
+          separate servers share the same IP address, and routing simply delivers each request to
+          the topologically nearest one - widely used for DNS root servers and CDNs.
+      - title: "MPLS and segment routing"
+        content: >
+          **MPLS (Multiprotocol Label Switching)** forwards traffic based on short labels rather
+          than repeating full IP lookups at every hop, often used for traffic engineering and
+          service-provider backbones. **Segment routing** is a more modern evolution of the same
+          general idea, encoding a path as a sequence of instructions carried with the packet
+          itself.
+      - title: "SDN (Software-Defined Networking)"
+        content: >
+          Traditional routing (everything in this story) is fully distributed - every router
+          calculates its own routes independently. **SDN** centralizes some or all of that
+          decision-making into a controller with a global view, which can then program forwarding
+          behavior across many devices at once - a genuinely different architectural philosophy
+          from distributed protocols like OSPF.
+      - title: "Cloud routing and IPv6"
+        content: >
+          Cloud provider networks implement route tables, route propagation, and policy concepts
+          directly analogous to everything in this story, often exposed through APIs rather than
+          router command lines. **IPv6 routing** uses the same fundamental concepts (routing
+          tables, longest-prefix matching, OSPFv3, BGP) with a vastly larger address space and a
+          few IPv6-specific mechanisms this story didn't cover in depth.
+
+  - type: completion
+    title: "Routing Investigation Complete"
+    content: >
+      ✓ Routing vs. forwarding
+
+      ✓ Routing tables and route anatomy
+
+      ✓ CIDR, prefixes, and longest-prefix matching
+
+      ✓ Default routes and route summarization
+
+      ✓ Static routing and its limitations
+
+      ✓ RIP and distance-vector routing
+
+      ✓ Routing loops, split horizon, and poison reverse
+
+      ✓ Link-state routing, OSPF, and Dijkstra's algorithm
+
+      ✓ Autonomous systems and BGP path selection
+
+      ✓ The complete router decision, MAC vs. IP behavior, TTL, and RIB/FIB
+
+      ✓ Independently diagnosing a real routing fault
+
+
+      You now understand how routers actually decide where packets should go - not as a black box,
+      but as a specific, traceable, calculable process.
+
+
+      The campus network is no longer just a collection of devices and links - you can now reason
+      about *how* it makes decisions. The next challenge isn't finding a path anymore. It's
+      understanding what happens when networks become slow, congested, lossy, or unpredictable.
+    next_action: "Continue to the next story when you're ready."

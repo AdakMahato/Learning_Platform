@@ -1,0 +1,118 @@
+id: CC15-M7
+type: investigation
+arc: Arc 15 — Sense the Wider World · Big data, Cognitive IoT, predictive analytics, and text / image / speech information extraction
+experience_number: '15.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Inspect a Spoken Maintenance Signal
+short_description: 'A one-second clip from the maintenance corridor contains beeps and a high tone. Frame the waveform, compute energy, zero crossings and spectra, build a spectrogram table, detect events and classify them, while being exact about what this is *not*: speech recognition.'
+difficulty: advanced
+estimated_time: 16
+objectives:
+- Framing arithmetic, RMS, zero-crossing rates, FFT peaks, spectrogram facts, the event list with classes, a not-ASR classification and an audio card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC15-M7-S1
+  title: Samples, Frames, Bins
+  component: cc15_audio_lab
+  require_completion: true
+  config:
+    stage: CC15-M7-S1
+    view: framing
+    intro: Do the framing arithmetic.
+- type: visualization
+  design_id: CC15-M7-S2
+  title: How Loud Is a Frame?
+  component: cc15_audio_lab
+  require_completion: true
+  config:
+    stage: CC15-M7-S2
+    view: rms
+    intro: Compute RMS energy.
+- type: visualization
+  design_id: CC15-M7-S3
+  title: How Often Does the Signal Cross Zero?
+  component: cc15_audio_lab
+  require_completion: true
+  config:
+    stage: CC15-M7-S3
+    view: zcr
+    intro: Compute zero-crossing counts and rates.
+- type: visualization
+  design_id: CC15-M7-S4
+  title: Which Frequency Is Loudest?
+  component: cc15_audio_lab
+  require_completion: true
+  config:
+    stage: CC15-M7-S4
+    view: fft_peak
+    intro: Find the spectral peak.
+- type: visualization
+  design_id: CC15-M7-S5
+  title: The Spectrogram Table
+  component: cc15_audio_lab
+  require_completion: true
+  config:
+    stage: CC15-M7-S5
+    view: spectrogram
+    intro: Read the frames × bins matrix.
+- type: visualization
+  design_id: CC15-M7-S6
+  title: Find the Events
+  component: cc15_audio_lab
+  require_completion: true
+  config:
+    stage: CC15-M7-S6
+    view: events_audio
+    intro: Detect and classify events.
+- type: visualization
+  design_id: CC15-M7-S7
+  title: Analytics Is Not Recognition
+  component: cc15_audio_lab
+  require_completion: true
+  config:
+    stage: CC15-M7-S7
+    view: not_asr
+    intro: Separate what the pipeline does from what it does not.
+- type: visualization
+  design_id: CC15-M7-S8
+  title: Commit the Audio Card
+  component: cc15_audio_lab
+  require_completion: true
+  config:
+    stage: CC15-M7-S8
+    view: audio_card
+    intro: Fix the audio pipeline and its limits.
+- type: visualization
+  design_id: CC15-M7-B1
+  title: Choose the Features, Then Test Once
+  component: ccbench_speech_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC15-M7-B1
+    view: speech
+    intro: Work with real spoken digits - build features, choose a model on validation clips and score the choice once on held-out clips.
+- type: visualization
+  design_id: CC15-M7-B2
+  title: Same Voices or New Voices
+  component: ccbench_speech_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC15-M7-B2
+    view: speaker
+    intro: Test the spoken-digit model on voices it has never heard, and learn what each kind of test can show.
+- type: completion
+  title: Corridor Decoded
+  content: '✓ Calculated: 98 frames × 101 bins (40 Hz resolution); a beep frame has RMS 0.5664, 50 zero crossings and spectral peak 1000 Hz; the burst frame has RMS 0.2150, 149 crossings and peak 3000 Hz; events at frames 8–19, 38–49, 55–57, 68–79 (three 1 kHz beeps and one 3 kHz tone).
+
+
+    ✓ Interpretation: this is signal analytics; nothing was recognised or understood.
+
+
+    ✓ Limitation: synthetic audio, 10 ms timing.
+
+
+    *Next: join the evidence at the edge.*'

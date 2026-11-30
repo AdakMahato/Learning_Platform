@@ -1,0 +1,135 @@
+id: TOC-1.5
+type: puzzle
+arc: Arc 1 — Can This String Pass?
+experience_number: '1.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 6
+title: Attack Your Rule
+short_description: Deliberately hunt for cases that break your own hypothesis, learn what a counterexample really proves, build a language from scratch, and repeat the investigation on two new cases.
+difficulty: intermediate
+estimated_time: 55
+prerequisites:
+  - TOC-1.4
+objectives:
+  - Deliberately search for counterexamples against your own hypothesis rather than only confirming it.
+  - Explain what a counterexample does and does not prove about a general claim.
+  - Distinguish evidence that a rule survived testing from a proof that it holds for every string.
+  - Build a language yourself from a chosen alphabet and rule, and inspect its real behavior.
+  - Repeat the full investigation loop - classify, hypothesize, attack - on two unfamiliar cases.
+concepts:
+  - Counterexample
+  - Evidence vs. Proof
+  - Hypothesis
+stages:
+  - type: visualization
+    title: "Attack Your Rule — Case #001"
+    component: toc_hypothesis_lens
+    require_completion: true
+    config:
+      mode: attack
+      case_id: case_a
+
+  - type: visualization
+    title: "Case File — Case #001"
+    component: toc_case_file
+    config:
+      case_id: case_a
+
+  - type: visualization
+    title: "Build a Language"
+    component: toc_language_construction
+    require_completion: true
+    config: {}
+
+  - type: text
+    title: "A New Case: Starts and Ends"
+    content: >
+      A new tray of specimens has arrived, from a different system. The rule is different too -
+      classify, hypothesize, and attack it exactly as before.
+
+  - type: visualization
+    title: "The Specimen Tray — Case #002"
+    component: toc_specimen_tray
+    require_completion: true
+    config:
+      case_id: case_b
+
+  - type: visualization
+    title: "Build a Hypothesis — Case #002"
+    component: toc_hypothesis_lens
+    require_completion: true
+    config:
+      mode: build
+      case_id: case_b
+
+  - type: visualization
+    title: "Attack Your Rule — Case #002"
+    component: toc_hypothesis_lens
+    require_completion: true
+    config:
+      mode: attack
+      case_id: case_b
+
+  - type: text
+    title: "A New Case: Exactly Two"
+    content: >
+      One more case. This one rewards precise counting, not just a broad pattern.
+
+  - type: visualization
+    title: "The Specimen Tray — Case #003"
+    component: toc_specimen_tray
+    require_completion: true
+    config:
+      case_id: case_c
+
+  - type: visualization
+    title: "Build a Hypothesis — Case #003"
+    component: toc_hypothesis_lens
+    require_completion: true
+    config:
+      mode: build
+      case_id: case_c
+
+  - type: visualization
+    title: "Attack Your Rule — Case #003"
+    component: toc_hypothesis_lens
+    require_completion: true
+    config:
+      mode: attack
+      case_id: case_c
+
+  - type: visualization
+    title: "Define One Yourself"
+    component: toc_language_construction
+    require_completion: true
+    config:
+      ownership_framing: true
+
+  - type: choice
+    question: "Your hypothesis survived every test you threw at it. What can you now conclude?"
+    options:
+      - "The hypothesis is proven correct for every possible string"
+      - "The hypothesis has evidence in its favor, but is not proven for every possible string"
+      - "Nothing at all - surviving tests means nothing"
+    correct: 1
+    explanation: >
+      Surviving finite tests is real evidence, never a proof. A single counterexample found later
+      would still overturn the hypothesis - proof would require a different kind of argument
+      entirely, one this arc has not yet built the tools for.
+
+  - type: completion
+    title: "Investigation, Not Guesswork"
+    content: >
+      ✓ Attacked your own hypothesis and correctly interpreted the result
+
+
+      ✓ Built a language yourself and inspected its real behavior
+
+
+      ✓ Repeated classify → hypothesize → attack on two unfamiliar cases
+
+
+      ✓ Distinguished evidence from proof
+
+
+      Continuing this investigation: **Formalize the Case**.

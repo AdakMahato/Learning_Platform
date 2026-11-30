@@ -1,0 +1,149 @@
+id: TOC-6.2
+type: workshop
+arc: Arc 6 — Turn One Machine Into Another
+experience_number: '6.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 6
+title: Build the ε-NFA from a Regex
+short_description: Build small fragments for small regex pieces, then connect those fragments according to the regex structure - Thompson construction, driven directly by the real regex syntax tree.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-6.1
+objectives:
+  - Explain why every Thompson fragment exposes exactly one entry (start) and one exit (accept) state.
+  - Construct literal, ε, ∅, union, concatenation, and star fragments, and explain what each connects.
+  - Demonstrate, by execution, that ε and ∅ fragments behave differently.
+  - Recursively build a full ε-NFA from an unfamiliar regex's syntax tree and defend one construction decision.
+concepts:
+  - Fragment
+  - Thompson Construction
+  - Epsilon Transition
+  - Recursive Construction
+stages:
+  - type: visualization
+    title: "The Regex Tree as Construction Blueprint"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: blueprint
+      instance_id: toc62_blueprint
+      regex: "(a|b)c"
+
+  - type: visualization
+    title: "The Fragment Interface"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: fragment_interface
+      instance_id: toc62_interface
+
+  - type: visualization
+    title: "Literal Fragment"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: literal_fragment
+      instance_id: toc62_literal
+
+  - type: visualization
+    title: "ε Fragment"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: epsilon_fragment
+      instance_id: toc62_epsilon
+
+  - type: visualization
+    title: "∅ Fragment — Not the Same as ε"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: empty_fragment
+      instance_id: toc62_empty
+
+  - type: visualization
+    title: "Concatenation — Recursive Construction in Action"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: concat_fragment
+      instance_id: toc62_concat
+      regex: "ab"
+
+  - type: visualization
+    title: "Union"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: union_fragment
+      instance_id: toc62_union
+      regex: "a|b"
+
+  - type: visualization
+    title: "Star — Zero, One, or Many Repetitions"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: star_fragment
+      instance_id: toc62_star
+      regex: "a*"
+
+  - type: visualization
+    title: "Predict the Construction Order"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: predict_sequence
+      instance_id: toc62_predict
+      regex: "(a|b)c"
+
+  - type: visualization
+    title: "Watch a Full Thompson Build"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: watch_full_build
+      instance_id: toc62_watch
+      regex: "(a|b)c"
+
+  - type: visualization
+    title: "Thompson Debugger"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: debugger
+      instance_id: toc62_debugger
+      regex: "a*"
+
+  - type: visualization
+    title: "Verify Against the Regex"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: verify
+      instance_id: toc62_verify
+      regex: "(a|b)c"
+
+  - type: visualization
+    title: "Full Independent Construction"
+    component: thompson_studio
+    require_completion: true
+    config:
+      mode: independent_construction
+      instance_id: toc62_independent
+      regex: "a(b|c)*"
+
+  - type: completion
+    title: "Build the ε-NFA from a Regex — Complete"
+    content: >
+      ✓ Built literal, ε, ∅, union, concatenation, and star fragments from the real regex AST
+
+
+      ✓ Demonstrated by execution that ε and ∅ are genuinely different
+
+
+      ✓ Diagnosed a broken Thompson construction, then constructed and verified one independently
+
+      You can now turn any regex in this course's controlled language into a real, executable ε-NFA. Next:
+      collapse that ε-NFA's possibilities into one deterministic DFA.

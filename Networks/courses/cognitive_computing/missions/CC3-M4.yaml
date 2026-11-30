@@ -1,0 +1,101 @@
+id: CC3-M4
+type: lab
+arc: Arc 3 — Context Has a Memory
+experience_number: '3.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Order Matters
+short_description: Run the same symbols in two orders with identical weights and a zero start, predict where they first diverge, reorder them, and explain the divergence from
+  the previous-state term.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Show with actual traces that order changes hidden-state evolution.
+- Locate the first divergence and the previous-state term responsible.
+- Distinguish a recurrent update from a bag of symbols.
+- Explain a new, unfamiliar pair from its trace.
+stages:
+- type: visualization
+  design_id: CC3-M4-S1
+  title: Choose a sequence pair
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: order
+    view: pair
+    intro: Same symbols, different order. Pick the pair you will investigate.
+- type: visualization
+  design_id: CC3-M4-S2
+  title: Predict the divergence
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: order
+    view: predict
+    intro: Commit a prediction before running either sequence.
+- type: visualization
+  design_id: CC3-M4-S3
+  title: Execute sequence A
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: order
+    view: run_a
+    intro: Inspect every step of the first sequence.
+- type: visualization
+  design_id: CC3-M4-S4
+  title: Execute sequence B
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: order
+    view: run_b
+    intro: Inspect every step of the second sequence.
+- type: visualization
+  design_id: CC3-M4-S5
+  title: Permute the order
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: order
+    view: permute
+    intro: Reorder the symbols; the whole downstream trace is recomputed.
+- type: visualization
+  design_id: CC3-M4-S6
+  title: Compare the runs
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: order
+    view: compare
+    intro: Read the side-by-side traces and locate the divergence.
+- type: visualization
+  design_id: CC3-M4-S7
+  title: Name the cause
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: order
+    view: cause
+    intro: At a step where both runs read the same symbol, what still differs?
+- type: visualization
+  design_id: CC3-M4-S8
+  title: An unfamiliar pair
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: order
+    view: transfer
+    intro: Trace a new pair and explain its divergence from your numbers.
+- type: completion
+  title: Order Leaves a Trace
+  content: '✓ Same symbols in a different order give different traces
+
+
+    ✓ A divergence propagates forward through the recurrent term
+
+
+    ✓ A recurrent update is not a bag of symbols
+
+
+    *Next: how long does a piece of context last?*'

@@ -1,0 +1,51 @@
+id: quantum_computing
+title: Quantum Computing
+short_title: Quantum
+description: What is a qubit actually describing, and what can a quantum experiment legitimately tell us? Start from the claim
+  and the evidence, learn the complex-vector mathematics by hand, and end by predicting, running and explaining measurements.
+  (UCS619 Quantum Computing, Arcs 0-3.)
+icon: ⚛️
+level: undergraduate
+version: 0.1.0
+activity_noun: missions
+features:
+  missions: true
+  concepts: false
+  sandbox: false
+walkthrough:
+  unit_group: Arcs
+  example_line: For example, Arc 0 ("The Quantum Briefing") is a run of missions that build correct intuitions about qubits,
+    measurement and quantum-advantage claims before Arc 1 turns to the mathematics.
+mission_order:
+- QC0-M1
+- QC0-M2
+- QC0-M3
+- QC0-M4
+- QC0-M5
+- QC0-M6
+- QC0-M7
+- QC0-M8
+- QC1-M1
+- QC1-M2
+- QC1-M3
+- QC1-M4
+- QC1-M5
+- QC1-M6
+- QC1-M7
+- QC1-M8
+- QC2-M1
+- QC2-M2
+- QC2-M3
+- QC2-M4
+- QC2-M5
+- QC2-M6
+- QC2-M7
+- QC2-M8
+- QC3-M1
+- QC3-M2
+- QC3-M3
+- QC3-M4
+- QC3-M5
+- QC3-M6
+- QC3-M7
+- QC3-M8

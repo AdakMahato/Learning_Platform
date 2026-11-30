@@ -1,0 +1,111 @@
+id: TOC-4.3
+type: lab
+arc: Arc 4 — What If There Are Multiple Possibilities?
+experience_number: '4.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 6
+title: When a Path Is Enough
+short_description: Pin down exactly when an NFA accepts - an accepting state reached before the input ends decides nothing, one successful path is enough even if every other branch fails, and all branches failing means reject.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-4.2
+objectives:
+  - Explain why reaching an accepting state before the input is finished decides nothing yet.
+  - Confirm that one complete accepting path is sufficient for acceptance.
+  - Confirm that a mix of successful and failed branches still accepts, as long as one succeeds.
+  - Confirm that all branches failing means reject.
+  - State the existential acceptance rule in plain language.
+  - Compare DFA and NFA acceptance rules directly.
+concepts:
+  - NFA Acceptance
+  - Nondeterminism
+stages:
+  - type: text
+    title: "When a Path Is Enough"
+    content: >
+      You've seen branches die and branches succeed. This investigation pins down EXACTLY when an
+      NFA accepts a string - and exactly when it does not.
+
+  - type: visualization
+    title: "Reached Accepting, But Not Finished"
+    component: toc_nfa_acceptance
+    require_completion: true
+    config:
+      mode: early_accept
+
+  - type: visualization
+    title: "One Complete Successful Path"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: computation_tree
+      instance_id: toc43_tree1
+      nfa_ref: ends_in_ab
+      title: "🌳 One Full Path, Ending Accepting"
+      input_options: ["ab"]
+      focus: succeeds
+
+  - type: visualization
+    title: "Success and Failure, Together"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: computation_tree
+      instance_id: toc43_tree2
+      nfa_ref: contains_101
+      title: "🌳 Some Branches Fail - One Still Succeeds"
+      input_options: ["101"]
+
+  - type: visualization
+    title: "All Branches Fail"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: computation_tree
+      instance_id: toc43_tree3
+      nfa_ref: ends_in_ab
+      title: "🌳 Every Branch Rejects"
+      input_options: ["ba"]
+
+  - type: visualization
+    title: "At Least One Path Is Enough"
+    component: toc_nfa_acceptance
+    require_completion: true
+    config:
+      mode: existential_idea
+
+  - type: visualization
+    title: "DFA vs NFA Acceptance"
+    component: toc_nfa_acceptance
+    require_completion: true
+    config:
+      mode: dfa_vs_nfa_table
+
+  - type: visualization
+    title: "Still Not Random"
+    component: toc_nfa_foundations
+    require_completion: true
+    config:
+      mode: not_random
+      instance_id: toc43_not_random
+
+  - type: completion
+    title: "Existential Acceptance"
+    content: >
+      ✓ Confirmed an accepting state reached mid-run decides nothing by itself
+
+
+      ✓ Confirmed one complete accepting path is sufficient
+
+
+      ✓ Confirmed a mix of success and failure still accepts
+
+
+      ✓ Confirmed all branches failing means reject
+
+
+      ✓ Stated the existential acceptance rule and compared it directly to a DFA's rule
+
+
+      Continuing this investigation: **Move Without Reading**.

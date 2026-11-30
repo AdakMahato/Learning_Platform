@@ -1,0 +1,310 @@
+id: MLX-2.1
+type: investigation
+arc: Arc 2 — The Language of Data
+experience_number: '2.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 5
+title: Open the Dataset
+short_description: 'Before you can predict anything, you have to be able to read what''s actually in front
+  of you: rows, columns, and what each one means.'
+difficulty: beginner
+estimated_time: 30
+prerequisites: []
+objectives:
+- Correctly distinguish a row (observation) from a column (variable) in a real table.
+- Correctly count the number of observations in a dataset without confusing it with the number of variables.
+- Identify feature, target, and identifier columns in an unfamiliar dataset.
+- Recognize a no-target problem before being told about it.
+- Explain why an identifier is not automatically useful predictive evidence.
+- Distinguish numerical from categorical variables.
+- Distinguish discrete from continuous numerical variables.
+- Recognize that a numeric-looking value isn't automatically a meaningful quantity.
+concepts:
+- Dataset
+- Observation
+- Variable
+- Count
+- Feature
+- Target
+- Input
+- Output
+- Identifier
+- Numerical Feature
+- Categorical Feature
+- Discrete Variable
+- Continuous Variable
+source_activity_ids:
+- ML-021
+- ML-022
+- ML-023
+stages:
+- type: text
+  title: Welcome to Arc 2
+  content: 'Arc 1 answered what it means for a model to learn and generalize. Arc 2 asks a more basic
+    question: **what exactly is inside the data a model learns from?**
+
+
+    DashDrop''s operations manager puts it directly: **"Before we build another model, I want you to understand
+    the data we''re giving it."**
+
+
+    You open `deliveries.csv`.
+
+    '
+- type: visualization
+  title: Click a row, click a column
+  component: ml_data_table
+  require_completion: true
+  config:
+    instance_id: ml021_table
+- type: concept
+  title: Rows and Columns, Named
+  content: 'You''ve now pointed at both kinds of "slice" through the table - time to attach the real vocabulary.
+
+    '
+  sections:
+  - title: Observation
+    content: One row is one observation (also called a record or instance) - everything recorded about
+      a single delivery.
+  - title: Variable
+    content: One column is one variable - the same kind of measurement, recorded for every delivery.
+  - title: Count
+    content: The number of observations tells you how many rows the dataset has - completely separate
+      from how many variables (columns) it has.
+- type: question
+  question: 'In your own words: what is the difference between a row and a column in this dataset?'
+  feedback: A row is one specific delivery - everything about that single event. A column is one specific
+    kind of information, tracked across every delivery. Neither one is 'the data' by itself - together
+    they make the table.
+- type: text
+  title: You Can Read a Dataset's Structure
+  content: '✓ Row = observation
+
+    ✓ Column = variable
+
+    ✓ Number of observations ≠ number of variables
+
+
+    Continuing this investigation: **What Is a Feature?**
+
+    '
+- type: text
+  title: 'Case 1: Will This Customer Cancel?'
+  content: |
+    A subscription service records, for each customer:
+
+    | customer_id | age | city | membership | purchase_count | total_spend | cancelled |
+    |---|---|---|---|---|---|---|
+    | C4821 | 34 | Austin | Gold | 22 | $840 | No |
+    | C4822 | 27 | Reno | Basic | 3 | $95 | Yes |
+
+    **Task: predict whether a customer will cancel.**
+- type: choice
+  question: Case 1 — what is the TARGET?
+  options:
+  - age
+  - city
+  - membership
+  - purchase_count
+  - total_spend
+  - cancelled
+  correct: 5
+  explanation: Cancelled is what we're trying to predict. Every other column (except customer_id) is a
+    feature - potential evidence for that prediction.
+- type: text
+  title: The Identifier Trap
+  content: 'Notice `customer_id` is also a column, and it''s numeric-looking (`C4821`).
+
+    '
+- type: choice
+  question: Should the model automatically use customer_id as a feature?
+  options:
+  - Yes — it's a value in the table, so it counts as evidence
+  - No — an identifier is not automatically useful predictive evidence
+  correct: 1
+  explanation: 'A number (or code) can be an **identifier** rather than a meaningful measurement. That''s
+    not the same as saying "IDs are always useless" - it''s that an identifier''s job is to label which
+    row is which, not to carry information about the customer''s actual behavior.
+
+    '
+- type: text
+  title: 'Case 2: Will This Machine Fail?'
+  content: |
+    A factory records, for each sensor reading:
+
+    | sensor_id | temperature | vibration | pressure | hours_running | failure |
+    |---|---|---|---|---|---|
+    | S001 | 78 | 0.4 | 101 | 220 | No |
+    | S002 | 95 | 1.2 | 88 | 410 | Yes |
+
+    **Task: predict whether the machine will fail soon.**
+- type: choice
+  question: Case 2 — what is the TARGET?
+  options:
+  - temperature
+  - vibration
+  - pressure
+  - hours_running
+  - failure
+  correct: 4
+  explanation: Failure is what's being predicted. Temperature, vibration, pressure, and hours_running
+    are all features - sensor_id is the identifier.
+- type: text
+  title: 'Case 3: Grouping Stores'
+  content: |
+    A retail chain records, for each store:
+
+    | store_id | monthly_sales | foot_traffic | avg_basket_size | staff_count |
+    |---|---|---|---|---|
+    | ST01 | $88,000 | 4,200 | $34 | 12 |
+    | ST02 | $41,000 | 1,900 | $28 | 6 |
+
+    **Task: find useful groups of similar stores.** Nobody has labeled the "correct" group for any store
+    in advance.
+- type: choice
+  question: Case 3 — what is the TARGET?
+  options:
+  - monthly_sales
+  - foot_traffic
+  - avg_basket_size
+  - staff_count
+  - There isn't one
+  correct: 4
+  explanation: 'There isn''t one. Unlike Cases 1 and 2, nobody has a labeled "correct group" for any store
+    - the system would have to discover useful structure in the data on its own. Keep this case in mind
+    for later.
+
+    '
+- type: concept
+  title: The Vocabulary
+  content: 'You''ve now identified these roles in three genuinely different scenarios.
+
+    '
+  sections:
+  - title: Feature, target, input, output, identifier
+    content: 'A **feature** is information the model can use as evidence for its task. The **target**
+      is what the model is trying to predict - only in problems that have one. **Input** is the full set
+      of features fed to the model for one example; **output** is what the model produces for it. An **identifier**
+      (like customer_id or sensor_id) uniquely labels a row, and is rarely useful evidence on its own.
+
+      '
+- type: text
+  title: You Can Sort Any Dataset's Columns
+  content: '✓ Feature, target, and identifier, identified across three unfamiliar cases
+
+    ✓ A no-target case, recognized before being told
+
+    ✓ The identifier trap, explained correctly
+
+
+    Continuing this investigation: **Numbers Don''t Mean the Same Thing**
+
+    '
+- type: text
+  title: Three Numbers
+  content: |
+    | Field | Value |
+    |---|---|
+    | Age | 22 |
+    | Temperature | 22 |
+    | Postal code | 44600 |
+
+    All three are numbers. Do they all represent quantities in the same sense?
+- type: choice
+  question: Which of these is NOT really a magnitude you could meaningfully average or compare by size?
+  options:
+  - Age
+  - Temperature
+  - Postal code
+  correct: 2
+  explanation: 'A postal code just labels a region - averaging two postal codes produces a meaningless
+    number, unlike averaging two ages or two temperatures. "Numeric-looking" does not automatically mean
+    "numerical quantity."
+
+    '
+- type: concept
+  title: Two Different Questions
+  content: 'Every variable actually answers two separate questions.
+
+    '
+  sections:
+  - title: 'Question 1: Numerical or categorical?'
+    content: 'Numerical: a genuine quantity or magnitude (age, temperature, price). Categorical: a label
+      or category, even if it''s written using digits (postal code, membership tier).'
+  - title: 'Question 2 (numerical only): discrete or continuous?'
+    content: 'Discrete: countable, only certain values possible, usually whole numbers (number of orders:
+      0, 1, 2, ...). Continuous: can (in principle) take any value in a range, including fractions (temperature:
+      21.4°C, 21.47°C, ...).'
+- type: text
+  title: Classify These Fields
+  content: 'One at a time - think about both questions above before answering.
+
+    '
+- type: choice
+  question: age (a person's age in years)
+  options:
+  - Numerical - discrete
+  - Numerical - continuous
+  - Categorical
+  correct: 0
+  explanation: Age is a genuine quantity, and it's normally counted in whole years - discrete numerical.
+- type: choice
+  question: number_of_orders (how many orders a customer placed)
+  options:
+  - Numerical - discrete
+  - Numerical - continuous
+  - Categorical
+  correct: 0
+  explanation: You can have 3 orders or 4 orders, never 3.5 - a classic discrete numerical variable.
+- type: choice
+  question: temperature (measured in °C)
+  options:
+  - Numerical - discrete
+  - Numerical - continuous
+  - Categorical
+  correct: 1
+  explanation: Temperature can take any value in a range, including fractions like 21.47°C - continuous
+    numerical.
+- type: choice
+  question: city (the customer's city)
+  options:
+  - Numerical - discrete
+  - Numerical - continuous
+  - Categorical
+  correct: 2
+  explanation: A city name is a label, not a quantity - categorical.
+- type: choice
+  question: membership_tier (Basic / Silver / Gold)
+  options:
+  - Numerical - discrete
+  - Numerical - continuous
+  - Categorical
+  correct: 2
+  explanation: Membership tier is categorical - though worth noticing it has a natural order (Basic <
+    Silver < Gold), unlike city, which doesn't.
+- type: choice
+  question: postal_code (44600)
+  options:
+  - Numerical - discrete
+  - Numerical - continuous
+  - Categorical
+  correct: 2
+  explanation: Even though it's written with digits, a postal code is a category/identifier-like label,
+    not a magnitude - the number itself carries no quantity to compare.
+- type: question
+  question: Pick the one you found most confusing above, and explain in your own words why it's easy to
+    misclassify.
+  feedback: Postal code and membership tier trip people up most often - both look or partly behave like
+    numbers/order, but neither one is a magnitude you'd meaningfully average.
+- type: completion
+  title: You Can Classify Any Field
+  content: '✓ Numerical vs. categorical
+
+    ✓ Discrete vs. continuous (within numerical)
+
+    ✓ Numeric-looking ≠ numerical quantity
+
+
+    Continuing this investigation: **What''s Typical?**
+
+    '

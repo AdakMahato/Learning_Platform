@@ -1,0 +1,116 @@
+id: CC-13.4
+type: puzzle
+arc: Arc 13 — Finding What the Program Needs
+experience_number: '13.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "When Paths Meet"
+short_description: "Merge semantics: what a join must decide, MAY versus MUST, choosing the merge operator, catching a conclusion that is too strong and one that is too weak, and separating precision from safety."
+difficulty: advanced
+estimated_time: 85
+objectives:
+  - "Separate 'on some path' from 'on every path' and choose the merge operator from the question."
+  - "Merge reaching definitions and liveness at joins and branches."
+  - "Catch an overly strong and an overly weak analysis and explain a merge with evidence."
+concepts:
+  - MAY Analysis
+  - MUST Analysis
+  - Merge Operator
+  - Conservative Analysis
+  - Analysis Precision
+  - Analysis Provenance
+stages:
+  - type: visualization
+    title: "The Merge Problem"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: merge_problem
+
+  - type: visualization
+    title: "Two Incoming Facts"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: two_incoming_facts
+
+  - type: visualization
+    title: "Could Either Be True?"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: could_either_be_true
+
+  - type: visualization
+    title: "MAY Analysis"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: may_analysis
+
+  - type: visualization
+    title: "MUST Analysis"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: must_analysis
+
+  - type: visualization
+    title: "Choose the Merge Operator"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: choose_the_operator
+
+  - type: visualization
+    title: "Merge Reaching Definitions"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: merge_reaching
+
+  - type: visualization
+    title: "Merge Liveness"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: merge_liveness
+
+  - type: visualization
+    title: "Catch the Overly Strong Conclusion"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: too_strong
+
+  - type: visualization
+    title: "Catch the Overly Weak Conclusion"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: too_weak
+
+  - type: visualization
+    title: "Precision vs Safety"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: precision_vs_safety
+
+  - type: visualization
+    title: "Explain What the Merge Means"
+    component: cc_arc13_m4_when_paths_meet
+    require_completion: true
+    config:
+      mode: explain_the_merge
+
+  - type: completion
+    title: "When Paths Meet: Complete"
+    content: >
+      ✓ You merged facts at joins and branches with the right operator.
+
+      ✓ You told a conclusion that is too strong from one that is merely cautious.
+
+      ✓ You explained a merge result from evidence the engine generated.
+
+      Next: We need a systematic rule for how facts travel.

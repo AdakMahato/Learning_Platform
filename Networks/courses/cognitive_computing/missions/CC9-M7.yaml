@@ -1,0 +1,99 @@
+id: CC9-M7
+type: investigation
+arc: Arc 9 — Reasoning with Uncertain Evidence · Bayesian networks, conditional probability, independence, and posterior inference
+experience_number: '9.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Audit the Graph's Assumptions
+short_description: A new engineer inherits four broken network cards. Aster cannot ship a belief report from a model that does not pass audit.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- Defect diagnoses (cycle, row sum, overconfident zero, impossible evidence), a reversed-edge equivalence, an interpretation audit, a sensitivity ranking and a model-critique
+  matching.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC9-M7-S1
+  title: Which Card Is Broken?
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M7-S1
+    view: defect_cards
+    intro: Predict which of four network cards contains a defect.
+- type: visualization
+  design_id: CC9-M7-S2
+  title: Cycle Diagnosis and Repair
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M7-S2
+    view: fix_cycle
+    intro: Detect a cycle and choose the edge whose removal keeps the model's meaning.
+- type: visualization
+  design_id: CC9-M7-S3
+  title: Normalise the Bad Row
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M7-S3
+    view: fix_row
+    intro: Find the CPT row that does not add up and apply a justified repair.
+- type: visualization
+  design_id: CC9-M7-S4
+  title: Zero Probabilities and Impossible Evidence
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M7-S4
+    view: zeros
+    intro: Distinguish an overconfident zero from impossible evidence and repair with smoothing.
+- type: visualization
+  design_id: CC9-M7-S5
+  title: Reverse the Arrow
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M7-S5
+    view: reverse_edge
+    intro: Show that two opposite-direction graphs can encode the same joint distribution.
+- type: visualization
+  design_id: CC9-M7-S6
+  title: Audit the Interpretation
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M7-S6
+    view: interpret_audit
+    intro: Check three readings of NET-1 against what the model supports.
+- type: visualization
+  design_id: CC9-M7-S7
+  title: Which Number Matters Most?
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M7-S7
+    view: sensitivity
+    intro: Rank CPT entries by their effect on the report posterior.
+- type: visualization
+  design_id: CC9-M7-S8
+  title: Model-Critique Matrix
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M7-S8
+    view: critique_matrix
+    intro: Match each defect to the audit that finds it.
+- type: completion
+  title: Model Audited
+  content: '✓ Calculated: row (0.9, 0.2) has excess 0.10 and renormalises to (0.8182, 0.1818); a zero likelihood gives P(F|T=1)=1 where smoothing to 0.01 gives 0.7545.
+
+
+    ✓ Interpretation: a model must pass structural, numerical and interpretive audits before it can be believed.
+
+
+    ✓ Limitation: repairs are modelling choices that need a source.
+
+
+    *Next: the belief report.*'

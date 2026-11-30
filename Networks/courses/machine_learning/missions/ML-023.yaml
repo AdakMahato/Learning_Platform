@@ -1,0 +1,115 @@
+id: ML-023
+
+type: investigation
+
+section: "Arc 2 — The Language of Data"
+
+title: "Numbers Don't Mean the Same Thing"
+
+short_description: "22, 22, and 44600 all look like numbers. Do they all mean the same kind of thing?"
+
+difficulty: beginner
+
+estimated_time: 13
+
+prerequisites: []
+
+objectives:
+  - "Distinguish numerical from categorical variables."
+  - "Distinguish discrete from continuous numerical variables."
+  - "Recognize that a numeric-looking value isn't automatically a meaningful quantity."
+
+concepts:
+  - "Numerical Feature"
+  - "Categorical Feature"
+  - "Discrete Variable"
+  - "Continuous Variable"
+
+stages:
+  - type: text
+    title: "Three Numbers"
+    content: >
+      | Field | Value |
+      |---|---|
+      | Age | 22 |
+      | Temperature | 22 |
+      | Postal code | 44600 |
+
+
+      All three are numbers. Do they all represent quantities in the same sense?
+
+  - type: choice
+    question: "Which of these is NOT really a magnitude you could meaningfully average or compare by size?"
+    options: ["Age", "Temperature", "Postal code"]
+    correct: 2
+    explanation: >
+      A postal code just labels a region - averaging two postal codes produces a meaningless
+      number, unlike averaging two ages or two temperatures. "Numeric-looking" does not
+      automatically mean "numerical quantity."
+
+  - type: concept
+    title: "Two Different Questions"
+    content: >
+      Every variable actually answers two separate questions.
+    sections:
+      - title: "Question 1: Numerical or categorical?"
+        content: "Numerical: a genuine quantity or magnitude (age, temperature, price). Categorical: a label or category, even if it's written using digits (postal code, membership tier)."
+      - title: "Question 2 (numerical only): discrete or continuous?"
+        content: "Discrete: countable, only certain values possible, usually whole numbers (number of orders: 0, 1, 2, ...). Continuous: can (in principle) take any value in a range, including fractions (temperature: 21.4°C, 21.47°C, ...)."
+
+  - type: text
+    title: "Classify These Fields"
+    content: >
+      One at a time - think about both questions above before answering.
+
+  - type: choice
+    question: "age (a person's age in years)"
+    options: ["Numerical - discrete", "Numerical - continuous", "Categorical"]
+    correct: 0
+    explanation: "Age is a genuine quantity, and it's normally counted in whole years - discrete numerical."
+
+  - type: choice
+    question: "number_of_orders (how many orders a customer placed)"
+    options: ["Numerical - discrete", "Numerical - continuous", "Categorical"]
+    correct: 0
+    explanation: "You can have 3 orders or 4 orders, never 3.5 - a classic discrete numerical variable."
+
+  - type: choice
+    question: "temperature (measured in °C)"
+    options: ["Numerical - discrete", "Numerical - continuous", "Categorical"]
+    correct: 1
+    explanation: "Temperature can take any value in a range, including fractions like 21.47°C - continuous numerical."
+
+  - type: choice
+    question: "city (the customer's city)"
+    options: ["Numerical - discrete", "Numerical - continuous", "Categorical"]
+    correct: 2
+    explanation: "A city name is a label, not a quantity - categorical."
+
+  - type: choice
+    question: "membership_tier (Basic / Silver / Gold)"
+    options: ["Numerical - discrete", "Numerical - continuous", "Categorical"]
+    correct: 2
+    explanation: "Membership tier is categorical - though worth noticing it has a natural order (Basic < Silver < Gold), unlike city, which doesn't."
+
+  - type: choice
+    question: "postal_code (44600)"
+    options: ["Numerical - discrete", "Numerical - continuous", "Categorical"]
+    correct: 2
+    explanation: "Even though it's written with digits, a postal code is a category/identifier-like label, not a magnitude - the number itself carries no quantity to compare."
+
+  - type: question
+    question: "Pick the one you found most confusing above, and explain in your own words why it's easy to misclassify."
+    feedback: "Postal code and membership tier trip people up most often - both look or partly behave like numbers/order, but neither one is a magnitude you'd meaningfully average."
+
+  - type: completion
+    title: "You Can Classify Any Field"
+    content: >
+      ✓ Numerical vs. categorical
+
+      ✓ Discrete vs. continuous (within numerical)
+
+      ✓ Numeric-looking ≠ numerical quantity
+
+
+      Next up: **What's Typical?**

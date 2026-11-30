@@ -1,0 +1,124 @@
+id: TOC-16.6
+type: lab
+arc: Arc 16 — The Case You Haven't Seen
+experience_number: '16.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "When No Decider Can Exist"
+short_description: An unfamiliar wrapped acceptance case K. Build a real recognizer, observe genuine
+  nontermination, then construct and verify a real mapping reduction from HALT — never Rice's Theorem by default.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+- TOC-16.5
+objectives:
+- Parse a real machine/input encoding and identify the operational question K asks.
+- Build and run a real recognizer, observing genuine nontermination on a non-member.
+- Choose between mapping reduction and Rice's Theorem, and justify the choice.
+- Construct and verify a real mapping reduction from HALT, including a deliberately broken counterexample.
+concepts:
+- Recognizability
+- Undecidability
+- Mapping Reductions
+- Rice's Theorem
+stages:
+- type: visualization
+  title: "Parse the Machine/Input Encoding"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: parse_machine_input_encoding
+    instance_id: toc166_parse_machine_input_encoding
+- type: visualization
+  title: "Identify the Operational Question"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: identify_operational_question
+    instance_id: toc166_identify_operational_question
+- type: visualization
+  title: "Build/Inspect Recognizer Behavior"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: build_inspect_recognizer_behavior
+    instance_id: toc166_build_inspect_recognizer_behavior
+- type: visualization
+  title: "Observe Possible Nontermination"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: observe_nontermination_on_nonmembers
+    instance_id: toc166_observe_nontermination_on_nonmembers
+- type: visualization
+  title: "Distinguish Recognizer From Decider"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: distinguish_recognizer_from_decider
+    instance_id: toc166_distinguish_recognizer_from_decider
+- type: visualization
+  title: "Choose Your Proof Strategy"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: choose_proof_strategy
+    instance_id: toc166_choose_proof_strategy
+- type: visualization
+  title: "Construct the Source Problem"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: construct_source_problem
+    instance_id: toc166_construct_source_problem
+- type: visualization
+  title: "Construct the Mapping Function"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: construct_mapping_function
+    instance_id: toc166_construct_mapping_function
+- type: visualization
+  title: "Prove the Function Is Computable"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: prove_function_computable
+    instance_id: toc166_prove_function_computable
+- type: visualization
+  title: "Verify Membership Equivalence"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: verify_membership_equivalence
+    instance_id: toc166_verify_membership_equivalence
+- type: visualization
+  title: "Inspect a Deliberately Broken Reduction"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: inspect_broken_reduction
+    instance_id: toc166_inspect_broken_reduction
+- type: visualization
+  title: "Reduction vs. Rice's Theorem"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: distinguish_reduction_from_rice
+    instance_id: toc166_distinguish_reduction_from_rice
+- type: visualization
+  title: "Formal Classification and Defense"
+  component: arc16_no_decider
+  require_completion: true
+  config:
+    mode: formal_classification_and_defense
+    instance_id: toc166_formal_classification_and_defense
+- type: completion
+  title: "When No Decider Can Exist — Complete"
+  content: '✓ Built a real recognizer for K and observed genuine nontermination on a non-member
+
+
+    ✓ Constructed and verified a real mapping reduction HALT <=m K, and diagnosed a broken reduction
+
+
+    Next: no more training wheels. Sealed cases, no labels, and one final case you have never seen.'

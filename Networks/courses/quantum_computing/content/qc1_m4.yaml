@@ -1,0 +1,153 @@
+# UCS619 QC1-M4 - Linear Combinations, Span and Basis Coordinates
+# Source: UCS619_ARC1_DESIGN_CONTRACTED.md section 3 (QC1-M4) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.2 and 5.
+mission:
+  id: QC1-M4
+  title: Linear Combinations, Span and Basis Coordinates
+  entry: >-
+    A quantum state is always written relative to a set of basis states. This mission makes the idea precise: build vectors from others, decide when a set reaches everywhere, and read a vector's coordinates in different bases.
+  exit: >-
+    Express vectors as combinations of basis vectors and reason about span and linear independence.
+stages:
+  - id: QC1-M4-S1
+    cls: F
+    title: Combine basis arrows
+    teaching: |
+      A **linear combination** of `v1` and `v2` is `a v1 + b v2` for numbers `a, b`. Geometrically you scale each arrow and place them head to tail. Here `b1 = (1, 1)` and `b2 = (1, -1)` (real vectors drawn in the plane). Change `a` and `b` and watch the resultant.
+    interaction:
+      kind: form
+      lab: span
+      lab_args: {op: combo}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "With a = 1 and b = 1, a b1 + b b2 equals:"
+          options: {a: "(2, 0)", b: "(0, 2)", c: "(1, 1)"}
+          feedback: {a: "Correct: (1,1) + (1,-1) = (2, 0).", b: "That would be a = 1, b = -1.", c: "That is b1 alone."}
+      note: "Formative. Nothing here is scored."
+  - id: QC1-M4-S2
+    cls: G
+    title: Span
+    teaching: |
+      The **span** of a set of vectors is the set of all their linear combinations. In the plane, two vectors that are *not* on the same line span the whole plane; two vectors on the same line (collinear) span only that line. The determinant of the matrix with the vectors as columns tests this: nonzero means independent directions.
+
+      Classify the two candidate sets and give their determinants.
+    interaction:
+      kind: form
+      lab: span
+      lab_args: {op: span, ind_pair: [[1, 1], [0, 1]], col_pair: [[1, 1], [2, 2]]}
+      blocks:
+        - name: span
+          type: classify
+          prompt: "A = {(1, 0), (0, 1)}; B = {(1, 0), (2, 0)}. What does each span?"
+          items: {A: "Set A", B: "Set B"}
+          categories: {plane: "All of R^2", line: "Only a line (the x-axis)"}
+        - name: det
+          type: numeric
+          fields: {dA: "det of A = (1,0),(0,1)", dB: "det of B = (1,0),(2,0)"}
+    gate:
+      kind: composite
+      parts:
+        span: {kind: classify, key: {A: plane, B: line}}
+        det: {kind: numeric, key: {dA: 1, dB: 0}, tol: 1.0e-9}
+      hints:
+        - "Check whether the second vector points in a new direction."
+        - "det [[1,0],[0,1]] = 1 and det [[1,2],[0,0]] = 0."
+      item_feedback: {"span:B": "(2, 0) is just a multiple of (1, 0): every combination stays on the x-axis."}
+      reveal: "A spans all of R^2 (determinant 1 is nonzero). B spans only the x-axis, because (2, 0) = 2(1, 0) (determinant 0)."
+  - id: QC1-M4-S3
+    cls: G
+    title: Solve for coordinates in a nonstandard basis
+    teaching: |
+      To express a target in a nonstandard basis, solve for the coefficients. For `b1 = (1, 1)`, `b2 = (1, -1)` and target `(3, 1)`, we need `a b1 + b b2 = (3, 1)`, i.e. `a + b = 3` and `a - b = 1`. Adding the equations gives `2a = 4`, so `a = 2`, then `b = 1`. Check by substituting back. The lab shows the same method for other targets. **Your task:** use the same basis `b1 = (1, 1)`, `b2 = (1, -1)` for the target `(5, 3)` (a target the lab does not show).
+    interaction:
+      kind: form
+      lab: span
+      lab_args: {op: solve}
+      blocks:
+        - name: coef
+          type: numeric
+          fields: {a: "Coefficient a of b1", b: "Coefficient b of b2"}
+    gate:
+      kind: numeric
+      key: {a: 4, b: 1}
+      tol: 1.0e-9
+      hints:
+        - "Write one equation per coordinate for the target (5, 3), exactly as in the worked example."
+        - "Add the two equations to eliminate b, find a, then substitute to find b, and check by rebuilding (5, 3)."
+      reveal: "a + b = 5 and a - b = 3 give 2a = 8, so a = 4 and b = 1. Check: 4(1,1) + 1(1,-1) = (4+1, 4-1) = (5, 3)."
+  - id: QC1-M4-S4
+    cls: G
+    title: Linear independence
+    teaching: |
+      Vectors are **linearly independent** if the only combination giving the zero vector is the trivial one (all coefficients 0). For two vectors in the plane, independence is equivalent to a nonzero determinant. Classify and compute for A = {(1, 1), (1, -1)} and B = {(1, 2), (2, 4)}.
+    interaction:
+      kind: form
+      lab: span
+      lab_args: {op: indep, pairs: {"C": [[2, 1], [1, 1]], "D": [[1, 3], [2, 6]]}}
+      blocks:
+        - name: ind
+          type: classify
+          prompt: "Independent or dependent?"
+          items: {A: "A = (1,1), (1,-1)", B: "B = (1,2), (2,4)"}
+          categories: {independent: "Linearly independent", dependent: "Linearly dependent"}
+        - name: det
+          type: numeric
+          fields: {dA: "det of A", dB: "det of B"}
+    gate:
+      kind: composite
+      parts:
+        ind: {kind: classify, key: {A: independent, B: dependent}}
+        det: {kind: numeric, key: {dA: -2, dB: 0}, tol: 1.0e-9}
+      hints:
+        - "Compute det = (first x of vector 1)(second y of vector 2) - (x of vector 2)(y of vector 1)."
+        - "A: 1(-1) - 1(1) = -2. B: 1(4) - 2(2) = 0."
+      item_feedback: {"ind:B": "(2, 4) = 2 (1, 2): the second vector is a multiple of the first."}
+      reveal: "A: det = 1(-1) - 1(1) = -2, nonzero: independent. B: det = 1(4) - 2(2) = 0 and (2,4) = 2(1,2): dependent."
+  - id: QC1-M4-S5
+    cls: F
+    title: A vector is not its coordinates
+    teaching: |
+      The same geometric vector has different coordinates in different bases. Hold the vector `(3, 1)` fixed and switch the basis: the coordinate labels change, the vector does not. This distinction (a vector versus its coordinate list in a chosen basis) is central when we change measurement basis in Arc 3.
+    interaction:
+      kind: form
+      lab: span
+      lab_args: {op: basis}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "When the basis changes from the standard basis to {(1,1),(1,-1)}, the vector itself:"
+          options: {a: "stays the same; only its coordinates change", b: "changes into a different vector", c: "becomes undefined"}
+          feedback: {a: "Correct.", b: "Only the description changed; the arrow in the plane is the same.", c: "A basis of the same space describes every vector."}
+      note: "Formative. Nothing here is scored."
+  - id: QC1-M4-S6
+    cls: G
+    title: Mission gate - diagnose and solve
+    teaching: |
+      A learner solved the target `(4, 2)` in the basis `b1 = (1, 1)`, `b2 = (1, -1)` and reported `(a, b) = (6, 2)`. Diagnose that answer, then solve the target yourself.
+    interaction:
+      kind: form
+      blocks:
+        - name: diag
+          type: choice
+          prompt: "Check: 6(1,1) + 2(1,-1) = (8, 4), not (4, 2). What went wrong?"
+          options: {half: "Each reported coefficient is twice too large: the sum and the difference were not divided by 2.", swap: "The coefficients were swapped: a and b were exchanged.", norm: "The basis vectors were not normalized.", dep: "The basis is dependent."}
+        - name: coef
+          type: numeric
+          fields: {a: "Coefficient a of b1", b: "Coefficient b of b2"}
+    gate:
+      kind: composite
+      parts:
+        diag: {kind: choice, key: half}
+        coef: {kind: numeric, key: {a: 3, b: 1}, tol: 1.0e-9}
+      hints:
+        - "a + b = 4 and a - b = 2."
+        - "Adding gives 2a = 6, so a = 3, then b = 1; substitute to check you rebuild (4, 2)."
+      wrong_feedback: {swap: "Swapping (6, 2) gives (2, 6): 2(1,1) + 6(1,-1) = (8, -4), which is also not (4, 2).", norm: "Normalization is not required to express coordinates in a basis.", dep: "det[(1,1),(1,-1)] = -2, so this basis is independent."}
+      reveal: "a + b = 4 and a - b = 2 give a = 3, b = 1. Check: 3(1,1) + 1(1,-1) = (4, 2). The reported (6, 2) is twice the correct pair: the sum 4 and the difference 2 were used as a and b without dividing by 2."
+worked_example:
+  title: Target (3, 1) in the basis (1,1), (1,-1)
+  text: "a + b = 3, a - b = 1, so a = 2 and b = 1; substitution returns (3, 1)."
+misconceptions:
+  - A vector is its coordinates.
+  - Any two vectors span the plane.
+  - Dependent vectors can still be a basis.

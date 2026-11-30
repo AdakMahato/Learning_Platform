@@ -1,0 +1,98 @@
+id: CC14-M2
+type: lab
+arc: Arc 14 — Make Language Do Work · Practical language workflows, knowledge extraction, extractive summarization, sentiment analysis, controlled generation, and interactive fiction
+experience_number: '14.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Extract What the Station Needs to Know
+short_description: 'The night supervisor wants a table, not a paragraph: who did what to which device, when, with a pointer back to the exact words. Build extraction patterns, read their output and measure their mistakes.'
+difficulty: beginner
+estimated_time: 16
+objectives:
+- A recorded extraction prediction, time/person/keyword counts, character spans for sentence 1, an event table with missing fields, extraction precision and recall, and an extraction report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC14-M2-S1
+  title: What Could a Pattern Find?
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M2-S1
+    view: predict_fields
+    intro: Record a prediction of extractable fields.
+- type: visualization
+  design_id: CC14-M2-S2
+  title: Times
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M2-S2
+    view: times
+    intro: Apply the time pattern and decide validity.
+- type: visualization
+  design_id: CC14-M2-S3
+  title: People
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M2-S3
+    view: people
+    intro: Apply the person pattern and count mentions versus people.
+- type: visualization
+  design_id: CC14-M2-S4
+  title: Devices, Incidents, Actions
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M2-S4
+    view: keywords
+    intro: Count keyword matches and compare with the earlier prediction.
+- type: visualization
+  design_id: CC14-M2-S5
+  title: Point at the Words
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M2-S5
+    view: spans
+    intro: Record character spans for sentence 1.
+- type: visualization
+  design_id: CC14-M2-S6
+  title: Build the Event Table
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M2-S6
+    view: events
+    intro: Turn sentences with an action into event rows and mark missing fields.
+- type: visualization
+  design_id: CC14-M2-S7
+  title: How Good Is the Extraction?
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M2-S7
+    view: extract_eval
+    intro: Compute precision and recall against annotation.
+- type: visualization
+  design_id: CC14-M2-S8
+  title: File the Extraction Report
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M2-S8
+    view: extract_report
+    intro: Commit the schema and the numbers.
+- type: completion
+  title: Facts With Footnotes
+  content: '✓ Calculated: R14 yields 6 times, 4 person mentions (2 people), 12 device mentions, 5 incident mentions and 4 actions (31 mentions); 4 events, one missing its time; 30 of 31 mentions are correct (precision 0.9677, recall 1.0).
+
+
+    ✓ Interpretation: every extracted value points at its characters.
+
+
+    ✓ Limitation: ''station'' is mistaken for a device.
+
+
+    *Next: read the tone.*'

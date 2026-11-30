@@ -1,0 +1,101 @@
+id: CC7-M5
+type: investigation
+arc: Arc 7 — Every Spike Tells a Story · leaky integrate-and-fire neurons and spike codes
+experience_number: '7.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: The Rate-Code Arcade
+short_description: Decode spike counts over a chosen duration. Compute rate with correct denominator and compare intensities.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Compute rate with correct denominator and compare intensities.
+- 'Work through real computations in: Choose the Window; Same Rate, Different Pattern; Intensity Sweep; Tuning Curve.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC7-M5-S1
+  title: Count the Events
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: rate
+    view: count
+    intro: Calculate rate=N/T. Select a window over a raster.
+- type: visualization
+  design_id: CC7-M5-S2
+  title: Choose the Window
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: rate
+    view: window
+    intro: Observe rate estimates change with window duration. Change window width.
+- type: visualization
+  design_id: CC7-M5-S3
+  title: Same Rate, Different Pattern
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: rate
+    view: pattern
+    intro: Compare trains with equal count but different intervals. Choose two raster templates.
+- type: visualization
+  design_id: CC7-M5-S4
+  title: Intensity Sweep
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: rate
+    view: sweep
+    intro: Run a current-amplitude sweep. Change stimulus amplitude.
+- type: visualization
+  design_id: CC7-M5-S5
+  title: Tuning Curve
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: rate
+    view: tuning
+    intro: Read preferred intensity and saturation. Pick peak and plateau ranges.
+- type: visualization
+  design_id: CC7-M5-S6
+  title: Trial Variability
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: rate
+    view: trials
+    intro: Compare repeated deterministic/noisy trial sets. Change trial count or noise setting.
+- type: visualization
+  design_id: CC7-M5-S7
+  title: Decode the Label
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: rate
+    view: decode
+    intro: Use a defined rate threshold to classify a synthetic stimulus. Adjust decoder threshold using training examples only.
+- type: visualization
+  design_id: CC7-M5-S8
+  title: Rate Is Not Energy
+  component: cc7_code_lab
+  require_completion: true
+  config:
+    mode: rate
+    view: energy
+    intro: Avoid unsupported energy-efficiency claims from spike count alone. Audit claims against available data.
+- type: completion
+  title: Rates Counted
+  content: '✓ Calculated: A rate is N/T over an inclusive window: the same train gives 2/30 and 3/30 over two halves; equal counts can hide different spacing (close versus
+    far pairs).
+
+
+    ✓ Interpretation: Rate coding keeps how many spikes, not when; a rate decoder calibrated on calibration cases must be scored once on held-out cases; a spike count is not
+    an energy measurement.
+
+
+    ✓ Limitation: Eight trials estimate, but do not fix, the true rate; synthetic families only.
+
+
+    *Next: timing codes.*'

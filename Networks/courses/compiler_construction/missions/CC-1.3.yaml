@@ -1,0 +1,110 @@
+id: CC-1.3
+type: puzzle
+arc: Arc 1 — Design Your Own Language
+experience_number: '1.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 7
+title: What Counts as a Word?
+short_description: Divide source text into lexical pieces and learn the critical distinction between a lexeme (the actual text) and its token category (its kind).
+difficulty: beginner
+estimated_time: 50
+objectives:
+  - Mark lexical boundaries in raw source text and define lexeme and token category precisely.
+  - Distinguish lexeme from token category for every lexical unit in a line of ForgeLang.
+  - Classify keywords, identifiers, literals, operators, and delimiters, including the case-sensitivity trap.
+concepts:
+  - Lexeme
+  - Token
+  - Token Category
+  - Keyword
+  - Identifier
+  - Literal
+  - Operator
+  - Delimiter
+stages:
+  - type: visualization
+    title: "Raw Source Stream"
+    component: cc_lexeme_lens
+    require_completion: true
+    config:
+      mode: raw_source
+
+  - type: visualization
+    title: "Boundary Marker"
+    component: cc_lexeme_lens
+    require_completion: true
+    config:
+      mode: boundary_marker
+
+  - type: visualization
+    title: "Introducing: Lexeme"
+    component: cc_lexeme_lens
+    require_completion: true
+    config:
+      mode: introduce_lexeme
+
+  - type: visualization
+    title: "Introducing: Token Category"
+    component: cc_lexeme_lens
+    require_completion: true
+    config:
+      mode: introduce_token_category
+
+  - type: visualization
+    title: "Lexeme/Token Lens"
+    component: cc_lexeme_lens
+    require_completion: true
+    config:
+      mode: lexeme_token_lens
+
+  - type: visualization
+    title: "Token Detective"
+    component: cc_lexeme_lens
+    require_completion: true
+    config:
+      mode: token_detective
+
+  - type: visualization
+    title: "Keyword vs Identifier"
+    component: cc_lexeme_lens
+    require_completion: true
+    config:
+      mode: keyword_vs_identifier
+
+  - type: visualization
+    title: "Word Factory Game"
+    component: cc_lexeme_lens
+    require_completion: true
+    config:
+      mode: word_factory
+
+  - type: visualization
+    title: "What a Lexer Will Eventually Do"
+    component: cc_lexeme_lens
+    require_completion: true
+    config:
+      mode: lexer_preview
+
+  - type: visualization
+    title: "Construction Assessment"
+    component: cc_lexeme_lens
+    require_completion: true
+    config:
+      mode: construction_assessment
+
+  - type: completion
+    title: "Lexeme ≠ Token Category"
+    content: >
+      ✓ Marked lexical boundaries in raw source
+
+
+      ✓ Defined lexeme (the actual text) and distinguished it from token category (its kind)
+
+
+      ✓ Classified keywords, identifiers, literals, operators, and delimiters
+
+
+      ✓ Constructed a full lexeme/category mapping for a real line of ForgeLang
+
+
+      Next: **Design ForgeLang** - become the language designer yourself.

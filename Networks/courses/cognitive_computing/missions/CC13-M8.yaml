@@ -1,0 +1,95 @@
+id: CC13-M8
+type: capstone
+arc: Arc 13 — The Structure Beneath Language · Grammar, parsing, ambiguity, semantic representation, and interpretation
+experience_number: '13.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Translate a New Report into Meaning
+short_description: 'A field report arrives that you have never seen: ''the operator reported a leak near the valve with the gauge''. Tokenise, parse, count the readings, build frames with provenance, filter by meaning, apply the policy, check two more sentences and file an interpretation a supervisor can audit.'
+difficulty: advanced
+estimated_time: 28
+objectives:
+- Tokens and categories, parse count and structure, parser effort, three frames, semantic filtering, the policy choice with flags, two further sentences (one clean, one anomalous with repairs) and the committed meaning report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC13-M8-S1
+  title: Open the Field Report
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M8-S1
+    view: x_open
+    intro: Tokenise and categorise X.
+- type: visualization
+  design_id: CC13-M8-S2
+  title: Parse It and Count the Readings
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M8-S2
+    view: x_parse
+    intro: Enumerate X's parses and their shape.
+- type: visualization
+  design_id: CC13-M8-S3
+  title: What Did the Parser Spend?
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M8-S3
+    view: x_trace
+    intro: Read the trace metrics for the first parse.
+- type: visualization
+  design_id: CC13-M8-S4
+  title: Three Frames with Provenance
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M8-S4
+    view: x_frames
+    intro: Build all three readings' frames.
+- type: visualization
+  design_id: CC13-M8-S5
+  title: Filter by Meaning
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M8-S5
+    view: x_filter
+    intro: Type-check the three frames.
+- type: visualization
+  design_id: CC13-M8-S6
+  title: Choose, and Keep the Flag
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M8-S6
+    view: x_choose
+    intro: Apply LA to the valid readings and record flags.
+- type: visualization
+  design_id: CC13-M8-S7
+  title: Two More Sentences
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M8-S7
+    view: y_z
+    intro: Interpret Y and Z.
+- type: visualization
+  design_id: CC13-M8-S8
+  title: Commit the Meaning Report
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M8-S8
+    view: commit
+    intro: Assemble and commit; refuse when evidence is missing.
+- type: completion
+  title: Report Understood
+  content: '✓ Calculated: X has 11 tokens, 3 parses (8 productions, 19 nodes each), 2 semantically valid readings; the parser finds the first parse in 11 tries and 16 matches; LA picks R1 and the `ambiguous` flag stays; Y is unambiguous; Z needs one of 5 single-word repairs.
+
+
+    ✓ Interpretation: understanding here means a typed, token-linked frame plus honest flags.
+
+
+    ✓ Limitation: toy grammar, five verbs. Arc 13 complete.'

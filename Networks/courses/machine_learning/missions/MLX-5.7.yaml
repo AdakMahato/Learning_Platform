@@ -1,0 +1,406 @@
+id: MLX-5.7
+
+type: workshop
+
+arc: "Arc 5 — Classification"
+
+experience_number: "5.7"
+
+experience_index_in_arc: 7
+
+experience_count_in_arc: 7
+
+title: "Build the Classifier"
+
+short_description: "A subscription company wants to know who's about to leave. Build the whole system, then defend a deployment decision."
+
+difficulty: advanced
+
+estimated_time: 60
+
+prerequisites: []
+
+objectives:
+  - "Independently frame a classification problem: target, positive class, features, and success criterion."
+  - "Fit a real LogisticRegression, distinguish predict_proba() from predict(), and choose a threshold with justified reasoning."
+  - "Compute and interpret accuracy, precision, recall, F1, and AUC together rather than trusting one metric."
+  - "Diagnose a flawed classifier result and produce a structured, defensible final recommendation."
+
+concepts:
+  - "Classification workflow"
+  - "Stratified split"
+  - "Logistic regression"
+  - "Model review"
+
+stages:
+  - type: text
+    title: "TelcoFit: Who's About to Leave?"
+    content: >
+      **TelcoFit**, a subscription fitness app, wants to know which customers are likely to **churn**
+      (cancel) next month, using each customer's `tenure_months` and `monthly_charges`. No scaffolding
+      checklist this time - you drive the whole workflow, one real decision at a time.
+
+  - type: question
+    question: "PROBLEM FRAMING: what is the target here, what are its classes, and which class should be treated as 'Positive'? Explain your choice of positive class."
+    feedback: >
+      The target is `churned` (Yes/No). The classes are Churned and Stayed. Churned should be the positive
+      class - it's the rare, business-critical outcome TelcoFit actually wants to catch, which is exactly
+      the convention this whole arc has used for "the thing worth detecting" (Late, Fraud, Spam).
+
+  - type: question
+    question: "What features do you have, and what would define SUCCESS for this classifier from a business standpoint - not just a metric name, an actual criterion?"
+    feedback: >
+      Features: tenure_months and monthly_charges. A reasonable success criterion centers on RECALL for
+      churned customers (catching most people who are about to leave, so a retention team can act) while
+      keeping precision high enough that the retention team isn't wasting most of its effort on customers
+      who were never going to leave anyway - exactly the precision/recall tension from MLX-5.5.
+
+  - type: text
+    title: "A First Look at the Data"
+    content: >
+      26 historical customers, no missing values, no duplicates, both features already numeric (no
+      encoding needed) - a cleaner starting point than Arc 3's messy datasets, but still worth checking
+      before building anything, exactly per the Arc 3 habit.
+
+
+      Class distribution in this historical sample: 13 Stayed, 13 Churned - deliberately balanced for
+      training. Real-world churn is usually far more imbalanced than this (most customers stay most
+      months) - keep MLX-5.6's lesson in mind for later.
+
+  - type: question
+    question: "DATA INSPECTION: given what you just read, is there any cleaning or encoding work left to do before splitting? Why or why not?"
+    feedback: >
+      No cleaning or encoding is needed here - no missing values, no duplicates, and both features are
+      already numeric. Worth explicitly checking anyway: skipping this step out of habit (rather than
+      confirming it) is exactly the kind of shortcut Arc 3 warned against.
+
+  - type: visualization
+    title: "Split the Data"
+    component: ml_data_split_lab
+    require_completion: true
+    config:
+      instance_id: ml057_split
+      total: 100
+
+  - type: concept
+    title: "Stratified Splitting"
+    content: >
+      **A stratified split tries to preserve class proportions across the subsets.**
+    sections:
+      - title: "Why it matters here"
+        content: "With a 50/50 balanced training set, a plain random split usually keeps proportions close anyway - but with real-world imbalanced churn data (say, 95% stay / 5% churn), a plain random split can easily leave a validation or test set with almost no churned examples at all, making it impossible to evaluate recall meaningfully. Stratified splitting deliberately keeps each split's class ratio close to the full dataset's ratio, so this doesn't happen."
+
+  - type: question
+    question: "Before seeing the code: what do you think `model.fit(X_train, y_train)` will do here, specifically?"
+    feedback: "Keep your guess in mind - you're about to fit a real LogisticRegression and see exactly what it produces."
+
+  - type: text
+    title: "Logistic Regression, in Code"
+    content: >
+      ```python
+
+      from sklearn.linear_model import LogisticRegression
+
+
+      model = LogisticRegression()
+
+      model.fit(X_train, y_train)
+
+      ```
+
+
+      `fit()` learns the model's parameters (a slope-like coefficient for each feature, plus an intercept)
+      from the training data - exactly the same word, and the same idea, as every `fit()` you've used since
+      Arc 1.
+
+  - type: visualization
+    title: "Fit and Inspect Probabilities"
+    component: ml_logistic_fit_lab
+    require_completion: true
+    config:
+      instance_id: ml057_fit
+      section: fit_predict
+      feature_names: ["tenure_months", "monthly_charges"]
+      class_names: ["Stayed", "Churned"]
+      x:
+        - [24, 45]
+        - [36, 50]
+        - [48, 40]
+        - [60, 55]
+        - [30, 60]
+        - [42, 48]
+        - [55, 52]
+        - [20, 58]
+        - [65, 45]
+        - [38, 50]
+        - [15, 70]
+        - [10, 65]
+        - [22, 75]
+        - [2, 90]
+        - [3, 85]
+        - [5, 95]
+        - [1, 100]
+        - [4, 80]
+        - [6, 88]
+        - [2, 92]
+        - [8, 75]
+        - [3, 98]
+        - [5, 83]
+        - [12, 60]
+        - [18, 55]
+        - [25, 50]
+      y: [0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1]
+      test_x:
+        - [28, 47]
+        - [50, 42]
+        - [33, 55]
+        - [58, 50]
+        - [45, 49]
+        - [16, 68]
+        - [20, 72]
+        - [2, 95]
+        - [4, 90]
+        - [3, 82]
+        - [6, 78]
+        - [1, 99]
+        - [14, 58]
+        - [20, 53]
+      test_y: [0,0,0,0,0,0,0,1,1,1,1,1,1,1]
+
+  - type: concept
+    title: "predict_proba() vs. predict()"
+    content: >
+      `predict_proba()` gives you a probability for every example - no decision has been made yet.
+      `predict()` applies a threshold (0.5 by default) to those same probabilities to produce a final
+      class. This is exactly MLX-5.3's core lesson, now inside real scikit-learn code.
+
+  - type: visualization
+    title: "Choose a Threshold, Get Predictions"
+    component: ml_logistic_fit_lab
+    require_completion: true
+    config:
+      instance_id: ml057_predict
+      section: predict_class
+      feature_names: ["tenure_months", "monthly_charges"]
+      class_names: ["Stayed", "Churned"]
+      x:
+        - [24, 45]
+        - [36, 50]
+        - [48, 40]
+        - [60, 55]
+        - [30, 60]
+        - [42, 48]
+        - [55, 52]
+        - [20, 58]
+        - [65, 45]
+        - [38, 50]
+        - [15, 70]
+        - [10, 65]
+        - [22, 75]
+        - [2, 90]
+        - [3, 85]
+        - [5, 95]
+        - [1, 100]
+        - [4, 80]
+        - [6, 88]
+        - [2, 92]
+        - [8, 75]
+        - [3, 98]
+        - [5, 83]
+        - [12, 60]
+        - [18, 55]
+        - [25, 50]
+      y: [0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1]
+      test_x:
+        - [28, 47]
+        - [50, 42]
+        - [33, 55]
+        - [58, 50]
+        - [45, 49]
+        - [16, 68]
+        - [20, 72]
+        - [2, 95]
+        - [4, 90]
+        - [3, 82]
+        - [6, 78]
+        - [1, 99]
+        - [14, 58]
+        - [20, 53]
+      test_y: [0,0,0,0,0,0,0,1,1,1,1,1,1,1]
+
+  - type: visualization
+    title: "Confusion Matrix at Threshold 0.5"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml057_confusion
+      section: sort
+      positive_label: Churned
+      examples:
+        - {id: "C1 (tenure=16, charges=68)", actual: Stayed, predicted: Churned}
+        - {id: "C2 (tenure=20, charges=72)", actual: Stayed, predicted: Stayed}
+        - {id: "C3 (tenure=2, charges=95)", actual: Churned, predicted: Churned}
+        - {id: "C4 (tenure=4, charges=90)", actual: Churned, predicted: Churned}
+        - {id: "C5 (tenure=3, charges=82)", actual: Churned, predicted: Churned}
+        - {id: "C6 (tenure=6, charges=78)", actual: Churned, predicted: Churned}
+        - {id: "C7 (tenure=1, charges=99)", actual: Churned, predicted: Churned}
+        - {id: "C8 (tenure=14, charges=58)", actual: Churned, predicted: Stayed}
+        - {id: "C9 (tenure=20, charges=53)", actual: Churned, predicted: Churned}
+        - {id: "C10 (tenure=28, charges=47)", actual: Stayed, predicted: Stayed}
+
+  - type: visualization
+    title: "Accuracy"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml057_accuracy
+      metric: accuracy
+      mode: independent
+      inputs: {tp: 6, tn: 6, fp: 1, fn: 1}
+
+  - type: visualization
+    title: "Precision"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml057_precision
+      metric: precision
+      mode: independent
+      inputs: {tp: 6, fp: 1}
+
+  - type: visualization
+    title: "Recall"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml057_recall
+      metric: recall
+      mode: independent
+      inputs: {tp: 6, fn: 1}
+
+  - type: visualization
+    title: "F1"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml057_f1
+      metric: f1
+      mode: independent
+      inputs: {precision: 0.857, recall: 0.857}
+
+  - type: text
+    title: "Not Displayed as Numbers Alone"
+    content: >
+      At threshold 0.5: accuracy ≈ 0.86, precision ≈ 0.86, recall ≈ 0.86, F1 ≈ 0.86 - all landing close
+      together here because this test set happens to be fairly balanced (7 Stayed, 7 Churned). That won't
+      always be true - watch what happens as you move the threshold next.
+
+  - type: visualization
+    title: "Threshold Selection"
+    component: ml_probability_threshold
+    require_completion: true
+    config:
+      instance_id: ml057_threshold
+      mode: sweep
+      default_threshold: 0.5
+      show_metrics: ["accuracy", "precision", "recall", "f1"]
+      min_tries: 3
+      probabilities: [0.092, 0.001, 0.024, 0.0, 0.002, 0.539, 0.287, 0.95, 0.93, 0.953, 0.914, 0.957, 0.706, 0.384]
+      actuals: [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1]
+
+  - type: question
+    question: "What threshold would you actually deploy for TelcoFit's retention team, and why? Use the numbers you just saw, not a guess."
+    feedback: >
+      A defensible answer names a specific threshold and cites the tradeoff directly: a lower threshold
+      (e.g. 0.3) catches every churner (recall=1.0) at the cost of one extra false alarm (precision=0.875);
+      a higher threshold (e.g. 0.7) never wastes a retention offer on a false alarm (precision=1.0) but
+      misses one real churner (recall=0.857). Given that a missed churner is a lost customer while a false
+      alarm just costs one unnecessary offer, a lower threshold is often the more defensible choice here -
+      but a reasonable case for the higher threshold (protecting the team's credibility/budget) is also
+      acceptable if justified.
+
+  - type: visualization
+    title: "ROC Curve and AUC"
+    component: ml_probability_threshold
+    require_completion: true
+    config:
+      instance_id: ml057_roc
+      mode: sweep
+      default_threshold: 0.5
+      show_roc: true
+      show_metrics: ["recall", "fpr"]
+      min_tries: 3
+      probabilities: [0.092, 0.001, 0.024, 0.0, 0.002, 0.539, 0.287, 0.95, 0.93, 0.953, 0.914, 0.957, 0.706, 0.384]
+      actuals: [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1]
+
+  - type: question
+    question: "This model's AUC is about 0.98. What does that tell you - and what does it NOT tell you?"
+    feedback: >
+      An AUC of 0.98 says the model ranks churned customers above non-churned customers correctly almost
+      every time, across every possible threshold - very strong separation. It does NOT mean 98% accuracy,
+      and it does NOT tell you which single threshold to deploy - that decision still requires the
+      precision/recall/cost reasoning from the previous stage.
+
+  - type: text
+    title: "MODEL REVIEW: A Different Result"
+    content: >
+      A colleague built a SEPARATE churn classifier on TelcoFit's real, fully imbalanced production data
+      (950 Stayed, 50 Churned) and reports:
+
+
+      **Accuracy = 96%, Precision = 90%, Recall = 15%, F1 = 0.26, AUC = 0.58**
+
+  - type: question
+    question: "Diagnose this result. What's actually wrong here, and what's your evidence?"
+    feedback: >
+      The headline accuracy (96%) is inflated by class imbalance, just like MLX-5.6's fraud baseline -
+      with 95% of customers staying, even a weak model looks accurate. The real evidence of a problem is
+      recall=15% (missing 85% of actual churners - the entire point of building this) and AUC=0.58 (barely
+      better than random guessing at ranking churners above stayers). High precision alone doesn't save
+      it: a model that rarely predicts positive, and is usually right when it does, can still miss almost
+      everyone who was actually going to churn.
+
+  - type: question
+    question: "FINAL BRIEFING (1/4) — CLASSIFICATION MODEL REVIEW: state the problem, target, and positive class; then the class distribution you trained and tested on."
+    feedback: "A strong answer names churn prediction as the problem, `churned` as the target, Churned as the positive class, and the 13/13 (train) vs. 7/7 (test) balance actually used - while noting that real deployment data would likely be far more imbalanced."
+
+  - type: question
+    question: "FINAL BRIEFING (2/4) — chosen model, threshold, and the resulting accuracy, precision, recall, F1, and AUC at that threshold."
+    feedback: "A strong answer names LogisticRegression, states the specific threshold chosen in the earlier stage (not just '0.5' by default, unless that was the genuine choice), and reports all five metrics together rather than leading with only the most flattering one."
+
+  - type: question
+    question: "FINAL BRIEFING (3/4) — what is the most important type of error for this classifier, and what is the main remaining risk?"
+    feedback: "A strong answer names false negatives (missed churners) as the costlier error for a retention use case, and names a genuine risk - e.g. this model was trained on a small, artificially balanced sample and may behave differently on real, more imbalanced production data."
+
+  - type: question
+    question: "FINAL BRIEFING (4/4) — DEPLOYMENT RECOMMENDATION: would you deploy this classifier, and under what threshold? Justify using the full body of evidence, not the single best-looking number."
+    feedback: >
+      There's no single required answer. A strong recommendation weighs accuracy, precision, recall, F1,
+      and AUC together, ties the threshold choice to a real business tradeoff (cost of a missed churner vs.
+      cost of a false retention offer), and is explicit about the risk that production data may look very
+      different from this balanced training sample.
+
+  - type: completion
+    title: "YOU CAN NOW BUILD AND DEFEND A CLASSIFICATION SYSTEM"
+    content: >
+      ✓ Framed a classification problem from scratch: target, positive class, features, success criterion
+
+      ✓ Fit a real LogisticRegression and distinguished predict_proba() from predict()
+
+      ✓ Computed accuracy, precision, recall, F1, and AUC together on the same model
+
+      ✓ Chose and justified a deployment threshold using real cost tradeoffs
+
+      ✓ Diagnosed a flawed classifier (inflated accuracy, real imbalance, weak AUC) from evidence
+
+      ✓ Produced a structured final recommendation, not a single-metric verdict
+
+
+      **Arc 5 complete.** You can now tell classification from regression, draw and interpret decision
+      boundaries, separate probability from decision, build and read a confusion matrix, reason about
+      precision/recall/F1 tradeoffs, evaluate classifiers honestly under class imbalance, and build a
+      complete classifier end to end.
+
+
+      We can now predict categories. But what if there are no categories to predict? What if we want the
+      machine to discover the structure for us?

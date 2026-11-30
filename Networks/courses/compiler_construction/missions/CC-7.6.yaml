@@ -1,0 +1,113 @@
+id: CC-7.6
+type: workshop
+arc: Arc 7 — Finding Meaning in Code
+experience_number: '7.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "Resolve Every Reference"
+short_description: "Resolve every use in whole programs - nested, shadowed, misordered, unresolved - and verify the complete binding map."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Resolve references across simple, nested and shadowed programs."
+  - "Explain unresolved uses and duplicate declarations in a binding map."
+  - "Follow a symbol id to all of its real references and produce a verified binding map."
+concepts:
+  - Name Resolution
+  - Binding
+  - Lookup
+stages:
+  - type: visualization
+    title: "Open the Cross-Reference Graph"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: open_graph
+
+  - type: visualization
+    title: "Reconstruct Declaration/Use Edges"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: reconstruct_edges
+
+  - type: visualization
+    title: "Resolve Simple References"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: resolve_simple
+
+  - type: visualization
+    title: "Resolve Nested References"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: resolve_nested
+
+  - type: visualization
+    title: "Resolve Shadowed References"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: resolve_shadowed
+
+  - type: visualization
+    title: "Source-Order Challenge"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: source_order
+
+  - type: visualization
+    title: "Unresolved Names"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: unresolved_names
+
+  - type: visualization
+    title: "Duplicate Names"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: duplicate_names
+
+  - type: visualization
+    title: "Follow a Symbol ID"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: follow_symbol
+
+  - type: visualization
+    title: "Trace a Use to Its Declaration"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: trace_to_declaration
+
+  - type: visualization
+    title: "Unfamiliar Whole-Program Resolution"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: whole_program
+
+  - type: visualization
+    title: "Verified Binding Map"
+    component: cc_arc7_m6_references
+    require_completion: true
+    config:
+      mode: verified_binding_map
+
+  - type: completion
+    title: "Resolve Every Reference: Complete"
+    content: >
+      ✓ Resolved references in simple, nested, shadowed and misordered programs
+
+      ✓ Explained unresolved names and duplicates
+
+      ✓ Produced a verified binding map
+
+      Next: assemble these steps into a complete semantic pass.

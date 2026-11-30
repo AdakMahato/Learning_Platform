@@ -1,0 +1,113 @@
+id: CC-9.5
+type: workshop
+arc: Arc 9 — Turning Code into Instructions
+experience_number: '9.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "Decisions Become Jumps"
+short_description: "Turn `if` and `if / else` into labels, conditional branches and jumps, with the join made explicit."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Lower conditionals into CJUMP, LABEL and JUMP."
+  - "Predict which path executes."
+  - "Repair swapped targets and a missing join jump."
+concepts:
+  - Labels
+  - Conditional Branch
+  - Join Point
+stages:
+  - type: visualization
+    title: "Identify the Boolean Condition"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: identify_condition
+
+  - type: visualization
+    title: "Introduce Labels"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: introduce_labels
+
+  - type: visualization
+    title: "Lower an if Without else"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: lower_if_only
+
+  - type: visualization
+    title: "Lower an if / else"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: lower_if_else
+
+  - type: visualization
+    title: "Predict the Branch Target"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: predict_branch
+
+  - type: visualization
+    title: "Build the Join Point"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: build_join
+
+  - type: visualization
+    title: "Why the Then-Region Jumps Over the Else"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: jump_over_else
+
+  - type: visualization
+    title: "Lower Nested Conditionals"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: nested_if
+
+  - type: visualization
+    title: "A Comparison Inside a Condition"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: condition_builders
+
+  - type: visualization
+    title: "Diagnose Swapped True/False Targets"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: swapped_targets
+
+  - type: visualization
+    title: "Repair a Missing Join Jump"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: missing_join_jump
+
+  - type: visualization
+    title: "Generalize: Decision → Explicit Control Flow"
+    component: cc_arc9_m5_control
+    require_completion: true
+    config:
+      mode: generalize_flow
+
+  - type: completion
+    title: "Decisions Become Jumps: Complete"
+    content: >
+      ✓ Lower conditionals into CJUMP, LABEL and JUMP.
+
+      ✓ Predict which path executes.
+
+      ✓ Repair swapped targets and a missing join jump.
+
+      Next: the following mission builds on this.

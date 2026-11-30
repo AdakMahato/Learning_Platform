@@ -1,0 +1,76 @@
+id: ML-071
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "What About the Intercept?"
+
+short_description: "y = 4x + 10. What does the model predict when x = 0 — and does that number even mean anything?"
+
+difficulty: intermediate
+
+estimated_time: 12
+
+prerequisites: []
+
+objectives:
+  - "Interpret the intercept as the model's predicted value when all included inputs are zero."
+  - "Recognize that the intercept is not always a practically meaningful number."
+
+concepts:
+  - "Intercept"
+
+stages:
+  - type: text
+    title: "The Other Number"
+    content: "In `y = 4x + 10`, what happens at `x = 0`?"
+
+  - type: question
+    question: "Using y = 4x + 10, what is y when x = 0?"
+    feedback: "y = 4(0) + 10 = 10. Whatever x's coefficient does, at x = 0 only the intercept remains."
+
+  - type: concept
+    title: "Reading the Intercept"
+    content: >
+      The **intercept** is the model's predicted target when all included input values are
+      zero - when that's a meaningful situation to imagine at all.
+    sections:
+      - title: "For delivery_time = 4(distance) + 10"
+        content: "At distance = 0 km, the model predicts 10 minutes - plausibly a base handling/prep time before travel even starts. That's a fairly meaningful number here."
+
+  - type: text
+    title: "When Zero Isn't Meaningful"
+    content: >
+      Now consider a model predicting house price from house size: `price = 3(size) + 40`.
+      At `size = 0`, the model predicts 40 (in whatever units price is measured in).
+
+  - type: question
+    question: "Does 'house size = 0' represent a real, meaningful house? What does that mean for interpreting this particular intercept?"
+    feedback: >
+      A house with 0 size doesn't exist in reality - so this intercept is a mathematical
+      artifact of extending the line back to x = 0, not a genuinely meaningful prediction. The
+      intercept is still part of the correct equation for interpolating within realistic sizes,
+      but "what does the model predict at size = 0" isn't a question worth taking literally here.
+
+  - type: concept
+    title: "The General Rule"
+    content: >
+      Always ask: **is x = 0 (or all inputs = 0) a realistic situation for this problem?**
+      Sometimes yes (a delivery with 0 km still needs prep time). Sometimes no (a house with 0
+      square feet). Either way, the intercept is a required part of the equation - the question
+      is only whether its specific *value* is worth interpreting on its own.
+
+  - type: completion
+    title: "YOU CAN NOW INTERPRET THE INTERCEPT"
+    content: >
+      ✓ Calculated a model's prediction at x = 0
+
+      ✓ Recognized when that prediction is practically meaningful, and when it isn't
+
+
+      You now understand the whole equation. Next: revisit an old friend from Arc 1 - the
+      residual - now inside a regression line.
+
+
+      Next: **Meet the Residual Again**

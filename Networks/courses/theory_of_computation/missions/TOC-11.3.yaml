@@ -1,0 +1,108 @@
+id: TOC-11.3
+type: lab
+arc: Arc 11 — Make the Rules Computable
+experience_number: '11.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Remove the Redundancy
+short_description: The Grammar Cleaning Conveyor - one systematic pipeline combining nullable analysis, epsilon-elimination, unit-elimination, and useless-symbol removal, in a verified order.
+difficulty: intermediate
+estimated_time: 45
+prerequisites:
+  - TOC-11.2
+objectives:
+  - Run a real, systematic grammar-cleaning pipeline, making genuine decisions at each stage before the engine verifies them.
+  - Inspect the before/after diff and explanation at every pipeline step.
+  - Confirm the pipeline correctly removes a genuinely useless symbol.
+  - Verify (never assume) why epsilon-elimination must run before unit-elimination.
+concepts:
+  - Grammar Simplification
+  - Transformation Order
+stages:
+  - type: visualization
+    title: "The Grammar Cleaning Conveyor"
+    component: grammar_cleaning_conveyor
+    require_completion: true
+    config:
+      mode: conveyor_intro
+      instance_id: toc113_intro
+
+  - type: visualization
+    title: "Nullable Analysis"
+    component: grammar_cleaning_conveyor
+    require_completion: true
+    config:
+      mode: pipeline_nullable_decision
+      instance_id: toc113_nulldecision
+
+  - type: visualization
+    title: "Epsilon-Removal Step"
+    component: grammar_cleaning_conveyor
+    require_completion: true
+    config:
+      mode: pipeline_epsilon_result
+      instance_id: toc113_epsresult
+
+  - type: visualization
+    title: "Unit-Production Analysis"
+    component: grammar_cleaning_conveyor
+    require_completion: true
+    config:
+      mode: pipeline_unit_decision
+      instance_id: toc113_unitdecision
+
+  - type: visualization
+    title: "Unit-Removal Step"
+    component: grammar_cleaning_conveyor
+    require_completion: true
+    config:
+      mode: pipeline_unit_result
+      instance_id: toc113_unitresult
+
+  - type: visualization
+    title: "Productivity Check"
+    component: grammar_cleaning_conveyor
+    require_completion: true
+    config:
+      mode: pipeline_productivity_decision
+      instance_id: toc113_proddecision
+
+  - type: visualization
+    title: "Reachability Check"
+    component: grammar_cleaning_conveyor
+    require_completion: true
+    config:
+      mode: pipeline_reachability_decision
+      instance_id: toc113_reachdecision
+
+  - type: visualization
+    title: "The Fully Cleaned Grammar"
+    component: grammar_cleaning_conveyor
+    require_completion: true
+    config:
+      mode: pipeline_final_clean
+      instance_id: toc113_finalclean
+
+  - type: visualization
+    title: "Why This Specific Order?"
+    component: grammar_cleaning_conveyor
+    require_completion: true
+    config:
+      mode: transformation_order_check
+      instance_id: toc113_ordercheck
+
+  - type: completion
+    title: "Remove the Redundancy — Complete"
+    content: >
+      ✓ Ran a real, systematic grammar-cleaning pipeline with genuine decisions at each step
+
+
+      ✓ Inspected before/after diffs and explanations throughout
+
+
+      ✓ Confirmed the pipeline removes a genuinely useless symbol
+
+
+      ✓ Verified why epsilon-elimination must precede unit-elimination
+
+      Your grammars are now clean. Next, we reshape them into Chomsky Normal Form.

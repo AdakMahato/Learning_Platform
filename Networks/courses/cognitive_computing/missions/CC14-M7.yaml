@@ -1,0 +1,108 @@
+id: CC14-M7
+type: investigation
+arc: Arc 14 — Make Language Do Work · Practical language workflows, knowledge extraction, extractive summarization, sentiment analysis, controlled generation, and interactive fiction
+experience_number: '14.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Let a Story Branch on Evidence
+short_description: A training drill at Pump Station 7 changes depending on what the report says. Derive story variables from the pipeline's outputs, follow the branches, test the graph's consistency and replay the held-out report.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- Story variables, transition-table counts, the R14 path, a threshold what-if, consistency checks, a broken-graph diagnosis, the R15 path and a validated story card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC14-M7-S1
+  title: Variables from Evidence
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M7-S1
+    view: variables
+    intro: Derive the story variables from R14.
+- type: visualization
+  design_id: CC14-M7-S2
+  title: The Transition Table
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M7-S2
+    view: table
+    intro: Count nodes, edges and endings of ST-1.
+- type: visualization
+  design_id: CC14-M7-S3
+  title: Play the Report
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M7-S3
+    view: play_r14
+    intro: Follow R14 through the graph.
+- type: visualization
+  design_id: CC14-M7-S4
+  title: Move the Threshold
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M7-S4
+    view: threshold
+    intro: See a one-point change flip the ending.
+- type: visualization
+  design_id: CC14-M7-S5
+  title: Is the Graph Consistent?
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M7-S5
+    view: checks
+    intro: Run the four checks on ST-1.
+- type: visualization
+  design_id: CC14-M7-S6
+  title: Find the Fault in a Broken Graph
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M7-S6
+    view: broken
+    intro: Diagnose ST-1B.
+- type: visualization
+  design_id: CC14-M7-S7
+  title: Replay the Held-Out Report
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M7-S7
+    view: replay_r15
+    intro: Compute variables and the path for R15.
+- type: visualization
+  design_id: CC14-M7-S8
+  title: Commit the Story Card
+  component: cc14_story_lab
+  require_completion: true
+  config:
+    stage: CC14-M7-S8
+    view: story_card
+    intro: Construct and commit the transition table.
+- type: visualization
+  design_id: CC14-M7-D1
+  title: A Night That Remembers
+  component: ccdepth_lab
+  require_completion: true
+  added_in: depth-gap
+  config:
+    stage: CC14-M7-D1
+    view: fiction
+    intro: 'Play a night at Station 12 where every choice changes the world, a choice made now can bite two turns later, and a rule check can prove the story still works.'
+- type: completion
+  title: Branches Checked
+  content: '✓ Calculated: R14 gives leak ✓, contained ✓, repeated alarm ✓, mood −2 and the path N1 → N2 → N4 → N5 → N8 (a −3 threshold sends it to N6 instead); ST-1 passes four consistency checks; the broken variant has an incomplete node and an unreachable node; R15''s path is N1 → N2 → N3 → N4 → N5 → N6.
+
+
+    ✓ Interpretation: a story is a state machine whose guards come from evidence.
+
+
+    ✓ Limitation: hand-written graph, fixed policy.
+
+
+    *Next: ship the workflow.*'

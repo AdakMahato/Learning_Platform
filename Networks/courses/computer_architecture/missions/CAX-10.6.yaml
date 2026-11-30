@@ -1,0 +1,97 @@
+id: CAX-10.6
+type: investigation
+arc: Arc 10 — The Address Isn't What You Think
+experience_number: '10.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: The Page Isn't There
+short_description: A TLB miss led to a page-table walk - and the page table says the page isn't present. This is not "just a TLB miss." Meet the page fault, its real recovery path, and why a tiny fault rate can still dominate performance.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - CAX-10.5
+objectives:
+  - Distinguish a TLB miss from a genuine page fault, using real evidence, before either is named.
+  - Trace the full, real recovery sequence - fault, resolve, retry - against actual changing state.
+  - Classify four situations (TLB hit; TLB miss+present; TLB miss+absent; present+wrong permission) by their real, different outcomes.
+  - Compute the expected page-fault cost from rate x penalty, and explain why a tiny rate can still matter.
+concepts:
+  - Page Fault
+  - Demand Paging
+  - Backing Storage
+  - Fault Recovery
+  - Instruction Retry
+stages:
+  - type: visualization
+    title: "Is This Just a TLB Miss?"
+    component: page_fault_lab
+    require_completion: true
+    config:
+      instance_id: cax10_6_vsfault
+      mode: tlb_miss_vs_fault
+
+  - type: text
+    title: "Page Fault, Named"
+    content: >
+      **Page fault** - the requested virtual page is not currently resident through a present physical mapping, so
+      the access cannot proceed normally and a recovery path is required.
+
+  - type: visualization
+    title: "Fault, Recover, Retry - With Real State"
+    component: page_fault_lab
+    require_completion: true
+    config:
+      instance_id: cax10_6_recovery
+      mode: recovery_walkthrough
+
+  - type: text
+    title: "Where Does the Page Actually Come From?"
+    content: >
+      In a demand-paged system, a page not resident in physical memory needs to be obtained from backing storage.
+      This course deliberately treats that transfer as a black box for now - the actual hardware/device mechanism
+      that performs it becomes the focus once we reach I/O.
+
+  - type: visualization
+    title: "Classify the Situation"
+    component: page_fault_lab
+    require_completion: true
+    config:
+      instance_id: cax10_6_comparison
+      mode: comparison_table
+
+  - type: visualization
+    title: "How Can Such a Tiny Rate Matter?"
+    component: page_fault_lab
+    require_completion: true
+    config:
+      instance_id: cax10_6_cost
+      mode: fault_cost_numerical
+      ordinary_access_ns: 100
+      page_fault_penalty_ms: 5
+      page_fault_rate: 0.0001
+
+  - type: choice
+    question: "Which pair of events is genuinely, always distinct - even though both involve 'not finding something'?"
+    options:
+      - "TLB miss and page fault are just two names for the same thing"
+      - "A TLB miss (translation not cached) and a page fault (page not resident) are genuinely different - a TLB miss can resolve with a normal walk, while a page fault requires real recovery"
+    correct: 1
+    explanation: >
+      This is one of the most consequential distinctions in this whole arc - collapsing them into one generic "miss" throws away exactly the information needed to respond correctly.
+
+  - type: completion
+    title: "A Fault Is Not a Dead End"
+    content: >
+      ✓ Distinguished a TLB miss from a genuine page fault using real evidence
+
+
+      ✓ Traced the full fault → resolve → retry sequence against real changing state
+
+
+      ✓ Classified four genuinely different situations by their real outcomes
+
+
+      ✓ Computed expected page-fault cost and explained why a tiny rate still matters
+
+
+      Continuing this investigation: **How Expensive Is an Address Now?**

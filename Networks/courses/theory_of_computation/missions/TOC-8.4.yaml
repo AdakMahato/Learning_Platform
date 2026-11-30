@@ -1,0 +1,103 @@
+id: TOC-8.4
+type: puzzle
+arc: Arc 8 — Prove It Can't Be Done
+experience_number: '8.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 7
+title: Necessary, Not Sufficient
+short_description: A language surviving your pumping attempt never proves it regular - watch a genuinely non-regular language survive a poorly chosen witness, and learn to say "insufficient information."
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-8.3
+objectives:
+  - Observe a non-regularity proof correctly fail on a genuinely regular language.
+  - Reject "surviving pumping proves regularity" using a genuinely non-regular counterexample.
+  - Fix a misleading witness into one that actually exposes non-regularity.
+  - Correctly identify insufficient-information situations rather than guessing a classification.
+concepts:
+  - Necessary Condition
+  - Sufficient Condition
+  - Evidence vs Proof
+  - Insufficient Information
+stages:
+  - type: visualization
+    title: "Try to 'Break' a Regular Language"
+    component: pumping_limitations
+    require_completion: true
+    config:
+      mode: regular_language_challenge
+      instance_id: toc84_challenge
+
+  - type: visualization
+    title: "Misconception Check: Does Surviving Prove Regularity?"
+    component: pumping_limitations
+    require_completion: true
+    config:
+      mode: misconception_passing_proves_regular
+      instance_id: toc84_misconception
+
+  - type: visualization
+    title: "A Misleading Witness"
+    component: pumping_limitations
+    require_completion: true
+    config:
+      mode: misleading_witness
+      instance_id: toc84_misleading
+
+  - type: visualization
+    title: "Fix the Witness"
+    component: pumping_limitations
+    require_completion: true
+    config:
+      mode: fix_the_witness
+      instance_id: toc84_fix
+
+  - type: visualization
+    title: "Verify the Better Witness"
+    component: pumping_limitations
+    require_completion: true
+    config:
+      mode: verify_better_witness_breaks
+      instance_id: toc84_verify
+
+  - type: visualization
+    title: "Necessary, Not Sufficient"
+    component: pumping_limitations
+    require_completion: true
+    config:
+      mode: necessary_not_sufficient_synthesis
+      instance_id: toc84_synthesis
+
+  - type: visualization
+    title: "What Can You Conclude?"
+    component: pumping_limitations
+    require_completion: true
+    config:
+      mode: insufficient_information_case
+      instance_id: toc84_insufficient
+
+  - type: visualization
+    title: "Case File: Record the Diagnosis"
+    component: pumping_limitations
+    require_completion: true
+    config:
+      mode: case_file_diagnosis
+      instance_id: toc84_diagnosis
+
+  - type: completion
+    title: "Necessary, Not Sufficient — Complete"
+    content: >
+      ✓ Watched a non-regularity proof correctly fail on a genuinely regular language
+
+
+      ✓ Rejected "surviving pumping proves regularity" using a real non-regular counterexample
+
+
+      ✓ Fixed a misleading witness into one that genuinely exposes non-regularity
+
+
+      ✓ Correctly identified an insufficient-information situation
+
+      The Pumping Lemma alone cannot always settle a language's status. Next, we build real
+      machines directly out of other regular languages - closure properties, made concrete.

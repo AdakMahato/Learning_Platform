@@ -1,0 +1,100 @@
+id: CC10-M2
+type: lab
+arc: Arc 10 — Remember, Reuse, Relate · Case-based reasoning, similarity, solution adaptation, revision, retention, and analogy
+experience_number: '10.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Decide What Counts as Similar
+short_description: 'The archivist must define similarity before anyone trusts a ranking: how far apart are two numbers, how much does pump type matter, what if a reading is
+  missing?'
+difficulty: beginner
+estimated_time: 16
+objectives:
+- A recorded ranking prediction, per-feature similarity values, ordinal and categorical handling, normalised weights, the combination formula, the missing-feature policy, input-range
+  validation and a similarity specification.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC10-M2-S1
+  title: Which Case Looks Most Like Today?
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M2-S1
+    view: predict_nearest
+    intro: Record a prediction of the most similar case before the measure is defined.
+- type: visualization
+  design_id: CC10-M2-S2
+  title: Numeric Similarity
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M2-S2
+    view: numeric_sim
+    intro: Compute 1 − |a − b| / range for numeric features.
+- type: visualization
+  design_id: CC10-M2-S3
+  title: Categorical and Ordinal Similarity
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M2-S3
+    view: cat_ord_sim
+    intro: Handle pump type and age band correctly.
+- type: visualization
+  design_id: CC10-M2-S4
+  title: Weights and Normalisation
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M2-S4
+    view: weights
+    intro: Convert raw importance weights into normalised weights and see what an irrelevant feature does.
+- type: visualization
+  design_id: CC10-M2-S5
+  title: Combine the Features
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M2-S5
+    view: combine
+    intro: Compute a global similarity from per-feature scores and normalised weights.
+- type: visualization
+  design_id: CC10-M2-S6
+  title: When a Reading Is Missing
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M2-S6
+    view: missing
+    intro: Apply the skip-and-renormalise policy and see the effect.
+- type: visualization
+  design_id: CC10-M2-S7
+  title: Reject Out-of-Range Inputs
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M2-S7
+    view: range_check
+    intro: Know when a number is not a valid feature value.
+- type: visualization
+  design_id: CC10-M2-S8
+  title: Write the Similarity Specification
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M2-S8
+    view: spec
+    intro: Construct and commit the measure the rest of the arc will use.
+- type: completion
+  title: Similarity Defined
+  content: '✓ Calculated: s_v(Q,C1)=0.99; weights (3,2,1,2,1)/9; with t missing C1''s similarity becomes 0.991429.
+
+
+    ✓ Interpretation: similarity is a modelling choice made of per-feature scores, weights and a missing-data policy.
+
+
+    ✓ Limitation: the weights are expert teaching values.
+
+
+    *Next: calculate by hand.*'

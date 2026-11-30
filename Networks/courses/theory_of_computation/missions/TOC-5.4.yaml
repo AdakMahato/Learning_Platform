@@ -1,0 +1,94 @@
+id: TOC-5.4
+type: lab
+arc: Arc 5 — One Rule, Many Views
+experience_number: '5.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 7
+title: Generate the Language
+short_description: Does this grammar generate exactly the strings we intended? Watch a real generation conveyor, validate right-linear form, sample bounded output, and build your own grammar.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-5.3
+objectives:
+  - Execute a complete generation conveyor from start symbol to final string.
+  - Validate whether productions fit this course's regular-grammar form.
+  - Generate a bounded sample from a grammar, honestly marked as bounded.
+  - Construct a simple regular grammar from a language description.
+concepts:
+  - Regular Grammar
+  - Derivation
+stages:
+  - type: text
+    title: "Generate the Language"
+    content: >
+      A grammar is only useful if it generates the RIGHT strings - not too few, not too many. This
+      investigation puts a grammar through its paces: guided generation, validation, and bounded sampling.
+
+  - type: visualization
+    title: "The Generation Conveyor"
+    component: toc_grammar_workbench
+    require_completion: true
+    config:
+      mode: generation_conveyor
+      instance_id: toc54_conveyor
+      grammar_ref: ends_in_1
+
+  - type: visualization
+    title: "Another Production to Validate"
+    component: toc_grammar_workbench
+    require_completion: true
+    config:
+      mode: regular_form_check
+      instance_id: toc54_valid
+      item_index: 2
+
+  - type: visualization
+    title: "Bounded Language Sample"
+    component: toc_grammar_workbench
+    require_completion: true
+    config:
+      mode: bounded_sample
+      instance_id: toc54_sample
+      grammar_ref: ends_in_1
+
+  - type: visualization
+    title: "Grammar vs Regex — Same Language, Two Views"
+    component: toc_grammar_workbench
+    require_completion: true
+    config:
+      mode: grammar_vs_regex
+      instance_id: toc54_compare
+
+  - type: visualization
+    title: "Build Your Own Grammar"
+    component: toc_grammar_workbench
+    require_completion: true
+    config:
+      mode: construction
+      instance_id: toc54_construct
+      target_ref: ends_in_1
+
+  - type: question
+    question: "Why does matching a bounded sample never by itself prove your grammar generates exactly the intended language?"
+    feedback: >
+      A bounded sample only tells you about the strings actually checked. A grammar could still generate an
+      unintended string outside that bound, or fail to generate an intended one - Arc 1's evidence-vs-proof
+      distinction applies here too.
+
+  - type: completion
+    title: "Generate the Language — Complete"
+    content: >
+      ✓ Watched a complete generation conveyor from start symbol to final string
+
+
+      ✓ Validated productions against this course's right-linear form
+
+
+      ✓ Generated a bounded, honestly-labeled sample
+
+
+      ✓ Built and tested your own regular grammar
+
+      You can now build, validate, and test a regular grammar. Next: what if a finite-state machine produced
+      an OUTPUT instead of only accepting or rejecting?

@@ -1,0 +1,73 @@
+id: QC3-M8
+type: capstone
+arc: Arc 3 — The Measurement Studio
+experience_number: '3.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: 'Measurement Challenge: Predict, Run, Explain'
+short_description: 'The studio''s last task combines everything: choose an experiment, check the state and the operation,
+  predict the probabilities, run a seeded simulation, analyse the finite-sample deviation, debug a faulty circuit and write
+  the report.'
+difficulty: intermediate
+estimated_time: 26
+objectives:
+- Produce a reproducible measurement report that separates theory from evidence.
+stages:
+- type: visualization
+  design_id: M8-S1
+  title: 'S1: Experiment brief and prediction'
+  component: qc_stage
+  config:
+    stage_id: QC3-M8-S1
+  require_completion: true
+- type: visualization
+  design_id: M8-S2
+  title: 'S2: Validate the state and the circuit'
+  component: qc_stage
+  config:
+    stage_id: QC3-M8-S2
+  require_completion: true
+- type: visualization
+  design_id: M8-S3
+  title: 'S3: Derive the theory'
+  component: qc_stage
+  config:
+    stage_id: QC3-M8-S3
+  require_completion: true
+- type: visualization
+  design_id: M8-S4
+  title: 'S4: Run the built-in simulator'
+  component: qc_stage
+  config:
+    stage_id: QC3-M8-S4
+  require_completion: true
+- type: visualization
+  design_id: M8-S5
+  title: 'S5: Optional Qiskit replication'
+  component: qc_stage
+  config:
+    stage_id: QC3-M8-S5
+- type: visualization
+  design_id: M8-S6
+  title: 'S6: Analyse the discrepancy'
+  component: qc_stage
+  config:
+    stage_id: QC3-M8-S6
+  require_completion: true
+- type: visualization
+  design_id: M8-S7
+  title: 'S7: Debug challenge'
+  component: qc_stage
+  config:
+    stage_id: QC3-M8-S7
+  require_completion: true
+- type: visualization
+  design_id: M8-S8
+  title: 'S8: Final report and completion'
+  component: qc_stage
+  config:
+    stage_id: QC3-M8-S8
+  require_completion: true
+- type: completion
+  title: QC3-M8 complete
+  content: You passed the 7 assessed gate(s) of this mission. You can predict, run and explain a quantum measurement.

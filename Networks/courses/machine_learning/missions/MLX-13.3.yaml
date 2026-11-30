@@ -1,0 +1,169 @@
+id: MLX-13.3
+
+type: capstone
+
+arc: "Arc 13 — The ML Incident Room"
+
+experience_number: "13.3"
+
+experience_index_in_arc: 3
+
+experience_count_in_arc: 8
+
+title: "Choose Your Weapon"
+
+short_description: "Which tools are actually plausible for this problem?"
+
+difficulty: advanced
+
+estimated_time: 45
+
+prerequisites: []
+
+objectives:
+  - "Recall the purpose, assumptions, output, strengths, and limitations of ten model families without re-learning them."
+  - "Judge each method's plausibility for the specific primary question framed in MLX-13.1, without a marked correct answer."
+  - "Defend a primary method, a backup method, and a rejected method with structural reasoning, not preference."
+  - "Pre-register a hypothesis, model, metric, validation approach, and expected outcome before running any experiment."
+
+concepts:
+  - "Model-family structure matching"
+  - "Plausibility judgment"
+  - "Pre-registration / scientific discipline"
+
+stages:
+  - type: visualization
+    title: "Case Header"
+    component: ml_incident_dashboard
+    config:
+      instance_id: arc13_header
+      mode: header
+      incident_title: "PulseMart — Conflicting Quarterly Analytics Reports"
+
+  - type: text
+    title: "The Toolkit"
+    content: >
+      You now know your primary question and your data's real risks. Ten methods are available to you — every one
+      taught somewhere in this course. None is marked as "the answer." Your job is to reason about which ones
+      actually fit the STRUCTURE of your problem.
+
+  - type: concept
+    title: "Candidate Map"
+    content: "Open each method below to refresh its purpose, assumptions, output, strengths, and limitations — this is recall, not a new lesson."
+  - type: visualization
+    title: "The Full Toolkit"
+    component: ml_toolkit_board_lab
+    require_completion: true
+    config:
+      instance_id: arc13_candidate_map
+      mode: candidate_map
+
+  - type: concept
+    title: "Plausibility Judgment"
+    content: "For YOUR primary question, label every method: strong candidate, possible candidate, poor candidate, or inappropriate."
+  - type: visualization
+    title: "Judge Every Method"
+    component: ml_toolkit_board_lab
+    require_completion: true
+    config:
+      instance_id: arc13_plausibility
+      mode: plausibility
+
+  - type: concept
+    title: "Defend the Choice"
+    content: "Name a primary method, a backup, and one you're explicitly rejecting — with reasoning for each."
+  - type: visualization
+    title: "Primary / Backup / Rejected"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_defend
+      mode: board
+      fields:
+        - {key: primary_method, label: "Primary method", type: text}
+        - {key: primary_why, label: "Why", type: text}
+        - {key: backup_method, label: "Backup method", type: text}
+        - {key: backup_why, label: "Why", type: text}
+        - {key: rejected_method, label: "A method you're explicitly rejecting", type: text}
+        - {key: rejected_why, label: "Why", type: text}
+
+  - type: concept
+    title: "Model-Family Reasoning"
+    content: "Answer these directly — they will resurface in the Final Hearing."
+  - type: visualization
+    title: "Structural Reasoning"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_reasoning
+      mode: board
+      fields:
+        - {key: why_linear, label: "Why might a linear/logistic model work here?", type: text}
+        - {key: why_tree, label: "Why might a tree work?", type: text}
+        - {key: why_forest, label: "Why might a forest help beyond one tree?", type: text}
+        - {key: why_nn_excessive, label: "Why might a neural network be excessive here?", type: text}
+        - {key: clustering_diff_q, label: "Could clustering answer a DIFFERENT question than your primary one? Which?", type: text}
+        - {key: pca_use, label: "Could PCA be useful here — and for what purpose (visualization vs. modeling)?", type: text}
+        - {key: association_fit, label: "Would association rules answer your primary question? Why or why not?", type: text}
+
+  - type: question
+    question: "PulseMart's data is customer-level rows with numeric and categorical columns, not baskets of co-purchased items. Does Apriori/association-rule mining structurally apply here?"
+    feedback: >
+      No — Apriori requires transactional, basket-like data (sets of items per record). Recognizing that a
+      technique's STRUCTURE doesn't match your data, even though you learned it in this course, is itself a
+      correct and valuable conclusion — not a gap in your toolkit.
+
+  - type: concept
+    title: "Experiment Plan"
+    content: "Choose which experiments deserve to be run first, given your budget and reasoning so far."
+  - type: choice
+    question: "Which experiment order best reflects scientific discipline?"
+    options:
+      - "Jump straight to the most complex model and see what score it gets"
+      - "Establish a baseline first, then test your primary and backup candidates under the same conditions"
+      - "Try every method in the toolkit at once and pick whichever scores highest"
+      - "Skip experimentation and just deploy your primary method"
+    correct: 1
+    feedback: >
+      A baseline first, then a fair comparison of your reasoned candidates, is the disciplined path — exactly
+      what Arc 8's validation-first workflow and Arc 9's model-comparison capstone both modeled. Trying
+      everything and picking the top score abandons the structural reasoning you just did.
+
+  - type: concept
+    title: "Pre-Registration"
+    content: "Before running anything in the Model Lab, commit to what you expect — this is what separates an experiment from a fishing expedition."
+  - type: visualization
+    title: "Pre-Register Your First Experiment"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_preregister
+      mode: board
+      fields:
+        - {key: hypothesis, label: "Hypothesis", type: text}
+        - {key: model, label: "Model", type: text}
+        - {key: metric, label: "Metric", type: text}
+        - {key: validation, label: "Validation approach", type: text}
+        - {key: expected_outcome, label: "Expected outcome", type: text}
+
+  - type: text
+    title: "Debrief"
+    content: >
+      The point was never to pick the fanciest model. It was to choose a method whose structure actually matches
+      the problem — and to say, in advance, what you expected to happen.
+
+  - type: completion
+    title: "METHOD SELECTION LOCKED"
+    content: >
+      ✓ Recalled every method's purpose, assumptions, output, strengths, and limitations
+
+      ✓ Judged all ten methods' plausibility for your specific primary question, unprompted
+
+      ✓ Defended a primary, backup, and rejected method with structural reasoning
+
+      ✓ Correctly recognized when a taught technique (association rules) doesn't structurally fit this data
+
+      ✓ Pre-registered a hypothesis, model, metric, validation approach, and expected outcome
+
+
+      Continuing this investigation: **The Model Trials**

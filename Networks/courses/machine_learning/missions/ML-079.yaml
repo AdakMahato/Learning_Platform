@@ -1,0 +1,72 @@
+id: ML-079
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Meet the Cost Function"
+
+short_description: "Training isn't magic. Something has to measure whether one line is better than another."
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Understand a cost/loss function as the quantity a fitting process tries to minimize."
+  - "See, concretely, how changing a parameter changes the cost on real data."
+
+concepts:
+  - "Cost function"
+
+stages:
+  - type: text
+    title: "How Would a Computer Know?"
+    content: >
+      You compared lines by eye, then by residuals, then by MSE. A fitting algorithm needs the
+      exact same thing - a single number that says "this set of parameters is better than that
+      one" - so it knows which direction to search in.
+
+  - type: visualization
+    title: "Explore the Cost Curve"
+    component: ml_cost_landscape
+    require_completion: true
+    config:
+      instance_id: ml079_cost
+      x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      y: [13, 16, 21, 24, 27, 32, 34, 40, 42, 47]
+      intercept: 10
+      slope_range: [-1, 8]
+
+  - type: concept
+    title: "Cost / Loss Function"
+    content: >
+      A **cost function** (also called a loss function) takes a model's parameters, computes
+      predictions, computes errors, and combines them into one number - here, MSE. "Training"
+      means searching for the parameter values that make this number as small as possible.
+    sections:
+      - title: "Model → predictions → errors → cost"
+        content: "Every point on the cost curve you just explored followed exactly this chain: pick a slope, get predictions, get errors, square and average them."
+
+  - type: question
+    question: "Looking at the cost curve you explored, roughly where is its lowest point, and what does that tell you about the 'best' slope for this data?"
+    feedback: >
+      The curve has one clear low point somewhere in the middle of the range you explored -
+      that slope value is (approximately) the one that minimizes MSE for this data with this
+      fixed intercept. That's exactly what a fitting algorithm is searching for.
+
+  - type: completion
+    title: "YOU UNDERSTAND WHAT A COST FUNCTION IS"
+    content: >
+      ✓ Connected model → predictions → errors → cost into one chain
+
+      ✓ Found the lowest point of a real cost curve by exploration
+
+
+      Manually sliding a value to find the minimum doesn't scale. Next: an algorithm that finds
+      it automatically.
+
+
+      Next: **The Gradient Descent Story**

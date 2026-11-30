@@ -1,0 +1,113 @@
+id: CC-7.1
+type: investigation
+arc: Arc 7 — Finding Meaning in Code
+experience_number: '7.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "The Same Name Means Something Different"
+short_description: "One name can mean two different things in the same program. Discover why - and learn to separate a name's spelling from the symbol it refers to."
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - "Separate a name's spelling from the symbol it refers to."
+  - "Classify name occurrences as declarations or uses and bind each use to a symbol."
+  - "Predict which declaration controls a name when scopes nest and shadow."
+concepts:
+  - Binding
+  - Symbol
+  - Shadowing
+stages:
+  - type: visualization
+    title: "The Suspicious Program"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: suspicious_program
+
+  - type: visualization
+    title: "Find Every Name"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: find_every_name
+
+  - type: visualization
+    title: "Who Owns This x?"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: who_owns_this_x
+
+  - type: visualization
+    title: "See the AST"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: see_the_ast
+
+  - type: visualization
+    title: "Declaration or Use?"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: declaration_or_use
+
+  - type: visualization
+    title: "Make the First Symbol"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: make_first_symbol
+
+  - type: visualization
+    title: "Bind a Use"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: bind_a_use
+
+  - type: visualization
+    title: "Enter a New Scope"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: enter_new_scope
+
+  - type: visualization
+    title: "Shadowing Experiment"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: shadowing_experiment
+
+  - type: visualization
+    title: "Nearest Visible Declaration"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: nearest_visible
+
+  - type: visualization
+    title: "Three-Level Challenge"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: three_level_challenge
+
+  - type: visualization
+    title: "Binding Checkpoint"
+    component: cc_arc7_m1_binding
+    require_completion: true
+    config:
+      mode: binding_checkpoint
+
+  - type: completion
+    title: "The Same Name Means Something Different: Complete"
+    content: >
+      ✓ Separated a name's spelling from the symbol it refers to
+
+      ✓ Classified declarations and uses and bound uses to symbols
+
+      ✓ Predicted bindings across nested, shadowing scopes
+
+      Next: build the ledger the compiler actually keeps.

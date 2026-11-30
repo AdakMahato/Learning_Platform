@@ -1,0 +1,195 @@
+# UCS619 QC2-M6 - Tensor Products and Registers
+# Source: UCS619_ARC2_DESIGN_REVISED_CONTRACTED.md section 3 (QC2-M6) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.3 and 6.
+# Locked register order: |q_(n-1) ... q_1 q_0>, q0 rightmost; two-qubit vector order |00>, |01>, |10>, |11>; indices are zero-based.
+mission:
+  id: QC2-M6
+  title: Tensor Products and Registers
+  entry: >-
+    One qubit lives in a 2-dimensional space. Several qubits live in a space built from the subsystem spaces by the tensor product, with a fixed, written-down ordering convention.
+  exit: >-
+    Build composite register vectors with the Kronecker product under the locked ordering and check dimension and norm.
+stages:
+  - id: QC2-M6-S1
+    cls: G
+    title: Why dimensions multiply
+    teaching: |
+      The state space of a composite system is the **tensor product** of the subsystem spaces, and dimensions **multiply**: two qubits give `2 x 2 = 4`, four give `2^4 = 16`, and `n` qubits give `2^n`. They do not add. Use the lab to see the basis labels grow.
+    interaction:
+      kind: form
+      lab: qc2_tensor
+      lab_args: {op: dims}
+      blocks:
+        - name: d
+          type: numeric
+          fields: {dim: "Dimension of a 3-qubit register"}
+        - name: rule
+          type: choice
+          prompt: "For n qubits the dimension is:"
+          options: {pow: "2^n (2 multiplied by itself n times)", mult: "2n", sq: "n^2"}
+    gate:
+      kind: composite
+      parts:
+        d: {kind: numeric, key: {dim: 8}, tol: 1.0e-9}
+        rule: {kind: choice, key: pow}
+      hints:
+        - "Tensor-product dimensions multiply."
+        - "Multiply 2 by itself n times."
+      wrong_feedback: {mult: "That would be adding 2 for every qubit.", sq: "The growth is exponential in n, not quadratic."}
+      misconception: "Add dimensions."
+      reveal: "A 3-qubit register has dimension 2 x 2 x 2 = 8. In general the dimension is 2^n."
+  - id: QC2-M6-S2
+    cls: G
+    title: Basis states and the ordering rule
+    teaching: |
+      Basis kets combine as `|0> (x) |0> = |00>`, `|0> (x) |1> = |01>`, `|1> (x) |0> = |10>`, `|1> (x) |1> = |11>`. The locked rule: the **left** printed bit is the **high-order** qubit (`q1`), the **right** bit is `q0`. In the vector the basis order is `|00>, |01>, |10>, |11>`, so `|10>` has zero-based index 2.
+
+      For the factors `|1> (x) |0>` with left factor `q1` and right factor `q0`, give the label and the vector index.
+    interaction:
+      kind: form
+      lab: qc2_tensor
+      lab_args: {op: labels}
+      blocks:
+        - name: label
+          type: choice
+          prompt: "Basis label of |1> (x) |0>:"
+          options: {b10: "|10>", b01: "|01>", b11: "|11>"}
+        - name: idx
+          type: numeric
+          fields: {i: "Zero-based index in the order |00>, |01>, |10>, |11>"}
+    gate:
+      kind: composite
+      parts:
+        label: {kind: choice, key: b10}
+        idx: {kind: numeric, key: {i: 2}, tol: 1.0e-9}
+      hints:
+        - "The left factor is q1, the high-order bit."
+        - "The first factor is the leftmost, high-order bit of the printed ket."
+      wrong_feedback: {b01: "That swaps the factors: the left factor is q1.", b11: "The right factor is |0>, so q0 = 0."}
+      misconception: "Reading the label right to left."
+      reveal: "|1> (x) |0> = |10>: q1 = 1 (left), q0 = 0 (right). In the order |00>, |01>, |10>, |11> it is index 2."
+  - id: QC2-M6-S3
+    cls: G
+    title: Kronecker product mechanics
+    teaching: |
+      For `u = (a, b)` and `v = (c, d)`, `u (x) v = (ac, ad, bc, bd)`: each component of `u` multiplies the **whole** of `v`, in blocks. The norms multiply too: `||u (x) v||^2 = ||u||^2 ||v||^2`, so unnormalized factors give an unnormalized composite.
+
+      For `u = (1, 2)` and `v = (i, 1)`, build `u (x) v` and compute the squared norms.
+    interaction:
+      kind: form
+      lab: qc2_tensor
+      lab_args: {op: kron, u: "(i, 1)", v: "(1, i)"}
+      blocks:
+        - name: w
+          type: grid
+          label: "u (x) v, a column of dimension 4"
+          rows: 4
+          cols: 1
+          complex: true
+        - name: n
+          type: numeric
+          fields: {nu: "||u||^2", nv: "||v||^2", nw: "||u (x) v||^2"}
+    gate:
+      kind: composite
+      parts:
+        w: {kind: numeric, key: {r0c0_re: 0, r0c0_im: 1, r1c0_re: 1, r1c0_im: 0, r2c0_re: 0, r2c0_im: 2, r3c0_re: 2, r3c0_im: 0}, tol: 1.0e-9}
+        n: {kind: numeric, key: {nu: 5, nv: 2, nw: 10}, tol: 1.0e-9}
+      hints:
+        - "Use blocks: each u component times all of v."
+        - "(ac, ad, bc, bd) = (1i, 1, 2i, 2)."
+      misconception: "Multiplying corresponding positions only."
+      reveal: "u (x) v = (1*i, 1*1, 2*i, 2*1) = (i, 1, 2i, 2). ||u||^2 = 5, ||v||^2 = 2, ||u (x) v||^2 = 1 + 1 + 4 + 4 = 10 = 5 x 2, norm sqrt(10)."
+  - id: QC2-M6-S4
+    cls: G
+    title: A superposition in one slot
+    teaching: |
+      Put the superposition in one factor and a basis state in the other. Worked example: `|1> (x) (|0> + i|1>)/sqrt 2 = (|10> + i|11>)/sqrt 2`. Only the right factor (`q0`) is in superposition, so the two nonzero entries are at indices 2 and 3: `(0, 0, 1, i)/sqrt 2`. **Your task:** build `|0> (x) (|0> + i|1>)/sqrt 2` in the order `|00>, |01>, |10>, |11>` and enter its four components.
+    interaction:
+      kind: form
+      lab: qc2_tensor
+      lab_args: {op: super, pos: "left"}
+      blocks:
+        - name: w
+          type: grid
+          label: "The 4-component vector in the order |00>, |01>, |10>, |11>"
+          rows: 4
+          cols: 1
+          complex: true
+    gate:
+      kind: numeric
+      key: {r0c0_re: 0.7071067811865476, r0c0_im: 0, r1c0_re: 0, r1c0_im: 0.7071067811865476, r2c0_re: 0, r2c0_im: 0, r3c0_re: 0, r3c0_im: 0}
+      tol: 1.0e-9
+      hints:
+        - "Only the q0 factor is in superposition."
+        - "The nonzero entries are at indices 0 and 1."
+      misconception: "Putting an amplitude at index 2."
+      reveal: "|0> (x) (|0> + i|1>)/sqrt 2 = (|00> + i|01>)/sqrt 2 = (1, i, 0, 0)/sqrt 2 in the order |00>, |01>, |10>, |11>."
+  - id: QC2-M6-S5
+    cls: G
+    title: Ordering clinic
+    teaching: |
+      Reversing the factors changes where the amplitude lands. Worked example with three qubits: `|0> (x) |1> (x) |1> = |011>` (index 3) but `|1> (x) |1> (x) |0> = |110>` (index 6). **Your task:** the two-qubit pair `|0> (x) |1>` and `|1> (x) |0>`. The two factor spaces are not being silently swapped: they occupy ordered slots.
+    interaction:
+      kind: form
+      lab: qc2_tensor
+      lab_args: {op: order, orders: ["011", "110"]}
+      blocks:
+        - name: idx
+          type: numeric
+          fields: {a: "Index of |0> (x) |1>", b: "Index of |1> (x) |0>"}
+        - name: order
+          type: choice
+          prompt: "Does the order of the tensor factors matter?"
+          options: {matters: "Yes: swapping the factors moves the amplitude to a different basis slot.", commutes: "No: the product commutes."}
+    gate:
+      kind: composite
+      parts:
+        idx: {kind: numeric, key: {a: 1, b: 2}, tol: 1.0e-9}
+        order: {kind: choice, key: matters}
+      hints:
+        - "Tensor factors occupy ordered subsystem slots."
+        - "Display both labels: |01> and |10>."
+      wrong_feedback: {commutes: "The two basis vectors |01> and |10> are different vectors of the 4-dimensional space."}
+      misconception: "Factor order is irrelevant."
+      reveal: "|0> (x) |1> = |01> (index 1). |1> (x) |0> = |10> (index 2). Swapping the factors moves the amplitude to a different component."
+  - id: QC2-M6-S6
+    cls: G
+    title: Register build gate
+    teaching: |
+      Build the composite from two factors, one deliberately **not normalized**. As a worked example take `u = (2, i)` and `v = (0, 1)`: then `u (x) v = (0, 2, 0, i)` and `||u (x) v||^2 = ||u||^2 ||v||^2 = 5 x 1 = 5`: not normalized. **Your task** uses `u = (1, i)` and `v = (1, 0)`. Scaling `u` by `1/sqrt 2` would give a normalized product.
+    interaction:
+      kind: form
+      lab: qc2_tensor
+      lab_args: {op: preview}
+      blocks:
+        - name: w
+          type: grid
+          label: "u (x) v, a column of dimension 4"
+          rows: 4
+          cols: 1
+          complex: true
+        - name: n
+          type: numeric
+          fields: {dim: "Dimension", nsq: "||u (x) v||^2"}
+        - name: scope
+          type: choice
+          prompt: "Are all vectors in the 4-dimensional composite space products of two one-qubit vectors?"
+          options: {notall: "No: product vectors are only some of the vectors of the composite space.", all: "Yes: every composite vector is a product."}
+    gate:
+      kind: composite
+      parts:
+        w: {kind: numeric, key: {r0c0_re: 1, r0c0_im: 0, r1c0_re: 0, r1c0_im: 0, r2c0_re: 0, r2c0_im: 1, r3c0_re: 0, r3c0_im: 0}, tol: 1.0e-9}
+        n: {kind: numeric, key: {dim: 4, nsq: 2}, tol: 1.0e-9}
+        scope: {kind: choice, key: notall}
+      hints:
+        - "A product of two chosen factors produces one subset of composite vectors."
+        - "(ac, ad, bc, bd) with u = (1, i), v = (1, 0): (1, 0, i, 0)."
+      wrong_feedback: {all: "Product vectors are special; the preview vector (|00> + |11>)/sqrt 2 is not assumed to be one (no classification is made here)."}
+      misconception: "All tensor-space vectors are product states."
+      reveal: "u (x) v = (1*1, 1*0, i*1, i*0) = (1, 0, i, 0), dimension 4, norm^2 = 2 = 2 x 1: not normalized. u/sqrt(2) would give the normalized product (1, 0, i, 0)/sqrt 2. Product vectors are only some vectors of the composite space."
+worked_example:
+  title: u (x) v for u = (1, 2), v = (i, 1)
+  text: "(i, 1, 2i, 2); squared norms 5, 2 and 10."
+misconceptions:
+  - Dimensions add under the tensor product.
+  - Factor order is irrelevant.
+  - Every composite vector is a product.

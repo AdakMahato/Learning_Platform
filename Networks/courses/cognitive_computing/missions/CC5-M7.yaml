@@ -1,0 +1,129 @@
+id: CC5-M7
+type: investigation
+arc: Arc 5 — Follow the Error Trail · gradient descent and backpropagation
+experience_number: '5.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Three Bad Teachers
+short_description: Recognise seductive failure modes. You will pair each observed symptom with a justified diagnostic experiment.
+difficulty: advanced
+estimated_time: 22
+objectives:
+- Pair each observed symptom with a justified diagnostic experiment.
+- 'Work through real computations in: The Oscillator; The Memoriser; The Leaky Split; The Silent Gradient.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC5-M7-S1
+  title: The Flatline
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: failures
+    view: flatline
+    intro: Diagnose saturated activation or vanishing local gradients. Inspect a failed gradient trace.
+- type: visualization
+  design_id: CC5-M7-S2
+  title: The Oscillator
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: failures
+    view: oscillator
+    intro: Diagnose an over-large learning rate. Replay a loss trace with sign changes.
+- type: visualization
+  design_id: CC5-M7-S3
+  title: The Memoriser
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: failures
+    view: memoriser
+    intro: Diagnose widening train/validation gap. Compare two model cards.
+- type: visualization
+  design_id: CC5-M7-S4
+  title: The Leaky Split
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: failures
+    view: leaky
+    intro: Spot accidental validation leakage in a deliberately invalid workflow. Inspect a data pipeline diagram.
+- type: visualization
+  design_id: CC5-M7-S5
+  title: The Silent Gradient
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: failures
+    view: silent
+    intro: Compare exact gradient with a corrupted gradient sign. Switch oracle/engine output in a diagnostic fixture.
+- type: visualization
+  design_id: CC5-M7-S6
+  title: The NaN Incident
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: failures
+    view: nan
+    intro: Inspect a deliberately invalid non-finite setting. Choose a rejected input and observe validation feedback.
+- type: visualization
+  design_id: CC5-M7-S7
+  title: Repair the Run
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: failures
+    view: repair
+    intro: Pick one bounded repair per failure. Apply changes to fixed problem cases.
+- type: visualization
+  design_id: CC5-M7-S8
+  title: Write a Caution Label
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: failures
+    view: caution
+    intro: State limitations of synthetic data and short training. Build a small model limitation note.
+- type: visualization
+  design_id: CC5-M7-B1
+  title: Cut the Weights
+  component: ccbench_prune_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC5-M7-B1
+    view: cut
+    intro: Prune the trained network by magnitude and by whole hidden unit, then check the arithmetic by hand.
+- type: visualization
+  design_id: CC5-M7-B2
+  title: Round the Weights
+  component: ccbench_quant_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC5-M7-B2
+    view: round
+    intro: Store the trained network's weights on a coarser integer grid and read the weights, storage and errors.
+- type: visualization
+  design_id: CC5-M7-B3
+  title: Extract the Rules
+  component: ccbench_extract_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC5-M7-B3
+    view: extract
+    intro: Pull a short rule list out of a trained decision model and measure how closely it follows the model.
+- type: completion
+  title: Bad Teachers Caught
+  content: '✓ Calculated: With η = 0.35 the error changes sign on every one of 6 steps (multiplier -0.75); a saturated unit has tanh′ ≈ 3.3e-06.
+
+
+    ✓ Interpretation: Each failure has a symptom, a one-variable test and a matching repair: lower the rate, change the capacity, rebuild the split, refuse bad settings.
+
+
+    ✓ Limitation: A repair is a hypothesis to test, not a guarantee, and a corrupted gradient fails silently.
+
+
+    *Next: the repair docket.*'

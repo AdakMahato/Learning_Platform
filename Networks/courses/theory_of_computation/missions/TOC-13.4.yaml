@@ -1,0 +1,161 @@
+id: TOC-13.4
+type: puzzle
+arc: Arc 13 — When a Stack Isn't Enough
+experience_number: '13.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Building the CFL Pumping Machine
+short_description: Build the CFL Pumping Lemma piece by piece - five regions instead of three, two independently-pumpable windows, and the exact quantifier order - then pump a real witness and watch what a single decomposition can and cannot tell you.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - TOC-13.3
+objectives:
+  - Retrieve the regular Pumping Lemma's structure as a point of comparison.
+  - Construct the u/v/w/x/y decomposition and identify its two pumpable regions.
+  - State the exact CFL Pumping Lemma quantifier order and its constraints.
+  - Pump a witness at multiple values of i and correctly interpret the result.
+  - Distinguish one broken decomposition from a complete proof.
+concepts:
+  - CFL Pumping Lemma
+  - CFL Decomposition (uvwxy)
+  - Two Pumpable Regions
+stages:
+  - type: visualization
+    title: "Retrieve the Regular Pumping Lemma"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: retrieve_regular_pumping_lemma
+      instance_id: toc134_retrieveregular
+
+  - type: visualization
+    title: "Five Pieces Instead of Three"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: five_pieces
+      instance_id: toc134_fivepieces
+
+  - type: visualization
+    title: "Two Pumpable Regions"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: two_pumpable_regions
+      instance_id: toc134_tworegions
+
+  - type: visualization
+    title: "The Pumping Window"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: pumping_window
+      instance_id: toc134_window
+
+  - type: visualization
+    title: "The Exact Theorem Conditions"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: exact_theorem_conditions
+      instance_id: toc134_conditions
+
+  - type: visualization
+    title: "Quantifier Tracker"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: quantifier_tracker
+      instance_id: toc134_quantifier
+
+  - type: visualization
+    title: "Valid vs. Invalid Decompositions"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: valid_invalid_decompositions
+      instance_id: toc134_validinvalid
+
+  - type: visualization
+    title: "Why One Decomposition Isn't Enough"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: why_one_decomposition_insufficient
+      instance_id: toc134_whyoneinsufficient
+
+  - type: visualization
+    title: "Pump at i = 0"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: pump_i_0
+      instance_id: toc134_pumpi0
+
+  - type: visualization
+    title: "Pump at i = 2"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: pump_i_2
+      instance_id: toc134_pumpi2
+
+  - type: visualization
+    title: "Inspect the Language Invariant"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: language_invariant_inspector
+      instance_id: toc134_invariant
+
+  - type: visualization
+    title: "Positive Control: A CFL Under the Same Lens"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: positive_control
+      instance_id: toc134_positivecontrol
+
+  - type: visualization
+    title: "A Misleading Successful Pump"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: misleading_successful_pump
+      instance_id: toc134_misleadingpump
+
+  - type: visualization
+    title: "Assemble the Structured Theorem"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: structured_theorem_assembly
+      instance_id: toc134_assembly
+
+  - type: visualization
+    title: "Explain the Theorem Independently"
+    component: cfl_pumping_machine
+    require_completion: true
+    config:
+      mode: independent_theorem_explanation
+      instance_id: toc134_independentexplain
+
+  - type: completion
+    title: "Building the CFL Pumping Machine — Complete"
+    content: >
+      ✓ Compared the CFL Pumping Lemma's structure to the regular Pumping Lemma
+
+
+      ✓ Built the five-piece decomposition and identified its two pumpable regions
+
+
+      ✓ Stated the exact quantifier order and constraints
+
+
+      ✓ Pumped a real witness and correctly interpreted the result
+
+
+      ✓ Distinguished one broken decomposition from a complete proof
+
+      Next: attack every possible decomposition of a real witness, exhaustively.

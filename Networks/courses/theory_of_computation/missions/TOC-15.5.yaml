@@ -1,0 +1,128 @@
+id: TOC-15.5
+type: workshop
+arc: Arc 15 — Can Any Program Answer This?
+experience_number: '15.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Build the Reduction
+short_description: Build, test, break and repair mapping reductions as structured objects, then construct a real HALT ≤m A_TM
+  machine and verify it against real machines.
+difficulty: advanced
+estimated_time: 85
+prerequisites:
+- TOC-15.4
+objectives:
+- 'State what a mapping reduction requires: computable, and membership preserved in both directions.'
+- Diagnose direction, computability and membership failures in fake reductions, and repair them.
+- Compose reductions and use HALT as the known-hard starting point.
+- Construct and verify a real HALT-to-A_TM machine, including undefined-transition halts.
+concepts:
+- Mapping Reduction
+- Reduction Direction
+- Computable Transformation
+- Reduction Composition
+- A_TM
+stages:
+- type: visualization
+  title: One Problem Hides Inside Another
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: hides_inside
+    instance_id: toc155_hides_inside
+- type: visualization
+  title: What Does a Reduction Actually Mean?
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: what_is_reduction
+    instance_id: toc155_what_is_reduction
+- type: visualization
+  title: Direction Matters
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: direction_matters
+    instance_id: toc155_direction_matters
+- type: visualization
+  title: Build the Mapping
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: build_mapping
+    instance_id: toc155_build_mapping
+- type: visualization
+  title: Preserve Membership
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: preserve_membership
+    instance_id: toc155_preserve_membership
+- type: visualization
+  title: The Mapping Must Be Computable
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: must_be_computable
+    instance_id: toc155_must_be_computable
+- type: visualization
+  title: Break the Fake Reduction
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: break_fake
+    instance_id: toc155_break_fake
+- type: visualization
+  title: Repair the Direction
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: repair_direction
+    instance_id: toc155_repair_direction
+- type: visualization
+  title: Repair the Membership Claim
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: repair_membership
+    instance_id: toc155_repair_membership
+- type: visualization
+  title: Compose Two Reductions
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: compose
+    instance_id: toc155_compose
+- type: visualization
+  title: Start from HALT
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: start_from_halt
+    instance_id: toc155_start_from_halt
+- type: visualization
+  title: Build HALT ≤m A_TM
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: build_halt_to_atm
+    instance_id: toc155_build_halt_to_atm
+- type: visualization
+  title: Verify the Construction
+  component: tm_reduction_forge
+  require_completion: true
+  config:
+    mode: verify_construction
+    instance_id: toc155_verify_construction
+- type: completion
+  title: Reduction Filed
+  content: '✓ Built, broke and repaired mapping reductions
+
+
+    ✓ Constructed a real machine that reduces HALT to A_TM and verified it on real pairs
+
+
+    ✓ Used the direction that carries hardness
+
+
+    Next: a puzzle that carries computation in its dominoes.'

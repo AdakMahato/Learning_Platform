@@ -1,0 +1,77 @@
+id: CAX-11.2
+type: investigation
+arc: Arc 11 — The Machine Meets the Outside World
+experience_number: '11.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: How Does the CPU Talk to a Device?
+short_description: A single LOAD instruction can address a controller register instead of RAM. See memory-mapped I/O in action, then drive a real controller through its command sequence.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - CAX-11.1
+objectives:
+  - Explain memory-mapped I/O and name port-mapped I/O as the alternative design.
+  - Drive a real device controller through START, step, and completion using its actual registers.
+  - Compute the raw register-bit cost of a controller's interface.
+concepts:
+  - Memory-Mapped I/O
+  - Port-Mapped I/O
+  - I/O Controller
+stages:
+  - type: text
+    title: "One Instruction, Two Very Different Destinations"
+    content: >
+      `LOAD R1, [0xFFFF1000]` looks like an ordinary memory read. Predict what actually happens when that address
+      belongs to a device controller instead of RAM.
+
+  - type: visualization
+    title: "Same Instruction, a Controller Register on the Other End"
+    component: io_controller_lab
+    require_completion: true
+    config:
+      instance_id: cax11_2_mmio
+      mode: mmio_intro
+
+  - type: choice
+    question: "What makes memory-mapped I/O work with an ordinary LOAD/STORE instruction?"
+    options:
+      - "Device registers are placed in the SAME address space as memory, so the existing load/store path naturally reaches them - no new instructions required"
+      - "The CPU secretly detects device addresses and switches to a different instruction internally"
+      - "Devices are simply renamed to look like memory locations, with no real hardware consequence"
+    correct: 0
+    explanation: >
+      Because the register lives in the memory address space, the CPU's existing address-decode logic just routes the
+      access to the controller instead of RAM - no dedicated I/O instruction is required. (Some real ISAs instead use
+      a separate address space with dedicated instructions - port-mapped I/O - a design choice, not covered further here.)
+
+  - type: visualization
+    title: "Drive a Real Controller"
+    component: io_controller_lab
+    require_completion: true
+    config:
+      instance_id: cax11_2_program
+      mode: device_programming
+      ticks_required: 3
+
+  - type: visualization
+    title: "What Does All That Register-Reading Cost, Roughly?"
+    component: io_controller_lab
+    require_completion: true
+    config:
+      instance_id: cax11_2_cost
+      mode: polling_cost_preview
+      status_reads: 800
+      cycles_per_read: 1
+
+  - type: completion
+    title: "You Can Now Program a Device"
+    content: >
+      ✓ Explained memory-mapped I/O and named port-mapped I/O as the alternative
+
+      ✓ Drove a real controller through START, step, and completion
+
+      ✓ Computed the raw cost of repeated register reads, without yet judging it
+
+      One question is left completely open: is 800 checks a big deal or a small one? Continuing this investigation:
+      **Are You Still Waiting?**

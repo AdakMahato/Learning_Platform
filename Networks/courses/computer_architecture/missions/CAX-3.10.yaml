@@ -1,0 +1,231 @@
+id: CAX-3.10
+type: workshop
+arc: Arc 3 — Build the Machine's Calculator
+experience_number: '3.10'
+experience_index_in_arc: 7
+experience_count_in_arc: 7
+title: Assemble the Datapath
+short_description: Registers, bus, ALU, RTL, and microoperations, combined into one system. Follow a value end to end, build your own sequence to reach a target result, then diagnose and repair an injected fault.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - CAX-3.9
+objectives:
+  - Trace a single value's complete journey through the datapath - source, bus, ALU, bus, destination.
+  - Construct a valid multi-cycle microoperation sequence that reaches a stated target result.
+  - Diagnose and repair an injected datapath fault by comparing actual behavior against an intended RTL specification.
+concepts:
+  - Datapath
+stages:
+  - type: text
+    title: Every Piece Exists. Now Assemble Them.
+    content: >
+      Registers that hold values (3.1-3.2). Transfers that move them (3.3). RTL that describes it precisely (3.4). Microoperations that classify
+      what happens (3.5). An adder/subtractor (3.6-3.8). An ALU that selects among operations (3.9). A shared bus with controlled drivers (3.9).
+      This investigation assembles all of it into one system: the **datapath**.
+
+  - type: concept
+    title: The Datapath, Built Incrementally
+    content: >
+      Nothing here is a new mechanism - it's the arrangement that lets the existing ones cooperate.
+    sections:
+      - title: The pieces, in the order they were built
+        content: |-
+          registers  →  a shared bus connecting them  →  the ALU reading from the bus  →  a write-back path returning the ALU's result to a
+          destination register  →  control signals selecting exactly which source, operation, and destination are active this cycle.
+      - title: The datapath is a system, not a pile of boxes
+        content: >
+          The interesting behavior isn't any single register, the bus, or the ALU in isolation - it's how a value can start in one register,
+          travel the bus, get transformed by the ALU, travel the bus again, and land in a different register, all in a small, predictable number
+          of cycles.
+
+  - type: visualization
+    title: Follow one value through the whole datapath
+    component: datapath_lab
+    require_completion: true
+    config:
+      instance_id: cax3_10_follow
+      mode: follow_value
+      width: 8
+      initial:
+        R1: 13
+        R2: 5
+        R3: 0
+
+  - type: choice
+    question: When a value travels from R1, through the ALU, and into R3, what happens to R1's own stored contents?
+    options:
+      - R1 is cleared to 0 once its value is read
+      - R1 is completely unaffected - reading a source for the bus never alters it, exactly like a plain transfer
+      - R1 and R3 become permanently linked
+    correct: 1
+    explanation: >
+      Reading a register onto the bus is exactly like a transfer's source-read from Experience 3.3 - it copies the value out without altering
+      what's stored. This holds true whether the value is simply moved or transformed by the ALU along the way.
+
+  - type: text
+    title: "Build the Calculator: the Arc's Mini-Capstone"
+    content: >
+      Starting registers: R1 = 7, R2 = 5, R3 = 0, R4 = 0. **Goal: make R4 = (R1 + R2) − 5.** Construct your own sequence of cycles - choosing a
+      source, an operation, and a destination each time - to reach that result. There is more than one valid sequence; any sequence this
+      datapath actually supports and that reaches the correct value is a genuine success.
+
+  - type: visualization
+    title: Build your own microoperation sequence
+    component: datapath_lab
+    require_completion: true
+    config:
+      instance_id: cax3_10_build
+      mode: build_sequence
+      width: 8
+      initial:
+        R1: 7
+        R2: 5
+        R3: 0
+        R4: 0
+      target_reg: R4
+      target_value: 7
+
+  - type: concept
+    title: What Just Happened, Named Precisely
+    content: >
+      Whatever sequence you built, each individual cycle was one microoperation, written in RTL, executed by the datapath: a source (or two)
+      read onto the bus, the ALU (or a plain transfer) computing a result, and a destination register loading that result at the cycle's clock
+      edge. The GOAL - a target value in a target register - is new; every mechanism used to reach it is not.
+    sections:
+      - title: Timing, made explicit
+        content: >
+          Each cycle in your history corresponds to one clock edge. Control decides what happens during that one cycle - which source, which
+          operation, which destination are active - but exactly HOW that control decision gets made automatically, from a stored program, is a
+          question this arc deliberately leaves open.
+
+  - type: text
+    title: Something Is Wrong With a Colleague's Datapath
+    content: >
+      A single cycle was supposed to compute a specific RTL line. It didn't produce the intended result. Compare what actually happened against
+      the specification, and diagnose exactly which part of the control (source, destination, operation) - or the bus itself - is at fault.
+
+  - type: visualization
+    title: Diagnose a wrong-operation fault
+    component: datapath_lab
+    require_completion: true
+    config:
+      instance_id: cax3_10_fault_op
+      mode: fault_diagnosis
+      width: 8
+      initial:
+        R1: 13
+        R2: 5
+        R3: 0
+      intended_rtl: "R3 ← R1 + R2"
+      fault: wrong_operation
+
+  - type: choice
+    question: You compared the executed control signals against the intended RTL line and the resulting register state. Given only that kind of evidence (not a description of the fault), which single control decision would you check first to explain a wrong result when the correct registers were used as source and destination?
+    options:
+      - The load signal timing
+      - Which operation code the ALU actually received
+      - The width of the destination register
+    correct: 1
+    explanation: >
+      With source and destination both confirmed correct against the intended RTL, the only remaining control decision left that could
+      change the result is which operation the ALU was actually told to perform - exactly the field worth checking first whenever sources and
+      destination both check out.
+
+  - type: text
+    title: A Second, Different Fault - Bus Contention This Time
+    content: >
+      Not every datapath fault is a wrong control choice about source/operation/destination - a fault can also be a bus-driver problem, exactly
+      like Experience 3.9's contention case. Diagnose this one independently.
+
+  - type: visualization
+    title: Diagnose a bus contention fault
+    component: datapath_lab
+    require_completion: true
+    config:
+      instance_id: cax3_10_fault_bus
+      mode: fault_diagnosis
+      width: 8
+      initial:
+        R1: 13
+        R2: 5
+        R3: 0
+      intended_rtl: "R3 ← R1 + R2"
+      fault: bus_contention
+
+  - type: choice
+    question: Given only the raw evidence (which drivers were enabled, and the resulting register state), what general category of fault would explain a cycle where the destination register ends up unchanged, with no computed value having reached it?
+    options:
+      - A wrong ALU operation was selected
+      - "A driver-control problem: more than one source was enabled onto the shared bus at once, so no single value could reach the ALU"
+      - The destination register's width was too narrow
+    correct: 1
+    explanation: >
+      An unchanged destination with no computed value reaching it - rather than a wrong-but-defined value - points away from the ALU (which
+      would still have produced SOME result) and toward the bus itself: multiple enabled drivers is exactly the condition that leaves no valid
+      value to load.
+
+  - type: text
+    title: A Third Fault - the Wrong Destination
+    content: >
+      One more category, independent of the first two: the source and the operation can both be exactly right, and the fault can still be
+      which register actually receives the result. Diagnose this one the same way - from the evidence, not from being told.
+
+  - type: visualization
+    title: Diagnose a wrong-destination fault
+    component: datapath_lab
+    require_completion: true
+    config:
+      instance_id: cax3_10_fault_dest
+      mode: fault_diagnosis
+      width: 8
+      initial:
+        R1: 13
+        R2: 5
+        R3: 0
+      intended_rtl: "R3 ← R1 + R2"
+      fault: wrong_destination
+
+  - type: choice
+    question: The executed control signals show the correct sources and the correct operation, but the resulting register state shows the computed value landed somewhere other than R3. What does that combination of evidence indicate?
+    options:
+      - The ALU computed the wrong value
+      - The destination control signal pointed at the wrong register, even though the computed value itself was correct
+      - The source registers were read in the wrong order
+    correct: 1
+    explanation: >
+      A correctly-computed value that lands in the wrong place is the specific signature of a destination fault - everything upstream (sources,
+      operation) worked, and only the final "where does this go" decision was wrong.
+
+  - type: concept
+    title: "From a System of Parts to One Machine"
+    content: >
+      Step back across this whole arc. It started with "one bit isn't enough" and ends with a datapath where a value can be sourced, routed,
+      transformed, and stored, in a controlled, traceable sequence of cycles - real computational machinery, not a collection of definitions.
+    sections:
+      - title: What this datapath still cannot do
+        content: >
+          It can perform exactly the operations and transfers you explicitly select, one cycle at a time, by hand. It cannot yet decide, on its
+          own, which operation happens, which registers are enabled, which MUXes are selected, or when each microoperation should occur - every
+          one of those decisions was made by YOU, this entire arc.
+      - title: The question this leaves open
+        content: >
+          "The datapath can perform these operations, but who decides which operation happens, which registers are enabled, which MUXes are
+          selected, and when each microoperation occurs?" That question is exactly where the next investigation of this machine begins.
+
+  - type: completion
+    title: You Assembled a Real Datapath
+    content: >
+      ✓ Traced a value's complete journey - source, bus, ALU, bus, destination - and confirmed the source is never altered by being read
+
+
+      ✓ Built your own microoperation sequence reaching R4 = (R1+R2)-5, using registers, the bus, RTL, and the ALU together
+
+
+      ✓ Diagnosed three structurally different injected faults - a wrong ALU operation, genuine bus contention, and a wrong destination -
+      purely from raw control-signal and register evidence, not from being told the answer
+
+
+      Arc 3, **Build the Machine's Calculator**, is complete: bits became logic, logic became decisions and state, and state became registers,
+      transfers, microoperations, and a working datapath. The machine can compute - but it cannot yet decide FOR ITSELF what to compute, or when.
+      That question belongs to what comes next: **Give Your Machine a Brain.**

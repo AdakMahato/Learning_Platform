@@ -1,0 +1,77 @@
+id: ML-082
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Fit Your First Regression Model"
+
+short_description: "model.fit(X, y). The same fit()/predict() from Arc 1 - now on a real number."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Fit a real scikit-learn LinearRegression on a small dataset."
+  - "Connect fit() and predict() explicitly back to Arc 1's introduction of those exact terms."
+
+concepts:
+  - "fit()"
+  - "predict()"
+
+stages:
+  - type: text
+    title: "From Concept to Code"
+    content: >
+      Everything so far - the line, the residuals, least squares, the cost function, gradient
+      descent - is what actually happens inside a single line of code: `model.fit(X, y)`.
+
+  - type: concept
+    title: "Introducing scikit-learn"
+    content: >
+      scikit-learn is a widely-used Python machine-learning library. We'll use one very small
+      piece of it: `LinearRegression`.
+    sections:
+      - title: "X and y"
+        content: "X holds the input feature(s) (here, study_hours). y holds the target (exam_score)."
+      - title: "fit()"
+        content: "Learns the best slope and intercept from the training data - exactly the fitting process from the last three activities, done automatically."
+      - title: "predict()"
+        content: "Uses the learned line to produce predictions for new inputs."
+
+  - type: visualization
+    title: "Fit and Predict"
+    component: ml_regression_fit_lab
+    require_completion: true
+    config:
+      instance_id: ml082_fit
+      section: fit_predict
+      x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      y: [42, 48, 55, 58, 63, 68, 74, 78, 84, 90]
+      x_label: "study_hours"
+      y_label: "exam_score"
+
+  - type: concept
+    title: "Reinforcement: Same fit()/predict() From Arc 1"
+    content: >
+      This is exactly the same two-step pattern Arc 1 first introduced: `fit()` learns from
+      training data, `predict()` produces outputs for new inputs. The only thing that's changed
+      is what's being predicted - a genuine number, instead of a category.
+
+  - type: completion
+    title: "YOU'VE FIT A REAL REGRESSION MODEL"
+    content: >
+      ✓ Ran a real LinearRegression fit() on real data
+
+      ✓ Generated a real prediction with predict()
+
+      ✓ Connected this directly back to Arc 1's fit()/predict() introduction
+
+
+      Next: look inside the model you just fit.
+
+
+      Next: **Read the Model**

@@ -1,0 +1,113 @@
+id: CC-9.7
+type: lab
+arc: Arc 9 — Turning Code into Instructions
+experience_number: '9.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "Build the IR Pipeline"
+short_description: "Run the whole source-to-IR pipeline: lower, validate, build blocks and the CFG, execute and compare with the source-level result."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Build the IR of multi-statement, nested and conditional programs."
+  - "Read the verification ladder and the validator's findings."
+  - "Compare source and IR without over-claiming."
+concepts:
+  - Verification Ladder
+  - IR Validator
+  - Semantic Preservation
+stages:
+  - type: visualization
+    title: "Predict the Pipeline's Verdict"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: predict_readiness
+
+  - type: visualization
+    title: "Lower Several Statements"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: build_multi_print
+
+  - type: visualization
+    title: "Lower a Declaration and an Assignment"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: build_assign
+
+  - type: visualization
+    title: "Lower Three Nested Scopes"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: build_deep_shadow
+
+  - type: visualization
+    title: "Lower a Conditional That Assigns"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: build_if_assign
+
+  - type: visualization
+    title: "Names Are Deterministic and Instance-Scoped"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: deterministic_names
+
+  - type: visualization
+    title: "Follow Provenance Through the Pipeline"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: provenance_map
+
+  - type: visualization
+    title: "Run the Whole Pipeline"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: run_ladder
+
+  - type: visualization
+    title: "Step the Interpreter"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: step_interpreter
+
+  - type: visualization
+    title: "Compare Source and IR"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: source_vs_ir
+
+  - type: visualization
+    title: "Name the Validator's Finding"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: name_the_failure
+
+  - type: visualization
+    title: "Repair a Mis-Wired Operand"
+    component: cc_arc9_m7_pipeline
+    require_completion: true
+    config:
+      mode: repair_pipeline
+
+  - type: completion
+    title: "Build the IR Pipeline: Complete"
+    content: >
+      ✓ Build the IR of multi-statement, nested and conditional programs.
+
+      ✓ Read the verification ladder and the validator's findings.
+
+      ✓ Compare source and IR without over-claiming.
+
+      Next: the following mission builds on this.

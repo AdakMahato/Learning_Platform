@@ -1,0 +1,242 @@
+# UCS619 QC0-M8 - Readiness Check: Explain a Qubit Without the Myths
+# Source: UCS619_ARC0_DESIGN_CONTRACTED.md section 3 (QC0-M8) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.1, 4 and 7.
+mission:
+  id: QC0-M8
+  title: "Readiness Check: Explain a Qubit Without the Myths"
+  entry: >-
+    The briefing is almost over. Before the team starts the mathematical workshop, each member must be able to explain a qubit without the myths, and to know which maths to refresh.
+  exit: >-
+    Explain a qubit operationally and correctly, and identify the maths that may need refreshing before Arc 1.
+stages:
+  - id: QC0-M8-S1
+    cls: F
+    title: Back to the original claim
+    teaching: |
+      Return to the logistics claim from the first mission: *"a quantum computer can solve our planning problem instantly."* You now have a fuller evidence toolkit: a system pipeline, the distinction between amplitudes and probabilities, interference, measurement, hardware as a system and the standards for an advantage claim.
+
+      Pick what changed your view the most, and compare your first judgement with a revised one. This is a reflection; it is not scored.
+    interaction:
+      kind: form
+      blocks:
+        - name: changed
+          type: probe
+          prompt: "Which idea changed your view of the claim the most?"
+          options:
+            pipeline: "A quantum computer is a pipeline with classical input and output, not a magic box."
+            measure: "A measurement returns one outcome, not all the answers."
+            baseline: "An advantage claim needs a fair baseline and end-to-end evidence."
+          feedback: {pipeline: "Good: this is the system view of the first mission.", measure: "Good: measurement returns outcomes, not a peek at both values.", baseline: "Good: workload, baseline, quality and total cost decide whether a claim means anything."}
+        - name: revised
+          type: probe
+          prompt: "Your revised judgement of the claim as stated (no workload, no baseline, no end-to-end data) is:"
+          options: {accept: "Accept it.", reject: "Not supported by the evidence given; I would ask for the workload, baseline and end-to-end results."}
+          feedback: {accept: "Compare with S5 and S6 of the previous mission: nothing in the claim is checkable.", reject: "That is the calibrated position."}
+      note: "Reflection only. Nothing here is scored."
+  - id: QC0-M8-S2
+    cls: G
+    title: Myth triage
+    teaching: |
+      Six statements about qubits, measurement and advantage. Mark each as **valid**, **misleading** or **false**. For these fixed wordings each statement is plainly valid or false; "misleading" is part of the triage vocabulary you will meet when wording is looser. Your confidence is optional and never scored.
+    interaction:
+      kind: form
+      blocks:
+        - name: triage
+          type: classify
+          prompt: "Classify each statement."
+          items:
+            s1: "A qubit returns both bit values when it is read."
+            s2: "A qubit's state is described by normalized complex amplitudes."
+            s3: "A single shot samples one outcome."
+            s4: "The amplitudes of a state are probabilities."
+            s5: "Quantum hardware is always faster."
+            s6: "The measurement distribution depends on the measurement basis."
+          categories: {valid: "Valid", misleading: "Misleading", wrong: "False"}
+        - name: confidence
+          type: probe
+          prompt: "Optional: how sure were you overall?"
+          options: {low: "Guessing", mid: "Fairly sure", high: "Certain"}
+    gate:
+      kind: classify
+      key: {s1: wrong, s2: valid, s3: valid, s4: wrong, s5: wrong, s6: valid}
+      item_feedback:
+        s1: "A qubit state is not two readable answers: one shot returns one classical outcome."
+        s4: "Amplitudes are complex numbers; probabilities are their squared magnitudes."
+        s5: "Advantage depends on workload, baseline and end-to-end evidence."
+      hints:
+        - "Separate the state from the outcome you read out."
+        - "One shot returns one classical outcome; amplitudes are not probabilities; speed depends on the task."
+      pass_note: "(1) false: state versus measurement. (2) valid. (3) valid: one shot samples one outcome. (4) false: probabilities are squared magnitudes. (5) false: advantage needs evidence. (6) valid: the distribution depends on the basis."
+      reveal: "(1) false, (2) valid, (3) valid, (4) false, (5) false, (6) valid. Statements 1, 4 and 5 are false; none of the fixed wordings is 'misleading'."
+  - id: QC0-M8-S3
+    cls: G
+    title: Explain a qubit
+    teaching: |
+      Build a short, structured explanation by choosing the best phrase for each of six required ideas. For every idea, one phrase is correct, one is vague, and one expresses a critical misconception. The explanation passes with at least 5 of 6 correct ideas and **no** critical misconception.
+    interaction:
+      kind: form
+      blocks:
+        - name: explanation
+          type: rubric
+          prompt: "Choose one phrase for each idea."
+          slots:
+            state:
+              label: "1. What is a qubit's state?"
+              tiles: {ok: "A normalized vector of amplitudes: a state description.", vague: "Something quantum that is hard to describe.", bad: "Two classical bits stored together."}
+            amps:
+              label: "2. What are the amplitudes?"
+              tiles: {ok: "Complex numbers whose squared magnitudes give outcome probabilities.", vague: "Numbers that describe the qubit.", bad: "The probabilities themselves."}
+            norm:
+              label: "3. What does normalization require?"
+              tiles: {ok: "The squared magnitudes sum to 1.", vague: "The values stay sensible.", bad: "The amplitudes themselves sum to 1."}
+            outcomes:
+              label: "4. What does a measurement give?"
+              tiles: {ok: "One outcome per shot, with probabilities from the squared amplitudes in the chosen basis.", vague: "A result.", bad: "Both 0 and 1 at once."}
+            limit:
+              label: "5. What can one shot tell you?"
+              tiles: {ok: "One outcome only; it cannot reveal the amplitudes or the relative phase.", vague: "One shot is a bit limited.", bad: "The full state."}
+            speed:
+              label: "6. Is a quantum computer faster?"
+              tiles: {ok: "Not automatically: advantage needs workload, baseline and end-to-end evidence.", vague: "Quantum computers are interesting.", bad: "Yes, at everything."}
+    gate:
+      kind: rubric
+      min_score: 5
+      slots:
+        state: {correct: ok, critical: [bad]}
+        amps: {correct: ok, critical: [bad]}
+        norm: {correct: ok, critical: [bad]}
+        outcomes: {correct: ok, critical: [bad]}
+        limit: {correct: ok, critical: [bad]}
+        speed: {correct: ok, critical: [bad]}
+      hints:
+        - "Distinguish the state from the outcome you read out."
+        - "Squared magnitudes sum to 1; one shot gives one outcome; advantage needs evidence."
+      misconception: "A qubit stores two readable answers."
+      reveal: "A good explanation: the state is a normalized vector of complex amplitudes; squared magnitudes give outcome probabilities and sum to 1; a measurement gives one outcome per shot in the chosen basis; one shot cannot reveal the amplitudes or the relative phase; advantage is not automatic and needs workload, baseline and end-to-end evidence."
+  - id: QC0-M8-S4
+    cls: F
+    title: Probability readiness
+    teaching: |
+      Three quick probability checks. A wrong answer opens one worked example. Nothing here is scored, and it never blocks you.
+    interaction:
+      kind: form
+      blocks:
+        - name: q1
+          type: probe
+          prompt: "A coin lands heads with probability 0.3. The probability of tails is:"
+          options: {a: "0.3", b: "0.7", c: "1.3"}
+          feedback: {a: "Worked example: heads and tails are the only outcomes, so P(tails) = 1 - 0.3 = 0.7.", b: "Correct: 1 - 0.3 = 0.7.", c: "Worked example: probabilities cannot exceed 1. P(tails) = 1 - 0.3 = 0.7."}
+        - name: q2
+          type: probe
+          prompt: "What is 0.6 squared?"
+          options: {a: "0.36", b: "1.2", c: "0.6"}
+          feedback: {a: "Correct: 0.6 x 0.6 = 0.36.", b: "Worked example: squaring multiplies by itself, 0.6 x 0.6 = 0.36 (1.2 would be doubling).", c: "Worked example: 0.6 x 0.6 = 0.36."}
+        - name: q3
+          type: probe
+          prompt: "Two outcomes have probabilities 1/2 and 1/4. A third outcome completes the set. Its probability is:"
+          options: {a: "1/4", b: "1/2", c: "3/4"}
+          feedback: {a: "Correct: 1 - 1/2 - 1/4 = 1/4.", b: "Worked example: 1/2 + 1/4 = 3/4, and 1 - 3/4 = 1/4.", c: "Worked example: 3/4 is the sum of the first two; the third is 1 - 3/4 = 1/4."}
+      note: "Diagnostic only; no penalty."
+  - id: QC0-M8-S5
+    cls: O
+    title: Complex and vector readiness (optional)
+    teaching: |
+      A low-stakes check of what Arc 1 starts from: the real and imaginary parts of a complex number, magnitude, and reading the coordinates of a vector. Wrong answers point to an optional Arc 1 refresher; they never block you.
+    interaction:
+      kind: form
+      blocks:
+        - name: q1
+          type: probe
+          prompt: "For z = 3 + 4i, the imaginary part is:"
+          options: {a: "3", b: "4", c: "4i"}
+          feedback: {a: "Refresher recommended: z = a + bi has real part a = 3 and imaginary part b = 4.", b: "Correct: the imaginary part is the real number b = 4.", c: "Refresher recommended: the imaginary part is the coefficient b = 4, not 4i."}
+        - name: q2
+          type: probe
+          prompt: "The length (magnitude) of the arrow from the origin to 3 + 4i in the complex plane is:"
+          options: {a: "7", b: "5", c: "25"}
+          feedback: {a: "Refresher recommended: lengths combine at right angles, sqrt(3^2 + 4^2) = 5.", b: "Correct: sqrt(9 + 16) = 5.", c: "Refresher recommended: 25 is the length squared."}
+        - name: q3
+          type: probe
+          prompt: "The vector (2, -1) has second coordinate:"
+          options: {a: "2", b: "-1", c: "1"}
+          feedback: {a: "Refresher recommended: coordinates are read in order; the second is -1.", b: "Correct.", c: "Refresher recommended: keep the sign: the coordinate is -1."}
+      note: "Optional diagnostic. Skipping never blocks the mission."
+  - id: QC0-M8-S6
+    cls: G
+    title: Transfer challenge
+    teaching: |
+      A fresh example. Compare three descriptions measured in the Z basis:
+
+      * a deterministic bit with value 0,
+      * a classical biased coin with `P(0) = 0.7`,
+      * a qubit `psi = (sqrt(0.64), i sqrt(0.36))`.
+
+      Match the description types, then compute the Z probabilities. For the qubit the imaginary unit is a **phase**: it does not make a probability negative. (The full arithmetic of complex phases begins in Arc 1.)
+    interaction:
+      kind: form
+      blocks:
+        - name: types
+          type: classify
+          prompt: "Match each description to its type."
+          items: {fixed: "A bit with value 0", coin: "A coin with P(0) = 0.7", qubit: "(sqrt(0.64), i sqrt(0.36)) with squared magnitudes summing to 1"}
+          categories: {deterministic: "Deterministic", classical: "Classical stochastic", quantum: "Quantum coherent"}
+        - name: probs
+          type: numeric
+          fields: {det0: "Deterministic bit: P(0)", coin0: "Biased coin: P(0)", q0: "Qubit: P(0)", q1: "Qubit: P(1)", qnorm: "Qubit: squared norm"}
+    gate:
+      kind: composite
+      parts:
+        types: {kind: classify, key: {fixed: deterministic, coin: classical, qubit: quantum}}
+        probs: {kind: numeric, key: {det0: 1, coin0: 0.7, q0: 0.64, q1: 0.36, qnorm: 1}, tol: 1.0e-9}
+      hints:
+        - "Use the modulus squared of each amplitude."
+        - "|i sqrt(0.36)|^2 = 0.36: the factor i has magnitude 1."
+      misconception: "i sqrt(0.36) is a negative probability."
+      reveal: "Deterministic (1, 0). Biased coin (0.7, 0.3). Qubit: P(0) = |sqrt(0.64)|^2 = 0.64 and P(1) = |i sqrt(0.36)|^2 = (i sqrt(0.36))(-i sqrt(0.36)) = 0.36, squared norm 1. The phase belongs to the amplitude, not to the probability. Preview of Arc 1: the product of z and its conjugate is always a nonnegative real number."
+  - id: QC0-M8-S7
+    cls: G
+    title: Arc synthesis - concept map
+    teaching: |
+      Build the concept map of the arc. First put the six nodes in the order in which this arc introduced them (each one is used by the next). A link is marked only if the definitions support it. Then choose which of the additional links belong in the map: a link is allowed only if it states something this arc supports.
+    interaction:
+      kind: form
+      blocks:
+        - name: chain
+          type: order
+          prompt: "Order the concept chain (position 1 = first)."
+          cards: {model: "bit / computational model", state: "quantum state", amp: "amplitude", interf: "interference", meas: "measurement", evid: "evidence / claim evaluation"}
+        - name: extra
+          type: multiselect
+          prompt: "Which extra links are supported? (Select every supported link.)"
+          options:
+            base: "classical baseline -> evidence / claim evaluation"
+            read: "measurement -> reads the amplitudes directly"
+            auto: "quantum state -> automatic advantage"
+    gate:
+      kind: composite
+      parts:
+        chain: {kind: order, report: links, key: [model, state, amp, interf, meas, evid]}
+        extra: {kind: multiselect, correct: [base], decoy: [read, auto], min_true: 1}
+      hints:
+        - "Measurement outputs outcomes. It does not read amplitudes directly."
+        - "Amplitudes determine probabilities through the measurement rule; evidence needs a baseline."
+      misconception: "Measurement exposes the amplitudes."
+      reveal: "Chain: model -> quantum state -> amplitude -> interference -> measurement -> evidence evaluation. Supported side link: classical baseline -> evidence. Rejected: measurement reading amplitudes directly, and a quantum state giving an automatic advantage."
+  - id: QC0-M8-S8
+    cls: H
+    title: Arc 0 complete - hand-off to Arc 1
+    teaching: |
+      **What this arc established.** A qubit is described by normalized complex amplitudes; amplitudes are not probabilities; coherent alternatives interfere; measurement returns one outcome per shot according to the state and the basis; hardware is a system; and an advantage claim needs workload, baseline, quality and end-to-end evidence.
+
+      **What to watch in Arc 1 (the mathematical workshop).** Complex numbers and phase; vector operations; and normalization. If the optional readiness checks pointed to a gap, use the Arc 1 refresher cards. You can revisit any earlier mission.
+    interaction:
+      kind: form
+      lab: qc0_summary
+      note: "No further gate. Arc 0 completion is shown only when every assessed gate, including the synthesis gate, has been passed."
+worked_example:
+  title: alpha = sqrt(0.64), beta = i sqrt(0.36)
+  text: "|alpha|^2 = 0.64 and |beta|^2 = 0.36, total 1. This checks probability readiness while signalling that complex phase arithmetic is next."
+misconceptions:
+  - All quantum claims are advantages.
+  - A qubit can be read as two bits.
+  - A sample histogram is the state.
+  - A state can have arbitrary unnormalised amplitudes.

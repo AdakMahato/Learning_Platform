@@ -1,0 +1,117 @@
+id: TOC-10.6
+type: puzzle
+arc: Arc 10 — Build the Rules
+experience_number: '10.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: When One String Has Two Structures
+short_description: id+id*id has two genuinely distinct parse trees under one natural grammar. This is what ambiguity actually means - and what it doesn't.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - TOC-10.5
+objectives:
+  - Discover, via the real engine, two structurally distinct parse trees for the same string.
+  - State the formal definition of an ambiguous grammar (distinct TREES, never distinct derivation orders).
+  - Correctly judge a same-tree/different-order case as NOT ambiguous (negative control).
+  - Apply evidence-vs-proof discipline to ambiguity search results.
+concepts:
+  - Ambiguous Grammar
+  - Unambiguous Grammar
+  - Canonical Tree Structure
+stages:
+  - type: visualization
+    title: "Two Trees, One String"
+    component: ambiguity_lab
+    require_completion: true
+    config:
+      mode: intro_two_trees_same_string
+      instance_id: toc106_introtrees
+
+  - type: visualization
+    title: "Compare the Shapes"
+    component: ambiguity_lab
+    require_completion: true
+    config:
+      mode: compare_structures
+      instance_id: toc106_comparestruct
+
+  - type: visualization
+    title: "Definition: Ambiguous Grammar"
+    component: ambiguity_lab
+    require_completion: true
+    config:
+      mode: define_ambiguous_grammar
+      instance_id: toc106_define
+
+  - type: visualization
+    title: "Negative Control: This Is NOT Ambiguity"
+    component: ambiguity_lab
+    require_completion: true
+    config:
+      mode: non_ambiguous_control_case
+      instance_id: toc106_control
+
+  - type: visualization
+    title: "Run the Search Yourself"
+    component: ambiguity_lab
+    require_completion: true
+    config:
+      mode: find_ambiguity_yourself
+      instance_id: toc106_findyourself
+
+  - type: visualization
+    title: "What Each Tree Means"
+    component: ambiguity_lab
+    require_completion: true
+    config:
+      mode: interpret_operator_grouping
+      instance_id: toc106_grouping
+
+  - type: visualization
+    title: "Predict, Then Verify"
+    component: ambiguity_lab
+    require_completion: true
+    config:
+      mode: predict_then_verify_new_grammar
+      instance_id: toc106_predictverify
+
+  - type: visualization
+    title: "What We're NOT Covering Here"
+    component: ambiguity_lab
+    require_completion: true
+    config:
+      mode: scope_boundary
+      instance_id: toc106_scope
+
+  - type: visualization
+    title: "Evidence, Not Proof"
+    component: ambiguity_lab
+    require_completion: true
+    config:
+      mode: evidence_vs_proof
+      instance_id: toc106_evidence
+
+  - type: visualization
+    title: "Recap: Two Misconceptions, Attacked"
+    component: ambiguity_lab
+    require_completion: true
+    config:
+      mode: misconception_recap
+      instance_id: toc106_recap
+
+  - type: completion
+    title: "When One String Has Two Structures — Complete"
+    content: >
+      ✓ Discovered two structurally distinct trees for id+id*id
+
+
+      ✓ Stated the formal definition of an ambiguous grammar
+
+
+      ✓ Correctly judged a same-tree/different-order case as NOT ambiguous
+
+
+      ✓ Applied evidence-vs-proof discipline to ambiguity search
+
+      You've investigated grammars others gave you. Now it's time to build your own.

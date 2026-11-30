@@ -1,0 +1,106 @@
+id: ML-066
+
+type: story
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Can We Predict a Number?"
+
+short_description: "Predict delivery time. Predict whether a delivery is late. Group customers by behavior. Which one is regression?"
+
+difficulty: intermediate
+
+estimated_time: 16
+
+prerequisites: []
+
+objectives:
+  - "Recognize a regression problem as one where the target is a numerical quantity."
+  - "Distinguish regression from classification and clustering by problem type, without learning classification algorithms."
+
+concepts:
+  - "Regression"
+  - "Target"
+
+stages:
+  - type: text
+    title: "Three New Problems"
+    content: >
+      DashDrop's data team hands you three requests:
+
+
+      **1.** Predict `delivery_time` for a new order.
+
+      **2.** Predict whether a delivery will be **late** (yes/no).
+
+      **3.** Group customers by ordering behavior, without any predefined labels.
+
+
+      All three sound like "machine learning problems." They are not the same kind of problem.
+
+  - type: choice
+    question: "Which of these three is predicting a numerical quantity?"
+    options:
+      - "1. Predict delivery_time"
+      - "2. Predict whether a delivery will be late"
+      - "3. Group customers by behavior"
+    correct: 0
+    feedback_correct: "Right - delivery_time is a number (minutes). The other two are not: 'late or not' is a category, and 'grouping' has no target at all."
+    feedback_incorrect: "Look at what each problem actually outputs: delivery_time is a number. 'Late or not' is a yes/no category. 'Grouping' isn't predicting anything labeled at all."
+
+  - type: concept
+    title: "Regression"
+    content: >
+      **Regression** is the task of predicting a **numerical target** - a quantity, not a
+      category. Arc 1 through Arc 3 built everything you need to recognize this: a target
+      (Arc 2), a numerical vs. categorical distinction (Arc 2), a clean, leakage-free dataset
+      (Arc 3). Arc 4 is where you finally build a model whose output is a number.
+
+  - type: choice
+    question: "\"Predict a house's price in dollars\" - is this regression?"
+    options:
+      - "Yes - price is a numerical quantity"
+      - "No - price is a category"
+    correct: 0
+    feedback_correct: "Right - price is a number, so this is a regression problem, regardless of how the price is later used."
+    feedback_incorrect: "Price is measured in dollars - a numerical quantity - which makes this regression."
+
+  - type: choice
+    question: "\"Predict whether a delivery will be late (yes/no)\" - is this regression?"
+    options:
+      - "Yes - lateness is important"
+      - "No - the target is a category (late / not late), not a number"
+    correct: 1
+    feedback_correct: "Right - even though it's a very useful prediction, the target itself is a category. This is a classification problem, which is a topic for a later arc."
+    feedback_incorrect: "The target here is 'late' or 'not late' - a category, not a number. That makes it classification, not regression, no matter how useful the prediction is."
+
+  - type: concept
+    title: "Regression vs. Classification"
+    content: "One quick distinction, without learning any classification algorithm yet:"
+    sections:
+      - title: "Numerical target"
+        content: "→ regression (this arc)"
+      - title: "Categorical target"
+        content: "→ classification (a later arc - not covered here)"
+
+  - type: question
+    question: "Name one more example of a numerical target (from any domain) that a regression model could predict."
+    feedback: >
+      Any genuinely numerical quantity works - electricity usage in kWh, exam score, fuel
+      consumption in liters per 100km, product demand in units sold, monthly rent. The test is
+      simple: can the answer be measured as a number, not sorted into named categories?
+
+  - type: completion
+    title: "YOU CAN NOW RECOGNIZE A REGRESSION PROBLEM"
+    content: >
+      ✓ Distinguished a numerical target from a categorical one
+
+      ✓ Named regression as "predicting a numerical target"
+
+      ✓ Kept classification and clustering clearly separate, without needing their algorithms yet
+
+
+      Next: before predicting anything, look at the data itself.
+
+
+      Next: **Draw the Data**

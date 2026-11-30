@@ -1,0 +1,62 @@
+id: ML-086
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "The Baseline Challenge"
+
+short_description: "Before trusting any model, ask: is it actually better than just guessing the average?"
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Compare a regression model against a mean-prediction baseline using MAE and MSE."
+  - "Understand why a model must earn its complexity over a simple reference."
+
+concepts:
+  - "Baseline"
+
+stages:
+  - type: text
+    title: "A Familiar Dataset, One More Comparison"
+    content: >
+      Remember these numbers from Arc 1's error calculator? Same deliveries, same predictions -
+      now compared against the simplest possible baseline: predicting the mean delivery time
+      for every single order.
+
+  - type: visualization
+    title: "Model vs. Baseline"
+    component: ml_baseline_challenge
+    require_completion: true
+    config:
+      instance_id: ml086_baseline
+      actual: [30, 42, 35, 50]
+      model_predicted: [29, 44, 34, 53]
+
+  - type: concept
+    title: "Why Baselines Matter"
+    content: >
+      **A model should earn its complexity by improving over a simple reference.** A regression
+      model takes real effort to build, tune, and maintain. If it can't beat "just predict the
+      average," that effort isn't paying off - regardless of how sophisticated the model sounds.
+    sections:
+      - title: "This isn't optional"
+        content: "Every serious regression evaluation should include this comparison - it's cheap to compute and immediately tells you whether the model is doing real work."
+
+  - type: completion
+    title: "YOU CAN NOW EVALUATE A MODEL AGAINST A BASELINE"
+    content: >
+      ✓ Computed baseline MAE and MSE from predicting the mean
+
+      ✓ Compared them honestly against a real model's performance
+
+
+      Next: look past the summary numbers - what do the residuals themselves look like?
+
+
+      Next: **Look at the Residuals**

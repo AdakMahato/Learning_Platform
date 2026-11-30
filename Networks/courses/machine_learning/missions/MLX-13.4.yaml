@@ -1,0 +1,166 @@
+id: MLX-13.4
+
+type: capstone
+
+arc: "Arc 13 — The ML Incident Room"
+
+experience_number: "13.4"
+
+experience_index_in_arc: 4
+
+experience_count_in_arc: 8
+
+title: "The Model Trials"
+
+short_description: "Which approach deserves to advance?"
+
+difficulty: advanced
+
+estimated_time: 60
+
+prerequisites: []
+
+objectives:
+  - "Run a real baseline and four real candidate classifiers under identical, fair conditions."
+  - "Tune at least one model family using real validation evidence, not test data."
+  - "Investigate PCA and clustering as side experiments and interpret their real results correctly."
+  - "Select a finalist and backup with evidence, and interpret the finalist's real coefficients/importances and confusion matrix — without revealing the test set."
+
+concepts:
+  - "Baseline comparison"
+  - "Fair model comparison"
+  - "Hyperparameter tuning"
+  - "PCA as a representation test"
+  - "Clustering as a side investigation"
+  - "Model interpretation"
+  - "Test-set protection"
+
+stages:
+  - type: visualization
+    title: "Case Header"
+    component: ml_incident_dashboard
+    config:
+      instance_id: arc13_header
+      mode: header
+      incident_title: "PulseMart — Conflicting Quarterly Analytics Reports"
+
+  - type: text
+    title: "Welcome to the Model Lab"
+    content: >
+      Every experiment here runs on the SAME real train/validation/test split, uses the data policy you locked in
+      MLX-13.2, and logs itself automatically to your experiment log. The test set will not appear until MLX-13.8
+      — no matter how tempted you are.
+
+  - type: concept
+    title: "Baseline"
+    content: "Before any model, establish what 'doing nothing clever' actually achieves."
+  - type: visualization
+    title: "Real Baseline"
+    component: ml_model_trials_lab
+    require_completion: true
+    config:
+      instance_id: arc13_baseline
+      mode: baseline
+
+  - type: concept
+    title: "Four Real Candidates"
+    content: "Logistic Regression, Decision Tree, Random Forest, and a Neural Network (MLP) — fit on the exact same features, split, and metric."
+  - type: visualization
+    title: "Run the Candidates"
+    component: ml_model_trials_lab
+    require_completion: true
+    config:
+      instance_id: arc13_candidates
+      mode: candidates
+      use_leaky_field: false
+
+  - type: question
+    question: "Does the model with the highest validation AUC automatically deserve to be your finalist?"
+    feedback: >
+      Not automatically — complexity, interpretability, stability, and how large the gap actually is all matter,
+      exactly as Arc 9's model-comparison capstone argued. A close race between a simple and a complex model is
+      real evidence FOR the simple one, not a tie to break arbitrarily.
+
+  - type: concept
+    title: "Hyperparameter Tuning"
+    content: "Pick one family and tune a real, already-taught hyperparameter using validation evidence only."
+  - type: visualization
+    title: "Tune a Candidate"
+    component: ml_model_trials_lab
+    require_completion: true
+    config:
+      instance_id: arc13_tune
+      mode: tune
+
+  - type: concept
+    title: "Side Investigation: Representation Test"
+    content: "Does compressing the features with PCA help or hurt your validation performance?"
+  - type: visualization
+    title: "PCA Representation Test"
+    component: ml_model_trials_lab
+    require_completion: true
+    config:
+      instance_id: arc13_pca
+      mode: representation_test
+
+  - type: concept
+    title: "Side Investigation: Clustering Check"
+    content: "Does an unsupervised grouping of customers separate the outcome at all? This is descriptive, not a substitute for your supervised model."
+  - type: visualization
+    title: "KMeans Side-Check"
+    component: ml_model_trials_lab
+    require_completion: true
+    config:
+      instance_id: arc13_cluster
+      mode: cluster_check
+
+  - type: concept
+    title: "Model Selection"
+    content: "Based on everything above — not just the top number — choose your finalist and backup."
+  - type: visualization
+    title: "Model Trial Verdict"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_verdict
+      mode: board
+      fields:
+        - {key: winner, label: "Finalist model", type: text}
+        - {key: backup, label: "Backup model", type: text}
+        - {key: evidence, label: "Evidence supporting this choice", type: text}
+        - {key: concern, label: "Remaining concern about this choice", type: text}
+
+  - type: concept
+    title: "Interpretation"
+    content: "Before moving on, look inside your finalist (or another candidate) — coefficients, importances, and its real confusion matrix on validation."
+  - type: visualization
+    title: "Interpret a Model"
+    component: ml_model_trials_lab
+    require_completion: true
+    config:
+      instance_id: arc13_interpret
+      mode: interpret
+
+  - type: text
+    title: "Debrief"
+    content: >
+      You have real, fair evidence for a finalist and a backup, a tuned configuration, and two side-investigations
+      correctly interpreted as what they are. The test set is still locked. That was deliberate.
+
+  - type: completion
+    title: "MODEL TRIALS COMPLETE — TEST STILL LOCKED"
+    content: >
+      ✓ Ran a real baseline and four real candidates under identical, fair conditions
+
+      ✓ Tuned a real hyperparameter using validation evidence only
+
+      ✓ Ran a real PCA representation test and a real clustering side-check, interpreting both correctly
+
+      ✓ Selected a finalist and backup with evidence, not just the top number
+
+      ✓ Interpreted real coefficients/importances and a real confusion matrix
+
+      ✓ Never touched the test set
+
+
+      Continuing this investigation: **The Hidden Trap**

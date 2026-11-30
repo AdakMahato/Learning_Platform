@@ -1,0 +1,109 @@
+id: CAX-6.1
+type: investigation
+arc: Arc 6 — Keep the Pipeline Moving
+experience_number: '6.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 7
+title: The CPU Is Leaving Time on the Table
+short_description: Arc 5 left your machine executing real programs, one instruction at a time. Look at the hardware while one instruction runs - most of it is doing nothing. Discover the overlap opportunity before it's ever called "a pipeline."
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - CAX-5.11
+objectives:
+  - Identify which specific hardware structure each instruction-cycle stage actually uses.
+  - Recognize that most of the machine's hardware sits idle at any single moment during one instruction's execution.
+  - Predict whether two different stages' hardware could be used by two different instructions at the same time.
+concepts:
+  - Instruction Overlap
+  - Idle Hardware Capacity
+stages:
+  - type: text
+    title: "Arc 6 Begins: Keep the Pipeline Moving"
+    content: >
+      Arc 5 finished with a machine that can run real, meaningful programs - register file, stack, procedures, loops,
+      all working. But look closely at HOW it runs them: fetch, decode, execute, access memory, write back - one
+      complete instruction, start to finish, before the next one even begins. This investigation asks whether that's
+      actually using the hardware well.
+
+  - type: visualization
+    title: Step through ADD R1, R2, R3 and watch every OTHER structure
+    component: pipeline_motivation_lab
+    require_completion: true
+    config:
+      instance_id: cax6_1_usage
+      mode: stage_usage
+      instruction: "ADD R1, R2, R3"
+
+  - type: concept
+    title: "One Instruction, One Busy Structure, Four Idle Ones"
+    content: >
+      At any single moment while ADD R1, R2, R3 runs, exactly ONE of the machine's five major structures (instruction
+      memory, register file, ALU, data memory, write port) is doing real work. The other four are sitting there,
+      built, wired up, and completely unused.
+    sections:
+      - title: This is true for every instruction, not just ADD
+        content: >
+          A LOAD uses data memory during MEM; an ADD never touches it at all. Every single instruction, of every kind,
+          leaves at least four of the five major structures idle at every point in its own execution - the specific
+          idle one changes, but the fact of idleness never does.
+
+  - type: choice
+    question: "While ADD R1, R2, R3 is in its EX stage, what is the data memory doing?"
+    options:
+      - Also computing part of the ALU result
+      - "Nothing at all - EX only ever touches the ALU, not memory"
+      - Pre-fetching the next instruction
+    correct: 1
+    explanation: >
+      EX's entire job is the ALU computation. Data memory is a completely separate structure that ADD never uses at
+      any point in its execution - it sits idle this whole instruction, start to finish.
+
+  - type: visualization
+    title: Could I2 use what I1 is leaving idle?
+    component: pipeline_motivation_lab
+    require_completion: true
+    config:
+      instance_id: cax6_1_overlap
+      mode: sequential_vs_overlap
+
+  - type: concept
+    title: "The Opportunity, Not Yet a Mechanism"
+    content: >
+      Nothing about the HARDWARE stops two different instructions from occupying two different stages at the same
+      moment - IF and EX are physically separate structures. What's actually missing is a way to safely MANAGE several
+      instructions moving through different stages at once: keeping each one's partial results straight, making sure
+      nothing collides, making sure a later instruction never sees a wrong value from an earlier one still in flight.
+    sections:
+      - title: Why this isn't "a pipeline" yet
+        content: >
+          Recognizing the opportunity and building the actual mechanism that captures it safely are two different
+          steps. This investigation only did the first one, deliberately - the mechanism itself, with its own name,
+          is exactly what comes next.
+
+  - type: choice
+    question: "What is actually missing that prevents the machine from overlapping instructions today?"
+    options:
+      - The hardware itself is not fast enough to do two things at once
+      - "A mechanism to manage several instructions safely moving through different stages simultaneously - not a hardware capacity limit"
+      - Overlapping instructions is not physically possible in any machine
+    correct: 1
+    explanation: >
+      The stage_usage activity showed idle, unused, already-built hardware at every moment - the capacity is real and
+      sitting there. What's missing is control: something that lets multiple instructions actually occupy multiple
+      stages correctly, at once, without corrupting each other's results.
+
+  - type: completion
+    title: You Found the Idle Capacity a Pipeline Will Use
+    content: >
+      ✓ Traced one instruction through all five stages and identified which single structure was active at each point
+
+
+      ✓ Recognized that four of five major structures sit idle at any given moment during any single instruction
+
+
+      ✓ Predicted that two different stages' hardware could serve two different instructions at once - a real
+      opportunity, not yet a working mechanism
+
+
+      The opportunity is real. Continuing this investigation: **Put Instructions on an Assembly Line**.

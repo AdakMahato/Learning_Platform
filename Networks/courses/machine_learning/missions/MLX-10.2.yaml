@@ -1,0 +1,264 @@
+id: MLX-10.2
+
+type: investigation
+
+arc: "Arc 10 — Make the Model Better"
+
+experience_number: "10.2"
+
+experience_index_in_arc: 2
+
+experience_count_in_arc: 7
+
+title: "Give the Model Better Information"
+
+short_description: "How can we construct better representations from the data we already have?"
+
+difficulty: advanced
+
+estimated_time: 48
+
+prerequisites: []
+
+objectives:
+  - "Construct transformation, interaction, ratio, aggregation, and time-derived features with full worked arithmetic."
+  - "Explain why a plain linear/logistic model needs an EXPLICIT interaction feature to represent one."
+  - "Evaluate proposed features against meaningfulness, availability, redundancy, leakage, complexity, and stability."
+  - "Compare an original and an engineered feature set using real validation evidence, and reject a feature that fails."
+
+concepts:
+  - "Feature transformation"
+  - "Interaction feature"
+  - "Ratio feature"
+  - "Aggregation"
+  - "Feature quality criteria"
+
+stages:
+  - type: text
+    title: "Six Ways to Construct a Better Representation"
+    content: "Not six independent tricks - six recurring PATTERNS for turning raw columns into more useful ones."
+
+  - type: concept
+    title: "Family 1: Transformations"
+    content: >
+      A skewed numeric column can be reshaped without losing its real ordering.
+  - type: visualization
+    title: "Raw vs. Log-Transformed"
+    component: ml_feature_engineering_lab
+    require_completion: true
+    config:
+      instance_id: ml102_transform
+      mode: transform
+      values: [12, 15, 18, 20, 22, 25, 30, 35, 45, 60, 90, 150, 400]
+  - type: question
+    question: "Is log(x) always the right transformation for a skewed column?"
+    feedback: >
+      No - it's one useful option among several (square root, reciprocal, binning, and others each fit
+      different situations), and it fails outright on zero or negative values. The right transformation
+      depends on the column's actual shape and what a downstream model needs, not a default reflex.
+
+  - type: concept
+    title: "Family 2: Interactions"
+    content: >
+      An interaction feature represents a relationship where **the usefulness of one variable depends on
+      the value of another**. A plain linear or logistic model only ever sees the ORIGINAL columns you
+      hand it - it does not invent interactions between them on its own.
+  - type: text
+    title: "income × visits"
+    content: >
+      A "high-value customer" rule: true label is 1 exactly when income and visits DISAGREE about which
+      side of their own threshold they're on (high income but few visits, OR modest income but many
+      visits) - a genuine interaction pattern, not a simple combination.
+  - type: visualization
+    title: "Raw Columns vs. income × visits"
+    component: ml_feature_engineering_lab
+    require_completion: true
+    config:
+      instance_id: ml102_interaction
+      mode: interaction
+      task: classification
+      raw_feature_names: [income, visits]
+      eng_feature_names: [income, visits, "income×visits"]
+      X_train_raw: [[98.3,19.5],[75.8,2.6],[62.3,2.2],[63.9,11.4],[94.0,2.8],[91.3,5.1],[56.5,1.3],[71.2,0.8],[82.4,12.1],[73.7,3.7],[56.9,19.5],[55.0,13.3],[95.5,11.5],[21.5,11.3],[25.7,3.9],[73.3,5.8],[81.9,8.3],[45.2,16.6],[29.5,14.8],[97.1,9.3],[68.2,19.8],[86.6,1.9],[49.1,0.1],[69.0,10.5],[55.0,13.1],[50.7,4.9],[53.9,4.2],[53.2,2.4],[83.3,3.2],[65.4,13.1],[71.7,3.2],[61.7,5.9],[74.5,18.6],[83.9,9.4],[48.8,6.4]]
+      X_train_eng: [[98.3,19.5,1916.8],[75.8,2.6,197.1],[62.3,2.2,137.1],[63.9,11.4,728.5],[94.0,2.8,263.2],[91.3,5.1,465.6],[56.5,1.3,73.4],[71.2,0.8,57.0],[82.4,12.1,997.0],[73.7,3.7,272.7],[56.9,19.5,1109.6],[55.0,13.3,731.5],[95.5,11.5,1098.2],[21.5,11.3,243.0],[25.7,3.9,100.2],[73.3,5.8,425.1],[81.9,8.3,679.8],[45.2,16.6,750.3],[29.5,14.8,436.6],[97.1,9.3,903.0],[68.2,19.8,1350.4],[86.6,1.9,164.5],[49.1,0.1,4.9],[69.0,10.5,724.5],[55.0,13.1,720.5],[50.7,4.9,248.4],[53.9,4.2,226.4],[53.2,2.4,127.7],[83.3,3.2,266.6],[65.4,13.1,856.7],[71.7,3.2,229.4],[61.7,5.9,364.0],[74.5,18.6,1385.7],[83.9,9.4,788.7],[48.8,6.4,312.3]]
+      y_train: [0,1,1,0,1,1,0,1,0,1,1,1,0,1,0,1,1,1,1,1,0,1,0,0,1,0,0,0,1,0,1,1,0,1,0]
+      X_val_raw: [[36.8,11.7],[31.5,5.7],[27.0,7.4],[41.2,6.4],[77.2,8.8],[21.6,16.4],[89.6,1.9],[65.5,13.8],[24.8,14.3],[69.4,1.9],[95.6,2.4],[63.6,2.0],[82.3,16.8],[69.4,5.3],[30.3,0.4]]
+      X_val_eng: [[36.8,11.7,430.6],[31.5,5.7,179.6],[27.0,7.4,199.8],[41.2,6.4,263.7],[77.2,8.8,679.4],[21.6,16.4,354.2],[89.6,1.9,170.2],[65.5,13.8,903.9],[24.8,14.3,354.6],[69.4,1.9,131.9],[95.6,2.4,229.4],[63.6,2.0,127.2],[82.3,16.8,1382.6],[69.4,5.3,367.8],[30.3,0.4,12.1]]
+      y_val: [1,0,0,0,1,1,1,0,1,1,1,1,0,1,0]
+
+  - type: question
+    question: "Raw columns scored 53.3% validation accuracy - barely better than a coin flip. With the explicit interaction term added, it jumped to 100%. Why couldn't logistic regression find this pattern using income and visits alone?"
+    feedback: >
+      Because the true rule depends on whether income and visits DISAGREE about their thresholds - a
+      pattern no straight-line combination of the two raw columns can represent, no matter how it's fit
+      (this is exactly Arc 9.7's linear-vs-nonlinear lesson, seen again here). Handing the model the
+      product directly gives it the exact combination it needed but couldn't build itself.
+
+  - type: concept
+    title: "Family 3: Ratios"
+    content: "total_spend / number_of_orders → average order value."
+  - type: visualization
+    title: "Calculate It"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml102_ratio
+      metric: ratio
+      mode: worked
+      inputs: {numerator: 600, denominator: 10}
+
+  - type: concept
+    title: "Family 4: Aggregation"
+    content: "Raw data is often at the TRANSACTION level. Many useful features live at the CUSTOMER level instead."
+  - type: visualization
+    title: "Aggregate Transactions Into Customer Features"
+    component: ml_feature_engineering_lab
+    require_completion: true
+    config:
+      instance_id: ml102_aggregation
+      mode: aggregation
+      transactions:
+        - {customer_id: C1, order_value: 45.0, support_calls: 1}
+        - {customer_id: C1, order_value: 60.0, support_calls: 0}
+        - {customer_id: C1, order_value: 55.0, support_calls: 2}
+        - {customer_id: C2, order_value: 200.0, support_calls: 0}
+        - {customer_id: C2, order_value: 180.0, support_calls: 1}
+        - {customer_id: C3, order_value: 30.0, support_calls: 3}
+
+  - type: question
+    question: "C1 has 3 orders and 3 total support calls. C2 has 2 orders and 1 total support call. Using support_calls_per_order instead of a raw total, which customer actually looks more support-heavy, and why does the RATE matter more than the raw count here?"
+    feedback: >
+      C1: 3/3 = 1.0 calls per order. C2: 1/2 = 0.5 calls per order. C1 is genuinely more support-heavy per
+      order, even though the RAW totals (3 vs. 1) might have suggested the same conclusion by coincidence
+      here - the rate is what generalizes correctly regardless of how many orders each customer happens to
+      have, which a raw count alone does not.
+
+  - type: concept
+    title: "Family 5: Time-Derived Features"
+    content: >
+      `hour_of_day`, `weekday`, `month`, `days_since_last_purchase` - all constructed from a timestamp
+      already sitting in the data.
+  - type: question
+    question: "Would 'hour_of_day' be available at the moment a NEW order needs a prediction? What about 'days_since_last_purchase'?"
+    feedback: >
+      Both are available at prediction time IF the order timestamp and the customer's purchase history are
+      already known at that moment - which is normally true for hour_of_day (the current order is
+      happening now) and for days_since_last_purchase (computed from PAST orders, not the current one).
+      The general check is always the same: could this exact value actually be computed before the
+      prediction is needed?
+
+  - type: concept
+    title: "Family 6: Polynomial Features, Revisited"
+    content: >
+      Arc 4 built `x`, `x²`, `x³` from a single feature. Why? **Representation** - giving a linear-style
+      model access to curved shapes it couldn't otherwise form, exactly the same motivation as this
+      investigation's interaction and ratio features. Polynomial features were feature engineering all
+      along, just introduced before the term existed.
+
+  - type: concept
+    title: "Feature Quality Checklist"
+    content: >
+      Before adding ANY engineered feature, check all six:
+    sections:
+      - title: "Meaningfulness"
+        content: "Does it represent a real, plausible relationship - not just an arithmetic combination for its own sake?"
+      - title: "Availability"
+        content: "Does it exist at prediction time, for a genuinely new observation?"
+      - title: "Redundancy"
+        content: "Does it just restate information already in another feature?"
+      - title: "Leakage"
+        content: "Could it be built only because the outcome is already known?"
+      - title: "Complexity"
+        content: "Does it add a genuine new signal, or just another chance to fit noise?"
+      - title: "Stability"
+        content: "Would it behave similarly on a slightly different sample, or is it fragile to this exact dataset?"
+
+  - type: text
+    title: "Independent Feature Design"
+    content: >
+      An unfamiliar table: a gym's membership data - `member_id`, `join_date`, `visits_last_30_days`,
+      `class_type` (Yoga/Strength/Cardio), `monthly_fee`, `last_visit_date`, `cancelled_last_membership`
+      (yes/no, from a previous membership period). Design THREE new features to help predict whether a
+      member will cancel.
+  - type: question
+    question: "For each of your three proposed features, give: name, construction/formula, reason it might help, whether it's available before the prediction is needed, and one possible risk."
+    feedback: >
+      Strong examples: `visits_per_week` = visits_last_30_days / 4.3 (a rate, available now, meaningful for
+      engagement - risk: unstable for very new members with little history). `days_since_last_visit` =
+      today − last_visit_date (available now, a strong recency signal - risk: needs a consistent
+      definition of "today" at prediction time). A weaker or riskier example many people propose:
+      `cancelled_last_membership` used directly - available and legitimate, but worth flagging as
+      potentially DOMINATING the model if it's an almost-too-strong predictor, which is itself worth
+      investigating rather than assuming.
+
+  - type: text
+    title: "Real Validation Comparison: Original vs. Engineered"
+    content: >
+      Back to VoltHome (Arc 8.6): the original 5-feature model (sqft, occupants, appliance_age, temp_dev,
+      has_solar) scored **0.953 training R², 0.857 test R²**. A new engineered feature,
+      `sqft_per_occupant`, is added.
+  - type: visualization
+    title: "With sqft_per_occupant Added"
+    component: ml_regression_eval_lab
+    require_completion: true
+    config:
+      instance_id: ml102_failed_feature
+      feature_names: [sqft, occupants, appliance_age, temp_dev, has_solar, sqft_per_occupant]
+      train_x:
+        - [971, 2, 18.3, 12.0, 0, 485.5]
+        - [2933, 1, 11.8, 4.0, 1, 2933.0]
+        - [1778, 5, 15.2, 10.2, 1, 355.6]
+        - [1079, 4, 1.9, 20.4, 0, 269.75]
+        - [2769, 5, 0.5, 1.0, 0, 553.8]
+        - [2028, 1, 4.6, 4.0, 0, 2028.0]
+        - [1710, 6, 11.2, 2.9, 0, 285.0]
+        - [2418, 2, 9.0, 3.3, 0, 1209.0]
+        - [2431, 3, 5.6, 1.5, 0, 810.33]
+        - [1922, 6, 10.2, 1.0, 0, 320.33]
+        - [892, 1, 3.1, 0.2, 0, 892.0]
+        - [2093, 1, 5.9, 0.3, 1, 2093.0]
+        - [2909, 5, 18.4, 13.0, 0, 581.8]
+        - [2181, 5, 3.8, 2.9, 0, 436.2]
+        - [992, 5, 12.7, 11.0, 1, 198.4]
+        - [2744, 4, 17.7, 14.3, 1, 686.0]
+        - [747, 6, 14.4, 15.5, 0, 124.5]
+        - [2581, 5, 2.5, 22.7, 1, 516.2]
+      train_y: [376.1, 386.0, 448.5, 507.7, 608.1, 419.6, 553.6, 554.3, 495.8, 582.5, 291.4, 343.0, 681.4, 584.6, 384.4, 468.4, 521.3, 575.0]
+      test_x:
+        - [1026, 2, 17.3, 6.4, 0, 513.0]
+        - [2335, 3, 4.4, 24.9, 0, 778.33]
+        - [1156, 1, 14.8, 2.3, 1, 1156.0]
+        - [960, 4, 7.6, 24.9, 0, 240.0]
+        - [2254, 3, 19.8, 14.2, 0, 751.33]
+        - [1366, 3, 7.1, 15.1, 0, 455.33]
+      test_y: [401.2, 591.6, 286.4, 519.9, 603.6, 518.6]
+
+  - type: question
+    question: "Training R² went from 0.952 to 0.953 - basically unchanged. Test R² went from 0.857 to 0.838 - genuinely worse. What should you do with sqft_per_occupant?"
+    feedback: >
+      Reject it. This is exactly the "improves training, worsens validation" pattern the checklist warns
+      about - a real, measured case, not a hypothetical one. The engineered feature added a small amount
+      of noise-fitting opportunity without adding real signal. The correct response to a failed engineering
+      hypothesis is dropping it, not defending it because it "made sense" conceptually.
+
+  - type: completion
+    title: "YOU CAN NOW ENGINEER FEATURES DELIBERATELY"
+    content: >
+      ✓ Constructed transformation, interaction, ratio, aggregation, and time-derived features with full arithmetic
+
+      ✓ Confirmed a plain logistic model needs an EXPLICIT interaction term to represent an interaction pattern (53.3% → 100% validation accuracy)
+
+      ✓ Connected polynomial features (Arc 4) to the same representation motivation
+
+      ✓ Applied a six-point feature quality checklist to a new, unfamiliar table
+
+      ✓ Designed three original features with full construction, availability, and risk reasoning
+
+      ✓ Rejected a real engineered feature that improved training but worsened test performance
+
+
+      Feature engineering is a hypothesis about what information may help the model. Validation tells us
+      whether the hypothesis survives unseen data. But feature engineering is also a source of complexity.
+
+
+      Continuing this investigation: **When More Features Make Things Worse**

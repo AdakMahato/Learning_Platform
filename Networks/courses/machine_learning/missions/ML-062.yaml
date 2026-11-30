@@ -1,0 +1,90 @@
+id: ML-062
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Leakage or Safe?"
+
+short_description: "Eight real-looking situations. No pipeline diagram to lean on this time - just judgment."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Independently classify realistic scenarios as safe, leakage, or needing investigation."
+  - "Justify each classification by identifying what information moved where."
+
+concepts:
+  - "Data leakage"
+
+stages:
+  - type: text
+    title: "No Diagram This Time"
+    content: >
+      ML-061 gave you a pipeline diagram to inspect. These eight cases don't come with one - just a short
+      description of what someone did. Classify each and explain your reasoning before checking.
+
+  - type: visualization
+    title: "Classify Each Case"
+    component: ml_leakage_classifier
+    require_completion: true
+    config:
+      instance_id: ml062_cases
+      cases:
+        - id: c1
+          text: "1. Standardization statistics (mean, std) were calculated from the training set only, then applied to both train and test."
+          answer: safe
+          explanation: "This is exactly the safe pattern from ML-061 - training-derived statistics, consistently applied."
+        - id: c2
+          text: "2. Standardization statistics were calculated from the full dataset, before splitting into train and test."
+          answer: leakage
+          explanation: "The test set's distribution influenced the transformation applied to training data - preprocessing leakage."
+        - id: c3
+          text: "3. Test-set labels were used to help choose which of several trained models to ship."
+          answer: leakage
+          explanation: "The test set's role is a single untouched final check - using its labels to pick a model turns it into a decision-making tool, contaminating it (this is Team A's mistake from ML-060)."
+        - id: c4
+          text: "4. Feature selection (deciding which columns to keep) was performed using only the training data."
+          answer: safe
+          explanation: "Any decision derived from data - including which features to keep - should be learned from training only, exactly like this."
+        - id: c5
+          text: "5. The same real-world customer appears as a row in both the training set and the test set (duplicate records, different splits)."
+          answer: investigate
+          explanation: "This is a potential leak caused by how the split itself was constructed - it needs investigating (and likely a re-split that keeps each real-world entity in only one partition), rather than an automatic verdict either way."
+        - id: c6
+          text: "6. A feature records information that only becomes available AFTER the target event has already happened (e.g. 'refund issued' as a feature for predicting 'will this order be returned')."
+          answer: leakage
+          explanation: "This is target leakage - the feature couldn't actually exist yet at prediction time in the real world."
+        - id: c7
+          text: "7. The test set was viewed exactly once, after every modeling decision had already been finalized."
+          answer: safe
+          explanation: "This is the untouched-final-check pattern from Team B in ML-060 - the ideal case."
+        - id: c8
+          text: "8. A model was chosen because it had the best test score after trying 20 different alternatives and checking each one's test performance."
+          answer: leakage
+          explanation: "This is test-set contamination through repeated evaluation - the exact failure mode from ML-060's Team A, just with 20 rounds instead of 4."
+
+  - type: text
+    title: "The General Rule"
+    content: >
+      If information about data outside the training set - including future test observations, test labels,
+      or the *results* of repeatedly evaluating on the test set - influences a decision before that decision
+      is finalized, it's leakage. Some cases (like duplicate records across splits) aren't automatically
+      leakage or automatically safe; they're a flag to go investigate the actual data.
+
+  - type: completion
+    title: "YOU CAN NOW RECOGNIZE LEAKAGE INDEPENDENTLY"
+    content: >
+      ✓ Classified eight realistic scenarios as safe, leakage, or needing investigation
+
+      ✓ Justified each call by identifying what information moved where
+
+
+      Next: stop analyzing other people's pipelines - build one yourself, end to end.
+
+
+      Next: **Build the Safe Pipeline**

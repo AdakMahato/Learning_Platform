@@ -1,0 +1,113 @@
+id: ML-052
+
+type: workshop
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Build the Preprocessing Pipeline"
+
+short_description: "A raw customer dataset. Missing values, duplicates, messy categories, mixed scales. Build the full sequence."
+
+difficulty: intermediate
+
+estimated_time: 30
+
+prerequisites: []
+
+objectives:
+  - "Integrate every Arc 3 skill into one correctly-ordered preprocessing pipeline."
+  - "Avoid three realistic pipeline mistakes: pre-split scaling, using an identifier as a feature, and losing the target."
+
+concepts:
+  - "Data preprocessing"
+  - "Data leakage"
+
+stages:
+  - type: text
+    title: "A Raw Customer Dataset"
+    content: >
+      You've been handed a raw customer dataset. It has missing values, duplicate rows,
+      inconsistent categories, categorical columns, features on very different scales, an
+      identifier column, an irrelevant field, and a target column.
+
+
+      Your job: build the full preprocessing sequence, end to end - without building an actual
+      predictive model yet.
+
+  - type: concept
+    title: "The Pool Has More Than You Need"
+    content: >
+      Below are more operations than belong in the final pipeline. Some are genuinely unsafe.
+      Choose carefully, and pay attention to order - not just which operations you include.
+
+  - type: visualization
+    title: "Assemble the Full Pipeline"
+    component: ml_pipeline_builder
+    require_completion: true
+    config:
+      instance_id: ml052_pipeline
+      slot_count: 10
+      required_ids:
+        - inspect
+        - clean_duplicates
+        - fix_categories
+        - separate_features_target
+        - split
+        - handle_missing
+        - encode_categories
+        - scale_features
+        - transform_val_test
+        - evaluate_on_test
+      distractor_feedback:
+        scale_before_split: "Fitting scaling on the full dataset before splitting lets information from the test set leak into training - scaling must be fit on the training set only, after the split."
+        include_identifier: "An identifier like customer_id carries no repeatable pattern across rows and shouldn't be used as a model feature - it belongs out of the pipeline entirely."
+        drop_target_early: "Dropping the target column before separating features and target means you lose the very thing you're trying to predict - separate first, never drop it blindly."
+      precedence:
+        - [inspect, separate_features_target, "Inspect the data before deciding what's a feature and what's the target."]
+        - [clean_duplicates, split, "Remove duplicate rows before splitting, so the same real-world record can't end up in both train and test."]
+        - [fix_categories, split, "Fix obvious category-label inconsistencies before splitting - this doesn't depend on any train-only statistic."]
+        - [separate_features_target, split, "Separate features from the target before splitting, so both sides split together correctly."]
+        - [split, handle_missing, "Any imputation strategy (like a median) must be learned from training data only - split first."]
+        - [split, encode_categories, "Which categories exist and how to encode them should be learned from training data only."]
+        - [split, scale_features, "Scaling parameters (like mean/SD or min/max) must be learned from training data only."]
+        - [handle_missing, scale_features, "Fill missing values before scaling, so scaling isn't computed on empty cells."]
+        - [scale_features, transform_val_test, "Once scaling is fit on training data, apply that exact same transform to validation/test."]
+        - [encode_categories, transform_val_test, "Once encoding is fit on training data, apply that exact same transform to validation/test."]
+        - [transform_val_test, evaluate_on_test, "Validation/test must be fully transformed before they can be evaluated."]
+      items:
+        - {id: inspect, label: "Inspect the data", icon: "🔍"}
+        - {id: clean_duplicates, label: "Remove duplicate rows", icon: "🗂️"}
+        - {id: fix_categories, label: "Fix inconsistent categories", icon: "🏙️"}
+        - {id: separate_features_target, label: "Separate features and target", icon: "🎯"}
+        - {id: split, label: "Split into train / test", icon: "🔀"}
+        - {id: handle_missing, label: "Handle missing values (fit on train)", icon: "🧩"}
+        - {id: encode_categories, label: "Encode categorical features (fit on train)", icon: "🔢"}
+        - {id: scale_features, label: "Scale numeric features (fit on train)", icon: "📏"}
+        - {id: transform_val_test, label: "Apply the same fitted transforms to test", icon: "🔁"}
+        - {id: evaluate_on_test, label: "Evaluate on test", icon: "✅"}
+        - {id: scale_before_split, label: "Scale the entire dataset, then split", icon: "⚠️"}
+        - {id: include_identifier, label: "Keep customer_id as a model feature", icon: "⚠️"}
+        - {id: drop_target_early, label: "Drop the target column immediately", icon: "⚠️"}
+
+  - type: question
+    question: "Which single decision in your pipeline do you think matters most for avoiding data leakage, and why?"
+    feedback: >
+      The strongest answer is usually: fitting any statistic used for cleaning/encoding/scaling
+      (a median, a category list, a mean/SD, a min/max) on the training data only, then applying
+      that exact same fitted transform to validation and test - never re-fitting on the full
+      dataset or on test data.
+
+  - type: completion
+    title: "YOU CAN NOW BUILD A FULL PREPROCESSING PIPELINE"
+    content: >
+      ✓ Ordered a complete, correct preprocessing pipeline
+
+      ✓ Avoided pre-split scaling, an identifier feature, and an early target drop
+
+      ✓ Explained your own pipeline's leakage safeguard in your own words
+
+
+      One more challenge before this arc is done - and this time, no scaffolding.
+
+
+      Next: **Ready for the Model?**

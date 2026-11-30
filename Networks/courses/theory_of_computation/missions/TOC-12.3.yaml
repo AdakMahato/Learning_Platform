@@ -1,0 +1,132 @@
+id: TOC-12.3
+type: workshop
+arc: Arc 12 — Same Language, Different Machine
+experience_number: '12.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Make the Machine Follow the Grammar
+short_description: The CFG-to-NPDA Construction Studio - build real transitions with structured controls, trace their source, run the machine, and debug a real construction bug.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-12.2
+objectives:
+  - Build real PDA transitions from grammar productions using structured controls.
+  - Trace any constructed transition back to the production, terminal, or initialization step that created it.
+  - Run a fully-constructed machine and verify it against real acceptance.
+  - Diagnose a reversed-right-hand-side construction bug.
+concepts:
+  - Grammar-to-Machine Construction
+  - Stack Obligation
+stages:
+  - type: visualization
+    title: "The CFG-to-NPDA Construction Studio"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: construction_intro
+      instance_id: toc123_intro
+
+  - type: visualization
+    title: "The Five Structured Fields"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: structured_transition_fields
+      instance_id: toc123_fields
+
+  - type: visualization
+    title: "Build the Start Transition"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: build_start_transition
+      instance_id: toc123_buildstart
+
+  - type: visualization
+    title: "Build a Production Transition"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: build_production_transition_single
+      instance_id: toc123_buildprodsingle
+
+  - type: visualization
+    title: "Multiple Productions, Multiple Transitions"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: build_production_transition_multi
+      instance_id: toc123_buildprodmulti
+
+  - type: visualization
+    title: "Build a Terminal-Matching Transition"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: build_terminal_transition
+      instance_id: toc123_buildterm
+
+  - type: visualization
+    title: "Why Does This Transition Exist?"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: source_mapping_intro
+      instance_id: toc123_sourcemap
+
+  - type: visualization
+    title: "Run the Constructed Machine"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: run_constructed_machine
+      instance_id: toc123_runmachine
+
+  - type: visualization
+    title: "Debug an Incorrect Construction"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: debug_incorrect_construction
+      instance_id: toc123_debug
+
+  - type: visualization
+    title: "RHS Order Stress Test"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: rhs_order_check
+      instance_id: toc123_rhsordercheck
+
+  - type: visualization
+    title: "Constructing the Epsilon Case"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: epsilon_production_construction
+      instance_id: toc123_epsconstruction
+
+  - type: visualization
+    title: "The Full Construction, Step by Step"
+    component: cfg_to_npda_studio
+    require_completion: true
+    config:
+      mode: full_construction_walkthrough
+      instance_id: toc123_fullwalk
+
+  - type: completion
+    title: "Make the Machine Follow the Grammar — Complete"
+    content: >
+      ✓ Built real PDA transitions from grammar productions using structured controls
+
+
+      ✓ Traced constructed transitions back to their real source
+
+
+      ✓ Ran a fully-constructed machine and verified it
+
+
+      ✓ Diagnosed a real reversed-right-hand-side construction bug
+
+      Next: go the other way - from a stack machine back to a grammar.

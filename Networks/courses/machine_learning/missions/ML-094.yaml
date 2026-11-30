@@ -1,0 +1,137 @@
+id: ML-094
+
+type: workshop
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "The Regression Lab"
+
+short_description: "A house-price dataset. Every skill from this arc, in the right order, start to finish."
+
+difficulty: intermediate
+
+estimated_time: 35
+
+prerequisites: []
+
+objectives:
+  - "Order and execute a complete regression workflow: inspect, fit, predict, evaluate, diagnose."
+  - "Reuse Arc 3 preprocessing discipline rather than re-learning it from scratch."
+
+concepts:
+  - "Regression workflow"
+
+stages:
+  - type: text
+    title: "A New Context: House Prices"
+    content: >
+      A real-estate team wants to predict `price` (in $1000s) from `size` (in 100s of square
+      feet). You've done every individual piece of this before - now do all of it, in order, on
+      a dataset you haven't seen yet.
+
+  - type: concept
+    title: "The Full Workflow"
+    content: "Twelve steps, always in this order:"
+    sections:
+      - title: "inspect → identify target → choose features"
+        content: "Understand the data before touching it (Arc 2/3 habits)."
+      - title: "preprocessing → train/test split"
+        content: "Clean and prepare, then split BEFORE fitting anything (Arc 3's leakage lesson)."
+      - title: "fit → predict"
+        content: "Learn parameters from training data, then generate predictions."
+      - title: "calculate MAE/MSE/RMSE → inspect R² → inspect residuals → compare with baseline"
+        content: "Evaluate from multiple angles, never trusting one number alone."
+      - title: "explain model quality"
+        content: "Communicate what you found - the actual point of doing all of this."
+
+  - type: visualization
+    title: "Put the Workflow in Order"
+    component: ml_pipeline_builder
+    require_completion: true
+    config:
+      instance_id: ml094_workflow
+      slot_count: 12
+      required_ids: [inspect, identify_target, choose_features, preprocessing, split, fit, predict, calc_metrics, inspect_r2, inspect_residuals, compare_baseline, explain_quality]
+      distractor_feedback: {}
+      precedence:
+        - [inspect, identify_target, "Understand the data before deciding what you're even predicting."]
+        - [identify_target, choose_features, "Know the target before choosing which inputs might help predict it."]
+        - [choose_features, preprocessing, "Decide on candidate features before cleaning/transforming them."]
+        - [preprocessing, split, "Non-parameterized cleaning (Arc 3) happens before splitting."]
+        - [split, fit, "Fit only on the training side of the split - never before splitting."]
+        - [fit, predict, "You need a fitted model before you can predict anything."]
+        - [predict, calc_metrics, "You need predictions before you can measure error against them."]
+        - [calc_metrics, inspect_r2, "Look at MAE/MSE/RMSE, then bring in R² for a different angle."]
+        - [inspect_r2, inspect_residuals, "After the summary numbers, look at the shape of the errors."]
+        - [inspect_residuals, compare_baseline, "Check residual shape, then confirm the model actually beats a simple baseline."]
+        - [compare_baseline, explain_quality, "Only after all of the above can you honestly explain the model's quality."]
+      items:
+        - {id: inspect, label: "Inspect the data", icon: "🔍"}
+        - {id: identify_target, label: "Identify the target", icon: "🎯"}
+        - {id: choose_features, label: "Choose candidate features", icon: "🧮"}
+        - {id: preprocessing, label: "Preprocess (clean, encode, scale as needed)", icon: "🧹"}
+        - {id: split, label: "Train/test split", icon: "🔀"}
+        - {id: fit, label: "Fit the regression model", icon: "🏋️"}
+        - {id: predict, label: "Generate predictions", icon: "🔮"}
+        - {id: calc_metrics, label: "Calculate MAE / MSE / RMSE", icon: "📏"}
+        - {id: inspect_r2, label: "Inspect R²", icon: "📊"}
+        - {id: inspect_residuals, label: "Inspect residuals", icon: "🔎"}
+        - {id: compare_baseline, label: "Compare with a baseline", icon: "⚖️"}
+        - {id: explain_quality, label: "Explain model quality", icon: "📝"}
+
+  - type: visualization
+    title: "Fit and Predict"
+    component: ml_regression_fit_lab
+    require_completion: true
+    config:
+      instance_id: ml094_fit
+      section: fit_predict
+      x: [8, 10, 12, 14, 15, 18, 20, 22, 24, 26]
+      y: [150, 175, 205, 230, 240, 275, 305, 320, 360, 385]
+      x_label: "size (100s sqft)"
+      y_label: "price ($1000s)"
+
+  - type: visualization
+    title: "Evaluate on Held-Out Data"
+    component: ml_regression_eval_lab
+    require_completion: true
+    config:
+      instance_id: ml094_eval
+      train_x: [8, 10, 12, 14, 15, 18, 20]
+      train_y: [150, 175, 205, 230, 240, 275, 305]
+      test_x: [22, 24, 26]
+      test_y: [320, 360, 385]
+      x_label: "size (100s sqft)"
+      y_label: "price ($1000s)"
+
+  - type: visualization
+    title: "Beat the Baseline?"
+    component: ml_baseline_challenge
+    require_completion: true
+    config:
+      instance_id: ml094_baseline
+      actual: [150, 175, 205, 230, 240, 275, 305, 320, 360, 385]
+      model_predicted: [155, 172, 200, 227, 240, 270, 298, 325, 355, 390]
+
+  - type: question
+    question: "Write a short, honest summary of this model's quality - as if reporting to the real-estate team. Cover error size, whether it beats a baseline, and anything you'd want to check next."
+    feedback: >
+      A strong summary states the error in real units (from MAE/RMSE), confirms whether the
+      model clearly beats the mean-price baseline, and names at least one thing worth checking
+      further (residual shape, whether more features could help, or whether the size range
+      tested generalizes to very different house sizes).
+
+  - type: completion
+    title: "YOU'VE RUN A COMPLETE REGRESSION WORKFLOW"
+    content: >
+      ✓ Ordered a full inspect-to-explain regression workflow correctly
+
+      ✓ Fit, predicted, and evaluated a real model on an unfamiliar dataset
+
+      ✓ Compared it against a baseline and communicated your findings
+
+
+      Next: not every regression pipeline is built correctly. Time to find the broken ones.
+
+
+      Next: **Regression Failure Investigation**

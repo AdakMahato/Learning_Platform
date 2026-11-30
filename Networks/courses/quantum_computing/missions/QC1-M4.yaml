@@ -1,0 +1,58 @@
+id: QC1-M4
+type: puzzle
+arc: Arc 1 — The Complex-Amplitude Workshop
+experience_number: '1.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Linear Combinations, Span and Basis Coordinates
+short_description: 'A quantum state is always written relative to a set of basis states. This mission makes the idea precise:
+  build vectors from others, decide when a set reaches everywhere, and read a vector''s coordinates in different bases.'
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Express vectors as combinations of basis vectors and reason about span and linear independence.
+stages:
+- type: visualization
+  design_id: M4-S1
+  title: 'S1: Combine basis arrows'
+  component: qc_stage
+  config:
+    stage_id: QC1-M4-S1
+- type: visualization
+  design_id: M4-S2
+  title: 'S2: Span'
+  component: qc_stage
+  config:
+    stage_id: QC1-M4-S2
+  require_completion: true
+- type: visualization
+  design_id: M4-S3
+  title: 'S3: Solve for coordinates in a nonstandard basis'
+  component: qc_stage
+  config:
+    stage_id: QC1-M4-S3
+  require_completion: true
+- type: visualization
+  design_id: M4-S4
+  title: 'S4: Linear independence'
+  component: qc_stage
+  config:
+    stage_id: QC1-M4-S4
+  require_completion: true
+- type: visualization
+  design_id: M4-S5
+  title: 'S5: A vector is not its coordinates'
+  component: qc_stage
+  config:
+    stage_id: QC1-M4-S5
+- type: visualization
+  design_id: M4-S6
+  title: 'S6: Mission gate - diagnose and solve'
+  component: qc_stage
+  config:
+    stage_id: QC1-M4-S6
+  require_completion: true
+- type: completion
+  title: QC1-M4 complete
+  content: You passed the 4 assessed gate(s) of this mission. Express vectors as combinations of basis vectors and reason
+    about span and linear independence.

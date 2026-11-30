@@ -1,0 +1,104 @@
+id: CC3-M5
+type: lab
+arc: Arc 3 — Context Has a Memory
+experience_number: '3.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: How Long Does Context Last?
+short_description: 'Isolate the recurrent weight with a zero-input probe: watch a starting state fade, vary w_h, compare trajectories and the sensitivity of two nearby starts,
+  and test the claim that larger recurrence is always better.'
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- Step through h_t = tanh(w_h h_(t−1)) with every intermediate value.
+- Compare state trajectories and nearby-start sensitivity across recurrent strengths.
+- Explain how tanh saturation compresses differences.
+- Qualify, with a counterexample, the claim that larger recurrence always means better memory.
+stages:
+- type: visualization
+  design_id: CC3-M5-S1
+  title: A controlled probe
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: setup
+    intro: Set the input and the hidden bias to zero so only the recurrence acts.
+- type: visualization
+  design_id: CC3-M5-S2
+  title: Baseline decay
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: decay
+    intro: Trace a fixed starting state with modest recurrence.
+- type: visualization
+  design_id: CC3-M5-S3
+  title: Change the recurrence
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: vary
+    intro: Vary w_h within safe bounds and watch the trajectory.
+- type: visualization
+  design_id: CC3-M5-S4
+  title: Step through the updates
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: step
+    intro: Each update uses the state just computed.
+- type: visualization
+  design_id: CC3-M5-S5
+  title: Compare trajectories
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: compare
+    intro: Several recurrent strengths on a common scale.
+- type: visualization
+  design_id: CC3-M5-S6
+  title: Sensitivity to the start
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: sensitivity
+    intro: 'Two nearby starting states: when do they stay apart?'
+- type: visualization
+  design_id: CC3-M5-S7
+  title: Challenge a claim
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: claim
+    intro: Test 'larger recurrence is always better memory' against your numbers.
+- type: visualization
+  design_id: CC3-M5-S8
+  title: Limits of a basic recurrent state
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: recurrence
+    view: limits
+    intro: State the justified caveats of this probe and of the plain recurrent update.
+- type: completion
+  title: Context Fades - and Sometimes Merges
+  content: '✓ With modest recurrence a starting state fades quickly
+
+
+    ✓ Larger w_h can keep the state large but make different starts converge
+
+
+    ✓ tanh saturation compresses sensitivity
+
+
+    ✓ This is a tiny hand-set probe, not a statement about trained networks
+
+
+    *Next: what happens at the boundary between two sequences?*'

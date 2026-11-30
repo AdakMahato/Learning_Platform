@@ -1,0 +1,61 @@
+id: QC3-M4
+type: lab
+arc: Arc 3 — The Measurement Studio
+experience_number: '3.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Projective Measurement and Finite Shots
+short_description: A measurement returns an outcome, updates the state, and repeats only if the experiment repeats the whole
+  preparation. This mission separates the exact probability from the finite sample that estimates it.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Use projectors and post-measurement states, distinguish same-system repeats from fresh shots, and report theory, expectation,
+  observed counts and an uncertainty interval separately.
+stages:
+- type: visualization
+  design_id: M4-S1
+  title: 'S1: Projective measurement'
+  component: qc_stage
+  config:
+    stage_id: QC3-M4-S1
+  require_completion: true
+- type: visualization
+  design_id: M4-S2
+  title: 'S2: The post-measurement state'
+  component: qc_stage
+  config:
+    stage_id: QC3-M4-S2
+  require_completion: true
+- type: visualization
+  design_id: M4-S3
+  title: 'S3: Same system or fresh preparation?'
+  component: qc_stage
+  config:
+    stage_id: QC3-M4-S3
+  require_completion: true
+- type: visualization
+  design_id: M4-S4
+  title: 'S4: Fresh shots and expected counts'
+  component: qc_stage
+  config:
+    stage_id: QC3-M4-S4
+  require_completion: true
+- type: visualization
+  design_id: M4-S5
+  title: 'S5: Finite-sample uncertainty'
+  component: qc_stage
+  config:
+    stage_id: QC3-M4-S5
+  require_completion: true
+- type: visualization
+  design_id: M4-S6
+  title: 'S6: Measurement report gate'
+  component: qc_stage
+  config:
+    stage_id: QC3-M4-S6
+  require_completion: true
+- type: completion
+  title: QC3-M4 complete
+  content: You passed the 6 assessed gate(s) of this mission. Use projectors and post-measurement states, distinguish same-system
+    repeats from fresh shots, and report theory, expectation, observed counts and an uncertainty interval separately.

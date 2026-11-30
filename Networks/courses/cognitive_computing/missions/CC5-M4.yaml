@@ -1,0 +1,99 @@
+id: CC5-M4
+type: lab
+arc: Arc 5 — Follow the Error Trail · gradient descent and backpropagation
+experience_number: '5.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: One Careful Step
+short_description: Move from gradient to parameter update with a controlled step size. You will compute θ′=θ−ηg and diagnose slow progress versus overshoot.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Compute θ′=θ−ηg and diagnose slow progress versus overshoot.
+- 'Work through real computations in: Work the One-Weight Example; Learning Rate Too Tiny; Learning Rate Too Large; Two Parameters, One Surface.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC5-M4-S1
+  title: The Update Rule
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: step
+    view: rule
+    intro: Use θ′=θ−ηg. Move η and preview the parameter step.
+- type: visualization
+  design_id: CC5-M4-S2
+  title: Work the One-Weight Example
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: step
+    view: worked
+    intro: Reproduce the exact w,b example from the worked example. Enter intermediate prediction, error, loss and gradients.
+- type: visualization
+  design_id: CC5-M4-S3
+  title: Learning Rate Too Tiny
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: step
+    view: tiny
+    intro: Observe slow progress under small η. Compare three bounded rates on the same initial point.
+- type: visualization
+  design_id: CC5-M4-S4
+  title: Learning Rate Too Large
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: step
+    view: large
+    intro: Observe oscillation/overshoot. Run a fixed high-rate setting.
+- type: visualization
+  design_id: CC5-M4-S5
+  title: Two Parameters, One Surface
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: step
+    view: surface
+    intro: Read a 2-D loss surface and updates. Step through the same deterministic gradients.
+- type: visualization
+  design_id: CC5-M4-S6
+  title: Momentum Preview
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: step
+    view: momentum
+    intro: Compare vanilla GD with a simple momentum update as an optional conceptual extension. Change momentum coefficient in a fixed toy trace.
+- type: visualization
+  design_id: CC5-M4-S7
+  title: Clip the Step
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: step
+    view: clip
+    intro: Explore gradient-norm clipping as a safety control. Toggle clipping on a predetermined large gradient vector.
+- type: visualization
+  design_id: CC5-M4-S8
+  title: Choose a Step
+  component: cc5_chain_lab
+  require_completion: true
+  config:
+    mode: step
+    view: choose
+    intro: Justify η using a small evidence panel. Compare speed, stability and final validation result.
+- type: completion
+  title: Step Taken
+  content: '✓ Calculated: w′ = 0.3 and b′ = 0.15, and the loss falls from 0.125 to 0.03125; with η = 0.8 the error is multiplied by −3 each step.
+
+
+    ✓ Interpretation: Step size trades speed for stability: here η must stay below 2/(x² + 1) = 0.4.
+
+
+    ✓ Limitation: One sample''s improvement does not show that validation error improves or that later steps will.
+
+
+    *Next: send the error signal backward through a network.*'

@@ -1,0 +1,122 @@
+id: CC0-M2
+type: investigation
+arc: "Arc 0 — The Case of Aster's Unreliable Alarm"
+experience_number: '0.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "The Evidence Wall"
+short_description: Before trusting any reading, find out when, where and how it was obtained. Organise the incident's evidence by source, time and status, and learn why a missing value is not a zero.
+difficulty: beginner
+estimated_time: 11
+objectives:
+  - Keep every piece of evidence with its source and timestamp.
+  - Distinguish a fresh zero from a missing or stale value.
+  - Separate what was known at decision time from what was learned later.
+  - Build an evidence ledger for the Aster Blueprint.
+stages:
+  - type: text
+    design_id: M2-S1
+    title: "The evidence cart"
+    content: >
+      Evidence is more than a number. At Aster it includes **sensor readings**, their **timestamps**, **operator reports**,
+      **maintenance logs**, and **derived quantities** calculated from them.
+
+
+      An evidence item must keep its **source** (who or what produced it) and its **time** (when). Without them you cannot tell
+      whether two readings describe the same moment, or whether one is stale.
+
+
+      One more rule matters here. A later service report can *explain* an earlier event, but it was **not available** to the duty
+      engineer at 02:17. Mixing "what we know now" into "what was known then" is how an engineer gets unfairly judged — and how a
+      system gets unfairly evaluated.
+
+  - type: concept
+    design_id: M2-S2
+    title: "What kind of thing is this?"
+    content: >
+      Six words will keep the rest of the course precise. Each answers a different question about an item in the incident.
+    sections:
+      - title: "Observation"
+        content: "A recorded value or report from a source. *Example: T07 = 32.4 °C at 02:17.*"
+      - title: "Derived quantity"
+        content: "A value **calculated** from observations, such as a difference between sensors or a rate of change. *Example: ΔT = T07 − T03.*"
+      - title: "Interpretation / hypothesis"
+        content: "A **proposed explanation** of the observations. It may be right or wrong, and it needs checking. *Example: \"there is a fire in the equipment room.\"*"
+      - title: "Model output"
+        content: "The value or category **emitted by a computational mechanism**. *Example: the legacy rule emitted an alert.* Output says what the mechanism did, not what is true."
+      - title: "Action"
+        content: "What the system or an operator **chooses to do**. *Example: verify the probe placement.*"
+      - title: "Ground-truth outcome"
+        content: "A **later-established label** used to evaluate a model in a teaching dataset. Real systems may not have an immediate, perfect ground truth, and a label may be known only in hindsight."
+
+  - type: visualization
+    design_id: M2-S3
+    title: "Explore the evidence wall"
+    component: aster_incident_room
+    require_completion: true
+    config:
+      mode: evidence_wall
+      scenario: A
+
+  - type: visualization
+    design_id: M2-S4
+    title: "Missing does not mean zero"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m2_states
+
+  - type: visualization
+    design_id: M2-S5
+    title: "Align the clocks"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m2_alignment
+
+  - type: visualization
+    design_id: M2-S6
+    title: "Conflicting evidence"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m2_conflict
+
+  - type: visualization
+    design_id: M2-S7
+    title: "Request the next piece of evidence"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m2_requests
+
+  - type: visualization
+    design_id: M2-S8
+    title: "Build the evidence ledger"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m2_ledger
+
+  - type: completion
+    title: "The Ledger Is Open"
+    content: >
+      ✓ Kept evidence with its source, time, status and known limit
+
+
+      ✓ Distinguished a fresh zero from unknown / stale data
+
+
+      ✓ Separated what was known at 02:17 from what was learned later
+
+
+      ✓ Saved an evidence ledger to your Blueprint
+
+
+      *The evidence wall helps us see the situation, but Aster still needs a rule to turn a reading into an output. Let's build the
+      smallest possible model, then test its limits.*

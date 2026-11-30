@@ -1,0 +1,104 @@
+id: CC3-M8
+type: capstone
+arc: Arc 3 — Context Has a Memory
+experience_number: '3.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: 'Shift Handover: Track the Sequence'
+short_description: Trace an unfamiliar case where the same FLAT follows two histories, justify the boundary handling, state a limitation and an honest caveat, choose a controlled
+  next experiment, and commit the Temporal Context Notebook.
+difficulty: advanced
+estimated_time: 24
+objectives:
+- Define and trace a run with the correct prior-state dependencies.
+- Compare reset and carry on the case and choose the right policy.
+- State a supported limitation and distinguish a model score from a calibrated probability.
+- Commit a notebook whose derived values are recomputed from your inputs.
+stages:
+- type: visualization
+  design_id: CC3-M8-S1
+  title: Handover request
+  component: cc3_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: request
+    intro: A new case arrives with its model card. Acknowledge the request.
+- type: visualization
+  design_id: CC3-M8-S2
+  title: Define the run
+  component: cc3_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: define
+    intro: Record the model, the initial state and the parameters you will use.
+- type: visualization
+  design_id: CC3-M8-S3
+  title: Predict before the trace
+  component: cc3_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: predict
+    intro: Predict how the two histories' outputs compare at the shared FLAT.
+- type: visualization
+  design_id: CC3-M8-S4
+  title: Trace the key updates
+  component: cc3_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: trace
+    intro: Compute the recurrent updates for both histories.
+- type: visualization
+  design_id: CC3-M8-S5
+  title: Boundary policy
+  component: cc3_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: boundary
+    intro: Compare reset and carry on this case.
+- type: visualization
+  design_id: CC3-M8-S6
+  title: Limits and caveats
+  component: cc3_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: limits
+    intro: Name a supported limitation and the honest reading of the score.
+- type: visualization
+  design_id: CC3-M8-S7
+  title: A controlled next experiment
+  component: cc3_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: next
+    intro: Change one factor and keep the rest the same.
+- type: visualization
+  design_id: CC3-M8-S8
+  title: Review and commit
+  component: cc3_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: commit
+    intro: Review the dossier and commit the notebook.
+- type: completion
+  title: Handover Complete
+  content: '✓ You traced two histories through the same fixed model
+
+
+    ✓ You compared a reset with a carry and chose a policy
+
+
+    ✓ You named a supported limitation and kept the score honest
+
+
+    ✓ Your notebook recomputes its checks from your inputs
+
+
+    *That completes the arc on context in a recurrent network.*'

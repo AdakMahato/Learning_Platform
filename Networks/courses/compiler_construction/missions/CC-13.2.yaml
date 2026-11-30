@@ -1,0 +1,117 @@
+id: CC-13.2
+type: workshop
+arc: Arc 13 — Finding What the Program Needs
+experience_number: '13.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "Who Could Have Written This?"
+short_description: "Reaching definitions: build GEN and KILL for blocks, predict OUT, merge incoming definitions, follow a definition across blocks, catch a missing KILL and compute a complete analysis by hand."
+difficulty: advanced
+estimated_time: 85
+objectives:
+  - "Name definitions and build reaching sets at program points."
+  - "Derive GEN and KILL for blocks and apply them to predict OUT."
+  - "Merge at joins, find the reaching definitions of uses, catch a missing KILL and verify a complete analysis."
+concepts:
+  - Reaching Definitions
+  - Reaching-Definitions Set
+  - GEN Set
+  - KILL Set
+  - Forward Analysis
+  - Def-Use Chain
+  - Analysis Provenance
+stages:
+  - type: visualization
+    title: "Meet Definition IDs"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: meet_definition_ids
+
+  - type: visualization
+    title: "One Definition Reaches a Use"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: one_definition_reaches
+
+  - type: visualization
+    title: "Two Paths, Two Definitions"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: two_paths_two_definitions
+
+  - type: visualization
+    title: "The Reaching-Definitions Set"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: reaching_set
+
+  - type: visualization
+    title: "Build GEN"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: build_gen
+
+  - type: visualization
+    title: "Build KILL"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: build_kill
+
+  - type: visualization
+    title: "Predict the OUT Set"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: predict_out
+
+  - type: visualization
+    title: "Merge Incoming Definitions"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: merge_incoming
+
+  - type: visualization
+    title: "Follow Definitions Across Blocks"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: follow_across_blocks
+
+  - type: visualization
+    title: "Find the Reaching Definition"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: find_reaching_definition
+
+  - type: visualization
+    title: "Catch the Missing KILL"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: catch_missing_kill
+
+  - type: visualization
+    title: "Write the Reaching-Definitions Equation"
+    component: cc_arc13_m2_who_could_have_written
+    require_completion: true
+    config:
+      mode: write_the_equation
+
+  - type: completion
+    title: "Who Could Have Written This?: Complete"
+    content: >
+      ✓ You built reaching sets, GEN and KILL from the program itself.
+
+      ✓ You merged definitions at joins and followed them across blocks.
+
+      ✓ You caught a missing KILL and verified a complete reaching-definitions analysis.
+
+      Next: The next mission asks what the program will still need.

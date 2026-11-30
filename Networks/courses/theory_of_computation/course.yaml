@@ -1,0 +1,168 @@
+id: theory_of_computation
+
+title: Theory of Computation
+
+short_title: ToC
+
+description: >
+  Discover the boundary of what machines can do. An investigative course
+  where you classify languages, build increasingly capable machines, hunt
+  for counterexamples, and prove where those machines run out of power -
+  starting from a single question: what does a machine need to remember?
+
+icon: "🔎"
+
+level: undergraduate
+
+version: "0.1.0"
+
+activity_noun: experiences
+
+features:
+  missions: true
+  concepts: true
+  sandbox: true
+
+# Course-flavored copy for the Home page's "How This Course Works"
+# walkthrough (see components.layout.render_how_it_works).
+walkthrough:
+  unit_group: Arcs
+  example_line: >-
+    For example, Arc 1 ("Can This String Pass?") is one continuous
+    investigation into what a language actually is, before any machine
+    is ever introduced.
+
+# mission_order is the learner-facing sequence. Arcs 1-15 are implemented
+# so far, per the approved Master Blueprint's one-arc-at-a-time
+# implementation strategy - Arc 16 onward will be appended here only once
+# each arc's own deep design pass is approved and implemented. Nothing
+# below is aspirational: every ID here has a backing mission file.
+mission_order:
+  # Arc 1 — Can This String Pass? (Languages, Alphabets and Membership)
+  - TOC-1.1
+  - TOC-1.2
+  - TOC-1.3
+  - TOC-1.4
+  - TOC-1.5
+  - TOC-1.6
+  # Arc 2 — Remembering Just Enough (Finite-State Machines)
+  - TOC-2.1
+  - TOC-2.2
+  - TOC-2.3
+  - TOC-2.4
+  - TOC-2.5
+  # Arc 3 — Build the Checker (Deterministic Finite Automata)
+  - TOC-3.1
+  - TOC-3.2
+  - TOC-3.3
+  - TOC-3.4
+  - TOC-3.5
+  - TOC-3.6
+  # Arc 4 — What If There Are Multiple Possibilities? (NFA and ε-NFA)
+  - TOC-4.1
+  - TOC-4.2
+  - TOC-4.3
+  - TOC-4.4
+  - TOC-4.5
+  - TOC-4.6
+  # Arc 5 — One Rule, Many Views (Regular Expressions, Regular Grammars, Moore/Mealy)
+  - TOC-5.1
+  - TOC-5.2
+  - TOC-5.3
+  - TOC-5.4
+  - TOC-5.5
+  - TOC-5.6
+  - TOC-5.7
+  # Arc 6 — Turn One Machine Into Another (Thompson, Subset Construction, Minimization, DFA -> Regex)
+  - TOC-6.1
+  - TOC-6.2
+  - TOC-6.3
+  - TOC-6.4
+  - TOC-6.5
+  - TOC-6.6
+  # Arc 7 — When Memory Runs Out (the finite-state wall: collisions, separating suffixes, the pigeonhole argument)
+  - TOC-7.1
+  - TOC-7.2
+  - TOC-7.3
+  - TOC-7.4
+  - TOC-7.5
+  - TOC-7.6
+  # Arc 8 — Prove It Can't Be Done (Pumping Lemma, closure properties, decision procedures)
+  - TOC-8.1
+  - TOC-8.2
+  - TOC-8.3
+  - TOC-8.4
+  - TOC-8.5
+  - TOC-8.6
+  - TOC-8.7
+  # Arc 9 — Give It a Stack (Pushdown Automata: finite control + stack memory)
+  - TOC-9.1
+  - TOC-9.2
+  - TOC-9.3
+  - TOC-9.4
+  - TOC-9.5
+  - TOC-9.6
+  - TOC-9.7
+  # Arc 10 — Build the Rules (Context-Free Grammars and Structured Languages)
+  - TOC-10.1
+  - TOC-10.2
+  - TOC-10.3
+  - TOC-10.4
+  - TOC-10.5
+  - TOC-10.6
+  - TOC-10.7
+  - TOC-10.8
+  # Arc 11 — Make the Rules Computable (Normal Forms, Grammar Simplification, and CYK)
+  - TOC-11.1
+  - TOC-11.2
+  - TOC-11.3
+  - TOC-11.4
+  - TOC-11.5
+  - TOC-11.6
+  - TOC-11.7
+  - TOC-11.8
+  # Arc 12 — Same Language, Different Machine (CFG <-> PDA, NPDA, and the Power of Nondeterminism)
+  - TOC-12.1
+  - TOC-12.2
+  - TOC-12.3
+  - TOC-12.4
+  - TOC-12.5
+  - TOC-12.6
+  - TOC-12.7
+  - TOC-12.8
+  # Arc 13 — When a Stack Isn't Enough (CFL Pumping Lemma, Closure Properties, and the CFL Boundary)
+  - TOC-13.1
+  - TOC-13.2
+  - TOC-13.3
+  - TOC-13.4
+  - TOC-13.5
+  - TOC-13.6
+  - TOC-13.7
+  - TOC-13.8
+  # Arc 14 — Give It a Tape (Turing Machines, Computation, Simulation, and the Universal Machine)
+  - TOC-14.1
+  - TOC-14.2
+  - TOC-14.3
+  - TOC-14.4
+  - TOC-14.5
+  - TOC-14.6
+  - TOC-14.7
+  - TOC-14.8
+  # Arc 15 — Can Any Program Answer This? (Decidability, Recognizability, Undecidability, Reductions, PCP)
+  - TOC-15.1
+  - TOC-15.2
+  - TOC-15.3
+  - TOC-15.4
+  - TOC-15.5
+  - TOC-15.6
+  - TOC-15.7
+  - TOC-15.8
+  # Arc 16 — The Case You Haven't Seen (Final Investigation)
+  - TOC-16.1
+  - TOC-16.2
+  - TOC-16.3
+  - TOC-16.4
+  - TOC-16.5
+  - TOC-16.6
+  - TOC-16.7
+  - TOC-16.8

@@ -1,0 +1,220 @@
+# UCS619 QC0-M7 - Quantum Advantage: Claim, Evidence or Hype?
+# Source: UCS619_ARC0_DESIGN_CONTRACTED.md section 3 (QC0-M7) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.1 and 4.
+# All timings and device data in this mission are SYNTHETIC illustrations (no real benchmark is cited).
+mission:
+  id: QC0-M7
+  title: "Quantum Advantage: Claim, Evidence or Hype?"
+  entry: >-
+    The logistics claim from the first mission is back on the desk. The team now has the vocabulary to audit it: which kind of claim is it, against what baseline, on which metric, at what quality, and can anyone reproduce it?
+  exit: >-
+    Audit a claim using workload definition, classical baseline, scaling, quality and error, end-to-end cost, reproducibility and practical value.
+stages:
+  - id: QC0-M7-S1
+    cls: G
+    title: Define the claim
+    teaching: |
+      "Quantum advantage" is used loosely. Four different claims need four different kinds of evidence:
+
+      * a **quantum speed-up in a resource model** (for example fewer oracle queries under stated assumptions),
+      * a **quantum advantage** claim: beating the best classical method on the *same task at the same quality*,
+      * **quantum utility**: a useful task has been performed on a device,
+      * **commercial usefulness**: a product or revenue benefit.
+
+      None of these implies the others. Classify each statement.
+    interaction:
+      kind: form
+      blocks:
+        - name: claims
+          type: classify
+          prompt: "What kind of claim is each statement?"
+          items:
+            q: "Asymptotic query reduction"
+            a: "Beating the best classical method on the same task and quality"
+            u: "A useful task performed on a device"
+            c: "Revenue or product adoption"
+          categories: {query: "Query-complexity improvement", advantage: "Quantum advantage claim", utility: "Quantum utility", commercial: "Commercial usefulness"}
+    gate:
+      kind: classify
+      key: {q: query, a: advantage, u: utility, c: commercial}
+      hints:
+        - "Separate theoretical resource claims from practical value."
+        - "Use the exact claim class; do not infer one from another."
+      misconception: "Any query reduction proves commercial usefulness."
+      reveal: "Asymptotic query reduction is a query-complexity improvement. Beating the best classical method on the same task and quality is a quantum advantage claim. A useful task performed on a device is quantum utility. Revenue or product adoption is commercial usefulness."
+  - id: QC0-M7-S2
+    cls: G
+    title: Workload and baseline
+    teaching: |
+      "Beats classical" is only meaningful against a fair, capable classical baseline on the same task and quality. Use the synthetic benchmark card below (invented numbers): a quantum circuit takes 12 s, with 90 s of queue and setup; a CPU takes 40 s, a GPU 20 s and a specialised classical method 8 s, all at the same stated quality.
+
+      Choose which baselines to show and switch between circuit-only and end-to-end views.
+    interaction:
+      kind: form
+      lab: benchmark
+      blocks:
+        - name: nums
+          type: numeric
+          fields: {q_total: "Quantum end-to-end time (s)", best: "Strongest classical time (s)"}
+        - name: verdict
+          type: choice
+          prompt: "What can be concluded?"
+          options:
+            win: "The quantum method wins: 12 s is less than the CPU's 40 s."
+            none: "No end-to-end advantage can be claimed: the quantum method needs 102 s and a specialised classical method needs 8 s."
+            gpu: "The quantum method beats the GPU."
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {q_total: 102, best: 8}, tol: 1.0e-9}
+        verdict: {kind: choice, key: none}
+      hints:
+        - "Compare the same task, the same quality and the full cost."
+        - "Include the 90 s overhead and the strongest capable baseline (8 s)."
+      wrong_feedback: {win: "12 s covers only the circuit, and CPU is not the strongest baseline.", gpu: "End-to-end time (102 s) is not less than the GPU's 20 s either."}
+      misconception: "12 < 40, therefore there is an advantage."
+      reveal: "Quantum end-to-end: 12 + 90 = 102 s. The strongest capable classical baseline is the specialised method at 8 s. Comparing only the 12 s circuit time with the 40 s CPU is unfair and incomplete, so no end-to-end advantage can be claimed. These numbers are synthetic."
+  - id: QC0-M7-S3
+    cls: G
+    title: Scaling and metric
+    teaching: |
+      Several quantities get called "performance", and they are different: **gate count**, **query complexity**, **wall-clock time**, **energy**, **solution quality** and **problem size**. A claim must be matched to the metric that can support it.
+
+      Claim: "Our method is practical for larger inputs: its runtime grows slowly." Select what to put on each axis of the graph that could support this claim. The plot area is intentionally empty: the point is to choose the axes, not to show data.
+    interaction:
+      kind: form
+      lab: metric_axes
+      blocks:
+        - name: x
+          type: choice
+          prompt: "x-axis"
+          options: {size: "Input / problem size", gates: "Gate count", queries: "Oracle queries", energy: "Energy"}
+        - name: y
+          type: choice
+          prompt: "y-axis (the metric that supports a practical-runtime claim)"
+          options: {wall: "End-to-end wall-clock time at matched solution quality", gates: "Gate count", queries: "Query complexity", energy: "Energy consumed"}
+    gate:
+      kind: composite
+      parts:
+        x: {kind: choice, key: size}
+        y: {kind: choice, key: wall}
+      hints:
+        - "A practical-runtime claim is about what a user waits for, as the input grows."
+        - "Use end-to-end wall-clock time at the same output quality against input size."
+      wrong_feedback: {gates: "Gate count is an algorithmic proxy, not user-visible runtime.", queries: "Query complexity is a separate theoretical metric.", energy: "Energy needs direct energy data and is a different claim."}
+      misconception: "Gate count is practical runtime."
+      reveal: "x-axis: input or problem size. y-axis: end-to-end wall-clock time at matched solution quality. Query complexity, gate count and energy are separate metrics that support different claims."
+  - id: QC0-M7-S4
+    cls: G
+    title: Noise, shots and success probability
+    teaching: |
+      Each run of a quantum circuit succeeds with some probability `p` that depends on the hardware's error. Running `N` shots lets you *estimate* `p`; the number of successes is binomial with mean `N p` and standard deviation `sqrt(N p (1 - p))`.
+
+      More shots narrow the estimate of `p` (sampling uncertainty), but they cost time and resources, and they do not make the circuit itself less noisy: the hardware error sets `p`.
+
+      For `p = 0.75` and `N = 1000`, compute the expected number of successes and the standard deviation of the count.
+    interaction:
+      kind: form
+      lab: shots_cost
+      blocks:
+        - name: e
+          type: numeric
+          fields: {v: "Expected successes N p"}
+        - name: sd
+          type: numeric
+          fields: {v: "Standard deviation of the success count"}
+        - name: why
+          type: choice
+          prompt: "What do additional shots improve?"
+          options: {prec: "The precision of the estimate of p (less sampling uncertainty). The circuit's error is unchanged.", fid: "The circuit's fidelity.", both: "Both the estimate and the hardware error."}
+    gate:
+      kind: composite
+      parts:
+        e: {kind: numeric, key: {v: 750}, tol: 1.0e-9}
+        sd: {kind: numeric, key: {v: 13.693063937629153}, tol: 1.0e-2, mode: absolute}
+        why: {kind: choice, key: prec}
+      hints:
+        - "Shots reduce sampling uncertainty, not gate error."
+        - "Expected count = N p; variance = N p (1 - p) = 187.5."
+      wrong_feedback: {fid: "Shots do not change how noisy the circuit is.", both: "Only the estimate improves; error probability is a separate input."}
+      misconception: "More shots improve circuit fidelity."
+      reveal: "Expected successes: 1000 x 0.75 = 750. Variance 1000 x 0.75 x 0.25 = 187.5, standard deviation sqrt(187.5) = 13.693. More shots improve the precision of the estimate and cost resources; they do not change the hardware error that sets p. No particular observed count is implied."
+  - id: QC0-M7-S5
+    cls: G
+    title: Reproducibility and system cost
+    teaching: |
+      To repeat or fairly judge a result you need more than a chart. A reproducible report states the **random seed**, the **backend/device**, the **compiler or software version** and the **number of shots**, and gives the **data preparation**, any **error mitigation** and the **end-to-end timing**. A synthetic paper card (invented) reports a chart and a headline ratio. Compare the card with this checklist and mark what is missing. The gate needs the four reproducibility essentials (seed, backend, version, shots) *and* at least one of the cost-and-context items.
+    interaction:
+      kind: form
+      display:
+        - type: table
+          columns: ["Synthetic paper card (invented)", "Content"]
+          rows: [["Headline speed-up chart", "shown"], ["Algorithm name", "named"], ["Headline claim", "3.2x faster than a classical baseline"]]
+      blocks:
+        - name: core
+          type: multiselect
+          prompt: "Reproducibility essentials that are missing (select all that apply)."
+          options: {chart: "Headline chart", seed: "Random seed", backend: "Backend / device", version: "Compiler / software version", shots: "Number of shots"}
+        - name: extra
+          type: multiselect
+          prompt: "Cost and context that are missing (select at least one)."
+          options: {algo: "Algorithm name", prep: "Data preparation", mitig: "Error mitigation", timing: "End-to-end timing"}
+    gate:
+      kind: composite
+      parts:
+        core: {kind: multiselect, correct: [seed, backend, version, shots], decoy: [chart], min_true: 4}
+        extra: {kind: multiselect, correct: [prep, mitig, timing], decoy: [algo], min_true: 1}
+      hints:
+        - "A chart is not reproducibility: you need enough metadata to repeat and contextualise the run."
+        - "Start with the seed, the backend and the compiler/software version, then the shots."
+      misconception: "A chart is reproducibility."
+      reveal: "Missing essentials: random seed, backend/device, compiler or software version and number of shots. Missing context: data preparation, error mitigation and end-to-end timing (any one is enough for the gate; all three are omitted). The chart and algorithm name are reported."
+  - id: QC0-M7-S6
+    cls: G
+    title: Final claim review
+    teaching: |
+      Two claims are on the desk.
+
+      * **Claim A:** "Query complexity improves under a specified oracle model."
+      * **Claim B:** "Our hardware run is faster."
+
+      The evidence supplied is algorithm-only: no end-to-end baseline, no quality parity, no runtime context. Choose the **calibrated** conclusion: state what each claim can support, and the caveats that stop you from overclaiming.
+    interaction:
+      kind: form
+      blocks:
+        - name: a
+          type: choice
+          prompt: "Claim A may be stated as:"
+          options: {theory: "A theoretical query-complexity result under its assumptions.", hw: "Proof that the hardware is faster.", prac: "A practical speed-up for users."}
+        - name: b
+          type: choice
+          prompt: "Claim B, on the supplied evidence, is:"
+          options: {unsup: "Unsupported by the supplied evidence.", proven: "Proven.", partial: "Probably true because the circuit is shorter."}
+        - name: caveats
+          type: multiselect
+          prompt: "Select every caveat that is required (at least two)."
+          options:
+            baseline: "No fair, capable classical baseline is given."
+            quality: "No statement that the output quality is the same."
+            runtime: "No end-to-end runtime including overhead."
+            brand: "The hardware vendor is not named."
+            colour: "The chart uses a blue bar."
+    gate:
+      kind: composite
+      parts:
+        a: {kind: choice, key: theory}
+        b: {kind: choice, key: unsup}
+        caveats: {kind: multiselect, correct: [baseline, quality, runtime], decoy: [brand, colour], min_true: 2}
+      hints:
+        - "Query complexity is not wall-clock time."
+        - "State A as theoretical and B as unsubstantiated, and name the missing baseline, quality and runtime context."
+      wrong_feedback: {hw: "A query-complexity result does not say anything about wall-clock time on hardware.", prac: "Practical speed-up needs end-to-end evidence.", proven: "The supplied evidence cannot prove a hardware speed-up.", partial: "A shorter circuit does not establish end-to-end speed."}
+      misconception: "Claim A proves a hardware advantage."
+      reveal: "A can be stated only as a theoretical query-complexity result under its assumptions. B is unsubstantiated by the supplied evidence. Required caveats: missing capable baseline, missing quality parity, missing end-to-end runtime context. The vendor's name or the chart colour are not evidence."
+worked_example:
+  title: 12 s circuit, 90 s overhead, 40 s baseline (synthetic)
+  text: "Comparing 12 s with 40 s suggests an advantage; end-to-end time is 12 + 90 = 102 s, and a specialised classical method takes 8 s. Illustrative arithmetic, not real device data."
+misconceptions:
+  - Fewer algorithmic queries prove practical advantage.
+  - A simulator result equals a hardware result.
+  - One benchmark generalises to all workloads.
+  - Hardware energy can be inferred from gate count alone.

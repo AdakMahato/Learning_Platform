@@ -1,0 +1,145 @@
+id: ML-000
+
+type: story
+
+section: "Arc 0 — Welcome to the ML World"
+
+title: "The Rulebook Problem"
+
+short_description: "DashDrop's deliveries keep arriving late. Can you fix it by writing better rules?"
+
+difficulty: beginner
+
+estimated_time: 15
+
+prerequisites: []
+
+objectives:
+  - "Experience firsthand why hand-written rules struggle to generalize to new, messier examples."
+  - "Describe, in plain language, what it means for a system to 'learn from examples.'"
+  - "Recognize the examples → patterns → model → prediction pipeline as the shape of a learning task."
+
+concepts:
+  - "Machine Learning"
+  - "Learning from Examples"
+  - "Model"
+  - "Prediction"
+  - "Learning Task"
+
+modern_connections:
+  - "Every recommendation, spam filter, and voice assistant you use started as exactly this kind of examples-in, predictions-out problem."
+
+stages:
+  - type: text
+    title: "Welcome to DashDrop Operations"
+    content: >
+      You've just joined the operations team at **DashDrop**, a food-delivery company. Today's
+      problem, straight from your manager:
+
+
+      **"Some deliveries keep arriving late, and customers are complaining. Can you help us
+      predict which ones will be late, before they happen?"**
+
+
+      Right now, the team relies on rules someone wrote by hand, like:
+
+
+      ```
+      IF rain is heavy         → probably late
+      IF distance > 5 km       → probably late
+      IF traffic is high       → probably late
+      ```
+
+
+      Your manager wants you to improve the rules. Let's see how far that gets you.
+
+  - type: visualization
+    title: "Try predicting a few deliveries yourself"
+    component: ml_rule_builder
+    require_completion: true
+    config:
+      instance_id: ml000_predict
+      section: predict
+
+  - type: text
+    title: "Time to Write an Actual Rule"
+    content: >
+      You just predicted a few deliveries using your own judgment. Now let's make it official:
+      build a real rule DashDrop's system could actually run, and test it against every delivery
+      on record.
+
+  - type: visualization
+    title: "Build and test your rule"
+    component: ml_rule_builder
+    require_completion: true
+    config:
+      instance_id: ml000_rulebuilder
+      section: rule_builder
+
+  - type: text
+    title: "More Rules Won't Save You"
+    content: >
+      No matter how you adjusted your rule, some deliveries stayed stubborn - fixing one exception
+      tended to break another. You could keep adding more and more special-case rules
+      (`IF distance > 5 AND weather = clear AND vehicle = car THEN...`), but the list would grow
+      forever and still miss the next weird case nobody wrote a rule for.
+
+
+      There's a fundamentally different way to approach this.
+
+  - type: visualization
+    title: "A different shape for the problem"
+    component: pipeline_diagram
+    config:
+      instance_id: ml000_pipeline
+      steps:
+        - {icon: "🗂️", label: "Historical Examples", caption: "Past deliveries, with what actually happened"}
+        - {icon: "🔍", label: "Patterns", caption: "Regularities in those examples"}
+        - {icon: "🧠", label: "Model", caption: "A learned summary of the patterns"}
+        - {icon: "📦", label: "New Delivery", caption: "One you haven't seen before"}
+        - {icon: "🔮", label: "Prediction", caption: "The model's best guess"}
+
+  - type: concept
+    title: "So What Is Machine Learning?"
+    content: >
+      Instead of a person writing every rule by hand, **machine learning gives a computer
+      examples, and lets it learn a model that can be used to make predictions on new
+      examples.**
+    sections:
+      - title: "Why this matters for DashDrop"
+        content: >
+          Nobody has to anticipate every possible combination of distance, weather, traffic, and
+          vehicle in advance. The system looks at thousands of past deliveries and learns the
+          pattern itself - including patterns a person might never think to write a rule for.
+      - title: "A learning task, in plain language"
+        content: >
+          Whenever you give a system examples and ask it to find a pattern it can use on new
+          examples, you've defined a **learning task**. DashDrop's task: learn from past
+          deliveries, predict whether a new one will be late.
+
+  - type: question
+    question: "In your own words: why isn't adding more and more hand-written rules a satisfactory long-term solution?"
+    feedback: >
+      Exactly the tension this activity was built to make you feel firsthand - and exactly the
+      problem machine learning exists to solve.
+
+  - type: text
+    title: "What's Next"
+    content: >
+      You couldn't write every rule yourself. Maybe the machine needs to discover the pattern from
+      examples instead.
+
+
+      Let's see whether *you* can spot those patterns yourself, first.
+
+  - type: completion
+    title: "You've Met the Rulebook Problem"
+    content: >
+      ✓ Why hand-written rules struggle to generalize
+
+      ✓ The examples → patterns → model → prediction pipeline
+
+      ✓ A first, plain-language definition of machine learning
+
+
+      Next up: **Can You Find the Pattern?**

@@ -1,0 +1,126 @@
+id: TOC-15.6
+type: puzzle
+arc: Arc 15 — Can Any Program Answer This?
+experience_number: '15.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Play the Dominoes
+short_description: Play the Post Correspondence Problem on a domino board, learn what a search that finds nothing does and
+  does not show, and watch a real machine's computation become a chain of dominoes.
+difficulty: advanced
+estimated_time: 80
+prerequisites:
+- TOC-15.5
+objectives:
+- Build matches on a domino board, find the first mismatch and repair a dead prefix.
+- Run bounded searches and explain why a search that finds nothing is not a proof.
+- Encode a real computation as a match and validate it in both directions.
+- State exactly what was built and what is argued in the undecidability of PCP.
+concepts:
+- Post Correspondence Problem
+- PCP Solution / Search Bound
+- Modified PCP
+stages:
+- type: visualization
+  title: Meet the Dominoes
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: meet_dominoes
+    instance_id: toc156_meet_dominoes
+- type: visualization
+  title: Build a Match
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: build_match
+    instance_id: toc156_build_match
+- type: visualization
+  title: Top Against Bottom
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: top_against_bottom
+    instance_id: toc156_top_against_bottom
+- type: visualization
+  title: Find the First Mismatch
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: first_mismatch
+    instance_id: toc156_first_mismatch
+- type: visualization
+  title: Repair the Prefix
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: repair_prefix
+    instance_id: toc156_repair_prefix
+- type: visualization
+  title: Search for a Short Match
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: short_search
+    instance_id: toc156_short_search
+- type: visualization
+  title: No Match Found Yet
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: none_found_yet
+    instance_id: toc156_none_found_yet
+- type: visualization
+  title: Why Bounded Search Is Not Proof
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: bounded_not_proof
+    instance_id: toc156_bounded_not_proof
+- type: visualization
+  title: Explore the Search Frontier
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: search_frontier
+    instance_id: toc156_search_frontier
+- type: visualization
+  title: A Longer Match
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: longer_match
+    instance_id: toc156_longer_match
+- type: visualization
+  title: Encode a Computation
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: encode_computation
+    instance_id: toc156_encode_computation
+- type: visualization
+  title: From Machine History to Dominoes
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: history_to_dominoes
+    instance_id: toc156_history_to_dominoes
+- type: visualization
+  title: PCP as an Undecidability Carrier
+  component: tm_pcp_domino_lab
+  require_completion: true
+  config:
+    mode: carrier
+    instance_id: toc156_carrier
+- type: completion
+  title: Domino Evidence Filed
+  content: '✓ Built matches, repaired a dead prefix and searched honestly
+
+
+    ✓ Turned a real machine''s accepting run into a match and decoded it back
+
+
+    ✓ Separated what was built from what is argued
+
+
+    Next: ask what a program means, not how it is written.'

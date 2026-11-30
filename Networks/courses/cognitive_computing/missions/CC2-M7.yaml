@@ -1,0 +1,104 @@
+id: CC2-M7
+type: lab
+arc: Arc 2 — Memory That Finds Its Way Back
+experience_number: '2.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Change the Temperature
+short_description: Predict, then explore how the dimensionless temperature reshapes the eight exact probabilities, compute a conditional probability, run a seeded
+  Gibbs sampler, and compare finite sample frequencies with the exact distribution.
+difficulty: advanced
+estimated_time: 21
+objectives:
+- Describe how temperature changes the exact distribution without changing the energies.
+- Compute P(x_i = 1 | others) = σ(h_i / T) and distinguish it from a joint probability.
+- Run a seeded sampler and compare its frequencies with exact probabilities.
+- Explain why a finite sample need not match the exact distribution.
+stages:
+- type: visualization
+  design_id: CC2-M7-S1
+  title: Predict before moving the slider
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: distribution
+    view: predict
+    intro: Predict how the distribution changes with temperature before you see it.
+- type: visualization
+  design_id: CC2-M7-S2
+  title: Distribution explorer
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: distribution
+    view: explorer
+    intro: Move T over a safe positive range and watch all eight exact probabilities and Z recompute.
+- type: visualization
+  design_id: CC2-M7-S3
+  title: What is the conditional probability?
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: conditional_probability
+    view: explore
+    intro: Hold two units fixed and compute the probability that the third is 1.
+- type: visualization
+  design_id: CC2-M7-S4
+  title: Guided conditional calculation
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: conditional_probability
+    view: guided
+    intro: Calculate the field and the sigmoid at three temperatures, and compare the result with the probability of a whole state.
+- type: visualization
+  design_id: CC2-M7-S5
+  title: Take samples
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: sampling
+    view: run
+    intro: Run a bounded Gibbs-style sampler with a fixed seed. Same seed and settings, same sequence.
+- type: visualization
+  design_id: CC2-M7-S6
+  title: Samples versus exact truth
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: sampling
+    view: compare
+    intro: Put drawn frequencies next to calculated probabilities and read the differences.
+- type: visualization
+  design_id: CC2-M7-S7
+  title: Turn the temperature down gradually
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: sampling
+    view: cooling
+    intro: A simple temperature schedule - a sampling intuition, not a guaranteed optimiser.
+- type: visualization
+  design_id: CC2-M7-S8
+  title: Interpret a distribution
+  component: cc2_boltzmann_lab
+  require_completion: true
+  config:
+    mode: sampling
+    view: interpret
+    intro: Explain what changes as T rises and why a finite sample does not have to match.
+- type: completion
+  title: Temperature, Sampling and Exact Truth
+  content: '✓ Temperature reshapes the exact distribution; the energies themselves do not change
+
+
+    ✓ P(x_i = 1 | others) = σ(h_i / T) is a conditional probability, not P of a whole state
+
+
+    ✓ A seed makes a sampler repeatable; it does not remove sampling noise
+
+
+    ✓ For a tiny model, exact enumeration beats sampling
+
+
+    *Next: a handover that uses both model families.*'

@@ -1,0 +1,98 @@
+id: CC13-M6
+type: investigation
+arc: Arc 13 — The Structure Beneath Language · Grammar, parsing, ambiguity, semantic representation, and interpretation
+experience_number: '13.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Turn Syntax into Semantic Structure
+short_description: A parse tree says how words group; Aster needs to know who did what to which device, where and with what. Map trees to frames and keep every slot tied to the words it came from.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- A recorded slot prediction, the frame schema, frames with token spans for two sentences, PP-to-slot mapping on both readings of s3, a missing-slot check, entity types and a committed frame card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC13-M6-S1
+  title: What Should a Meaning Contain?
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M6-S1
+    view: predict_slots
+    intro: Record a prediction of a sentence's slots.
+- type: visualization
+  design_id: CC13-M6-S2
+  title: The Frame Schema
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M6-S2
+    view: schema
+    intro: Learn the five slots and what fills them.
+- type: visualization
+  design_id: CC13-M6-S3
+  title: Build the Frame for s2
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M6-S3
+    view: frame_s2
+    intro: Map the tree to a frame and compare with the prediction.
+- type: visualization
+  design_id: CC13-M6-S4
+  title: Where Did Each Slot Come From?
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M6-S4
+    view: provenance_s2
+    intro: Attach token spans to the slots.
+- type: visualization
+  design_id: CC13-M6-S5
+  title: Map the Prepositional Phrase
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M6-S5
+    view: pp_mapping
+    intro: Fill the right slot for each reading of s3.
+- type: visualization
+  design_id: CC13-M6-S6
+  title: Missing and Forbidden Slots
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M6-S6
+    view: required_slots
+    intro: Check required arguments.
+- type: visualization
+  design_id: CC13-M6-S7
+  title: Typed Entities
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M6-S7
+    view: types
+    intro: Assign semantic types.
+- type: visualization
+  design_id: CC13-M6-S8
+  title: Commit a Frame Card
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M6-S8
+    view: frame_card
+    intro: Build the frame for s5 with spans and types.
+- type: completion
+  title: Meaning Anchored
+  content: '✓ Calculated: s2''s frame is CLOSE(agent operator [0,2), patient valve [3,5)); s3''s two readings differ in {patient modifier, instrument}; ''the operator closed'' is missing its patient.
+
+
+    ✓ Interpretation: a frame is a typed summary whose slots point at the words they came from.
+
+
+    ✓ Limitation: only five slots and five verbs.
+
+
+    *Next: interpret and repair.*'

@@ -1,0 +1,115 @@
+id: CC-14.4
+type: workshop
+arc: Arc 14 — Build, Break, and Rescue the Compiler
+experience_number: '14.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "Turn Paths into Jumps"
+short_description: "Lowering control flow: a decision in the IR names two destinations, the target has BRZ and JMP. Read the diamond, choose a shape, lower the condition, follow both paths and the join, find unreachable code, read the program counter and diagnose two broken branches."
+difficulty: advanced
+estimated_time: 90
+objectives:
+  - "Lower a decision to BRZ and JMP and follow each outcome to its destination."
+  - "Read nested decisions, joins and unreachable code from real runs."
+  - "Diagnose a build whose branch sense or destination is wrong using the branch audit."
+concepts:
+  - Branch If Zero
+  - Branch Lowering
+  - Branch Sense
+  - Branch Shape
+  - Label Position
+stages:
+  - type: visualization
+    title: "A Branch Has Meaning"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: a_branch_has_meaning
+
+  - type: visualization
+    title: "The IR Diamond"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: the_ir_diamond
+
+  - type: visualization
+    title: "Choose the Target Shape"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: choose_the_target_shape
+
+  - type: visualization
+    title: "Labels Become Destinations"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: labels_become_destinations
+
+  - type: visualization
+    title: "Lower the Condition"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: lower_the_condition
+
+  - type: visualization
+    title: "The False Path"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: the_false_path
+
+  - type: visualization
+    title: "Nested Decisions"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: nested_decisions
+
+  - type: visualization
+    title: "Join Points Matter"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: join_points_matter
+
+  - type: visualization
+    title: "Unreachable Code"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: unreachable_code
+
+  - type: visualization
+    title: "PC Detective"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: pc_detective
+
+  - type: visualization
+    title: "Broken Branch Lab"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: broken_branch_lab
+
+  - type: visualization
+    title: "Control-Flow Review"
+    component: cc_arc14_m4_turn_paths_into_jumps
+    require_completion: true
+    config:
+      mode: control_flow_review
+
+  - type: completion
+    title: "Control-Flow Lowering Approved"
+    content: >
+      ✓ You lowered decisions and followed each path and its join.
+
+      ✓ You read the program counter and found code that never runs.
+
+      ✓ You diagnosed two wrong branch lowerings with audit evidence.
+
+      Next: Now registers: what happens when there are not enough.

@@ -1,0 +1,123 @@
+id: CAX-1.1
+type: investigation
+arc: Arc 1 — Speaking in Bits
+experience_number: '1.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 10
+title: The Four-Switch Problem
+short_description: A machine with nothing but four on/off switches. How many different messages could it possibly send?
+difficulty: beginner
+estimated_time: 20
+prerequisites: []
+objectives:
+  - Discover, by systematic counting, that n two-state switches produce exactly 2^n distinct patterns.
+  - Name a single switch position a "bit" and a sequence of them "binary."
+  - Explain positional notation: why the same digit means something different depending on where it sits.
+concepts:
+  - Bit
+  - Binary
+  - Positional Notation
+  - Powers of Two
+stages:
+  - type: text
+    title: Nothing But Switches
+    content: >
+      Before this course builds anything clever, it has to answer the smallest possible question first:
+      what can a machine that only has on/off switches actually *say*?
+
+
+      Here are four of them. Each one is either up or down - nothing more. Whatever this machine will
+      ever compute, whatever number it will ever store, has to be expressible using nothing but rows of
+      switches exactly like these.
+
+  - type: question
+    question: >
+      Using only these four switches - each either up or down - how many different messages could you
+      possibly send to something on the other end? Write down your guess before touching anything.
+    feedback: >
+      Hold onto that number. You're about to find out for yourself, by actually trying every combination.
+
+  - type: visualization
+    title: Try every combination
+    component: bit_playground
+    require_completion: true
+    config:
+      instance_id: cax1_switches
+      mode: single_value
+      width: 4
+      allow_width_change: false
+      show_pattern_counter: true
+
+  - type: concept
+    title: What You Just Found
+    content: >
+      If you kept toggling, you eventually found all sixteen distinct patterns - and no seventeenth one
+      exists no matter how you rearrange the switches. That number wasn't luck.
+    sections:
+      - title: Two choices, four times
+        content: >
+          Each switch independently has exactly 2 possible states. With 4 switches, that's
+          2 × 2 × 2 × 2 = 16 total combinations - every possible way of setting the four switches, counted
+          once each.
+      - title: Naming the pieces
+        content: >
+          A single switch position is called a **bit** (short for "binary digit"). A full row of them,
+          read together, is **binary**. This machine's entire vocabulary - every number, every instruction,
+          every piece of memory you'll build for the rest of this course - is made of nothing but bits.
+
+  - type: concept
+    title: Why Position Matters
+    content: >
+      Reading a binary pattern as a number isn't arbitrary - it works the same way ordinary decimal
+      numbers already do.
+    sections:
+      - title: Positional notation, decimal first
+        content: >
+          In the decimal number present in everyday counting, the digit "3" means something different in
+          "3" versus "30" versus "300" - its *position* determines whether it's worth 3, 30, or 300. This
+          is called **positional notation**: a digit's value depends on where it sits, not just what digit
+          it is.
+      - title: The same idea, base two
+        content: >
+          Binary works identically, except each position is worth a power of 2 instead of a power of 10.
+          Reading the pattern `1010` from the right: position 0 is worth 2⁰=1, position 1 is worth 2¹=2,
+          position 2 is worth 2²=4, position 3 is worth 2³=8. `1010` has 1s in positions 1 and 3, so its
+          value is 2 + 8 = 10.
+
+  - type: question
+    question: >
+      Before checking the tool again: if you had exactly 3 switches instead of 4, how many distinct
+      patterns could you make? Write down your answer and your reasoning.
+    feedback: >
+      2 × 2 × 2 = 8. The same rule applies at any switch count: multiply 2 by itself once per switch.
+
+  - type: concept
+    title: The General Rule
+    content: >
+      This generalizes cleanly, and it's worth stating precisely, because you'll use it constantly from
+      here on.
+    sections:
+      - title: The formula
+        content: >
+          For **n** switches (bits), the number of distinct patterns is **2ⁿ**. Here, n = 4 gives
+          2⁴ = 16, matching exactly what you found by hand. n = 3 gives 2³ = 8. There is no shortcut
+          around this - it's a direct consequence of each bit independently doubling the number of
+          possible combinations.
+      - title: A quiet warning
+        content: >
+          Real machines don't get to use "as many switches as the problem needs." The number of switches
+          - the **width** - is fixed once, in hardware, before any specific number is ever stored. What
+          happens when a value needs more patterns than the width allows is a question this arc will
+          come back to directly.
+
+  - type: completion
+    title: You Can Count in Binary
+    content: >
+      ✓ Bit, binary, and positional notation - discovered, not just defined
+
+      ✓ 2ⁿ patterns for n switches, verified by hand at two different widths
+
+
+      Sixteen patterns is easy to write as `1010`. What happens when a real machine needs thirty-two
+      switches at once, and writing out every single one becomes unreadable? Continuing this
+      investigation: **Reading in Groups of Four**.

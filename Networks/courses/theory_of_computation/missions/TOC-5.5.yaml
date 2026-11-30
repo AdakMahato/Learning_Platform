@@ -1,0 +1,95 @@
+id: TOC-5.5
+type: lab
+arc: Arc 5 — One Rule, Many Views
+experience_number: '5.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 7
+title: When the Machine Produces an Answer
+short_description: What if a finite-state machine produced OUTPUT instead of only accepting or rejecting? Meet the Moore machine - and the output it already has before any input is read.
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - TOC-5.4
+objectives:
+  - Explain a Moore machine's output alphabet and state-output function.
+  - Execute a Moore machine and produce its output trace.
+  - Explain why the initial state already has an output before any input is read.
+concepts:
+  - Moore Machine
+  - Moore Initial Output
+stages:
+  - type: text
+    title: "When the Machine Produces an Answer"
+    content: >
+      Recall Arc 2/3's memory model: EVEN/ODD, tracking the parity of 1s seen so far. What if, instead of
+      just accepting or rejecting at the end, the machine produced an output at EVERY state - EVEN outputs
+      0, ODD outputs 1? This is a Moore machine.
+
+  - type: visualization
+    title: "Every State Already Shows Its Output"
+    component: toc_transducer_view
+    require_completion: true
+    config:
+      mode: moore_explore
+      instance_id: toc55_explore
+      moore_ref: parity
+
+  - type: visualization
+    title: "Execute It — Watch the Output Sequence"
+    component: toc_transducer_view
+    require_completion: true
+    config:
+      mode: moore_execute
+      instance_id: toc55_execute1
+      moore_ref: parity
+      input_options: ["", "1", "101"]
+
+  - type: visualization
+    title: "Output Timing, Made Explicit"
+    component: toc_transducer_view
+    require_completion: true
+    config:
+      mode: moore_timing
+      instance_id: toc55_timing
+      moore_ref: parity
+      input_string: "10"
+
+  - type: visualization
+    title: "One More Execution, Longer Input"
+    component: toc_transducer_view
+    require_completion: true
+    config:
+      mode: moore_execute
+      instance_id: toc55_execute2
+      moore_ref: parity
+      input_options: ["1010", "0000", "1111"]
+
+  - type: choice
+    question: "Before any input is read, does a Moore machine already have an output?"
+    options:
+      - "Yes - the start state already has an output"
+      - "No - output only begins after the first input symbol"
+    correct: 0
+    explanation: >
+      The machine begins in its start state, and that state already has an output assigned to it - so yes,
+      an output exists at time 0, before any input has been consumed.
+
+  - type: text
+    title: "Output Belongs to State"
+    content: >
+      Every output you just saw was determined entirely by which STATE the machine was in - never by which
+      symbol was just read. That is the defining fact of a Moore machine.
+
+  - type: completion
+    title: "When the Machine Produces an Answer — Complete"
+    content: >
+      ✓ Explored a Moore machine's state-attached outputs
+
+
+      ✓ Executed it and produced a real output trace
+
+
+      ✓ Confirmed the initial output exists before any input is read
+
+      You can now build and execute a Moore machine. Next: what if output belonged to the TRANSITION
+      instead of the state?

@@ -1,0 +1,104 @@
+id: CC4-M8
+type: capstone
+arc: Arc 4 — Let the Network Grow
+experience_number: '4.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: 'Shift Handover: Defend the Architecture'
+short_description: On a shifted two-band variant, configure bounded growth, fit the baseline, audition and install candidates, compare training and held-out error, identify
+  a remaining limitation, justify stopping or a next experiment, and commit the Cascade Growth Journal.
+difficulty: advanced
+estimated_time: 26
+objectives:
+- Configure bounded, deterministic growth and run it on an unfamiliar variant.
+- Compare a grown model with its baseline on training and held-out rows.
+- Identify a specific remaining limitation and justify a stopping decision from the trace.
+- Commit a journal whose derived values are recomputed from your inputs.
+stages:
+- type: visualization
+  design_id: CC4-M8-S1
+  title: The shifted bench
+  component: cc4_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: request
+    intro: A second bench with both positive windows moved by +0.1. Record a hypothesis.
+- type: visualization
+  design_id: CC4-M8-S2
+  title: Configure bounded growth
+  component: cc4_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: config
+    intro: Maximum units, patience and a validation target, all bounded.
+- type: visualization
+  design_id: CC4-M8-S3
+  title: Fit the baseline
+  component: cc4_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: baseline
+    intro: A fresh baseline line and its residual structure.
+- type: visualization
+  design_id: CC4-M8-S4
+  title: Audition and install
+  component: cc4_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: growth
+    intro: Candidate scores, installed IDs and the frozen-weight record.
+- type: visualization
+  design_id: CC4-M8-S5
+  title: Compare with the baseline
+  component: cc4_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: compare
+    intro: Training and held-out error side by side.
+- type: visualization
+  design_id: CC4-M8-S6
+  title: A remaining limitation
+  component: cc4_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: limit
+    intro: Where is the best checkpoint still least accurate on held-out rows?
+- type: visualization
+  design_id: CC4-M8-S7
+  title: Justify stopping or the next experiment
+  component: cc4_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: justify
+    intro: More than one decision can be defensible if your trace supports it.
+- type: visualization
+  design_id: CC4-M8-S8
+  title: Review and commit
+  component: cc4_handover_lab
+  require_completion: true
+  config:
+    mode: capstone
+    view: commit
+    intro: Review the dossier and commit the Cascade Growth Journal.
+- type: completion
+  title: Handover Complete
+  content: '✓ You grew a cascade on an unfamiliar bench
+
+
+    ✓ You compared it with the baseline on training and held-out rows
+
+
+    ✓ You named a specific limitation and justified a decision
+
+
+    ✓ Your journal recomputes its checks from your inputs
+
+
+    *That completes the arc on growing a network.*'

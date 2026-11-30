@@ -1,0 +1,98 @@
+id: CC15-M4
+type: lab
+arc: Arc 15 — Sense the Wider World · Big data, Cognitive IoT, predictive analytics, and text / image / speech information extraction
+experience_number: '15.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Predict, Then Test the Prediction
+short_description: 'A temperature channel drifts upward. Forecast it honestly: split by time, set a naive bar, fit a trend on the past only, compare at two horizons and catch the leaks that make a model look better than it is.'
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Chronological split sizes, naive MAE, the fitted trend, one-step and six-step comparisons with an adoption decision, the moving-average baseline, leakage measurements and a forecast card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC15-M4-S1
+  title: Split by Time
+  component: cc15_predict_lab
+  require_completion: true
+  config:
+    stage: CC15-M4-S1
+    view: split
+    intro: Define the chronological split.
+- type: visualization
+  design_id: CC15-M4-S2
+  title: 'The Bar to Beat: Naive'
+  component: cc15_predict_lab
+  require_completion: true
+  config:
+    stage: CC15-M4-S2
+    view: naive
+    intro: Compute the naive one-step MAE.
+- type: visualization
+  design_id: CC15-M4-S3
+  title: A Trend Fitted on the Past
+  component: cc15_predict_lab
+  require_completion: true
+  config:
+    stage: CC15-M4-S3
+    view: trend
+    intro: Fit OLS on the training segment only.
+- type: visualization
+  design_id: CC15-M4-S4
+  title: One Step or Six?
+  component: cc15_predict_lab
+  require_completion: true
+  config:
+    stage: CC15-M4-S4
+    view: horizons
+    intro: Compare naive and linear at two horizons.
+- type: visualization
+  design_id: CC15-M4-S5
+  title: When Is a Model Worth Adopting?
+  component: cc15_predict_lab
+  require_completion: true
+  config:
+    stage: CC15-M4-S5
+    view: adopt
+    intro: Apply the adoption rule.
+- type: visualization
+  design_id: CC15-M4-S6
+  title: A Smoother Baseline That Lags
+  component: cc15_predict_lab
+  require_completion: true
+  config:
+    stage: CC15-M4-S6
+    view: ma3
+    intro: Evaluate a moving average.
+- type: visualization
+  design_id: CC15-M4-S7
+  title: Catch the Leaks
+  component: cc15_predict_lab
+  require_completion: true
+  config:
+    stage: CC15-M4-S7
+    view: leakage
+    intro: Quantify two leaks.
+- type: visualization
+  design_id: CC15-M4-S8
+  title: Commit the Forecast Card
+  component: cc15_predict_lab
+  require_completion: true
+  config:
+    stage: CC15-M4-S8
+    view: forecast_card
+    intro: Record the forecast decision.
+- type: completion
+  title: Forecast Tested
+  content: '✓ Calculated: split 28/6/6; one-step MAE (validation, test) naive (0.1821, 0.2037) vs linear (0.2062, 0.2102); six-step naive (0.6080, 0.6955) vs linear (0.2062, 0.2102); a future-neighbour ''forecast'' scores 0.0747 (leak).
+
+
+    ✓ Interpretation: adopt a model only if it beats the naive baseline at the horizon you need.
+
+
+    ✓ Limitation: one 40-point series.
+
+
+    *Next: use report text as another sensor.*'

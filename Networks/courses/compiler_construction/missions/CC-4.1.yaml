@@ -1,0 +1,109 @@
+id: CC-4.1
+type: investigation
+arc: Arc 4 — Predicting What Comes Next
+experience_number: '4.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The One-Token Decision
+short_description: Can a compiler look at the current syntactic situation and one upcoming token, then know which grammar rule to use? Feel the problem before it's named.
+difficulty: advanced
+estimated_time: 50
+objectives:
+  - Discover, through direct experience, when one lookahead token is enough to choose a production and when it is not.
+  - Recognize that an epsilon-producing alternative consumes no token and hides from a naive "does it match" search.
+  - Formally introduce lookahead and LL(1) as a prediction strategy, not a finished parser.
+concepts:
+  - Lookahead
+  - Predictive Parsing
+  - LL(1)
+stages:
+  - type: visualization
+    title: "The Decision Desk"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: decision_desk
+
+  - type: visualization
+    title: "Change the Lookahead"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: change_lookahead
+
+  - type: visualization
+    title: "Three Statement Doors"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: three_doors
+
+  - type: visualization
+    title: "The Problem Child"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: problem_child
+
+  - type: visualization
+    title: "The Vanishing Choice"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: vanishing_choice
+
+  - type: visualization
+    title: "One Lookahead Is Not One Character"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: one_lookahead_not_char
+
+  - type: visualization
+    title: "The Prediction Machine"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: prediction_machine
+
+  - type: visualization
+    title: "When Prediction Fails"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: when_prediction_fails
+
+  - type: visualization
+    title: "Introduce Lookahead"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: introduce_lookahead
+
+  - type: visualization
+    title: "Introduce LL(1)"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: introduce_ll1
+
+  - type: visualization
+    title: "Mission Synthesis"
+    component: cc_arc4_one_token_decision
+    require_completion: true
+    config:
+      mode: mission_synthesis
+
+  - type: completion
+    title: "The One-Token Decision: Complete"
+    content: >
+      ✓ Discovered when one lookahead token is enough to predict a production, and when it isn't
+
+
+      ✓ Found a real FIRST/FIRST-shaped conflict before FIRST was even named
+
+
+      ✓ Formally introduced lookahead and LL(1) as a prediction strategy, not a finished parser
+
+
+      Next: formalize "what can begin a production" as FIRST.

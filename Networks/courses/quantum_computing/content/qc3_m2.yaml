@@ -1,0 +1,180 @@
+# UCS619 QC3-M2 - Unitary Evolution
+# Source: UCS619_ARC3_DESIGN_REVISED.md section 3 (QC3-M2) and section 10 gate registry. Rightmost operator acts first.
+mission:
+  id: QC3-M2
+  title: Unitary Evolution
+  entry: >-
+    States change between preparation and measurement. The allowed reversible changes are unitary operators, and they must be told apart from the measurement step itself.
+  exit: >-
+    Apply operators to states, test unitarity, show norm preservation, separate evolution from measurement, and read operator products right to left.
+stages:
+  - id: QC3-M2-S1
+    cls: G
+    title: Operators acting on states
+    teaching: |
+      A linear operator is a matrix acting on a state vector: `psi' = A psi`. The dimensions must match: an `m x n` matrix needs an `n`-component column. A 2-component state accepts a `2 x 2` matrix (result `2 x 1`); a `3 x 3` matrix or a `2 x 3` matrix does not fit. Inner dimensions first; shape alone is not the full condition.
+    interaction:
+      kind: form
+      lab: qc3_unitary
+      lab_args: {op: apply}
+      blocks:
+        - name: fit
+          type: classify
+          prompt: "Is each product with the 2 x 1 state defined?"
+          items: {a: "A 2 x 2 operator", b: "A 3 x 3 operator", c: "A 2 x 3 operator"}
+          categories: {ok: "Defined", bad: "Not defined (inner dimensions differ)"}
+    gate:
+      kind: classify
+      key: {a: ok, b: bad, c: bad}
+      hints:
+        - "Compare the inner dimensions first."
+        - "The operator's column count must equal the state's component count (2)."
+      misconception: "Any matrix works."
+      reveal: "(2x2)(2x1) is defined and gives 2x1. (3x3)(2x1) and (2x3)(2x1) have inner dimensions 3 and 2, so they are invalid for a 2-component input."
+  - id: QC3-M2-S2
+    cls: G
+    title: The unitary condition
+    teaching: |
+      An operator `U` is **unitary** when `U-dagger U = I` (for square `U` equivalently `U U-dagger = I`). Its columns form an orthonormal set. You must use the **conjugate** transpose: `U U` is the wrong test. Compute `U-dagger U` for `H`, `S = diag(1, i)` and `D = diag(1, 2)`.
+    interaction:
+      kind: form
+      lab: qc3_unitary
+      lab_args: {op: unitary}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "Unitary?"
+          items: {H: "H", S: "S = diag(1, i)", D: "D = diag(1, 2)"}
+          categories: {unitary: "Unitary", notu: "Not unitary"}
+        - name: dd
+          type: numeric
+          fields: {d11: "First diagonal entry of D-dagger D", d22: "Second diagonal entry of D-dagger D"}
+    gate:
+      kind: composite
+      parts:
+        kinds: {kind: classify, key: {H: unitary, S: unitary, D: notu}}
+        dd: {kind: numeric, key: {d11: 1, d22: 4}, tol: 1.0e-10}
+      hints:
+        - "Use the conjugate transpose, U-dagger U."
+        - "D has second diagonal entry 2, so D-dagger D has 4 there."
+      misconception: "Checking U U instead of U-dagger U."
+      reveal: "H-dagger H = I and S-dagger S = diag(1, |i|^2) = I are unitary. D-dagger D = diag(1, 4) is not the identity."
+  - id: QC3-M2-S3
+    cls: G
+    title: Norm preservation
+    teaching: |
+      `||U psi||^2 = <psi|U-dagger U|psi> = <psi|psi>`: a unitary preserves the norm, so a valid state stays a valid state. A diagonal matrix acts on each component separately: applying `Z = diag(1, -1)` to `|+> = (1, 1)/sqrt 2` gives `(1, -1)/sqrt 2`. **Your task:** apply `S = diag(1, i)` to `|+>`, then compare the squared norms before and after.
+    interaction:
+      kind: form
+      lab: qc3_unitary
+      lab_args: {op: norm, s: "|0>", u: "H"}
+      blocks:
+        - name: out
+          type: grid
+          label: "S|+>, a column"
+          rows: 2
+          cols: 1
+          complex: true
+        - name: n
+          type: numeric
+          fields: {nin: "Squared norm of |+>", nout: "Squared norm of S|+>"}
+    gate:
+      kind: composite
+      parts:
+        out: {kind: numeric, key: {r0c0_re: 0.7071067811865476, r0c0_im: 0, r1c0_re: 0, r1c0_im: 0.7071067811865476}, tol: 1.0e-9}
+        n: {kind: numeric, key: {nin: 1, nout: 1}, tol: 1.0e-9}
+      hints:
+        - "Multiply the matrix by the column: row 2 is (0, i)."
+        - "The second component picks up the factor i."
+      misconception: "Output (1, 1)/sqrt 2: forgetting the complex phase on the second component."
+      reveal: "S |+> = (1 x 1, i x 1)/sqrt 2 = (1, i)/sqrt 2. Input and output both have squared norm 1/2 + 1/2 = 1."
+  - id: QC3-M2-S4
+    cls: G
+    title: Unitary evolution is not measurement
+    teaching: |
+      Applying `H` to `|0>` is a **reversible** change of the state description: `H|0> = |+>`, and applying `H` again returns `|0>`. A **measurement** is different: it yields a classical outcome and updates the state to the corresponding basis state, which is not reversible. Toggle the two in the lab and classify.
+    interaction:
+      kind: form
+      lab: qc3_unitary
+      lab_args: {op: vs}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "What kind of step is each?"
+          items: {a: "Apply H to |0>", b: "Measure |+> in the Z basis"}
+          categories: {uni: "Unitary evolution: reversible state change", meas: "Measurement: outcome plus state update"}
+        - name: rev
+          type: choice
+          prompt: "Which step can be undone exactly by applying a unitary?"
+          options: {uni: "Only the unitary evolution.", both: "Both.", meas: "Only the measurement."}
+    gate:
+      kind: composite
+      parts:
+        kinds: {kind: classify, key: {a: uni, b: meas}}
+        rev: {kind: choice, key: uni}
+      hints:
+        - "Does the step produce a classical outcome?"
+        - "Measurement is an outcome-producing update, not a deterministic reversible transformation."
+      misconception: "Measurement is a unitary transform."
+      reveal: "H|0> = |+> is unitary and reversible. A Z measurement of |+> gives one classical outcome (0 or 1) and leaves the corresponding basis state."
+  - id: QC3-M2-S5
+    cls: G
+    title: Composing transformations
+    teaching: |
+      In `U2 U1 |psi>` the **rightmost** operator acts first. The pair `H` and `X` do not commute: `H X |0>` applies `X` first and gives `|->`, while `X H |0>` applies `H` first and gives `|+>`. Step through both in the lab.
+    interaction:
+      kind: form
+      lab: qc3_unitary
+      lab_args: {op: compose}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "What state results?"
+          items: {hx: "H X |0>", xh: "X H |0>"}
+          categories: {plus: "|+>", minus: "|->"}
+    gate:
+      kind: classify
+      key: {hx: minus, xh: plus}
+      hints:
+        - "Read the product right to left."
+        - "HX|0>: X|0> = |1>, then H|1> = |->."
+      misconception: "Reversing the operator labels."
+      reveal: "H X |0> = H|1> = |->. X H |0> = X|+> = |+>. The rightmost operator acts first."
+  - id: QC3-M2-S6
+    cls: G
+    title: Evolution gate
+    teaching: |
+      Put the previous five stages to work. The Hadamard matrix is `H = (1/sqrt 2)[[1, 1], [1, -1]]`. Multiplying a matrix by a basis column picks out the matching column of the matrix: `H|1> = H (0, 1)^T` is the **second column** of `H`, `(1, -1)^T / sqrt 2`. (Taking the wrong column is a common slip.) Finish by checking that the unitary kept the state normalized: add the squared magnitudes of the two entries.
+
+      Compute `H|0>` and check the norm.
+    interaction:
+      kind: form
+      lab: qc3_unitary
+      lab_args: {op: norm, s: "|1>", u: "H"}
+      blocks:
+        - name: v
+          type: grid
+          label: "H|0>, a column"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: n
+          type: numeric
+          fields: {nsq: "Squared norm"}
+    gate:
+      kind: composite
+      parts:
+        v: {kind: numeric, key: {r0c0: 0.7071067811865476, r1c0: 0.7071067811865476}, tol: 1.0e-9}
+        n: {kind: numeric, key: {nsq: 1}, tol: 1.0e-9}
+      hints:
+        - "H|0> is the first column of H."
+        - "(1, -1)/sqrt 2 is H applied to |1>, not |0>."
+      misconception: "Returning H|1>."
+      reveal: "H|0> = (1, 1)/sqrt 2 = |+>, squared norm 1/2 + 1/2 = 1."
+worked_example:
+  title: H X and X H on |0>
+  text: "H X |0> = |->, X H |0> = |+>."
+misconceptions:
+  - Any matrix can act on any state.
+  - Measurement is unitary.
+  - Operator order does not matter.

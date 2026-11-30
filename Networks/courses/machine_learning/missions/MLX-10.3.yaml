@@ -1,0 +1,143 @@
+id: MLX-10.3
+
+type: investigation
+
+arc: "Arc 10 — Make the Model Better"
+
+experience_number: "10.3"
+
+experience_index_in_arc: 3
+
+experience_count_in_arc: 7
+
+title: "When More Features Make Things Worse"
+
+short_description: "Why can giving the model more information make it generalize worse?"
+
+difficulty: advanced
+
+estimated_time: 42
+
+prerequisites: []
+
+objectives:
+  - "Observe real training and validation performance as irrelevant features are added to a fixed problem."
+  - "Explain why more candidate features create more opportunities to fit accidental structure."
+  - "Compare how three different model families actually respond to the same added noise, without assuming a universal rule."
+  - "Connect feature-count complexity to Arc 1's model complexity and Arc 9's tree depth."
+
+concepts:
+  - "Feature-count complexity"
+  - "Overfitting via features"
+  - "Model-family sensitivity"
+
+stages:
+  - type: text
+    title: "Two Real Features"
+    content: >
+      A small labeled dataset - 40 observations, 2 genuinely useful features. A plain LogisticRegression,
+      fit on just these two: real training accuracy **0.808**, real validation accuracy **0.929**.
+
+  - type: text
+    title: "Add 8 Random Noise Columns"
+    content: >
+      Same 40 observations, same 2 real features - now with 8 additional columns of pure random noise
+      (numbers with no relationship to the outcome whatsoever) appended.
+  - type: question
+    question: "Predict before seeing it: will training accuracy go up, down, or stay the same? What about validation accuracy?"
+    feedback: >
+      Training accuracy climbs toward 1.0 - with 10 total dimensions and only ~26 training rows, the model
+      has enough free parameters to fit the training labels almost perfectly, noise included. Validation
+      accuracy, checked next, tells the real story.
+
+  - type: visualization
+    title: "The Real Result"
+    component: ml_noise_feature_lab
+    require_completion: true
+    config:
+      instance_id: ml103_noise
+      task: classification
+      X_real: [[2.22,2.59],[8.71,8.02],[2.07,8.7],[9.19,9.23],[4.88,0.02],[6.12,4.69],[7.66,9.81],[5.18,3.99],[2.97,8.14],[1.88,5.46],[0.81,7.71],[7.38,4.85],[4.41,0.29],[1.58,0.87],[8.8,1.11],[2.74,2.51],[4.14,9.65],[2.96,6.32],[6.29,8.17],[5.8,5.66],[6.0,6.35],[2.66,8.12],[2.85,9.27],[2.54,9.13],[3.28,8.25],[1.44,0.94],[1.66,3.61],[9.64,0.36],[9.6,5.46],[1.88,7.96],[0.24,0.51],[2.05,1.89],[7.0,3.65],[7.8,2.44],[0.23,7.95],[5.78,3.52],[0.02,6.39],[5.15,4.93],[6.4,5.83],[9.86,9.39]]
+      y: [0,1,0,1,0,1,1,1,1,1,0,1,0,0,1,0,1,1,1,1,1,0,0,1,1,0,0,1,1,0,0,0,1,0,0,1,0,1,1,1]
+      noise_seed: 11
+      max_noise: 30
+
+  - type: question
+    question: "At 8 noise features, training accuracy hit 1.0 while validation accuracy collapsed to 0.571 - worse than a coin flip's neighborhood. Why does adding MORE candidate columns make this worse, not just 'no better'?"
+    feedback: >
+      Every additional column is another dimension the fitting process can use to carve out a boundary
+      that happens to separate THIS SPECIFIC training set perfectly - including whatever coincidental
+      patterns exist in the noise purely by chance, with only ~26 rows to constrain it. More candidate
+      signals means more accidental structure available to latch onto, and none of that accidental
+      structure has any reason to show up again in new data.
+
+  - type: concept
+    title: "Feature Complexity, Compared"
+    content: >
+      Three representations of the same idea: **simple** (the 2 real features alone), **engineered** (2
+      real features plus a handful of genuinely justified constructed ones, like Arc 10.2's income×visits),
+      and **excessive** (dozens of engineered/noise columns thrown in without justification). Only the
+      middle one is actually likely to help - both "too simple" (missing real signal) and "too much" (all
+      noise, no discipline) can hurt.
+
+  - type: text
+    title: "Does Every Model Family React the Same Way?"
+    content: "The exact same noise-feature experiment, run on three model families instead of one."
+  - type: text
+    title: "Real Results at k=0, 8, and 30 Noise Features"
+    content: |
+      | Model | k=0 (train / val) | k=8 (train / val) | k=30 (train / val) |
+      |---|---|---|---|
+      | LogisticRegression | 0.808 / 0.929 | 1.000 / 0.571 | 1.000 / 0.714 |
+      | DecisionTree | 1.000 / 0.857 | 1.000 / 0.857 | 1.000 / 0.714 |
+      | RandomForest | 1.000 / 0.929 | 1.000 / 0.857 | 1.000 / 0.786 |
+  - type: question
+    question: "Which model family's validation score dropped the MOST between k=0 and k=8? Does this mean one family is universally immune to noise features?"
+    feedback: >
+      LogisticRegression dropped the hardest here (0.929 → 0.571). Random Forest degraded the least
+      (0.929 → 0.857 → 0.786) - averaging across many bootstrap-sampled, feature-randomized trees gives it
+      some real, measured resistance to a handful of noise columns. But "some resistance" is not "immune" -
+      at k=30, even the forest's validation score fell noticeably from where it started. No family here is
+      universally safe from too many irrelevant features.
+
+  - type: concept
+    title: "Complexity, Three Ways So Far"
+    content: >
+      Arc 1: MODEL complexity (a flexible curve fitting training noise). Arc 9: TREE complexity (depth
+      deep enough to memorize). Arc 10: FEATURE complexity (enough candidate columns to fit accidental
+      patterns). Three different mechanisms, the exact same underlying failure: too much flexibility
+      relative to how much real signal and data actually exist.
+
+  - type: text
+    title: "Could the Objective Itself Discourage This?"
+    content: >
+      So far, every fix has been external to fitting: choose fewer features, choose a shallower tree,
+      validate carefully. What if the LEARNING PROCESS itself included a built-in cost for excessive
+      complexity?
+  - type: question
+    question: "For a linear model specifically, what would 'discouraging complexity' even mean, given that a linear model's flexibility comes from its coefficients rather than its depth or its feature count alone?"
+    feedback: >
+      It would mean directly penalizing LARGE coefficient values during fitting - a model that relies on
+      a few huge, finely-tuned coefficients to fit training noise could be discouraged from doing so,
+      pushed instead toward smaller, more conservative coefficients unless the data really demands
+      otherwise. This is exactly what's coming next.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN WHY MORE FEATURES CAN HURT"
+    content: >
+      ✓ Watched a real training/validation gap open up as 8 random noise features were added
+
+      ✓ Explained why more candidate columns create more opportunities to fit accidental structure
+
+      ✓ Compared three model families' real, different sensitivity to the same added noise
+
+      ✓ Connected feature-count complexity to Arc 1's model complexity and Arc 9's tree depth
+
+      ✓ Recognized that no model family here was completely immune to excess features
+
+
+      Complexity can enter through the model, the features, and (later) the number of settings we search.
+      What if the learning objective itself included a cost for complexity?
+
+
+      Continuing this investigation: **Penalize Complexity**

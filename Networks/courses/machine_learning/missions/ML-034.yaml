@@ -1,0 +1,126 @@
+id: ML-034
+
+type: investigation
+
+section: "Arc 2 — The Language of Data"
+
+title: "The Data Detective"
+
+short_description: "\"I don't want a model yet. I want you to tell me what we've actually got.\""
+
+difficulty: intermediate
+
+estimated_time: 30
+
+prerequisites: []
+
+objectives:
+  - "Independently apply the full Arc 2 toolkit - structure, roles, types, center, spread, distribution, outliers, questions - to an unfamiliar dataset."
+  - "Produce a basic structured data investigation with less step-by-step guidance than earlier activities."
+
+concepts:
+  - "Dataset"
+  - "Feature"
+  - "Target"
+  - "Mean"
+  - "Standard Deviation"
+  - "Outlier"
+  - "Distribution"
+
+stages:
+  - type: text
+    title: "\"Tell Me What We've Actually Got\""
+    content: >
+      A different manager, a different dataset. This one runs an online learning platform, and
+      says:
+
+
+      **"I don't want a model yet. I want you to tell me what we've actually got."**
+
+
+      You've been handed `students.csv` - practice attempts, forum activity, attendance, and
+      final scores for 18 students. This time, you're driving. Use the checklist below - but the
+      exact path is yours.
+
+  - type: concept
+    title: "Your Investigation Checklist"
+    content: >
+      Unlike earlier activities, this one won't walk you through every line. Use what you've
+      already learned.
+    sections:
+      - title: "Structure"
+        content: "How many rows? How many columns?"
+      - title: "Roles"
+        content: "Which columns could be features? Is there an obvious target? Any identifiers?"
+      - title: "Data types"
+        content: "Which variables are numerical (discrete or continuous)? Which are categorical?"
+      - title: "Center"
+        content: "For at least one numerical variable: mean and median."
+      - title: "Spread"
+        content: "Range and standard deviation for that same variable."
+      - title: "Distribution"
+        content: "At least one useful visualization."
+      - title: "Outliers"
+        content: "At least one suspicious observation, investigated - not just flagged."
+      - title: "Questions"
+        content: "At least two original questions, answered using filtering, grouping, or aggregation."
+
+  - type: visualization
+    title: "Structure and data types"
+    component: ml_dataframe_lab
+    require_completion: true
+    config:
+      instance_id: ml034_inspect
+      section: inspect
+      dataset: student
+
+  - type: question
+    question: "Roles: which columns look like features, which (if any) looks like a target, and is there an identifier? Explain your reasoning."
+    feedback: "student_id is an identifier, not a feature. study_hours, practice_quizzes, forum_posts, and attendance_pct are all plausible features. final_score is the most natural target if the task were 'predict a student's final score' - though nobody told you that was the task, which is itself worth noticing."
+
+  - type: question
+    question: "Data types: pick two variables and classify each as numerical (discrete or continuous) or categorical. Explain your reasoning."
+    feedback: "study_hours is continuous numerical (fractional values like 6.5 are meaningful). practice_quizzes, forum_posts, and attendance_pct are discrete numerical (whole-number counts). student_id looks like text but functions as a categorical identifier, not a quantity."
+
+  - type: question
+    question: "Center and spread: pick one numerical variable, and state its mean, median, range, and standard deviation. (You can reason approximately, or calculate exactly if you'd like the practice.)"
+    feedback: "There's no single right variable to pick - what matters is that you produced all four numbers for the same variable and can explain what each one tells you, the same way you did with delivery times earlier in this arc."
+
+  - type: visualization
+    title: "Distribution — pick a view"
+    component: ml_chart_explorer
+    require_completion: true
+    config:
+      instance_id: ml034_charts
+      dataset: student
+      category_col: attendance_pct
+      numeric_col: forum_posts
+      scatter_x: study_hours
+      scatter_y: final_score
+
+  - type: question
+    question: "Outliers: is there a suspicious observation in this dataset? What would you check before deciding what to do about it?"
+    feedback: "One student has 22 forum posts - everyone else has 5 or fewer. Before deleting or ignoring it: is this a data-entry error, or a genuinely highly engaged student? Notice this student also has the highest final score - worth investigating, not dismissing."
+
+  - type: visualization
+    title: "Ask your own questions"
+    component: ml_dataframe_lab
+    require_completion: true
+    config:
+      instance_id: ml034_explore
+      section: explore
+      dataset: student
+
+  - type: completion
+    title: "You Investigated a Dataset Independently"
+    content: >
+      ✓ Structure, roles, and types, worked out with less guidance
+
+      ✓ Center, spread, and distribution, applied to a genuinely new dataset
+
+      ✓ An outlier, investigated rather than assumed
+
+      ✓ Two original questions, answered with real filtering/grouping/aggregation
+
+
+      Next up: **The Data Briefing** - Arc 2 mastery.

@@ -1,0 +1,221 @@
+id: CAX-4.7
+type: lab
+arc: Arc 4 — Give Your Machine a Brain
+experience_number: '4.7'
+experience_index_in_arc: 4
+experience_count_in_arc: 6
+title: Control Signals and the Order They Must Fire In
+short_description: The datapath already knows how to ADD, move, and select values. Something still has to tell it WHICH, right now, and in WHAT ORDER. Meet control signals one at a time, reusing Arc 2's decoder and MUX directly - then see why LOAD needs three ordered steps while ADD needs only two.
+difficulty: advanced
+estimated_time: 80
+prerequisites:
+  - CAX-4.6
+objectives:
+  - Introduce control signals one at a time, each motivated by a real need of executing a specific instruction.
+  - Distinguish data, control, and time as three genuinely separate layers.
+  - Explain control signal generation as opcode -> decoder -> signals, reusing Arc 2's decoder and MUX explicitly.
+  - Explain why some instructions need multiple, ordered datapath actions rather than one simultaneous action.
+  - Read and step through a timing table naming every microoperation and its control signals explicitly.
+  - Explain sequencing as a consequence of real dependencies between steps, not an arbitrary rule.
+concepts:
+  - Control Signal
+  - Control Unit
+  - Sequencing
+  - Instruction Cycle
+stages:
+  - type: text
+    title: "Part 1 — An Instruction Is Fetched. Now What Actually Happens?"
+    content: >
+      IR holds "ADD R2, R1, R3." The ALU already knows how to add. The registers already know how to be read and
+      written. But nothing yet has told the ALU to actually ADD (rather than SUB, or nothing at all), or told R2 to
+      actually accept a new value. Something has to bridge "what the instruction says" to "what the hardware does."
+
+  - type: visualization
+    title: Discover control signals through real instructions
+    component: control_unit_lab
+    require_completion: true
+    config:
+      instance_id: cax4_7_signals
+      mode: control_signals
+      show_arc2_callback: true
+
+  - type: concept
+    title: Control Signals, Introduced Through ADD
+    content: >
+      To execute ADD specifically, exactly three decisions matter: which ALU operation to perform (ADD), where the
+      ALU's second input comes from (a register, not an immediate), and whether the destination register should
+      actually load the result. Each of these is a **control signal** - a signal that tells hardware what to do, as
+      opposed to a value the hardware is computing with.
+    sections:
+      - title: The full set this ISA needs
+        content: |-
+          RegWrite  - should the destination register load a new value this instruction?
+          ALUSrc    - should the ALU's second input be a register (0) or the immediate field (1)?
+          ALUOp     - which operation should the ALU actually perform?
+          MemRead   - should data memory be read this instruction?
+          MemWrite  - should data memory be written this instruction?
+          MemToReg  - should the value written back be the ALU's result (0) or memory's data (1)?
+          Halt      - should the machine stop advancing?
+      - title: Not every signal matters for every instruction
+        content: >
+          MemRead and MemWrite are only ever relevant for LOAD and STORE - for ADD, they're simply 0 (inactive), not
+          missing or undefined. Every instruction generates a value for every signal; most of those values are just 0
+          for signals that instruction doesn't need.
+
+  - type: choice
+    question: For a MOV instruction, is MemRead a meaningful signal to check?
+    options:
+      - "Yes - MOV always needs to check memory first"
+      - "It's still generated (as 0), but MOV performs no memory access at all, so it stays inactive"
+      - MOV has no control signals at all
+    correct: 1
+    explanation: >
+      Every instruction generates a complete set of control signal values - MOV's MemRead is simply 0, reflecting that
+      MOV genuinely never touches memory, not that the signal doesn't exist for this instruction.
+
+  - type: concept
+    title: "DATA, CONTROL, and TIME: Three Deliberately Separate Layers"
+    content: |-
+      DATA:    the actual values moving through the datapath - register contents, ALU results, memory words.
+      CONTROL: signals telling hardware WHAT to do this instruction - RegWrite, ALUOp, MemRead, and the rest.
+      TIME:    WHEN each signal/action takes effect - which cycle or micro-step it belongs to (Part 2's subject).
+    sections:
+      - title: Why keeping these separate matters
+        content: >
+          A control signal is never a value being computed WITH - ALUOp=ADD is an instruction to the ALU, not a number
+          the ALU adds. Confusing a control signal for a data value (or vice versa) is one of the most common early
+          misunderstandings of how a CPU actually works.
+
+  - type: choice
+    question: Is ALUOp a data value or a control signal?
+    options:
+      - "A data value - it's one of the numbers being added"
+      - "A control signal - it tells the ALU WHICH operation to perform, and is never itself added, subtracted, or stored as a result"
+    correct: 1
+    explanation: >
+      ALUOp instructs the ALU; it never participates in the arithmetic itself. R1's and R2's actual values are the data;
+      ALUOp=ADD is the control decision about what to do with them.
+
+  - type: text
+    title: "You Already Built the Mechanism That Generates These"
+    content: >
+      Opcode → DECODER → control signals is exactly Arc 2's decoder, now activating real hardware behavior instead of
+      lighting up a display line. ALUSrc and MemToReg are exactly Arc 2's MUX select bits, now choosing which path data
+      actually takes through the datapath instead of choosing a MUX's displayed input. Nothing here is a new mechanism -
+      it's the same mechanisms, doing a new job.
+
+  - type: text
+    title: "Checkpoint — You Can Name Exactly What Controls the Datapath"
+    content: >
+      ✓ Discovered control signals one at a time, each motivated by ADD's actual requirements, not handed as a list
+
+
+      ✓ Distinguished DATA, CONTROL, and TIME as three genuinely separate layers, with ALUOp as a concrete non-data
+      example
+
+
+      ✓ Explicitly reused Arc 2's decoder and MUX to explain how control signals actually get generated
+
+
+      One instruction can need more than one datapath action, and those actions can't all happen simultaneously. Part 2
+      shows exactly why.
+
+  - type: text
+    title: "Part 2 — One Instruction, Several Actions"
+    content: >
+      ADD needed one ALU computation and one register write - two actions, but nothing stopped them from being thought
+      of together. LOAD is different: it needs an address CALCULATED before memory can be READ, and memory needs to be
+      read before a register can be WRITTEN with the result. These genuinely cannot all happen in the same instant.
+
+  - type: visualization
+    title: Step through LOAD's real timing table
+    component: control_unit_lab
+    require_completion: true
+    config:
+      instance_id: cax4_8_timing
+      mode: timing_sequence
+      opcode: LOAD
+      show_sequencing_explanation: true
+
+  - type: concept
+    title: "The Timing Table, Read Precisely"
+    content: |-
+      Time   Microoperation                  Control
+      T0     EA <- Rs1 + imm7                ALUOp=ADD, ALUSrc=1
+      T1     Read Memory at EA -> MemData    MemRead=1
+      T2     Rd <- MemData                   RegWrite=1, MemToReg=1
+
+      Each row is one micro-step, in a fixed order, with only the control signals that row actually needs.
+    sections:
+      - title: Why this exact order, not any other
+        content: >
+          T1 needs EA, which doesn't exist until T0 finishes computing it. T2 needs MemData, which doesn't exist until
+          T1 finishes reading it. This is a genuine data dependency chain, not a convention - reordering these steps
+          would mean using a value before it exists.
+      - title: No unexplained abbreviations
+        content: >
+          EA = effective address (Experience 4.4). MemData = the value just read from memory. Rd, Rs1, imm7 = the
+          instruction's own fields (Experience 4.1). ALUOp, ALUSrc, MemRead, RegWrite, MemToReg = the exact control
+          signals from Part 1 above - nothing here appears without having already been taught.
+
+  - type: choice
+    question: Why must EA be computed (T0) before memory can be read (T1) for a LOAD instruction?
+    options:
+      - It's an arbitrary convention that could be reordered
+      - "Memory can only be read at a specific address, and that address (EA) doesn't exist until the ALU computes it"
+      - Memory reads always happen before any calculation
+    correct: 1
+    explanation: >
+      This is a genuine dependency: reading memory requires knowing WHERE to read, and that "where" is exactly what T0
+      computes. There is no way to perform T1 correctly before T0 has produced its result.
+
+  - type: visualization
+    title: Compare against ADD's shorter sequence
+    component: control_unit_lab
+    require_completion: true
+    config:
+      instance_id: cax4_8_timing_add
+      mode: timing_sequence
+      opcode: ADD
+      show_sequencing_explanation: true
+
+  - type: choice
+    question: ADD's sequence has only 2 micro-steps, while LOAD's has 3. What's the actual reason for the difference?
+    options:
+      - ADD is simply a "faster" opcode by design convention
+      - ADD never needs a memory access, so it skips straight from computing a result to writing it back - LOAD's extra step is a real memory access LOAD alone needs
+      - The number of micro-steps is arbitrary and unrelated to what the instruction actually does
+    correct: 1
+    explanation: >
+      Micro-step count directly reflects genuine work required: ADD only ever computes and writes back. LOAD must also
+      read memory, which is real, additional, ordered work - not an arbitrary difference in "speed."
+
+  - type: concept
+    title: Sequencing, Named
+    content: >
+      **Sequencing** is the rule that a complex instruction's actions happen in a specific, dependency-respecting order,
+      one (or a small group of independent ones) at a time - never all simultaneously, and never in an order that uses a
+      value before it's produced. A sequence is what lets a complex instruction be built entirely from the same simple
+      datapath actions Arc 3 already provides, just performed several times in the right order.
+
+  - type: completion
+    title: You Can Explain Exactly What Controls the Datapath, and in What Order
+    content: >
+      ✓ Discovered control signals one at a time, each motivated by ADD's actual requirements, and reused Arc 2's
+      decoder and MUX explicitly to explain how they're generated
+
+
+      ✓ Distinguished DATA, CONTROL, and TIME as three genuinely separate layers
+
+
+      ✓ Traced LOAD's full 3-step timing table, with every control signal named and explained, never left as an
+      abbreviation
+
+
+      ✓ Explained the T0->T1->T2 order as a genuine data dependency, not a convention, and compared it against ADD's
+      shorter sequence by actual required work
+
+
+      Registers, memory, decode, control, and sequencing all exist now, separately. The next investigation assembles
+      every one of them into a single machine. Continuing this investigation: **Assemble and Operate the Basic
+      Computer**.

@@ -1,0 +1,85 @@
+id: ML-009
+
+type: investigation
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "What Did the Machine Actually Learn?"
+
+short_description: "Two CityBike models, trained on the exact same data. Which one actually learned better?"
+
+difficulty: beginner
+
+estimated_time: 12
+
+prerequisites: []
+
+objectives:
+  - "Discover, through direct comparison, that matching training examples perfectly doesn't guarantee useful predictions."
+  - "Explain the difference between memorization and genuine learning, in plain language."
+
+concepts:
+  - "Generalization"
+  - "Memorization"
+  - "Model"
+  - "Training"
+  - "Training Performance"
+
+stages:
+  - type: text
+    title: "Two Machines, One Question"
+    content: >
+      CityBike's data team built two different models from the exact same 4 historical days. Both
+      report perfect scores on those 4 days.
+
+
+      **Which machine learned better?**
+
+
+      Don't answer yet - let's find out together.
+
+  - type: visualization
+    title: "Send unseen days through both"
+    component: ml_model_comparison
+    require_completion: true
+    config:
+      instance_id: ml009_compare
+
+  - type: choice
+    question: "Based on what you just saw, which model learned better?"
+    options:
+      - "Model B - it matched every training example exactly"
+      - "Model A - its predictions on unseen temperatures were more reasonable"
+      - "They're equally good - both matched the training data perfectly"
+    correct: 1
+    explanation: >
+      Both models matched (or nearly matched) the training data - but on temperatures neither had
+      seen before, Model A stayed sensible while Model B swung wildly. Perfect matching of training
+      examples does not necessarily mean useful learning.
+
+  - type: concept
+    title: "Generalization"
+    content: >
+      Model B didn't fail because it was "too dumb" - it failed because it latched onto the exact
+      training points instead of the underlying trend. This has a name.
+    sections:
+      - title: "The core idea"
+        content: >
+          A useful model should capture patterns that continue beyond the examples it was trained
+          on. That ability is called **generalization**. Model B's behavior - fitting training
+          examples exactly while behaving erratically elsewhere - is closer to **memorization**:
+          storing the specific answers rather than learning the pattern behind them.
+
+  - type: question
+    question: "In your own words: why can a model that perfectly matches its training examples still perform poorly on new examples?"
+    feedback: "Exactly the tension Model B was built to make you feel directly - matching known examples and generalizing to new ones are genuinely different achievements."
+
+  - type: completion
+    title: "You Can Spot Memorization"
+    content: >
+      ✓ Perfect training match ≠ useful learning
+
+      ✓ Generalization vs. memorization
+
+
+      Next up: **Train or Test?**

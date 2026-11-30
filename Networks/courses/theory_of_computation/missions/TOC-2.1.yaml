@@ -1,0 +1,73 @@
+id: TOC-2.1
+type: story
+arc: Arc 2 — Remembering Just Enough
+experience_number: '2.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 5
+title: The String Starts Arriving
+short_description: Revisit your Arc 1 investigation of even-1s binary strings, but now the string arrives one symbol at a time - and a machine that simply remembers everything runs into a problem.
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - TOC-1.6
+objectives:
+  - Explain what it means for input to arrive sequentially, one symbol at a time.
+  - Explain why a machine processing sequential input cannot simply look at the complete string.
+  - Observe naive "remember everything" memory growing in lockstep with the input, and question whether all of it is needed.
+concepts:
+  - Sequential Input
+  - Language
+  - Membership
+stages:
+  - type: text
+    title: "Remembering Just Enough"
+    content: >
+      In Arc 1, you decided whether a COMPLETE string belonged to a language. Case #001 asked
+      whether a binary string contains an even number of 1s.
+
+
+      Now the string is going to arrive one symbol at a time. The machine has to decide using
+      only what it has read so far - it cannot look ahead, and it cannot go back and re-read
+      the complete string once it's done.
+
+  - type: visualization
+    title: "Watch It Arrive"
+    component: toc_sequential_input
+    require_completion: true
+    config:
+      mode: arrival
+      case_id: case_a
+      full_string: "101101"
+
+  - type: visualization
+    title: "What If the Machine Remembers Everything?"
+    component: toc_sequential_input
+    require_completion: true
+    config:
+      mode: naive_memory
+      full_string: "101101"
+
+  - type: choice
+    question: "As the input grows, what happens to a naive 'remember everything' memory?"
+    options:
+      - "It grows right along with the input, without bound"
+      - "It always stays the same fixed size"
+      - "It shrinks as more symbols arrive"
+    correct: 0
+    explanation: >
+      A naive memory that stores everything read so far grows exactly as fast as the input
+      does. That is exactly the problem the rest of this arc investigates.
+
+  - type: completion
+    title: "The Problem Is Set"
+    content: >
+      ✓ Watched a string arrive one symbol at a time
+
+
+      ✓ Recognized that a machine cannot look ahead or re-read the whole string
+
+
+      ✓ Observed naive memory growing in lockstep with the input
+
+
+      Continuing this investigation: **What Can We Forget?**

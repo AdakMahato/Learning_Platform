@@ -1,0 +1,90 @@
+id: ML-042
+
+type: story
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Two Files, One Story"
+
+short_description: "deliveries.csv knows what happened. customers.csv knows who it happened to."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Identify a shared key between two datasets and describe the relationship it represents."
+  - "Understand data integration as combining sources into one richer dataset, without SQL join mechanics yet."
+
+concepts:
+  - "Data integration"
+
+stages:
+  - type: text
+    title: "Two Files, One Manager"
+    content: >
+      DashDrop actually keeps two files: `deliveries.csv` (order_id, customer_id, delivery_time)
+      and `customers.csv` (customer_id, membership, city).
+
+
+      Separately, neither file can answer: **"Do premium members get faster deliveries?"**
+      Together, they can.
+
+  - type: visualization
+    title: "Connect the Two Files"
+    component: ml_data_integration
+    require_completion: true
+    config:
+      instance_id: ml042_integration
+      left_columns: ["order_id", "customer_id", "delivery_time"]
+      left_rows:
+        - {order_id: "O501", customer_id: "C12", delivery_time: 34}
+        - {order_id: "O502", customer_id: "C07", delivery_time: 41}
+        - {order_id: "O503", customer_id: "C12", delivery_time: 29}
+        - {order_id: "O504", customer_id: "C21", delivery_time: 50}
+        - {order_id: "O505", customer_id: "C12", delivery_time: 31}
+      right_columns: ["customer_id", "membership", "city"]
+      right_rows:
+        - {customer_id: "C12", membership: "Premium", city: "Kathmandu"}
+        - {customer_id: "C07", membership: "Standard", city: "Pokhara"}
+        - {customer_id: "C21", membership: "Standard", city: "Kathmandu"}
+      key_column: "customer_id"
+      key_options: ["order_id", "customer_id", "delivery_time", "membership", "city"]
+      relationship_answer: "one-to-many"
+
+  - type: concept
+    title: "Data Integration"
+    content: >
+      We are combining information from different sources into a dataset that can answer a
+      richer question than either source could alone. This is **data integration**.
+    sections:
+      - title: "Not SQL joins - yet"
+        content: >
+          There's a whole world of join types (inner, left, right, outer) and edge cases behind
+          this. For now, the important idea is simpler: find the column that means the same
+          real-world thing in both files, and use it to line up matching rows.
+
+  - type: question
+    question: "Now that deliveries and customers are combined, what's one question you could answer that neither file could answer alone?"
+    feedback: >
+      Good answers name a genuine cross-file question - e.g. \"do Premium members have shorter
+      average delivery times than Standard members?\" or \"which city has the most Premium
+      customers?\" - something that needs both a customer attribute and a delivery attribute
+      together.
+
+  - type: completion
+    title: "YOU CAN NOW INTEGRATE DATA SOURCES"
+    content: >
+      ✓ Identified customer_id as the shared key
+
+      ✓ Recognized a one-to-many relationship
+
+      ✓ Saw a real merged dataset, computed with pandas
+
+
+      Next: some columns say numbers, but store them as text.
+
+
+      Next: **When "10" Doesn't Mean What You Think**

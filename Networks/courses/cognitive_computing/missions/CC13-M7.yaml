@@ -1,0 +1,98 @@
+id: CC13-M7
+type: investigation
+arc: Arc 13 — The Structure Beneath Language · Grammar, parsing, ambiguity, semantic representation, and interpretation
+experience_number: '13.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Interpret and Repair
+short_description: A well-formed sentence can still say nonsense. Type-check frames, locate the offending slot and tokens, propose minimal repairs, detect duplicate and contradictory reports, trace a decision back to its source and filter readings by meaning.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- Type-check verdicts, offending slots with spans, the repair candidate count, a duplicate/contradiction classification, a decision trace, malformed-input rejections, a reading selection and an interpretation report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC13-M7-S1
+  title: Type-Check Five Sentences
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M7-S1
+    view: typecheck
+    intro: Apply verb signatures to parsed frames.
+- type: visualization
+  design_id: CC13-M7-S2
+  title: Which Slot, Which Words?
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M7-S2
+    view: locate
+    intro: Locate the offending slot and its token span.
+- type: visualization
+  design_id: CC13-M7-S3
+  title: Minimal Repairs
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M7-S3
+    view: repairs
+    intro: Count single-word substitutions that fix the anomaly.
+- type: visualization
+  design_id: CC13-M7-S4
+  title: Duplicate, Contradictory or Unrelated?
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M7-S4
+    view: relations
+    intro: Compare two reports' frames.
+- type: visualization
+  design_id: CC13-M7-S5
+  title: Trace a Decision Back
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M7-S5
+    view: trace_chain
+    intro: Link a slot to its tokens, production and mapping rule.
+- type: visualization
+  design_id: CC13-M7-S6
+  title: Reject Malformed Input
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M7-S6
+    view: input_rules
+    intro: Apply the input rules.
+- type: visualization
+  design_id: CC13-M7-S7
+  title: Filter Readings by Meaning
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M7-S7
+    view: filter_readings
+    intro: Combine parsing, semantic filtering and the policy for sentence X.
+- type: visualization
+  design_id: CC13-M7-S8
+  title: File an Interpretation Report
+  component: cc13_meaning_lab
+  require_completion: true
+  config:
+    stage: CC13-M7-S8
+    view: interp_report
+    intro: Commit a report for the ambiguous sentence 'the operator opened the valve with the gauge'.
+- type: completion
+  title: Meaning Checked
+  content: '✓ Calculated: ''the operator closed the leak'' fails on its patient (INCIDENT, not DEVICE) and has 5 single-word repairs; closed(operator, valve) and opened(operator, valve) contradict; X has 3 parses, 2 semantically valid, and policy LA picks the nested reading.
+
+
+    ✓ Interpretation: syntax admits what semantics must still check.
+
+
+    ✓ Limitation: repairs are suggestions, never applied automatically.
+
+
+    *Next: interpret a new report.*'

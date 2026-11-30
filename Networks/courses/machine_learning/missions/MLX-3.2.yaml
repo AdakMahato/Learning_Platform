@@ -1,0 +1,565 @@
+id: MLX-3.2
+type: investigation
+arc: Arc 3 — The Messy Dataset
+experience_number: '3.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 6
+title: Make the Data Model-Ready
+short_description: Two files, mismatched formats, and 200 columns nobody's reviewed - none of it is usable
+  yet.
+difficulty: intermediate
+estimated_time: 85
+prerequisites: []
+objectives:
+- Identify a shared key between two datasets and describe the relationship it represents.
+- Understand data integration as combining sources into one richer dataset, without SQL join mechanics
+  yet.
+- Distinguish a value's raw (text) representation from the meaningful (numeric/date) representation it
+  should have.
+- Understand data transformation as changing representation, not changing meaning.
+- Recognize why naive numeric labels create a false ordering among categories.
+- Understand and apply one-hot encoding as a safe alternative.
+- 'Recognize categories of columns worth removing before modeling: identifiers, redundant, near-constant,
+  irrelevant fields.'
+- Understand feature reduction as a way to simplify data without necessarily using a technique like PCA.
+- Decide KEEP / REMOVE / INVESTIGATE for individual features and justify each decision.
+- Recognize identifiers, redundant fields, and constant fields without over-generalizing the rule.
+- Apply KEEP/REMOVE/INVESTIGATE reasoning at scale, watching feature count change live.
+- Understand that feature reduction is a tradeoff, not an automatic improvement.
+concepts:
+- Data integration
+- Data transformation
+- Encoding
+- One-hot encoding
+- Data reduction
+- Feature reduction
+- Feature relevance
+- Dimensionality
+source_activity_ids:
+- ML-042
+- ML-043
+- ML-044
+- ML-049
+- ML-057
+- ML-058
+stages:
+- type: text
+  title: Two Files, One Manager
+  content: 'DashDrop actually keeps two files: `deliveries.csv` (order_id, customer_id, delivery_time)
+    and `customers.csv` (customer_id, membership, city).
+
+
+    Separately, neither file can answer: **"Do premium members get faster deliveries?"** Together, they
+    can.
+
+    '
+- type: visualization
+  title: Connect the Two Files
+  component: ml_data_integration
+  require_completion: true
+  config:
+    instance_id: ml042_integration
+    left_columns:
+    - order_id
+    - customer_id
+    - delivery_time
+    left_rows:
+    - order_id: O501
+      customer_id: C12
+      delivery_time: 34
+    - order_id: O502
+      customer_id: C07
+      delivery_time: 41
+    - order_id: O503
+      customer_id: C12
+      delivery_time: 29
+    - order_id: O504
+      customer_id: C21
+      delivery_time: 50
+    - order_id: O505
+      customer_id: C12
+      delivery_time: 31
+    right_columns:
+    - customer_id
+    - membership
+    - city
+    right_rows:
+    - customer_id: C12
+      membership: Premium
+      city: Kathmandu
+    - customer_id: C07
+      membership: Standard
+      city: Pokhara
+    - customer_id: C21
+      membership: Standard
+      city: Kathmandu
+    key_column: customer_id
+    key_options:
+    - order_id
+    - customer_id
+    - delivery_time
+    - membership
+    - city
+    relationship_answer: one-to-many
+- type: concept
+  title: Data Integration
+  content: 'We are combining information from different sources into a dataset that can answer a richer
+    question than either source could alone. This is **data integration**.
+
+    '
+  sections:
+  - title: Not SQL joins - yet
+    content: 'There''s a whole world of join types (inner, left, right, outer) and edge cases behind this.
+      For now, the important idea is simpler: find the column that means the same real-world thing in
+      both files, and use it to line up matching rows.
+
+      '
+- type: question
+  question: Now that deliveries and customers are combined, what's one question you could answer that
+    neither file could answer alone?
+  feedback: |
+    A strong answer names a genuine cross-file question - e.g. "do Premium members have shorter average delivery times than Standard members?" or "which city has the most Premium customers?" - something that needs both a customer attribute and a delivery attribute together.
+- type: text
+  title: YOU CAN NOW INTEGRATE DATA SOURCES
+  content: '✓ Identified customer_id as the shared key
+
+    ✓ Recognized a one-to-many relationship
+
+    ✓ Saw a real merged dataset, computed with pandas
+
+
+    Next: some columns say numbers, but store them as text.
+
+
+    Continuing this investigation: **When "10" Doesn''t Mean What You Think**
+
+    '
+- type: text
+  title: Numbers Hiding in Text
+  content: 'A field is only useful to a model if its representation matches what it actually means. These
+    fields are all text right now - but they don''t all mean text.
+
+    '
+- type: choice
+  question: The distance field stores "10 km" as a string. What's its meaningful representation for calculation?
+  options:
+  - The number 10, with the unit understood separately
+  - The full string "10 km", unchanged
+  - The text should be deleted entirely
+  correct: 0
+  feedback_correct: Right - "10 km" transforms to the number 10 (with kilometers as the known unit), so
+    it can be added, averaged, or compared numerically.
+  feedback_incorrect: The number itself - 10 - is what a calculation needs; the unit "km" is context,
+    not something to keep glued to the value as text.
+- type: choice
+  question: A price field stores "$45.50" as a string. What's its meaningful representation?
+  options:
+  - The number 45.50
+  - The string "$45.50", exactly as shown
+  - The number 4550 (cents, with the decimal removed)
+  correct: 0
+  feedback_correct: Right - stripping the currency symbol leaves the number 45.50, ready for arithmetic.
+  feedback_incorrect: The currency symbol is formatting, not part of the value - 45.50 is what you'd actually
+    calculate with.
+- type: choice
+  question: A field stores "2026-08-25" as a string. What's its meaningful representation?
+  options:
+  - A date - so operations like 'how many days apart' or 'which came first' work correctly
+  - Just leave it as three separate numbers permanently
+  - It should be treated as a category, like a color name
+  correct: 0
+  feedback_correct: Right - as a real date type, you can compare, sort, and calculate differences between
+    dates correctly - which plain text can't do reliably.
+  feedback_incorrect: As plain text, "2026-08-25" can't be compared or subtracted correctly - converting
+    it to a real date type is what unlocks that.
+- type: concept
+  title: Data Transformation
+  content: 'Transforming data changes its **representation** so that it can be analyzed or used by a model
+    - without changing what the value actually means. "10 km" and 10 mean the same distance; only the
+    form changed.
+
+    '
+  sections:
+  - title: A couple more transformation tools
+    content: '`df["age"].clip(lower=0, upper=100)` forces every value in the column into a valid range
+      - anything below 0 becomes 0, anything above 100 becomes 100. `df["city"].replace({"KTM": "Kathmandu"})`
+      swaps specific values for a corrected version - exactly the kind of fix used in the previous activity,
+      now as real, controlled code rather than manual clicking.
+
+      '
+- type: question
+  question: Why is "$45.50" → 45.50 called a transformation rather than a correction?
+  feedback: 'Because nothing about the underlying value was wrong or being fixed - $45.50 was always a
+    correct, valid price. Only its *representation* changed, from text formatted for humans to a plain
+    number a program can calculate with.
+
+    '
+- type: text
+  title: YOU CAN NOW TRANSFORM DATA REPRESENTATIONS
+  content: '✓ Converted text-that-means-a-number into a real number
+
+    ✓ Distinguished transformation (changing form) from correction (fixing an error)
+
+
+    Numbers were the easy case. Next: how do you transform a column that isn''t numeric at all - like
+    "Bike", "Car", "Scooter"?
+
+
+    Continuing this investigation: **Teach the Machine About Categories**
+
+    '
+- type: text
+  title: A Column That Isn't a Number
+  content: '`vehicle_type` can be Bike, Car, or Scooter. Most models expect numbers, not words. How do
+    we turn this into something a model can use?
+
+    '
+- type: visualization
+  title: The Tempting Shortcut
+  component: ml_encoding_lab
+  require_completion: true
+  config:
+    instance_id: ml044_bad
+    section: bad
+    categories:
+    - Bike
+    - Car
+    - Scooter
+- type: question
+  question: What's wrong with assigning Bike=1, Car=2, Scooter=3?
+  feedback: 'It invents a numeric ordering and distance that doesn''t exist in reality - the model may
+    now "believe" Car is closer to Bike than Scooter is, or that Scooter is somehow "more" than Bike,
+    purely because of the arbitrary numbers we chose. Nothing about real vehicle types supports that.
+
+    '
+- type: concept
+  title: One-Hot Encoding
+  content: 'Instead of one column with an artificial order, give each category its own column, filled
+    with 1 (present) or 0 (absent).
+
+    '
+  sections:
+  - title: The mapping
+    content: Bike → [1, 0, 0]  ·  Car → [0, 1, 0]  ·  Scooter → [0, 0, 1]
+  - title: Why this fixes the problem
+    content: 'No column is numerically "bigger" than another, and no category is closer to any other category
+      than any other pair - exactly matching the fact that these are just different labels with no natural
+      order.
+
+      '
+- type: visualization
+  title: Try It Yourself
+  component: ml_encoding_lab
+  require_completion: true
+  config:
+    instance_id: ml044_onehot
+    section: onehot
+    categories:
+    - Bike
+    - Car
+    - Scooter
+- type: concept
+  title: 'Optional: When Isn''t One-Hot the Answer?'
+  content: One-hot isn't the only encoding technique - and it isn't always the best fit.
+  sections:
+  - title: Binary categories
+    content: 'A category with only two values (e.g. is_weekend: yes/no) can just become a single 0/1 column
+      - one-hot on two categories is redundant.'
+  - title: Ordinal categories
+    content: 'Some categories genuinely have an order - e.g. delivery_priority: Low, Medium, High. Here,
+      label encoding (Low=0, Medium=1, High=2) can be appropriate, because the order is real, not invented.'
+  - title: Many categories
+    content: One-hot encoding a column with hundreds of unique categories creates hundreds of new columns
+      - other techniques exist for that case, but they're beyond this course's core path.
+- type: choice
+  question: delivery_priority has values Low, Medium, High, with a genuine real-world order. Which encoding
+    fits best?
+  options:
+  - One-hot encoding, exactly like vehicle_type
+  - Label encoding (e.g. Low=0, Medium=1, High=2), since the order is real
+  - No encoding is possible for this column
+  correct: 1
+  feedback_correct: Right - when categories have a genuine order, encoding that preserves the order (label
+    encoding) is appropriate, unlike vehicle_type where no such order exists.
+  feedback_incorrect: vehicle_type had no real order, which is why one-hot made sense there. Low/Medium/High
+    genuinely IS ordered, so label encoding is a better fit here.
+- type: text
+  title: YOU CAN NOW ENCODE CATEGORICAL DATA
+  content: '✓ Identified the false-ordering problem with naive label encoding
+
+    ✓ Applied one-hot encoding forward and in reverse
+
+    ✓ Recognized when label encoding is actually appropriate
+
+
+    Categories are handled. Next: what happens when numeric columns are on wildly different scales?
+
+
+    Continuing this investigation: **The Scale Problem**
+
+    '
+- type: text
+  title: 200 Columns
+  content: 'A dataset has 200 columns. Some are duplicated information, some are irrelevant identifiers,
+    some barely ever change, some are redundant with each other. Do we really want to hand all 200 to
+    a model?
+
+    '
+- type: choice
+  question: customer_id — a unique identifier for each row. KEEP, REMOVE, or INVESTIGATE as a feature?
+  options:
+  - KEEP - it might help the model tell customers apart
+  - REMOVE - a unique ID carries no generalizable pattern for the model to learn
+  - INVESTIGATE - it's unclear without more context
+  correct: 1
+  feedback_correct: Right - a unique identifier is different for essentially every row, so there's no
+    repeatable pattern to learn from it. Worse, it can let a model 'memorize' individual rows instead
+    of learning real relationships.
+  feedback_incorrect: A unique ID (like customer_id) has no repeated pattern across rows - there's nothing
+    generalizable for a model to learn from it, and keeping it risks the model 'memorizing' individual
+    customers instead of learning real relationships.
+- type: choice
+  question: signup_timestamp — the exact date and time each customer signed up. KEEP, REMOVE, or INVESTIGATE?
+  options:
+  - KEEP as-is, unchanged
+  - REMOVE immediately, timestamps are never useful
+  - INVESTIGATE - it might be genuinely useful, but probably needs transforming first (e.g. into 'days
+    since signup' or 'signup month')
+  correct: 2
+  feedback_correct: Right - a raw timestamp is usually too granular to be useful directly, but a transformed
+    version of it (like account age, or signup season) could be a genuinely useful feature. Worth investigating,
+    not an automatic keep or remove.
+  feedback_incorrect: A raw timestamp on its own is rarely useful directly (too many unique values, like
+    an ID) - but it might be transformed into something useful, like 'account age in days.' That makes
+    this worth investigating, not an automatic call either way.
+- type: choice
+  question: total_spend — how much a customer has spent in total. KEEP, REMOVE, or INVESTIGATE?
+  options:
+  - KEEP - it's a plausible, meaningful signal about customer behavior
+  - REMOVE - spending data is never useful
+  - INVESTIGATE - too ambiguous to decide
+  correct: 0
+  feedback_correct: Right - total_spend is exactly the kind of feature that plausibly carries real predictive
+    information about a customer, and it's a genuine business quantity, not an identifier or artifact
+    of data collection.
+  feedback_incorrect: total_spend is a plausible, meaningful business quantity - very different from an
+    identifier or a near-constant flag. This is a reasonable KEEP.
+- type: choice
+  question: repeated_region_code — a region code that turns out to always match a 'city' column already
+    in the dataset. KEEP, REMOVE, or INVESTIGATE?
+  options:
+  - KEEP both - more columns can't hurt
+  - REMOVE - it's redundant with a column you already have
+  - INVESTIGATE further before deciding anything
+  correct: 1
+  feedback_correct: Right - if repeated_region_code always matches city, it carries no new information
+    beyond what city already provides. Keeping both adds redundancy without adding signal.
+  feedback_incorrect: If this column always matches a column you already have (city), it adds no new information
+    - just redundancy. That makes REMOVE the reasonable call, not an automatic keep.
+- type: choice
+  question: constant_flag — a column where 99.98% of rows have the exact same value. KEEP, REMOVE, or
+    INVESTIGATE?
+  options:
+  - KEEP - rare values might matter
+  - REMOVE outright, no further thought needed
+  - INVESTIGATE why it's nearly constant - and likely remove it, since a feature that almost never varies
+    gives a model almost nothing to learn from
+  correct: 2
+  feedback_correct: Right - a near-constant column carries almost no distinguishing information for a
+    model, but jumping straight to REMOVE without asking why it's nearly constant could hide a genuine
+    data-quality signal worth understanding first.
+  feedback_incorrect: A feature that's nearly always the same value gives a model almost nothing to distinguish
+    rows by - but it's worth briefly asking why before removing, in case the near-constancy itself is
+    a clue about a data problem.
+- type: concept
+  title: Data Reduction / Feature Reduction
+  content: 'Reducing unnecessary information - identifiers, redundant columns, near-constant columns,
+    irrelevant fields - can make data easier to process and sometimes improve learning, by removing noise
+    the model would otherwise have to sift through.
+
+    '
+  sections:
+  - title: This isn't PCA
+    content: 'There''s a whole family of mathematical feature-reduction techniques (like Principal Component
+      Analysis) that combine features into fewer, denser ones. That''s a topic for later - the reasoning
+      you just practiced (identify and remove genuinely unhelpful columns) is the foundation it builds
+      on.
+
+      '
+- type: text
+  title: YOU CAN NOW REASON ABOUT FEATURE REDUCTION
+  content: '✓ Identified identifiers, redundant columns, and near-constant columns as reduction candidates
+
+    ✓ Recognized that "investigate first" is sometimes safer than an automatic decision
+
+
+    Data is clean, encoded, and scaled. Next: how do we fairly evaluate whether any of this actually worked?
+
+
+    Continuing this investigation: **The Split You Must Make**
+
+    '
+- type: text
+  title: Before We Train Anything
+  content: 'A dataset has arrived with these columns: `customer_id`, `age`, `total_spend`, `signup_timestamp`,
+    `repeated_region_code`, `region`, `constant_flag`, `useful_behavior_score`. Before training a model,
+    review every column - not just the ones that look obviously useful.
+
+    '
+- type: visualization
+  title: Review Each Column
+  component: ml_feature_selector
+  require_completion: true
+  config:
+    instance_id: ml057_review
+    require_reasoning: true
+    features:
+    - name: customer_id
+      description: A unique identifier assigned when the customer signed up.
+    - name: age
+      description: Customer's age in years.
+    - name: total_spend
+      description: Total amount spent by this customer to date.
+    - name: signup_timestamp
+      description: Exact date and time the customer created their account.
+    - name: repeated_region_code
+      description: A numeric region code that turns out to be a 1-to-1 re-encoding of the `region` column.
+    - name: region
+      description: The customer's home region, as a text label.
+    - name: constant_flag
+      description: A column where every single row has the same value.
+    - name: useful_behavior_score
+      description: A score summarizing recent engagement, known to correlate with what we're predicting.
+- type: text
+  title: A Caution About Identifiers
+  content: 'It''s tempting to say **"ID columns are always useless."** Don''t. The more accurate statement
+    is:
+
+    **"An identifier usually does not represent meaningful predictive evidence, but its usefulness depends
+    on what it actually encodes."** An ID that''s purely random carries nothing; an ID that secretly encodes
+    signup order, region, or account tier might carry real information worth investigating rather than
+    blindly discarding.
+
+    '
+- type: visualization
+  title: 'Practice: An Unfamiliar Feature List'
+  component: ml_feature_selector
+  require_completion: true
+  config:
+    instance_id: ml057_practice
+    require_reasoning: true
+    features:
+    - name: transaction_id
+      description: A sequential number assigned to each transaction in the order it was recorded.
+    - name: purchase_amount
+      description: Dollar amount of the transaction.
+    - name: store_id
+      description: Which physical store processed the transaction - turns out every row in this extract
+        is from the same single store.
+    - name: weather_at_purchase
+      description: The weather condition recorded at the time of purchase (sunny/rainy/etc.).
+    - name: loyalty_tier_code
+      description: A numeric code that is identical, row for row, to a separate `loyalty_tier_name` column
+        already in the dataset.
+- type: text
+  title: YOU CAN NOW REVIEW FEATURES FOR RELEVANCE
+  content: '✓ Classified features as KEEP / REMOVE / INVESTIGATE with justification
+
+    ✓ Recognized identifiers, redundant fields, and constant fields
+
+    ✓ Avoided the "IDs are always useless" over-generalization
+
+
+    Next: what happens when the feature list isn''t 8 columns, but 200?
+
+
+    Continuing this investigation: **Too Many Features?**
+
+    '
+- type: text
+  title: 200 Features, One Model
+  content: 'A team hands you a dataset with **200 features** for a single prediction task. Reviewing every
+    one individually the way you did in ML-057 is still the right instinct - it just needs to scale. Below
+    is a representative sample of the kinds of columns that show up in a dataset like this: some genuinely
+    useful, some redundant, some irrelevant, some constant, and a few outright suspicious.
+
+    '
+- type: visualization
+  title: Sort the Sample
+  component: ml_feature_selector
+  require_completion: true
+  config:
+    instance_id: ml058_review
+    show_counts: true
+    require_reasoning: true
+    features:
+    - name: account_id
+      description: A unique, purely sequential identifier - re-issued in signup order.
+    - name: monthly_revenue
+      description: The core revenue figure for this account, known to be highly predictive.
+    - name: monthly_revenue_copy
+      description: An exact duplicate of monthly_revenue, created by an earlier export error.
+    - name: signup_channel
+      description: How the customer originally signed up (referral, ad, organic).
+    - name: signup_channel_code
+      description: A numeric code that 1-to-1 re-encodes signup_channel.
+    - name: is_active_flag
+      description: 'Every single row in this extract has the same value: 1.'
+    - name: last_login_country
+      description: The country the account last logged in from.
+    - name: support_tickets_opened
+      description: Number of support tickets this account has opened - known to correlate with churn risk.
+    - name: random_internal_uuid
+      description: An internally generated UUID used only for database joins, unrelated to the account's
+        behavior.
+    - name: days_since_last_purchase
+      description: Days since the account's most recent purchase.
+    - name: raw_click_log_json
+      description: An unparsed blob of raw clickstream JSON - potentially useful, but not usable as-is
+        without real feature engineering.
+    - name: employee_notes_field
+      description: Free-text notes occasionally left by a support agent - mostly empty, format inconsistent.
+    - name: account_tier
+      description: Basic / Premium / Enterprise tier, known to relate strongly to usage patterns.
+    - name: server_timezone_offset
+      description: The timezone offset of the server that happened to log the row - an artifact of infrastructure,
+        not the customer.
+- type: text
+  title: The Tradeoff
+  content: 'Fewer features can mean simpler data, less computation, and easier interpretation. But removing
+    a genuinely useful feature can hurt a model''s performance just as much as keeping a useless one hurts
+    its clarity. **Feature reduction is not automatically an improvement** - it''s a deliberate tradeoff,
+    made one justified decision at a time, exactly like you just did above.
+
+    '
+- type: text
+  title: Connecting the Dots
+  content: 'This is the same skill from Arc 2 (telling a genuine feature apart from an identifier or a
+    target) and ML-057 (KEEP / REMOVE / INVESTIGATE) - just applied at a scale where you can''t eyeball
+    every column at once. The decision criteria don''t change; only the volume does.
+
+    '
+- type: text
+  title: A Look Ahead
+  content: 'With enough features, a new kind of difficulty appears: relationships between features can
+    get harder to reason about, and unhelpful ones can crowd out useful signal even if none of them is
+    individually "wrong." Formal techniques exist for automatically discovering which combinations of
+    features matter most - that''s a deeper topic for another day, and not something this course covers
+    yet.
+
+    '
+- type: completion
+  title: YOU CAN NOW REASON ABOUT FEATURE REDUCTION AT SCALE
+  content: '✓ Applied KEEP/REMOVE/INVESTIGATE reasoning to a large, realistic feature sample
+
+    ✓ Watched feature count change live as decisions were made
+
+    ✓ Understood reduction as a tradeoff, not a guaranteed improvement
+
+
+    Next: once your features are ready, how should the data itself be divided for training?
+
+
+    Continuing this investigation: **The Split You Must Make**
+
+    '

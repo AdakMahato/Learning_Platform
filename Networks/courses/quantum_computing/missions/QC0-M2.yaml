@@ -1,0 +1,58 @@
+id: QC0-M2
+type: lab
+arc: 'Arc 0 — The Quantum Briefing: Beyond the Bit'
+experience_number: '0.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Bits, Random Bits and Qubits
+short_description: 'Before the team can judge any quantum claim it needs three precise words: a bit that holds a fixed value,
+  a random bit that follows a probability distribution, and a qubit described by complex amplitudes.'
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Explain which description is a fixed value, a probability distribution over values, or a coherent state with complex amplitudes.
+stages:
+- type: visualization
+  design_id: M2-S1
+  title: 'S1: A stored value is not the same as what you know'
+  component: qc_stage
+  config:
+    stage_id: QC0-M2-S1
+- type: visualization
+  design_id: M2-S2
+  title: 'S2: A classical random bit'
+  component: qc_stage
+  config:
+    stage_id: QC0-M2-S2
+  require_completion: true
+- type: visualization
+  design_id: M2-S3
+  title: 'S3: The qubit state and its Z-measurement probabilities'
+  component: qc_stage
+  config:
+    stage_id: QC0-M2-S3
+  require_completion: true
+- type: visualization
+  design_id: M2-S4
+  title: 'S4: Three models, one histogram'
+  component: qc_stage
+  config:
+    stage_id: QC0-M2-S4
+  require_completion: true
+- type: visualization
+  design_id: M2-S5
+  title: 'S5: What can the experiment tell us?'
+  component: qc_stage
+  config:
+    stage_id: QC0-M2-S5
+- type: visualization
+  design_id: M2-S6
+  title: 'S6: Misconception repair - sort the descriptions'
+  component: qc_stage
+  config:
+    stage_id: QC0-M2-S6
+  require_completion: true
+- type: completion
+  title: QC0-M2 complete
+  content: You passed the 4 assessed gate(s) of this mission. Explain which description is a fixed value, a probability distribution
+    over values, or a coherent state with complex amplitudes.

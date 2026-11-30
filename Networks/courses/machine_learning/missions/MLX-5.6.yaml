@@ -1,0 +1,231 @@
+id: MLX-5.6
+
+type: investigation
+
+arc: "Arc 5 — Classification"
+
+experience_number: "5.6"
+
+experience_index_in_arc: 6
+
+experience_count_in_arc: 7
+
+title: "When Accuracy Lies"
+
+short_description: "990 normal transactions, 10 fraud cases. A model that never finds fraud can still score 99% accuracy."
+
+difficulty: intermediate
+
+estimated_time: 48
+
+prerequisites: []
+
+objectives:
+  - "Demonstrate that accuracy becomes misleading under severe class imbalance."
+  - "Calculate false positive rate and interpret it in context."
+  - "Build a ROC curve by sweeping the threshold and interpret AUC without treating it as accuracy."
+  - "Choose between two classifiers using multiple metrics rather than one headline number."
+
+concepts:
+  - "Class imbalance"
+  - "False positive rate"
+  - "ROC curve"
+  - "AUC"
+
+stages:
+  - type: text
+    title: "990 Normal, 10 Fraud"
+    content: >
+      A bank's transaction dataset: **990 Normal** transactions, **10 Fraud** transactions. A baseline
+      "classifier" is deployed that predicts **Normal for every single transaction**, without looking at
+      any feature.
+
+  - type: question
+    question: "What is this baseline's accuracy? What is its recall for the Fraud class? Work both out before continuing."
+    feedback: >
+      Accuracy = 990/1000 = **99%** - it's correct on every single Normal transaction, which is 99% of the
+      data. Recall for Fraud = 0/10 = **0%** - it has never once caught an actual fraud case, despite the
+      impressive-sounding accuracy.
+
+  - type: question
+    question: "What did the 99% accuracy number actually hide?"
+    feedback: >
+      It hid total failure on the minority class. Accuracy is dominated by whichever class has the most
+      examples - with a 99%/1% split, a classifier can ignore the minority class entirely and still look
+      excellent by this one number alone. This is exactly why accuracy alone is an unsafe way to evaluate
+      an imbalanced problem.
+
+  - type: visualization
+    title: "Threshold Sweep: Precision, Recall, F1 Together"
+    component: ml_probability_threshold
+    require_completion: true
+    config:
+      instance_id: ml056_sweep
+      mode: sweep
+      default_threshold: 0.5
+      show_metrics: ["accuracy", "precision", "recall", "f1"]
+      min_tries: 4
+      probabilities: [0.95, 0.90, 0.85, 0.80, 0.75, 0.65, 0.60, 0.55, 0.45, 0.35, 0.70, 0.60, 0.50, 0.40, 0.30, 0.25, 0.20, 0.15, 0.10, 0.05]
+      actuals: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+  - type: visualization
+    title: "False Positive Rate"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml056_fpr
+      metric: fpr
+      mode: worked
+      inputs: {fp: 100, tn: 900}
+
+  - type: text
+    title: "What FPR Actually Asks"
+    content: >
+      FPR = 100/(100+900) = 0.10 means: **of every actually-negative example, 10% were incorrectly flagged
+      positive.** Note the denominator is entirely made of actual negatives (FP + TN) - a completely
+      different question from precision's denominator (which was made of predicted positives).
+
+  - type: visualization
+    title: "Building the ROC Curve"
+    component: ml_probability_threshold
+    require_completion: true
+    config:
+      instance_id: ml056_roc
+      mode: sweep
+      default_threshold: 0.5
+      show_roc: true
+      show_metrics: ["recall", "fpr"]
+      min_tries: 5
+      probabilities: [0.95, 0.90, 0.85, 0.80, 0.75, 0.65, 0.60, 0.55, 0.45, 0.35, 0.70, 0.60, 0.50, 0.40, 0.30, 0.25, 0.20, 0.15, 0.10, 0.05]
+      actuals: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+  - type: question
+    question: "As you moved the threshold above, the red dot moved along the ROC curve. What are its two axes, and what does a point near the top-left corner (low FPR, high TPR) represent?"
+    feedback: >
+      The x-axis is False Positive Rate, the y-axis is True Positive Rate (recall). A point near the
+      top-left means: catching almost all the real positives while almost never falsely flagging a
+      negative - the best possible operating point. The diagonal line represents random guessing - a
+      curve that stays above it is doing genuinely better than chance at every threshold.
+
+  - type: concept
+    title: "AUC: One Number Summarizing the Whole Curve"
+    content: >
+      **AUC** (Area Under the [ROC] Curve) summarizes a classifier's ability to rank positive examples
+      above negative ones, across every possible threshold at once - not just one.
+    sections:
+      - title: "How to read it"
+        content: "AUC ≈ 0.5 means no better than random guessing at ranking positives above negatives. AUC closer to 1.0 means much stronger separation between the classes. The AUC you just computed (≈0.885) reflects a classifier that ranks positives above negatives correctly most of the time - well above the 0.5 random-guessing baseline."
+
+  - type: choice
+    question: "Is AUC the same thing as accuracy?"
+    options:
+      - "No - AUC summarizes ranking quality across ALL thresholds; accuracy is computed at ONE specific threshold"
+      - "Yes, they measure exactly the same thing"
+      - "AUC is just accuracy expressed as a decimal instead of a percentage"
+    correct: 0
+    feedback_correct: "Right. AUC doesn't depend on any single threshold choice at all - that's precisely what makes it useful for comparing classifiers before a deployment threshold has even been picked."
+    feedback_incorrect: "AUC and accuracy measure different things: accuracy is tied to one specific threshold, while AUC summarizes ranking quality across every possible threshold at once. They are not interchangeable."
+
+  - type: choice
+    question: "Is a classifier's AUC value the probability output for any one specific example?"
+    options:
+      - "No - AUC is a single summary number for the WHOLE classifier, not a per-example probability"
+      - "Yes - AUC and predict_proba() output the same kind of number"
+    correct: 0
+    feedback_correct: "Right - don't confuse the two: predict_proba() gives one probability per example; AUC gives one summary score for the entire model's ranking ability."
+    feedback_incorrect: "AUC is a single number describing the whole model's ranking quality - it is not a per-example probability the way predict_proba() output is. Don't conflate the two."
+
+  - type: text
+    title: "Two Models, Same Fraud Problem"
+    content: |
+      | | Model A | Model B |
+      |---|---|---|
+      | Accuracy | 99% | 94% |
+      | Recall (Fraud) | 5% | 80% |
+      | AUC | 0.61 | 0.93 |
+
+  - type: question
+    question: "Given the fraud-detection context (missing real fraud is costly; occasional false alarms are just an inconvenience), which model would you actually deploy - Model A or Model B? Justify your answer using more than one metric."
+    feedback: >
+      Model B is the far stronger choice here, despite its lower headline accuracy. Model A's 99% accuracy
+      is almost entirely a byproduct of the class imbalance (like the "predict Normal for everyone"
+      baseline) - its 5% fraud recall and 0.61 AUC both reveal it barely does better than random guessing
+      at actually finding fraud. Model B's much higher recall and AUC (0.93) show it genuinely separates
+      fraud from normal transactions - exactly what the deployment needs, even at the cost of a slightly
+      lower accuracy number.
+
+  - type: text
+    title: "One More Question: How Did We Even Split This Data?"
+    content: >
+      Everything above evaluated a model on a fixed test set. But with 990 Normal and only 10 Fraud examples,
+      a completely different problem can strike even earlier - at the moment you split the data at all.
+
+  - type: question
+    question: "If you randomly split 20 examples (18 class-0, 2 class-1) into 80% train / 20% test, what's the worst case for how many class-1 examples land in the 4-row test set?"
+    feedback: >
+      Zero. With only 2 minority examples total, an ordinary random split can easily place both of them in
+      training and none in test - or both in test and none in training. A test set with zero fraud examples
+      can't measure fraud recall at all, no matter how good the model actually is.
+
+  - type: visualization
+    title: "Random Split vs. Stratified Split"
+    component: ml_split_code_lab
+    require_completion: true
+    config:
+      instance_id: ml056_stratified
+      mode: stratified
+      ids: ["C01","C02","C03","C04","C05","C06","C07","C08","C09","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20"]
+      labels: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1]
+
+  - type: concept
+    title: "stratify=y"
+    content: >
+      `train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)`
+    sections:
+      - title: "What it does"
+        content: "It tries to preserve each class's overall proportion across both the train and test splits, instead of leaving that to chance. It does NOT guarantee mathematically perfect proportions in every circumstance (especially with very small counts, where exact proportions may not even be possible with whole numbers) - it makes the split respect the class balance as closely as the split size allows, rather than ignoring it entirely."
+
+  - type: question
+    question: "Above, the ordinary random split and the stratified split produced different class-1 counts in the test set. Which one actually reflects this dataset's true 25% class-1 rate?"
+    feedback: >
+      The stratified split's test set matches (or comes far closer to) the dataset's real 25% class-1
+      proportion, while the ordinary random split can easily over- or under-represent the minority class
+      by chance - exactly what you just saw happen.
+
+  - type: concept
+    title: "What Stratification Does NOT Do"
+    content: >
+      Stratification preserves class PROPORTIONS across the split. It does not fix class imbalance itself
+      - the training set is still 90%/10% (or whatever the original imbalance is), and the model still has
+      to deal with that. Stratification also isn't automatically required for every ML task - it matters
+      most exactly here, in classification with meaningfully imbalanced classes, not for regression or for
+      roughly balanced classification problems.
+
+  - type: text
+    title: "Optional: Further Reading (Not Required)"
+    content: >
+      Two related tools exist for imbalanced problems, briefly mentioned here but not required for this
+      course: **balanced accuracy** (averages recall across each class equally, instead of letting the
+      majority class dominate) and the **precision-recall curve** (like ROC, but often more informative
+      than ROC specifically when positives are rare). Neither is needed to complete this arc - they're
+      here only so the terms aren't unfamiliar if you encounter them elsewhere.
+
+  - type: completion
+    title: "YOU CAN NOW EVALUATE CLASSIFIERS UNDER CLASS IMBALANCE"
+    content: >
+      ✓ Showed that 99% accuracy can coexist with 0% minority-class recall
+
+      ✓ Calculated false positive rate and distinguished its denominator from precision's
+
+      ✓ Built a ROC curve from real threshold sweeps and computed AUC (≈0.885) from the actual scores
+
+      ✓ Chose between two classifiers using recall and AUC, not a single misleading accuracy number
+
+      ✓ Compared a random split against a stratified split (`stratify=y`) on real imbalanced data, and
+      explained what stratification does and does not guarantee
+
+
+      Now build and defend a classifier yourself.
+
+
+      Continuing this investigation: **Build the Classifier**

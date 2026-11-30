@@ -1,0 +1,85 @@
+id: CAX-11.5
+type: investigation
+arc: Arc 11 — The Machine Meets the Outside World
+experience_number: '11.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Time Doesn't Stand Still
+short_description: Synchronous vs. asynchronous is a genuinely different question from polling vs. interrupt - and the two get confused constantly. Step through a real handshake and pin down both axes precisely.
+difficulty: advanced
+estimated_time: 35
+prerequisites:
+  - CAX-11.4
+objectives:
+  - Define synchronous and asynchronous transfer as a TIMING property, distinct from the noticing mechanism.
+  - Step through a real REQUEST/READY/ACKNOWLEDGE/TRANSFER/IDLE handshake.
+  - Compute total handshake latency from its real component delays.
+  - Explicitly reject the assumption that sync=polled and async=interrupt-driven.
+concepts:
+  - Synchronous Transfer
+  - Asynchronous Transfer
+  - Handshaking Protocol
+  - Sync/Async vs. Polling/Interrupt (Orthogonality)
+stages:
+  - type: text
+    title: "A Different Question Than 'How Does It Notice?'"
+    content: >
+      Everything so far has been about HOW the CPU notices a device is ready - polling or interrupts. This experience
+      asks a genuinely different question: is the timing between the two sides locked to a shared clock at all?
+
+  - type: visualization
+    title: "Does Time Stand Still While You Wait?"
+    component: io_timing_lab
+    require_completion: true
+    config:
+      instance_id: cax11_5_intro
+      mode: sync_async_intro
+
+  - type: visualization
+    title: "Step Through a Real Handshake"
+    component: io_timing_lab
+    require_completion: true
+    config:
+      instance_id: cax11_5_handshake
+      mode: handshake_walkthrough
+
+  - type: visualization
+    title: "120 + 30 + 20 - What Does a Handshake Actually Cost?"
+    component: io_timing_lab
+    require_completion: true
+    config:
+      instance_id: cax11_5_numerical
+      mode: handshake_numerical
+      request_to_ready: 120
+      acknowledge: 30
+      transfer: 20
+
+  - type: choice
+    question: "REQUEST-to-READY = 120ns, ACKNOWLEDGE = 30ns, TRANSFER = 20ns. Total transaction latency?"
+    options:
+      - "120 ns"
+      - "150 ns"
+      - "170 ns"
+    correct: 2
+    explanation: "120 + 30 + 20 = 170 ns - the full handshake's real, summed cost."
+
+  - type: visualization
+    title: "Two Different Axes, Not One"
+    component: io_timing_lab
+    require_completion: true
+    config:
+      instance_id: cax11_5_ortho
+      mode: orthogonality_check
+
+  - type: completion
+    title: "Timing and Noticing Are Separate Questions"
+    content: >
+      ✓ Defined synchronous/asynchronous as a timing property, distinct from polling/interrupt
+
+      ✓ Stepped through a real handshake sequence
+
+      ✓ Computed total handshake latency from its real components
+
+      ✓ Rejected the sync=polled, async=interrupt-driven assumption explicitly
+
+      Continuing this investigation: **Stop Moving Every Byte Yourself**.

@@ -1,0 +1,103 @@
+id: TOC-8.1
+type: lab
+arc: Arc 8 — Prove It Can't Be Done
+experience_number: '8.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 7
+title: Finite Memory, Infinite Length
+short_description: Any string longer than a machine's own state count forces a repeated state - a real cycle you can locate, decompose, and pump, on a genuine DFA.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-7.6
+objectives:
+  - Connect the pigeonhole principle (Arc 7) to forced state repetition within a single run.
+  - Locate a real repeated configuration and extract a genuine x/y/z decomposition from it.
+  - Pump a decomposition from a real regular language and observe it always stays accepted.
+  - State the Pumping Lemma's full formal quantifier structure.
+concepts:
+  - Pumping Length
+  - Decomposition
+  - Cycle
+  - Pumping Lemma
+stages:
+  - type: visualization
+    title: "Forced Repetition"
+    component: pumping_machine
+    require_completion: true
+    config:
+      mode: repetition_motivation
+      instance_id: toc81_motivation
+
+  - type: visualization
+    title: "Locate the Repeat"
+    component: pumping_machine
+    require_completion: true
+    config:
+      mode: locate_repeat
+      instance_id: toc81_locate
+
+  - type: visualization
+    title: "Extract x, y, z"
+    component: pumping_machine
+    require_completion: true
+    config:
+      mode: extract_xyz
+      instance_id: toc81_extract
+
+  - type: visualization
+    title: "Pump It"
+    component: pumping_machine
+    require_completion: true
+    config:
+      mode: pump_it
+      instance_id: toc81_pump
+
+  - type: visualization
+    title: "Why Does It Always Stay In?"
+    component: pumping_machine
+    require_completion: true
+    config:
+      mode: why_always_true
+      instance_id: toc81_why
+
+  - type: visualization
+    title: "Constraint Check"
+    component: pumping_machine
+    require_completion: true
+    config:
+      mode: constraint_check
+      instance_id: toc81_constraints
+
+  - type: visualization
+    title: "Match the Formal Statement"
+    component: pumping_machine
+    require_completion: true
+    config:
+      mode: formal_statement_match
+      instance_id: toc81_match
+
+  - type: visualization
+    title: "Case File: Record the Setup"
+    component: pumping_machine
+    require_completion: true
+    config:
+      mode: case_file_record
+      instance_id: toc81_record
+
+  - type: completion
+    title: "Finite Memory, Infinite Length — Complete"
+    content: >
+      ✓ Connected the pigeonhole principle to forced state repetition within one run
+
+
+      ✓ Located a real repeated configuration and extracted a genuine x/y/z decomposition
+
+
+      ✓ Pumped a real decomposition and confirmed it always stays accepted
+
+
+      ✓ Stated the Pumping Lemma's full formal quantifier structure
+
+      Every regular language's machine forces this same repetition. Next, we flip the lemma around:
+      what happens when a language does NOT have a machine to force this on?

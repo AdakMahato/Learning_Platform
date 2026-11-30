@@ -1,0 +1,112 @@
+id: TOC-9.7
+type: capstone
+arc: Arc 9 — Give It a Stack
+experience_number: '9.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 7
+title: The Stack Machine Investigator
+short_description: The Arc 9 capstone. A fresh language, no machine given - diagnose the memory need, state the invariant, build the transitions, attack the machine, and defend the construction.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-9.6
+objectives:
+  - Diagnose an unfamiliar language's memory need and state a precise stack invariant.
+  - Choose a minimal stack alphabet and build real push and pop transitions from it.
+  - Judge correctly that this construction needs no nondeterministic guessing, and justify why.
+  - Execute, attack, and defend a complete PDA construction against the real engine.
+concepts:
+  - Stack Invariant
+  - Tool Selection
+  - Transfer
+stages:
+  - type: visualization
+    title: "Case #022: Three Phases, One Ledger"
+    component: pda_investigator
+    require_completion: true
+    config:
+      mode: case_introduction
+      instance_id: toc97_intro
+
+  - type: visualization
+    title: "Memory Diagnosis"
+    component: pda_investigator
+    require_completion: true
+    config:
+      mode: memory_diagnosis_and_invariant
+      instance_id: toc97_diagnosis
+
+  - type: visualization
+    title: "Choose the Stack Alphabet"
+    component: pda_investigator
+    require_completion: true
+    config:
+      mode: stack_alphabet
+      instance_id: toc97_alphabet
+
+  - type: visualization
+    title: "The a-Phase"
+    component: pda_investigator
+    require_completion: true
+    config:
+      mode: push_phase
+      instance_id: toc97_pushphase
+
+  - type: visualization
+    title: "The c-Phase"
+    component: pda_investigator
+    require_completion: true
+    config:
+      mode: pop_match_phase
+      instance_id: toc97_popphase
+
+  - type: visualization
+    title: "Does This Machine Need to Guess?"
+    component: pda_investigator
+    require_completion: true
+    config:
+      mode: optional_guess
+      instance_id: toc97_guess
+
+  - type: visualization
+    title: "Full Execution Trace"
+    component: pda_investigator
+    require_completion: true
+    config:
+      mode: accepted_execution
+      instance_id: toc97_execution
+
+  - type: visualization
+    title: "Attack the Machine"
+    component: pda_investigator
+    require_completion: true
+    config:
+      mode: attack_the_machine
+      instance_id: toc97_attack
+
+  - type: visualization
+    title: "Final Defense"
+    component: pda_investigator
+    require_completion: true
+    config:
+      mode: final_defense
+      instance_id: toc97_defense
+
+  - type: completion
+    title: "The Stack Machine Investigator — Complete"
+    content: >
+      ✓ Diagnosed a fresh language's memory need and stated a precise stack invariant
+
+
+      ✓ Chose a minimal stack alphabet and built real push/pop transitions
+
+
+      ✓ Correctly judged that no nondeterminism was needed, and justified why
+
+
+      ✓ Executed, attacked, and defended a complete PDA construction
+
+      Arc 9 is complete: you can now build a genuine Pushdown Automaton from an unfamiliar
+      language, reasoning about finite control, stack memory, and their distinct roles. Next, we ask
+      whether these same structured patterns can be described by rules that GENERATE strings,
+      rather than machines that RECOGNIZE them.

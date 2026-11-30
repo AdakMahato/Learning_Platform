@@ -1,0 +1,73 @@
+id: computer_networks
+
+title: Computer Networks
+
+short_title: CN
+
+description: >
+  An interactive, scenario-based Computer Networks course
+  focused on practical understanding, visualization,
+  problem solving, and modern networking technologies.
+
+icon: "🌐"
+
+level: undergraduate
+
+version: "0.1.0"
+
+features:
+  missions: true
+  sandbox: true
+  challenges: true
+  concepts: true
+  exam: true
+  modern_topics: true
+
+# Course-flavored copy for the Home page's "How This Course Works"
+# walkthrough (see components.layout.render_how_it_works) - the
+# walkthrough's structure and explanations are shared across every
+# course; only this bit of terminology/example is course-specific.
+walkthrough:
+  unit_group: topic sections
+  example_line: >-
+    For example, the "Foundations" section covers devices, Wi-Fi, and
+    what happens when you open a website, before the "Network
+    Infrastructure" section begins.
+
+# Reordered per the course-wide audit's sequencing findings: datalink_lab
+# (physical/data-link fundamentals - CRC, Hamming, medium access) and
+# subnetting_lab (the dedicated, authoritative subnetting/VLSM treatment)
+# both moved earlier, ahead of inside_the_router, which was previously
+# teaching a compressed version of the same CIDR/prefix math before either
+# existed - inside_the_router now reviews and applies that math instead of
+# introducing it cold. Every other activity's relative order to every other
+# activity is unchanged (vlan_lab -> stp_story adjacency, in particular, is
+# untouched) - only these three moved as a block.
+mission_order:
+  - meet_the_network
+  - wifi_troubleshooting
+  - website_request
+  - connect_the_campus
+  - datalink_lab
+  - subnetting_lab
+  - inside_the_router
+  - gaming_lag
+  - wifi_dhcp_puzzle
+  - nat_investigation
+  - firewall_investigation
+  - security_investigation
+  - vlan_lab
+  - stp_story
+  - dns_workshop
+  - ipv6_story
+  - qos_workshop
+  - tcp_workshop
+  - application_services_workshop
+  - security_protocols_workshop
+  - osi_model_workshop
+  - network_engineering_capstone
+  - file_transfer
+  - network_detective
+  - become_the_router
+  - university_network
+  - build_your_internet

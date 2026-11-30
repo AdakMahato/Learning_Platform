@@ -1,0 +1,98 @@
+id: CC9-M5
+type: investigation
+arc: Arc 9 — Reasoning with Uncertain Evidence · Bayesian networks, conditional probability, independence, and posterior inference
+experience_number: '9.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Follow Evidence Through a Network
+short_description: Two sensors, one overload log. Stop guessing which sensor to trust and enumerate every world consistent with what was observed.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- The most probable world, a marginal, the set of consistent assignments, four assignment contributions, a normalised posterior, a conditioned-on-overload posterior, an order-invariance check and an enumeration-cost count.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC9-M5-S1
+  title: The Most Likely World
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M5-S1
+    view: joint_table_16
+    intro: Read the full joint table and find the modal assignment.
+- type: visualization
+  design_id: CC9-M5-S2
+  title: Marginalise to One Variable
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M5-S2
+    view: marginalise
+    intro: Sum out three variables to get P(A=1).
+- type: visualization
+  design_id: CC9-M5-S3
+  title: Which Worlds Survive the Evidence?
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M5-S3
+    view: consistent_rows
+    intro: Filter the table by evidence A=1, T=1.
+- type: visualization
+  design_id: CC9-M5-S4
+  title: Weigh Each Surviving World
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M5-S4
+    view: contributions
+    intro: Compute the four contributions.
+- type: visualization
+  design_id: CC9-M5-S5
+  title: Normalise to Get the Posterior
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M5-S5
+    view: normalise
+    intro: Divide the F=1 contributions by the total.
+- type: visualization
+  design_id: CC9-M5-S6
+  title: Add the Overload Log
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M5-S6
+    view: more_evidence
+    intro: Condition on a third piece of evidence.
+- type: visualization
+  design_id: CC9-M5-S7
+  title: Does the Order of Evidence Matter?
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M5-S7
+    view: order_invariance
+    intro: Update sequentially and in the opposite order to see the same posterior.
+- type: visualization
+  design_id: CC9-M5-S8
+  title: Count the Cost of Enumeration
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M5-S8
+    view: cost
+    intro: Quantify how enumeration scales and how evidence shrinks the work.
+- type: completion
+  title: Every World Counted
+  content: '✓ Calculated: P(F=1|A=1,T=1)=0.6606 from four assignment contributions summing to 0.042565.
+
+
+    ✓ Interpretation: enumeration shows exactly which worlds support each belief.
+
+
+    ✓ Limitation: exact enumeration doubles in cost per variable.
+
+
+    *Next: when evidence is missing or dependent.*'

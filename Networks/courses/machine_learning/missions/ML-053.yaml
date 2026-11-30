@@ -1,0 +1,241 @@
+id: ML-053
+
+type: workshop
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Ready for the Model?"
+
+short_description: "A brand-new dataset. No scaffolding this time. Build the plan yourself."
+
+difficulty: intermediate
+
+estimated_time: 35
+
+prerequisites: []
+
+objectives:
+  - "Independently apply the entire Arc 3 toolkit to an unfamiliar, realistic dataset."
+  - "Construct a complete, safe preprocessing plan from data-quality assessment through to a final pipeline."
+
+concepts:
+  - "Data preprocessing"
+  - "Data leakage"
+  - "Feature scaling"
+
+stages:
+  - type: text
+    title: "A New Client, A New Dataset"
+    content: >
+      A different team - an online bookstore - hands you `orders.csv`. Nobody has cleaned this
+      one for you. Here's what you're looking at:
+  - type: concept
+    title: "orders.csv"
+    content: "A raw export, exactly as the bookstore's system produced it."
+    sections:
+      - title: "order_id"
+        content: "A unique identifier for each order - e.g. B10432, B10433."
+      - title: "customer_age"
+        content: "Mostly reasonable (18–75), but a few rows show -1 or 140, and about 8% are missing."
+      - title: "genre"
+        content: "Fiction, Non-Fiction, \"fiction\", \"NONFICTION\", Mystery, \"myst.\" - inconsistent casing and abbreviations."
+      - title: "book_price"
+        content: "Ranges from $4.99 to $89.99, stored as text with a dollar sign."
+      - title: "pages"
+        content: "Ranges from 80 to 1,200 - on a completely different numeric scale than price."
+      - title: "loyalty_member"
+        content: "Yes/No - and a handful of exact duplicate order rows share this and every other field."
+      - title: "region_code"
+        content: "Always matches a separate 'region_name' column already in the file - fully redundant."
+      - title: "returned"
+        content: "The target: whether the order was returned. Yes/No."
+
+  - type: question
+    question: "1. Data-quality problems: name at least three specific problems you can see in orders.csv."
+    feedback: >
+      Strong answers name specific, concrete issues - e.g. missing customer_age values, invalid
+      ages (-1, 140), inconsistent genre labels, price stored as text with a currency symbol,
+      duplicate rows, or a fully redundant region_code column.
+
+  - type: question
+    question: "2. Features and target: which column is the target, and which columns are plausible features? Is there anything that's neither?"
+    feedback: >
+      returned is the target. customer_age, genre, book_price, pages, and loyalty_member are all
+      plausible features. order_id is an identifier, not a feature. region_code is redundant with
+      region_name and shouldn't be kept alongside it.
+
+  - type: question
+    question: "3. Fields to remove or investigate: which column(s) would you remove outright, and which would you investigate before deciding?"
+    feedback: >
+      order_id and (one of) region_code/region_name are reasonable removals - one for being a
+      pure identifier, the other for being redundant. The invalid customer_age values (-1, 140)
+      are worth investigating rather than assuming a fixed fix.
+
+  - type: choice
+    question: "4. Missing values: 8% of customer_age is missing. Which strategy is most defensible as a starting point?"
+    options:
+      - "Delete every row with a missing age, no further thought"
+      - "Investigate whether the missingness has a pattern, then likely impute (e.g. with the median) if it looks random"
+      - "Always fill every missing value with 0"
+    correct: 1
+    feedback_correct: "Right - 8% is enough to be worth understanding rather than reflexively deleting, and 0 would be a real, wrong age, not a genuine imputation strategy."
+    feedback_incorrect: "8% missing isn't tiny enough to reflexively delete, and filling with 0 would insert a real but false age. Investigating the pattern, then likely imputing, is the more defensible starting point."
+
+  - type: choice
+    question: "5. Duplicates: you find exact duplicate rows, same order_id, same everything. What's the most defensible action?"
+    options:
+      - "Keep both - more data is always better"
+      - "Remove the duplicate(s), since a shared order_id plus identical values on every field strongly suggests the same order was logged more than once"
+      - "Impossible to decide without seeing the whole file"
+    correct: 1
+    feedback_correct: "Right - exactly like the delivery_id case earlier in this arc, a shared unique identifier plus identical values across every field is strong evidence of the same real event, logged twice."
+    feedback_incorrect: "A shared order_id with identical values everywhere is strong evidence of one order duplicated in the data, not two different orders - remove the repeat."
+
+  - type: choice
+    question: "6. Categorical consistency: \"Fiction\", \"fiction\", \"NONFICTION\", \"Mystery\", \"myst.\" — what's the safest first move?"
+    options:
+      - "Merge every label that looks even slightly similar into one category"
+      - "Standardize obvious casing differences (Fiction/fiction/FICTION), but verify abbreviations like \"myst.\" before merging them"
+      - "Leave every label exactly as-is"
+    correct: 1
+    feedback_correct: "Right - casing differences are safe, mechanical fixes. Abbreviations deserve a quick check before being folded into an existing category, exactly like the KTM case earlier in this arc."
+    feedback_incorrect: "Casing differences (Fiction/fiction/FICTION) are safe to standardize automatically. An abbreviation like \"myst.\" deserves verification first, just like KTM did earlier in this arc."
+
+  - type: choice
+    question: "7. Encoding: genre has no natural order (Fiction, Non-Fiction, Mystery, ...). Which encoding fits?"
+    options:
+      - "Label encoding (Fiction=0, Non-Fiction=1, Mystery=2, ...)"
+      - "One-hot encoding - a separate 0/1 column per genre"
+      - "No encoding needed - leave genre as text"
+    correct: 1
+    feedback_correct: "Right - with no genuine order among genres, one-hot encoding avoids inventing a false numeric ordering, exactly like the vehicle_type case earlier in this arc."
+    feedback_incorrect: "Label encoding would invent a false order among genres that don't have one. One-hot encoding is the safer fit here, just like vehicle_type earlier in this arc."
+
+  - type: question
+    question: "8. Scaling: book_price (roughly $5–$90) and pages (roughly 80–1,200) are on very different scales. Is scaling needed here, and would you lean toward normalization or standardization?"
+    feedback: >
+      Scaling is worth considering whenever features this different in range will be compared or
+      combined numerically. Either normalization or standardization is a defensible answer here as
+      long as the reasoning is sound - e.g. normalization if a fixed [0,1] range is specifically
+      needed, standardization if centering around the mean matters more, and either is reasonable
+      to try if there's no strong reason to prefer one over the other yet.
+
+  - type: question
+    question: "9. Feature reduction: which column(s) identified in Question 3 would you drop as part of feature reduction, and why?"
+    feedback: >
+      order_id (a pure identifier with no repeatable pattern) and the redundant one of
+      region_code/region_name are the clearest candidates - both add no genuinely new,
+      generalizable information for a model.
+
+  - type: choice
+    question: "10. Splitting: you have 3,000 orders. Which of these is a defensible train/validation/test split?"
+    options:
+      - "100% training, 0% test - use everything to train, then trust the training score"
+      - "A reasonable majority for training, with meaningful (non-zero) validation and test portions - e.g. 70/15/15 or 80/10/10"
+      - "There's no correct way to split this data"
+    correct: 1
+    feedback_correct: "Right - as in ML-050, there's no single universal split, but train needs the majority to learn from, and validation/test both need a real, non-zero share to do their jobs."
+    feedback_incorrect: "Training on 100% of the data leaves nothing for an honest evaluation. A majority-training split with real, non-zero validation and test portions (like 70/15/15) is defensible; the exact numbers can vary."
+
+  - type: question
+    question: "11. Leakage risks: name one specific way leakage could sneak into this pipeline if you weren't careful."
+    feedback: >
+      Strong answers name something concrete - e.g. computing the median customer_age (for
+      imputation) or the price mean/SD (for scaling) on the full dataset before splitting, or
+      deciding which genres to one-hot encode by looking at the whole dataset including test rows.
+
+  - type: visualization
+    title: "12–13. Construct the Final Safe Sequence"
+    component: ml_pipeline_builder
+    require_completion: true
+    config:
+      instance_id: ml053_final
+      slot_count: 8
+      required_ids:
+        - inspect
+        - clean
+        - separate_features_target
+        - split
+        - fit_transforms_on_train
+        - apply_to_val_test
+        - evaluate
+        - reflect
+      distractor_feedback:
+        scale_before_split: "Fitting any transform (scaling, imputation, encoding) on the full dataset before splitting leaks test information into training."
+        include_order_id: "order_id is a unique identifier with no repeatable pattern - it doesn't belong in the feature set at all."
+      precedence:
+        - [inspect, separate_features_target, "Inspect before deciding what's a feature and what's the target."]
+        - [clean, split, "Clean obvious issues (duplicates, category labels) before splitting - this doesn't depend on training-only statistics."]
+        - [separate_features_target, split, "Separate features and target before splitting, so both sides split together."]
+        - [split, fit_transforms_on_train, "Fit any imputation, encoding, or scaling parameters using training data only, after the split."]
+        - [fit_transforms_on_train, apply_to_val_test, "Apply the exact same fitted transforms to validation/test - never re-fit on them."]
+        - [apply_to_val_test, evaluate, "Validation/test must be fully, consistently transformed before evaluation."]
+        - [evaluate, reflect, "Reflect on the result only after a fair, leakage-free evaluation."]
+      items:
+        - {id: inspect, label: "Inspect the raw data", icon: "🔍"}
+        - {id: clean, label: "Clean duplicates and category labels", icon: "🧹"}
+        - {id: separate_features_target, label: "Separate features and target", icon: "🎯"}
+        - {id: split, label: "Split into train / validation / test", icon: "🔀"}
+        - {id: fit_transforms_on_train, label: "Fit imputation, encoding, and scaling on training data", icon: "🧩"}
+        - {id: apply_to_val_test, label: "Apply the same fitted transforms to validation/test", icon: "🔁"}
+        - {id: evaluate, label: "Evaluate honestly on the untouched test set", icon: "✅"}
+        - {id: reflect, label: "Reflect on the result", icon: "🧠"}
+        - {id: scale_before_split, label: "Fit scaling on the whole dataset first", icon: "⚠️"}
+        - {id: include_order_id, label: "Use order_id as a feature", icon: "⚠️"}
+
+  - type: text
+    title: "One Last Question"
+    content: "You've now cleaned, encoded, scaled, split, and safeguarded a dataset from scratch."
+
+  - type: question
+    question: "Why can't we simply clean the dataset once and forget about the process?"
+    feedback: >
+      Strong answers touch on: data changes over time (new data arrives, new problems appear),
+      the right decisions depend on the specific task (a feature dropped for one model might
+      matter for another), preprocessing has to fit into the modeling workflow (not happen once,
+      separately, beforehand), leakage must be actively prevented every time a pipeline is built
+      or rerun, and transformations (scaling, encoding, imputation) must always be learned from
+      training data, never assumed fixed forever.
+
+  - type: completion
+    title: "YOU CAN NOW PREPARE A DATASET"
+    content: >
+      ✓ Find missing values
+
+      ✓ Distinguish missing from zero
+
+      ✓ Investigate duplicates
+
+      ✓ Detect invalid values
+
+      ✓ Clean inconsistent categories
+
+      ✓ Integrate multiple data sources
+
+      ✓ Transform data representations
+
+      ✓ Encode categorical variables
+
+      ✓ Understand feature scaling
+
+      ✓ Normalize features
+
+      ✓ Standardize features
+
+      ✓ Reduce unnecessary information
+
+      ✓ Split train/validation/test data
+
+      ✓ Recognize data leakage
+
+      ✓ Build a safe preprocessing workflow
+
+
+      Your data is finally ready.
+
+
+      Now we can ask the next question: can a machine actually learn a useful relationship from
+      it?
+
+
+      Next: **Arc 4 — Regression**

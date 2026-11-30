@@ -1,0 +1,59 @@
+id: QC2-M1
+type: investigation
+arc: Arc 2 — The Hilbert-Space Observatory
+experience_number: '2.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: 'Vector Spaces: What Makes a Set Usable?'
+short_description: Arc 1 used vectors as lists of numbers. The observatory asks what structure a collection must have for
+  those calculations to be legitimate, and why quantum states live in such a structure.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Decide which collections are vector spaces over a declared field and explain why.
+stages:
+- type: visualization
+  design_id: M1-S1
+  title: 'S1: Which collections are usable?'
+  component: qc_stage
+  config:
+    stage_id: QC2-M1-S1
+- type: visualization
+  design_id: M1-S2
+  title: 'S2: Elements and operations'
+  component: qc_stage
+  config:
+    stage_id: QC2-M1-S2
+  require_completion: true
+- type: visualization
+  design_id: M1-S3
+  title: 'S3: Closure'
+  component: qc_stage
+  config:
+    stage_id: QC2-M1-S3
+  require_completion: true
+- type: visualization
+  design_id: M1-S4
+  title: 'S4: The axioms, with counterexamples'
+  component: qc_stage
+  config:
+    stage_id: QC2-M1-S4
+  require_completion: true
+- type: visualization
+  design_id: M1-S5
+  title: 'S5: Vector spaces and quantum states'
+  component: qc_stage
+  config:
+    stage_id: QC2-M1-S5
+  require_completion: true
+- type: visualization
+  design_id: M1-S6
+  title: 'S6: Synthesis - which collections are vector spaces?'
+  component: qc_stage
+  config:
+    stage_id: QC2-M1-S6
+  require_completion: true
+- type: completion
+  title: QC2-M1 complete
+  content: You passed the 5 assessed gate(s) of this mission. Decide which collections are vector spaces over a declared field
+    and explain why.

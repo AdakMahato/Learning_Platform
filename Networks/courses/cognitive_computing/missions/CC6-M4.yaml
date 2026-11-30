@@ -1,0 +1,99 @@
+id: CC6-M4
+type: lab
+arc: Arc 6 — Don't Drop the Thread · BPTT and gated sequence memory
+experience_number: '6.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: The Memory Gatehouse
+short_description: Make LSTM gates concrete via numbers. Compute c_t and h_t and explain what each gate controls.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Compute c_t and h_t and explain what each gate controls.
+- 'Work through real computations in: Forget the Old State; Write New Information; Add and Preserve; Expose the Hidden State.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC6-M4-S1
+  title: Four Controls
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: lstm
+    view: roles
+    intro: Name forget/input/candidate/output terms. Toggle one gate at a time.
+- type: visualization
+  design_id: CC6-M4-S2
+  title: Forget the Old State
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: lstm
+    view: forget
+    intro: Compute f_t⊙c_{t−1}. Set a forget gate and prior cell state.
+- type: visualization
+  design_id: CC6-M4-S3
+  title: Write New Information
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: lstm
+    view: write
+    intro: Compute i_t⊙g_t. Change input gate and candidate value.
+- type: visualization
+  design_id: CC6-M4-S4
+  title: Add and Preserve
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: lstm
+    view: cell
+    intro: Combine retained and written cell-state components. Calculate c_t=f_t c_{t−1}+i_t g_t.
+- type: visualization
+  design_id: CC6-M4-S5
+  title: Expose the Hidden State
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: lstm
+    view: hidden
+    intro: Compute h_t=o_t tanh(c_t). Change output gate.
+- type: visualization
+  design_id: CC6-M4-S6
+  title: Keep a Cue Alive
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: lstm
+    view: keepcue
+    intro: Use a high forget gate across a short controlled trace. Set gate values over time.
+- type: visualization
+  design_id: CC6-M4-S7
+  title: Open and Close Deliberately
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: lstm
+    view: profiles
+    intro: Compare gate sequences with different bias settings. Choose a diagnostic gate profile.
+- type: visualization
+  design_id: CC6-M4-S8
+  title: LSTM Caveats
+  component: cc6_gate_lab
+  require_completion: true
+  config:
+    mode: lstm
+    view: caveats
+    intro: Record parameter and compute costs. Compare transparent one-unit trace with a simple RNN.
+- type: completion
+  title: Gates Opened
+  content: '✓ Calculated: With f = 0.9, i = 0.3, g = 0.8, o = 0.7, c_prev = 0.5: kept 0.45, written 0.24, c = 0.69, h = 0.4186.
+
+
+    ✓ Interpretation: Gates scale what is kept, written and shown; a high forget gate with the input closed carries a cue, by construction.
+
+
+    ✓ Limitation: The gate values were hand-set; this shows what the equations do, not that an LSTM learns to use them.
+
+
+    *Next: a smaller set of gates.*'

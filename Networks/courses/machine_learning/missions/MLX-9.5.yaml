@@ -1,0 +1,306 @@
+id: MLX-9.5
+
+type: investigation
+
+arc: "Arc 9 — Trees That Make Decisions"
+
+experience_number: "9.5"
+
+experience_index_in_arc: 5
+
+experience_count_in_arc: 7
+
+title: "Many Trees Are Better Together"
+
+short_description: "One tree depends heavily on exactly which training rows it happened to see. What if many trees, each seeing something slightly different, voted together?"
+
+difficulty: advanced
+
+estimated_time: 52
+
+prerequisites: []
+
+objectives:
+  - "Explain bootstrap sampling (sampling with replacement) and identify what it does and does not guarantee."
+  - "Define bagging as bootstrap aggregating and describe its full pipeline."
+  - "Compute a classification vote and a regression average by hand from several trees' predictions."
+  - "Explain why random feature selection adds diversity, and why diversity - not just quantity - is what makes averaging help."
+  - "Fit and control a real RandomForestClassifier/Regressor."
+
+concepts:
+  - "Bootstrap sampling"
+  - "Bagging"
+  - "Random feature selection"
+  - "Ensemble diversity"
+  - "Random Forest"
+
+stages:
+  - type: text
+    title: "The Same 12 Deliveries, Resampled Three Times"
+    content: >
+      The exact same 12-delivery dataset from the last investigation, resampled with replacement three
+      separate times (real, verified resampling - not illustrative). Each resample was used to fit a
+      shallow (depth-2) tree.
+
+
+      **Resample 1** → root: `support_calls ≤ 2.5`
+
+      **Resample 2** → root: `order_value ≤ 57.5`
+
+      **Resample 3** → root: `support_calls ≤ 2.0`
+
+  - type: question
+    question: "Resample 2 chose a completely different root feature than Resamples 1 and 3. Why don't all three trees look identical, given they came from the 'same' 12 deliveries?"
+    feedback: >
+      Each resample is a genuinely different SET of rows (some deliveries appear two or three times,
+      others don't appear at all) - so each tree is technically trained on different data, even though it
+      was drawn from the same original pool. A tree's chosen splits depend on exactly which rows it saw,
+      which is exactly why a single tree can be unstable.
+
+  - type: concept
+    title: "Bootstrap Sampling"
+    content: >
+      **Sampling with replacement**: draw one observation at random, put it back, draw again - repeated
+      until you have as many draws as the original dataset size.
+  - type: visualization
+    title: "Draw Real Bootstrap Samples"
+    component: ml_bootstrap_lab
+    require_completion: true
+    config:
+      instance_id: ml095_bootstrap
+      mode: bootstrap
+      items: [A, B, C, D, E]
+
+  - type: question
+    question: "Across the samples you drew, did every original item always appear at least once? Did any item ever appear more than once in the same draw?"
+    feedback: >
+      Neither is guaranteed - sampling with replacement means some items get drawn multiple times purely
+      by chance, while others might not get drawn at all in a given sample. This is completely normal, and
+      it's exactly what gives each bootstrap sample its own slightly different composition.
+
+  - type: concept
+    title: "Bagging = Bootstrap Aggregating"
+    content: >
+      The full pipeline: take the training data, draw several different bootstrap samples from it, train
+      one tree on each sample, then aggregate all the trees' predictions into one final answer.
+  - type: visualization
+    title: "The Bagging Pipeline"
+    component: step_sequence
+    config:
+      steps:
+        - {icon: "📦", label: "Training data", caption: "the original dataset"}
+        - {icon: "🎲", label: "Bootstrap samples", caption: "several different resamples, with replacement"}
+        - {icon: "🌳", label: "One tree per sample", caption: "each tree sees a slightly different dataset"}
+        - {icon: "🗳️", label: "Aggregate", caption: "vote (classification) or average (regression)"}
+
+  - type: text
+    title: "Aggregating a Classification Vote"
+    content: "Five trees, each trained on a different bootstrap sample, predict on the SAME new observation."
+  - type: visualization
+    title: "Tally the Vote"
+    component: ml_bootstrap_lab
+    require_completion: true
+    config:
+      instance_id: ml095_vote
+      mode: vote
+      predictions:
+        - {name: "Tree 1", prediction: "Late"}
+        - {name: "Tree 2", prediction: "On Time"}
+        - {name: "Tree 3", prediction: "Late"}
+        - {name: "Tree 4", prediction: "Late"}
+        - {name: "Tree 5", prediction: "On Time"}
+
+  - type: text
+    title: "Aggregating a Regression Average"
+    content: "Four trees predict a numeric delivery time for the same new observation: 5.2, 6.1, 5.7, 5.4."
+  - type: visualization
+    title: "Compute the Average"
+    component: ml_bootstrap_lab
+    require_completion: true
+    config:
+      instance_id: ml095_average
+      mode: average
+      predictions: [5.2, 6.1, 5.7, 5.4]
+
+  - type: concept
+    title: "Random Forest Is NOT Just 'Many Trees'"
+    content: >
+      A Random Forest adds a second source of randomness beyond bootstrap samples: at EVERY split, each
+      tree is only allowed to consider a random SUBSET of the available features, not all of them.
+      Bootstrap samples alone (plain bagging) already help - but feature randomness pushes the trees to
+      genuinely disagree with each other more, which turns out to matter a great deal.
+
+  - type: text
+    title: "Why Diversity - Not Just Quantity - Matters"
+    content: "Two five-tree ensembles predicting the same numeric target, true value = 3."
+  - type: visualization
+    title: "Identical Trees vs. Diverse Trees"
+    component: ml_bootstrap_lab
+    require_completion: true
+    config:
+      instance_id: ml095_diversity
+      mode: diversity
+      identical: [5, 5, 5, 5, 5]
+      diverse: [2, 4, 3, 5, 1]
+      true_value: 3
+
+  - type: concept
+    title: "Correlated Errors Don't Average Away"
+    content: >
+      Averaging only helps when the individual models' MISTAKES are at least somewhat independent. Five
+      trees that all make the exact same mistake (highly correlated errors, as if they were all trained on
+      nearly identical data with no feature randomness) will average right back to that same mistake -
+      averaging identical wrong answers just gives you the wrong answer again. Five trees with genuinely
+      different mistakes can partially cancel each other out. This - not "more models" on its own - is why
+      Random Forest deliberately injects two kinds of randomness (bootstrap samples AND feature subsets).
+
+  - type: concept
+    title: "Real Random Forest Code"
+    content: >
+      ```python
+      from sklearn.ensemble import RandomForestClassifier
+
+      forest = RandomForestClassifier(
+          n_estimators=200,
+          max_depth=6,
+          min_samples_leaf=3,
+          random_state=42
+      )
+
+      forest.fit(X_train, y_train)
+      pred = forest.predict(X_test)
+      ```
+    sections:
+      - title: "n_estimators"
+        content: "How many trees to build (and later aggregate) - 200 here."
+      - title: "max_depth / min_samples_leaf"
+        content: "The exact same complexity controls from the last investigation, applied to every individual tree in the forest."
+      - title: "random_state"
+        content: "Fixes both the bootstrap sampling AND the feature-subset randomness, so the same code produces the same forest every time it's run."
+
+  - type: visualization
+    title: "Interactive Forest Lab"
+    component: ml_forest_fit_lab
+    require_completion: true
+    config:
+      instance_id: ml095_forest_controls
+      mode: controls
+      task: classification
+      feature_names: [distance, promised_days, order_value, age]
+      X_train:
+        - [5, 2, 89.99, 34]
+        - [8, 3, 45.50, 28]
+        - [3, 2, 32.10, 45]
+        - [22, 4, 150.00, 52]
+        - [6, 3, 210.00, 39]
+        - [28, 4, 60.25, 23]
+        - [4, 2, 40.00, 61]
+        - [31, 5, 95.75, 47]
+        - [7, 3, 22.30, 33]
+        - [15, 3, 175.00, 29]
+        - [9, 3, 55.00, 58]
+        - [25, 4, 130.00, 41]
+        - [6, 2, 48.90, 36]
+        - [12, 3, 205.00, 27]
+        - [33, 5, 70.00, 50]
+        - [5, 2, 38.40, 44]
+      y_train: [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+      X_test:
+        - [19, 4, 115.00, 31]
+        - [10, 3, 190.00, 55]
+        - [27, 4, 60.00, 22]
+        - [4, 2, 33.20, 48]
+      y_test: [1, 0, 1, 0]
+
+  - type: question
+    question: "Try n_estimators=1 vs. n_estimators=300 at the same depth. Did test accuracy keep improving all the way to 300, or did it level off?"
+    feedback: >
+      On real data, adding trees almost always helps at first, then the improvement levels off well before
+      huge numbers like 300 - there's a real computational cost (every extra tree must be trained and
+      stored) for a shrinking benefit. "More trees always improves accuracy" is not correct as a universal
+      claim - more trees usually stabilizes the ensemble's average, up to a point, not endlessly.
+
+  - type: concept
+    title: "Regression Forests Work the Same Way"
+    content: >
+      `RandomForestRegressor` follows the identical idea: many bootstrap-sampled, feature-randomized
+      regression trees, each producing its own numeric prediction, averaged together - exactly the
+      averaging arithmetic you already computed by hand above.
+
+  - type: visualization
+    title: "Forest Probabilities vs. a Single Tree"
+    component: ml_forest_fit_lab
+    require_completion: true
+    config:
+      instance_id: ml095_proba
+      mode: proba
+      task: classification
+      feature_names: [distance, promised_days, order_value, age]
+      class_names: ["On-time", "Late"]
+      X_train:
+        - [5, 2, 89.99, 34]
+        - [8, 3, 45.50, 28]
+        - [3, 2, 32.10, 45]
+        - [22, 4, 150.00, 52]
+        - [6, 3, 210.00, 39]
+        - [28, 4, 60.25, 23]
+        - [4, 2, 40.00, 61]
+        - [31, 5, 95.75, 47]
+        - [7, 3, 22.30, 33]
+        - [15, 3, 175.00, 29]
+        - [9, 3, 55.00, 58]
+        - [25, 4, 130.00, 41]
+        - [6, 2, 48.90, 36]
+        - [12, 3, 205.00, 27]
+        - [33, 5, 70.00, 50]
+        - [5, 2, 38.40, 44]
+      y_train: [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+      X_test:
+        - [19, 4, 115.00, 31]
+        - [10, 3, 190.00, 55]
+        - [27, 4, 60.00, 22]
+        - [4, 2, 33.20, 48]
+
+  - type: question
+    question: "The forest's predict_proba() output has far more distinct values than the single tree's. Does that mean the forest's probabilities are perfectly calibrated (e.g. a 0.7 really does mean '70% of the time')?"
+    feedback: >
+      No - finer granularity is not the same claim as calibration. A forest averaging many trees'
+      near-binary outputs produces smoother-LOOKING probabilities, but nothing here guarantees they match
+      real-world frequencies exactly. Treat them as a useful, more nuanced RANKING of confidence, not a
+      verified real-world percentage, unless calibration has actually been checked (a topic beyond this
+      investigation).
+
+  - type: text
+    title: "Independent Check: Manual Vote and Average"
+    content: >
+      Five NEW trees predict a category for one observation: Late, Late, On Time, Late, On Time. Separately,
+      three regression trees predict: 12.0, 14.5, 13.0.
+  - type: question
+    question: "What does the forest predict in each case? Show your counting/arithmetic."
+    feedback: >
+      Classification: Late=3, On Time=2 → forest predicts **Late**. Regression: (12.0 + 14.5 + 13.0) / 3 =
+      39.5 / 3 ≈ **13.17**.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN AND USE RANDOM FORESTS"
+    content: >
+      ✓ Explained bootstrap sampling and confirmed it neither guarantees every item appears nor excludes repeats
+
+      ✓ Defined bagging as bootstrap aggregating, with its full pipeline
+
+      ✓ Computed a real classification vote and a real regression average by hand
+
+      ✓ Explained why Random Forest adds random feature selection, not just bootstrap samples
+
+      ✓ Showed why averaging correlated (identical) errors doesn't help, while diverse errors partially cancel
+
+      ✓ Fit and controlled a real RandomForestClassifier, and rejected "more trees always improves accuracy"
+
+      ✓ Compared a single tree's and a forest's predict_proba() output without assuming calibration
+
+
+      Random Forests combine many varied trees so the final prediction is less dependent on any one tree's
+      quirks. But if the forest is harder to see inside, how do we understand what it's actually using?
+
+
+      Continuing this investigation: **Read the Model, Challenge the Model**

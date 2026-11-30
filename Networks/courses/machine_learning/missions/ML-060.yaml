@@ -1,0 +1,89 @@
+id: ML-060
+
+type: story
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Why the Test Set Must Wait"
+
+short_description: "Two teams, one test set. One team checks it constantly. Whose final score would you actually trust?"
+
+difficulty: beginner
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Understand why repeatedly consulting the test set during development contaminates its evaluation."
+  - "Connect test-set protection back to generalization and the train/validation/test split."
+
+concepts:
+  - "Test-set protection"
+  - "Generalization"
+
+stages:
+  - type: text
+    title: "Two Teams, Same Dataset"
+    content: >
+      **Team A** checks their model's test-set score after every single change they make, and keeps tweaking
+      until that score looks great.
+
+
+      **Team B** builds and tunes their model using only training and validation data, and looks at the test
+      set exactly once, at the very end, after every decision has already been finalized.
+
+  - type: question
+    question: "Before reading further - which team's final reported score do you think is more trustworthy, and why?"
+    feedback: >
+      Most people's instinct is Team B, and that instinct is correct - but it's worth noticing *why*: it's
+      not that Team A's model is necessarily worse, it's that Team A's reported test score no longer tells
+      you how the model performs on truly unseen data.
+
+  - type: text
+    title: "What Team A's Habit Actually Does"
+    content: >
+      Picture Team A's process over four rounds: Round 1 they try a model, check the test score, and it's
+      mediocre. Round 2 they adjust a setting *because* of what they saw on the test set, and the test score
+      improves. Round 3 they adjust again based on the new test score. Round 4 they pick whichever variant
+      scored highest on the test set.
+
+
+      By Round 4, the test set didn't just measure the model - it actively **shaped** every decision that
+      produced it. The final "great" test score reflects a model that was, in effect, partially fit to the
+      test set itself.
+
+  - type: question
+    question: "After four rounds like this, has Team A's test set stayed an untouched, independent final check? Why or why not?"
+    feedback: >
+      No. Even though no test *labels* were copied into training data, the test *score* itself repeatedly
+      influenced which decisions Team A kept - which is enough to compromise it as an honest final check.
+
+  - type: text
+    title: "The Key Idea"
+    content: >
+      **"If the test set repeatedly influences decisions, it is no longer functioning as an untouched final
+      check."** This is true even if you never look at a single test *label* directly - just seeing the
+      *score* repeatedly and reacting to it is enough to leak information from the test set into your
+      choices.
+
+  - type: question
+    question: "How does this connect back to what you learned about generalization, and to the three roles from ML-059's split?"
+    feedback: >
+      Generalization (from Arc 1) is about performance on genuinely unseen data. Validation exists precisely
+      so you have somewhere safe to make repeated comparisons *without* touching test - Team A's mistake was
+      using the test set for the job validation was supposed to do.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN WHY TEST-SET PROTECTION MATTERS"
+    content: >
+      ✓ Recognized that repeated test-score checking contaminates evaluation, even without touching labels
+
+      ✓ Connected test-set protection to generalization and to validation's real purpose
+
+
+      Next: this same idea - information leaking where it shouldn't - has a name, and a lot more shapes than
+      just "peeking at test scores."
+
+
+      Next: **The Leakage Detective**

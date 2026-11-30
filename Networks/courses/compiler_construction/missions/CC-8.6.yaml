@@ -1,0 +1,113 @@
+id: CC-8.6
+type: workshop
+arc: Arc 8 — Passing Information Through Code
+experience_number: '8.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "Write the Rules"
+short_description: "From graphs to syntax-directed definitions: take equations apart, write synthesized, inherited, environment, lookup and type rules from structured pieces, and assemble a rule set the engine verifies."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Read and write semantic equations as target, function and inputs."
+  - "Assemble rule sets that the engine judges by behaviour, not by text."
+  - "Classify definitions as S-attributed, L-attributed or neither, with evidence."
+concepts:
+  - Semantic Rule
+  - Rule Set
+  - L-Attributed Definition
+stages:
+  - type: visualization
+    title: "Picture to Rule"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: picture_to_rule
+
+  - type: visualization
+    title: "Equation Anatomy"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: equation_anatomy
+
+  - type: visualization
+    title: "Write a Synthesized Rule"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: write_synthesized
+
+  - type: visualization
+    title: "Write an Inherited Rule"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: write_inherited
+
+  - type: visualization
+    title: "Environment Rule"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: environment_rule
+
+  - type: visualization
+    title: "Symbol Lookup Rule"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: lookup_rule
+
+  - type: visualization
+    title: "Type Rule"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: type_rule
+
+  - type: visualization
+    title: "Expected-Type Rule"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: expected_rule
+
+  - type: visualization
+    title: "Rule Set Assembly"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: assemble_rules
+
+  - type: visualization
+    title: "Declarative Rule vs Evaluation Order"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: declarative_order
+
+  - type: visualization
+    title: "S vs L Rule Set"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: sl_rule_set
+
+  - type: visualization
+    title: "Semantic Rule Blueprint"
+    component: cc_arc8_m6_rules
+    require_completion: true
+    config:
+      mode: rule_blueprint
+
+  - type: completion
+    title: "Write the Rules: Complete"
+    content: >
+      ✓ Wrote rules from structured pieces, verified by the engine
+
+      ✓ Assembled complete rule sets
+
+      ✓ Classified definitions as S / L with evidence
+
+      Next: run the attribute engine and repair a broken flow.

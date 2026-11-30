@@ -1,0 +1,581 @@
+id: MLX-4.3
+type: investigation
+arc: 'Arc 4 — Regression: Predicting Numbers'
+experience_number: '4.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 6
+title: How Good Is Our Model?
+short_description: One model, five different scorecards - and they don't all tell the same story.
+difficulty: intermediate
+estimated_time: 85
+prerequisites: []
+objectives:
+- Apply the MSE formula by hand, with every intermediate step shown.
+- Correctly interpret MSE as an average SQUARED error, not a direct error-units number.
+- Apply RMSE = √MSE and understand why the square root returns error to the target's original units.
+- Connect RMSE back to Arc 1's MAE as another way of summarizing prediction error.
+- Choose an appropriate error metric based on what a situation actually requires.
+- Avoid treating any single metric as universally superior.
+- Compute MAE, MSE, and RMSE on both training and test data for a real fitted model.
+- Reinforce that test performance, not training performance, is what actually matters.
+- Build intuition for R² as a relative measure against a mean-baseline before seeing the formula.
+- Apply the R² formula by hand on a tiny dataset.
+- Avoid interpreting R² as an accuracy percentage.
+- Compare a regression model against a mean-prediction baseline using MAE and MSE.
+- Understand why a model must earn its complexity over a simple reference.
+concepts:
+- Mean Squared Error
+- Root Mean Squared Error
+- MAE
+- MSE
+- RMSE
+- Test performance
+- R²
+- Coefficient of determination
+- Baseline
+source_activity_ids:
+- ML-076
+- ML-077
+- ML-078
+- ML-084
+- ML-085
+- ML-086
+stages:
+- type: text
+  title: One Number for the Whole Model
+  content: 'The last activity squared individual errors. **Mean Squared Error (MSE)** takes this further:
+    square every residual in the whole dataset, then average them into a single number that summarizes
+    the model''s overall error.
+
+    '
+- type: concept
+  title: The Formula
+  content: '`MSE = (1/n) Σ(y − ŷ)²`'
+  sections:
+  - title: n
+    content: The number of observations.
+  - title: y
+    content: Each actual value.
+  - title: ŷ (y-hat)
+    content: Each predicted value.
+  - title: Σ (sigma)
+    content: Sum across all observations - add up every squared residual.
+  - title: MSE
+    content: The mean (average) of all those squared residuals.
+- type: visualization
+  title: Work Through a Worked Example
+  component: ml_mse_rmse_lab
+  require_completion: true
+  config:
+    instance_id: ml076_mse
+    section: mse_guided
+- type: concept
+  title: The Interpretation Trap
+  content: '**MSE is measured in squared units.** If delivery_time is in minutes, MSE is in minutes².
+    It is NOT correct to say "the model is off by 5.67 minutes" - that number is in the wrong units entirely,
+    and mixing them up is one of the most common regression misconceptions.
+
+    '
+- type: choice
+  question: MSE = 5.67 for a model predicting delivery_time in minutes. Which statement is correct?
+  options:
+  - The model's predictions are off by 5.67 minutes on average
+  - 5.67 is a squared-units summary of error - it needs a further step before it means 'X minutes'
+  - 5.67 means the model is 94.33% accurate
+  correct: 1
+  feedback_correct: Right - MSE stays in squared units. Turning it back into minutes is exactly what the
+    next activity does.
+  feedback_incorrect: MSE is in squared units (minutes², here) - it can't be read directly as 'off by
+    5.67 minutes.' That conversion needs one more step, coming next.
+- type: text
+  title: YOU CAN NOW CALCULATE MSE
+  content: '✓ Applied MSE = (1/n)Σ(y−ŷ)² with every step shown
+
+    ✓ Avoided the "MSE = minutes of error" misconception
+
+
+    Next: get back to the original units.
+
+
+    Continuing this investigation: **RMSE: Back to the Original Units**
+
+    '
+- type: text
+  title: One More Step
+  content: 'From the last activity: `MSE ≈ 5.67` (minutes²). To get back to plain minutes, take the square
+    root.
+
+    '
+- type: concept
+  title: The Formula
+  content: '`RMSE = √MSE`'
+  sections:
+  - title: Why square root undoes squaring
+    content: 'MSE squared the units when it squared each residual. Taking the square root of the whole
+      thing reverses that - RMSE lands back in the target''s original units (minutes, here), not squared
+      minutes.
+
+      '
+- type: visualization
+  title: Continue the Worked Example
+  component: ml_mse_rmse_lab
+  require_completion: true
+  config:
+    instance_id: ml077_rmse
+    section: rmse_guided
+- type: concept
+  title: Interpreting RMSE Carefully
+  content: 'RMSE ≈ 2.38 minutes is a genuine, in-units error summary - but it''s still a single overall
+    number, not a per-prediction guarantee.
+
+    '
+  sections:
+  - title: What it does NOT mean
+    content: It does NOT mean "every single prediction is off by exactly 2.38 minutes." Some predictions
+      are closer, some are further - RMSE (like MSE) especially reflects the influence of any larger individual
+      errors.
+- type: visualization
+  title: 'Independent Practice: A New Triple'
+  component: ml_mse_rmse_lab
+  require_completion: true
+  config:
+    instance_id: ml077_practice
+    section: practice
+- type: concept
+  title: 'Reinforcement: RMSE vs. MAE'
+  content: 'Recall MAE from Arc 1 - the average of |actual − predicted|, also in the target''s original
+    units. RMSE and MAE both answer "how big is the typical error?", but they answer it differently: MAE
+    treats every error equally per unit, while RMSE (through its MSE foundation) reacts more strongly
+    to a few large errors.
+
+    '
+- type: text
+  title: YOU CAN NOW CALCULATE AND INTERPRET RMSE
+  content: '✓ Applied RMSE = √MSE and returned to the target''s original units
+
+    ✓ Avoided treating RMSE as a per-prediction guarantee
+
+    ✓ Connected RMSE back to MAE from Arc 1
+
+
+    Next: MAE, MSE, or RMSE - when would you reach for each?
+
+
+    Continuing this investigation: **MAE, MSE, or RMSE?**
+
+    '
+- type: text
+  title: Three Tools, Different Jobs
+  content: 'You now know MAE (Arc 1), MSE, and RMSE. None of them is "the correct one" - each answers
+    a slightly different question.
+
+    '
+- type: choice
+  question: A manager wants an error number expressed directly in minutes, easy to explain to non-technical
+    stakeholders. Which metric fits best?
+  options:
+  - MSE, because bigger numbers seem more precise
+  - MAE or RMSE - both are in the target's original units
+  - None of them can be expressed in minutes
+  correct: 1
+  feedback_correct: Right - MSE is in squared units and is awkward to explain directly. MAE and RMSE both
+    land back in minutes, making them easier to communicate.
+  feedback_incorrect: MSE stays in squared units, which is hard to explain plainly. MAE and RMSE both
+    return to the original units (minutes) and are easier to communicate.
+- type: choice
+  question: A logistics team says a single 60-minute-late delivery is far more damaging than several 5-minute
+    delays combined. Which metric penalizes that one large error more heavily?
+  options:
+  - MAE - treats every unit of error the same regardless of size
+  - MSE or RMSE - large errors get squared, which penalizes them disproportionately
+  correct: 1
+  feedback_correct: Right - since MSE/RMSE both square each error before averaging, a single large error
+    contributes disproportionately more than several small ones.
+  feedback_incorrect: MAE treats a 60-minute error and 12 five-minute errors as equally 'bad' in total.
+    MSE/RMSE punish the single large error harder because of the squaring.
+- type: choice
+  question: A dataset has a few extreme, likely data-quality outlier errors that shouldn't dominate the
+    evaluation. Which metric is more robust to a few extreme errors?
+  options:
+  - MAE - it doesn't square errors, so one huge error doesn't dominate the total as much
+  - MSE or RMSE - squaring makes them more robust to outliers
+  correct: 0
+  feedback_correct: Right - because MAE doesn't square errors, a handful of extreme errors have less disproportionate
+    influence on the final number compared to MSE/RMSE.
+  feedback_incorrect: MSE/RMSE are actually MORE sensitive to extreme errors, not less, because of the
+    squaring. MAE is the more robust choice here.
+- type: question
+  question: 'Summarize, in your own words: when would you reach for MAE, and when would you reach for
+    MSE/RMSE?'
+  feedback: 'Strong answers mention: MAE when you want a plain, robust, in-units error summary, or when
+    extreme errors shouldn''t dominate the evaluation. MSE/RMSE when large errors are genuinely more costly
+    and should be penalized more heavily, or when the metric feeds into an optimization process (like
+    fitting a model) where squaring has useful mathematical properties.
+
+    '
+- type: concept
+  title: No Universal Winner
+  content: 'This mirrors Arc 3''s normalization-vs-standardization lesson: the right metric depends on
+    what actually matters for the specific problem, never a fixed rule.
+
+    '
+- type: text
+  title: YOU CAN NOW CHOOSE BETWEEN REGRESSION METRICS
+  content: '✓ Matched MAE, MSE, and RMSE to situations where each fits best
+
+    ✓ Explained your reasoning rather than memorizing a rule
+
+
+    You now have the tools to evaluate a fitted line. Next: how does a model actually get fit in the first
+    place?
+
+
+    Continuing this investigation: **Meet the Cost Function**
+
+    '
+- type: text
+  title: Fitting Isn't Evaluating
+  content: 'A model can fit its training data closely and still perform differently on data it hasn''t
+    seen. This is exactly Arc 1''s generalization lesson and Arc 3''s train/test discipline, applied to
+    a real regression model.
+
+    '
+- type: visualization
+  title: Evaluate on Train and Test
+  component: ml_regression_eval_lab
+  require_completion: true
+  config:
+    instance_id: ml084_eval
+    train_x:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 6
+    - 8
+    - 9
+    train_y:
+    - 13
+    - 16
+    - 21
+    - 24
+    - 32
+    - 40
+    - 42
+    test_x:
+    - 5
+    - 7
+    - 10
+    test_y:
+    - 27
+    - 34
+    - 47
+    x_label: distance_km
+    y_label: delivery_time
+- type: concept
+  title: Test Performance Matters
+  content: 'A model is only genuinely useful if it performs reasonably on data it never trained on. Reporting
+    only training error - or worse, only training error that looks impressively low - can be actively
+    misleading, exactly as Arc 3''s data-leakage lesson warned.
+
+    '
+- type: question
+  question: If a model's training MAE is very low but its test MAE is much higher, what might that suggest?
+  feedback: 'This gap suggests the model may be overfitting - fitting quirks of the training data specifically,
+    rather than the general underlying relationship - which is exactly the pattern Arc 1 warned about
+    with training vs. test error.
+
+    '
+- type: text
+  title: YOU CAN NOW EVALUATE REGRESSION PERFORMANCE
+  content: '✓ Computed MAE, MSE, and RMSE on both training and test data
+
+    ✓ Compared them and reasoned about the gap
+
+
+    Next: a different kind of evaluation question - not "how big is the error" but "how much does the
+    model actually explain?"
+
+
+    Continuing this investigation: **Meet R²**
+
+    '
+- type: text
+  title: A Different Kind of Question
+  content: 'MAE, MSE, and RMSE all answer "how big is the error?" R² answers something different: **"how
+    much of the variation in the target does this model explain, relative to a simple baseline?"**
+
+    '
+- type: concept
+  title: The Baseline Behind R²
+  content: 'The baseline R² compares against is the simplest possible model: predicting the **mean** target
+    for everyone, every time. If your model''s errors are much smaller than that baseline''s errors, R²
+    is close to 1. If your model is barely better than just guessing the mean, R² is close to 0.
+
+    '
+- type: visualization
+  title: Work Through the Formula
+  component: ml_r2_lab
+  require_completion: true
+  config:
+    instance_id: ml085_r2
+- type: concept
+  title: The Formula, Now That You've Computed It
+  content: '`R² = 1 − (SS_res / SS_tot)`'
+  sections:
+  - title: SS_res
+    content: Sum of squared residuals - how far off the MODEL's own predictions are.
+  - title: SS_tot
+    content: Total sum of squares - how far actual values are from their overall MEAN (the baseline).
+  - title: R² near 1
+    content: The model explains much of the variation the mean-only baseline couldn't.
+  - title: R² near 0
+    content: The model isn't doing much better than the baseline, in this relative sense.
+- type: choice
+  question: A model has R² = 0.8. Which statement is correct?
+  options:
+  - The model is 80% accurate
+  - The model correctly predicts 80% of observations exactly
+  - The model explains a large share of the target's variation relative to a mean-only baseline - not
+    a percentage of 'correct' predictions
+  correct: 2
+  feedback_correct: Right - R² is a relative variation-explained measure, not an accuracy percentage,
+    and not a count of 'correct' predictions.
+  feedback_incorrect: R² = 0.8 does NOT mean 80% accuracy or 80% of predictions being exactly correct
+    - it's a relative measure of explained variation against a mean-only baseline.
+- type: text
+  title: YOU CAN NOW CALCULATE AND INTERPRET R²
+  content: '✓ Built R² step by step from SS_tot and SS_res
+
+    ✓ Correctly rejected the "R² = accuracy" misconception
+
+
+    Next: make the mean-only baseline itself part of your evaluation process.
+
+
+    Continuing this investigation: **The Baseline Challenge**
+
+    '
+- type: text
+  title: A Familiar Dataset, One More Comparison
+  content: 'Remember these numbers from Arc 1''s error calculator? Same deliveries, same predictions -
+    now compared against the simplest possible baseline: predicting the mean delivery time for every single
+    order.
+
+    '
+- type: visualization
+  title: Model vs. Baseline
+  component: ml_baseline_challenge
+  require_completion: true
+  config:
+    instance_id: ml086_baseline
+    actual:
+    - 30
+    - 42
+    - 35
+    - 50
+    model_predicted:
+    - 29
+    - 44
+    - 34
+    - 53
+- type: concept
+  title: Why Baselines Matter
+  content: '**A model should earn its complexity by improving over a simple reference.** A regression
+    model takes real effort to build, tune, and maintain. If it can''t beat "just predict the average,"
+    that effort isn''t paying off - regardless of how sophisticated the model sounds.
+
+    '
+  sections:
+  - title: This isn't optional
+    content: Every serious regression evaluation should include this comparison - it's cheap to compute
+      and immediately tells you whether the model is doing real work.
+- type: text
+  title: YOU CAN NOW EVALUATE A MODEL AGAINST A BASELINE
+  content: '✓ Computed baseline MAE and MSE from predicting the mean
+
+    ✓ Compared them honestly against a real model''s performance
+
+
+    Next: a question this arc has been quietly avoiding - HOW do you pick between several candidate models
+    in the first place, without cheating?
+
+    '
+- type: text
+  title: 'Three Models Walk Into a Review'
+  content: 'You have three trained models for the same problem. Each has a training error already computed.'
+- type: choice
+  question: 'Model A trains to error 2. Model B trains to error 1. Model C trains to error 0. Based ONLY on these training numbers, which would you deploy?'
+  options:
+  - 'Model C - lowest training error'
+  - 'Not enough information yet - training error alone can''t tell you which one actually generalizes'
+  correct: 1
+  feedback_correct: Right - and this should feel familiar from Arc 1. Model C's suspiciously perfect training
+    error (0) is exactly the shape of memorization, not necessarily the shape of the best model.
+  feedback_incorrect: Training error alone is not enough - Arc 1 already showed that the model with the
+    lowest TRAINING error is often the one that memorized rather than generalized. You need to see how
+    each model does on data it didn't train on.
+- type: concept
+  title: 'Training, Validation, and Test: Three Different Jobs'
+  content: 'Arc 3 introduced these three roles. Here''s exactly how they interact when CHOOSING a model,
+    not just evaluating one.'
+  sections:
+  - title: Training data
+    content: Used to learn a model's parameters - the coefficients, the fitted line itself.
+  - title: Validation data
+    content: Used to choose AMONG models or settings - which of several candidates looks best on data none
+      of them trained on.
+  - title: Test data
+    content: Used exactly once, after every choice has already been made, to report an honest final estimate
+      of real-world performance.
+- type: visualization
+  title: 'The Pipeline, Visually'
+  component: step_sequence
+  config:
+    steps:
+    - icon: 📦
+      label: Data
+      caption: full dataset
+    - icon: 🏋️
+      label: Train
+      caption: learn parameters
+    - icon: 🧪
+      label: Validate
+      caption: choose model/settings
+    - icon: ✅
+      label: Test
+      caption: final, one-time check
+- type: question
+  question: 'Why can''t validation and test both just be "the same held-out set, checked as many times as you like"?'
+  feedback: 'This is Arc 3''s leakage lesson again, applied here: the moment a held-out set influences a
+    CHOICE (which model, which setting), it stops being a clean, untouched final check. Validation exists
+    specifically so that repeated comparisons have somewhere safe to happen, leaving test genuinely unseen
+    until the very end.'
+- type: text
+  title: 'A Concrete Model-Selection Challenge'
+  content: 'Three regression models, same problem. All three numbers below are already computed for each
+    one - you just have to decide with them.'
+- type: visualization
+  title: 'Choose Using Validation Only'
+  component: ml_validation_lab
+  require_completion: true
+  config:
+    instance_id: ml0430_select
+    mode: model_select
+    models:
+      - {name: "Model A", train: 2, validation: 5, test: 6}
+      - {name: "Model B", train: 1, validation: 4, test: 5}
+      - {name: "Model C", train: 0, validation: 9, test: 12}
+- type: question
+  question: 'Model C had the LOWEST training error (0) of all three, yet Model B was the right choice.
+    What does Model C''s validation error of 9 (against a training error of 0) reveal about it?'
+  feedback: 'A huge gap between training error (0) and validation error (9) is the exact signature of overfitting
+    from Arc 1 - Model C memorized its training data and generalizes badly. Model B''s training and validation
+    errors are much closer together (1 vs. 4), which is why it was both the validation-based choice and,
+    once revealed, also had the best test error here.'
+- type: concept
+  title: 'A Single Validation Split Has a Weakness'
+  content: 'Which examples happen to land in your one validation set is partly a matter of chance. A model
+    that looks great against this particular validation set might look worse against a different, equally
+    valid one.'
+- type: text
+  title: 'The Fix: Let Every Example Take a Turn'
+  content: 'Instead of one fixed validation set, split the training data into several equal "folds." Train
+    on all but one fold, validate on the one left out - then rotate, so every fold gets a turn as the validation
+    set exactly once. This is **k-fold cross-validation**.'
+- type: visualization
+  title: 'Step Through 5 Folds'
+  component: ml_validation_lab
+  require_completion: true
+  config:
+    instance_id: ml0430_kfold
+    mode: kfold
+    fold_examples:
+      - ["E01", "E02"]
+      - ["E03", "E04"]
+      - ["E05", "E06"]
+      - ["E07", "E08"]
+      - ["E09", "E10"]
+    fold_scores: [0.82, 0.78, 0.85, 0.81, 0.84]
+- type: question
+  question: 'The five fold scores were 0.82, 0.78, 0.85, 0.81, 0.84, averaging to 0.82. Why report this
+    average instead of just the score from a single train/validation split?'
+  feedback: 'A single split''s score depends partly on which examples happened to land in validation - the
+    average across 5 different, non-overlapping validation folds is a far more stable, trustworthy estimate
+    of how the model actually performs, since no single unlucky (or lucky) split can dominate the result.
+    The final test set is still checked separately, exactly once, after cross-validation has already been
+    used to choose the model or settings.'
+- type: concept
+  title: 'A Tiny Real Implementation'
+  content: 'In real code, this looks like:'
+  sections:
+  - title: The code
+    content: "```python\nfrom sklearn.model_selection import cross_val_score\n\nscores = cross_val_score(\n    model,\n    X_train,\n    y_train,\n    cv=5\n)\n```"
+  - title: What each piece means
+    content: "`cv=5` means 5 folds, exactly like the 5 you just stepped through by hand. `scores` is an array of 5 numbers - one per fold, just like the fold scores above. `scores.mean()` gives the single averaged number you'd actually report or compare across models. Note X_train/y_train here - cross-validation happens entirely within the training data; the test set still isn't touched."
+- type: text
+  title: 'Selection Is Not Evaluation'
+  content: 'One more time, because it''s the whole point: **validation (or cross-validation) is for CHOOSING
+    between models and settings. Test is for the final, honest ESTIMATE of real-world performance, checked
+    once.** Mixing the two roles is exactly what makes a reported score untrustworthy.'
+- type: text
+  title: 'A Real-World Choice, Not Just a Number'
+  content: 'Model A: cross-validation score 0.91, but it''s a complex model that''s slow to run and hard
+    to explain to a non-technical stakeholder. Model B: cross-validation score 0.89, simple and fast, and
+    its predictions are easy to explain.'
+- type: question
+  question: 'Would you automatically deploy Model A because 0.91 beats 0.89? What might make Model B the better real-world choice anyway?'
+  feedback: 'Not automatically - a 0.02 difference is small, and if the deployment context values speed,
+    interpretability, or maintenance cost, Model B could easily be the right practical choice despite its
+    slightly lower validation score. The highest validation score is strong evidence, not an automatic verdict
+    - exactly like Arc 1''s complexity lesson, the right choice depends on more than one number.'
+- type: choice
+  question: 'True or False: once you''ve run cross-validation, you no longer need a separate test set.'
+  options:
+  - 'True - cross-validation already checks generalization'
+  - 'False - cross-validation still happens using only the training data; the test set is still needed as the final, untouched check'
+  correct: 1
+  feedback_correct: Right. Cross-validation makes model SELECTION more reliable - it doesn't replace the
+    final, one-time honesty check that only an untouched test set can provide.
+  feedback_incorrect: False. Cross-validation improves how you CHOOSE a model, using only training data
+    - it does not replace the test set's role as the final, untouched check.
+- type: choice
+  question: 'True or False: using more folds (say, 20 instead of 5) is always better.'
+  options:
+  - 'True - more folds always means a better estimate'
+  - 'False - more folds costs more computation, and the improvement in reliability shrinks well before folds=20 for most problems'
+  correct: 1
+  feedback_correct: Right. More folds isn't free - each additional fold means training the model again from
+    scratch. 5 or 10 folds is a common, practical default, not "more is strictly better."
+  feedback_incorrect: False. More folds means more computation (the model must be retrained once per fold),
+    and the reliability gain flattens out well before very high fold counts for most problems - it is not
+    a "more is always better" setting.
+- type: concept
+  title: 'Closing the Loop Back to Arc 1'
+  content: 'Remember Arc 1''s "Find the Sweet Spot" - the intuition that the right complexity depends on
+    the data, with a promise that "techniques for choosing complexity more carefully" would come later?
+    This is that technique: validation and cross-validation are exactly how you choose complexity (or any
+    other setting) using evidence, instead of guessing or peeking at the test set.'
+- type: completion
+  title: YOU CAN NOW SELECT A MODEL RESPONSIBLY
+  content: '✓ Distinguished training, validation, and test by their actual JOB, not just their name
+
+    ✓ Chose a model using validation only, then revealed test results exactly once
+
+    ✓ Recognized overfitting from a train/validation gap, before ever touching test
+
+    ✓ Stepped through 5-fold cross-validation and computed the mean validation score by hand
+
+    ✓ Read a real `cross_val_score(model, X_train, y_train, cv=5)` call and explained every piece
+
+    ✓ Rejected "cross-validation replaces the test set" and "more folds is always better"
+
+    ✓ Weighed a real-world tradeoff instead of automatically picking the highest score
+
+
+    Next: look past the summary numbers - what do the residuals themselves look like?
+
+
+    Continuing this investigation: **Look at the Residuals**
+
+    '

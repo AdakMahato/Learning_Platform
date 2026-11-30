@@ -1,0 +1,252 @@
+id: MLX-10.6
+
+type: investigation
+
+arc: "Arc 10 — Make the Model Better"
+
+experience_number: "10.6"
+
+experience_index_in_arc: 6
+
+experience_count_in_arc: 7
+
+title: "Build the Real Pipeline"
+
+short_description: "How can different feature types be prepared safely, in one workflow, without ever leaking?"
+
+difficulty: advanced
+
+estimated_time: 50
+
+prerequisites: []
+
+objectives:
+  - "Explain why numerical and categorical columns need different transformers, and build a real ColumnTransformer that applies them correctly."
+  - "Fit a real Pipeline end to end and explain exactly why it prevents preprocessing leakage structurally."
+  - "Explain handle_unknown='ignore' using a real unseen category, without a crash."
+  - "Read and explain the model__parameter syntax for searching a Pipeline's hyperparameters."
+
+concepts:
+  - "ColumnTransformer"
+  - "Pipeline"
+  - "Unknown categories"
+  - "model__parameter syntax"
+
+stages:
+  - type: text
+    title: "Mixed Data"
+    content: >
+      A customer table: `age` (numerical), `income` (numerical), `orders` (numerical), `region`
+      (categorical), `device` (categorical).
+  - type: question
+    question: "Can the exact same transformation - say, StandardScaler - be applied directly to all five columns at once?"
+    feedback: >
+      No - StandardScaler expects numbers it can center and scale; region and device are text categories
+      with no numeric meaning to scale. Numerical and categorical columns need genuinely different
+      preparation, applied to the right columns each.
+
+  - type: concept
+    title: "Two Branches"
+    content: >
+      Numerical columns → `StandardScaler`. Categorical columns → `OneHotEncoder`. Both branches run, then
+      recombine into one transformed feature matrix, which is what actually reaches the model.
+  - type: visualization
+    title: "The Recombination Flow"
+    component: pipeline_diagram
+    config:
+      orientation: vertical
+      steps:
+        - {icon: "🔢", label: "Numerical columns", caption: "age, income, orders → StandardScaler"}
+        - {icon: "🏷️", label: "Categorical columns", caption: "region, device → OneHotEncoder"}
+        - {icon: "🧩", label: "Recombine", caption: "both branches' outputs joined into one matrix"}
+        - {icon: "🤖", label: "Model", caption: "trained on the combined, transformed matrix"}
+
+  - type: concept
+    title: "Revisit: The Ordinal-Encoding Trap"
+    content: >
+      Recall North=1, South=2, East=3, West=4 (Arc 3, Arc 8.3). A model that reads numbers as ORDERED
+      quantities would treat West as "3 more" than North - a false ordering invented purely by which
+      number a region happened to be assigned. This is exactly why categorical columns need
+      OneHotEncoder, not a raw numeric relabeling, whenever the categories have no genuine order.
+
+  - type: concept
+    title: "ColumnTransformer"
+    content: >
+      ```python
+      from sklearn.compose import ColumnTransformer
+      from sklearn.preprocessing import StandardScaler, OneHotEncoder
+
+      preprocessor = ColumnTransformer(transformers=[
+          ("num", StandardScaler(), numeric_features),
+          ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_features),
+      ])
+      ```
+    sections:
+      - title: "Reading the tuple"
+        content: "Each transformer entry is (a NAME you choose, the transformer OBJECT, the LIST of column names/indices it applies to). ColumnTransformer runs each one on only its assigned columns, then concatenates every result into one matrix."
+
+  - type: visualization
+    title: "Run a Real ColumnTransformer"
+    component: ml_pipeline_lab
+    require_completion: true
+    config:
+      instance_id: ml106_ct
+      mode: columntransformer
+      numeric_features: [age, income, orders]
+      categorical_features: [region, device]
+      X_train:
+        - [34, 89.99, 2, "North", "Mobile"]
+        - [28, 45.50, 1, "South", "Desktop"]
+        - [45, 32.10, 3, "East", "Tablet"]
+        - [52, 150.00, 4, "West", "Mobile"]
+        - [39, 210.00, 1, "North", "Desktop"]
+        - [23, 60.25, 2, "South", "Mobile"]
+        - [61, 40.00, 5, "East", "Desktop"]
+        - [47, 95.75, 1, "West", "Tablet"]
+      y_train: [0, 0, 0, 1, 0, 1, 0, 1]
+      X_test:
+        - [29, 55.00, 3, "North", "Tablet"]
+        - [58, 130.00, 4, "South", "Mobile"]
+        - [36, 48.90, 2, "Central", "Mobile"]
+      y_test: [0, 1, 0]
+
+  - type: question
+    question: "The training data only ever saw North, South, East, and West. The last test row has region='Central' - a category the encoder has NEVER seen. What happened when you ran it, instead of crashing?"
+    feedback: >
+      With handle_unknown=\"ignore\", the unseen category produces an all-zero block across every one-hot
+      column for region, instead of raising an error - the row still transforms and can still be predicted
+      on, it simply carries no region-specific signal for that one observation. Without this setting,
+      a genuinely new category at prediction time would crash the whole pipeline.
+
+  - type: concept
+    title: "Pipeline"
+    content: >
+      ```python
+      from sklearn.pipeline import Pipeline
+      from sklearn.linear_model import LogisticRegression
+
+      pipeline = Pipeline(steps=[
+          ("preprocess", preprocessor),
+          ("model", LogisticRegression(max_iter=1000)),
+      ])
+      ```
+    sections:
+      - title: "fit() does two things in one call"
+        content: "pipeline.fit(X_train, y_train) fits the ColumnTransformer's scaler/encoder on X_train ONLY, transforms X_train, then fits the model on the result - one call, correct order, every time."
+      - title: "predict() reuses what fit() learned"
+        content: "pipeline.predict(X_test) applies the SAME already-fitted scaler/encoder to X_test - never refitting on it - then asks the already-fitted model to predict."
+
+  - type: visualization
+    title: "Fit the Real Pipeline and Predict"
+    component: ml_pipeline_lab
+    require_completion: true
+    config:
+      instance_id: ml106_pipeline
+      mode: full_pipeline
+      numeric_features: [age, income, orders]
+      categorical_features: [region, device]
+      X_train:
+        - [34, 89.99, 2, "North", "Mobile"]
+        - [28, 45.50, 1, "South", "Desktop"]
+        - [45, 32.10, 3, "East", "Tablet"]
+        - [52, 150.00, 4, "West", "Mobile"]
+        - [39, 210.00, 1, "North", "Desktop"]
+        - [23, 60.25, 2, "South", "Mobile"]
+        - [61, 40.00, 5, "East", "Desktop"]
+        - [47, 95.75, 1, "West", "Tablet"]
+      y_train: [0, 0, 0, 1, 0, 1, 0, 1]
+      X_test:
+        - [29, 55.00, 3, "North", "Tablet"]
+        - [58, 130.00, 4, "South", "Mobile"]
+        - [36, 48.90, 2, "Central", "Mobile"]
+      y_test: [0, 1, 0]
+
+  - type: concept
+    title: "BAD Order vs. GOOD Order, One More Time"
+    content: >
+      **BAD:** fit a scaler on the FULL dataset → split. **GOOD:** split → `pipeline.fit(X_train, y_train)`
+      (which fits preprocessing on train only, internally) → `pipeline.predict(X_test)`. A real Pipeline
+      makes the GOOD order structurally automatic - there is no step where you could accidentally fit
+      anything on test data, because the object simply never sees test data during `fit()`.
+
+  - type: concept
+    title: "Do Trees Need This Same Scaling?"
+    content: >
+      Recall Arc 9: a tree's split condition is `feature ≤ threshold` - it never computes a distance the
+      way K-means does, so raw feature SCALE generally doesn't change which splits it prefers.
+    sections:
+      - title: "This does NOT mean 'no preprocessing needed'"
+        content: "A tree-based Pipeline can usually skip StandardScaler on its numeric branch - but it still needs correct data types, still needs categorical columns handled somehow (many implementations still expect numeric input), still needs leakage-safe fitting, and still needs a properly designed feature set. 'Doesn't need scaling for this one reason' is not the same claim as 'needs no preprocessing at all.'"
+
+  - type: text
+    title: "The Payoff: Pipeline + GridSearchCV"
+    content: >
+      `param_grid = {\"model__C\": [0.01, 0.1, 1, 10]}` - searching the LogisticRegression step's `C`
+      parameter, while every candidate still gets fully correct, leakage-safe preprocessing automatically.
+  - type: visualization
+    title: "Search Inside a Real Pipeline"
+    component: ml_pipeline_lab
+    require_completion: true
+    config:
+      instance_id: ml106_search
+      mode: pipeline_search
+      numeric_features: [age, income, orders]
+      categorical_features: [region, device]
+      X_train:
+        - [34, 89.99, 2, "North", "Mobile"]
+        - [28, 45.50, 1, "South", "Desktop"]
+        - [45, 32.10, 3, "East", "Tablet"]
+        - [52, 150.00, 4, "West", "Mobile"]
+        - [39, 210.00, 1, "North", "Desktop"]
+        - [23, 60.25, 2, "South", "Mobile"]
+        - [61, 40.00, 5, "East", "Desktop"]
+        - [47, 95.75, 1, "West", "Tablet"]
+      y_train: [0, 0, 0, 1, 0, 1, 0, 1]
+      param_grid: {"model__C": [0.01, 0.1, 1, 10]}
+      cv: 4
+      scoring: accuracy
+
+  - type: question
+    question: "What does 'model__C' actually mean, symbol by symbol?"
+    feedback: >
+      `model` is the STEP NAME chosen when the Pipeline was built (`(\"model\", LogisticRegression(...))`).
+      `C` is that step's own parameter. The double underscore is scikit-learn's way of saying "reach INTO
+      the step named 'model' and set its 'C' parameter" - necessary because a Pipeline can contain several
+      named steps, each with its own parameters, and the search needs to know exactly which one to tune.
+
+  - type: text
+    title: "Independent Pipeline Task"
+    content: >
+      Given: numeric columns `[hours_studied, previous_score]`, categorical column `[study_group]`
+      (values: "Solo", "Pair", "Group"), and a LogisticRegression model.
+  - type: question
+    question: "Describe, step by step, the ColumnTransformer and Pipeline you'd build for this - naming every piece and explaining why each step exists."
+    feedback: >
+      A complete answer: ColumnTransformer with a "num" branch (StandardScaler on hours_studied,
+      previous_score) and a "cat" branch (OneHotEncoder with handle_unknown="ignore" on study_group,
+      since a genuinely new study_group value could appear later) → Pipeline chaining that preprocessor
+      with ("model", LogisticRegression()) → fit on X_train/y_train only → predict on X_test, with every
+      learned statistic coming from training data alone. If searching, a param_grid like
+      {"model__C": [...]} would tune C without ever risking leaking test data into preprocessing.
+
+  - type: completion
+    title: "YOU CAN NOW BUILD A REAL, LEAKAGE-SAFE MIXED-TYPE PIPELINE"
+    content: >
+      ✓ Built a real ColumnTransformer routing numeric and categorical columns to the correct transformer
+
+      ✓ Watched a genuinely unseen category transform safely instead of crashing, via handle_unknown="ignore"
+
+      ✓ Fit a real Pipeline end to end and explained exactly why its fit/predict split prevents preprocessing leakage
+
+      ✓ Explained why trees generally skip scaling without concluding they need NO preprocessing at all
+
+      ✓ Read and explained the model__parameter naming convention for searching inside a Pipeline
+
+      ✓ Designed a complete ColumnTransformer + Pipeline for an unfamiliar mixed-type problem
+
+
+      A real ML pipeline is not just cleaner code - it protects the experiment and ensures each feature
+      type is treated appropriately. Now prove that you can improve a model without fooling yourself.
+
+
+      Continuing this investigation: **Improve the Model, Prove It**

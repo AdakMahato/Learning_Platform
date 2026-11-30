@@ -1,0 +1,104 @@
+id: CC4-M5
+type: lab
+arc: Arc 4 — Let the Network Grow
+experience_number: '4.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Build a Cascade, Not a Tower
+short_description: See that a later candidate reads the raw input and every earlier hidden unit, calculate such an activation, audition against refreshed residuals, install
+  a second unit, compare design matrices and parameters, replay growth snapshots, and contrast with a fixed hidden layer.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- List the signals available to the next candidate.
+- Calculate an activation that depends on an earlier hidden unit.
+- Show that output coefficients change while earlier incoming weights stay identical.
+- Compare cascade growth with a fixed hidden layer.
+stages:
+- type: visualization
+  design_id: CC4-M5-S1
+  title: What can the next candidate read?
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: cascade
+    view: signals
+    intro: The raw input and every installed hidden activation.
+- type: visualization
+  design_id: CC4-M5-S2
+  title: A candidate that reads H1
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: cascade
+    view: calc
+    intro: From x and H1 to the candidate's activation, step by step.
+- type: visualization
+  design_id: CC4-M5-S3
+  title: Audition on refreshed residuals
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: cascade
+    view: audition
+    intro: H1 changed the predictions, so the residuals - and the pool - are new.
+- type: visualization
+  design_id: CC4-M5-S4
+  title: Install the second unit
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: cascade
+    view: install
+    intro: A deeper graph with both units' incoming weights frozen.
+- type: visualization
+  design_id: CC4-M5-S5
+  title: The design matrix before and after
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: cascade
+    view: matrix
+    intro: Φ gains one named column; the old columns are unchanged.
+- type: visualization
+  design_id: CC4-M5-S6
+  title: Output weights move, old inputs stay
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: cascade
+    view: diff
+    intro: A before/after parameter diff with frozen and refitted groups.
+- type: visualization
+  design_id: CC4-M5-S7
+  title: Replay the growth
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: cascade
+    view: replay
+    intro: Grow to a chosen maximum and step through the snapshots.
+- type: visualization
+  design_id: CC4-M5-S8
+  title: Cascade versus a fixed layer
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: cascade
+    view: compare
+    intro: Depth, fan-in, and what a unit may read.
+- type: completion
+  title: A Cascade Built
+  content: '✓ A candidate reads x and every earlier hidden activation
+
+
+    ✓ A new unit appends one column to Φ
+
+
+    ✓ Refitting moves output coefficients; frozen incoming weights stay identical
+
+
+    ✓ A cascade builds depth and fan-in as it grows
+
+
+    *Next: when should growth stop?*'

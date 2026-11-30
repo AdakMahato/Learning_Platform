@@ -1,0 +1,266 @@
+id: MLX-7.4
+
+type: investigation
+
+arc: "Arc 7 — Discover the Relationships"
+
+experience_number: "7.4"
+
+experience_index_in_arc: 4
+
+experience_count_in_arc: 7
+
+title: "Is This Rule Actually Interesting?"
+
+short_description: "90% confidence sounds impressive - until you find out Y was already happening 90% of the time anyway."
+
+difficulty: intermediate
+
+estimated_time: 46
+
+prerequisites: []
+
+objectives:
+  - "Derive lift as confidence compared against a baseline, and explain what lift > 1, ≈ 1, and < 1 mean."
+  - "Compute lift by hand from confidence and support(Y), and interpret it without causal language."
+  - "Compare rules across support, confidence, and lift together, recognizing no single number always wins."
+
+concepts:
+  - "Lift"
+  - "Baseline rate"
+
+stages:
+  - type: text
+    title: "90% Confidence... Impressive?"
+    content: >
+      100 transactions. Milk appears in 90 of them. Bread appears in 20 of them. Bread + Milk appears in 18
+      of them.
+
+  - type: visualization
+    title: "Calculate Support and Confidence First"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml074_support_first
+      metric: support
+      mode: worked
+      inputs:
+        count_x: 18
+        total: 100
+
+  - type: visualization
+    title: "Now Confidence"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml074_confidence_first
+      metric: confidence
+      mode: worked
+      inputs:
+        support_xy: 0.18
+        support_x: 0.20
+
+  - type: question
+    question: "Confidence(Bread → Milk) = 18/20 = 90%. At first glance, does that sound like a strong, useful rule?"
+    feedback: >
+      It's easy to read 90% and assume "wow, Bread strongly predicts Milk." Hold that thought - the next
+      piece of information changes everything.
+
+  - type: visualization
+    title: "Reveal the Baseline"
+    component: ml_lift_baseline_view
+    require_completion: true
+    config:
+      instance_id: ml074_baseline_reveal
+      antecedent_label: "Bread buyers"
+      consequent_label: "Milk"
+      conditional: 0.90
+      baseline: 0.90
+
+  - type: question
+    question: "Milk shows up in 90% of ALL transactions - not just Bread ones. Now how surprising is that 90% confidence among Bread buyers?"
+    feedback: >
+      Not surprising at all. Milk is so common that almost ANY itemset you picked would show 90% confidence
+      toward Milk, just by chance - Bread isn't adding any real information here. The raw confidence number
+      alone was misleading; it needed to be compared against Milk's own baseline rate.
+
+  - type: concept
+    title: "Lift"
+    content: >
+      **Lift(X → Y)** answers: "How much stronger is Y among X transactions than Y's normal baseline rate?"
+
+
+      **Lift(X → Y) = Confidence(X → Y) / Support(Y)**
+    sections:
+      - title: "For the example above"
+        content: "Lift(Bread → Milk) = 0.90 / 0.90 = 1. A lift of exactly 1 means: knowing about Bread changes NOTHING about how likely Milk is. Bread and Milk behave as if they were statistically independent here."
+
+  - type: visualization
+    title: "Calculate the Lift"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml074_lift_calc
+      metric: lift
+      mode: worked
+      inputs:
+        confidence: 0.90
+        support_y: 0.90
+
+  - type: concept
+    title: "Reading Lift"
+    content: >
+      Lift compares the conditional rate to the baseline rate.
+    sections:
+      - title: "lift > 1"
+        content: "Y is MORE common among X transactions than its overall baseline - a positive association under this measure. It does NOT mean X causes Y."
+      - title: "lift ≈ 1"
+        content: "Little departure from baseline - X tells you almost nothing extra about Y."
+      - title: "lift < 1"
+        content: "Y is LESS common among X transactions than its baseline - a negative association under this measure."
+
+  - type: text
+    title: "A Stronger Example"
+    content: "This time: confidence(X → Y) = 60%. support(Y) = 30% overall."
+
+  - type: visualization
+    title: "Calculate This Lift"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml074_lift_stronger
+      metric: lift
+      mode: guided
+      inputs:
+        confidence: 0.60
+        support_y: 0.30
+
+  - type: question
+    question: "Lift = 0.60 / 0.30 = 2. Put this into words WITHOUT using the word 'cause'."
+    feedback: >
+      "Y appears at roughly twice its normal baseline rate among X transactions." That's a genuine positive
+      association under this measure - a real, checkable numeric fact - but it says nothing about WHY it
+      happens. X might contribute to Y, Y might contribute to X, both might be driven by some third factor, or
+      it could be coincidence in this particular dataset. Lift describes correlation-like structure, not cause.
+
+  - type: concept
+    title: "Where Lift Comes From (Optional Derivation)"
+    content: >
+      Starting from Lift(X→Y) = Confidence(X→Y) / Support(Y), and substituting Confidence(X→Y) =
+      Support(X∪Y) / Support(X):
+
+
+      **Lift(X→Y) = [Support(X∪Y) / Support(X)] / Support(Y) = Support(X∪Y) / (Support(X) × Support(Y))**
+    sections:
+      - title: "Why this form is useful"
+        content: "This version makes an important symmetry visible: Support(X)×Support(Y) is EXACTLY what you'd expect Support(X∪Y) to be if X and Y were statistically independent (occurred together purely by chance). Lift is the ratio of what you actually observed to what independence alone would predict. This also reveals that Lift(X→Y) = Lift(Y→X) - unlike confidence, lift doesn't change when you reverse the rule."
+
+  - type: text
+    title: "Three Rules, One Comparison"
+    content: >
+      **Rule A:** support 40%, confidence 60%, lift 1.0
+
+      **Rule B:** support 20%, confidence 60%, lift 2.0
+
+      **Rule C:** support 1%, confidence 15%, lift 3.0
+
+  - type: question
+    question: "Which of these three rules is 'the strongest'? Is there one correct answer?"
+    feedback: >
+      There isn't a single correct answer - it depends on what you're optimizing for. Rule A reaches the most
+      transactions (support) but shows no real association (lift 1.0). Rule B has decent reach AND a genuine
+      2x association. Rule C has almost no reach (support 1%) and only modest confidence (15%), but the
+      highest lift (3.0) - meaning when it DOES apply, it's unusually far from baseline. "Strongest" depends
+      on whether you care about reach, reliability, or how unusual the pattern is.
+
+  - type: text
+    title: "Rare but Extreme"
+    content: "A rule with support 0.1% and lift 15."
+
+  - type: question
+    question: "Would you automatically build a store-wide promotion around a rule this rare, purely because its lift is so high?"
+    feedback: >
+      Not automatically. A support of 0.1% might mean this pattern was observed only a handful of times -
+      with so few examples, the "extreme" lift could easily be a statistical fluke rather than a genuine,
+      repeatable pattern. Before acting, you'd want to check: is the sample size behind this rule large enough
+      to trust? Does it hold up in a different time period or sample? Rarity, stability, and actionability all
+      matter alongside the raw numbers.
+
+  - type: text
+    title: "Independent Practice"
+    content: "Two new small datasets. For each, calculate support, confidence, AND lift, then interpret."
+
+  - type: visualization
+    title: "Dataset A — Confidence"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml074_practice_a_conf
+      metric: confidence
+      mode: independent
+      inputs:
+        support_xy: 0.24
+        support_x: 0.40
+
+  - type: visualization
+    title: "Dataset A — Lift"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml074_practice_a_lift
+      metric: lift
+      mode: independent
+      inputs:
+        confidence: 0.60
+        support_y: 0.20
+
+  - type: visualization
+    title: "Dataset B — Confidence"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml074_practice_b_conf
+      metric: confidence
+      mode: independent
+      inputs:
+        support_xy: 0.05
+        support_x: 0.10
+
+  - type: visualization
+    title: "Dataset B — Lift"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml074_practice_b_lift
+      metric: lift
+      mode: independent
+      inputs:
+        confidence: 0.50
+        support_y: 0.50
+
+  - type: question
+    question: "For Dataset B, lift came out to 1.0 even though confidence was a respectable 50%. What does that tell you about this particular X and Y?"
+    feedback: >
+      Y happens 50% of the time no matter what - X isn't shifting that at all. Confidence alone (50%) looked
+      reasonable, but lift (1.0) reveals X provides zero extra information about Y under this measure. This is
+      exactly the trap from earlier in this investigation, now confirmed with your own calculation.
+
+  - type: completion
+    title: "YOU CAN NOW JUDGE WHETHER A RULE IS ACTUALLY INTERESTING"
+    content: >
+      ✓ Derived lift as confidence compared against Y's baseline rate
+
+      ✓ Computed lift by hand from confidence and support(Y), including the full algebraic derivation
+
+      ✓ Interpreted lift > 1, ≈ 1, and < 1 without using causal language
+
+      ✓ Compared three rules across support/confidence/lift and recognized no single number always wins
+
+      ✓ Recognized that a rare, extreme-lift rule still needs scrutiny before acting on it
+
+
+      Now you can judge rules mathematically. But with hundreds of items, there could be millions of possible
+      itemsets to check. How does a machine search that space without brute-forcing every single combination?
+
+
+      Continuing this investigation: **How Does Apriori Search Without Trying Everything?**

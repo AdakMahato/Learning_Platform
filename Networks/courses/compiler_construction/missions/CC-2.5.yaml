@@ -1,0 +1,106 @@
+id: CC-2.5
+type: lab
+arc: Arc 2 — Teaching the Compiler to Read
+experience_number: '2.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Teach One Machine About Every Token
+short_description: Connect automata to real lexical analysis - many recognizers running in parallel, candidate matches, and the ForgeLang rule table.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Build a real lexical-rule table with category, pattern, action, and priority for every ForgeLang rule.
+  - Inspect real candidate matches for a fragment and distinguish "accepting" from "winning."
+  - Explain why whitespace and comments are skip rules rather than emitted tokens.
+concepts:
+  - Token Rule
+  - Recognizer
+  - Skip Rule
+  - Candidate Match
+stages:
+  - type: visualization
+    title: "The One-Pattern Problem"
+    component: cc_arc2_rule_table
+    require_completion: true
+    config:
+      mode: one_pattern_problem
+
+  - type: visualization
+    title: "The Rule Board"
+    component: cc_arc2_rule_table
+    require_completion: true
+    config:
+      mode: rule_board
+
+  - type: visualization
+    title: "Many Recognizers, One Start"
+    component: cc_arc2_rule_table
+    require_completion: true
+    config:
+      mode: many_recognizers_one_start
+
+  - type: visualization
+    title: "Rule-Labeled Accepting States"
+    component: cc_arc2_rule_table
+    require_completion: true
+    config:
+      mode: rule_labeled_accepting
+
+  - type: visualization
+    title: "Candidate Match Panel"
+    component: cc_arc2_rule_table
+    require_completion: true
+    config:
+      mode: candidate_match_panel
+
+  - type: visualization
+    title: "Parallel Reading"
+    component: cc_arc2_rule_table
+    require_completion: true
+    config:
+      mode: parallel_reading
+
+  - type: visualization
+    title: "Accepting Is Not Necessarily Winning"
+    component: cc_arc2_rule_table
+    require_completion: true
+    config:
+      mode: accepting_not_winning
+
+  - type: visualization
+    title: "Skip Rules"
+    component: cc_arc2_rule_table
+    require_completion: true
+    config:
+      mode: skip_rules
+
+  - type: visualization
+    title: "Build the ForgeLang Rule Table"
+    component: cc_arc2_rule_table
+    require_completion: true
+    config:
+      mode: build_forgelang_rule_table
+
+  - type: visualization
+    title: "Inspect the Combined Scanner"
+    component: cc_arc2_rule_table
+    require_completion: true
+    config:
+      mode: inspect_combined_scanner
+
+  - type: completion
+    title: "One Machine, Every Token"
+    content: >
+      ✓ Built the real ForgeLang lexical-rule table
+
+
+      ✓ Watched multiple recognizers progress in parallel on real input
+
+
+      ✓ Distinguished accepting a prefix from winning the overall match
+
+
+      ✓ Configured emit vs. skip for every rule
+
+
+      Next: **Longest Match Wins** - resolve exactly how a winner is chosen.

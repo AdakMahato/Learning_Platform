@@ -24,8 +24,23 @@ venv/
 *.sqlite
 *.sqlite3
 
-# Legacy non-platform directories in workspace root
+# Legacy / non-runtime directories in workspace root
 web/
 streamlit/
 Library/
 Story_Driven_DBMS_Learning_Report.pdf
+Networks/docs/
+Networks/platform_audit/
+Networks/.claude/
+Networks/.vscode/
+Networks/.devcontainer/
+Networks/out*.txt
+
+# Local AI/Antigravity instruction & command files
+GEMINI.md
+**/GEMINI.md
+CLAUDE.md
+**/CLAUDE.md
+*.cmd
+.agent/
+.gemini/

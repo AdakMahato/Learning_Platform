@@ -1,0 +1,383 @@
+id: CAX-3.6
+type: investigation
+arc: Arc 3 — Build the Machine's Calculator
+experience_number: '3.6'
+experience_index_in_arc: 5
+experience_count_in_arc: 7
+title: "Build the Machine's Arithmetic, From One Bit to a Full Word"
+short_description: Derive the half adder from its own truth table, extend it with a carry-in into a full adder, chain full adders into a whole register, specialize the chain into an incrementer, then reuse that same adder for subtraction.
+difficulty: advanced
+estimated_time: 125
+prerequisites:
+  - CAX-3.4
+objectives:
+  - Derive Sum = A XOR B and Carry = A AND B directly from the half adder's truth table, not by assertion.
+  - Explain why a half adder alone cannot add multi-bit numbers.
+  - Build a full adder from two half adders and explain every term in S = A⊕B⊕Cin and Cout = AB+ACin+BCin.
+  - Chain full adders into a ripple-carry adder and trace multi-bit addition one bit position at a time.
+  - Explain why later stages of a ripple-carry adder depend on every earlier stage's carry.
+  - Explain what an incrementer is and why dedicated hardware for A+1 can be worthwhile.
+  - Compute a two's-complement subtraction by hand: invert, add one, add with carry-in 1.
+  - Explain conditional inversion and a SUB control line as the hardware mechanism that lets one adder perform both operations.
+  - Distinguish carry-out from signed overflow using constructed examples, not assertion alone.
+concepts:
+  - Half Adder
+  - Full Adder
+  - Carry
+  - Ripple Carry
+  - Incrementer
+  - Two's-Complement Subtraction
+stages:
+  # --- Part 1 — One Bit -----------------------------------------------
+  - type: text
+    title: "Part 1 — One Bit"
+    content: >
+      This investigation builds the machine's arithmetic in five parts, each extending directly on the last: one bit of addition, the missing
+      carry, scaling that up to a full register, the common increment-by-one case, and finally subtraction sharing the very same hardware. Part
+      1 starts with the smallest possible case - adding exactly one bit to one bit.
+
+  - type: text
+    title: "What Hardware Actually Adds Two Bits?"
+    content: >
+      `R3 ← R1 + R2` is easy to write in RTL. But nothing built so far actually performs binary addition - Arc 2's gates decide things and route
+      things, and this arc's registers store things. This investigation builds the first genuinely arithmetic piece of hardware, starting from
+      the smallest possible case: adding exactly one bit to one bit.
+
+  - type: visualization
+    title: The half adder - derive Sum and Carry yourself
+    component: adder_lab
+    require_completion: true
+    config:
+      instance_id: cax3_6_half
+      mode: half_adder
+
+  - type: concept
+    title: "Sum = A XOR B, Carry = A AND B - Read Straight Off the Table, Not Asserted"
+    content: >
+      Look at exactly which rows produced which outputs. Sum is 1 on the two rows where A and B DIFFER - (0,1) and (1,0) - and 0 on the two rows
+      where they match. That is precisely what XOR computes. Carry is 1 on exactly the one row where BOTH inputs are 1 - precisely what AND
+      computes.
+    sections:
+      - title: Why this derivation matters, not just the formulas
+        content: >
+          These aren't two independent facts to memorize - they're the SAME two Arc 2 gates you already built, now reused for genuine arithmetic.
+          Recognizing "this behavior is XOR" and "this behavior is AND" directly from a truth table is the actual transferable skill; the
+          formulas are just the compact way of writing down what you already found.
+
+  - type: choice
+    question: A half adder computes A=1, B=1. What are Sum and Carry, and why?
+    options:
+      - "Sum=1, Carry=0, because both inputs are 1"
+      - "Sum=0, Carry=1 - A XOR B is 0 when inputs match, and A AND B is 1 when both are 1"
+      - "Sum=1, Carry=1"
+    correct: 1
+    explanation: >
+      At (1,1), A and B do NOT differ, so XOR (Sum) is 0 - but they ARE both 1, so AND (Carry) is 1. This is the exact row where "1+1=10 in
+      binary" becomes visible: Sum=0 in this position, with a carry produced for the next position over.
+
+  # --- Part 2 — The Missing Carry --------------------------------------
+  - type: text
+    title: "Part 2 — The Missing Carry"
+    content: >
+      One bit of addition is solid. But no real number is only one bit wide - Part 2 asks what a half adder is still missing before it can
+      handle the SECOND bit of a multi-bit number, and further.
+
+  - type: text
+    title: Why a Half Adder Isn't Enough
+    content: >
+      Adding bit position 1 of a multi-bit number needs a THIRD input: whatever carried in from position 0. A half adder has no input for that
+      at all - it can only ever add exactly two bits, with nothing coming in from elsewhere.
+
+  - type: visualization
+    title: The full adder - add a carry-in
+    component: adder_lab
+    require_completion: true
+    config:
+      instance_id: cax3_6_full
+      mode: full_adder
+
+  - type: concept
+    title: "The Full Adder: Two Half Adders, Chained"
+    content: >
+      A full adder is built by feeding A and B into one half adder, then feeding that half adder's Sum and the actual Cin into a SECOND half
+      adder - and OR-ing the two half adders' carry outputs together for the final Cout.
+    sections:
+      - title: Every symbol in the formulas, defined
+        content: |-
+          - **A, B**: the two bits being added at this position.
+          - **Cin**: the carry arriving FROM the previous (less significant) bit position.
+          - **S**: this position's sum bit.
+          - **Cout**: the carry leaving TO the next (more significant) bit position.
+          - **⊕**: XOR. Juxtaposition (AB): AND. **+** here: OR (Boolean, not arithmetic addition).
+      - title: The formulas, connected back to the two-half-adder construction
+        content: >
+          S = A ⊕ B ⊕ Cin is exactly "half-adder-1's sum, XORed again with Cin" - the second half adder's own Sum output. Cout = AB + ACin +
+          BCin is exactly "either half adder produced a carry" - the OR of their two carry outputs. Nothing in the formula is unconnected to the
+          circuit you just built.
+
+  - type: choice
+    question: A full adder computes A=1, B=1, Cin=1. What are Sum and Cout?
+    options:
+      - "Sum=1, Cout=0"
+      - "Sum=1, Cout=1"
+      - "Sum=0, Cout=1"
+    correct: 1
+    explanation: >
+      S = 1⊕1⊕1 = 1 (XOR of three 1's is 1, since an odd number of 1's among the inputs gives XOR=1). Cout = (1·1)+(1·1)+(1·1) = 1+1+1 = 1 (OR
+      of at least one true term is true). Three inputs all 1 genuinely produces both a sum of 1 and a carry of 1 - worth checking directly
+      against the 8-row table rather than trusting intuition alone here.
+
+  - type: choice
+    question: What is the key limitation of a half adder that a full adder specifically fixes?
+    options:
+      - A half adder can't handle a 1 input value
+      - A half adder has no carry-in, so it can't correctly add any bit position beyond the very first one
+      - A half adder is slower than a full adder
+    correct: 1
+    explanation: >
+      Every bit position except the least significant one needs to account for a carry arriving from the position before it - a half adder
+      structurally has no input for that at all, which a full adder's third input (Cin) directly provides.
+
+  - type: concept
+    title: One Bit of Addition, Fully Understood
+    content: >
+      ✓ Derived Sum=A XOR B and Carry=A AND B directly from the half adder's own truth table
+
+
+      ✓ Explained precisely why a half adder cannot correctly add any bit position beyond the first
+
+
+      ✓ Built a full adder from two half adders, with S=A⊕B⊕Cin and Cout=AB+ACin+BCin connected to every construction step
+
+
+      One bit position is solid. A real number has several. The next question is how to scale this from one bit to a whole register width.
+
+  # --- Part 3 — Scale It Up --------------------------------------------
+  - type: text
+    title: "Part 3 — Scale It Up"
+    content: >
+      The next question: how does this scale from one bit position to a whole register width - instead of designing a brand-new piece of
+      hardware every time the machine needs to add a different pair of numbers?
+
+  - type: text
+    title: One Full Adder Handles One Bit. A Register Has Eight.
+    content: >
+      The full adder from the last investigation correctly adds exactly one bit position, given a carry-in. An 8-bit register needs eight of
+      those, chained together - each stage's Cout feeding directly into the next stage's Cin. This is the **ripple-carry adder**.
+
+  - type: visualization
+    title: Step through 13 + 7, bit by bit
+    component: adder_lab
+    require_completion: true
+    config:
+      instance_id: cax3_7_ripple
+      mode: ripple_carry
+      width: 8
+      a: 13
+      b: 7
+      show_max_carry_example: true
+
+  - type: concept
+    title: Carry Propagation, Made Visible
+    content: >
+      13 = 00001101, 7 = 00000111. Working from bit 0 (least significant) upward, each stage's carry-out becomes the next stage's carry-in - the
+      final answer, 20 = 00010100, only becomes correct once every stage has run in the right order.
+    sections:
+      - title: The dependency, stated precisely
+        content: >
+          Bit 3's correct sum genuinely cannot be computed until bit 2's carry-out is known - and bit 2's cannot be computed until bit 1's is
+          known, and so on, all the way back to bit 0 (whose carry-in is fixed at 0). This is a real, unavoidable chain of dependencies, not an
+          implementation detail.
+      - title: The ripple-carry adder's actual limitation
+        content: >
+          The result IS always correct - nothing about this is wrong or approximate. But the carry chain takes real time to physically propagate
+          through every stage before the final answer is ready, which becomes directly relevant to later performance questions (though a faster
+          adder architecture isn't built in this arc).
+
+  - type: choice
+    question: In an 8-bit ripple-carry adder, can bit 5's sum be correctly computed before bit 2's carry-out is known?
+    options:
+      - "Yes - each bit position is computed completely independently"
+      - "No - bit 5's correct sum depends on carries that must ripple through bit 2, 3, and 4 first"
+      - Only if both operands are even numbers
+    correct: 1
+    explanation: >
+      Every later stage genuinely depends on every earlier stage's carry-out having already propagated through - that dependency chain is
+      exactly what "ripple-carry" describes and exactly its limitation.
+
+  - type: choice
+    question: 11111111 + 00000001 is added on an 8-bit ripple-carry adder. How many of the 8 stages produce a carry-out of 1?
+    options:
+      - "Only the last stage"
+      - "Every single stage (all 8) - the longest possible ripple"
+      - None - the result is 00000000 so no carries occur
+    correct: 1
+    explanation: >
+      Every bit of the first operand is 1, so the single incoming 1 bit ripples all the way through every stage, carrying at each one - this is
+      the maximum-length carry chain the adder can experience.
+
+  # --- Part 4 — The Common Case ------------------------------------------
+  - type: text
+    title: "Part 4 — The Common Case"
+    content: >
+      A whole register can now be added, one carry chain at a time. Part 4 looks at one specific addition that happens constantly enough to be
+      worth its own specialized hardware: adding exactly 1.
+
+  - type: text
+    title: "A Common Special Case: A + 1"
+    content: >
+      Incrementing (adding exactly 1) happens constantly - stepping through a sequence of values, counting events, and more. Do we really need a
+      full general-purpose adder every single time, with a whole second operand register wired in, just to add the constant 1?
+
+  - type: visualization
+    title: The incrementer - the same chain, B fixed to 1
+    component: adder_lab
+    require_completion: true
+    config:
+      instance_id: cax3_7_inc
+      mode: incrementer
+      width: 8
+      value: 47
+      show_wrap_example: true
+
+  - type: concept
+    title: The Incrementer - Specialized, Not Different
+    content: >
+      An **incrementer** is the exact same ripple-carry chain, with one input permanently wired to 0...01 instead of coming from a second
+      register. It's not a conceptually different mechanism from the general adder - it's the same mechanism, simplified because one of its
+      inputs never varies.
+    sections:
+      - title: Why specialize at all
+        content: >
+          A dedicated incrementer can be built with less hardware than a full adder (since half its "B" input is permanently fixed bits, not
+          real wires from a register), and it's useful often enough to be worth that specialization in a real design.
+
+  - type: choice
+    question: An 8-bit incrementer receives 11111111 (all ones). What does it produce?
+    options:
+      - "11111110"
+      - "00000000, with a carry-out of 1 that has nowhere else to go and is simply discarded"
+      - An error state, since there's no room to represent 256
+    correct: 1
+    explanation: >
+      This is exactly the fixed-width wraparound behavior from Arc 1: the true result (256) doesn't fit in 8 bits, so only the low 8 bits
+      (00000000) are kept, and the carry-out bit is discarded - not an error, just the defined consequence of finite width.
+
+  - type: concept
+    title: Addition Now Scales to a Whole Register
+    content: >
+      ✓ Chained full adders into a ripple-carry adder and traced 13+7 bit by bit, with every intermediate carry visible
+
+
+      ✓ Explained precisely why later stages depend on every earlier stage's carry, and named the ripple-carry adder's real timing limitation
+
+
+      ✓ Explained the incrementer as specialized (not different) hardware, including its all-ones wraparound edge case
+
+
+      Addition now scales to a full register width. Arc 1 already showed A − B = A + (−B) - the next question is whether that idea can let this
+      same adder do subtraction too, instead of building a second piece of hardware from scratch.
+
+  # --- Part 5 — Same Hardware, New Job -----------------------------------
+  - type: text
+    title: "Part 5 — Same Hardware, New Job"
+    content: >
+      Part 5 asks whether the adder just built needs a twin for subtraction, or whether the exact same hardware can be made to do both jobs.
+
+  - type: text
+    title: "Do We Really Need Separate Subtraction Hardware?"
+    content: >
+      Arc 1 already established A − B = A + (−B), and that −B = NOT(B) + 1 in two's complement. If that's true, subtraction might not need any
+      new arithmetic hardware at all - just a way to feed the EXISTING adder from Experience 3.7 the right modified inputs.
+
+  - type: text
+    title: "Work Through 7 − 3 by Hand First"
+    content: |-
+      3 in 8-bit binary:      00000011
+      invert every bit:       11111100
+      add one:                11111101   (this is -3)
+
+      Now add:                00000111   (7)
+                             + 11111101   (-3)
+                             ───────────
+                               1 00000100
+
+      Keep only the fixed-width result: 00000100 = 4. The extra leading 1 is a carry-out, discarded exactly like the incrementer's wraparound
+      bit - not part of the fixed-width answer.
+
+  - type: visualization
+    title: Toggle SUB and watch the same adder do both jobs
+    component: adder_lab
+    require_completion: true
+    config:
+      instance_id: cax3_8_subtractor
+      mode: subtractor
+      width: 8
+      a: 7
+      b: 3
+      show_invert_steps: true
+      show_zero_example: true
+
+  - type: concept
+    title: "Conditional Inversion + a SUB Control Line"
+    content: >
+      B is routed through a bank of XOR gates, each one fed the same single SUB control signal. When SUB=0, XOR-with-0 leaves every bit of B
+      unchanged, and Cin is set to 0 - ordinary addition. When SUB=1, XOR-with-1 flips every bit of B (conditional inversion), and Cin is set to
+      1 - which is exactly "invert then add 1," the two's-complement negation from Arc 1, performed as part of the same addition.
+    sections:
+      - title: The result, either way
+        content: |-
+          SUB=0: the adder computes A + B.
+          SUB=1: the adder computes A + (~B) + 1, which equals A - B.
+
+          The adder circuit itself never changes - only the B path and the carry-in respond to SUB.
+
+  - type: choice
+    question: Why does setting Cin=1 when SUB=1 matter, rather than just inverting B and leaving Cin=0?
+    options:
+      - It doesn't matter - inverting B alone is already the full negation
+      - "Two's-complement negation is invert-THEN-add-one - the Cin=1 supplies exactly that '+1' as part of the same addition, at no extra cost"
+      - Cin=1 is only a convention with no computational effect
+    correct: 1
+    explanation: >
+      Inverting B alone computes A + (~B), which is off by exactly 1 from the correct A - B. Feeding Cin=1 into the very same adder supplies
+      that missing +1 for free, using hardware that already exists rather than adding a second, separate incrementer just for this purpose.
+
+  - type: concept
+    title: "Carry-Out ≠ Signed Overflow - the Arc 1/Arc 2 Rule, Reconfirmed Here"
+    content: >
+      This is exactly the distinction Arc 1 and Arc 2 already established, now shown directly on real adder hardware: carry-out is simply
+      whatever bit fell off the top of THIS specific fixed-width addition - completely normal in unsigned arithmetic. Signed overflow is the
+      separate, specific condition of same-sign operands producing an opposite-sign result.
+    sections:
+      - title: Why this hardware view makes the distinction sharper
+        content: >
+          The adder computes carry-out as a pure byproduct of its bit-by-bit addition - it has no idea whether you intend the operands as signed
+          or unsigned. Overflow detection is a SEPARATE piece of logic layered on top (comparing operand signs against the result sign), not
+          something the adder itself decides.
+
+  - type: choice
+    question: An 8-bit computation produces carry-out=1 but signed overflow=0. Is this possible, and what would it mean?
+    options:
+      - "Impossible - carry-out and overflow are the same signal"
+      - "Yes - it typically means the UNSIGNED result wrapped past the top, while the SIGNED interpretation of the same bits happens to still be correct"
+      - It means the hardware malfunctioned
+    correct: 1
+    explanation: >
+      Carry-out and signed overflow are computed from completely different information (a raw bit falling off the top, vs. comparing operand and
+      result signs) - they can and often do disagree, which is exactly why conflating them is a genuine, consequential mistake.
+
+  - type: completion
+    title: One Adder, Two Genuine Jobs
+    content: >
+      ✓ Hand-computed 7 - 3 via invert, add-one, add-with-carry-in-1, matching the visualization's own derivation exactly
+
+
+      ✓ Explained conditional inversion and a SUB control line as the mechanism letting one adder serve both addition and subtraction
+
+
+      ✓ Constructed and explained a real carry-out-without-overflow case, reconfirming they are independent signals
+
+
+      Addition and subtraction now share one piece of hardware, scaled from one bit to a full register. The next investigation asks the same
+      "stop rebuilding everything" question about logic and shifts too - continuing this investigation: **Give the Machine More Operations**.

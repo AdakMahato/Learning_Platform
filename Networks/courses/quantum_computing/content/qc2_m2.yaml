@@ -1,0 +1,176 @@
+# UCS619 QC2-M2 - Fields, Linear Combinations and Subspaces
+# Source: UCS619_ARC2_DESIGN_REVISED_CONTRACTED.md section 3 (QC2-M2) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.3 and 6.
+mission:
+  id: QC2-M2
+  title: Fields, Linear Combinations and Subspaces
+  entry: >-
+    The same set of coordinates can be a vector space over one field and not over another. This mission makes the role of the scalar field concrete and introduces subspaces and the real dimension of a complex space.
+  exit: >-
+    Reason about closure over R and C, linear combinations, subspaces, and the complex versus real dimension of C^2.
+stages:
+  - id: QC2-M2-S1
+    cls: F
+    title: The scalar-field switch
+    teaching: |
+      A vector space is always a vector space **over** a field. Take the pairs `(a, b)` and let the scalars come from `R` or from `C`. Which scalars are allowed changes which targets you can reach. Switch the field in the lab and read the result for the target `(2, i)`.
+    interaction:
+      kind: form
+      lab: qc2_vspace
+      lab_args: {op: combo}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "Does changing the scalar field change which vectors a set of basis vectors can reach?"
+          options: {a: "No, only the vectors matter.", b: "Yes: allowed coefficients depend on the field."}
+          feedback: {a: "Try the target (2, i) with real and with complex coefficients.", b: "Correct."}
+      note: "Formative. Nothing here is scored."
+  - id: QC2-M2-S2
+    cls: G
+    title: Complex scalar action
+    teaching: |
+      Multiply `(1, 0)` in `C^2` by the scalar `i`: each coordinate is multiplied, giving `(i, 0)`. This vector is in `C^2`, but it is **not** in the subset of vectors with real coordinates. A set that only allows real coordinates is therefore not closed under multiplication by `i`.
+    interaction:
+      kind: form
+      lab: qc2_vspace
+      lab_args: {op: scalar, c: "1+i"}
+      blocks:
+        - name: iv
+          type: grid
+          label: "i (1, 0), a column of dimension 2"
+          rows: 2
+          cols: 1
+          complex: true
+        - name: inset
+          type: choice
+          prompt: "Is i(1, 0) in the set of vectors with real coordinates?"
+          options: {out: "No, it leaves the real-coordinate set.", inn: "Yes, i acts like 1."}
+    gate:
+      kind: composite
+      parts:
+        iv: {kind: numeric, key: {r0c0_re: 0, r0c0_im: 1, r1c0_re: 0, r1c0_im: 0}, tol: 1.0e-9}
+        inset: {kind: choice, key: out}
+      hints:
+        - "Multiply each coordinate by i."
+        - "The first coordinate becomes i, not 1; the second stays 0."
+      wrong_feedback: {inn: "i is not 1: it turns the first coordinate into the imaginary value i."}
+      misconception: "i acts like 1."
+      reveal: "i(1, 0) = (i x 1, i x 0) = (i, 0). It lies in C^2 but its first coordinate is not real, so it is outside the real-coordinate-only subset."
+  - id: QC2-M2-S3
+    cls: G
+    title: Linear combinations over R and over C
+    teaching: |
+      With `v1 = (1, 0)` and `v2 = (0, 1)`, the combination `a v1 + b v2 = (a, b)`. To reach the target `(2, i)` we need `a = 2` and `b = i`. That is possible with **complex** coefficients. With only **real** coefficients the second coordinate can never be `i`.
+    interaction:
+      kind: form
+      lab: qc2_vspace
+      lab_args: {op: combo, ta: 3, tb: 2}
+      blocks:
+        - name: coef
+          type: complex
+          complexes: {a: "Coefficient a of v1 (over C)", b: "Coefficient b of v2 (over C)"}
+        - name: real
+          type: choice
+          prompt: "Can the target (2, i) be reached using only real coefficients?"
+          options: {unreach: "No: the second coordinate would have to be real.", reach: "Yes: the same span over R and C."}
+    gate:
+      kind: composite
+      parts:
+        coef: {kind: numeric, key: {a_re: 2, a_im: 0, b_re: 0, b_im: 1}, tol: 1.0e-9}
+        real: {kind: choice, key: unreach}
+      hints:
+        - "Coefficients are restricted by the field."
+        - "You need b = i for the second coordinate."
+      wrong_feedback: {reach: "Over R the span of (1,0) and (0,1) is only the real pairs."}
+      misconception: "The span over R and over C is the same."
+      reveal: "a = 2 and b = i give 2(1,0) + i(0,1) = (2, i). Over R every combination has real coordinates, so (2, i) is not reachable."
+  - id: QC2-M2-S4
+    cls: G
+    title: Subspaces
+    teaching: |
+      A **subspace** is a subset that is itself a vector space under the inherited operations. It must contain the zero vector and be closed under addition and scalar multiplication. Test the candidates in `C^2`: `W1 = {(z, 0)}`, `W2 = {(z, 1)}`, `W3 = {(z, z)}`, for `z` in `C`.
+    interaction:
+      kind: form
+      lab: qc2_vspace
+      lab_args: {op: subspace}
+      blocks:
+        - name: subs
+          type: classify
+          prompt: "Is each a subspace of C^2?"
+          items: {W1: "W1 = {(z, 0) : z in C}", W2: "W2 = {(z, 1) : z in C}", W3: "W3 = {(z, z) : z in C}"}
+          categories: {sub: "A subspace", notsub: "Not a subspace"}
+        - name: why
+          type: choice
+          prompt: "Which statement correctly explains why W2 fails?"
+          options: {zero: "It does not contain the zero vector (its second coordinate is always 1).", add: "It is closed under addition and under scalar multiplication, so only its dimension is a problem.", dim: "It has dimension 2."}
+    gate:
+      kind: composite
+      parts:
+        subs: {kind: classify, key: {W1: sub, W2: notsub, W3: sub}}
+        why: {kind: choice, key: zero}
+      hints:
+        - "Test the zero vector first."
+        - "Every element of W2 has second component 1, so (0, 0) is not in W2."
+      misconception: "A line-like subset is always a subspace."
+      reveal: "W1 and W3 are subspaces. W2 is not: it does not contain (0, 0), and multiplying an element by the scalar 0 leaves the set."
+  - id: QC2-M2-S5
+    cls: G
+    title: Dimension of C^2
+    teaching: |
+      `C^2` has **complex dimension 2**: two complex coordinates determine a vector. Regarded as a real vector space it has **real dimension 4**, with real coordinates `(Re z1, Im z1, Re z2, Im z2)`. It is not a single ordinary 2D plane. The amplitudes are coordinates here, not probabilities (measurement arrives in Arc 3).
+
+      For the amplitude pair `(1 + i, 2 - i)` give both dimensions and the four real coordinates in that order.
+    interaction:
+      kind: form
+      lab: qc2_vspace
+      lab_args: {op: realcoords, a: "(i, 1)"}
+      blocks:
+        - name: dims
+          type: numeric
+          fields: {cd: "Complex dimension of C^2", rd: "Real dimension of C^2"}
+        - name: rc
+          type: numeric
+          fields: {x1: "Re z1", x2: "Im z1", x3: "Re z2", x4: "Im z2"}
+    gate:
+      kind: composite
+      parts:
+        dims: {kind: numeric, key: {cd: 2, rd: 4}, tol: 1.0e-9}
+        rc: {kind: numeric, key: {x1: 1, x2: 1, x3: 2, x4: -1}, tol: 1.0e-9}
+      hints:
+        - "Each complex coordinate has a real and an imaginary part."
+        - "Count four real numbers: (1, 1, 2, -1)."
+      misconception: "C^2 is a 2D real plane."
+      reveal: "C^2 has complex dimension 2 and real dimension 4. For (1+i, 2-i): (Re z1, Im z1, Re z2, Im z2) = (1, 1, 2, -1). The amplitudes are coordinates, not probabilities."
+  - id: QC2-M2-S6
+    cls: G
+    title: Field-and-subspace gate
+    teaching: |
+      Re-apply the field idea. Decide the four collections from the previous mission **and** the subset `W2`. Always say "V over F", and test the scalar `i` only when the field is `C`.
+    interaction:
+      kind: form
+      blocks:
+        - name: verdicts
+          type: classify
+          prompt: "Valid (vector space / subspace) or not?"
+          items: {A: "(A) R^2 over R", B: "(B) positive reals over R", C: "(C) real-coordinate pairs over C", D: "(D) C^2 over C", W2: "(W2) {(z, 1)} inside C^2"}
+          categories: {valid: "Valid", invalid: "Not valid"}
+        - name: prop
+          type: choice
+          prompt: "Which property does W2 fail?"
+          options: {zero: "It does not contain the zero vector.", assoc: "Addition is not associative.", ident: "1v differs from v."}
+    gate:
+      kind: composite
+      parts:
+        verdicts: {kind: classify, key: {A: valid, B: invalid, C: invalid, D: valid, W2: invalid}}
+        prop: {kind: choice, key: zero}
+      hints:
+        - "Say 'V over F' every time."
+        - "Test the scalar i only when F = C; test the zero vector for subspaces."
+      misconception: "Ignore the scalar field."
+      reveal: "A valid. B invalid (positive reals are not closed under -1). C invalid over C (i takes (1,0) out). D valid. W2 is not a subspace because (0, 0) is not in W2."
+worked_example:
+  title: i (1, 0)
+  text: "i(1, 0) = (i, 0): in C^2, outside the real-coordinate subset."
+misconceptions:
+  - i acts like 1.
+  - The span over R equals the span over C.
+  - C^2 is a 2D real plane.

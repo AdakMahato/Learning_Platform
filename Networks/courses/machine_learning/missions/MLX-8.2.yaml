@@ -1,0 +1,276 @@
+id: MLX-8.2
+
+type: investigation
+
+arc: "Arc 8 — The Complete Workflow"
+
+experience_number: "8.2"
+
+experience_index_in_arc: 2
+
+experience_count_in_arc: 6
+
+title: "Open the Mess"
+
+short_description: "ShopFast just handed you 25 real order records. Nothing has been cleaned. Nothing has been explained."
+
+difficulty: intermediate
+
+estimated_time: 46
+
+prerequisites: []
+
+objectives:
+  - "Apply Arc 2's schema skills (observation, feature, target, identifier, numerical, categorical) to an unfamiliar raw dataset."
+  - "Apply Arc 3's data-quality judgment (missing, duplicate, invalid, inconsistent) to realistic, coherent messiness."
+  - "Distinguish information available before an outcome from information only available after it."
+  - "Produce a structured data-quality report instead of a vague 'this data is messy' impression."
+
+concepts:
+  - "Schema"
+  - "Missing values"
+  - "Duplicates"
+  - "Invalid values"
+  - "Category consistency"
+  - "Outliers"
+  - "Leakage"
+
+stages:
+  - type: text
+    title: "25 Orders, No Explanation"
+    content: >
+      ShopFast, an online retailer, hands you an export of 25 recent orders. No column descriptions, no
+      cleaning, no warning about what's wrong with it - just the raw file.
+
+  - type: question
+    question: "Before looking at a single row: what would you inspect FIRST in a brand-new, unfamiliar dataset, and why that first?"
+    feedback: >
+      Reasonable first moves: row/column count, column names and what each plausibly means, which column
+      looks like a target for the business question you have in mind, and a quick scan for anything
+      obviously broken (nulls, impossible numbers). There's no single required order - the important habit
+      is starting with structure before diving into any one column.
+
+  - type: visualization
+    title: "The Raw Export"
+    component: ml_messy_table
+    require_completion: true
+    config:
+      instance_id: ml082_messy
+      columns: [region, device, category, items, value, discount, distance, promised_days, age, delivery_status]
+      table_rows:
+        - {id: O001, region: North, device: Mobile, category: Electronics, items: 2, value: 89.99, discount: 0.00, distance: 5, promised_days: 2, age: 34, delivery_status: on_time}
+        - {id: O002, region: South, device: Desktop, category: Apparel, items: 1, value: 45.50, discount: 0.10, distance: 8, promised_days: 3, age: 28, delivery_status: on_time}
+        - {id: O003, region: East, device: Tablet, category: Grocery, items: 3, value: 32.10, discount: 0.00, distance: 3, promised_days: 2, age: 45, delivery_status: on_time}
+        - {id: O004, region: West, device: Mobile, category: Home, items: 4, value: 150.00, discount: 0.15, distance: 22, promised_days: 4, age: 52, delivery_status: late}
+        - {id: O005, region: North, device: Desktop, category: Electronics, items: 1, value: 210.00, discount: 0.00, distance: 6, promised_days: 3, age: 39, delivery_status: on_time}
+        - {id: O006, region: South, device: Mobile, category: Apparel, items: 2, value: 60.25, discount: 0.00, distance: 28, promised_days: 4, age: 23, delivery_status: late}
+        - {id: O007, region: East, device: Desktop, category: Grocery, items: 5, value: 40.00, discount: 0.00, distance: 4, promised_days: 2, age: 61, delivery_status: on_time}
+        - {id: O008, region: West, device: Tablet, category: Home, items: 1, value: 95.75, discount: 0.20, distance: 31, promised_days: 5, age: 47, delivery_status: late}
+        - {id: O009, region: North, device: Mobile, category: Grocery, items: 2, value: 22.30, discount: 0.00, distance: 7, promised_days: 3, age: 33, delivery_status: on_time}
+        - {id: O010, region: South, device: Desktop, category: Electronics, items: 3, value: 175.00, discount: 0.10, distance: 15, promised_days: 3, age: 29, delivery_status: late}
+        - {id: O011, region: East, device: Mobile, category: Apparel, items: 1, value: 55.00, discount: 0.00, distance: 9, promised_days: 3, age: 58, delivery_status: on_time}
+        - {id: O012, region: West, device: Desktop, category: Home, items: 2, value: 130.00, discount: 0.00, distance: 25, promised_days: 4, age: 41, delivery_status: late}
+        - {id: O013, region: North, device: Tablet, category: Grocery, items: 4, value: 48.90, discount: 0.00, distance: 6, promised_days: 2, age: 36, delivery_status: on_time}
+        - {id: O014, region: South, device: Mobile, category: Electronics, items: 1, value: 205.00, discount: 0.00, distance: 12, promised_days: 3, age: 27, delivery_status: on_time}
+        - {id: O015, region: East, device: Desktop, category: Apparel, items: 2, value: 70.00, discount: 0.10, distance: 33, promised_days: 5, age: 50, delivery_status: late}
+        - {id: O016, region: West, device: Mobile, category: Grocery, items: 3, value: 38.40, discount: 0.00, distance: 5, promised_days: 2, age: 44, delivery_status: on_time}
+        - {id: O017, region: North, device: Desktop, category: Home, items: 1, value: 115.00, discount: 0.00, distance: 19, promised_days: 4, age: 31, delivery_status: late}
+        - {id: O018, region: South, device: Tablet, category: Electronics, items: 2, value: 190.00, discount: 0.15, distance: 10, promised_days: 3, age: 55, delivery_status: on_time}
+        - {id: O019, region: East, device: Mobile, category: Apparel, items: 4, value: 60.00, discount: 0.00, distance: 27, promised_days: 4, age: 22, delivery_status: late}
+        - {id: O020, region: West, device: Desktop, category: Grocery, items: 2, value: 33.20, discount: 0.00, distance: 4, promised_days: 2, age: 48, delivery_status: on_time}
+        - {id: O021, region: north, device: Mobile, category: electronics, items: 2, value: 500.00, discount: 0.00, distance: 8, promised_days: 3, age: "", delivery_status: on_time}
+        - {id: O004, region: West, device: Mobile, category: Home, items: 4, value: 150.00, discount: 0.15, distance: 22, promised_days: 4, age: 52, delivery_status: late}
+        - {id: O023, region: East, device: Tablet, category: Apparel, items: -3, value: 65.00, discount: 1.8, distance: 14, promised_days: 3, age: 240, delivery_status: late}
+        - {id: O024, region: South, device: Mobile, category: Grocery, items: 2, value: 1250.00, discount: 0.00, distance: 6, promised_days: 2, age: 29, delivery_status: on_time}
+        - {id: O025, region: North, device: Desktop, category: Home, items: 3, value: 80.00, discount: 0.00, distance: -12, promised_days: 3, age: 38, delivery_status: on_time}
+      flagged_cells:
+        - {row_id: O021, column: age, value: "(empty)", why: "A missing value, not a zero - this customer's age simply wasn't recorded. Treating it as 0 would invent a newborn customer."}
+        - {row_id: O004, column: region, value: "West (appears twice, identical, order_id O004 repeated)", why: "An exact duplicate row under the same order_id - almost certainly a double-logged record, not two separate orders."}
+        - {row_id: O023, column: items, value: -3, why: "Item counts can't be negative - a domain-rule violation, not just an unusual number."}
+        - {row_id: O023, column: discount, value: 1.8, why: "A discount is a fraction of price, so it should sit between 0 and 1 - 1.8 would mean charging a customer negative money."}
+        - {row_id: O023, column: age, value: 240, why: "No customer is 240 years old - almost certainly a data-entry error (perhaps an extra digit)."}
+        - {row_id: O024, column: value, value: 1250.00, why: "Far outside the range of every other order - worth investigating as a possible genuine bulk/business order before assuming it's wrong."}
+        - {row_id: O025, column: distance, value: -12, why: "Distance can't be negative - a domain-rule violation."}
+        - {row_id: O021, column: region, value: north, why: "Lowercase 'north' alongside 'North' elsewhere - almost certainly the same region, entered inconsistently."}
+
+  - type: concept
+    title: "Schema First"
+    content: >
+      Before cleaning anything, name what each column actually IS.
+    sections:
+      - title: "Observation"
+        content: "One row = one order."
+      - title: "Candidate identifier"
+        content: "order_id (not shown above, but present in the real export) - carries no repeatable pattern, not a feature."
+      - title: "Categorical"
+        content: "region, device, category, delivery_status."
+      - title: "Numerical"
+        content: "items, value, discount, distance, promised_days, age."
+      - title: "Candidate target(s)"
+        content: "delivery_status (classification) - or, if the actual delivery duration were included, a numeric regression target instead. Same table, more than one honest formulation, exactly like MLX-8.1 showed."
+
+  - type: question
+    question: "Is 'age' a feature, a target, or an identifier here - and does that answer change depending on the business question?"
+    feedback: >
+      For a delivery-lateness question, age is a candidate FEATURE (maybe irrelevant, maybe not - that's
+      a decision for the next investigation). It's not an identifier (it doesn't uniquely name a row) and
+      not a target (nobody is asking to predict age). If the business question changed to something like
+      "predict customer age from ordering behavior" it COULD become a target - the column's role depends
+      on the question, not on the column itself.
+
+  - type: text
+    title: "Duplicates: Not Always What They Look Like"
+    content: >
+      O004 appears twice, byte-for-byte identical. Separately, imagine a different customer_id showing up
+      on two different order_ids with completely different values, dates, and products.
+
+  - type: question
+    question: "Are BOTH of these situations 'duplicates' in the same sense? Explain the difference."
+    feedback: >
+      No. The repeated O004 is almost certainly a true duplicate - the exact same order, logged twice by
+      accident. A customer placing two DIFFERENT orders on two different days is not a duplicate at all -
+      same identifier, but two genuinely different real-world events. Same identifier does NOT automatically
+      mean duplicate observation - what matters is whether it's the same EVENT, not the same ID.
+
+  - type: visualization
+    title: "Decide What to Do With the Invalid Values"
+    component: ml_invalid_value_lab
+    require_completion: true
+    config:
+      instance_id: ml082_invalid
+      summary_column: "items ordered"
+      rows:
+        - {id: r1, label: "Order O023", column: items, value: -3}
+        - {id: r2, label: "Order O023", column: discount, value: 1.8}
+        - {id: r3, label: "Order O023", column: age, value: 240}
+        - {id: r4, label: "Order O025", column: distance, value: -12}
+
+  - type: question
+    question: "For each invalid value above, state the issue, your chosen action, and the consequence if you'd instead just left it as-is."
+    feedback: >
+      items=-3: impossible count, likely a sign-flip entry error - REMOVE or INVESTIGATE the row; leaving
+      it would corrupt any average or total. discount=1.8: impossible fraction, likely meant 0.18 or a
+      data-entry slip - INVESTIGATE/CORRECT; leaving it could make the model learn nonsense about discount
+      effects. age=240: impossible age, likely a typo - INVESTIGATE/CORRECT or treat as missing; leaving it
+      would badly distort any age-based statistic. distance=-12: impossible distance - REMOVE or INVESTIGATE;
+      leaving it would corrupt any distance-based calculation entirely.
+
+  - type: visualization
+    title: "How Many Regions Are There, Really?"
+    component: ml_category_cleaner
+    require_completion: true
+    config:
+      instance_id: ml082_categories
+      raw_values: [North, South, East, West, north]
+      canonical_hint: {north: North}
+      ambiguous: []
+
+  - type: question
+    question: "Would you handle 'north' the same way you'd handle a raw label like 'N' or 'NW' if they showed up too? Why or why not?"
+    feedback: >
+      'north' is almost certainly just 'North' typed without capitalization - a safe merge. 'N' is more
+      ambiguous (North? Northern region code? Something else in this business's own conventions?) and
+      'NW' isn't even one of the four known regions - both deserve investigation rather than an automatic
+      merge, exactly like Arc 3's 'KTM' case.
+
+  - type: visualization
+    title: "order_value: Distribution and the $1,250 Order"
+    component: ml_distribution_viewer
+    require_completion: true
+    config:
+      instance_id: ml082_distribution
+
+  - type: question
+    question: "O024's order_value of $1,250 is far above every other order. Should it automatically be removed?"
+    feedback: >
+      Not automatically - it could be a data-entry error (an extra digit), or it could be a genuine bulk/business
+      order, which would make it a real, valuable, correct observation. The right move is to investigate
+      (check for a plausible business reason, look for supporting evidence like an unusually high item
+      count) before deciding to keep, correct, or remove it - exactly like Arc 2 and Arc 3 both taught.
+
+  - type: text
+    title: "Does Timing Matter Here?"
+    content: >
+      Every order has an order_date. Some records in the real export even mix date formats
+      (`2024-01-15` alongside `01/15/2024`) - a formatting inconsistency that would need to be
+      standardized before any date arithmetic could be trusted.
+
+  - type: question
+    question: "For THIS specific prediction (will a delivery be late?), does the calendar date of the order matter, or does the timing question actually live somewhere else?"
+    feedback: >
+      The order_date's exact FORMAT is a data-quality issue (needs standardizing), but the deeper timing
+      question that actually matters for modeling is different: what information is available at the
+      MOMENT of prediction, not what calendar date it is. That distinction is coming up next.
+
+  - type: text
+    title: "Two More Columns the Analyst Found"
+    content: >
+      Digging further into the export turns up two columns that weren't in the first look: `actual_delivery_days`
+      (how long the delivery really took) and `post_delivery_rating` (the customer's star rating after
+      the order arrived).
+
+  - type: visualization
+    title: "Legal at Order Time, or Not?"
+    component: ml_leakage_classifier
+    require_completion: true
+    config:
+      instance_id: ml082_leakage
+      options: [legal, illegal]
+      labels: {legal: "✅ Legal - known at order time", illegal: "🚫 Only known afterward"}
+      cases:
+        - id: c1
+          text: "actual_delivery_days - how many days the delivery genuinely took, start to finish."
+          answer: illegal
+          explanation: "This can't be known until the delivery is already OVER - using it to predict lateness at order time would be predicting the outcome using the outcome itself."
+        - id: c2
+          text: "post_delivery_rating - the customer's star rating, submitted after the package arrives."
+          answer: illegal
+          explanation: "By definition this only exists after delivery - not available at the moment a prediction is needed."
+        - id: c3
+          text: "promised_days - the number of days ShopFast promised at checkout."
+          answer: legal
+          explanation: "This is set and known the instant the order is placed - fully legal."
+        - id: c4
+          text: "distance - the distance from warehouse to delivery address."
+          answer: legal
+          explanation: "Known immediately at order time, regardless of what happens afterward."
+
+  - type: text
+    title: "Data Quality Report"
+    content: >
+      Summarize what you found. For the four major issue types below, record the evidence and your
+      proposed action - this becomes the record the next investigation builds on.
+
+  - type: visualization
+    title: "File the Report"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: ml082_report
+      mode: log
+      labels: {decision: "Problem", reason: "Evidence", evidence: "Likely impact", risk: "Proposed action"}
+      min_entries: 4
+
+  - type: completion
+    title: "YOU CAN NOW AUDIT RAW DATA LIKE AN INVESTIGATOR"
+    content: >
+      ✓ Named every column's role (observation, feature, target candidate, identifier) before cleaning anything
+
+      ✓ Told a true duplicate apart from a repeated identifier that isn't a duplicate at all
+
+      ✓ Decided KEEP/CORRECT/INVESTIGATE/REMOVE for four genuinely invalid values, and traced each choice's consequence
+
+      ✓ Decided which raw category labels are safe to merge and which need investigation
+
+      ✓ Investigated a real outlier instead of assuming it was wrong
+
+      ✓ Identified two future/post-outcome columns as illegal features at prediction time
+
+      ✓ Filed a structured, evidence-based data quality report
+
+
+      Raw data is not a clean matrix waiting for an algorithm - understanding what every field means is
+      part of modeling, not a chore before it.
+
+
+      Continuing this investigation: **What Should We Do With This Data?**

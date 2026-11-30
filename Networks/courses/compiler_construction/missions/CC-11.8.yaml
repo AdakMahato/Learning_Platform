@@ -1,0 +1,113 @@
+id: CC-11.8
+type: capstone
+arc: Arc 11 — Teaching the Machine to Execute
+experience_number: '11.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "The Execution Review"
+short_description: "The capstone: investigate a failing execution, localize the divergence, repair it and verify the repair with a complete execution dossier."
+difficulty: advanced
+estimated_time: 90
+objectives:
+  - "Investigate an unfamiliar failing execution from the source, IR, storage map and traces."
+  - "Localize the first divergence, classify the failure and repair the program."
+  - "Verify the repair on the machine and submit the execution dossier."
+concepts:
+  - Execution Divergence
+  - State Reconstruction
+  - Execution Dossier
+stages:
+  - type: visualization
+    title: "Read the Case"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: read_case
+
+  - type: visualization
+    title: "State the Expected Behavior"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: expected_behavior
+
+  - type: visualization
+    title: "Inspect the Starting State"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: starting_state
+
+  - type: visualization
+    title: "Identify the First Execution Step"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: first_step
+
+  - type: visualization
+    title: "Replay the Trace"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: replay_trace
+
+  - type: visualization
+    title: "Localize the Divergence"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: localize
+
+  - type: visualization
+    title: "Classify the Failure"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: classify
+
+  - type: visualization
+    title: "Propose a Repair"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: propose_repair
+
+  - type: visualization
+    title: "Apply the Repair"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: apply_repair
+
+  - type: visualization
+    title: "Re-run the Machine"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: rerun
+
+  - type: visualization
+    title: "Verify Output and State"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: verify
+
+  - type: visualization
+    title: "Submit the Execution Dossier"
+    component: cc_arc11_m8_capstone
+    require_completion: true
+    config:
+      mode: submit_dossier
+
+  - type: completion
+    title: "The Execution Review: Complete"
+    content: >
+      ✓ You investigated and verified an execution failure.
+
+      ✓ You localized the first divergence, classified the failure and repaired the real program.
+
+      ✓ You verified the repair by re-running it and filed the execution review.
+
+      Next: Arc 12 - now that we can trust an execution, what happens if we change the instructions without changing the behavior?

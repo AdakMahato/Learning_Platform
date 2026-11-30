@@ -1,0 +1,60 @@
+id: QC3-M5
+type: lab
+arc: Arc 3 — The Measurement Studio
+experience_number: '3.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Measuring in the X Basis
+short_description: The computational basis is only one way to measure. The X basis asks a different question of the same state,
+  and the answer depends on the relative phase that the Z basis cannot see.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Predict and explain X-basis outcome probabilities, including phase-sensitive complex states, and implement an X measurement
+  as H followed by a Z measurement.
+stages:
+- type: visualization
+  design_id: M5-S1
+  title: 'S1: Why another basis?'
+  component: qc_stage
+  config:
+    stage_id: QC3-M5-S1
+  require_completion: true
+- type: visualization
+  design_id: M5-S2
+  title: 'S2: Orthonormality of the X basis'
+  component: qc_stage
+  config:
+    stage_id: QC3-M5-S2
+  require_completion: true
+- type: visualization
+  design_id: M5-S3
+  title: 'S3: The basis-change operator H'
+  component: qc_stage
+  config:
+    stage_id: QC3-M5-S3
+  require_completion: true
+- type: visualization
+  design_id: M5-S4
+  title: 'S4: Measure X by H then Z'
+  component: qc_stage
+  config:
+    stage_id: QC3-M5-S4
+  require_completion: true
+- type: visualization
+  design_id: M5-S5
+  title: 'S5: Experiment and shots'
+  component: qc_stage
+  config:
+    stage_id: QC3-M5-S5
+- type: visualization
+  design_id: M5-S6
+  title: 'S6: X-basis challenge with a phase'
+  component: qc_stage
+  config:
+    stage_id: QC3-M5-S6
+  require_completion: true
+- type: completion
+  title: QC3-M5 complete
+  content: You passed the 5 assessed gate(s) of this mission. Predict and explain X-basis outcome probabilities, including
+    phase-sensitive complex states, and implement an X measurement as H followed by a Z measurement.

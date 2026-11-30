@@ -1,0 +1,98 @@
+id: CC15-M5
+type: investigation
+arc: Arc 15 — Sense the Wider World · Big data, Cognitive IoT, predictive analytics, and text / image / speech information extraction
+experience_number: '15.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Use Report Text as Another Sensor
+short_description: The operator's note says 'spike at 13 seconds'. It looks like corroboration. Extract the note, align it with the stream, trace where it came from and discover that counting it twice overstates the case.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Extracted time/person/incident records from three notes, alignment with the anomaly window, provenance classes, double-counting arithmetic, a tolerance sweep, the absence-is-not-negative calculation, a conflict policy and a text-sensor card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC15-M5-S1
+  title: Notes as Records
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M5-S1
+    view: text_records
+    intro: Extract time, person and incident from three notes.
+- type: visualization
+  design_id: CC15-M5-S2
+  title: Align with the Anomaly
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M5-S2
+    view: align
+    intro: Match note times to the anomaly window [13, 15].
+- type: visualization
+  design_id: CC15-M5-S3
+  title: Where Did the Note Come From?
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M5-S3
+    view: provenance
+    intro: Classify provenance and independence.
+- type: visualization
+  design_id: CC15-M5-S4
+  title: Double Counting, With Numbers
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M5-S4
+    view: double_count
+    intro: Fuse the stream with a dependent note both ways.
+- type: visualization
+  design_id: CC15-M5-S5
+  title: How Close in Time Is Close Enough?
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M5-S5
+    view: tolerance
+    intro: Sweep the alignment tolerance.
+- type: visualization
+  design_id: CC15-M5-S6
+  title: No Report Is Not a Negative Report
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M5-S6
+    view: absence
+    intro: Handle an absent note.
+- type: visualization
+  design_id: CC15-M5-S7
+  title: When the Note Disagrees
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M5-S7
+    view: conflict
+    intro: Apply the conflict policy.
+- type: visualization
+  design_id: CC15-M5-S8
+  title: Commit the Text-Sensor Card
+  component: cc15_fuse_lab
+  require_completion: true
+  config:
+    stage: CC15-M5-S8
+    view: text_card
+    intro: Fix the text integration settings.
+- type: completion
+  title: Text Joins the Stream
+  content: '✓ Calculated: T1 and T2 both align with the 13–15 s anomaly, T3 does not; counting T1 on top of the stream gives p = 0.3448, counting it once gives 0.1739; a missing report keeps p at 0.1739 whereas treating absence as negative would drop it to 0.0952.
+
+
+    ✓ Interpretation: evidence is counted once per independent origin.
+
+
+    ✓ Limitation: LRs are declared.
+
+
+    *Next: turn an image into structured evidence.*'

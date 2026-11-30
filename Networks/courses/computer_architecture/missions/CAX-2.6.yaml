@@ -1,0 +1,266 @@
+id: CAX-2.6
+type: investigation
+arc: Arc 2 — Make the Machine Choose
+experience_number: '2.6'
+experience_index_in_arc: 3
+experience_count_in_arc: 5
+title: "Decoder and Encoder: Coding a Single Activation"
+short_description: A binary code must activate exactly one of many output lines - then the reverse, compressing one active line back into a code, and a deliberate encounter with the simple encoder's one-active-input assumption breaking. Closes with a direct, interactive check of the decoder/DEMUX relationship.
+difficulty: intermediate
+estimated_time: 65
+prerequisites:
+  - CAX-2.4
+objectives:
+  - Explain a decoder as the mechanism that turns a binary code into exactly one activated line.
+  - Use 2^k to reason about how many output lines a k-bit decoder produces.
+  - Read a compact, one-hot output display rather than requiring one card per output line.
+  - Explain an encoder as the reverse of a decoder's mapping problem.
+  - State the simple encoder's exactly-one-active-input assumption explicitly.
+  - Diagnose why a simple encoder cannot produce a meaningful code when that assumption is violated.
+  - Directly verify, rather than only read, that a DEMUX with its data line tied to 1 behaves like a decoder.
+concepts:
+  - Decoder
+  - Encoder
+stages:
+  # ===================== PART 1 — FIND THE ONE (was CAX-2.6) =====================
+  - type: text
+    title: "Part 1 — A Different Shape of Routing Problem"
+    content: >
+      MUX and DEMUX both move a *data value*. This investigation's problem has no data value at all - just a binary
+      code that needs to activate exactly one specific location out of many. Think of selecting one memory row, one
+      device, or one control line, purely by number.
+
+  - type: visualization
+    title: Operate a 3-bit decoder
+    component: decoder_encoder_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_6_decoder
+      mode: decoder
+      input_bits: 3
+
+  - type: concept
+    title: The Decoder - a Code Becomes an Activation
+    content: >
+      A **decoder** takes a k-bit binary code and activates exactly one of 2^k output lines - the one whose number
+      matches the code, read as an ordinary binary value. Every other line stays at 0.
+    sections:
+      - title: The same relationship, a third time
+        content: >
+          k select bits distinguishing 2^k choices is the identical relationship the MUX and DEMUX both used - here it's
+          not choosing among data values, it's directly naming which single output wire turns on. Same formula, third
+          distinct use.
+      - title: "\"One-hot\": a useful name for this output shape"
+        content: >
+          An output pattern with exactly one line active and every other line at 0 is called **one-hot**. It's worth
+          naming because you'll recognize the same shape again the moment an encoder's input is examined next.
+
+  - type: choice
+    question: A decoder has 2 input bits. How many output lines does it produce, and which one activates for input 10?
+    options:
+      - 4 output lines; input 10 (binary for 2) activates line 2
+      - 2 output lines; input 10 activates line 1
+      - 4 output lines; input 10 activates line 10
+    correct: 0
+    explanation: >
+      2 input bits give 2^2 = 4 output lines, numbered 0 through 3. The input code, read as binary, IS the line number -
+      10 in binary is 2, so line 2 activates, not literally "line 10."
+
+  - type: visualization
+    title: A larger decoder - 3 bits, 8 lines
+    component: decoder_encoder_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_6_decoder8
+      mode: decoder
+      input_bits: 3
+
+  - type: choice
+    question: For a 3-bit decoder, which input code activates the LAST output line, line 7?
+    options:
+      - "000"
+      - "111"
+      - "100"
+    correct: 1
+    explanation: >
+      111 in binary is 7 - the highest value representable in 3 bits, which is exactly why it activates the last (index
+      7) of the 8 output lines.
+
+  - type: text
+    title: Decoder Is Not the Same Thing as DEMUX
+    content: >
+      These two are easy to conflate because both use k select-like bits to point at one of 2^k things. The real
+      difference: a **DEMUX** routes an actual *data value* to the chosen destination; a **decoder** has no data value
+      at all - it just turns a code directly into "this one line is now on." A DEMUX with its data input permanently
+      tied to 1 behaves like a decoder, which is exactly why the two are related but not identical. The end of this
+      investigation checks that claim directly, side by side.
+
+  - type: choice
+    question: A colleague says "a decoder and a DEMUX are really the same mechanism, just drawn differently." What's the precise problem with that claim?
+    options:
+      - There's no problem - they really are identical
+      - "A DEMUX routes an actual data value to the chosen destination; a decoder has no data value at all, only a code becoming an activation - related, but not the same mechanism"
+      - A decoder is faster than a DEMUX, but otherwise they're the same
+    correct: 1
+    explanation: >
+      The tell is the data path: a DEMUX has an actual value flowing through it to the selected output, while a
+      decoder's only "output" is which line is on - there's no data value being routed anywhere. Tying a DEMUX's data
+      input permanently to 1 makes it behave like a decoder, which is exactly why they're related without being
+      identical.
+
+  - type: text
+    title: "Part 1 Complete — A Code Can Point at Exactly One Thing"
+    content: >
+      ✓ Explained a decoder as turning a binary code into exactly one activated output line
+
+      ✓ Used 2^k to reason about a 2-bit and a 3-bit decoder's output count, correctly
+
+      ✓ Distinguished decoder from DEMUX by the presence (or absence) of an actual routed data value
+
+
+      Turning a code into an activation is solved. This investigation continues by reversing it too: **Tell the Machine
+      Which One Arrived**.
+
+  # ============ PART 2 — TELL THE MACHINE WHICH ONE ARRIVED (was CAX-2.7) ============
+  - type: text
+    title: "Part 2 — Reverse the Decoder's Problem"
+    content: >
+      A decoder turns a compact code into one activated line. This part reverses it: given that ONE specific
+      line among several is active, produce the compact binary code that identifies which one. Try it first with
+      exactly one line active - the case it's actually designed for.
+
+  - type: visualization
+    title: Operate an encoder - one active input
+    component: decoder_encoder_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_7_encoder
+      mode: encoder
+      n_inputs: 4
+
+  - type: concept
+    title: The Encoder's Assumption, Stated Plainly
+    content: >
+      A **simple encoder** compresses which one of several input lines is active into a compact binary code - but it
+      only works correctly under one specific assumption, and that assumption is worth stating explicitly rather than
+      discovering by accident: **exactly one input line is active at a time.**
+    sections:
+      - title: Why the assumption has to be there at all
+        content: >
+          A k-bit code can only represent one thing at a time. If the encoder is only ever shown one active line, one
+          code per situation is all that's ever needed. The moment more than one line is active simultaneously, there is
+          no single code that can honestly represent "both of these," and none that can represent "neither of these"
+          either.
+
+  - type: text
+    title: Now Break the Assumption on Purpose
+    content: >
+      Use the "Two active (ambiguous)" and "Zero active" buttons in the tool below to force the exact situations the
+      simple encoder isn't built to handle. Watch what it actually reports - not what you might expect it to report.
+
+  - type: visualization
+    title: Break the assumption and watch it fail honestly
+    component: decoder_encoder_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_7_ambiguity
+      mode: encoder
+      n_inputs: 4
+
+  - type: choice
+    question: Two input lines are active on a simple encoder at once. What should the encoder honestly report?
+    options:
+      - The code for whichever line has the lower number, silently
+      - The code for whichever line has the higher number, silently
+      - "An explicit ambiguity: there is no single correct code, because the one-active-input assumption has been violated"
+    correct: 2
+    explanation: >
+      Silently picking a "winner" would hide a real problem behind a plausible-looking wrong answer - worse than
+      reporting the ambiguity honestly, because a wrong answer that looks confident is harder to catch than one that
+      admits it doesn't know.
+
+  - type: concept
+    title: Encoder Is Not the Same Thing as Decoder
+    content: >
+      Decoder: one code IN, one activated line OUT - always well-defined, for every possible code. Encoder: one active
+      line IN, one code OUT - well-defined ONLY when exactly one line is active; otherwise genuinely undefined, not just
+      inconvenient.
+    sections:
+      - title: A path forward, briefly noted
+        content: >
+          A real system that legitimately needs to handle multiple simultaneous active lines uses a different, more
+          capable mechanism called a **priority encoder**, which picks a winner by an explicit priority rule instead of
+          failing. That's a real and useful idea for later study - it isn't built out here, because this investigation's
+          job is showing you exactly where and why the *simple* encoder's assumption breaks, not replacing it with a
+          more complex mechanism.
+
+  - type: choice
+    question: Zero input lines are active on a simple encoder. What's the honest report?
+    options:
+      - The code for line 0, since that's the lowest possible value
+      - No defined code - there is nothing to report, since nothing is active
+      - The code from the previous time a line was active
+    correct: 1
+    explanation: >
+      Reporting line 0's code would be indistinguishable from "line 0 really is active," which is exactly the kind of
+      silent, misleading answer an honest encoder must avoid - there is genuinely nothing to encode when nothing is on.
+
+  - type: text
+    title: "Part 2 Complete — You Watched an Assumption Break, on Purpose"
+    content: >
+      ✓ Explained an encoder as the reverse of a decoder's exactly-one-line mapping
+
+      ✓ Stated the simple encoder's one-active-input assumption explicitly, before it was ever violated
+
+      ✓ Broke that assumption deliberately (zero active, then multiple active) and diagnosed exactly why each case fails
+
+
+      Decoding and encoding are both solid now - one-hot lines connect to compact codes in both directions. One claim
+      from Part 1 is still just text on the page: that a DEMUX with its data tied to 1 behaves like a decoder. This
+      investigation closes by checking that directly.
+
+  # ============ PART 3 — CHECK THE DECODER/DEMUX CLAIM DIRECTLY (new) ============
+  - type: text
+    title: "Part 3 — Actually Check It"
+    content: >
+      Part 1 stated that a DEMUX with its data input permanently tied to 1 behaves exactly like a decoder. Below, a
+      decoder and a DEMUX (data fixed at 1) run on the SAME select bits, side by side - watch whether their output
+      patterns actually agree, for every pattern you try, rather than taking the claim on faith.
+
+  - type: visualization
+    title: Decoder vs. DEMUX (data = 1), side by side
+    component: decoder_encoder_explorer
+    require_completion: true
+    config:
+      instance_id: cax2_6_compare
+      mode: compare
+      input_bits: 2
+
+  - type: choice
+    question: After comparing them side by side across different select patterns, what's the precise relationship between a decoder and a DEMUX with its data line tied to 1?
+    options:
+      - They are literally the same circuit with two different names
+      - "Their output patterns coincide for every select value once the DEMUX's data is fixed at 1 - but the DEMUX still has an actual (currently forced) data input the decoder never had at all"
+      - They only agree for even-numbered select patterns
+    correct: 1
+    explanation: >
+      The side-by-side check confirms the outputs genuinely match at every pattern - but the mechanisms remain
+      distinct: a decoder never had a data value to route, while the DEMUX's data value happens to be fixed at 1 here,
+      not absent by design.
+
+  - type: completion
+    title: A Code Can Point at Exactly One Thing, in Both Directions
+    content: >
+      ✓ Explained a decoder as turning a binary code into exactly one activated output line, and an encoder as its
+      reverse
+
+
+      ✓ Stated and then deliberately broke the simple encoder's one-active-input assumption, diagnosing each failure
+
+
+      ✓ Directly verified (not just read) that a DEMUX with data tied to 1 produces identical output to a decoder,
+      while remaining a distinct mechanism
+
+
+      Every mechanism so far has depended only on its CURRENT inputs. The next investigation finds the first real limit
+      of that idea. Continuing this investigation: **The Machine Learns to Remember**.

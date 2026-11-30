@@ -1,0 +1,60 @@
+id: QC3-M3
+type: workshop
+arc: Arc 3 — The Measurement Studio
+experience_number: '3.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Observables and the Born Rule
+short_description: 'A measurement is defined by an observable: a Hermitian operator whose eigenvalues are the recordable values
+  and whose eigenvectors define the outcomes. The Born rule turns a state and an outcome into a probability.'
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Identify observables, eigenvalues and projectors, derive Born probabilities step by step, and apply the probability axioms.
+stages:
+- type: visualization
+  design_id: M3-S1
+  title: 'S1: Observables, outcomes and basis'
+  component: qc_stage
+  config:
+    stage_id: QC3-M3-S1
+  require_completion: true
+- type: visualization
+  design_id: M3-S2
+  title: 'S2: The Born rule step by step'
+  component: qc_stage
+  config:
+    stage_id: QC3-M3-S2
+  require_completion: true
+- type: visualization
+  design_id: M3-S3
+  title: 'S3: Probability axioms for Born probabilities'
+  component: qc_stage
+  config:
+    stage_id: QC3-M3-S3
+  require_completion: true
+- type: visualization
+  design_id: M3-S4
+  title: 'S4: A worked complex example'
+  component: qc_stage
+  config:
+    stage_id: QC3-M3-S4
+  require_completion: true
+- type: visualization
+  design_id: M3-S5
+  title: 'S5: A different measurement basis'
+  component: qc_stage
+  config:
+    stage_id: QC3-M3-S5
+  require_completion: true
+- type: visualization
+  design_id: M3-S6
+  title: 'S6: Born-rule challenge'
+  component: qc_stage
+  config:
+    stage_id: QC3-M3-S6
+  require_completion: true
+- type: completion
+  title: QC3-M3 complete
+  content: You passed the 6 assessed gate(s) of this mission. Identify observables, eigenvalues and projectors, derive Born
+    probabilities step by step, and apply the probability axioms.

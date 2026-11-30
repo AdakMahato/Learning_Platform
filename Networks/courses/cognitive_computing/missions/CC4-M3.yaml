@@ -1,0 +1,104 @@
+id: CC4-M3
+type: lab
+arc: Arc 4 — Let the Network Grow
+experience_number: '4.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Candidates Audition in Parallel
+short_description: Meet candidate hidden units that are not yet connected, compute a tanh activation, derive the centred covariance score, complete the four-row S = 2.0 example,
+  run a deterministic candidate pool on the training residuals and rank it.
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- Compute a candidate activation v = tanh(w·x + b) term by term.
+- Compute the centred covariance score S = |Σ(v − v̄)(e − ē)| and the four-row example S = 2.0.
+- Explain why a sign-reversed candidate has the same score and a constant candidate scores zero.
+- Distinguish the covariance score from Pearson's r and from validation improvement.
+stages:
+- type: visualization
+  design_id: CC4-M3-S1
+  title: Candidates are not connected yet
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: audition
+    view: pool
+    intro: A pool of candidates is built against the current residuals. The active model does not change.
+- type: visualization
+  design_id: CC4-M3-S2
+  title: A candidate activation, step by step
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: audition
+    view: tanh
+    intro: Input contribution, bias, pre-activation, tanh.
+- type: visualization
+  design_id: CC4-M3-S3
+  title: Means and centred values
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: audition
+    view: means
+    intro: Centre the activation and the residual, then multiply row by row.
+- type: visualization
+  design_id: CC4-M3-S4
+  title: The four-row example
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: audition
+    view: four_row
+    intro: Complete the table to get S = 2.0.
+- type: visualization
+  design_id: CC4-M3-S5
+  title: Aligned, sign-reversed, constant
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: audition
+    view: compare
+    intro: Three candidates against the same residuals.
+- type: visualization
+  design_id: CC4-M3-S6
+  title: Run the deterministic pool
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: audition
+    view: run
+    intro: Set the pool size, run, and see activations, scores and the proof that predictions did not change.
+- type: visualization
+  design_id: CC4-M3-S7
+  title: Rank and predict the winner
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: audition
+    view: rank
+    intro: Predict first; the ranking is built from the actual scores with stable tie-breaking.
+- type: visualization
+  design_id: CC4-M3-S8
+  title: What the score is - and is not
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: audition
+    view: limit
+    intro: S is not Pearson's r and not a promise about validation.
+- type: completion
+  title: The Pool, Ranked
+  content: '✓ A candidate audition reads the model and never changes it
+
+
+    ✓ S = |Σ(v − v̄)(e − ē)|, with the four-row example S = 2.0
+
+
+    ✓ A sign-reversed candidate scores the same; a constant one scores zero
+
+
+    ✓ The pool is bounded and deterministic: same settings, same candidates
+
+
+    *Next: install one candidate - and freeze it.*'

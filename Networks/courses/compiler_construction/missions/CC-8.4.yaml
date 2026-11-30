@@ -1,0 +1,113 @@
+id: CC-8.4
+type: lab
+arc: Arc 8 — Passing Information Through Code
+experience_number: '8.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "Facts Flow Down"
+short_description: "Inherited attributes: a child needs context its parent has. Follow the environment into blocks, through statements, out of blocks, and into an assignment's expected type."
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - "Pass env_in down, enter a block, and extend the environment through a statement list."
+  - "Show that inner declarations do not escape a block and predict shadowed bindings."
+  - "Separate the expected type (context) from the actual type."
+concepts:
+  - Inherited Attribute
+  - env_in
+  - expected_type
+stages:
+  - type: visualization
+    title: "The Child Needs Context"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: child_needs_context
+
+  - type: visualization
+    title: "Pass env_in"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: pass_env_in
+
+  - type: visualization
+    title: "Enter a Block"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: enter_a_block
+
+  - type: visualization
+    title: "Build the Inner Environment"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: build_inner_env
+
+  - type: visualization
+    title: "Lookup Uses env_in"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: lookup_uses_env
+
+  - type: visualization
+    title: "Source Order"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: source_order
+
+  - type: visualization
+    title: "Environment Changes"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: env_changes
+
+  - type: visualization
+    title: "Block Exit"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: block_exit
+
+  - type: visualization
+    title: "Shadowing Flow"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: shadowing_flow
+
+  - type: visualization
+    title: "Expected-Type Context"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: expected_type
+
+  - type: visualization
+    title: "Inherited-Attribute Challenge"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: inherited_challenge
+
+  - type: visualization
+    title: "Environment Flow Checkpoint"
+    component: cc_arc8_m4_facts_down
+    require_completion: true
+    config:
+      mode: env_checkpoint
+
+  - type: completion
+    title: "Facts Flow Down: Complete"
+    content: >
+      ✓ Passed environments down and through statement lists
+
+      ✓ Proved block-local declarations do not escape
+
+      ✓ Separated expected type from actual type
+
+      Next: draw the dependency graph of attribute instances.

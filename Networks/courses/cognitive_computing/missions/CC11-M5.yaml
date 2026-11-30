@@ -1,0 +1,98 @@
+id: CC11-M5
+type: investigation
+arc: Arc 11 — Constraints and Choice · Constraint satisfaction, propagation, search heuristics, consistency, and metareasoning
+experience_number: '11.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Search Without Wandering Blindly
+short_description: When propagation alone is not enough, Aster must search. Compare how many tentative assignments different search policies spend, and watch a heuristic win, tie and (later) lose.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- A recorded strategy prediction, hand traces of plain and FC search, MRV and degree selections, LCV ordering, the refutation tree of an unsatisfiable problem, a heuristic comparison table and a determinism check.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC11-M5-S1
+  title: Which Strategy Will Win?
+  component: cc11_search_lab
+  require_completion: true
+  config:
+    stage: CC11-M5-S1
+    view: predict_strategy
+    intro: Record a prediction before any counts are shown.
+- type: visualization
+  design_id: CC11-M5-S2
+  title: Plain Backtracking on CSP-1
+  component: cc11_search_lab
+  require_completion: true
+  config:
+    stage: CC11-M5-S2
+    view: plain_trace
+    intro: Trace plain depth-first search by hand.
+- type: visualization
+  design_id: CC11-M5-S3
+  title: Most Constrained First (MRV)
+  component: cc11_search_lab
+  require_completion: true
+  config:
+    stage: CC11-M5-S3
+    view: mrv
+    intro: Choose the variable with the smallest domain.
+- type: visualization
+  design_id: CC11-M5-S4
+  title: Break Ties by Degree
+  component: cc11_search_lab
+  require_completion: true
+  config:
+    stage: CC11-M5-S4
+    view: degree
+    intro: Use degree when domains are equal.
+- type: visualization
+  design_id: CC11-M5-S5
+  title: Try the Gentlest Value First (LCV)
+  component: cc11_search_lab
+  require_completion: true
+  config:
+    stage: CC11-M5-S5
+    view: lcv
+    intro: Order values by how little they restrict neighbours.
+- type: visualization
+  design_id: CC11-M5-S6
+  title: A Refutation Tree
+  component: cc11_search_lab
+  require_completion: true
+  config:
+    stage: CC11-M5-S6
+    view: refutation_tree
+    intro: Read the search tree of an unsatisfiable problem.
+- type: visualization
+  design_id: CC11-M5-S7
+  title: Compare the Strategies
+  component: cc11_search_lab
+  require_completion: true
+  config:
+    stage: CC11-M5-S7
+    view: compare
+    intro: Fill the comparison table and compare with the prediction.
+- type: visualization
+  design_id: CC11-M5-S8
+  title: Does Order of Listing Change the Result?
+  component: cc11_search_lab
+  require_completion: true
+  config:
+    stage: CC11-M5-S8
+    view: determinism
+    intro: Check determinism and when it does matter.
+- type: completion
+  title: Search Disciplined
+  content: '✓ Calculated: on CSP-5 the same refutation takes 1335, 444, 444 and 15 nodes under four strategies.
+
+
+    ✓ Interpretation: choose the most constrained variable and break ties by degree.
+
+
+    ✓ Limitation: counts are for these fixtures; heuristics can lose (see H).
+
+
+    *Next: explain failure.*'

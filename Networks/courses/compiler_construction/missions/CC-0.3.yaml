@@ -1,0 +1,96 @@
+id: CC-0.3
+type: puzzle
+arc: Arc 0 — Inside the Compiler
+experience_number: '0.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 6
+title: Why So Many Steps?
+short_description: A single undivided compiler responsibility is overwhelming. Decompose it into phases, then climb the Information Ladder and stress-test the pipeline by removing a phase.
+difficulty: beginner
+estimated_time: 40
+objectives:
+  - Explain why compilation is organized into phases rather than one undivided task.
+  - Describe the broad purpose of each of the six phases.
+  - Distinguish conceptual phase from implementation pass at a high level.
+concepts:
+  - Compiler Phase
+stages:
+  - type: visualization
+    title: "The Impossible One-Step Compiler"
+    component: cc_pipeline
+    require_completion: true
+    config:
+      mode: overwhelm
+
+  - type: visualization
+    title: "Problem Decomposition"
+    component: cc_pipeline
+    require_completion: true
+    config:
+      mode: decomposition
+
+  - type: text
+    title: "Phase Reveal"
+    content: >
+      Six broad, useful phases:
+
+
+      **Lexical Analysis** → **Syntax Analysis** → **Semantic Analysis** → **Intermediate Code
+      Generation** → **Code Optimization** → **Code Generation**
+
+
+      This is a useful conceptual decomposition, not a rigid universal rule every compiler
+      must follow exactly. Different implementations may combine, split, or reorder some of
+      this work - but the responsibilities themselves are real and recurring.
+
+  - type: visualization
+    title: "Phase Inspector"
+    component: cc_pipeline
+    require_completion: true
+    config:
+      mode: phase_inspector
+
+  - type: visualization
+    title: "Information Ladder"
+    component: cc_pipeline
+    require_completion: true
+    config:
+      mode: information_ladder
+
+  - type: visualization
+    title: "Phase Sorting Game"
+    component: cc_pipeline
+    require_completion: true
+    config:
+      mode: sorting_game
+
+  - type: visualization
+    title: "Remove-a-Phase Experiment"
+    component: cc_pipeline
+    require_completion: true
+    config:
+      mode: remove_phase
+
+  - type: text
+    title: "Arc Bridge"
+    content: >
+      The rest of this course will open these conceptual boxes one at a time. Next, we stop
+      naming compiler phases and begin learning how the first one actually works.
+
+  - type: completion
+    title: "Phases, Not Chaos"
+    content: >
+      ✓ Recognized why one undivided compiler responsibility doesn't scale
+
+
+      ✓ Decomposed real responsibilities into phases
+
+
+      ✓ Climbed the full Information Ladder
+
+
+      ✓ Watched real downstream consequences of removing a phase
+
+
+      Next: **Behind the Compiler** - the rest of this course will begin naming compiler
+      phases and, eventually, opening how the first one actually works.

@@ -1,0 +1,95 @@
+id: CC11-M8
+type: capstone
+arc: Arc 11 — Constraints and Choice · Constraint satisfaction, propagation, search heuristics, consistency, and metareasoning
+experience_number: '11.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Choose Aster's Next Reasoning Move
+short_description: Station 12 needs a six-job window plan under a tight compute budget; then the supervisor adds a constraint that breaks it. Model the problem, solve it, price the strategies, handle the contradiction and file a report.
+difficulty: advanced
+estimated_time: 28
+objectives:
+- The validated Station 12 model, brute-force facts, measured strategy counts, AC-3 results, a budgeted strategy choice, a what-if conflict diagnosis, a repair-authority proposal and the committed choice report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC11-M8-S1
+  title: Model Station 12
+  component: cc11_decision_lab
+  require_completion: true
+  config:
+    stage: CC11-M8-S1
+    view: model_h
+    intro: Validate the held-out model and count its search space.
+- type: visualization
+  design_id: CC11-M8-S2
+  title: Count and Rank the Plans
+  component: cc11_decision_lab
+  require_completion: true
+  config:
+    stage: CC11-M8-S2
+    view: h_solutions
+    intro: Use brute force on the six-job problem.
+- type: visualization
+  design_id: CC11-M8-S3
+  title: Measure Four Strategies
+  component: cc11_decision_lab
+  require_completion: true
+  config:
+    stage: CC11-M8-S3
+    view: h_strategies
+    intro: Run the four strategies and read the counts.
+- type: visualization
+  design_id: CC11-M8-S4
+  title: What Does AC-3 Buy Here?
+  component: cc11_decision_lab
+  require_completion: true
+  config:
+    stage: CC11-M8-S4
+    view: h_ac3
+    intro: Run AC-3 and weigh its cost.
+- type: visualization
+  design_id: CC11-M8-S5
+  title: Choose a Strategy Under a Cap of 8
+  component: cc11_decision_lab
+  require_completion: true
+  config:
+    stage: CC11-M8-S5
+    view: h_choice
+    intro: Compute nets and choose.
+- type: visualization
+  design_id: CC11-M8-S6
+  title: The Supervisor Adds a Rule
+  component: cc11_decision_lab
+  require_completion: true
+  config:
+    stage: CC11-M8-S6
+    view: hu_diagnosis
+    intro: Diagnose the contradictory variant.
+- type: visualization
+  design_id: CC11-M8-S7
+  title: Propose Repairs, Do Not Apply Them
+  component: cc11_decision_lab
+  require_completion: true
+  config:
+    stage: CC11-M8-S7
+    view: hu_repairs
+    intro: Classify the repair options for the supervisor.
+- type: visualization
+  design_id: CC11-M8-S8
+  title: Commit the Choice Report
+  component: cc11_decision_lab
+  require_completion: true
+  config:
+    stage: CC11-M8-S8
+    view: commit
+    intro: Assemble and commit the arc's evidence; refuse when evidence is missing.
+- type: completion
+  title: Windows Filed
+  content: '✓ Calculated: H has 25 solutions; the best plan (J1..J6) = (1,2,3,1,2,3) costs 12; under a cap of 8 nodes static order with forward checking finishes in 6 nodes (net 59.70); with J3<J1 added AC-3 proves impossibility in 5 steps.
+
+
+    ✓ Interpretation: the cheapest strategy is chosen from measured counts, and heuristics can lose.
+
+
+    ✓ Limitation: teaching utilities and a six-job model. Arc 11 complete.'

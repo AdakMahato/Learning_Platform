@@ -1,0 +1,124 @@
+id: CC-14.2
+type: workshop
+arc: Arc 14 — Build, Break, and Rescue the Compiler
+experience_number: '14.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "Translate the Small Things"
+short_description: "Instruction selection with the simplest correct backend: translate a constant, a variable, an arithmetic operator, a boolean, a comparison and a print, judge listings by running them, and trace every target instruction to the IR instruction that produced it."
+difficulty: advanced
+estimated_time: 85
+objectives:
+  - "Translate each small IR form with the memory-only backend and keep operand order and types."
+  - "Judge a listing by its behavior, not its look."
+  - "Trace a target instruction to the IR instruction and rule that produced it, and build a tiny translator by hand."
+concepts:
+  - Backend
+  - Immediate Operand
+  - Code Generation
+  - Instruction Selection
+  - Selection Rule
+  - Lowering to the Target
+  - Operand Order in Target Code
+  - Boolean Lowering
+  - Comparison Lowering
+  - Print Type Tag
+  - Target Provenance
+  - Memory-Only Backend
+  - Storage Map
+  - Target Equivalence
+stages:
+  - type: visualization
+    title: "One IR Instruction"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: one_ir_instruction
+
+  - type: visualization
+    title: "Constants Need a Destination"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: constants_need_destination
+
+  - type: visualization
+    title: "Names Need Storage"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: names_need_storage
+
+  - type: visualization
+    title: "Arithmetic Lowering"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: arithmetic_lowering
+
+  - type: visualization
+    title: "Unary and Boolean Values"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: unary_boolean_values
+
+  - type: visualization
+    title: "Comparison Lowering"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: comparison_lowering
+
+  - type: visualization
+    title: "I/O Lowering"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: io_lowering
+
+  - type: visualization
+    title: "Template or Mistake?"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: template_or_mistake
+
+  - type: visualization
+    title: "Trace the Provenance"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: trace_the_provenance
+
+  - type: visualization
+    title: "Build the Tiny Emitter"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: build_the_tiny_emitter
+
+  - type: visualization
+    title: "Run the Lowered Fragment"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: run_the_lowered_fragment
+
+  - type: visualization
+    title: "Lowering Review"
+    component: cc_arc14_m2_translate_small_things
+    require_completion: true
+    config:
+      mode: lowering_review
+
+  - type: completion
+    title: "Instruction Selection Filed"
+    content: >
+      ✓ You translated constants, variables, operators, booleans, comparisons and output.
+
+      ✓ You judged listings by running them and traced instructions back to the IR.
+
+      ✓ You built and ran a translation by hand and filed the selection rules.
+
+      Next: The next mission gives every value a home.

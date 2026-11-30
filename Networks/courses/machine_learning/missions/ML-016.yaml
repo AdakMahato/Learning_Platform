@@ -1,0 +1,64 @@
+id: ML-016
+
+type: lab
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "The Complexity Dial"
+
+short_description: "Forget CityBike and the school for a moment. Does this pattern hold on a completely different problem?"
+
+difficulty: intermediate
+
+estimated_time: 13
+
+prerequisites: []
+
+objectives:
+  - "Confirm the underfit/good-fit/overfit pattern holds on an unfamiliar problem, not just the ones already seen."
+  - "Explicitly reject 'more complex is automatically better' as a rule."
+
+concepts:
+  - "Model Complexity"
+  - "Underfitting"
+  - "Overfitting"
+  - "Generalization"
+
+stages:
+  - type: text
+    title: "A Fresh Problem"
+    content: >
+      You've now seen the complexity/error trade-off with CityBike and with the school's support
+      model. Let's check it holds up somewhere completely different - this time with a wider
+      complexity range, from very simple (1) to very complex (20).
+
+  - type: visualization
+    title: "Explore the full range"
+    component: ml_complexity_dial
+    require_completion: true
+    config:
+      instance_id: ml016_dial
+      x_max: 20
+      scenario_label: "A New Problem — Complexity 1 to 20"
+
+  - type: choice
+    question: "Is a more complex model automatically better?"
+    options: ["Yes, more complexity always improves results", "No, there's a point past which it makes things worse"]
+    correct: 1
+    explanation: "You just watched test error fall, bottom out, and rise again as complexity increased - the same pattern as before, on a different problem. More complexity is not automatically better."
+
+  - type: choice
+    question: "So what actually matters when choosing a model's complexity?"
+    options: ["Using the most complex model available", "Using the simplest model available", "How well it generalizes to unseen data"]
+    correct: 2
+    explanation: "Neither extreme wins by default - what matters is finding the complexity that generalizes best to data the model hasn't seen, which is exactly what the dip in the test-error curve shows you."
+
+  - type: completion
+    title: "The Pattern Holds"
+    content: >
+      ✓ Confirmed the underfit/good-fit/overfit pattern on an unfamiliar problem
+
+      ✓ "More complex is automatically better" - rejected, with evidence
+
+
+      Next up: **Three Datasets, Three Stories**

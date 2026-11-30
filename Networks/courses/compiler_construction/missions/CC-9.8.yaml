@@ -1,0 +1,113 @@
+id: CC-9.8
+type: capstone
+arc: Arc 9 — Turning Code into Instructions
+experience_number: '9.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "The IR Review"
+short_description: "The capstone: build the IR of an integrated program piece by piece, assemble it, derive its blocks and CFG, verify it, repair a fault and file the IR contract in the Compiler Forge."
+difficulty: advanced
+estimated_time: 80
+objectives:
+  - "Plan and build the IR of an integrated program from its own pieces."
+  - "Derive the leaders, blocks and CFG of the IR you assembled."
+  - "Repair a seeded fault and file the verified IR contract."
+concepts:
+  - IR Contract
+  - IR Review
+  - Semantic Preservation
+stages:
+  - type: visualization
+    title: "Inspect the Semantic Handoff"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: inspect_handoff
+
+  - type: visualization
+    title: "Inventory the Constructs"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: inventory
+
+  - type: visualization
+    title: "Plan the Lowering Order"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: lowering_plan
+
+  - type: visualization
+    title: "Predict the Temporary Ledger"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: temp_ledger
+
+  - type: visualization
+    title: "Build the Declarations"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: build_declarations
+
+  - type: visualization
+    title: "Build the Two Branch Bodies"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: build_uses
+
+  - type: visualization
+    title: "Build the Comparison and the Condition"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: build_condition
+
+  - type: visualization
+    title: "Build the Control Skeleton"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: build_control
+
+  - type: visualization
+    title: "Assemble the Unit"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: assemble
+
+  - type: visualization
+    title: "Find the Leaders of YOUR Unit"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: find_leaders
+
+  - type: visualization
+    title: "Build the CFG of YOUR Unit"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: build_cfg
+
+  - type: visualization
+    title: "Verify, Repair and File the Review"
+    component: cc_arc9_m8_capstone
+    require_completion: true
+    config:
+      mode: review_and_file
+
+  - type: completion
+    title: "The IR Review: Complete"
+    content: >
+      ✓ Plan and build the IR of an integrated program from its own pieces.
+
+      ✓ Derive the leaders, blocks and CFG of the IR you assembled.
+
+      ✓ Repair a seeded fault and file the verified IR contract.
+
+      Next: Arc 10 — Where Programs Live.

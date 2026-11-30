@@ -1,0 +1,108 @@
+id: TOC-12.5
+type: lab
+arc: Arc 12 — Same Language, Different Machine
+experience_number: '12.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: The Equivalence Investigation
+short_description: The Equivalence Investigation Board - both real constructions, side by side, leading to the formal theorem and a structured proof-assembly activity for each direction.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-12.4
+objectives:
+  - Review both real, executable constructions built across this arc.
+  - Distinguish empirical test agreement from the general theorem the constructions establish.
+  - State the CFG/NPDA equivalence theorem with the correct qualification.
+  - Assemble the logical structure of each direction's proof.
+concepts:
+  - CFG-NPDA Equivalence
+  - Expressive Power
+stages:
+  - type: visualization
+    title: "The Equivalence Investigation Board"
+    component: equivalence_board
+    require_completion: true
+    config:
+      mode: show_both_directions
+      instance_id: toc125_showboth
+
+  - type: visualization
+    title: "CFG -> NPDA, Recapped"
+    component: equivalence_board
+    require_completion: true
+    config:
+      mode: cfg_to_npda_recap
+      instance_id: toc125_cfgrecap
+
+  - type: visualization
+    title: "NPDA -> CFG, Recapped"
+    component: equivalence_board
+    require_completion: true
+    config:
+      mode: npda_to_cfg_recap
+      instance_id: toc125_npdarecap
+
+  - type: visualization
+    title: "Test the Same Strings Through Both Constructions"
+    component: equivalence_board
+    require_completion: true
+    config:
+      mode: test_strings_both_directions
+      instance_id: toc125_testboth
+
+  - type: visualization
+    title: "Evidence, Not Proof"
+    component: equivalence_board
+    require_completion: true
+    config:
+      mode: evidence_vs_proof
+      instance_id: toc125_evidenceproof
+
+  - type: visualization
+    title: "The Equivalence Theorem"
+    component: equivalence_board
+    require_completion: true
+    config:
+      mode: formalize_equivalence_theorem
+      instance_id: toc125_formalize
+
+  - type: visualization
+    title: "Qualifying the Claim"
+    component: equivalence_board
+    require_completion: true
+    config:
+      mode: qualify_the_claim
+      instance_id: toc125_qualify
+
+  - type: visualization
+    title: "Assemble the Proof: CFG -> NPDA"
+    component: equivalence_board
+    require_completion: true
+    config:
+      mode: structured_proof_cfg_to_npda
+      instance_id: toc125_proofcfg
+
+  - type: visualization
+    title: "Assemble the Proof: NPDA -> CFG"
+    component: equivalence_board
+    require_completion: true
+    config:
+      mode: structured_proof_npda_to_cfg
+      instance_id: toc125_proofnpda
+
+  - type: completion
+    title: "The Equivalence Investigation — Complete"
+    content: >
+      ✓ Reviewed both real, executable constructions
+
+
+      ✓ Distinguished empirical evidence from the general theorem
+
+
+      ✓ Stated the CFG/NPDA equivalence theorem correctly qualified
+
+
+      ✓ Assembled the logical structure of each direction's proof
+
+      CFGs and NPDAs characterize the same language family. Next: what does nondeterminism actually buy the machine?

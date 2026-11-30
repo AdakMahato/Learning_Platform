@@ -1,0 +1,107 @@
+id: CAX-10.7
+type: investigation
+arc: Arc 10 — The Address Isn't What You Think
+experience_number: '10.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: How Expensive Is an Address Now?
+short_description: TLB lookup, page-table walk, cache, memory, rare page faults - every one of these has a cost. Build the full, integrated timing equation from THIS machine's own assumptions, then use it to find real bottlenecks.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - CAX-10.6
+objectives:
+  - Build the integrated effective access time from three already-derived pieces, never one dropped-in formula.
+  - Add the rare page-fault contribution with correct units (ms vs. ns).
+  - Compare three machines using frequency x penalty reasoning, not raw percentages.
+  - Diagnose a functionally-correct-but-slow system from real evidence.
+concepts:
+  - Effective Access Time
+  - Translation Overhead
+  - Page-Fault Rate
+  - Page-Fault Penalty
+stages:
+  - type: text
+    title: "One Equation, Built From This Machine's Own Assumptions"
+    content: >
+      We will NOT present one universal "virtual memory formula" as though every processor uses the exact same path.
+      We'll build the timing equation from the assumptions of the machine we're modeling - the same discipline Arc 9
+      used for every performance topic.
+
+  - type: visualization
+    title: "Scenario A - The Full Path, No Page Faults Yet"
+    component: translation_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax10_7_scenario_a
+      mode: scenario_a_no_fault
+      params:
+        tlb_hit_rate: 0.98
+        tlb_lookup_time: 1
+        page_table_time: 50
+        cache_hit_rate: 0.95
+        cache_time: 1
+        memory_time: 50
+
+  - type: visualization
+    title: "Scenario B - Add the Rare Page Fault"
+    component: translation_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax10_7_scenario_b
+      mode: scenario_b_with_fault
+      params:
+        tlb_hit_rate: 0.98
+        tlb_lookup_time: 1
+        page_table_time: 50
+        cache_hit_rate: 0.95
+        cache_time: 1
+        memory_time: 50
+      page_fault_rate: 0.00001
+      page_fault_penalty_ms: 5
+
+  - type: visualization
+    title: "Which Problem Is Most Dangerous?"
+    component: translation_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax10_7_bottleneck
+      mode: bottleneck_challenge
+
+  - type: choice
+    question: "Machine C's page-fault rate (0.1%) looks tiny next to Machine B's TLB miss rate (5%). Can you rank them from the percentages alone?"
+    options:
+      - "Yes - 5% is obviously the bigger problem"
+      - "No - each rate must be multiplied by its own real penalty (nanoseconds for a TLB miss, milliseconds for a page fault) before they can be compared at all"
+    correct: 1
+    explanation: >
+      You just calculated this directly - a small rate multiplied by an enormous penalty can dominate a large rate multiplied by a small one.
+
+  - type: visualization
+    title: "It Works. Why Is It Slow?"
+    component: translation_performance_lab
+    require_completion: true
+    config:
+      instance_id: cax10_7_diagnostic
+      mode: diagnostic_mode
+      profile:
+        tlb_hit_rate: 0.70
+        cache_hit_rate: 0.99
+        page_fault_rate: 0.000001
+
+  - type: completion
+    title: "Correctness and Performance Are Different Questions"
+    content: >
+      ✓ Built the integrated effective access time from three already-derived pieces
+
+
+      ✓ Added the rare page-fault contribution with correct units
+
+
+      ✓ Compared three machines using frequency x penalty, not raw percentages
+
+
+      ✓ Diagnosed a functionally-correct-but-slow system from real evidence
+
+
+      Continuing this investigation: **Break the Virtual Memory System** - the capstone.

@@ -1,0 +1,120 @@
+id: CC-14.7
+type: workshop
+arc: Arc 14 — Build, Break, and Rescue the Compiler
+experience_number: '14.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "Assemble the Whole Pipeline"
+short_description: "Source to execution as one chain of fingerprinted artifacts: build and run it, find and repair a stale artifact, compare every observable, compare backend choices by cost with meaning held fixed, build a release manifest, write the incident trail, reproduce the build and review the fifteen release criteria."
+difficulty: advanced
+estimated_time: 105
+objectives:
+  - "Follow one program through every representation and check each handoff."
+  - "Detect a stale artifact, recompute the chain and compare every observable."
+  - "Build the release manifest and incident trail, reproduce the build and review the release criteria."
+concepts:
+  - Backend
+  - Target Cost
+  - Compiler Pipeline
+  - Artifact Fingerprint
+  - Stale Artifact
+  - Target Equivalence
+  - Reproducible Build
+  - Release Manifest
+  - Release Candidate
+  - Incident Trail
+stages:
+  - type: visualization
+    title: "One Program Every Representation"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: one_program_every_representation
+
+  - type: visualization
+    title: "The Pipeline Contract"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: the_pipeline_contract
+
+  - type: visualization
+    title: "A Clean Handoff"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: a_clean_handoff
+
+  - type: visualization
+    title: "The Stale Artifact"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: the_stale_artifact
+
+  - type: visualization
+    title: "Compile Don't Skip"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: compile_dont_skip
+
+  - type: visualization
+    title: "Build and Run"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: build_and_run
+
+  - type: visualization
+    title: "Compare All Observables"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: compare_all_observables
+
+  - type: visualization
+    title: "Cost Without Sacrificing Meaning"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: cost_without_sacrificing_meaning
+
+  - type: visualization
+    title: "Build the Release Artifact"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: build_the_release_artifact
+
+  - type: visualization
+    title: "Write the Incident Trail"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: write_the_incident_trail
+
+  - type: visualization
+    title: "Reproduce the Build"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: reproduce_the_build
+
+  - type: visualization
+    title: "Release Readiness Review"
+    component: cc_arc14_m7_assemble_the_whole_pipeline
+    require_completion: true
+    config:
+      mode: release_readiness_review
+
+  - type: completion
+    title: "Compiler Release Candidate"
+    content: >
+      ✓ You followed one program through every representation and kept the chain fresh.
+
+      ✓ You compared every observable and every backend choice by cost with meaning fixed.
+
+      ✓ You built the manifest and the trail, reproduced the build and reviewed the fifteen criteria.
+
+      Next: The capstone: six builds are misbehaving.

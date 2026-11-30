@@ -1,0 +1,109 @@
+id: CC-5.2
+type: workshop
+arc: Arc 5 — The Parser at Work
+experience_number: '5.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Read the Stack
+short_description: Deep stack mechanics - anatomy, the three kinds of top symbols, reverse-push order, empty productions, and Stack Surgery validated against the real engine.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Read a real parser stack's composition and depth accurately.
+  - Solve the reverse-push puzzle - why a production's RHS must be pushed in reverse order.
+  - Perform real stack surgery, validated against the actual engine, and catch a deliberately injected wrong-push-order fault.
+concepts:
+  - Stack Top
+  - Production Push Order
+  - Stack Mutation
+stages:
+  - type: visualization
+    title: "Stack Anatomy"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: stack_anatomy
+
+  - type: visualization
+    title: "Read the Top"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: read_the_top
+
+  - type: visualization
+    title: "Three Kinds of Top Symbols"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: three_kinds
+
+  - type: visualization
+    title: "Terminal at the Top"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: terminal_at_top
+
+  - type: visualization
+    title: "Nonterminal at the Top"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: nonterminal_at_top
+
+  - type: visualization
+    title: "The Reverse-Push Puzzle"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: reverse_push_puzzle
+
+  - type: visualization
+    title: "The Empty Production"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: empty_production
+
+  - type: visualization
+    title: "Watch Stack Depth"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: watch_stack_depth
+
+  - type: visualization
+    title: "Stack Surgery"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: stack_surgery
+
+  - type: visualization
+    title: "Catch the Wrong Stack"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: catch_wrong_stack
+
+  - type: visualization
+    title: "Stack Invariant"
+    component: cc_arc5_stack_reading
+    require_completion: true
+    config:
+      mode: stack_invariant
+
+  - type: completion
+    title: "Read the Stack: Complete"
+    content: >
+      ✓ Accurately read real parser-stack composition and depth
+
+
+      ✓ Solved the reverse-push puzzle and performed real stack surgery
+
+
+      ✓ Caught a deliberately injected wrong-push-order fault using real engine evidence
+
+
+      Next: turn a real table lookup into a real action.

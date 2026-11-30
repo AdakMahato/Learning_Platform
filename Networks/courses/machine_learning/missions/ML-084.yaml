@@ -1,0 +1,71 @@
+id: ML-084
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "How Good Is the Model?"
+
+short_description: "Fit on training data. Evaluate on data it's never seen."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Compute MAE, MSE, and RMSE on both training and test data for a real fitted model."
+  - "Reinforce that test performance, not training performance, is what actually matters."
+
+concepts:
+  - "Test performance"
+
+stages:
+  - type: text
+    title: "Fitting Isn't Evaluating"
+    content: >
+      A model can fit its training data closely and still perform differently on data it hasn't
+      seen. This is exactly Arc 1's generalization lesson and Arc 3's train/test discipline,
+      applied to a real regression model.
+
+  - type: visualization
+    title: "Evaluate on Train and Test"
+    component: ml_regression_eval_lab
+    require_completion: true
+    config:
+      instance_id: ml084_eval
+      train_x: [1, 2, 3, 4, 6, 8, 9]
+      train_y: [13, 16, 21, 24, 32, 40, 42]
+      test_x: [5, 7, 10]
+      test_y: [27, 34, 47]
+      x_label: "distance_km"
+      y_label: "delivery_time"
+
+  - type: concept
+    title: "Test Performance Matters"
+    content: >
+      A model is only genuinely useful if it performs reasonably on data it never trained on.
+      Reporting only training error - or worse, only training error that looks impressively
+      low - can be actively misleading, exactly as Arc 3's data-leakage lesson warned.
+
+  - type: question
+    question: "If a model's training MAE is very low but its test MAE is much higher, what might that suggest?"
+    feedback: >
+      This gap suggests the model may be overfitting - fitting quirks of the training data
+      specifically, rather than the general underlying relationship - which is exactly the
+      pattern Arc 1 warned about with training vs. test error.
+
+  - type: completion
+    title: "YOU CAN NOW EVALUATE REGRESSION PERFORMANCE"
+    content: >
+      ✓ Computed MAE, MSE, and RMSE on both training and test data
+
+      ✓ Compared them and reasoned about the gap
+
+
+      Next: a different kind of evaluation question - not "how big is the error" but "how much
+      does the model actually explain?"
+
+
+      Next: **Meet R²**

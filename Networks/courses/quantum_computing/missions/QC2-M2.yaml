@@ -1,0 +1,59 @@
+id: QC2-M2
+type: workshop
+arc: Arc 2 — The Hilbert-Space Observatory
+experience_number: '2.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Fields, Linear Combinations and Subspaces
+short_description: The same set of coordinates can be a vector space over one field and not over another. This mission makes
+  the role of the scalar field concrete and introduces subspaces and the real dimension of a complex space.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Reason about closure over R and C, linear combinations, subspaces, and the complex versus real dimension of C^2.
+stages:
+- type: visualization
+  design_id: M2-S1
+  title: 'S1: The scalar-field switch'
+  component: qc_stage
+  config:
+    stage_id: QC2-M2-S1
+- type: visualization
+  design_id: M2-S2
+  title: 'S2: Complex scalar action'
+  component: qc_stage
+  config:
+    stage_id: QC2-M2-S2
+  require_completion: true
+- type: visualization
+  design_id: M2-S3
+  title: 'S3: Linear combinations over R and over C'
+  component: qc_stage
+  config:
+    stage_id: QC2-M2-S3
+  require_completion: true
+- type: visualization
+  design_id: M2-S4
+  title: 'S4: Subspaces'
+  component: qc_stage
+  config:
+    stage_id: QC2-M2-S4
+  require_completion: true
+- type: visualization
+  design_id: M2-S5
+  title: 'S5: Dimension of C^2'
+  component: qc_stage
+  config:
+    stage_id: QC2-M2-S5
+  require_completion: true
+- type: visualization
+  design_id: M2-S6
+  title: 'S6: Field-and-subspace gate'
+  component: qc_stage
+  config:
+    stage_id: QC2-M2-S6
+  require_completion: true
+- type: completion
+  title: QC2-M2 complete
+  content: You passed the 5 assessed gate(s) of this mission. Reason about closure over R and C, linear combinations, subspaces,
+    and the complex versus real dimension of C^2.

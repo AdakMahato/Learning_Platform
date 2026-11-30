@@ -1,0 +1,246 @@
+# UCS619 QC2-M8 - Register Assembly Studio
+# Source: UCS619_ARC2_DESIGN_REVISED_CONTRACTED.md section 3 (QC2-M8) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.3, 6 and 7.
+# Target register: |0> (x) |+> (x) |1> in the order |q2 q1 q0>, q0 rightmost; zero-based indices; 8 components.
+mission:
+  id: QC2-M8
+  title: Register Assembly Studio
+  entry: >-
+    Everything in the observatory is now one task: assemble a three-qubit register from its factors, in the locked order, validate it, translate it into Dirac notation and a projector, find a planted fault, and report the evidence.
+  exit: >-
+    Assemble, validate and report a multi-qubit register state under the locked ordering convention.
+stages:
+  - id: QC2-M8-S1
+    cls: F
+    title: Assembly brief
+    teaching: |
+      The target is `|0> (x) |+> (x) |1>` with `|+> = (|0> + |1>)/sqrt 2`, in the order `|q2 q1 q0>` (so `q2 = |0>` is the left factor and `q0 = |1>` the right). Before computing, decide the register order and the expected dimension.
+    interaction:
+      kind: form
+      blocks:
+        - name: order
+          type: probe
+          prompt: "In the printed ket |q2 q1 q0>, which factor is q0?"
+          options: {right: "The rightmost factor", left: "The leftmost factor"}
+          feedback: {right: "Correct: q0 is the least-significant, rightmost qubit.", left: "The leftmost is the high-order qubit q2."}
+        - name: dim
+          type: probe
+          prompt: "Expected dimension of the 3-qubit register:"
+          options: {d6: "6", d8: "8", d9: "9"}
+          feedback: {d6: "Dimensions multiply, not add: 2 x 2 x 2.", d8: "Correct: 2^3 = 8.", d9: "3 x 3 would be three three-level systems."}
+      note: "Formative. Nothing here is scored."
+  - id: QC2-M8-S2
+    cls: G
+    title: Build the factors
+    teaching: |
+      Each one-qubit factor must be a **normalized** 2-component vector, validated individually: `|0> = (1, 0)`, `|+> = (1, 1)/sqrt 2` and `|1> = (0, 1)`. A composite norm alone cannot tell you that each factor is valid. Enter each factor.
+    interaction:
+      kind: form
+      blocks:
+        - name: f0
+          type: grid
+          label: "q2: |0>, a column"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: fp
+          type: grid
+          label: "q1: |+>, a column"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: f1
+          type: grid
+          label: "q0: |1>, a column"
+          rows: 2
+          cols: 1
+          complex: false
+    gate:
+      kind: composite
+      parts:
+        f0: {kind: numeric, key: {r0c0: 1, r1c0: 0}, tol: 1.0e-9}
+        fp: {kind: numeric, key: {r0c0: 0.7071067811865476, r1c0: 0.7071067811865476}, tol: 1.0e-9}
+        f1: {kind: numeric, key: {r0c0: 0, r1c0: 1}, tol: 1.0e-9}
+      hints:
+        - "Validate each factor individually."
+        - "|+> is (1, 1) divided by sqrt(2): each entry 0.7071."
+      misconception: "Only the composite norm matters."
+      reveal: "|0> = (1, 0), |+> = (1/sqrt 2, 1/sqrt 2), |1> = (0, 1). Each has dimension 2 and norm 1."
+  - id: QC2-M8-S3
+    cls: G
+    title: Assemble with Kronecker products
+    teaching: |
+      Apply the Kronecker product left to right. Worked example with different factors: first `|1> (x) |0> = (0, 0, 1, 0)` (labels `|00>, |01>, |10>, |11>`), then `(the result) (x) |+> = (0, 0, 0, 0, 1, 1, 0, 0)/sqrt 2` (labels `|000>` to `|111>`). The nonzero entries sit at indices `100_2 = 4` and `101_2 = 5`. **Your task:** assemble the register with `q2 = |0>`, `q1 = |+>`, `q0 = |1>` and enter its eight components in the order `|000>, |001>, ..., |111>`.
+    interaction:
+      kind: form
+      lab: qc2_register
+      lab_args: {op: assemble, reg: "10+"}
+      blocks:
+        - name: w
+          type: grid
+          label: "The 8-component register vector"
+          rows: 8
+          cols: 1
+          complex: false
+    gate:
+      kind: numeric
+      key: {r0c0: 0, r1c0: 0.7071067811865476, r2c0: 0, r3c0: 0.7071067811865476, r4c0: 0, r5c0: 0, r6c0: 0, r7c0: 0}
+      tol: 1.0e-9
+      hints:
+        - "Convert the binary labels to decimal."
+        - "001 in binary is 1 and 011 is 3."
+      misconception: "Putting amplitudes at indices 4 and 6 (reading the label backwards)."
+      reveal: "|0> (x) |+> (x) |1> = (|001> + |011>)/sqrt 2. With zero-based indices 001_2 = 1 and 011_2 = 3 each entry is 1/sqrt 2 and all others are 0."
+  - id: QC2-M8-S4
+    cls: G
+    title: Global validation
+    teaching: |
+      Validate the assembled register: dimension, norm and qubit count. A tensor product of normalized factors is normalized, since norms multiply. The squared norm of a product is the product of the squared norms, so normalized factors give a normalized register. The dimension is `2^n`, so a register of dimension 16 would mean `n = 4` qubits (not sixteen qubits).
+    interaction:
+      kind: form
+      lab: qc2_register
+      lab_args: {op: validate, reg: "10+-"}
+      blocks:
+        - name: v
+          type: numeric
+          fields: {dim: "Dimension", nsq: "Squared norm", n: "Number of qubits"}
+    gate:
+      kind: numeric
+      key: {dim: 8, nsq: 1, n: 3}
+      tol: 1.0e-9
+      hints:
+        - "Dimension is 2^n."
+        - "8 = 2^3."
+      misconception: "Eight entries means eight qubits."
+      reveal: "Dimension 8 = 2^3, so 3 qubits. Squared norm 1/2 + 1/2 = 1, norm 1."
+  - id: QC2-M8-S5
+    cls: G
+    title: From the register to its projector
+    teaching: |
+      The ket expansion is `(|001> + |011>)/sqrt 2`. Its rank-one projector `P = |psi><psi|` is an **8 x 8** matrix. Entries are indexed from zero here, as for the register (`P(1,1)` means row 1, column 1 counting from 0). Worked pattern on two qubits: for `(|10> + |11>)/sqrt 2` the projector is `4 x 4` with nonzero entries at `(2,2)`, `(2,3)`, `(3,2)`, `(3,3)`, and its trace sums the diagonal entries `P_22 + P_33`: it does not sum the vector entries. **Your task:** list the entries of the `8 x 8` projector above.
+    interaction:
+      kind: form
+      lab: qc2_register
+      lab_args: {op: assemble, reg: "10+"}
+      blocks:
+        - name: ent
+          type: numeric
+          fields: {p11: "P(1,1)", p13: "P(1,3)", p31: "P(3,1)", p33: "P(3,3)", p55: "P(5,5)", tr: "Trace of P"}
+        - name: props
+          type: multiselect
+          prompt: "Properties of P."
+          options: {herm: "Hermitian", idem: "Idempotent", tr1: "Trace 1", sq: "A 2 x 2 matrix"}
+    gate:
+      kind: composite
+      parts:
+        ent: {kind: numeric, key: {p11: 0.5, p13: 0.5, p31: 0.5, p33: 0.5, p55: 0, tr: 1}, tol: 1.0e-10}
+        props: {kind: multiselect, correct: [herm, idem, tr1], decoy: [sq], min_true: 3}
+      hints:
+        - "The projector is a matrix, not a vector."
+        - "Trace sums the diagonal entries 1/2 + 1/2."
+      misconception: "Trace sums the vector entries."
+      reveal: "P is 8x8 with entries 1/2 at (1,1), (1,3), (3,1), (3,3) and 0 elsewhere. It is Hermitian, P^2 = P, and Tr(P) = 1/2 + 1/2 = 1."
+  - id: QC2-M8-S6
+    cls: G
+    title: Debug a register
+    teaching: |
+      A colleague's register contains two planted faults. Fault 1: the factors were reversed, `|1> (x) |+> (x) |0>`. Fault 2: the vector `(0, 1, 0, 1, 0, 0, 0, 0)` was left without its normalization factor (squared norm 2). Find which indices the reversed factors fill and the factor that repairs the normalization.
+    interaction:
+      kind: form
+      lab: qc2_register
+      lab_args: {op: debug, reg: "10+"}
+      blocks:
+        - name: idx
+          type: numeric
+          fields: {i1: "First nonzero index produced by |1> (x) |+> (x) |0>", i2: "Second nonzero index"}
+        - name: fix
+          type: numeric
+          fields: {f: "Uniform scale factor that normalizes (0,1,0,1,0,0,0,0)"}
+        - name: how
+          type: choice
+          prompt: "How should the normalization be repaired?"
+          options: {uniform: "Multiply ALL amplitudes by the same factor 1/sqrt(2).", each: "Normalize each entry separately.", none: "It does not need repair."}
+    gate:
+      kind: composite
+      parts:
+        idx: {kind: numeric, key: {i1: 4, i2: 6}, tol: 1.0e-9}
+        fix: {kind: numeric, key: {f: 0.7071067811865476}, tol: 1.0e-9}
+        how: {kind: choice, key: uniform}
+      hints:
+        - "Factor order changes positions: convert the binary labels."
+        - "100 is index 4 and 110 is index 6; scale the whole vector uniformly."
+      wrong_feedback: {each: "Normalizing each entry separately would change the ratios between components.", none: "The squared norm is 2, not 1."}
+      misconception: "Only the labels are wrong."
+      reveal: "|1> (x) |+> (x) |0> = (|100> + |110>)/sqrt 2: nonzero indices 4 and 6, not 1 and 3. (0,1,0,1,0,0,0,0) has squared norm 2; multiply every amplitude by 1/sqrt(2)."
+  - id: QC2-M8-S7
+    cls: G
+    title: Final assembly report
+    teaching: |
+      Submit the report for `|0> (x) |+> (x) |1>`: the factor definitions, the register order, the dimension, the two nonzero amplitudes, the squared norm and the projector trace, and state the limitation of the product-state preview. The values are checked numerically; prose alone earns no credit.
+    interaction:
+      kind: form
+      blocks:
+        - name: f0
+          type: grid
+          label: "q2: |0>"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: fp
+          type: grid
+          label: "q1: |+>"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: f1
+          type: grid
+          label: "q0: |1>"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: reg
+          type: numeric
+          fields: {dim: "Dimension", i1: "Index of first nonzero amplitude", i2: "Index of second nonzero amplitude", amp: "Each nonzero amplitude", nsq: "Squared norm", tr: "Trace of the projector"}
+        - name: order
+          type: choice
+          prompt: "Register order:"
+          options: {q0r: "|q2 q1 q0> with q0 rightmost", q0l: "|q0 q1 q2> with q0 leftmost"}
+        - name: lim
+          type: choice
+          prompt: "Limitation to state:"
+          options:
+            prod: "This is a product state; the composite space also contains vectors that are not products of one-qubit vectors."
+            allprod: "Every vector of the register space is a product of one-qubit states."
+    gate:
+      kind: composite
+      parts:
+        f0: {kind: numeric, key: {r0c0: 1, r1c0: 0}, tol: 1.0e-9}
+        fp: {kind: numeric, key: {r0c0: 0.7071067811865476, r1c0: 0.7071067811865476}, tol: 1.0e-9}
+        f1: {kind: numeric, key: {r0c0: 0, r1c0: 1}, tol: 1.0e-9}
+        reg: {kind: numeric, key: {dim: 8, i1: 1, i2: 3, amp: 0.7071067811865476, nsq: 1, tr: 1}, tol: 1.0e-9}
+        order: {kind: choice, key: q0r}
+        lim: {kind: choice, key: prod}
+      hints:
+        - "Recompute each item from the factors under |q2 q1 q0>."
+        - "Indices 001_2 = 1 and 011_2 = 3; norm squared 1/2 + 1/2."
+      wrong_feedback: {q0l: "The locked convention puts q0 on the right.", allprod: "Product states are only a subset of the composite space."}
+      misconception: "Reporting prose without checkable values."
+      reveal: "Factors (1,0), (1,1)/sqrt 2, (0,1) in the order |q2 q1 q0>. Dimension 8; nonzero amplitudes 1/sqrt 2 at indices 1 and 3; squared norm 1; projector trace 1; ket (|001> + |011>)/sqrt 2. This is a product state; the register space contains non-product vectors too."
+  - id: QC2-M8-S8
+    cls: H
+    title: Arc 2 complete - hand-off to Arc 3
+    teaching: |
+      **What this arc established.** Vector spaces over a declared field, closure and subspaces, the complex versus real dimension of C^2; the inner-product axioms, orthonormal sets and finite Hilbert spaces; Dirac notation for kets, bras, brackets and outer products; orthonormal bases, unitary matrices and the distinction between changing the description (`c_new = U-dagger v_old`) and physical evolution (`v' = U v`); tensor-product registers under the `|q_(n-1) ... q_0>` ordering; and the trace and its limits.
+
+      **What comes next.** Arc 3 uses this structure to define states, unitary evolution, observables and measurement, and the Born rule. You can revisit any earlier mission at any time.
+    interaction:
+      kind: form
+      lab: arc_summary
+      lab_args: {arc: QC2}
+      note: "No further gate. Arc 2 completion is shown only when every assessed gate has been passed."
+worked_example:
+  title: "|0> (x) |+> (x) |1>"
+  text: "(|001> + |011>)/sqrt 2; zero-based indices 1 and 3; dimension 8; norm 1; projector trace 1."
+misconceptions:
+  - Eight entries means eight qubits.
+  - Reading the register label backwards.
+  - Only the composite norm matters.

@@ -1,0 +1,103 @@
+id: CC-3.1
+type: investigation
+arc: Arc 3 — Making Sense of Structure
+experience_number: '3.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The Token Pile
+short_description: You already built the lexer. It correctly tells you what each piece is. But can you tell which pieces belong together?
+difficulty: intermediate
+estimated_time: 45
+objectives:
+  - Feel the real limitation of lexical analysis - a correct token stream still hides structural relationships.
+  - Distinguish a terminal from a nonterminal using real ForgeLang symbols.
+  - Recognize syntax analysis and grammar as the missing layer between tokens and program structure.
+concepts:
+  - Syntax Analysis
+  - Grammar
+  - Terminal
+  - Nonterminal
+stages:
+  - type: visualization
+    title: "The Token Stream"
+    component: cc_arc3_token_pile
+    require_completion: true
+    config:
+      mode: token_stream
+
+  - type: visualization
+    title: "Find the Groups"
+    component: cc_arc3_token_pile
+    require_completion: true
+    config:
+      mode: find_groups
+
+  - type: visualization
+    title: "Same Tokens, Different Structure"
+    component: cc_arc3_token_pile
+    require_completion: true
+    config:
+      mode: different_structure
+
+  - type: visualization
+    title: "The Nesting Problem"
+    component: cc_arc3_token_pile
+    require_completion: true
+    config:
+      mode: nesting_problem
+
+  - type: visualization
+    title: "Why the Lexer Stops Here"
+    component: cc_arc3_token_pile
+    require_completion: true
+    config:
+      mode: why_lexer_stops
+
+  - type: visualization
+    title: "From Flat to Nested"
+    component: cc_arc3_token_pile
+    require_completion: true
+    config:
+      mode: flat_to_nested
+
+  - type: visualization
+    title: "What Does the Compiler Need?"
+    component: cc_arc3_token_pile
+    require_completion: true
+    config:
+      mode: syntax_rule_intro
+
+  - type: visualization
+    title: "Terminal or Structure?"
+    component: cc_arc3_token_pile
+    require_completion: true
+    config:
+      mode: terminal_or_structure
+
+  - type: visualization
+    title: "Formalize the Layer"
+    component: cc_arc3_token_pile
+    require_completion: true
+    config:
+      mode: formalize_layer
+
+  - type: visualization
+    title: "Investigation Summary"
+    component: cc_arc3_token_pile
+    require_completion: true
+    config:
+      mode: investigation_summary
+
+  - type: completion
+    title: "The Token Pile: Complete"
+    content: >
+      ✓ Felt the real limitation of lexical analysis on a genuine ForgeLang statement
+
+
+      ✓ Distinguished terminal from nonterminal using real ForgeLang symbols
+
+
+      ✓ Named syntax analysis and grammar as the missing layer
+
+
+      A token stream is not yet a program structure. Next: build ForgeLang's real grammar blueprint.

@@ -1,0 +1,297 @@
+id: ML-065
+
+type: workshop
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Ready for the Model?"
+
+short_description: "One unfamiliar dataset. No checklist. Nine phases, all yours: quality report, cleaning, transformation, split, leakage check, and a final briefing you can defend."
+
+difficulty: intermediate
+
+estimated_time: 45
+
+prerequisites: []
+
+objectives:
+  - "Independently execute a full preprocessing workflow on an unfamiliar, realistically messy dataset."
+  - "Produce a defensible final briefing that reasons about evidence and risk, not just completed steps."
+
+concepts:
+  - "Preprocessing workflow"
+  - "Data leakage"
+  - "Feature reduction"
+
+stages:
+  - type: text
+    title: "StreamFit: An Unfamiliar Dataset"
+    content: >
+      A fitness app, **StreamFit**, hands you a raw export of user records and asks you to prepare it for
+      modeling `monthly_usage_hours_next_month` - a numeric quantity. Nobody has told you what's wrong with
+      the data. Nobody has told you which columns matter. This mission has nine phases: quality report,
+      feature/target plan, cleaning plan, transformation, reduction, split, leakage check, final pipeline,
+      and a briefing you can defend. Some problems below are obvious. Some require investigation.
+
+  - type: visualization
+    title: "PHASE 1 — Data Quality Report"
+    component: ml_messy_table
+    require_completion: true
+    config:
+      instance_id: ml065_quality
+      columns: ["age", "height_cm", "home_city", "plan_type", "sessions_last_month", "sessions_copy", "device_type"]
+      table_rows:
+        - {id: U1, age: 29, height_cm: 170, home_city: "New York", plan_type: "Premium", sessions_last_month: 18, sessions_copy: 18, device_type: "iOS"}
+        - {id: U2, age: "", height_cm: 165, home_city: "NYC", plan_type: "Basic", sessions_last_month: 5, sessions_copy: 5, device_type: "Android"}
+        - {id: U3, age: 41, height_cm: 999, home_city: "new york", plan_type: "Family", sessions_last_month: 22, sessions_copy: 22, device_type: "iOS"}
+        - {id: U4, age: 35, height_cm: 178, home_city: "N.Y.", plan_type: "Premium", sessions_last_month: 12, sessions_copy: 12, device_type: "Android"}
+        - {id: U5, age: 29, height_cm: 170, home_city: "New York", plan_type: "Premium", sessions_last_month: 18, sessions_copy: 18, device_type: "iOS"}
+        - {id: U6, age: 52, height_cm: 160, home_city: "Boston", plan_type: "Basic", sessions_last_month: -3, sessions_copy: -3, device_type: "iOS"}
+        - {id: U7, age: 23, height_cm: 182, home_city: "boston", plan_type: "basic", sessions_last_month: 9, sessions_copy: 9, device_type: "android"}
+        - {id: U8, age: 60, height_cm: 155, home_city: "Chicago", plan_type: "Family", sessions_last_month: 30, sessions_copy: 30, device_type: "iOS"}
+        - {id: U9, age: 19, height_cm: "", home_city: "Chicago", plan_type: "Basic", sessions_last_month: 4, sessions_copy: 4, device_type: "Android"}
+        - {id: U10, age: 45, height_cm: 168, home_city: "Chicago", plan_type: "Premium", sessions_last_month: 15, sessions_copy: 15, device_type: "iOS"}
+      flagged_cells:
+        - {row_id: U2, column: age, value: "", why: "Missing value - needs an explicit missing-value strategy, not a guess."}
+        - {row_id: U3, column: height_cm, value: 999, why: "Invalid value - 999cm is not a plausible human height, likely a sentinel placeholder used instead of a real missing marker."}
+        - {row_id: U6, column: sessions_last_month, value: -3, why: "Invalid value - a session count cannot be negative."}
+        - {row_id: U4, column: home_city, value: "N.Y.", why: "Inconsistent category - probably the same city as 'New York'/'NYC', but abbreviations shouldn't be auto-merged without checking (ML-041's lesson)."}
+        - {row_id: U5, column: age, value: 29, why: "This entire row is identical to U1 - a likely duplicate record that needs investigating before it's counted twice."}
+        - {row_id: U9, column: height_cm, value: "", why: "A second, independent missing-value case - missingness needs a per-column decision, not one blanket rule."}
+
+  - type: question
+    question: "PHASE 1 SUMMARY: in 2-3 sentences, summarize the main data quality problems you found and why they matter."
+    feedback: >
+      A strong summary names specific problem types (missing values in two columns, an implausible height
+      value, inconsistent city labels, a likely duplicate row) rather than a vague "the data is messy."
+
+  - type: visualization
+    title: "PHASE 2 — Feature/Target Plan"
+    component: ml_feature_selector
+    require_completion: true
+    config:
+      instance_id: ml065_features
+      require_reasoning: true
+      features:
+        - name: user_id
+          description: "A unique identifier assigned at signup."
+        - name: signup_date
+          description: "The exact date the account was created."
+        - name: age
+          description: "User's age in years."
+        - name: height_cm
+          description: "User's height in centimeters."
+        - name: home_city
+          description: "User's home city as free text."
+        - name: plan_type
+          description: "Subscription tier: Basic / Premium / Family."
+        - name: sessions_last_month
+          description: "Number of app sessions in the last month."
+        - name: sessions_copy
+          description: "A column that turns out to be an exact duplicate of sessions_last_month."
+        - name: device_type
+          description: "iOS or Android."
+        - name: lifetime_avg_including_target_month
+          description: "The user's average usage hours across their ENTIRE history - including the very month you're trying to predict."
+
+  - type: text
+    title: "The Target"
+    content: >
+      **Target: `monthly_usage_hours_next_month`** — a numeric quantity, not part of the feature list above.
+      Everything in Phase 2 was about the *inputs*; this is what StreamFit actually wants predicted.
+
+  - type: visualization
+    title: "PHASE 3 — Cleaning Plan: Categories"
+    component: ml_category_cleaner
+    require_completion: true
+    config:
+      instance_id: ml065_categories
+      raw_values: ["New York", "NYC", "new york", "N.Y.", "Boston", "boston", "Chicago"]
+      canonical_hint:
+        NYC: "New York"
+        "new york": "New York"
+        "N.Y.": "New York"
+        boston: "Boston"
+      ambiguous: ["N.Y.", "NYC"]
+
+  - type: question
+    question: "PHASE 3 SUMMARY: how would you handle the missing values, the invalid height (999), the negative session count, and the likely duplicate row (U1/U5) - and why those specific choices?"
+    feedback: >
+      Reasonable choices: impute or flag the two missing values rather than silently zero-filling; treat 999
+      and -3 as invalid (not real data) and either correct, flag, or drop them after investigation; confirm
+      U1/U5 are a true duplicate (not two different people with the same profile) before removing one.
+
+  - type: visualization
+    title: "PHASE 4 — Transformation: Side-by-Side"
+    component: ml_scale_compare
+    require_completion: true
+    config:
+      instance_id: ml065_transform_compare
+      section: compare
+      columns: ["age", "sessions_last_month"]
+      rows:
+        - [29, 18]
+        - [41, 22]
+        - [35, 12]
+        - [52, -3]
+        - [23, 9]
+        - [60, 30]
+
+  - type: visualization
+    title: "PHASE 4 — Transformation: Decisions"
+    component: ml_scale_compare
+    require_completion: true
+    config:
+      instance_id: ml065_transform_scenarios
+      section: scenarios
+      scenarios:
+        - id: plan_type_encoding
+          text: "**plan_type** (Basic/Premium/Family) needs to become numeric for most models to use it. What does it need?"
+          answer: neither
+        - id: age_scale
+          text: "**age** and **sessions_last_month** are on very different scales (roughly 19-60 vs. -3 to 30), and you plan to use a distance-based method sensitive to scale."
+          answer: standardization
+        - id: device_type_range
+          text: "**device_type** (iOS/Android) needs to map into a model-friendly numeric form, ideally a fixed small range."
+          answer: normalization
+
+  - type: question
+    question: "PHASE 4 NOTE: plan_type and device_type are categorical, not numerical - scaling doesn't apply to them directly. What do they actually need instead?"
+    feedback: >
+      Categorical encoding (like one-hot encoding from earlier in Arc 3), not normalization or
+      standardization - scaling only makes sense once a feature is already numeric.
+
+  - type: question
+    question: "PHASE 5 — REDUCTION: looking back at your Phase 2 decisions, which feature was irrelevant (an identifier), which was redundant (a duplicate), and which was a genuine leakage risk?"
+    feedback: >
+      user_id is the irrelevant identifier, sessions_copy is the redundant duplicate of sessions_last_month,
+      and lifetime_avg_including_target_month is the leakage risk - it partially encodes the very month
+      you're trying to predict.
+
+  - type: visualization
+    title: "PHASE 6 — Train / Validation / Test Split"
+    component: ml_data_split_lab
+    require_completion: true
+    config:
+      instance_id: ml065_split
+      total: 100
+
+  - type: visualization
+    title: "PHASE 7 — Leakage Check: Your Own Plan"
+    component: ml_leakage_classifier
+    require_completion: true
+    config:
+      instance_id: ml065_leakage_check
+      cases:
+        - id: self1
+          text: "Your planned feature list includes `lifetime_avg_including_target_month`, which is computed using data from the entire user history - including the month you're trying to predict."
+          answer: leakage
+          explanation: "Target leakage - this feature literally encodes information from the prediction period itself, so it wouldn't exist at real prediction time."
+        - id: self2
+          text: "Your planned pipeline splits the data first, then learns imputation values (like the mean age used to fill missing entries) from the training portion only."
+          answer: safe
+          explanation: "This is the safe pattern from ML-061/ML-063 - split first, learn preprocessing from training only."
+
+  - type: visualization
+    title: "PHASE 8 — Final Pipeline"
+    component: ml_pipeline_builder
+    require_completion: true
+    config:
+      instance_id: ml065_pipeline
+      slot_count: 11
+      items:
+        - {id: inspect, label: "Inspect the raw data", icon: "🔎"}
+        - {id: clean, label: "General clean-up pass", icon: "🧹"}
+        - {id: missing, label: "Handle missing values", icon: "🕳️"}
+        - {id: duplicates, label: "Resolve duplicate records (U1/U5)", icon: "👯"}
+        - {id: categories, label: "Clean inconsistent city labels", icon: "🏷️"}
+        - {id: remove_leak, label: "Remove lifetime_avg_including_target_month (leakage risk)", icon: "🚫"}
+        - {id: separate, label: "Separate features from the target", icon: "🎯"}
+        - {id: split, label: "Split into train / validation / test", icon: "✂️"}
+        - {id: learn_stats, label: "Learn scaling/encoding statistics from TRAIN only", icon: "📊"}
+        - {id: transform_all, label: "Apply those statistics consistently to train, validation, and test", icon: "🔧"}
+        - {id: evaluate, label: "Evaluate once, at the end, on the test set", icon: "✅"}
+        - {id: full_stats, label: "Compute scaling statistics from the full dataset before splitting", icon: "⚠️"}
+      required_ids: [inspect, clean, missing, duplicates, categories, remove_leak, separate, split, learn_stats, transform_all, evaluate]
+      distractor_feedback:
+        full_stats: "This is the same leak from ML-061/ML-063 - computing statistics before the split lets test information influence training."
+      precedence:
+        - [missing, remove_leak, "Handle the more basic data-quality issues (missing values, duplicates, categories) before making structural feature decisions."]
+        - [separate, split, "Know what your features and target actually are before splitting the data."]
+        - [split, learn_stats, "Preprocessing statistics must be learned AFTER the split, from training data only."]
+        - [learn_stats, transform_all, "You need the learned statistics before applying them anywhere."]
+        - [transform_all, evaluate, "Evaluate only after the full pipeline - cleaning through transformation - has actually been applied."]
+
+  - type: question
+    question: "FINAL BRIEFING (1/5) — Here is what I found: summarize the genuine data quality problems this dataset had."
+    feedback: "A strong answer names the specific issues: two missing-value cases, one invalid height, one invalid session count, inconsistent city labels, and a duplicate record."
+
+  - type: question
+    question: "FINAL BRIEFING (2/5) — Here is what I changed: summarize your cleaning, encoding, scaling, and feature decisions."
+    feedback: "A strong answer covers missing-value handling, duplicate removal, category normalization, encoding of categorical features, scaling of numeric features, and removal of the identifier and the leakage-risk feature."
+
+  - type: question
+    question: "FINAL BRIEFING (3/5) — Here is what I intentionally did NOT change: what did you leave as-is, and why was that the right call?"
+    feedback: "A strong answer might note that plan_type's existing categories were already clean and didn't need normalization like home_city did, or that device_type needed encoding but no further cleaning."
+
+  - type: question
+    question: "FINAL BRIEFING (4/5) — Here are the main risks: what could still go wrong with this dataset even after your cleanup?"
+    feedback: "Reasonable risks: the dataset is small, home_city might still contain unmerged variants you didn't see, and the duplicate-detection approach might miss near-duplicates that aren't byte-for-byte identical."
+
+  - type: question
+    question: "FINAL BRIEFING (5/5) — Here is why the resulting dataset is ready for modeling: make the case, using your actual work as evidence."
+    feedback: "A strong answer ties together specific completed steps (leakage removed, split protected, statistics learned from training only, categories normalized) rather than a general 'it looks clean now.'"
+
+  - type: completion
+    title: "YOU CAN NOW PREPARE DATA FOR MACHINE LEARNING"
+    content: >
+      ✓ Understand missing data
+
+      ✓ Quantify missingness
+
+      ✓ Choose sensible missing-value strategies
+
+      ✓ Investigate duplicates
+
+      ✓ Detect invalid values
+
+      ✓ Clean inconsistent categories
+
+      ✓ Integrate multiple data sources
+
+      ✓ Transform raw data representations
+
+      ✓ Encode categorical variables
+
+      ✓ Understand feature scaling
+
+      ✓ Normalize features
+
+      ✓ Standardize features
+
+      ✓ Interpret z-scores
+
+      ✓ Decide what information to keep
+
+      ✓ Reduce unnecessary features
+
+      ✓ Split train / validation / test data
+
+      ✓ Protect the test set
+
+      ✓ Detect data leakage
+
+      ✓ Build a safe preprocessing workflow
+
+      ✓ Audit somebody else's pipeline
+
+      ✓ Independently prepare an unfamiliar dataset
+
+
+      **Your data is ready.**
+
+
+      Now we can finally start asking the machine to learn relationships from it.
+
+
+      Next: **Arc 4 — Regression: Predicting Numbers**

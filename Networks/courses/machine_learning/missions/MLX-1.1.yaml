@@ -1,0 +1,254 @@
+id: MLX-1.1
+type: puzzle
+arc: Arc 1 — A Machine That Learns
+experience_number: '1.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 5
+title: What Did the Machine Actually Learn?
+short_description: CityBike wants predictions for tomorrow's demand - but a model that memorizes today's
+  answers isn't the same as one that learned.
+difficulty: beginner
+estimated_time: 25
+prerequisites: []
+objectives:
+- Correctly identify training examples, the model, new input, and prediction in a live pipeline.
+- Use training, inference, and prediction accurately.
+- Explain the flow from historical examples to a prediction on new data, in plain language.
+- Discover, through direct comparison, that matching training examples perfectly doesn't guarantee useful
+  predictions.
+- Explain the difference between memorization and genuine learning, in plain language.
+- Build a strong, automatic distinction between training data and unseen/test data.
+- Explain why a perfect training score alone doesn't prove a model is excellent.
+concepts:
+- Model
+- Training
+- Prediction
+- Inference
+- Training Performance
+- Learning from Examples
+- Experience
+- Generalization
+- Memorization
+- Unseen Data
+- Training Error
+- Test Error
+- Training Set
+- Test Set
+source_activity_ids:
+- ML-008
+- ML-009
+- ML-010
+stages:
+- type: text
+  title: Welcome to Arc 1
+  content: 'Arc 0 answered *why* machine learning exists. Arc 1 answers a harder question: **what does
+    it actually mean for a model to learn - and how do we know it learned something useful?**
+
+
+    We''ll start with CityBike, a bike-share company that wants to estimate how many rentals to expect
+    tomorrow.
+
+    '
+- type: visualization
+  title: Build the pipeline yourself
+  component: ml_prediction_machine
+  require_completion: true
+  config:
+    instance_id: ml008_machine
+- type: visualization
+  title: The shape of what you just did
+  component: step_sequence
+  config:
+    instance_id: ml008_pipeline
+    groups:
+    - label: TRAINING
+      steps:
+      - icon: 🗂️
+        title: Training Examples
+        description: The 4 historical days
+      - icon: ⚙️
+        title: Training
+        description: The learning process fits a trend to those examples
+      - icon: 🧠
+        title: Trained Model
+        description: The learned trend - ready for new inputs
+    - label: INFERENCE / PREDICTION
+      steps:
+      - icon: 📦
+        title: New Input
+        description: The temperature you chose
+      - icon: 🧠
+        title: Trained Model
+        description: Applies the learned trend to this new temperature
+      - icon: 🔮
+        title: Prediction
+        description: Estimated rentals
+- type: concept
+  title: Naming the Pipeline
+  content: 'You''ve now built this pipeline hands-on twice (Arc 0''s DashDrop, and CityBike just now)
+    - time to make sure the vocabulary is solid.
+
+    '
+  sections:
+  - title: Training
+    content: Using examples to learn the model. Pressing Learn is what training looked like here.
+  - title: Inference
+    content: Applying the learned model to new input. This happened the moment you pressed Predict.
+  - title: Prediction
+    content: The output produced for the new input - the estimated rental count.
+  - title: Parameters, lightly
+    content: The trend line's shape is made of parameters - internal values the model learned from the
+      examples. We're not calculating them by hand yet; just know they exist.
+- type: concept
+  title: Three Easy Mix-Ups
+  content: 'Worth naming directly, now that you''ve felt the difference yourself.
+
+    '
+  sections:
+  - title: '"The model is the dataset"'
+    content: False. The dataset is the 4 historical days. The model is the trend learned from them - notice
+      it can predict for temperatures that were never in the dataset at all.
+  - title: '"Training is the same as prediction"'
+    content: False. Training happens once, when you pressed Learn. Prediction happens separately, every
+      time you ask about a new day.
+  - title: '"A prediction is a certainty"'
+    content: False. The model's number is its best estimate, not a guarantee - tomorrow's actual rentals
+      could reasonably differ.
+- type: question
+  question: 'In your own words: walk through what happened, in order, from the 4 historical days to your
+    final prediction.'
+  feedback: That sequence - training examples, training, model, new input, prediction - is the backbone
+    of everything in this arc.
+- type: text
+  title: You've Built the Pipeline
+  content: '✓ Training examples vs. new input, clearly distinguished
+
+    ✓ Training, inference, and prediction, correctly used
+
+    ✓ The full pipeline, explained in your own words
+
+
+    Continuing this investigation: **What Did the Machine Actually Learn?**
+
+    '
+- type: text
+  title: Two Machines, One Question
+  content: 'CityBike''s data team built two different models from the exact same 4 historical days. Both
+    report perfect scores on those 4 days.
+
+
+    **Which machine learned better?**
+
+
+    Don''t answer yet - let''s find out together.
+
+    '
+- type: visualization
+  title: Send unseen days through both
+  component: ml_model_comparison
+  require_completion: true
+  config:
+    instance_id: ml009_compare
+- type: choice
+  question: Based on what you just saw, which model learned better?
+  options:
+  - Model B - it matched every training example exactly
+  - Model A - its predictions on unseen temperatures were more reasonable
+  - They're equally good - both matched the training data perfectly
+  correct: 1
+  explanation: 'Both models matched (or nearly matched) the training data - but on temperatures neither
+    had seen before, Model A stayed sensible while Model B swung wildly. Perfect matching of training
+    examples does not necessarily mean useful learning.
+
+    '
+- type: concept
+  title: Generalization
+  content: 'Model B didn''t fail because it was "too dumb" - it failed because it latched onto the exact
+    training points instead of the underlying trend. This has a name.
+
+    '
+  sections:
+  - title: The core idea
+    content: 'A useful model should capture patterns that continue beyond the examples it was trained
+      on. That ability is called **generalization**. Model B''s behavior - fitting training examples exactly
+      while behaving erratically elsewhere - is closer to **memorization**: storing the specific answers
+      rather than learning the pattern behind them.
+
+      '
+- type: question
+  question: 'In your own words: why can a model that perfectly matches its training examples still perform
+    poorly on new examples?'
+  feedback: |
+    This is the tension Model B was built to make you feel directly: matching known examples and generalizing to new ones are genuinely different achievements.
+- type: text
+  title: You Can Spot Memorization
+  content: '✓ Perfect training match ≠ useful learning
+
+    ✓ Generalization vs. memorization
+
+
+    Continuing this investigation: **Train or Test?**
+
+    '
+- type: text
+  title: Seen It Before, or Not?
+  content: 'For each situation below, decide: has the model already seen this example (it was used to
+    build/adjust the model), or is it genuinely unseen?
+
+    '
+- type: choice
+  question: '"The model has already seen this house."'
+  options:
+  - Training
+  - Unseen / Test
+  correct: 0
+  explanation: Already seen means it was part of what the model learned from - training.
+- type: choice
+  question: '"The model has never seen this customer."'
+  options:
+  - Training
+  - Unseen / Test
+  correct: 1
+  explanation: Never seen before is exactly what makes an example unseen/test data.
+- type: choice
+  question: '"This example was used while adjusting the model."'
+  options:
+  - Training
+  - Unseen / Test
+  correct: 0
+  explanation: Used while adjusting the model - that's training, even if the wording is different from
+    'the model has seen it.'
+- type: choice
+  question: '"We want to know how the model handles completely new deliveries."'
+  options:
+  - Training
+  - Unseen / Test
+  correct: 1
+  explanation: Wanting to know how it handles NEW deliveries is precisely why we need unseen/test examples
+    - training examples can't answer that question.
+- type: text
+  title: The Team Celebrates
+  content: 'A colleague reports: **"Training score = 100%!"** The team is thrilled.
+
+    '
+- type: choice
+  question: Can we declare the model excellent based on this alone?
+  options:
+  - Yes - 100% is the best possible score
+  - No - we don't yet know how it performs on data it didn't train on
+  correct: 1
+  explanation: 'A training score - even a perfect one - only tells us how well the model matches examples
+    it already saw. It says nothing about examples it hasn''t. That''s exactly what a test set is for:
+    evaluating performance on data the model did NOT use for learning.
+
+    '
+- type: completion
+  title: Training vs. Unseen, Locked In
+  content: '✓ Training data vs. unseen/test data, clearly distinguished
+
+    ✓ Why a perfect training score isn''t proof of an excellent model
+
+
+    Continuing this investigation: **The Memorization Trap**
+
+    '

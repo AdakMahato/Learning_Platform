@@ -1,0 +1,126 @@
+id: TOC-9.4
+type: workshop
+arc: Arc 9 — Give It a Stack
+experience_number: '9.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 7
+title: Build the Matcher
+short_description: The Stack Obligation Builder - each stack symbol is one unmatched 0, created when read and discharged by a matching 1. Build, break, and defend a complete 0^n1^n PDA.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-9.3
+objectives:
+  - Translate 'unmatched 0' into a stack obligation and build real push/pop transitions for it.
+  - Diagnose why too many 1s, too many 0s, and out-of-order input all correctly fail.
+  - State the stack invariant precisely, and explain why the empty string needs no special case.
+  - Build, test, and defend a complete, correct 0^n1^n matcher against the real execution engine.
+concepts:
+  - Stack Invariant
+  - Finite Control
+  - Stack Role
+stages:
+  - type: visualization
+    title: "What Obligation Does Each 0 Create?"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: identify_and_translate_obligation
+      instance_id: toc94_identify
+
+  - type: visualization
+    title: "Build the Push Transition"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: build_push_transition
+      instance_id: toc94_buildpush
+
+  - type: visualization
+    title: "Entering the 1-Reading Phase"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: enter_second_phase
+      instance_id: toc94_secondphase
+
+  - type: visualization
+    title: "Discharge One Obligation"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: read_pop
+      instance_id: toc94_readpop
+
+  - type: visualization
+    title: "One 1, One Discharge - Every Time"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: repeat_matching
+      instance_id: toc94_repeat
+
+  - type: visualization
+    title: "Too Many 1s"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: too_many_1s
+      instance_id: toc94_toomany1s
+
+  - type: visualization
+    title: "Too Many 0s"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: too_many_0s
+      instance_id: toc94_toomany0s
+
+  - type: visualization
+    title: "The Empty String (n=0)"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: accept_epsilon_case
+      instance_id: toc94_epsiloncase
+
+  - type: visualization
+    title: "Order Must Be Enforced"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: enforce_order
+      instance_id: toc94_enforceorder
+
+  - type: visualization
+    title: "State the Stack Invariant"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: stack_invariant_stage
+      instance_id: toc94_invariant
+
+  - type: visualization
+    title: "Build, Test, and Defend"
+    component: pda_matcher_builder
+    require_completion: true
+    config:
+      mode: build_debug_defend
+      instance_id: toc94_builddefend
+
+  - type: completion
+    title: "Build the Matcher — Complete"
+    content: >
+      ✓ Translated 'unmatched 0' into a real stack obligation and built push/pop transitions
+
+
+      ✓ Diagnosed too-many-1s, too-many-0s, and out-of-order failures against the real engine
+
+
+      ✓ Stated the stack invariant precisely and explained the empty-string case
+
+
+      ✓ Built, tested, and defended a complete, correct 0^n1^n matcher
+
+      You have built your first complete PDA. Next, we meet a language where the machine must
+      genuinely guess.

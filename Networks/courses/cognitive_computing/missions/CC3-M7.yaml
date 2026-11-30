@@ -1,0 +1,104 @@
+id: CC3-M7
+type: lab
+arc: Arc 3 — Context Has a Memory
+experience_number: '3.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Read the Hidden State
+short_description: 'A distinct two-hidden-unit model: step through its vectors, read a unit-by-time heatmap, compare two histories ending in the same input, and separate what
+  the numbers support from what they do not.'
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- State the dimensions of a two-unit vector model and step its updates.
+- Read a hidden-state heatmap and link a cell to its step, unit, input and output.
+- Show that two histories give different hidden vectors at the same current input.
+- Avoid assigning unjustified meaning to a hidden unit.
+stages:
+- type: visualization
+  design_id: CC3-M7-S1
+  title: The hidden-state vector
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: vector
+    view: dims
+    intro: The state is now a list of numbers, one per hidden unit.
+- type: visualization
+  design_id: CC3-M7-S2
+  title: The two-unit model
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: vector
+    view: load
+    intro: A separate, fixed teaching model with its own ID.
+- type: visualization
+  design_id: CC3-M7-S3
+  title: Step the vector trace
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: vector
+    view: step
+    intro: Compute the first updates of both units.
+- type: visualization
+  design_id: CC3-M7-S4
+  title: The state heatmap
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: vector
+    view: heatmap
+    intro: Select a time step and a unit; the views are linked.
+- type: visualization
+  design_id: CC3-M7-S5
+  title: Same input, different history
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: vector
+    view: contrast
+    intro: Compare the hidden vectors reached under two histories.
+- type: visualization
+  design_id: CC3-M7-S6
+  title: Linked views
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: vector
+    view: linked
+    intro: Raw input, hidden state and output from the same run.
+- type: visualization
+  design_id: CC3-M7-S7
+  title: Interpretation limits
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: vector
+    view: limits
+    intro: A value is not a label.
+- type: visualization
+  design_id: CC3-M7-S8
+  title: An evidence-based claim
+  component: cc3_state_lab
+  require_completion: true
+  config:
+    mode: vector
+    view: claims
+    intro: Choose one claim the trace supports and one it does not.
+- type: completion
+  title: Reading Without Over-Reading
+  content: '✓ Hidden state is a vector with one entry per hidden unit
+
+
+    ✓ The same current input under different histories gives different hidden vectors
+
+
+    ✓ Heatmap cells link to a step, a unit, an input and an output
+
+
+    ✓ A unit''s value is not a semantic label without further evidence
+
+
+    *Next: the shift handover.*'

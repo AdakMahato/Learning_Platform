@@ -1,0 +1,106 @@
+id: TOC-1.1
+type: puzzle
+arc: Arc 1 — Can This String Pass?
+experience_number: '1.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 6
+title: The Specimen Tray
+short_description: Classify a tray of unlabeled strings, form your first hypothesis, then meet the objects you've been manipulating all along - symbols, alphabets, and strings.
+difficulty: beginner
+estimated_time: 35
+objectives:
+  - Classify a set of strings using only your own judgment, before any rule is revealed.
+  - Form and record a testable hypothesis about what separates two groups of strings.
+  - Explain what a symbol, an alphabet, and a string are, and use Sigma notation for an alphabet.
+  - Determine whether a candidate string is valid over a given alphabet.
+concepts:
+  - Symbol
+  - Alphabet
+  - String
+  - Hypothesis
+stages:
+  - type: text
+    title: "Can This String Pass?"
+    content: >
+      We have received a collection of strings from an unknown system. Some belong together.
+      Some do not. Your job is to investigate what separates them.
+
+
+      This investigation will build, piece by piece, the exact mathematical vocabulary of
+      computation - starting from nothing but strings.
+
+  - type: visualization
+    title: "The Specimen Tray"
+    component: toc_specimen_tray
+    require_completion: true
+    config:
+      case_id: case_a
+
+  - type: visualization
+    title: "Build a Hypothesis"
+    component: toc_hypothesis_lens
+    require_completion: true
+    config:
+      mode: build
+      case_id: case_a
+
+  - type: visualization
+    title: "Symbol"
+    component: toc_symbol_alphabet_string
+    require_completion: true
+    config:
+      mode: symbol
+      example_symbols: ["0", "1"]
+
+  - type: visualization
+    title: "Alphabet"
+    component: toc_symbol_alphabet_string
+    require_completion: true
+    config:
+      mode: alphabet
+      alphabet: ["0", "1"]
+
+  - type: visualization
+    title: "String"
+    component: toc_symbol_alphabet_string
+    require_completion: true
+    config:
+      mode: string_intro
+      alphabet: ["0", "1"]
+
+  - type: visualization
+    title: "String Validity"
+    component: toc_symbol_alphabet_string
+    require_completion: true
+    config:
+      mode: validity
+      alphabet: ["a", "b"]
+      candidates: ["aab", "bab", "c"]
+
+  - type: choice
+    question: "A hypothesis formed from a handful of examples should be treated as:"
+    options:
+      - "Proven correct, since it matched every example you saw"
+      - "A claim worth testing further - not yet established"
+      - "Irrelevant, since only the final answer matters"
+    correct: 1
+    explanation: >
+      A hypothesis is a rule you think explains the examples - it gets tested, not assumed.
+      Later in this arc you will actively try to break your own hypotheses.
+
+  - type: completion
+    title: "The Objects Are Named"
+    content: >
+      ✓ Classified a tray of specimens using only your own judgment
+
+
+      ✓ Formed your first testable hypothesis
+
+
+      ✓ Named the objects you've been manipulating: symbol, alphabet, string
+
+
+      ✓ Checked string validity against an alphabet
+
+
+      Continuing this investigation: **Anatomy of a String**.

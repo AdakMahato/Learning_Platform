@@ -1,0 +1,57 @@
+id: QC0-M1
+type: story
+arc: 'Arc 0 — The Quantum Briefing: Beyond the Bit'
+experience_number: '0.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: 'The Brief: What Is a Quantum Computer Actually Computing?'
+short_description: A logistics team says a quantum computer can solve its planning problem instantly. You are assigned to
+  inspect the claim, not to accept it.
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Put problem, encoding, quantum state, operations, measurement, classical post-processing and evaluation in the correct relationship.
+stages:
+- type: visualization
+  design_id: M1-S1
+  title: 'S1: The claim on your desk'
+  component: qc_stage
+  config:
+    stage_id: QC0-M1-S1
+- type: visualization
+  design_id: M1-S2
+  title: 'S2: The system map'
+  component: qc_stage
+  config:
+    stage_id: QC0-M1-S2
+  require_completion: true
+- type: visualization
+  design_id: M1-S3
+  title: 'S3: A four-candidate search toy'
+  component: qc_stage
+  config:
+    stage_id: QC0-M1-S3
+- type: visualization
+  design_id: M1-S4
+  title: 'S4: Prediction'
+  component: qc_stage
+  config:
+    stage_id: QC0-M1-S4
+- type: visualization
+  design_id: M1-S5
+  title: 'S5: Investigation board'
+  component: qc_stage
+  config:
+    stage_id: QC0-M1-S5
+  require_completion: true
+- type: visualization
+  design_id: M1-S6
+  title: 'S6: Debrief - classify six statements'
+  component: qc_stage
+  config:
+    stage_id: QC0-M1-S6
+  require_completion: true
+- type: completion
+  title: QC0-M1 complete
+  content: You passed the 3 assessed gate(s) of this mission. Put problem, encoding, quantum state, operations, measurement,
+    classical post-processing and evaluation in the correct relationship.

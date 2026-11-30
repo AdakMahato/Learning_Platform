@@ -1,0 +1,113 @@
+id: CC-9.4
+type: workshop
+arc: Arc 9 — Turning Code into Instructions
+experience_number: '9.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "Names Become Operands"
+short_description: "Lower declarations, reads and assignments so that every operand names a semantic symbol - identity, not spelling - while storage stays abstract."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Lower declarations, identifier reads and assignments."
+  - "Keep shadowed names apart through symbol identity."
+  - "Repair a wrong-symbol operand."
+concepts:
+  - Symbol Identity
+  - Abstract Storage
+  - READ and WRITE
+stages:
+  - type: visualization
+    title: "Map Source Names to Semantic Symbols"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: map_symbols
+
+  - type: visualization
+    title: "Lower a Declaration"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: lower_declaration
+
+  - type: visualization
+    title: "Lower a READ"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: lower_read
+
+  - type: visualization
+    title: "Lower an Assignment"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: lower_assignment
+
+  - type: visualization
+    title: "Lower print(identifier)"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: print_identifier
+
+  - type: visualization
+    title: "Trace a Declaration's Initializer"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: trace_initializer
+
+  - type: visualization
+    title: "Shadowing: Two x's, Two Symbols"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: shadowing
+
+  - type: visualization
+    title: "Build Nested-Scope IR"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: nested_scope_ir
+
+  - type: visualization
+    title: "Repair a Wrong Symbol Operand"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: wrong_symbol_fault
+
+  - type: visualization
+    title: "Abstract Symbol Storage vs Physical Memory"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: abstract_storage
+
+  - type: visualization
+    title: "Reject Lowering of an Invalid Semantic State"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: reject_invalid
+
+  - type: visualization
+    title: "Generalize: Name → Entity → Operand"
+    component: cc_arc9_m4_symbols
+    require_completion: true
+    config:
+      mode: generalize_identity
+
+  - type: completion
+    title: "Names Become Operands: Complete"
+    content: >
+      ✓ Lower declarations, identifier reads and assignments.
+
+      ✓ Keep shadowed names apart through symbol identity.
+
+      ✓ Repair a wrong-symbol operand.
+
+      Next: the following mission builds on this.

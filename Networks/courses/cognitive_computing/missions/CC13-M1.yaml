@@ -1,0 +1,98 @@
+id: CC13-M1
+type: story
+arc: Arc 13 — The Structure Beneath Language · Grammar, parsing, ambiguity, semantic representation, and interpretation
+experience_number: '13.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: A Sentence Arrives with Hidden Structure
+short_description: 'A report lands in Aster''s inbox: ''the operator closed the valve''. The words are a flat list; the meaning is not. Tokenise, categorise, group, and check what ''grammatical'' does and does not promise.'
+difficulty: beginner
+estimated_time: 16
+objectives:
+- Token counts and the malformed-input rule, word categories, the constituents of s2, a four-way classification of sentences, parse-tree size counts, the unknown-word rejection rule and a validated parse-goal card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC13-M1-S1
+  title: Draw Boxes Around the Words
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M1-S1
+    view: bracket_sketch
+    intro: Form an intuition about phrase structure before any definition.
+- type: visualization
+  design_id: CC13-M1-S2
+  title: Tokens
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M1-S2
+    view: tokenize
+    intro: Split text into tokens and apply the input rule.
+- type: visualization
+  design_id: CC13-M1-S3
+  title: Word Categories
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M1-S3
+    view: categories
+    intro: Assign each word its lexical category.
+- type: visualization
+  design_id: CC13-M1-S4
+  title: Constituents
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M1-S4
+    view: constituents
+    intro: Mark the constituents of s2 with spans.
+- type: visualization
+  design_id: CC13-M1-S5
+  title: Grammatical Is Not the Same as Meaningful
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M1-S5
+    view: three_properties
+    intro: Classify four sentences by three separate properties.
+- type: visualization
+  design_id: CC13-M1-S6
+  title: Counting Nodes
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M1-S6
+    view: node_count
+    intro: Count the nodes of a parse tree.
+- type: visualization
+  design_id: CC13-M1-S7
+  title: Unknown Words Are Rejected
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M1-S7
+    view: unknown_words
+    intro: Apply the unknown-word policy.
+- type: visualization
+  design_id: CC13-M1-S8
+  title: State the Parse Goal
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M1-S8
+    view: parse_goal
+    intro: Construct a validated parse-goal card.
+- type: completion
+  title: Structure Suspected
+  content: '✓ Calculated: s2 has 5 tokens, constituents NP(0–2), VP(2–5), NP(3–5), and a parse tree of 9 nodes (4 nonterminal, 5 preterminal).
+
+
+    ✓ Interpretation: grammatical, meaningful and complete are three different properties.
+
+
+    ✓ Limitation: unknown words are rejected, not guessed.
+
+
+    *Next: write the grammar.*'

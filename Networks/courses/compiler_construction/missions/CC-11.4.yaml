@@ -1,0 +1,116 @@
+id: CC-11.4
+type: puzzle
+arc: Arc 11 — Teaching the Machine to Execute
+experience_number: '11.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "Where Does Execution Go?"
+short_description: "The program counter and control transfer: fall-through, labels, jumps and the path execution actually takes."
+difficulty: advanced
+estimated_time: 70
+objectives:
+  - "Read the pc as a position and resolve labels to positions."
+  - "Trace fall-through and JUMP transfers."
+  - "Reconstruct a control-flow trace and repair a broken control transfer."
+concepts:
+  - Program Counter
+  - Label Resolution
+  - Fall-Through
+  - Unconditional Jump
+  - Control Transfer
+  - Static Reachability vs Execution
+stages:
+  - type: visualization
+    title: "The PC Is a Pointer to Work"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: pc_pointer
+
+  - type: visualization
+    title: "Next Means +1"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: next_is_plus_one
+
+  - type: visualization
+    title: "Label to Position"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: label_position
+
+  - type: visualization
+    title: "Follow the Fall-Through"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: follow_fallthrough
+
+  - type: visualization
+    title: "Take a JUMP"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: take_a_jump
+
+  - type: visualization
+    title: "Predict the Destination"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: predict_destination
+
+  - type: visualization
+    title: "Jump Over Code"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: jump_over_code
+
+  - type: visualization
+    title: "Label Is Not the Destination's Value"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: label_vs_position
+
+  - type: visualization
+    title: "Find the Off-by-One Fault"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: off_by_one
+
+  - type: visualization
+    title: "Construct a Control-Flow Trace"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: control_trace
+
+  - type: visualization
+    title: "Reachability vs Presence"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: presence_vs_execution
+
+  - type: visualization
+    title: "Repair the Broken PC Story"
+    component: cc_arc11_m4_where_execution_goes
+    require_completion: true
+    config:
+      mode: repair_pc_story
+
+  - type: completion
+    title: "Where Does Execution Go?: Complete"
+    content: >
+      ✓ You traced control transfer: fall-through, labels resolved to positions, and jumps.
+
+      ✓ You told code that is present from code that executes.
+
+      ✓ You repaired a broken control transfer and verified it on the machine.
+
+      Next: the next mission follows a conditional branch: one condition, one path.

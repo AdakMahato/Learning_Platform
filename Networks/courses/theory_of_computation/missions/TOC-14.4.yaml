@@ -1,0 +1,132 @@
+id: TOC-14.4
+type: lab
+arc: Arc 14 — Give It a Tape
+experience_number: '14.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: 'Mark, Sweep, Return'
+short_description: The flagship investigation - build, execute, and debug the real Turing machine that recognizes L = {0ⁿ1ⁿ2ⁿ}, exactly what Arc 13 proved lies beyond every PDA and CFG.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-14.3
+objectives:
+  - Watch the real mark-first-0, search-matching-1, search-matching-2, and return phases execute.
+  - Detect a missing partner, an extra partner, and a wrong ordering as real rejections.
+  - State the machine's own correctness invariant explicitly.
+  - Debug a deliberately broken variant using only its real configuration trace.
+concepts:
+  - Mark-Sweep-Return Algorithm
+stages:
+  - type: visualization
+    title: "Mark the First 0"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: mark_first_0
+      instance_id: toc144_mark0
+
+  - type: visualization
+    title: "Search for the Matching 1"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: search_matching_1
+      instance_id: toc144_search1
+
+  - type: visualization
+    title: "Search for the Matching 2"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: search_matching_2
+      instance_id: toc144_search2
+
+  - type: visualization
+    title: "Return to the Left"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: return
+      instance_id: toc144_return
+
+  - type: visualization
+    title: "Repeat the Cycle"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: repeat_cycle
+      instance_id: toc144_repeat
+
+  - type: visualization
+    title: "Detect a Missing Partner"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: detect_missing_partner
+      instance_id: toc144_missing
+
+  - type: visualization
+    title: "Detect an Extra Partner"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: detect_extra_partner
+      instance_id: toc144_extra
+
+  - type: visualization
+    title: "Detect Wrong Ordering"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: detect_wrong_ordering
+      instance_id: toc144_wrongorder
+
+  - type: visualization
+    title: "Acceptance Cleanup"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: acceptance_cleanup
+      instance_id: toc144_cleanup
+
+  - type: visualization
+    title: "Establish the Invariant"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: establish_invariant
+      instance_id: toc144_invariant
+
+  - type: visualization
+    title: "Debug a Broken Transition"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: debug_broken_transition
+      instance_id: toc144_debug
+
+  - type: visualization
+    title: "The Completed Machine"
+    component: tm_three_region_matcher
+    require_completion: true
+    config:
+      mode: completed_machine
+      instance_id: toc144_completed
+
+  - type: completion
+    title: "Mark, Sweep, Return — Complete"
+    content: >
+      ✓ Watched every real phase of the mark-sweep-return algorithm execute
+
+
+      ✓ Confirmed real rejections from missing partners, extra partners, and wrong ordering
+
+
+      ✓ Stated the machine's own correctness invariant explicitly
+
+
+      ✓ Debugged a broken variant from its real configuration trace
+
+      L(M) = {0ⁿ1ⁿ2ⁿ : n ≥ 0} - a real Turing machine now recognizes what no PDA or CFG could.
+      Next: move beyond recognizers into real transformations.

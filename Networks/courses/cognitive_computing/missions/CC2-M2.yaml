@@ -1,0 +1,101 @@
+id: CC2-M2
+type: lab
+arc: Arc 2 — Memory That Finds Its Way Back
+experience_number: '2.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Write Memory into Weights
+short_description: Convert a pattern to bipolar form, build its outer product, apply the Hebbian rule with a zero diagonal, inspect the symmetric weight matrix, and
+  see how one changed bit changes many weights.
+difficulty: intermediate
+estimated_time: 17
+objectives:
+- Convert between binary {0,1} and bipolar {−1,+1} and use the right one.
+- Compute Hebbian weights wᵢⱼ = ξᵢξⱼ/N with a zero diagonal.
+- Read a weight matrix and explain why it is symmetric.
+- Explain that the memory is distributed across pairwise weights.
+stages:
+- type: visualization
+  design_id: CC2-M2-S1
+  title: Where is the pattern stored?
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: weight_matrix
+    view: where
+    intro: Compare an explicit pattern list with a network whose weights are derived from the pattern.
+- type: visualization
+  design_id: CC2-M2-S2
+  title: Choose an encoding
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: weight_matrix
+    view: encode
+    intro: The Hopfield rule in this arc is written for bipolar values. Convert a binary pattern explicitly rather than passing it in unchanged.
+- type: visualization
+  design_id: CC2-M2-S3
+  title: Build one outer product
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: weight_matrix
+    view: outer
+    intro: The product ξᵢξⱼ says whether two units are in the same or in opposite states in the stored pattern. Inspect several pairs.
+- type: visualization
+  design_id: CC2-M2-S4
+  title: Apply Hebbian scaling
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: weight_matrix
+    view: hebb
+    intro: Divide each off-diagonal product by N and set the diagonal to zero. Calculate three entries yourself.
+- type: visualization
+  design_id: CC2-M2-S5
+  title: Inspect the weight matrix
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: weight_matrix
+    view: matrix
+    intro: The matrix is a table of pairwise influences. Select a cell and find its symmetric partner.
+- type: visualization
+  design_id: CC2-M2-S6
+  title: What does a weight mean?
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: weight_matrix
+    view: meaning
+    intro: A weight acts on the sender's current state. Compare a positive and a negative connection.
+- type: visualization
+  design_id: CC2-M2-S7
+  title: Change the stored pattern
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: weight_matrix
+    view: edit
+    intro: Flip a stored bit and watch the matrix be recomputed from the actual outer product.
+- type: visualization
+  design_id: CC2-M2-S8
+  title: Reconstruct the matrix
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: weight_matrix
+    view: reconstruct
+    intro: Give two entries you have not seen computed and the two invariants every Hopfield weight matrix satisfies.
+- type: completion
+  title: Memory Lives in the Connections
+  content: '✓ Bipolar {−1,+1} and binary {0,1} are different numbers; the rule needs bipolar
+
+
+    ✓ w_ij = ξ_i ξ_j / N for i ≠ j, with w_ii = 0, and the matrix is symmetric
+
+
+    ✓ The memory is spread over pairwise connections - no neuron holds a copy
+
+
+    *Next: use the weights to pull a damaged pattern back, one unit at a time.*'

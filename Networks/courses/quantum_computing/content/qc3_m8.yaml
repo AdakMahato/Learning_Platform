@@ -1,0 +1,304 @@
+# UCS619 QC3-M8 - Measurement Challenge: Predict, Run, Explain
+# Source: UCS619_ARC3_DESIGN_REVISED.md section 3 (QC3-M8), section 6 (Qiskit contract) and section 10 gate registry.
+# Fixtures: (A) Z, psi = (sqrt(3)/2, i/2); (B) X, psi = (|0> + e^(i pi/3)|1>)/sqrt 2; (C) rotated theta = pi/2, psi = |0>.
+# The built-in simulator is the complete path. The Qiskit route (S5) is optional, isolated, and never imported by the app.
+mission:
+  id: QC3-M8
+  title: "Measurement Challenge: Predict, Run, Explain"
+  entry: >-
+    The studio's last task combines everything: choose an experiment, check the state and the operation, predict the probabilities, run a seeded simulation, analyse the finite-sample deviation, debug a faulty circuit and write the report.
+  exit: >-
+    Produce a reproducible measurement report that separates theory from evidence.
+stages:
+  - id: QC3-M8-S1
+    cls: G
+    title: Experiment brief and prediction
+    teaching: |
+      Three fully specified experiments:
+
+      * **A (Z basis):** `psi = (sqrt(3)/2, i/2)`, measure Z.
+      * **B (X basis):** `psi = (|0> + e^(i pi/3)|1>)/sqrt 2`, apply H, then measure Z; bit 0 -> '+', bit 1 -> '-'.
+      * **C (rotated basis):** `psi = |0>`, `theta = pi/2`, apply RY(-pi/2), then measure Z; outcomes `b0`, `b1`.
+
+      Before running anything, predict the theory for each: bind the ordered probabilities to the named outcomes and to the measurement basis.
+    interaction:
+      kind: form
+      lab: qc3_studio
+      lab_args: {op: brief}
+      blocks:
+        - name: dist
+          type: classify
+          prompt: "Which ordered probability pair does each fixture have?"
+          items: {A: "A: outcomes (0, 1)", B: "B: outcomes (+, -)", C: "C: outcomes (b0, b1)"}
+          categories: {d34: "(3/4, 1/4)", d12: "(1/2, 1/2)"}
+        - name: basis
+          type: classify
+          prompt: "Which measurement basis does each fixture use?"
+          items: {A: "Fixture A", B: "Fixture B", C: "Fixture C"}
+          categories: {z: "Z (computational)", x: "X (H then Z)", rot: "Rotated, theta = pi/2"}
+    gate:
+      kind: composite
+      parts:
+        dist: {kind: classify, key: {A: d34, B: d34, C: d12}}
+        basis: {kind: classify, key: {A: z, B: x, C: rot}}
+      hints:
+        - "Name the basis labels before the numbers."
+        - "A: Z (3/4, 1/4); B: X (3/4, 1/4) as (+, -); C: rotated (1/2, 1/2)."
+      misconception: "Giving probabilities without naming the basis."
+      reveal: "A: Z-basis (3/4, 1/4) for outcomes (0, 1). B: X-basis (3/4, 1/4) for (+, -). C: rotated basis at theta = pi/2: (1/2, 1/2) for (b0, b1)."
+  - id: QC3-M8-S2
+    cls: G
+    title: Validate the state and the circuit
+    teaching: |
+      Before execution, validate both the **state** (normalization) and the **operation** (unitarity `U-dagger U = I`). A dimension match alone is not proof of unitarity. A preset such as `(1, 1)` without normalization is **rejected** until you repair it; the interface never normalizes it automatically.
+    interaction:
+      kind: form
+      lab: qc3_studio
+      lab_args: {op: validate}
+      blocks:
+        - name: n
+          type: numeric
+          fields: {a: "Squared norm of fixture A's state", b: "Squared norm of fixture B's state", c: "Squared norm of fixture C's state"}
+        - name: ops
+          type: classify
+          prompt: "Is each input valid?"
+          items: {h: "The operation H", ry: "The operation RY(-pi/3)", bad: "The preset state (1, 1) without normalization", dsc: "The operation diag(1, 2) (a 2 x 2 matrix, the right size for one qubit)"}
+          categories: {valid: "Valid", invalid: "Invalid (rejected before execution)"}
+    gate:
+      kind: composite
+      parts:
+        n: {kind: numeric, key: {a: 1, b: 1, c: 1}, tol: 1.0e-9}
+        ops: {kind: classify, key: {h: valid, ry: valid, bad: invalid, dsc: invalid}}
+      hints:
+        - "Test both the state validity and U-dagger U = I."
+        - "(1, 1) has squared norm 2, so it is rejected, not auto-corrected."
+      item_feedback: {"ops:bad": "Squared norm 2: rejected until the learner repairs it.", "ops:dsc": "diag(1, 2) has the right size but U-dagger U = diag(1, 4), not the identity: it is not unitary. A matching dimension is not proof of unitarity."}
+      misconception: "Treating a dimension match as proof of unitarity."
+      reveal: "All three states are normalized. H and RY(-pi/3) are unitary. The preset (1, 1) has squared norm 2 and is rejected until corrected. diag(1, 2) is the right size but U-dagger U = diag(1, 4) is not the identity, so it is not unitary."
+  - id: QC3-M8-S3
+    cls: G
+    title: Derive the theory
+    teaching: |
+      Derive the theoretical probabilities for each fixture by overlap and then modulus squared, **before** sampling. Worked example (not one of the fixtures): `psi = (3/5, 4i/5)` in the Z basis gives `<0|psi> = 3/5`, so `P(0) = 9/25`, and `<1|psi> = 4i/5`, so `P(1) = 16/25`. **Your task:** fixtures A, B and C as described in the lab.
+    interaction:
+      kind: form
+      lab: qc3_studio
+      lab_args: {op: theory}
+      blocks:
+        - name: a
+          type: numeric
+          fields: {a0: "A: P(0)", a1: "A: P(1)"}
+        - name: b
+          type: numeric
+          fields: {bp: "B: P(+)", bm: "B: P(-)"}
+        - name: c
+          type: numeric
+          fields: {c0: "C: P(b0)", c1: "C: P(b1)"}
+    gate:
+      kind: composite
+      parts:
+        a: {kind: numeric, key: {a0: 0.75, a1: 0.25}, tol: 1.0e-9}
+        b: {kind: numeric, key: {bp: 0.75, bm: 0.25}, tol: 1.0e-9}
+        c: {kind: numeric, key: {c0: 0.5, c1: 0.5}, tol: 1.0e-9}
+      hints:
+        - "This gate assesses theoretical probabilities before sampling."
+        - "Show the overlap first, then the modulus squared."
+      misconception: "Entering only a final count."
+      reveal: "A: P(0) = 3/4, P(1) = 1/4. B: <+|psi> = (1 + e^(i pi/3))/2, P(+) = 3/4, P(-) = 1/4. C: P(b0) = cos^2(pi/4) = 1/2, P(b1) = 1/2."
+  - id: QC3-M8-S4
+    cls: G
+    title: Run the built-in simulator
+    teaching: |
+      Run the course's seeded SplitMix64-v1 sampler for fixtures A, B and C with `N = 1000` and seed `105` (a deterministic, non-cryptographic teaching sampler). Set the lab to these values yourself and record the counts it reports for `p0 = 0.75` (A and B) and `p0 = 0.5` (C). **These counts fluctuate around the expectations 750 and 500; the exact probabilities are the targets.**
+    interaction:
+      kind: form
+      lab: qc3_studio
+      lab_args: {op: run, n: 100, seed: 7}
+      blocks:
+        - name: ab
+          type: numeric
+          fields: {k0: "A and B: first-outcome count", k1: "A and B: second-outcome count"}
+        - name: c
+          type: numeric
+          fields: {c0: "C: first-outcome count", c1: "C: second-outcome count"}
+        - name: eq
+          type: choice
+          prompt: "Should the observed counts equal the expected counts?"
+          options: {fluct: "No: they fluctuate around the expectation.", equal: "Yes, they must be equal."}
+    gate:
+      kind: composite
+      parts:
+        ab: {kind: numeric, key: {k0: 742, k1: 258}, tol: 1.0e-9}
+        c: {kind: numeric, key: {c0: 473, c1: 527}, tol: 1.0e-9}
+        eq: {kind: choice, key: fluct}
+      hints:
+        - "Run the lab with seed 105 and N = 1000 for each fixture."
+        - "p0 = 0.75 gives 742/258; p0 = 0.5 gives 473/527."
+      wrong_feedback: {equal: "Expected counts are theory; observed counts are one sample."}
+      misconception: "Expecting empirical counts to equal expected counts."
+      reveal: "Seed 105, N = 1000: A and B (p0 = 0.75) give 742 zeros and 258 ones; C (p0 = 0.5) gives 473 and 527. Expected 750 and 500 respectively."
+  - id: QC3-M8-S5
+    cls: O
+    title: Optional Qiskit replication
+    teaching: |
+      **Optional extension; it never blocks completion.** An isolated lab environment (separate from this app) runs the same fixtures on a **local** Qiskit Aer simulator. You run `labs/quantum_qiskit/run_fixture.py` there, which records the fixture, circuit, shots, simulator seed, backend name, Qiskit and Aer versions, transpiler seed and optimization level, circuit depth and size, and the classical-bit mapping. Paste the JSON record below to compare it with the analytic probabilities and the Wilson interval.
+
+      Qiskit counts are **not** required to equal the built-in simulator's counts or seed stream: a different seed or SDK may sample different counts without disagreeing with the theory. Bit-order: Qiskit prints the highest classical bit on the left; for this single-bit circuit the measured bit maps to the course label (bit 0 -> first label). No cloud account, token or QPU is used.
+    interaction:
+      kind: form
+      lab: qc3_qiskit
+      note: "Optional and unscored. If the environment is not configured, complete the equivalent report with the built-in simulator."
+  - id: QC3-M8-S6
+    cls: G
+    title: Analyse the discrepancy
+    teaching: |
+      Interpret the core records at `N = 1000` (seed 105) using the counts you obtained in the previous stage: one count for A and B (theory `p = 0.75`) and one for C (theory `p = 0.5`). Compute the quantities listed below for each record from its count, then check whether each Wilson interval contains the theoretical `p`. Interpret the variation as finite-shot fluctuation, not as an error in the theory.
+    interaction:
+      kind: form
+      lab: qc3_studio
+      lab_args: {op: analyse, n: 500, seed: 7}
+      blocks:
+        - name: a
+          type: numeric
+          fields: {diff: "A/B: observed minus expected zeros", freq: "A/B: empirical frequency"}
+        - name: asd
+          type: numeric
+          fields: {sd: "A/B: count standard deviation"}
+        - name: aw
+          type: numeric
+          fields: {lo: "A/B: Wilson lower", hi: "A/B: Wilson upper"}
+        - name: c
+          type: numeric
+          fields: {diff: "C: observed minus expected zeros", freq: "C: empirical frequency"}
+        - name: csd
+          type: numeric
+          fields: {sd: "C: count standard deviation"}
+        - name: cw
+          type: numeric
+          fields: {lo: "C: Wilson lower", hi: "C: Wilson upper"}
+        - name: read
+          type: choice
+          prompt: "How should the deviations be read?"
+          options: {fluct: "As ordinary finite-shot variation; both intervals contain the theoretical p.", wrong: "As proof that the theory is wrong."}
+    gate:
+      kind: composite
+      parts:
+        a: {kind: numeric, key: {diff: -8, freq: 0.742}, tol: 1.0e-9}
+        asd: {kind: numeric, key: {sd: 13.693063937629153}, tol: 1.0e-2, mode: absolute}
+        aw: {kind: numeric, key: {lo: 0.713991, hi: 0.768156}, tol: 1.0e-6, mode: absolute}
+        c: {kind: numeric, key: {diff: -27, freq: 0.473}, tol: 1.0e-9}
+        csd: {kind: numeric, key: {sd: 15.811388300841896}, tol: 1.0e-2, mode: absolute}
+        cw: {kind: numeric, key: {lo: 0.442217, hi: 0.503989}, tol: 1.0e-6, mode: absolute}
+        read: {kind: choice, key: fluct}
+      hints:
+        - "Interpret within-shot variation; equality is not required."
+        - "Compare each Wilson interval with the theoretical p (0.75 and 0.5)."
+      wrong_feedback: {wrong: "A deviation of 8 counts in 1000 shots (0.6 SD) and of 27 (1.7 SD) are ordinary."}
+      misconception: "Equality of empirical frequency and exact theory is required."
+      reveal: "A/B: k0 = 742, frequency 0.742, expected 750, difference -8, SD 13.693, Wilson [0.713991, 0.768156] contains 0.75. C: k0 = 473, frequency 0.473, expected 500, difference -27, SD 15.811, Wilson [0.442217, 0.503989] contains 0.5."
+  - id: QC3-M8-S7
+    cls: G
+    title: Debug challenge
+    teaching: |
+      Pattern (at `theta = pi/6`, not your task): the correct operation `RY(-theta)` gives `P(b0) = (1 + sin theta)/2 = 3/4`; the wrong sign gives the reversed pair. **Your task:** a colleague's circuit prepares `|+>` and measures in the rotated basis at `theta = pi/3`, but applies `RY(+theta)` before the Z detector. Give the correct and the faulty probabilities. The same colleague also tried the non-normalized state `(1, 1)`, which must be rejected until it is fixed.
+    interaction:
+      kind: form
+      lab: qc3_studio
+      lab_args: {op: debug, th: "pi/6"}
+      blocks:
+        - name: fault
+          type: choice
+          prompt: "What is the fault?"
+          options: {sign: "RY(+theta) was applied where RY(-theta) (the adjoint) is needed.", dim: "The matrix has the wrong dimension.", shots: "Too few shots."}
+        - name: p
+          type: numeric
+          fields: {right0: "Correct P(b0)", right1: "Correct P(b1)", wrong0: "Faulty circuit's P(b0)", wrong1: "Faulty circuit's P(b1)"}
+        - name: state
+          type: choice
+          prompt: "What should happen to the input (1, 1)?"
+          options: {reject: "It is rejected until normalized.", auto: "It is silently normalized.", run: "It runs as it is."}
+    gate:
+      kind: composite
+      parts:
+        fault: {kind: choice, key: sign}
+        p: {kind: numeric, key: {right0: 0.9330127018922193, right1: 0.0669872981077807, wrong0: 0.0669872981077807, wrong1: 0.9330127018922193}, tol: 1.0e-9}
+        state: {kind: choice, key: reject}
+      hints:
+        - "Compare direct overlaps with the transformed measurement circuit."
+        - "Measurement uses the adjoint of the basis matrix."
+      wrong_feedback: {dim: "The 2x2 dimensions are fine; the sign is the problem.", shots: "The deviation is exact, not statistical.", auto: "The interface never normalizes silently.", run: "A non-normalized state is not a valid input."}
+      misconception: "Choosing the operation by same-sign intuition."
+      reveal: "Correct operation RY(-pi/3): (P(b0), P(b1)) = ((2 + sqrt 3)/4, (2 - sqrt 3)/4) = (0.933013, 0.066987). The faulty RY(+pi/3) gives the reversed pair. The input (1, 1) has squared norm 2 and is rejected until fixed."
+  - id: QC3-M8-S8
+    cls: G
+    title: Final report and completion
+    teaching: |
+      Complete the report for fixture A using the built-in simulator record (`N = 1000`, SplitMix64-v1 seed 105). The report must separate **theory** from **evidence**: fixture, state amplitudes, evolution, measurement basis, theoretical probabilities, shots, observed counts, empirical frequencies, seed and generator, the Wilson interval, the outcome map and a short interpretation. The numbers are checked; prose alone earns no credit.
+    interaction:
+      kind: form
+      lab: qc3_studio
+      lab_args: {op: analyse, n: 500, seed: 7}
+      blocks:
+        - name: amp
+          type: complex
+          complexes: {b: "Second amplitude beta of the state (alpha = sqrt(3)/2)"}
+        - name: basis
+          type: choice
+          prompt: "Evolution and measurement basis for fixture A:"
+          options: {zdirect: "No basis change; measure in the Z basis.", h: "Apply H, then Z.", ry: "Apply RY(-theta), then Z."}
+        - name: theory
+          type: numeric
+          fields: {p0: "Theoretical P(0)", p1: "Theoretical P(1)"}
+        - name: counts
+          type: numeric
+          fields: {n: "Shots N", k0: "Observed zeros", k1: "Observed ones"}
+        - name: freq
+          type: numeric
+          fields: {f0: "Empirical frequency of 0", f1: "Empirical frequency of 1"}
+        - name: wilson
+          type: numeric
+          fields: {lo: "Wilson lower", hi: "Wilson upper"}
+        - name: meta
+          type: choice
+          prompt: "Reproducibility metadata that must be reported:"
+          options: {seed: "Seed 105 and the SplitMix64-v1 generator (non-cryptographic).", none: "No metadata is needed.", clock: "The date and time of the run."}
+        - name: interp
+          type: rubric
+          prompt: "Choose the interpretation sentences."
+          slots:
+            sep:
+              label: "1. Theory versus evidence"
+              tiles: {ok: "The exact probabilities are the theory; the counts are one finite sample that estimates them.", vague: "The numbers look about right.", bad: "The counts are the exact probabilities."}
+            dev:
+              label: "2. The deviation"
+              tiles: {ok: "742 versus 750 is ordinary finite-shot variation, and the Wilson interval contains 0.75.", vague: "There is a small difference.", bad: "The difference shows the theory is wrong."}
+    gate:
+      kind: composite
+      parts:
+        amp: {kind: numeric, key: {b_re: 0, b_im: 0.5}, tol: 1.0e-9}
+        basis: {kind: choice, key: zdirect}
+        theory: {kind: numeric, key: {p0: 0.75, p1: 0.25}, tol: 1.0e-9}
+        counts: {kind: numeric, key: {n: 1000, k0: 742, k1: 258}, tol: 1.0e-9}
+        freq: {kind: numeric, key: {f0: 0.742, f1: 0.258}, tol: 1.0e-9}
+        wilson: {kind: numeric, key: {lo: 0.713991, hi: 0.768156}, tol: 1.0e-6, mode: absolute}
+        meta: {kind: choice, key: seed}
+        interp:
+          kind: rubric
+          min_score: 2
+          slots:
+            sep: {correct: ok, critical: [bad]}
+            dev: {correct: ok, critical: [bad]}
+      hints:
+        - "The report must separate theory from evidence."
+        - "Do not label simulator counts as exact probability; include the analytic prediction."
+      wrong_feedback: {none: "A result cannot be reproduced without its generator and seed.", clock: "A timestamp does not reproduce a seeded run."}
+      misconception: "Labelling simulator counts as the exact probability."
+      reveal: "Fixture A: alpha = sqrt(3)/2, beta = i/2; Z basis, no basis change; theory (3/4, 1/4); N = 1000 with seed 105 and SplitMix64-v1; observed (742, 258); frequencies (0.742, 0.258); Wilson [0.713991, 0.768156]. Interpretation: the exact probabilities are theory and the counts are a finite sample; the 8-count difference is ordinary variation and the interval contains 0.75."
+worked_example:
+  title: Fixture A report
+  text: "Theory (3/4, 1/4); seed 105, N = 1000: 742 zeros, frequency 0.742, Wilson [0.713991, 0.768156]."
+misconceptions:
+  - The simulator output is the exact probability.
+  - The optional Qiskit environment is mandatory.
+  - A count mismatch proves the theory wrong.
+  - Hardware and ideal simulation are interchangeable.

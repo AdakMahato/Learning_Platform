@@ -1,0 +1,331 @@
+id: MLX-6.3
+
+type: lab
+
+arc: "Arc 6 — Let the Data Reveal the Groups"
+
+experience_number: "6.3"
+
+experience_index_in_arc: 3
+
+experience_count_in_arc: 7
+
+title: "How Does K-Means Actually Work?"
+
+short_description: "No labels, no hints - just distance and repetition. Can a machine discover groups on its own?"
+
+difficulty: intermediate
+
+estimated_time: 48
+
+prerequisites: []
+
+objectives:
+  - "Explain K-means as a repeating assign/update loop driven entirely by distance."
+  - "Manually perform one complete K-means iteration: distances, assignments, and a recomputed centroid."
+  - "Recognize that initialization can change which final clusters K-means finds."
+
+concepts:
+  - "K-means"
+  - "Centroid"
+  - "Iteration"
+  - "Convergence"
+
+stages:
+  - type: visualization
+    title: "An Unlabeled Cloud"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml063_manual
+      mode: manual
+      x_label: "feature 1"
+      y_label: "feature 2"
+      group_names: ["Group A", "Group B"]
+      points:
+        - [1, 1]
+        - [1.5, 2]
+        - [2, 1.5]
+        - [2, 2.5]
+        - [8, 8]
+        - [8.5, 8.5]
+        - [9, 8]
+        - [8, 9]
+        - [5, 1]
+        - [5.5, 1.5]
+        - [4.5, 1]
+        - [5, 2]
+
+  - type: concept
+    title: "K = How Many Groups We're Asking For"
+    content: >
+      **K is the number of clusters we're asking the algorithm to produce.** It's a choice we make going
+      in, not something the algorithm figures out for us. We'll start with K = 2, and come back to *how* to
+      choose K in the next experience.
+
+  - type: text
+    title: "Place the Starting Centroids"
+    content: >
+      K-means starts from K starting points, called **centroids** - one per cluster. Where you place them
+      first can matter, which is exactly why the simulator below lets you set them yourself.
+
+  - type: visualization
+    title: "The K-Means Simulator"
+    component: ml_kmeans_simulator
+    require_completion: true
+    config:
+      instance_id: ml063_sim
+      k: 2
+      points:
+        - [1, 1]
+        - [1.5, 2]
+        - [2, 1.5]
+        - [2, 2.5]
+        - [8, 8]
+        - [8.5, 8.5]
+        - [9, 8]
+        - [8, 9]
+        - [5, 1]
+        - [5.5, 1.5]
+        - [4.5, 1]
+        - [5, 2]
+      init_centroids: [[3, 7], [7, 3]]
+      allow_reinit: true
+      axis_range: [0, 10]
+
+  - type: question
+    question: "Click 'Step: Assign points' above. Inspect one point's distance to each centroid before assigning. Do the groups look better after the assignment step than the arbitrary starting centroids did?"
+    feedback: >
+      Yes - even before any centroid has moved, assigning each point to its NEAREST current centroid
+      already produces more sensible-looking groups than the arbitrary starting positions.
+
+  - type: visualization
+    title: "Recomputing a Centroid, Worked Example"
+    component: ml_centroid_calculator
+    require_completion: true
+    config:
+      instance_id: ml063_centroid_worked
+      mode: worked
+      points: [[2, 2], [4, 4], [6, 6]]
+
+  - type: text
+    title: "Update Means Exactly That: a Mean"
+    content: >
+      **Each centroid moves to the average position of the points currently assigned to it.** That's the
+      entire "update" step - nothing more exotic than the mean you just calculated above.
+
+  - type: question
+    question: "Click 'Step: Update centroids' in the simulator above. Did the centroids move toward the middle of their assigned points, roughly like the (4,4) example you just calculated?"
+    feedback: "Yes - the update step is doing exactly that calculation, once per cluster, using whichever points are currently assigned to it."
+
+  - type: text
+    title: "Assign Again"
+    content: >
+      Click 'Step: Assign points' once more. Some points may now switch to a different centroid than
+      before, since the centroids themselves just moved.
+
+  - type: concept
+    title: "The Loop"
+    content: >
+      **ASSIGN → UPDATE → ASSIGN → UPDATE → ...** repeating until nothing changes anymore. That repetition
+      is the entire algorithm - two simple steps, over and over.
+
+  - type: concept
+    title: "The Formal K-Means Algorithm"
+    content: >
+      Now that you've done it by hand, here's the same thing as a numbered procedure:
+    sections:
+      - title: "The four steps"
+        content: "1. Choose K initial centroids. 2. Assign every point to its nearest centroid. 3. Recompute each centroid as the mean of its currently-assigned points. 4. Repeat steps 2-3 until assignments and centroids stop changing (convergence)."
+
+  - type: text
+    title: "Full Controls"
+    content: >
+      The simulator above also has **Reset** (start over) and **Run to convergence** (jump straight to the
+      final, stable result) - try Run to convergence now and confirm it lands on the same groups you were
+      already converging toward by hand.
+
+  - type: text
+    title: "Manual Calculation: A Clean Example"
+    content: >
+      Four points: (1,1), (2,2), (8,8), (9,9). Starting centroids: C1=(1,1), C2=(9,9).
+
+  - type: question
+    question: "Calculate the distance from EVERY point to C1=(1,1) and to C2=(9,9). (Hint: distance to a point equal to itself is 0.)"
+    feedback: >
+      To C1: (1,1)→0, (2,2)→√2≈1.41, (8,8)→√98≈9.90, (9,9)→√128≈11.31. To C2: (1,1)→11.31, (2,2)→9.90,
+      (8,8)→1.41, (9,9)→0.
+
+  - type: question
+    question: "Based on those distances, which centroid does each point get assigned to?"
+    feedback: "(1,1)→C1, (2,2)→C1 (1.41 < 9.90), (8,8)→C2 (1.41 < 9.90), (9,9)→C2 - two clean, well-separated groups."
+
+  - type: question
+    question: "Calculate the new centroids: the mean of C1's assigned points, and the mean of C2's assigned points."
+    feedback: "New C1 = mean of (1,1),(2,2) = (1.5, 1.5). New C2 = mean of (8,8),(9,9) = (8.5, 8.5)."
+
+  - type: visualization
+    title: "Confirm It Visually"
+    component: ml_kmeans_simulator
+    require_completion: true
+    config:
+      instance_id: ml063_manual_confirm
+      k: 2
+      points: [[1, 1], [2, 2], [8, 8], [9, 9]]
+      init_centroids: [[1, 1], [9, 9]]
+      allow_reinit: false
+      show_point_detail: true
+      axis_range: [0, 10]
+
+  - type: text
+    title: "Independent Iteration"
+    content: >
+      A new, unfamiliar set of points: (0,0), (1,0), (9,9), (10,10). Starting centroids: C1=(0,0),
+      C2=(10,10).
+
+  - type: question
+    question: "Before running anything: which points do you expect to be assigned to C1, and which to C2? What do you expect the new centroids to become after one update?"
+    feedback: >
+      (0,0) and (1,0) are much closer to C1=(0,0); (9,9) and (10,10) are much closer to C2=(10,10). New C1 =
+      mean of (0,0),(1,0) = (0.5, 0). New C2 = mean of (9,9),(10,10) = (9.5, 9.5).
+
+  - type: visualization
+    title: "Run Your Own Iteration"
+    component: ml_kmeans_simulator
+    require_completion: true
+    config:
+      instance_id: ml063_independent
+      k: 2
+      points: [[0, 0], [1, 0], [9, 9], [10, 10]]
+      init_centroids: [[0, 0], [10, 10]]
+      allow_reinit: false
+      axis_range: [0, 10]
+
+  - type: text
+    title: "Initialization Matters"
+    content: >
+      Same 12-point cloud from the very first stage, run twice with different starting centroids.
+
+  - type: visualization
+    title: "Start A"
+    component: ml_kmeans_simulator
+    require_completion: true
+    config:
+      instance_id: ml063_init_a
+      k: 3
+      points:
+        - [1, 1]
+        - [1.5, 2]
+        - [2, 1.5]
+        - [2, 2.5]
+        - [8, 8]
+        - [8.5, 8.5]
+        - [9, 8]
+        - [8, 9]
+        - [5, 1]
+        - [5.5, 1.5]
+        - [4.5, 1]
+        - [5, 2]
+      init_centroids: [[1, 2], [5, 1], [9, 8]]
+      allow_reinit: false
+      axis_range: [0, 10]
+
+  - type: visualization
+    title: "Start B"
+    component: ml_kmeans_simulator
+    require_completion: true
+    config:
+      instance_id: ml063_init_b
+      k: 3
+      points:
+        - [1, 1]
+        - [1.5, 2]
+        - [2, 1.5]
+        - [2, 2.5]
+        - [8, 8]
+        - [8.5, 8.5]
+        - [9, 8]
+        - [8, 9]
+        - [5, 1]
+        - [5.5, 1.5]
+        - [4.5, 1]
+        - [5, 2]
+      init_centroids: [[5, 5], [5.1, 5], [5, 5.1]]
+      allow_reinit: false
+      axis_range: [0, 10]
+
+  - type: question
+    question: "Run both 'Start A' and 'Start B' to convergence. Did they find the same three groups? What does this tell you about K-means and initialization?"
+    feedback: >
+      Start A (spread-out initial centroids) typically converges to the three natural-looking groups. Start
+      B (three nearly-identical starting centroids, all clustered in the middle) often converges to a much
+      worse, less sensible split - sometimes even leaving one centroid without a natural role. **K-means can
+      depend on initialization** - this is exactly why real implementations (like scikit-learn's, which you
+      met in Arc 5) run several random initializations and keep the best one, rather than trusting a single
+      attempt.
+
+  - type: concept
+    title: "Reproducibility: random_state"
+    content: >
+      K-means' starting centroids are normally chosen randomly - which is exactly why Start A and Start B
+      could land so differently above. That's a problem for anything you want to debug, compare fairly, or
+      let someone else re-run and check.
+    sections:
+      - title: "The fix"
+        content: "`KMeans(n_clusters=k, random_state=42)` fixes the random number generator's starting point. The same random_state, run again, produces the exact same initial centroids and therefore the exact same final result - not because 42 is special, but because it's a FIXED seed. A different random_state can produce a different (still valid) run, exactly like Start A vs. Start B above."
+
+  - type: question
+    question: "If you ran KMeans(n_clusters=3, random_state=7) twice in a row on the exact same data, would you expect the same result both times? What if the second run used random_state=99 instead?"
+    feedback: >
+      Same random_state (7 and 7) leads to the same result both times, guaranteed - that's the entire point
+      of fixing a seed. A different random_state (7 vs. 99) COULD produce a different result, the same way
+      Start A and Start B did - though it isn't guaranteed to differ every time, since two different seeds
+      can occasionally still land on the same good answer, especially on easy, well-separated data. Random
+      does not mean "impossible to reproduce" - it means "reproducible once you fix the seed."
+
+  - type: text
+    title: "Why 'Means'?"
+    content: >
+      Centroids are recomputed using **means** - literally the same mean operation from Arc 2's very first
+      statistics experience, just applied separately to each coordinate. You already know this operation;
+      K-means is just applying it repeatedly, in a loop, to points instead of a single list of numbers.
+
+  - type: visualization
+    title: "TRANSFER: A New Point Cloud"
+    component: ml_kmeans_simulator
+    require_completion: true
+    config:
+      instance_id: ml063_transfer
+      k: 2
+      points: [[2, 8], [3, 9], [2.5, 8.5], [7, 2], [8, 1], [7.5, 1.5], [4, 5], [5, 4.5]]
+      init_centroids: [[2, 2], [8, 8]]
+      allow_reinit: false
+      axis_range: [0, 10]
+
+  - type: question
+    question: "Before running to convergence: where do you expect the two centroids to end up?"
+    feedback: >
+      Reasonable guesses land near (2.5, 8.5) for one group and (7.5, 1.5) for the other - the two dense
+      corners of points. The two middle points, (4,5) and (5,4.5), are the ambiguous ones - watch which
+      cluster they end up joining.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN AND RUN K-MEANS"
+    content: >
+      ✓ Watched groups improve from a single ASSIGN step, before any centroid moved
+
+      ✓ Recomputed a centroid as a coordinate-wise mean, by hand
+
+      ✓ Manually performed a complete K-means iteration: distances → assignments → new centroids
+
+      ✓ Confirmed initialization can change K-means' final result
+
+      ✓ Connected "centroid update" directly back to Arc 2's mean
+
+      ✓ Explained random_state as reproducibility, not mathematical significance
+
+
+      K-means works after we choose K. But who decides how many groups there should be?
+
+
+      Continuing this investigation: **How Many Groups Are There?**

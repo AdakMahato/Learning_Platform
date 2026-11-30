@@ -1,0 +1,104 @@
+id: TOC-16.7
+type: investigation
+arc: Arc 16 — The Case You Haven't Seen
+experience_number: '16.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "The Examination Board"
+short_description: "MODE B — Final Independent Assessment. Choose from four sealed, unlabeled cases spanning
+  regular, context-free, decidable-non-CFL, and recognizable-undecidable languages, then determine which
+  computational path actually applies. No hints, no labels, no revealed direction."
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+- TOC-16.6
+objectives:
+- Select and open a sealed case with no revealed classification.
+- Independently form a hypothesis, generate tests, and identify the dependency structure.
+- Select the weakest sufficient model and a matching proof strategy without being told either.
+- Submit a final formal classification, defended by real evidence and a real proof strategy.
+concepts:
+- Regular Languages
+- Context-Free Languages
+- Decidability
+- Undecidability
+stages:
+- type: visualization
+  title: "Sealed Case Selection"
+  component: arc16_examination_board
+  require_completion: true
+  config:
+    mode: inspect_case
+    instance_id: toc167_inspect_case
+- type: visualization
+  title: "Form a Hypothesis"
+  component: arc16_examination_board
+  require_completion: true
+  config:
+    mode: form_hypothesis
+    instance_id: toc167_form_hypothesis
+- type: visualization
+  title: "Generate Useful Tests"
+  component: arc16_examination_board
+  require_completion: true
+  config:
+    mode: generate_useful_tests
+    instance_id: toc167_generate_useful_tests
+- type: visualization
+  title: "Identify the Dependency Structure"
+  component: arc16_examination_board
+  require_completion: true
+  config:
+    mode: identify_dependency_structure
+    instance_id: toc167_identify_dependency_structure
+- type: visualization
+  title: "Select the Weakest Sufficient Model"
+  component: arc16_examination_board
+  require_completion: true
+  config:
+    mode: select_weakest_model
+    instance_id: toc167_select_weakest_model
+- type: visualization
+  title: "Build/Model"
+  component: arc16_examination_board
+  require_completion: true
+  config:
+    mode: build_model
+    instance_id: toc167_build_model
+- type: visualization
+  title: "Execute and Inspect"
+  component: arc16_examination_board
+  require_completion: true
+  config:
+    mode: execute_and_inspect
+    instance_id: toc167_execute_and_inspect
+- type: visualization
+  title: "Attack the Result"
+  component: arc16_examination_board
+  require_completion: true
+  config:
+    mode: attack_the_result
+    instance_id: toc167_attack_the_result
+- type: visualization
+  title: "Choose and Assemble a Proof Strategy"
+  component: arc16_examination_board
+  require_completion: true
+  config:
+    mode: choose_assemble_proof_strategy
+    instance_id: toc167_choose_assemble_proof_strategy
+- type: visualization
+  title: "Submit Formal Classification"
+  component: arc16_examination_board
+  require_completion: true
+  config:
+    mode: submit_formal_classification
+    instance_id: toc167_submit_formal_classification
+- type: completion
+  title: "The Examination Board — Complete"
+  content: '✓ Examined a sealed, unlabeled case with no hints and determined which computational path applied
+
+
+    ✓ Submitted a formal classification defended by real evidence and a matching proof strategy
+
+
+    One case remains — fully unfamiliar, seeded once, and never revealed in advance.'

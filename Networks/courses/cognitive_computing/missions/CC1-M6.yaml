@@ -1,0 +1,112 @@
+id: CC1-M6
+type: lab
+arc: "Arc 1 — From Signal to Decision"
+experience_number: '1.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "Turn the Weights"
+short_description: Change one parameter at a time and watch the whole score surface change against an untouched baseline. Run a controlled experiment and explain it from the actual before-and-after values.
+difficulty: intermediate
+estimated_time: 14
+objectives:
+  - Change one weight or bias and trace its effect through every downstream layer.
+  - Read a score surface over the whole input square, not one example.
+  - Run a controlled one-parameter experiment and record it.
+  - Explain a result - including no result - by tracing through ReLU.
+stages:
+  - type: visualization
+    design_id: CC1-M6-S1
+    title: "The parameter microscope"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: parameter_playground
+      view: microscope
+      intro: >
+        The playground starts from the canonical network and the P1 result. A baseline is always kept; a reset returns you exactly to it. First, see what is fixed and what you will be allowed to change.
+  - type: visualization
+    design_id: CC1-M6-S2
+    title: "Move the input point"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: parameter_playground
+      view: input
+      intro: >
+        The parameters stay put; only the input moves. Predict how sensitive the score is, then move x₁ and x₂ and inspect every layer.
+  - type: visualization
+    design_id: CC1-M6-S3
+    title: "Change a connection weight"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: parameter_playground
+      view: weight
+      intro: >
+        Pick one weight and change it within a bounded range. The edge's label and thickness are driven by the actual weight; a dashed edge is negative. Compare every value with the baseline.
+  - type: visualization
+    design_id: CC1-M6-S4
+    title: "Bias and activation experiments"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: parameter_playground
+      view: bias_act
+      intro: >
+        A bias edit and an activation edit change different parts of the computation. Change one bias, then switch the hidden activation, and keep the baseline in view.
+  - type: visualization
+    design_id: CC1-M6-S5
+    title: "See the whole input space"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: parameter_playground
+      view: surface
+      intro: >
+        One input gives one score; the whole network is a function over every input. Each cell of the surface is a complete forward pass of the displayed network, and the dashed line marks where the score equals the 0.5 label threshold.
+  - type: visualization
+    design_id: CC1-M6-S6
+    title: "One parameter, one hypothesis"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: parameter_playground
+      view: experiment
+      intro: >
+        A controlled experiment: choose **one** parameter, state a hypothesis about the score, change only that parameter, compare at **at least two inputs**, and record it. Do not generalise from a single sample.
+  - type: visualization
+    design_id: CC1-M6-S7
+    title: "Explain a surprising result"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: parameter_playground
+      view: surprise
+      intro: >
+        Sometimes changing a weight changes nothing at all. Predict, then trace the one input where that happens.
+  - type: visualization
+    design_id: CC1-M6-S8
+    title: "The experiment record"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: parameter_playground
+      view: record
+      intro: >
+        Your recorded experiment is saved with its parameter, value, chosen inputs and hypothesis. Describe what happened using its actual before and after scores.
+  - type: completion
+    title: "One Knob, a Whole Surface"
+    content: >
+      ✓ Weights, biases and activations reshape the mapping from inputs to score
+
+
+      ✓ The surface shows the network's behaviour over the whole input square - the six marked points are illustrations, not a data set
+
+
+      ✓ A controlled experiment changes one parameter and compares more than one input
+
+
+      ✓ A ReLU unit that stays at zero can hide a parameter change
+
+
+      *Next: a classic pattern that one linear unit can never represent - and a hidden layer that can.*

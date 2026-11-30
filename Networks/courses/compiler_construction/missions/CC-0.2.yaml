@@ -1,0 +1,112 @@
+id: CC-0.2
+type: lab
+arc: Arc 0 — Inside the Compiler
+experience_number: '0.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 6
+title: Who Understands the Program?
+short_description: Two mystery systems process the same tiny program differently. Discover compilation versus interpretation by watching, not by being told.
+difficulty: beginner
+estimated_time: 40
+objectives:
+  - Explain compilation and interpretation and compare them without a "good/bad" narrative.
+  - Recognize that real systems can use hybrid techniques.
+  - Diagnose common myths about compilers and interpreters.
+concepts:
+  - Interpretation
+  - Hybrid Implementation
+stages:
+  - type: visualization
+    title: "Two Mystery Systems"
+    component: cc_compile_interpret
+    require_completion: true
+    config:
+      mode: two_systems
+
+  - type: visualization
+    title: "Step Through the Same Program"
+    component: cc_compile_interpret
+    require_completion: true
+    config:
+      mode: step_through
+
+  - type: text
+    title: "Revealing the Concepts"
+    content: >
+      **System A** was a **compiler**: it translated the whole program before any execution
+      happened. **System B** was an **interpreter**: it processed and acted on each line
+      immediately, with no separate finished translated form ever produced.
+
+
+      **Compilation** — translate first, execute (possibly much later, possibly elsewhere) second.
+
+
+      **Interpretation** — process and act on the program directly, without producing a
+      separate persisted target form first.
+
+
+      Important: an interpreter still analyzes program structure as part of executing it - it
+      simply doesn't keep that analysis around as a separate target artifact. And real language
+      implementations frequently combine both strategies. This is not "compiler good,
+      interpreter bad" - each has situations where it fits better, which the rest of this
+      mission will explore.
+
+  - type: visualization
+    title: "Modify the Program"
+    component: cc_compile_interpret
+    require_completion: true
+    config:
+      mode: modify_program
+
+  - type: visualization
+    title: "Myth Investigation"
+    component: cc_compile_interpret
+    require_completion: true
+    config:
+      mode: myth_investigation
+
+  - type: visualization
+    title: "Scenario Lab"
+    component: cc_compile_interpret
+    require_completion: true
+    config:
+      mode: scenario_lab
+
+  - type: visualization
+    title: "A Conceptual Hybrid"
+    component: cc_compile_interpret
+    require_completion: true
+    config:
+      mode: hybrid
+
+  - type: visualization
+    title: "Comparison Assessment"
+    component: cc_compile_interpret
+    require_completion: true
+    config:
+      mode: comparison_assessment
+
+  - type: visualization
+    title: "Compiler Forge Project: Updated"
+    component: cc_compile_interpret
+    require_completion: true
+    config:
+      mode: artifact_update
+
+  - type: completion
+    title: "Two Ways to Understand a Program"
+    content: >
+      ✓ Distinguished compilation from interpretation by observing, not being told
+
+
+      ✓ Diagnosed four common myths
+
+
+      ✓ Reasoned through practical scenarios without universal claims
+
+
+      ✓ Recognized the hybrid model
+
+
+      Next: **Why So Many Steps?** - a compiler's job turns out to be too much for one
+      undivided responsibility.

@@ -1,0 +1,98 @@
+id: CC9-M4
+type: lab
+arc: Arc 9 — Reasoning with Uncertain Evidence · Bayesian networks, conditional probability, independence, and posterior inference
+experience_number: '9.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Update Belief with Bayes' Rule
+short_description: 'The shift lead wants one number for the technician: how likely is a fault now? Work the whole arithmetic with every denominator visible, then push the rule to its limits.'
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Posterior at a new prior, the evidence probability by total probability, the odds-form update, the no-alarm posterior, the sequential two-alarm update, four boundary behaviours, a prior-uncertainty interval and a two-hypothesis update on Station 9.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC9-M4-S1
+  title: The Rule at a New Prior
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M4-S1
+    view: rule_new_prior
+    intro: Apply Bayes' rule when only the prior changes.
+- type: visualization
+  design_id: CC9-M4-S2
+  title: Total Probability of the Evidence
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M4-S2
+    view: total_probability
+    intro: Compute P(A) as a mixture over hypotheses.
+- type: visualization
+  design_id: CC9-M4-S3
+  title: Odds and Likelihood Ratios
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M4-S3
+    view: odds_form
+    intro: Use the odds form to see how evidence scales belief.
+- type: visualization
+  design_id: CC9-M4-S4
+  title: Silence Is Evidence Too
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M4-S4
+    view: no_alarm
+    intro: Compute the posterior after *no* alarm.
+- type: visualization
+  design_id: CC9-M4-S5
+  title: Two Alarms in a Row
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M4-S5
+    view: sequential
+    intro: Update twice, using the first posterior as the second prior, when alarms are conditionally independent given F.
+- type: visualization
+  design_id: CC9-M4-S6
+  title: Where the Rule Breaks Down Politely
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M4-S6
+    view: boundaries
+    intro: Test boundary and degenerate cases.
+- type: visualization
+  design_id: CC9-M4-S7
+  title: What If the Prior Is Uncertain?
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M4-S7
+    view: prior_range
+    intro: Propagate a range of priors into a range of posteriors.
+- type: visualization
+  design_id: CC9-M4-S8
+  title: 'Station 9: A Fresh Two-Hypothesis Update'
+  component: cc9_bayes_lab
+  require_completion: true
+  config:
+    stage: CC9-M4-S8
+    view: station9_two_hyp
+    intro: Transfer Bayes' rule to a new station with different numbers.
+- type: completion
+  title: Belief Updated
+  content: '✓ Calculated: posterior 0.1624 after one alarm, 0.001133 after silence, 0.6481 after two conditionally independent alarms.
+
+
+    ✓ Interpretation: belief moves by the likelihood ratio, scaled by the prior.
+
+
+    ✓ Limitation: sequential updating assumes conditional independence given F.
+
+
+    *Next: follow evidence through a network.*'

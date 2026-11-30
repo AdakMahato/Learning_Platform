@@ -1,0 +1,117 @@
+id: TOC-16.3
+type: workshop
+arc: Arc 16 — The Case You Haven't Seen
+experience_number: '16.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "Can One Stack Coordinate This?"
+short_description: An unfamiliar disjunctive block-equality language over {0,1,2}. Construct a real union CFG,
+  then prove non-regularity with a witness that survives no legal decomposition.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+- TOC-16.2
+objectives:
+- Discover a disjunctive membership condition (i=j OR j=k) from real examples.
+- Construct and combine two separate CFG branches into one grammar.
+- Verify membership via a real bounded derivation search against an independent predicate.
+- Attack the regularity hypothesis with a witness chosen so no legal pumping decomposition survives.
+concepts:
+- Context-Free Grammars
+- Pushdown Automata
+- Regular Pumping Lemma
+stages:
+- type: visualization
+  title: "Inspect the Three-Block Structure"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: inspect_block_structure
+    instance_id: toc163_inspect_block_structure
+- type: visualization
+  title: "Generate Discriminating Examples"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: generate_discriminating_examples
+    instance_id: toc163_generate_discriminating_examples
+- type: visualization
+  title: "Discover the Disjunctive Structure"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: discover_disjunctive_structure
+    instance_id: toc163_discover_disjunctive_structure
+- type: visualization
+  title: "Isolate Equality Branch A"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: isolate_branch_a
+    instance_id: toc163_isolate_branch_a
+- type: visualization
+  title: "Construct Grammar for Branch A"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: construct_grammar_branch_a
+    instance_id: toc163_construct_grammar_branch_a
+- type: visualization
+  title: "Isolate Equality Branch B"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: isolate_branch_b
+    instance_id: toc163_isolate_branch_b
+- type: visualization
+  title: "Construct Grammar for Branch B"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: construct_grammar_branch_b
+    instance_id: toc163_construct_grammar_branch_b
+- type: visualization
+  title: "Combine the Branches"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: combine_branches
+    instance_id: toc163_combine_branches
+- type: visualization
+  title: "Derive a String and Inspect It"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: derive_and_inspect
+    instance_id: toc163_derive_and_inspect
+- type: visualization
+  title: "Construct/Inspect an NPDA Interpretation"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: inspect_npda_interpretation
+    instance_id: toc163_inspect_npda_interpretation
+- type: visualization
+  title: "Attack the Regularity Hypothesis"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: attack_regularity_hypothesis
+    instance_id: toc163_attack_regularity_hypothesis
+- type: visualization
+  title: "Formal Classification"
+  component: arc16_stack_coordination
+  require_completion: true
+  config:
+    mode: formal_classification
+    instance_id: toc163_formal_classification
+- type: completion
+  title: "Can One Stack Coordinate This? — Complete"
+  content: '✓ Constructed a real union grammar (S -> AC | DB) verified against an independent bounded-derivation
+    oracle
+
+
+    ✓ Proved non-regularity with a witness where every legal decomposition breaks under pumping
+
+
+    Next: the same coordination structure, in reverse — a language a single stack genuinely cannot handle.'

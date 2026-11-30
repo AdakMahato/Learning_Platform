@@ -1,0 +1,114 @@
+id: CC-10.2
+type: lab
+arc: Arc 10 — Where Programs Live
+experience_number: '10.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "Values and Locations"
+short_description: "Tell l-values from r-values, resolve READ and WRITE as loads and stores, and meet allocated-but-uninitialized storage."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Separate where a value is kept from what it is."
+  - "Trace loads and stores against locations."
+  - "Diagnose and repair an access to uninitialized storage."
+concepts:
+  - L-value
+  - R-value
+  - Load (READ resolution)
+  - Store (WRITE resolution)
+stages:
+  - type: visualization
+    title: "Location or Value?"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: loc_or_value
+
+  - type: visualization
+    title: "The Left Side Names a Home"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: left_side
+
+  - type: visualization
+    title: "The Right Side Reads the Current Value"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: right_side
+
+  - type: visualization
+    title: "How a READ Is Resolved"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: read_resolution
+
+  - type: visualization
+    title: "How a WRITE Is Resolved"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: write_resolution
+
+  - type: visualization
+    title: "Trace a Write"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: trace_write
+
+  - type: visualization
+    title: "Trace a Read"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: trace_read
+
+  - type: visualization
+    title: "Same Symbol, Different Role"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: same_symbol_roles
+
+  - type: visualization
+    title: "Diagnose Location/Value Confusion"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: diagnose_confusion
+
+  - type: visualization
+    title: "Allocated but Uninitialized"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: uninitialized
+
+  - type: visualization
+    title: "Repair the Storage Access"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: repair_access
+
+  - type: visualization
+    title: "Where Answers 'Where'; Value Answers 'What'"
+    component: cc_arc10_m2_values
+    require_completion: true
+    config:
+      mode: generalize
+
+  - type: completion
+    title: "Values and Locations: Complete"
+    content: >
+      ✓ Separate where a value is kept from what it is.
+
+      ✓ Trace loads and stores against locations.
+
+      ✓ Diagnose and repair an access to uninitialized storage.
+
+      Next: the following mission builds on this.

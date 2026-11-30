@@ -1,0 +1,109 @@
+id: CC-5.7
+type: investigation
+arc: Arc 5 — The Parser at Work
+experience_number: '5.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Two Faces of the Same Parser
+short_description: Recursive descent as a second, genuinely independent operational representation of predictive parsing - same decisions, different mechanism, verified rather than assumed.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Map every recursive-descent CALL/branch/return event to its table-driven stack-top/expand/epsilon equivalent.
+  - Confirm both engines consult the identical real table and independently arrive at identical decisions.
+  - Run both engines on the same program and explain their operational equivalence in your own words.
+concepts:
+  - Recursive Descent
+  - Call Stack (Recursive Descent)
+  - Operational Equivalence
+stages:
+  - type: visualization
+    title: "Meet the Second Face"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: meet_second_face
+
+  - type: visualization
+    title: "Nonterminal Becomes a Call"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: nt_becomes_call
+
+  - type: visualization
+    title: "Lookahead Chooses a Branch"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: lookahead_branch
+
+  - type: visualization
+    title: "Match Routine"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: match_routine
+
+  - type: visualization
+    title: "Epsilon Becomes Return"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: epsilon_return
+
+  - type: visualization
+    title: "Watch the Call Stack"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: watch_call_stack
+
+  - type: visualization
+    title: "Table vs Call Stack"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: table_vs_callstack
+
+  - type: visualization
+    title: "Find the Divergence"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: find_divergence
+
+  - type: visualization
+    title: "Map Table Cell to Branch"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: map_cell_to_branch
+
+  - type: visualization
+    title: "Run Both Views"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: run_both_views
+
+  - type: visualization
+    title: "Explain the Equivalence"
+    component: cc_arc5_two_faces
+    require_completion: true
+    config:
+      mode: explain_equivalence
+
+  - type: completion
+    title: "Two Faces of the Same Parser: Complete"
+    content: >
+      ✓ Mapped every recursive-descent event to its table-driven equivalent
+
+
+      ✓ Confirmed both engines independently arrive at identical decisions from the same table
+
+
+      ✓ Explained the operational equivalence between two genuinely different execution mechanisms
+
+
+      Next: the capstone - operate a complete parser run end to end.

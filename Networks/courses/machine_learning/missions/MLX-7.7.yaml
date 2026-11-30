@@ -1,0 +1,489 @@
+id: MLX-7.7
+
+type: investigation
+
+arc: "Arc 7 — Discover the Relationships"
+
+experience_number: "7.7"
+
+experience_index_in_arc: 7
+
+experience_count_in_arc: 7
+
+title: "Become the Market-Basket Analyst"
+
+short_description: "40 unfamiliar transactions. No hints until you need them. Find the patterns, judge them, and decide what's worth acting on."
+
+difficulty: advanced
+
+estimated_time: 65
+
+prerequisites: []
+
+objectives:
+  - "Independently run a full market-basket analysis: data quality, minimum support, frequent-itemset mining, rule generation, and evaluation."
+  - "Distinguish a strong, an interesting-but-rare, and a misleading rule within the same dataset, using real computed evidence."
+  - "Defend a final business recommendation that explicitly avoids overclaiming causation."
+
+concepts:
+  - "Market-basket analysis"
+  - "End-to-end association rule mining"
+
+stages:
+  - type: text
+    title: "PHASE 1 — The Brief"
+    content: >
+      A mid-size grocery chain hands you 40 transactions from one store, one week. The category manager
+      asks: **"Which products tend to appear together, and is any of it worth acting on?"**
+
+  - type: question
+    question: "Before touching the data: define, in your own words, what a transaction, an item, an itemset, and an association rule will mean for THIS dataset."
+    feedback: >
+      Transaction = one customer's single checkout basket. Item = one product in that basket (e.g. Bread,
+      Milk, Diapers). Itemset = any set of those products considered together (e.g. {Bread, Milk}).
+      Association rule = a directional statement built from an itemset, like Bread → Milk, evaluated with
+      support/confidence/lift. There's no single "correct" wording, but all four ideas need to be present.
+
+  - type: text
+    title: "PHASE 2 — Data Quality Check"
+    content: >
+      Before analysis, four things turned up during inspection of the raw export (none of these are in the
+      cleaned 40-transaction set you'll use going forward - they were caught and handled first).
+
+  - type: visualization
+    title: "Classify Each Data Quality Issue"
+    component: ml_leakage_classifier
+    require_completion: true
+    config:
+      instance_id: ml077_dq
+      options: [keep, fix, remove]
+      labels: {keep: "✅ Keep as-is", fix: "🔧 Fix, then keep", remove: "🗑️ Remove entirely"}
+      cases:
+        - id: dq1
+          text: "One transaction record appears twice, byte-for-byte identical - almost certainly logged by a register glitch, not two separate purchases."
+          answer: remove
+          explanation: "A true duplicate double-counts one real event - keeping it would inflate every support count that includes it."
+        - id: dq2
+          text: "One transaction record has zero items in it (an empty basket)."
+          answer: remove
+          explanation: "An empty transaction contributes nothing to any itemset's count but does inflate the TOTAL transaction count in the denominator, silently deflating every support value."
+        - id: dq3
+          text: "Some records say 'milk' (lowercase) while most say 'Milk' - almost certainly the same product, entered inconsistently."
+          answer: fix
+          explanation: "This is real data, just inconsistently labeled - standardizing the casing (not deleting the rows) recovers the true co-occurrence counts."
+        - id: dq4
+          text: "One record lists a single field containing the text 'Bread,Milk' as if it were ONE item, instead of two separate items."
+          answer: fix
+          explanation: "This is a parsing error, not bad data - splitting it into two proper items (Bread and Milk) restores the transaction to what it actually was."
+
+  - type: visualization
+    title: "The Cleaned Dataset (40 Transactions)"
+    component: ml_transaction_explorer
+    require_completion: false
+    config:
+      instance_id: ml077_browse
+      mode: browse
+      transactions:
+        - {id: T01, items: [Bread, Milk, Eggs]}
+        - {id: T02, items: [Bread, Milk, Eggs]}
+        - {id: T03, items: [Bread, Milk, Eggs]}
+        - {id: T04, items: [Bread, Milk, Eggs]}
+        - {id: T05, items: [Bread, Milk, Eggs]}
+        - {id: T06, items: [Bread, Milk, Eggs]}
+        - {id: T07, items: [Bread, Milk, Eggs]}
+        - {id: T08, items: [Bread, Milk, Eggs]}
+        - {id: T09, items: [Bread, Milk]}
+        - {id: T10, items: [Bread, Milk]}
+        - {id: T11, items: [Bread, Milk]}
+        - {id: T12, items: [Bread, Milk]}
+        - {id: T13, items: [Bread, Milk]}
+        - {id: T14, items: [Bread, Milk]}
+        - {id: T15, items: [Bread, Milk]}
+        - {id: T16, items: [Cereal, Milk]}
+        - {id: T17, items: [Cereal, Milk]}
+        - {id: T18, items: [Cereal, Milk]}
+        - {id: T19, items: [Cereal, Milk]}
+        - {id: T20, items: [Cereal, Milk]}
+        - {id: T21, items: [Cereal, Milk]}
+        - {id: T22, items: [Cereal]}
+        - {id: T23, items: [Cereal]}
+        - {id: T24, items: [Milk, Coffee]}
+        - {id: T25, items: [Milk, Coffee]}
+        - {id: T26, items: [Milk, Coffee]}
+        - {id: T27, items: [Milk, Coffee]}
+        - {id: T28, items: [Milk, Coffee]}
+        - {id: T29, items: [Diapers, Beer]}
+        - {id: T30, items: [Diapers, Beer]}
+        - {id: T31, items: [Diapers, Beer]}
+        - {id: T32, items: [Diapers, Beer]}
+        - {id: T33, items: [Diapers, Beer]}
+        - {id: T34, items: [Diapers, Beer]}
+        - {id: T35, items: [Diapers]}
+        - {id: T36, items: [Diapers]}
+        - {id: T37, items: [Beer, Chips]}
+        - {id: T38, items: [Beer, Chips]}
+        - {id: T39, items: [Chips, Soda]}
+        - {id: T40, items: [Coffee, Chips]}
+
+  - type: text
+    title: "PHASE 3 — Choosing a Minimum Support"
+    content: >
+      Item supports so far: Milk 65%, Bread 37.5%, Cereal 20%, Diapers 20%, Beer 20%, Coffee 15%, Eggs 20%,
+      Chips 10%, Soda 2.5%. Pair supports of interest: Bread+Milk 37.5%, Cereal+Milk 15%, Diapers+Beer 15%,
+      Coffee+Milk 12.5%.
+
+  - type: visualization
+    title: "Try Different Minimum Support Thresholds"
+    component: ml_apriori_simulator
+    require_completion: false
+    config:
+      instance_id: ml077_threshold
+      mode: threshold
+      default_minsup: 0.10
+      itemsets:
+        - {label: "Bread + Milk", support: 0.375}
+        - {label: "Cereal + Milk", support: 0.15}
+        - {label: "Diapers + Beer", support: 0.15}
+        - {label: "Coffee + Milk", support: 0.125}
+        - {label: "Bread + Milk + Eggs", support: 0.20}
+        - {label: "Chips (alone)", support: 0.10}
+        - {label: "Soda (alone)", support: 0.025}
+
+  - type: question
+    question: "If you set minsup too HIGH (say, 40%), what would you lose? If you set it too LOW (say, 1%), what problem would you create instead?"
+    feedback: >
+      Too high (40%): almost nothing survives except Milk and Bread individually - you'd miss every
+      interesting pairwise pattern in this dataset, including Diapers+Beer entirely. Too low (1%): you'd keep
+      nearly everything, including one-off coincidences like Chips+Soda (only 2.5%... wait, actually below
+      even 1% territory for rarer combinations) - creating a flood of noisy, statistically unreliable
+      "patterns" to sift through, most of which reflect chance rather than real structure.
+
+  - type: text
+    title: "PHASE 4 — Mine the Frequent Itemsets"
+    content: "Minimum support count = 4 (10% of 40 transactions). Run the full Apriori process yourself."
+
+  - type: visualization
+    title: "Run Apriori on the Real Data"
+    component: ml_apriori_simulator
+    require_completion: true
+    config:
+      instance_id: ml077_apriori
+      mode: step
+      min_support_count: 4
+      transactions:
+        - [Bread, Milk, Eggs]
+        - [Bread, Milk, Eggs]
+        - [Bread, Milk, Eggs]
+        - [Bread, Milk, Eggs]
+        - [Bread, Milk, Eggs]
+        - [Bread, Milk, Eggs]
+        - [Bread, Milk, Eggs]
+        - [Bread, Milk, Eggs]
+        - [Bread, Milk]
+        - [Bread, Milk]
+        - [Bread, Milk]
+        - [Bread, Milk]
+        - [Bread, Milk]
+        - [Bread, Milk]
+        - [Bread, Milk]
+        - [Cereal, Milk]
+        - [Cereal, Milk]
+        - [Cereal, Milk]
+        - [Cereal, Milk]
+        - [Cereal, Milk]
+        - [Cereal, Milk]
+        - [Cereal]
+        - [Cereal]
+        - [Milk, Coffee]
+        - [Milk, Coffee]
+        - [Milk, Coffee]
+        - [Milk, Coffee]
+        - [Milk, Coffee]
+        - [Diapers, Beer]
+        - [Diapers, Beer]
+        - [Diapers, Beer]
+        - [Diapers, Beer]
+        - [Diapers, Beer]
+        - [Diapers, Beer]
+        - [Diapers]
+        - [Diapers]
+        - [Beer, Chips]
+        - [Beer, Chips]
+        - [Chips, Soda]
+        - [Coffee, Chips]
+
+  - type: question
+    question: "At Level 3, several candidates got pruned BEFORE any counting happened (e.g. {Bread,Cereal,Milk}). Pick one and explain exactly which required subset was missing and why."
+    feedback: >
+      {Bread, Cereal, Milk} requires subsets {Bread,Cereal}, {Bread,Milk}, and {Cereal,Milk} to all be
+      frequent. But Bread and Cereal never appear together anywhere in this data (they come from completely
+      separate customer patterns - breakfast-with-bread vs. cereal-with-milk) - {Bread,Cereal} has a count of
+      0, far below the threshold. That single missing subset is enough to prune the whole 3-itemset without
+      counting it at all. The same logic eliminates {Bread,Coffee,Milk}, {Cereal,Coffee,Milk}, {Cereal,Eggs,Milk},
+      and {Coffee,Eggs,Milk}.
+
+  - type: text
+    title: "PHASE 5 — Confirm Support"
+    content: "Check your Apriori run's numbers against the direct highlighting tool."
+
+  - type: visualization
+    title: "Verify Support Directly"
+    component: ml_transaction_explorer
+    require_completion: true
+    config:
+      instance_id: ml077_support_check
+      mode: highlight
+      require_all: true
+      itemsets:
+        - [Bread, Milk]
+        - [Cereal, Milk]
+        - [Diapers, Beer]
+        - [Bread, Milk, Eggs]
+      transactions:
+        - {id: T01, items: [Bread, Milk, Eggs]}
+        - {id: T02, items: [Bread, Milk, Eggs]}
+        - {id: T03, items: [Bread, Milk, Eggs]}
+        - {id: T04, items: [Bread, Milk, Eggs]}
+        - {id: T05, items: [Bread, Milk, Eggs]}
+        - {id: T06, items: [Bread, Milk, Eggs]}
+        - {id: T07, items: [Bread, Milk, Eggs]}
+        - {id: T08, items: [Bread, Milk, Eggs]}
+        - {id: T09, items: [Bread, Milk]}
+        - {id: T10, items: [Bread, Milk]}
+        - {id: T11, items: [Bread, Milk]}
+        - {id: T12, items: [Bread, Milk]}
+        - {id: T13, items: [Bread, Milk]}
+        - {id: T14, items: [Bread, Milk]}
+        - {id: T15, items: [Bread, Milk]}
+        - {id: T16, items: [Cereal, Milk]}
+        - {id: T17, items: [Cereal, Milk]}
+        - {id: T18, items: [Cereal, Milk]}
+        - {id: T19, items: [Cereal, Milk]}
+        - {id: T20, items: [Cereal, Milk]}
+        - {id: T21, items: [Cereal, Milk]}
+        - {id: T22, items: [Cereal]}
+        - {id: T23, items: [Cereal]}
+        - {id: T24, items: [Milk, Coffee]}
+        - {id: T25, items: [Milk, Coffee]}
+        - {id: T26, items: [Milk, Coffee]}
+        - {id: T27, items: [Milk, Coffee]}
+        - {id: T28, items: [Milk, Coffee]}
+        - {id: T29, items: [Diapers, Beer]}
+        - {id: T30, items: [Diapers, Beer]}
+        - {id: T31, items: [Diapers, Beer]}
+        - {id: T32, items: [Diapers, Beer]}
+        - {id: T33, items: [Diapers, Beer]}
+        - {id: T34, items: [Diapers, Beer]}
+        - {id: T35, items: [Diapers]}
+        - {id: T36, items: [Diapers]}
+        - {id: T37, items: [Beer, Chips]}
+        - {id: T38, items: [Beer, Chips]}
+        - {id: T39, items: [Chips, Soda]}
+        - {id: T40, items: [Coffee, Chips]}
+
+  - type: text
+    title: "PHASE 6 — Generate Rules"
+    content: >
+      From the frequent itemsets found, five candidate rules worth evaluating: Bread → Milk, Cereal → Milk,
+      Diapers → Beer, Bread+Milk → Eggs, Coffee → Milk.
+
+  - type: visualization
+    title: "Rule Evidence"
+    component: ml_rule_explorer
+    require_completion: true
+    config:
+      instance_id: ml077_rules
+      require_inspect_all: true
+      rules:
+        - {id: r1, antecedent: [Bread], consequent: [Milk], support: 0.375, confidence: 1.00, lift: 1.538}
+        - {id: r2, antecedent: [Cereal], consequent: [Milk], support: 0.15, confidence: 0.75, lift: 1.154}
+        - {id: r3, antecedent: [Diapers], consequent: [Beer], support: 0.15, confidence: 0.75, lift: 3.75}
+        - {id: r4, antecedent: [Bread, Milk], consequent: [Eggs], support: 0.20, confidence: 0.533, lift: 2.667}
+        - {id: r5, antecedent: [Coffee], consequent: [Milk], support: 0.125, confidence: 0.833, lift: 1.282}
+      transactions:
+        - {id: T01, items: [Bread, Milk, Eggs]}
+        - {id: T02, items: [Bread, Milk, Eggs]}
+        - {id: T03, items: [Bread, Milk, Eggs]}
+        - {id: T04, items: [Bread, Milk, Eggs]}
+        - {id: T05, items: [Bread, Milk, Eggs]}
+        - {id: T06, items: [Bread, Milk, Eggs]}
+        - {id: T07, items: [Bread, Milk, Eggs]}
+        - {id: T08, items: [Bread, Milk, Eggs]}
+        - {id: T09, items: [Bread, Milk]}
+        - {id: T10, items: [Bread, Milk]}
+        - {id: T11, items: [Bread, Milk]}
+        - {id: T12, items: [Bread, Milk]}
+        - {id: T13, items: [Bread, Milk]}
+        - {id: T14, items: [Bread, Milk]}
+        - {id: T15, items: [Bread, Milk]}
+        - {id: T16, items: [Cereal, Milk]}
+        - {id: T17, items: [Cereal, Milk]}
+        - {id: T18, items: [Cereal, Milk]}
+        - {id: T19, items: [Cereal, Milk]}
+        - {id: T20, items: [Cereal, Milk]}
+        - {id: T21, items: [Cereal, Milk]}
+        - {id: T24, items: [Milk, Coffee]}
+        - {id: T25, items: [Milk, Coffee]}
+        - {id: T26, items: [Milk, Coffee]}
+        - {id: T27, items: [Milk, Coffee]}
+        - {id: T28, items: [Milk, Coffee]}
+        - {id: T29, items: [Diapers, Beer]}
+        - {id: T30, items: [Diapers, Beer]}
+        - {id: T31, items: [Diapers, Beer]}
+        - {id: T32, items: [Diapers, Beer]}
+        - {id: T33, items: [Diapers, Beer]}
+        - {id: T34, items: [Diapers, Beer]}
+        - {id: T35, items: [Diapers]}
+        - {id: T36, items: [Diapers]}
+        - {id: T40, items: [Coffee, Chips]}
+
+  - type: question
+    question: "PHASE 7 — CONFIDENCE: For Rule r3 (Diapers → Beer), confidence = 0.75 = 6/8. What exactly is that '8' in the denominator?"
+    feedback: >
+      8 is the total number of transactions containing Diapers (the antecedent) - 6 of which also contain
+      Beer. Confidence always divides by the antecedent's own count, never by the total transaction count (40)
+      and never by the consequent's count.
+
+  - type: text
+    title: "PHASE 8 — Lift: Which Rule Actually Says Something?"
+    content: "Compare r2 (Cereal → Milk) and r3 (Diapers → Beer) - both have identical confidence (75%)."
+
+  - type: visualization
+    title: "Cereal → Milk: Baseline Check"
+    component: ml_lift_baseline_view
+    require_completion: true
+    config:
+      instance_id: ml077_lift_cereal
+      antecedent_label: "Cereal buyers"
+      consequent_label: "Milk"
+      conditional: 0.75
+      baseline: 0.65
+
+  - type: visualization
+    title: "Diapers → Beer: Baseline Check"
+    component: ml_lift_baseline_view
+    require_completion: true
+    config:
+      instance_id: ml077_lift_diapers
+      antecedent_label: "Diapers buyers"
+      consequent_label: "Beer"
+      conditional: 0.75
+      baseline: 0.20
+
+  - type: question
+    question: "Both rules show 75% confidence. But lift(Cereal→Milk) ≈ 1.15 while lift(Diapers→Beer) = 3.75. Which rule is actually telling you something interesting, and why did confidence alone fail to show the difference?"
+    feedback: >
+      Diapers → Beer is the interesting one. Milk's baseline (65%) is already so high that ANY antecedent
+      tends to show high confidence toward Milk - Cereal → Milk's 75% is barely above that 65% baseline (lift
+      1.15). Beer's baseline is only 20%, so Diapers pushing it up to 75% confidence is a genuinely large jump
+      (lift 3.75). Confidence alone couldn't distinguish these because it never looks at the consequent's own
+      baseline rate - that's exactly why lift exists.
+
+  - type: question
+    question: "PHASE 9 — RULE COMPARISON: sort the rule list above by support, then by confidence, then by lift. Does the same rule come out on top every time?"
+    feedback: >
+      No - Bread → Milk wins on support (37.5%, by far the most common pattern) and ties for confidence
+      (100%), but Diapers → Beer wins on lift (3.75, the strongest genuine association). Different metrics
+      surface different "best" rules - which is exactly why no single number should be used alone to rank rules.
+
+  - type: question
+    question: "PHASE 10 — Identify: which rule above is the 'looks good, but isn't really' rule, and which is the 'small niche, but genuinely strong' rule? Justify both from the numbers, not just the labels."
+    feedback: >
+      Cereal → Milk (75% confidence, lift ≈1.15) looks impressive on confidence alone but barely beats
+      Milk's own 65% baseline - a common-consequent trap. Diapers → Beer (only 15% support, but lift 3.75) is
+      the niche-but-genuinely-strong rule: not many customers trigger it, but when they do, the association is
+      real and far above chance.
+
+  - type: text
+    title: "PHASE 11 — Stability Check"
+    content: >
+      The 40 transactions were split into two independent samples (every other transaction, interleaved -
+      not just the first half vs. the second half, which could just reflect the order data was collected in).
+      Both Bread → Milk and Diapers → Beer were recomputed separately in each sample.
+
+  - type: visualization
+    title: "Diapers → Beer Across Samples"
+    component: ml_rule_stability_view
+    require_completion: true
+    config:
+      instance_id: ml077_stability_diapers
+      rule_label: "Diapers → Beer"
+      periods:
+        - {label: "Sample A", support: 0.15, confidence: 0.75, lift: 3.75}
+        - {label: "Sample B", support: 0.15, confidence: 0.75, lift: 3.75}
+
+  - type: visualization
+    title: "Bread → Milk Across Samples"
+    component: ml_rule_stability_view
+    require_completion: true
+    config:
+      instance_id: ml077_stability_bread
+      rule_label: "Bread → Milk"
+      periods:
+        - {label: "Sample A", support: 0.40, confidence: 1.00, lift: 1.538}
+        - {label: "Sample B", support: 0.35, confidence: 1.00, lift: 1.538}
+
+  - type: question
+    question: "Both rules held up nearly identically across the two independent samples. Does this PROVE they'll hold forever, in every future week?"
+    feedback: >
+      No - it's strong evidence they're not a fluke of this particular week's data, but stability within one
+      week's data split two ways is not the same as stability across genuinely different time periods, seasons,
+      or store locations. It raises confidence; it doesn't guarantee permanence.
+
+  - type: text
+    title: "PHASE 12 — Business Decision"
+    content: "You must recommend 2-3 rules worth acting on - not just list every rule you found."
+
+  - type: question
+    question: "Choose 2-3 rules from your analysis to recommend for action. For EACH, give: the evidence (numbers), a caveat (what could make it wrong or temporary), and an actionable idea (what the store could actually DO)."
+    feedback: >
+      A strong answer picks Bread → Milk (evidence: 37.5% support, 100% confidence, stable; caveat: lift only
+      1.54, so it's more "very common" than "surprising" - a shelf-placement/cross-promotion play, not a
+      discount, since these customers already buy both) and Diapers → Beer (evidence: lift 3.75, stable across
+      samples; caveat: only 15% support, so the audience is narrower; action: targeted promotion or adjacent
+      shelf placement specifically for that customer segment). A defensible answer explicitly SKIPS Cereal →
+      Milk despite its "impressive" 75% confidence, explaining that its lift (≈1.15) shows it isn't actually
+      informative.
+
+  - type: text
+    title: "PHASE 13 — Final Briefing (Part 1 of 4)"
+    content: "State the business question this analysis was meant to answer, in one sentence."
+
+  - type: question
+    question: "Business question:"
+    feedback: "Recorded. (e.g. \"Which product combinations occur often enough, and strongly enough, to justify a merchandising or promotional decision?\")"
+
+  - type: question
+    question: "Final Briefing (Part 2 of 4) — Minimum support used, and why you chose it:"
+    feedback: "Recorded. (e.g. \"10% (count ≥ 4 of 40) - low enough to surface Diapers+Beer's 15% support, high enough to exclude one-off noise like Chips+Soda.\")"
+
+  - type: question
+    question: "Final Briefing (Part 3 of 4) — Your selected rules, each with support/confidence/lift AND an interpretation in plain language:"
+    feedback: "Recorded. Each rule should list all three numbers plus a sentence a non-technical manager could act on."
+
+  - type: question
+    question: "Final Briefing (Part 4 of 4) — Your key caveat for whoever reads this report:"
+    feedback: "The one non-negotiable caveat: association does not prove causation, and even a stable, high-lift rule describes an observed pattern in this store's data - not a guaranteed law of customer behavior everywhere."
+
+  - type: completion
+    title: "YOU ARE NOW A MARKET-BASKET ANALYST"
+    content: >
+      ✓ Ran a complete, independent market-basket analysis: data quality → minimum support → frequent
+      itemsets → rules → support/confidence/lift → stability → business decision
+
+      ✓ Told apart a strong rule, a rare-but-genuine rule, and a misleading common-consequent rule using real
+      computed evidence, not intuition
+
+      ✓ Checked stability across independent samples before trusting a result
+
+      ✓ Delivered a final briefing with evidence, caveats, and a recommendation - explicitly avoiding the
+      claim that association proves causation
+
+
+      We can now discover groups (clustering) and relationships (association rules) without any labels at
+      all. But what if we want a machine to learn useful REPRESENTATIONS of the data itself - compressing what
+      matters into a more manageable form?
+
+
+      That question is for another day. For now: you've completed a full, independent investigation from raw,
+      messy data to a defensible business recommendation.

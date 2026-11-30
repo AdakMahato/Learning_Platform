@@ -1,0 +1,127 @@
+id: TOC-9.3
+type: lab
+arc: Arc 9 — Give It a Stack
+experience_number: '9.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 7
+title: One Step, One Configuration
+short_description: The configuration (q, w, α) is the complete snapshot of a PDA at any instant - trace real transitions step by step, and debug an injected defect.
+difficulty: intermediate
+estimated_time: 45
+prerequisites:
+  - TOC-9.2
+objectives:
+  - Identify the three components of a configuration and what a transition depends on and produces.
+  - Distinguish epsilon transitions (no input consumed) from stack-emptiness (a separate condition).
+  - Advance a real configuration by genuine transitions, and predict a full next configuration correctly.
+  - Diagnose an injected defect in a broken machine's stack action.
+concepts:
+  - Configuration
+  - Transition Relation
+  - Epsilon Transition
+  - Computation Path
+stages:
+  - type: visualization
+    title: "The Configuration (q, w, α)"
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: configuration_intro
+      instance_id: toc93_intro
+
+  - type: visualization
+    title: "Two of the Three Components"
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: state_and_input_components
+      instance_id: toc93_stateinput
+
+  - type: visualization
+    title: "The Third Component: the Stack"
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: stack_component
+      instance_id: toc93_stackcomp
+
+  - type: visualization
+    title: "What a Transition Depends On"
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: read_top_condition
+      instance_id: toc93_readtop
+
+  - type: visualization
+    title: "What a Transition Produces"
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: transition_result
+      instance_id: toc93_result
+
+  - type: visualization
+    title: "Epsilon Transition"
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: epsilon_transition
+      instance_id: toc93_epsilon
+
+  - type: visualization
+    title: "Advance One Step"
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: configuration_step
+      instance_id: toc93_step
+
+  - type: visualization
+    title: "C0 ⊢ C1 ⊢ C2 ..."
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: computation_path_notation
+      instance_id: toc93_notation
+
+  - type: visualization
+    title: "Predict the Next Configuration"
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: predict_next_configuration
+      instance_id: toc93_predict
+
+  - type: visualization
+    title: "Debugger: Which Component Is Wrong?"
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: debugger
+      instance_id: toc93_debugger
+
+  - type: visualization
+    title: "Trace It Yourself"
+    component: configuration_timeline
+    require_completion: true
+    config:
+      mode: independent_trace
+      instance_id: toc93_indeptrace
+
+  - type: completion
+    title: "One Step, One Configuration — Complete"
+    content: >
+      ✓ Identified the three components of a configuration and what a transition depends on/produces
+
+
+      ✓ Distinguished epsilon transitions from stack emptiness
+
+
+      ✓ Advanced real configurations and correctly predicted a full next configuration
+
+
+      ✓ Diagnosed an injected defect in a broken machine
+
+      You can now read and predict any single PDA step. Next, we build a complete matcher for
+      0^n1^n from scratch.

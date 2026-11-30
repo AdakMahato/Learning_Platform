@@ -1,0 +1,173 @@
+# UCS619 QC2-M7 - Trace and Matrix Bookkeeping
+# Source: UCS619_ARC2_DESIGN_REVISED_CONTRACTED.md section 3 (QC2-M7) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.3 and 6.
+# Scope: ordinary trace only. Partial trace and density-operator theory are deliberately NOT taught here.
+mission:
+  id: QC2-M7
+  title: Trace and Matrix Bookkeeping
+  entry: >-
+    Projectors, basis changes and registers all produce matrices. The trace is the bookkeeping number that lets us check them: what it is, when it exists, what it is invariant under, and what it cannot prove.
+  exit: >-
+    Compute traces, respect shapes, use cyclicity correctly, see basis invariance, and explain why trace 1 alone proves nothing about validity.
+stages:
+  - id: QC2-M7-S1
+    cls: G
+    title: Sum of the diagonal
+    teaching: |
+      The **trace** of a square matrix is the sum of its diagonal entries: `Tr(A) = sum_i A_ii`. Only the main diagonal counts; off-diagonal entries do not. Select a matrix in the lab and watch the diagonal highlight. Then compute `Tr(A)` for `A = [[1,2],[3,4]]` and `Tr(B)` for `B = diag(1, -2, 4)`.
+    interaction:
+      kind: form
+      lab: qc2_trace
+      lab_args: {op: diag, mats: ["C = [[2,0],[1,5]]", "D = diag(3,1,-2)", "rectangular 2x3"]}
+      blocks:
+        - name: t
+          type: numeric
+          fields: {tA: "Tr(A) for A = [[1,2],[3,4]]", tB: "Tr(B) for B = diag(1,-2,4)"}
+    gate:
+      kind: numeric
+      key: {tA: 5, tB: 3}
+      tol: 1.0e-9
+      hints:
+        - "Only the main diagonal counts."
+        - "1 + 4, and 1 + (-2) + 4."
+      misconception: "Summing all the entries."
+      reveal: "Tr(A) = 1 + 4 = 5. Tr(B) = 1 - 2 + 4 = 3."
+  - id: QC2-M7-S2
+    cls: G
+    title: The trace needs a square matrix
+    teaching: |
+      The ordinary trace is defined only for **square** matrices. A `2 x 3` matrix has no trace; you must not invent one by summing the shorter diagonal. The interface refuses to compute it and says why.
+    interaction:
+      kind: form
+      lab: qc2_trace
+      lab_args: {op: shape, mats: ["rectangular 2x3", "C = [[2,0],[1,5]]", "D = diag(3,1,-2)"]}
+      blocks:
+        - name: verdict
+          type: choice
+          prompt: "What is the trace of a 2 x 3 matrix?"
+          options: {undefined: "Undefined: the ordinary trace needs a square matrix.", short: "The sum of the shorter diagonal.", zero: "0"}
+    gate:
+      kind: choice
+      key: undefined
+      hints:
+        - "Trace is defined for square matrices."
+        - "Do not invent a diagonal extension."
+      wrong_feedback: {short: "That is an invention, not the trace.", zero: "There is no value: the trace is undefined for non-square matrices."}
+      misconception: "Sum the shorter diagonal."
+      reveal: "The ordinary trace is defined only for square matrices. A 2x3 matrix has no trace."
+  - id: QC2-M7-S3
+    cls: G
+    title: The trace of a projector
+    teaching: |
+      For a normalized ket, `Tr(|psi><psi|) = <psi|psi> = 1`. Build `P = |psi><psi|` for `psi = (1, i)/sqrt 2`: each outer-product entry carries the factor `1/2`. Recompute the signs from the exact ket and bra, check the trace, and select the properties.
+    interaction:
+      kind: form
+      lab: qc2_trace
+      lab_args: {op: projector, psi: [[0.4472135954999579, 0], [0.8944271909999159, 0]]}
+      blocks:
+        - name: P
+          type: grid
+          label: "P = |psi><psi| for psi = (1, i)/sqrt 2"
+          rows: 2
+          cols: 2
+          complex: true
+        - name: tr
+          type: numeric
+          fields: {t: "Tr(P)"}
+        - name: props
+          type: multiselect
+          prompt: "Properties of P."
+          options: {herm: "Hermitian", idem: "Idempotent (P^2 = P)", tr1: "Trace 1", nonh: "Not Hermitian"}
+    gate:
+      kind: composite
+      parts:
+        P: {kind: numeric, key: {r0c0_re: 0.5, r0c0_im: 0, r0c1_re: 0, r0c1_im: -0.5, r1c0_re: 0, r1c0_im: 0.5, r1c1_re: 0.5, r1c1_im: 0}, tol: 1.0e-10}
+        tr: {kind: numeric, key: {t: 1}, tol: 1.0e-9}
+        props: {kind: multiselect, correct: [herm, idem, tr1], decoy: [nonh], min_true: 3}
+      hints:
+        - "Normalize the ket first."
+        - "Multiply each outer entry by 1/2: [[1,-i],[i,1]]/2."
+      misconception: "Missing the 1/2."
+      reveal: "P = (1/2)[[1, -i], [i, 1]]. Tr(P) = 1/2 + 1/2 = 1 = <psi|psi>. P is Hermitian and P^2 = P."
+  - id: QC2-M7-S4
+    cls: G
+    title: Trace properties - and what is not allowed
+    teaching: |
+      For compatible shapes, `A` of size `m x n` and `B` of size `n x m`: `Tr(AB) = Tr(BA)`, even though `AB` is `m x m` and `BA` is `n x n`. For three matrices only **cyclic** permutations are safe: `Tr(ABC) = Tr(BCA)`, but `Tr(ACB)` can differ. The trace is not multiplicative: `Tr(AB)` is generally not `Tr(A)Tr(B)`. (This is the ordinary trace; partial trace is deferred.)
+
+      Use `A = [[0,0],[0,1]]`, `B = [[0,0],[1,0]]`, `C = [[0,1],[0,0]]`, and the rectangular pair `A2 = [[1,0,0],[0,1,0]]` (2x3), `B2 = [[1,0],[0,2],[0,0]]` (3x2).
+    interaction:
+      kind: form
+      lab: qc2_trace
+      lab_args: {op: props, ABC: [[[0, 2], [0, -1]], [[2, -1], [2, 1]], [[1, -1], [-1, 2]]], rect: [[[1, 2, 0], [0, 1, 1]], [[1, 0], [1, 1], [0, 2]]]}
+      blocks:
+        - name: v
+          type: numeric
+          fields: {tab: "Tr(AB)", tba: "Tr(BA)", trect: "Tr(A2 B2)", tabc: "Tr(ABC)", tacb: "Tr(ACB)"}
+        - name: rule
+          type: choice
+          prompt: "Which reordering is always valid for the trace of a product of three matrices?"
+          options: {cyc: "Cyclic permutations only.", any: "Any reordering.", none: "None."}
+    gate:
+      kind: composite
+      parts:
+        v: {kind: numeric, key: {tab: 0, tba: 0, trect: 3, tabc: 1, tacb: 0}, tol: 1.0e-9}
+        rule: {kind: choice, key: cyc}
+      hints:
+        - "Cyclic permutation only; the counterexample shows traces 1 and 0."
+        - "Tr(ABC) = 1 but Tr(ACB) = 0."
+      wrong_feedback: {any: "Tr(ABC) = 1 while Tr(ACB) = 0, so arbitrary reordering fails.", none: "Cyclic permutations are valid."}
+      misconception: "Cyclicity means reorder any factors."
+      reveal: "Tr(AB) = Tr(BA) = 0. For the rectangular pair, A2B2 is 2x2 with trace 3 and B2A2 is 3x3 with the same trace 3. Tr(ABC) = 1 but Tr(ACB) = 0, so only cyclic permutations are valid."
+  - id: QC2-M7-S5
+    cls: F
+    title: Basis invariance of the trace
+    teaching: |
+      A change of orthonormal basis acts on a matrix as `A' = U-dagger A U`. The trace does not change: `Tr(U-dagger A U) = Tr(A U U-dagger) = Tr(A)` (cyclicity plus unitarity). Pick a unitary in the lab and compare the traces of `A = [[1,2],[3,4]]` before and after.
+    interaction:
+      kind: form
+      lab: qc2_trace
+      lab_args: {op: invariance}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "After A' = U-dagger A U, the trace of A':"
+          options: {same: "equals the trace of A", changes: "changes with U", zero: "becomes 0"}
+          feedback: {same: "Correct: the trace is basis invariant.", changes: "Check the lab: both traces are the same.", zero: "Only a traceless matrix has trace 0."}
+      note: "Formative. Nothing here is scored."
+  - id: QC2-M7-S6
+    cls: G
+    title: Bookkeeping gate - what trace 1 can and cannot prove
+    teaching: |
+      Compare three matrices, **all with trace 1**: `P = (1/2)[[1,1],[1,1]]`, `A = [[1,2],[0,0]]` and `B = diag(2, -1)`. `P` is Hermitian, positive semidefinite and idempotent. `A` is not Hermitian. `B` is Hermitian but has a negative eigenvalue (-1). So **trace 1 alone proves nothing** about being a valid state-like operator: Hermiticity and positive semidefiniteness are separate requirements. (Density operators are formalized later; this is only the bookkeeping lesson.)
+    interaction:
+      kind: form
+      lab: qc2_trace
+      lab_args: {op: validity}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "What is each matrix?"
+          items: {P: "P = (1/2)[[1,1],[1,1]]", A: "A = [[1,2],[0,0]]", B: "B = diag(2, -1)"}
+          categories: {ok: "Trace 1, Hermitian, positive semidefinite", nonherm: "Trace 1 but not Hermitian", neg: "Trace 1 and Hermitian but has a negative eigenvalue"}
+        - name: sufficient
+          type: choice
+          prompt: "Does trace 1 alone prove a matrix is a valid state-like operator?"
+          options: {insufficient: "No: Hermiticity and positive semidefiniteness are also required.", sufficient: "Yes: trace 1 is enough."}
+    gate:
+      kind: composite
+      parts:
+        kinds: {kind: classify, key: {P: ok, A: nonherm, B: neg}}
+        sufficient: {kind: choice, key: insufficient}
+      hints:
+        - "Trace is only one condition."
+        - "Also require Hermiticity and positive semidefiniteness."
+      wrong_feedback: {sufficient: "A and B both have trace 1 but fail a different requirement."}
+      misconception: "Trace 1 proves validity."
+      reveal: "P has trace 1, is Hermitian, positive semidefinite (eigenvalues 0 and 1) and idempotent. A has trace 1 but is not Hermitian. B has trace 1 and is Hermitian but has eigenvalue -1. Trace 1 alone is not enough."
+worked_example:
+  title: Tr(AB) = Tr(BA)
+  text: "For A2 (2x3) and B2 (3x2): A2 B2 is 2x2, B2 A2 is 3x3, and both traces equal 3."
+misconceptions:
+  - The trace sums all entries.
+  - Cyclicity means any reordering.
+  - Trace 1 proves validity.

@@ -1,0 +1,98 @@
+id: CC12-M1
+type: story
+arc: Arc 12 — Learn a Concept, Explain a Decision · Concept learning, version spaces, counterexamples, explanation-based learning, and operational rules
+experience_number: '12.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: What Makes an Incident Belong to a Class?
+short_description: 'Aster''s supervisors have a log of incidents marked shutdown-or-keep-running, and nobody wrote down the rule. You set up the learning problem before any learning happens: what an example is, what a label means, and what must stay out.'
+difficulty: beginner
+estimated_time: 16
+objectives:
+- Instance-space counts, log counts, a label-conflict diagnosis, a leakage check, a closed-world statement check, hypothesis-space counts and a validated concept card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC12-M1-S1
+  title: Sort the Incident Cards
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M1-S1
+    view: card_sort
+    intro: Form an intuition about the concept before any definition.
+- type: visualization
+  design_id: CC12-M1-S2
+  title: Instances and Attributes
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M1-S2
+    view: instance_space
+    intro: Count the instance space.
+- type: visualization
+  design_id: CC12-M1-S3
+  title: Read the Training Log
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M1-S3
+    view: log_counts
+    intro: Count positives, negatives and the labelled fraction.
+- type: visualization
+  design_id: CC12-M1-S4
+  title: Two Records, Two Labels
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M1-S4
+    view: label_conflict
+    intro: Detect a label conflict in a second log.
+- type: visualization
+  design_id: CC12-M1-S5
+  title: Features That Give the Answer Away
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M1-S5
+    view: leakage
+    intro: Spot target leakage.
+- type: visualization
+  design_id: CC12-M1-S6
+  title: What Does a Label Mean Here?
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M1-S6
+    view: label_meaning
+    intro: State precisely what the labels claim.
+- type: visualization
+  design_id: CC12-M1-S7
+  title: How Many Hypotheses Are There?
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M1-S7
+    view: hyp_space
+    intro: Size the conjunctive hypothesis space.
+- type: visualization
+  design_id: CC12-M1-S8
+  title: Fill in the Concept Card
+  component: cc12_hypothesis_lab
+  require_completion: true
+  config:
+    stage: CC12-M1-S8
+    view: concept_card
+    intro: Construct a validated problem statement.
+- type: completion
+  title: Problem Posed
+  content: '✓ Calculated: 5 attributes give 3·2·2·2·2 = 48 instances; the log labels 5 of them (3 positive, 2 negative) and the conjunctive language has 325 hypotheses.
+
+
+    ✓ Interpretation: a learning problem is defined by its examples, its labels and its language.
+
+
+    ✓ Limitation: the labels here are closed-world labels.
+
+
+    *Next: write the first hypothesis.*'

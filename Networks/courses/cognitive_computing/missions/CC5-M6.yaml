@@ -1,0 +1,109 @@
+id: CC5-M6
+type: investigation
+arc: Arc 5 — Follow the Error Trail · gradient descent and backpropagation
+experience_number: '5.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: The Training-Room Detective
+short_description: Interpret a training history and checkpoint selection. You will distinguish fitting, overfitting, stopping epoch, and best validation checkpoint.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Distinguish fitting, overfitting, stopping epoch, and best validation checkpoint.
+- 'Work through real computations in: Best Checkpoint Is Not Last; Overfitting Takes Shape; Regularisation Preview; Split Before Training.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC5-M6-S1
+  title: Read the Curve Pair
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: training
+    view: pair
+    intro: Interpret train and validation losses. Select one run among three.
+- type: visualization
+  design_id: CC5-M6-S2
+  title: Best Checkpoint Is Not Last
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: training
+    view: checkpoint
+    intro: Select an early best-validation checkpoint. Move a checkpoint cursor.
+- type: visualization
+  design_id: CC5-M6-S3
+  title: Overfitting Takes Shape
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: training
+    view: overfit
+    intro: Observe train loss fall while validation loss rises. Increase width/epochs on a fixed noisy dataset.
+- type: visualization
+  design_id: CC5-M6-S4
+  title: Regularisation Preview
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: training
+    view: regularise
+    intro: Compare a mild complexity penalty with none. Adjust λ in a clearly labelled teaching objective.
+- type: visualization
+  design_id: CC5-M6-S5
+  title: Split Before Training
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: training
+    view: split
+    intro: Understand row-level split discipline. Label train/validation rows before computing gradients.
+- type: visualization
+  design_id: CC5-M6-S6
+  title: Checkpoint Rules
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: training
+    view: rules
+    intro: Distinguish patience, best checkpoint and stopping epoch. Inspect three recorded training runs.
+- type: visualization
+  design_id: CC5-M6-S7
+  title: Reproducible Runs
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: training
+    view: repro
+    intro: Explore seed and deterministic run settings. Repeat fixed settings; toggle seed for comparison.
+- type: visualization
+  design_id: CC5-M6-S8
+  title: Training Log Verdict
+  component: cc5_trail_lab
+  require_completion: true
+  config:
+    mode: training
+    view: verdict
+    intro: Summarize evidence without overstating generalisation. Choose an evidence-backed conclusion.
+- type: visualization
+  design_id: CC5-M6-B1
+  title: Optimise a Semantic-Pointer Memory
+  component: ccbench_nengo_lab
+  require_completion: true
+  added_in: lab-bench
+  config:
+    stage: CC5-M6-B1
+    view: spa
+    intro: Optimise a Nengo semantic-pointer retrieval network with NengoDL and separate hard look-alike cases from easy ones.
+- type: completion
+  title: Curves Read
+  content: '✓ Calculated: Run B''s best validation epoch is 31 (validation loss 0.00499), but by epoch 400 its validation loss is 0.03459 against a training loss of 0.00097.
+
+
+    ✓ Interpretation: Overfitting shows as a widening gap between the curves; keep the best-validation checkpoint, not the last epoch.
+
+
+    ✓ Limitation: Four validation rows, five training rows, one split and one seed cannot establish that a model generalises.
+
+
+    *Next: meet the three bad teachers.*'

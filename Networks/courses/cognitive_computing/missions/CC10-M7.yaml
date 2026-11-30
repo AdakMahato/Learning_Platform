@@ -1,0 +1,99 @@
+id: CC10-M7
+type: investigation
+arc: Arc 10 — Remember, Reuse, Relate · Case-based reasoning, similarity, solution adaptation, revision, retention, and analogy
+experience_number: '10.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Revise, Retain, or Retire
+short_description: 'The archive has grown messy: a near-duplicate, three stale records and two near-twins with opposite outcomes. Aster has room for only seven cases.'
+difficulty: advanced
+estimated_time: 16
+objectives:
+- A recorded retirement prediction, stale/duplicate/contradiction diagnoses, trust updates, the retention rule applied to two outcomes, a capacity-bounded retirement list and
+  a maintenance log.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC10-M7-S1
+  title: Which Cases Should Go?
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M7-S1
+    view: predict_retire
+    intro: Record a prediction about which records to retire before the rules are applied.
+- type: visualization
+  design_id: CC10-M7-S2
+  title: Stale Records
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M7-S2
+    view: stale
+    intro: Apply the staleness rule exactly.
+- type: visualization
+  design_id: CC10-M7-S3
+  title: Near-Duplicates
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M7-S3
+    view: duplicates
+    intro: Detect duplicates and choose which to keep.
+- type: visualization
+  design_id: CC10-M7-S4
+  title: Contradictions
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M7-S4
+    view: conflicts
+    intro: Resolve the C1/C7 contradiction without deleting evidence.
+- type: visualization
+  design_id: CC10-M7-S5
+  title: Update Trust After an Outcome
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M7-S5
+    view: trust_update
+    intro: Revise a case's trust when it is reused.
+- type: visualization
+  design_id: CC10-M7-S6
+  title: Should the New Case Be Retained?
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M7-S6
+    view: retention_rule
+    intro: Apply the retention rule to two possible outcomes for Station 7.
+- type: visualization
+  design_id: CC10-M7-S7
+  title: A Seven-Case Budget
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M7-S7
+    view: capacity
+    intro: Plan retirements under a capacity limit.
+- type: visualization
+  design_id: CC10-M7-S8
+  title: Write the Maintenance Log
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M7-S8
+    view: maintenance_log
+    intro: Record each action with a reason code and compare with the earlier prediction.
+- type: completion
+  title: Archive Tidied
+  content: '✓ Calculated: C2~C9 = 0.998889 (duplicate); stale = C3, C6, C8; contradiction = C1~C7 (0.9656); capacity 7 ⇒ archive C2 then C8.
+
+
+    ✓ Interpretation: maintenance must keep informative failures and prefer fresher duplicates.
+
+
+    ✓ Limitation: thresholds are teaching values.
+
+
+    *Next: solve the held-out incident.*'

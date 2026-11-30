@@ -1,0 +1,162 @@
+id: TOC-1.6
+type: capstone
+arc: Arc 1 — Can This String Pass?
+experience_number: '1.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 6
+title: Formalize the Case
+short_description: Reveal the real rule behind Case #001, consolidate every term into formal language, then run the complete investigation - alone - on one final unfamiliar case before the bridge to Arc 2.
+difficulty: intermediate
+estimated_time: 60
+prerequisites:
+  - TOC-1.5
+objectives:
+  - Compare your own surviving hypothesis about Case #001 against its actual rule.
+  - Restate every term from this arc - alphabet, string, length, epsilon, Sigma-star, language, membership, subset, concatenation - in formal notation.
+  - Independently classify, test, and reason about an unfamiliar language from alphabet to membership.
+  - Explain what would need to be remembered to answer membership questions symbol by symbol.
+concepts:
+  - Symbol
+  - Alphabet
+  - String
+  - Empty String
+  - Sigma Star
+  - Language
+  - Membership
+  - Concatenation
+  - Evidence vs. Proof
+stages:
+  - type: visualization
+    title: "Put the Investigation Into Formal Language"
+    component: toc_final_investigation
+    require_completion: true
+    config:
+      mode: consolidation
+      case_id: case_a
+
+  - type: visualization
+    title: "Formal Reference"
+    component: toc_final_investigation
+    config:
+      mode: reference_table
+
+  - type: text
+    title: "One Last Case, On Your Own"
+    content: >
+      A final, unfamiliar case has arrived. This time, run the whole investigation yourself:
+      classify, hypothesize, attack, and reason about its structure - using everything this
+      arc has built.
+
+  - type: visualization
+    title: "The Specimen Tray — Case #004"
+    component: toc_specimen_tray
+    require_completion: true
+    config:
+      case_id: case_d_final
+
+  - type: visualization
+    title: "Build a Hypothesis — Case #004"
+    component: toc_hypothesis_lens
+    require_completion: true
+    config:
+      mode: build
+      case_id: case_d_final
+
+  - type: visualization
+    title: "Attack Your Rule — Case #004"
+    component: toc_hypothesis_lens
+    require_completion: true
+    config:
+      mode: attack
+      case_id: case_d_final
+
+  - type: visualization
+    title: "Final Check: ε, ∅, and {ε}"
+    component: toc_epsilon_and_sets
+    require_completion: true
+    config:
+      mode: triad
+
+  - type: visualization
+    title: "Final Check: Σ*"
+    component: toc_epsilon_and_sets
+    require_completion: true
+    config:
+      mode: sigma_star
+      alphabet: ["0", "1"]
+      max_length: 3
+      with_quiz: true
+
+  - type: visualization
+    title: "Final Check: Finite or Infinite"
+    component: toc_finite_infinite_concat
+    require_completion: true
+    config:
+      mode: finite_infinite
+
+  - type: visualization
+    title: "Final Check: Concatenation"
+    component: toc_finite_infinite_concat
+    require_completion: true
+    config:
+      mode: concatenation
+      alphabet: ["0", "1"]
+
+  - type: visualization
+    title: "Final Membership Check"
+    component: toc_final_investigation
+    require_completion: true
+    config:
+      mode: membership_check
+
+  - type: visualization
+    title: "The Real Rule Behind Case #004"
+    component: toc_final_investigation
+    require_completion: true
+    config:
+      mode: consolidation
+      case_id: case_d_final
+
+  - type: visualization
+    title: "Case File — Full Record"
+    component: toc_case_file
+    config:
+      case_id: case_d_final
+
+  - type: visualization
+    title: "What Comes Next"
+    component: toc_final_investigation
+    require_completion: true
+    config:
+      mode: bridge
+
+  - type: question
+    question: "As a string arrives one symbol at a time, what would we need to remember while reading it, in order to eventually answer a membership question?"
+    feedback: >
+      Hold onto your answer - the next investigation, Arc 2: Remembering Just Enough, is
+      built entirely around this question.
+
+  - type: completion
+    title: "Arc 1 Complete: Can This String Pass?"
+    content: >
+      ✓ Compared your own hypothesis about Case #001 against its real rule
+
+
+      ✓ Consolidated every term from this arc into formal mathematical language
+
+
+      ✓ Independently investigated an unfamiliar language from alphabet to membership
+
+
+      ✓ Distinguished evidence from proof, one more time, under a real test
+
+
+      ✓ Built a persistent Case File that will carry forward into later arcs
+
+
+      You can now describe a language precisely, and ask whether a specific string belongs to
+      it. The next investigation asks a harder question: what would a machine need to
+      *remember* to answer that question while reading, one symbol at a time?
+
+
+      Continuing: **Arc 2 — Remembering Just Enough**.

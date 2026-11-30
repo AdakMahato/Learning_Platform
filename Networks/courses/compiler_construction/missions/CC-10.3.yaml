@@ -1,0 +1,114 @@
+id: CC-10.3
+type: workshop
+arc: Arc 10 — Where Programs Live
+experience_number: '10.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "Build the Storage Map"
+short_description: "Allocate storage objects by the canonical policy, diagnose and repair a slot collision, and tell canonical, valid-equivalent and invalid layouts apart."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Allocate source slots and temporary cells deterministically."
+  - "Distinguish canonical from valid equivalent layouts."
+  - "Explain why slot reuse is deferred."
+concepts:
+  - Temporary Storage
+  - Symbol-to-Location Mapping
+  - Canonical Layout
+  - Slot Collision
+stages:
+  - type: visualization
+    title: "Identify the Storage Objects"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: identify_objects
+
+  - type: visualization
+    title: "Symbols and Temporaries Are Different Owners"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: symbols_vs_temps
+
+  - type: visualization
+    title: "Discover the Canonical Order"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: canonical_order
+
+  - type: visualization
+    title: "Allocate the Source Slots"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: allocate_symbols
+
+  - type: visualization
+    title: "Allocate the Temporary Cells"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: allocate_temps
+
+  - type: visualization
+    title: "Read the Frame Blueprint"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: inspect_blueprint
+
+  - type: visualization
+    title: "Diagnose a Slot Collision"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: diagnose_collision
+
+  - type: visualization
+    title: "Repair the Collision"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: repair_collision
+
+  - type: visualization
+    title: "Predict Locations from the Policy"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: predict_location
+
+  - type: visualization
+    title: "Canonical, Valid Equivalent, or Invalid?"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: canonical_vs_valid
+
+  - type: visualization
+    title: "Verify a Complete Storage Map"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: verify_map
+
+  - type: visualization
+    title: "Why Arc 10 Does Not Reuse Cells"
+    component: cc_arc10_m3_map
+    require_completion: true
+    config:
+      mode: why_no_reuse
+
+  - type: completion
+    title: "Build the Storage Map: Complete"
+    content: >
+      ✓ Allocate source slots and temporary cells deterministically.
+
+      ✓ Distinguish canonical from valid equivalent layouts.
+
+      ✓ Explain why slot reuse is deferred.
+
+      Next: the following mission builds on this.

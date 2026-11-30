@@ -1,0 +1,532 @@
+# The reference network used throughout this mission: a laptop on Wi-Fi,
+# through an access point, to a router, out to the internet. Reused via YAML
+# anchor/alias across every stage that embeds a network-aware component, so
+# there's exactly one place that defines "what this mission's network looks
+# like" - not a Python fact, just YAML's own anchor mechanism.
+_healthy_network: &healthy_network
+  nodes:
+    - id: laptop
+      type: host
+      label: Laptop
+      ip: 192.168.1.42
+      mac: "AA:BB:CC:00:00:01"
+    - id: access_point
+      type: access_point
+      label: Wi-Fi Access Point
+    - id: router
+      type: router
+      label: Router
+      ip: 192.168.1.1
+      mac: "AA:BB:CC:00:00:FF"
+    - id: internet
+      type: server
+      label: Internet Server
+      ip: 8.8.8.8
+      mac: "AA:BB:CC:00:00:08"
+  links:
+    - source: laptop
+      target: access_point
+      type: wifi
+    - source: access_point
+      target: router
+      type: ethernet
+    - source: router
+      target: internet
+      type: wan
+
+id: wifi_troubleshooting
+
+title: "📶 Wi-Fi Connected, Internet Isn't Working"
+
+type: mission
+
+section: "Foundations"
+
+short_description: "Network troubleshooting: investigate a connectivity problem step by step."
+
+difficulty: beginner
+
+estimated_time: 35
+
+objectives:
+  - "Investigate a realistic connectivity problem step by step, the way a real technician would."
+  - "Use IP configuration, ICMP, ARP, and DNS tools to gather evidence before diagnosing anything."
+  - "Understand what each layer of connectivity does and doesn't prove."
+  - "Diagnose a new, previously-unseen fault using the same investigative process."
+
+concepts:
+  - "IPv4 addressing"
+  - "Network/host portions, CIDR, subnet masks"
+  - "Default gateway"
+  - "Local vs. remote communication"
+  - "IP address vs. MAC address"
+  - "ARP request and reply"
+  - "The ARP cache"
+  - "IPv6 Neighbor Discovery (modern comparison)"
+
+modern_connections:
+  - "IPv6 Neighbor Discovery"
+  - "Public DNS resolvers"
+  - "DNS over HTTPS / DNS over TLS"
+  - "Cloud DNS"
+  - "CDN-aware DNS"
+
+stages:
+  # --- 1. Incident -----------------------------------------------------
+  - type: text
+    title: "📶 Wi-Fi Connected, Internet Isn't Working"
+    content: >
+      A laptop shows a strong Wi-Fi connection - full bars, connected to the
+      right network - but no websites will load. Nothing obviously wrong,
+      and yet nothing works.
+
+
+      **The network, as far as we know it:**
+
+
+      Laptop → Wi-Fi Access Point → Router → Internet
+
+
+      Your goal isn't to guess an answer. It's to **find where communication
+      is actually failing** - by checking one layer at a time, the way a
+      real technician would, instead of guessing at fixes.
+
+  - type: visualization
+    title: "The network"
+    component: path_tutorial
+    config:
+      <<: *healthy_network
+      instance_id: wifi_intro_graph
+
+  # --- 2. Prediction -----------------------------------------------------
+  - type: choice
+    question: "Before touching anything - what would you investigate first?"
+    options:
+      - "Check the laptop's IP configuration"
+      - "Assume the router needs a reboot"
+      - "Reinstall the laptop's Wi-Fi driver"
+      - "Call the internet provider immediately"
+    correct: 0
+    explanation: >
+      Rebooting things or calling support can work eventually, but they skip
+      past the evidence. Checking the laptop's own IP configuration first
+      costs nothing and immediately tells you whether the problem is even
+      on this device - that's the systematic starting point we'll use.
+
+  # --- 3. Inspect the laptop --------------------------------------------
+  - type: visualization
+    title: "Step 1 — Inspect the Laptop"
+    component: guided_activity
+    config:
+      instance_id: wifi_ip_inspect
+      component: ip_configuration
+      component_config:
+        ip: 192.168.1.42
+        prefix: 24
+        gateway: 192.168.1.1
+        dns: 192.168.1.1
+      task:
+        instruction: >
+          Before we test the connection, let's understand what the laptop
+          believes its network configuration is. Inspect each of these
+          values: IPv4 address, prefix/subnet, default gateway, and DNS
+          server.
+        why: "Each value tells us something different about how this computer communicates."
+        look_for: "Whether the gateway and DNS values actually fall inside this laptop's own network."
+      result:
+        success: >
+          The laptop's configuration looks internally consistent: its
+          address, gateway, and DNS server all fall within
+          192.168.1.0/24.
+        next_hint: "Let's test whether that gateway is actually reachable."
+
+  # --- 4. Detailed IP concept ---------------------------------------------
+  - type: concept
+    title: "Understanding IP Addressing"
+    content: >
+      The laptop's configuration looks reasonable at a glance: an address,
+      a gateway, a DNS server. But *why* those specific values matter is
+      worth understanding properly before moving on.
+    sections:
+      - title: "Logical addressing and IPv4"
+        content: >
+          An IPv4 address is a **logical** address assigned to a network
+          interface, not a fixed physical identity - it identifies *where*
+          a device currently is on a network, which is why it can change
+          (new network, new Wi-Fi, DHCP renewal) without the device itself
+          changing.
+      - title: "Network and host portions, CIDR, subnet masks"
+        content: >
+          An address is split into a network portion and a host portion.
+          `192.168.1.42/24` means the first 24 bits (`192.168.1`) identify
+          the network, leaving the last 8 bits to identify a specific host
+          within it - up to 254 usable addresses. The subnet mask
+          (`255.255.255.0`) expresses the exact same split as a 32-bit
+          pattern of 1s and 0s; CIDR notation (`/24`) is just a shorter way
+          to write it.
+      - title: "Default gateway"
+        content: >
+          The default gateway (here, `192.168.1.1`) is the device this host
+          sends traffic to when the destination isn't on its own local
+          subnet. Every device that needs to reach anything beyond its own
+          network needs a correctly configured gateway.
+      - title: "Local vs. remote communication"
+        content: >
+          If the destination's address falls inside the host's own subnet,
+          the host can talk to it directly, hop the local link. Everything
+          else - anything outside `192.168.1.0/24` in this example - has to
+          go through the gateway first.
+      - title: "IP address vs. MAC address"
+        content: >
+          An IP address is logical and can change; a MAC address is
+          physical, burned into the network interface, and normally stays
+          fixed. Sending a frame on the local link actually requires the
+          destination's MAC address, not just its IP - which raises a
+          question we'll come back to shortly: how does a device translate
+          an IP address it knows into the MAC address it needs?
+
+  # --- 5. Test the gateway -------------------------------------------------
+  - type: visualization
+    title: "Step 2 — Can We Reach the Router?"
+    component: guided_activity
+    require_completion: true
+    config:
+      instance_id: wifi_ping_gateway
+      component: icmp
+      component_config:
+        source: laptop
+        destination: router
+        network: *healthy_network
+      task:
+        instruction: >
+          The laptop's default gateway is 192.168.1.1. Test whether the
+          laptop can reach that device: set Source → Laptop, Destination →
+          Router, then send the ping.
+        why: "We want to determine whether IP-level connectivity to the gateway is working."
+        look_for: "Watch the direction of the request and reply, and inspect the Packet Inspector."
+      result:
+        success: >
+          The laptop received an ICMP Echo Reply - the router is
+          reachable at the IP layer. This does **not** prove that DNS,
+          HTTP, or any other application-level service is working; those
+          are separate things we still need to check.
+        next_hint: "We know the router is reachable. Now let's investigate how the laptop delivers data locally."
+
+  # --- 6. Discovery question before ARP -----------------------------------
+  - type: choice
+    question: >
+      The laptop already knows the router's IP address (192.168.1.1). But
+      actually sending a frame on the local network requires the router's
+      MAC address too - and the laptop doesn't have that yet. How does it
+      get it?
+    options:
+      - "It was already stored during IP configuration"
+      - "It broadcasts a request on the local network asking who owns that IP address"
+      - "It asks the DNS server for the MAC address"
+      - "MAC addresses aren't needed for local communication"
+    correct: 1
+    explanation: >
+      That broadcast-and-reply process is called ARP (Address Resolution
+      Protocol) - it's how a device on a local network resolves an IP
+      address it knows into the MAC address it needs. Let's watch it happen.
+
+  # --- 7. ARP investigation -----------------------------------------------
+  - type: visualization
+    title: "Step 3 — How Does Local Delivery Work?"
+    component: guided_activity
+    require_completion: true
+    config:
+      instance_id: wifi_arp
+      component: arp
+      component_config:
+        source: laptop
+        target_ip: 192.168.1.1
+        network: *healthy_network
+      task:
+        instruction: >
+          The laptop knows the router's IP address (192.168.1.1), but it
+          also needs local link-layer addressing information. Start ARP
+          resolution, then move one step at a time - before each Next,
+          predict what might change.
+        why: "We want to see exactly how the laptop learns the router's MAC address."
+        look_for: "The network path, the Packet Inspector's fields, and the ARP cache at every step."
+      result:
+        success: >
+          ARP resolution is complete: the laptop learned that 192.168.1.1
+          maps to the router's MAC address, and cached that mapping so it
+          doesn't need to repeat the broadcast for every packet.
+        next_hint: "Let's test communication beyond the local network."
+
+  # --- 8. Detailed ARP concept ---------------------------------------------
+  - type: concept
+    title: "Understanding ARP"
+    content: >
+      You just watched the laptop go from "I know the IP, not the MAC" to
+      having a usable MAC address - and caching it, so it won't need to
+      repeat that broadcast for every packet.
+    sections:
+      - title: "Why ARP is needed"
+        content: >
+          Ethernet frames are addressed by MAC, not IP. A device can know
+          exactly which IP address it wants to reach and still have no way
+          to put a frame on the wire until it also knows the corresponding
+          MAC address - that's the gap ARP fills.
+      - title: "IP vs. MAC addressing, one more time"
+        content: >
+          IP addressing is logical and routable across networks; MAC
+          addressing is physical and only meaningful on the local link. ARP
+          is specifically the bridge between those two addressing systems
+          on a shared local network.
+      - title: "ARP request and reply"
+        content: >
+          The request is broadcast to `FF:FF:FF:FF:FF:FF` - every device on
+          the local network - because the sender doesn't yet know who owns
+          the target IP. Only the device that actually owns it replies, and
+          that reply is unicast directly back to the requester.
+      - title: "Ethernet relationship"
+        content: >
+          ARP messages are carried *inside* Ethernet frames - ARP itself
+          isn't a transport-layer protocol, and it isn't routed beyond the
+          local network the way IP is.
+      - title: "The ARP cache"
+        content: >
+          Once resolved, the mapping is cached locally so the device
+          doesn't repeat the broadcast for every single packet. If you
+          re-run this simulation with the same target already cached, it
+          skips the whole exchange - a real host does the same.
+      - title: "Limitations and basic security considerations"
+        content: >
+          ARP has no built-in authentication - a device can claim to own an
+          IP address it doesn't. This is the basis of ARP spoofing attacks,
+          where an attacker answers ARP requests on someone else's behalf to
+          intercept or redirect traffic. Real networks defend against this
+          with techniques like dynamic ARP inspection on switches.
+      - title: "Modern comparison: IPv6 Neighbor Discovery"
+        content: >
+          IPv6 doesn't use ARP at all - it replaces this function with
+          Neighbor Discovery Protocol (NDP), which runs over ICMPv6 instead
+          of being its own standalone Ethernet-carried protocol, but serves
+          the same fundamental purpose: resolving a logical address to a
+          link-layer address on the local network.
+
+  # --- 9. Test external IP connectivity -----------------------------------
+  - type: visualization
+    title: "Step 4 — Can We Reach Something Outside the Local Network?"
+    component: guided_activity
+    require_completion: true
+    config:
+      instance_id: wifi_ping_external
+      component: icmp
+      component_config:
+        source: laptop
+        destination: internet
+        network: *healthy_network
+      task:
+        instruction: >
+          We know the gateway is reachable. Now let's separate local
+          connectivity from external IP connectivity: use the ping tool
+          to test 8.8.8.8.
+        why: "A successful result tells us that basic IP connectivity beyond the local network works."
+        look_for: "Does the packet now travel through the router on its way out?"
+      result:
+        success: >
+          8.8.8.8 is reachable. Local connectivity works, the gateway is
+          reachable, ARP successfully resolved the gateway's MAC address,
+          and now even a real external IP address is reachable - that's a
+          lot of layers confirmed healthy.
+        next_hint: "Everything we've tested by IP address works. Let's try something nobody actually types: a domain name."
+
+  - type: question
+    question: "Step back for a moment - what have we actually proven so far?"
+    feedback: >
+      So far the evidence shows: local connectivity works, the gateway is
+      reachable, ARP successfully resolved the gateway's MAC address, and
+      even a real external IP address (8.8.8.8) is reachable. That's a lot
+      of layers confirmed healthy - which narrows down where the actual
+      problem can still be hiding.
+
+  # --- 10. Test a domain name ----------------------------------------------
+  - type: text
+    title: "Step 5 — An Interesting Problem"
+    content: >
+      We can reach `8.8.8.8` directly. But can we reach `example.com`?
+
+
+      Before trying it - make a prediction: **do you think this will work,
+      given that IP connectivity already works?**
+
+  - type: visualization
+    title: "Resolve example.com"
+    component: guided_activity
+    require_completion: true
+    config:
+      instance_id: wifi_dns_fail
+      component: dns
+      component_config:
+        domain: example.com
+        record_type: A
+        simulate_mode: "Authoritative server unavailable"
+      task:
+        instruction: "Try resolving example.com and see what happens."
+        why: "This separates \"can we reach an IP address\" from \"can we resolve a name into one\" - two genuinely different things."
+        look_for: "Whether the resolution completes, and where exactly in the process it stops if it doesn't."
+      result:
+        success: >
+          IP connectivity: ✓. Name resolution: ✗. The network can reach
+          an IP address directly, but the domain name isn't being
+          resolved successfully - something different is failing here.
+        next_hint: "Let's use the DNS Explorer to investigate how domain names become IP addresses."
+
+  - type: choice
+    question: >
+      We can reach a raw IP address directly, but we can't resolve a domain
+      name into one. What should we investigate?
+    options:
+      - "Wi-Fi signal strength"
+      - "DNS resolution"
+      - "The laptop's MAC address"
+      - "The physical Ethernet cable"
+    correct: 1
+    explanation: >
+      Wi-Fi, MAC resolution, and the physical link have all already tested
+      fine - the one thing that just failed, specifically, is turning a
+      name into an address. That's DNS.
+
+  # --- 11. DNS investigation + concept -------------------------------------
+  - type: concept
+    title: "Understanding DNS"
+    content: >
+      DNS (Domain Name System) is what just failed - specifically, the
+      resolver couldn't get an answer from the authoritative server for
+      this domain. Here's what that hierarchy actually is and why it exists.
+    sections:
+      - title: "Purpose of DNS and domain names"
+        content: >
+          Applications and routers work in IP addresses, but those aren't
+          practical for people to remember or for services to keep fixed
+          forever. DNS lets a name stay stable even as the IP address
+          behind it changes.
+      - title: "The resolver"
+        content: >
+          A recursive resolver is the service a client actually asks -
+          often run by an ISP or a public provider. It does the work of
+          walking the DNS hierarchy (or checking its own cache) and hands
+          back one final answer.
+      - title: "Recursive vs. iterative resolution"
+        content: >
+          Between the client and its resolver, the exchange is recursive -
+          one request, one final answer. Between the resolver and the
+          root/TLD/authoritative servers, the resolver typically works
+          iteratively - each server either answers directly or refers it to
+          the next one.
+      - title: "Root, TLD, and authoritative hierarchy"
+        content: >
+          Root servers know which servers handle each top-level domain.
+          TLD servers know which authoritative servers handle each domain
+          within that TLD. Authoritative servers hold the actual records
+          for a specific domain - they're the ultimate source of truth,
+          and in this case, the one that didn't respond.
+      - title: "Record types: A, AAAA, CNAME, MX, NS"
+        content: >
+          A maps a name to an IPv4 address, AAAA to an IPv6 address, CNAME
+          is an alias to another name, MX identifies mail servers for a
+          domain, and NS identifies the domain's own authoritative name
+          servers.
+      - title: "Caching and TTL"
+        content: >
+          A resolver caches each answer for the record's TTL (time to
+          live, in seconds) to avoid re-walking the hierarchy for every
+          lookup. Once the TTL expires, the entry is discarded and the next
+          lookup starts fresh - bounding how stale a cached answer can get.
+      - title: "DNS failure modes"
+        content: >
+          A resolver can be unavailable (nothing can even begin). A domain
+          can genuinely not exist (a valid NXDOMAIN-style answer, not a
+          communication failure). Or - what just happened here - the
+          authoritative server itself can be unreachable, so the resolver
+          never gets an answer to cache or return.
+      - title: "🔭 How DNS works in modern networks"
+        content: >
+          Many people configure a public resolver (like `8.8.8.8` or
+          `1.1.1.1`) instead of their ISP's default. Traditional DNS
+          queries are sent in plaintext; **DNS over HTTPS (DoH)** and
+          **DNS over TLS (DoT)** encrypt that traffic so it can't be read
+          or tampered with along the way. Large services often use
+          **CDN-aware / geolocation-based DNS**, returning different
+          answers depending on where a query comes from, to direct users to
+          a nearby server. **Cloud DNS** providers integrate authoritative
+          DNS with load balancers and health checks, so answers can change
+          automatically in response to real infrastructure changes.
+
+  - type: visualization
+    title: "Explore the DNS hierarchy yourself"
+    component: dns
+    config:
+      instance_id: wifi_dns_explore
+      domain: example.com
+      record_type: A
+
+  # --- 12. Investigation summary --------------------------------------------
+  - type: text
+    title: "Investigation summary"
+    content: >
+      Here's everything the evidence shows, layer by layer:
+
+
+      - Wi-Fi / local link ✓
+
+      - IP configuration ✓
+
+      - Gateway reachability ✓
+
+      - ARP resolution ✓
+
+      - External IP reachability ✓
+
+      - DNS resolution ✗
+
+
+      Every layer up through raw IP connectivity checked out clean. The
+      *only* failure was resolving a name to an address - which is exactly
+      why the evidence points to DNS, not the Wi-Fi link, not IP addressing,
+      and not local connectivity. Diagnosis follows evidence, not guesswork.
+
+  # --- 13. Final troubleshooting challenge ----------------------------------
+  - type: challenge
+    title: "A new problem"
+    description: >
+      Good work - but that was one specific scenario, and you already know
+      the answer was DNS. Here's a **different** laptop, on a **different**
+      day, with a **completely different** problem. This time you genuinely
+      don't know what's wrong - it might be DNS again, or it might not be.
+    instructions:
+      - "Use the network view, IP configuration, ping, ARP, and DNS tools below to gather evidence, in whatever order you choose."
+      - "All five tools are always available, regardless of what's actually wrong - the interface won't hint at the answer."
+      - "Investigate before you diagnose, then submit your root-cause diagnosis for feedback."
+
+  - type: visualization
+    title: "Diagnose the problem"
+    component: diagnostic_challenge
+    require_completion: true
+    config:
+      instance_id: wifi_diagnostic_challenge
+
+  # --- 14. Mission completion ------------------------------------------------
+  - type: completion
+    title: "Mission Complete"
+    content: >
+      You investigated a real connectivity problem the way a technician
+      actually would: one layer at a time, following evidence instead of
+      guessing - and then did it again, cold, on a new fault.
+
+
+      **Concepts mastered:** IPv4 addressing, CIDR/subnetting basics,
+      default gateway, ICMP, ARP, MAC addressing, DNS, and systematic
+      network troubleshooting.
+
+
+      **Modern connections touched on:** IPv6 Neighbor Discovery (ARP's
+      modern replacement), public DNS resolvers, DNS over HTTPS/TLS, cloud
+      DNS, and CDN-aware DNS.
+    next_action: "🌍 Start Mission 2 — What Happens When You Open a Website?"
+    next_mission_id: website_request

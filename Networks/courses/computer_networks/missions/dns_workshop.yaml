@@ -1,0 +1,834 @@
+_milestones: &milestones
+  - Mystery
+  - Hierarchy
+  - Resolution
+  - Records
+  - Failures
+  - Security
+  - Diagnosis
+  - Complete
+
+id: dns_workshop
+
+type: workshop
+
+section: "Network Services"
+
+title: "🌐 Where Does the Internet Find a Website?"
+
+short_description: "You typed www.example.com and it just worked. Take apart exactly what happened - hierarchy, caching, records, and everything that can go wrong - piece by piece."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 100
+
+objectives:
+  - "Explain the DNS hierarchy and the roles of root, TLD, authoritative, and recursive resolver."
+  - "Distinguish recursive from iterative resolution, and explain caching and TTL."
+  - "Interpret common DNS record types (A, AAAA, CNAME, NS, MX, TXT, PTR, SOA)."
+  - "Distinguish NXDOMAIN, SERVFAIL, and timeout, and diagnose DNS vs. routing vs. firewall failures."
+  - "Use nslookup and a systematic workflow to troubleshoot real DNS problems independently."
+
+concepts:
+  - "DNS hierarchy (root, TLD, authoritative, recursive)"
+  - "Recursive vs. iterative resolution"
+  - "DNS record types (A, AAAA, CNAME, MX, NS)"
+  - "DNS caching and TTL"
+  - "DNS failure modes (NXDOMAIN, timeout)"
+  - "DNS troubleshooting"
+  - "DNSSEC and encrypted DNS (DoH/DoT)"
+
+modern_connections:
+  - "DNSSEC"
+  - "DNS over HTTPS/TLS (DoH/DoT)"
+  - "Split DNS and CDN-aware resolution"
+
+stages:
+  # ===========================================================================
+  # MYSTERY
+  # ===========================================================================
+  - type: visualization
+    title: "You type a website name"
+    component: dns_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: dns_mystery
+      section: opening_mystery
+
+  - type: visualization
+    title: "Why not just use IP addresses?"
+    component: dns_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: dns_why_not_ips
+      section: why_not_ips
+
+  - type: visualization
+    title: "Hostname, domain, FQDN"
+    component: dns_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: dns_fqdn
+      section: hostname_domain_fqdn
+
+  # ===========================================================================
+  # HIERARCHY
+  # ===========================================================================
+  - type: visualization
+    title: "The DNS hierarchy"
+    component: dns_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dns_hierarchy
+      section: dns_hierarchy
+
+  - type: visualization
+    title: "DNS is distributed"
+    component: dns_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dns_distributed
+      section: dns_distributed
+
+  - type: visualization
+    title: "Root, TLD, and authoritative servers"
+    component: dns_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dns_roles
+      section: server_roles
+
+  - type: visualization
+    title: "Recursive resolver"
+    component: dns_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dns_recursive_resolver
+      section: recursive_resolver
+
+  - type: choice
+    question: "During an ordinary application lookup, who typically contacts the root and TLD servers directly?"
+    options:
+      - "The client's browser, every time"
+      - "The client's configured recursive resolver, on the client's behalf"
+      - "The authoritative server"
+      - "Nobody - root and TLD are never actually contacted"
+    correct: 1
+    explanation: "The client usually just asks its recursive resolver once and waits for a final answer - the resolver is the one that walks root -> TLD -> authoritative, not the client itself."
+
+  # ===========================================================================
+  # RESOLUTION (reuses the existing dns_explorer flagship simulator)
+  # ===========================================================================
+  - type: text
+    title: "Recursive vs. Iterative Resolution"
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      Two different relationships exist in the very same overall lookup:
+
+
+      **Recursive** - between the client and its resolver. The client asks once: "find the answer
+      for me." It gets back one final answer.
+
+
+      **Iterative** - between the resolver and the root/TLD/authoritative servers. Each server
+      either answers directly or refers the resolver onward to the next server - the resolver does
+      the stepping, not the servers.
+
+
+      The full resolution animation below lets you step through both relationships yourself.
+
+  - type: visualization
+    title: "Full DNS resolution animation"
+    component: dns
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: dns_flagship
+      domain: "www.example.com"
+      record_type: "A"
+
+  - type: visualization
+    title: "Local DNS cache and TTL"
+    component: dns
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: dns_cache_demo
+      domain: "example.com"
+      record_type: "A"
+
+  # ===========================================================================
+  # RECORDS
+  # ===========================================================================
+  - type: visualization
+    title: "Try different record types"
+    component: dns
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dns_record_types_demo
+      domain: "example.com"
+      record_type: "MX"
+
+  - type: visualization
+    title: "CNAME resolution chain"
+    component: dns_records_deep
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dns_cname
+      section: cname_chain
+
+  - type: visualization
+    title: "NS records"
+    component: dns_records_deep
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dns_ns
+      section: ns_records
+
+  - type: visualization
+    title: "MX records and priority"
+    component: dns_records_deep
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dns_mx
+      section: mx_records
+
+  - type: visualization
+    title: "TXT records"
+    component: dns_records_deep
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dns_txt
+      section: txt_records
+
+  - type: visualization
+    title: "PTR / reverse DNS"
+    component: dns_records_deep
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dns_ptr
+      section: ptr_reverse_dns
+
+  - type: visualization
+    title: "SOA — Start of Authority"
+    component: dns_records_deep
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dns_soa
+      section: soa
+
+  - type: visualization
+    title: "DNS zones"
+    component: dns_records_deep
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dns_zones
+      section: dns_zones
+
+  - type: visualization
+    title: "Multiple A/AAAA records"
+    component: dns_records_deep
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dns_multiple
+      section: multiple_records
+
+  - type: choice
+    question: "An MX record set has preference 10 (mail.example.com) and preference 20 (backup-mail.example.com). Which is preferred?"
+    options:
+      - "backup-mail.example.com, because 20 is a bigger number"
+      - "mail.example.com, because lower preference values are preferred"
+      - "Both are used simultaneously at all times"
+      - "Whichever was configured most recently"
+    correct: 1
+    explanation: "Lower preference value wins in standard MX semantics - the opposite of 'higher number = higher priority,' a genuinely common point of confusion."
+
+  # ===========================================================================
+  # FAILURES & INTEGRATION
+  # ===========================================================================
+  - type: visualization
+    title: "Authoritative vs. recursive"
+    component: dns_failures
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_auth_v_recursive
+      section: authoritative_vs_recursive
+
+  - type: visualization
+    title: "NXDOMAIN vs. SERVFAIL vs. timeout"
+    component: dns_failures
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_failure_types
+      section: failure_types
+
+  - type: visualization
+    title: "See a resolver-unavailable failure"
+    component: dns
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_fail_resolver
+      domain: "example.com"
+      record_type: "A"
+      simulate_mode: "Resolver unavailable"
+
+  - type: visualization
+    title: "See a domain-not-found failure"
+    component: dns
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_fail_nxdomain
+      domain: "doesnotexist.example.com"
+      record_type: "A"
+      simulate_mode: "Force domain not found"
+
+  - type: visualization
+    title: "See an authoritative-server failure"
+    component: dns
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_fail_authoritative
+      domain: "example.com"
+      record_type: "A"
+      simulate_mode: "Authoritative server unavailable"
+
+  - type: visualization
+    title: "DNS vs. IP connectivity"
+    component: dns_failures
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_vs_connectivity
+      section: dns_vs_connectivity
+
+  - type: visualization
+    title: "DNS + DHCP"
+    component: dns_failures
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_dhcp
+      section: dns_dhcp
+
+  - type: visualization
+    title: "DNS + NAT"
+    component: dns_failures
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_nat
+      section: dns_nat
+
+  - type: visualization
+    title: "DNS + firewall, and DNS transport"
+    component: dns_failures
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_firewall_transport
+      section: dns_firewall_transport
+
+  - type: visualization
+    title: "DNS message anatomy"
+    component: dns_packet_transport
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_anatomy
+      section: message_anatomy
+
+  - type: visualization
+    title: "DNS flags"
+    component: dns_packet_transport
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_flags
+      section: dns_flags
+
+  - type: visualization
+    title: "TTL, with real numbers"
+    component: dns_packet_transport
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_ttl_interactive
+      section: ttl_interactive
+
+  - type: visualization
+    title: "Why didn't my DNS change take effect immediately?"
+    component: dns_packet_transport
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_stale_cache
+      section: stale_cache_scenario
+
+  - type: visualization
+    title: "A vs. AAAA"
+    component: dns_packet_transport
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dns_a_vs_aaaa
+      section: a_vs_aaaa
+
+  # ===========================================================================
+  # SECURITY
+  # ===========================================================================
+  - type: visualization
+    title: "What stops a forged DNS answer?"
+    component: dns_security_modern
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dns_dnssec_problem
+      section: dnssec_problem
+
+  - type: visualization
+    title: "DNSSEC"
+    component: dns_security_modern
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dns_dnssec
+      section: dnssec_concept
+
+  - type: visualization
+    title: "DNSSEC validation failure"
+    component: dns_security_modern
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dns_dnssec_fail
+      section: dnssec_failure
+
+  - type: visualization
+    title: "Encrypted DNS: DoH vs. DoT"
+    component: dns_security_modern
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dns_encrypted
+      section: encrypted_dns
+
+  - type: visualization
+    title: "Split DNS"
+    component: dns_security_modern
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dns_split
+      section: split_dns
+
+  - type: visualization
+    title: "DNS and the modern Internet"
+    component: dns_security_modern
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dns_modern
+      section: dns_cdn_modern
+
+  # ===========================================================================
+  # DIAGNOSIS
+  # ===========================================================================
+  - type: visualization
+    title: "DNS troubleshooting workflow"
+    component: dns_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: dns_workflow
+      section: workflow
+
+  - type: visualization
+    title: "nslookup workshop"
+    component: dns_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: dns_nslookup
+      section: nslookup_workshop
+
+  - type: visualization
+    title: "Guided incident: resolver unreachable"
+    component: dns_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: dns_incident_unreachable
+      section: guided_incident_unreachable
+
+  - type: visualization
+    title: "Guided incident: NXDOMAIN"
+    component: dns_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: dns_incident_nxdomain
+      section: guided_incident_nxdomain
+
+  - type: visualization
+    title: "Guided incident: wrong record"
+    component: dns_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: dns_incident_wrong_record
+      section: guided_incident_wrong_record
+
+  - type: visualization
+    title: "Guided incident: stale cache"
+    component: dns_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: dns_incident_stale
+      section: guided_incident_stale
+
+  - type: visualization
+    title: "Trace this website"
+    component: dns_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: dns_synthesis
+      section: final_synthesis
+
+  - type: challenge
+    title: "Is DNS the Problem?"
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 6
+    description: >
+      The website isn't loading. Investigate DNS resolution status, cache state, IP connectivity,
+      and firewall status - in whatever order you choose - and determine whether DNS is actually
+      the problem.
+    instructions:
+      - "Nothing is pre-labeled - it might not be DNS at all."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: dns_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: dns_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: DNS Hierarchy and Resolution"
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A consolidated reference for this Workshop's core concepts.
+    sections:
+      - title: "Hierarchy and roles"
+        content: >
+          **Root** servers refer resolvers toward the right TLD. **TLD** servers refer resolvers
+          toward the right domain's authoritative servers. **Authoritative** servers hold the
+          actual source-of-truth records for their zone. A **recursive resolver** does this
+          hierarchy-walking on the client's behalf - the client itself rarely contacts root/TLD/
+          authoritative servers directly.
+      - title: "Recursive vs. iterative, caching, and TTL"
+        content: >
+          **Recursive**: client-to-resolver, one question, one final answer. **Iterative**:
+          resolver-to-servers, each step either answers or refers onward. A resolver **caches**
+          answers for their **TTL** (time to live, in seconds) - once expired, a fresh lookup is
+          required. Authoritative data can change immediately while cached answers remain valid
+          until TTL expiry.
+
+  - type: concept
+    title: "📚 Reference: Records and Failures"
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Reference material for record types and failure diagnosis.
+    sections:
+      - title: "Record types"
+        content: >
+          **A**/**AAAA** map a name to an IPv4/IPv6 address. **CNAME** aliases one name to
+          another (never an IP directly). **NS** identifies a zone's authoritative servers. **MX**
+          identifies mail servers, with lower preference values preferred. **TXT** stores arbitrary
+          text for verification/policy purposes. **PTR** maps an IP back to a name via
+          in-addr.arpa. **SOA** carries a zone's own administrative details.
+      - title: "Failure modes and troubleshooting"
+        content: >
+          **NXDOMAIN**: the name genuinely doesn't exist. **SERVFAIL**: resolution failed for some
+          reason (upstream failure, validation failure, timeout, or DNSSEC failure among others) -
+          not one single fixed cause. **Timeout**: no response at all. DNS failure, routing
+          failure, and firewall/service failure are genuinely separate layers requiring separate
+          diagnosis - DNS working doesn't guarantee connectivity, and connectivity working doesn't
+          guarantee DNS was ever the problem in the first place.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A dedicated correction for beliefs this Workshop directly contradicts.
+    sections:
+      - title: "\"DNS is the Internet\""
+        content: "**False.** DNS is a naming/lookup system the Internet depends on - it doesn't transmit content itself."
+      - title: "\"DNS converts every name directly into one IP address\""
+        content: "**Not necessarily.** CNAME chains, multiple A/AAAA records, and non-address record types (MX, TXT, NS) all show this isn't the whole picture."
+      - title: "\"DNS and DHCP are the same thing\""
+        content: "**False.** DHCP can provide DNS *configuration* (which resolver to use) - it doesn't perform DNS resolution itself."
+      - title: "\"DNS always uses UDP\""
+        content: "**False.** TCP/53 is used for larger responses, zone transfers, and other cases."
+      - title: "\"The client directly contacts the root server every time\""
+        content: "**Usually false.** The recursive resolver does the iterative hierarchy-walking on the client's behalf, and caching commonly avoids even that."
+      - title: "\"A DNS cache is always wrong/stale\""
+        content: "**False.** Caching is the normal, intended behavior - it's only a problem when an entry outlives its usefulness after a real change, within its own TTL window."
+      - title: "\"TTL is the same as IP packet TTL\""
+        content: "**False.** DNS TTL is a caching-duration concept for a DNS record; IP TTL is an unrelated hop-limiting field."
+      - title: "\"CNAME stores an IP address\""
+        content: "**False.** CNAME points to another *name*, which then gets resolved in turn."
+      - title: "\"MX points to an IP address\""
+        content: "**False.** MX points to a mail-hostname target, which itself needs to be resolved."
+      - title: "\"NXDOMAIN means the DNS server is down\""
+        content: "**False.** NXDOMAIN is a valid, complete answer - the server responded; the name just doesn't exist."
+      - title: "\"SERVFAIL means the domain doesn't exist\""
+        content: "**False.** That's NXDOMAIN's job - SERVFAIL means something went wrong during resolution itself."
+      - title: "\"DNSSEC encrypts DNS\""
+        content: "**False.** DNSSEC provides authenticity/integrity via signatures - not confidentiality."
+      - title: "\"DoH/DoT make DNS completely private\""
+        content: "**Not necessarily.** Other metadata (like connection timing and destination) can remain visible even with encrypted DNS."
+      - title: "\"Changing DNS changes your Internet connection itself\""
+        content: "**False.** DNS resolution and IP connectivity are separate processes - exactly the distinction the DNS-vs-connectivity section taught directly."
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive"
+    journey:
+      title: "🌐 Where Does the Internet Find a Website?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Optional context connecting DNS to large-scale and modern deployments - none of this is
+      required to understand the core skills already covered.
+    sections:
+      - title: "Scale and distribution"
+        content: >
+          **Anycast DNS** lets many physically distributed servers answer for the same address,
+          routed to whichever is topologically nearest. **CDN DNS strategies** and **geo-aware
+          DNS** return different answers by requester location, directing users toward nearby
+          infrastructure. **DNS64** helps bridge IPv6-only clients to IPv4-only services
+          conceptually.
+      - title: "Enterprise and operational context"
+        content: >
+          **DNS-based service discovery** lets applications find services by name rather than
+          hardcoded addresses. **Enterprise forwarding** and **internal caching hierarchies** let
+          organizations manage internal DNS traffic efficiently. **Negative caching** (from the SOA
+          record's negative TTL) avoids repeatedly re-querying for names that don't exist.
+
+  - type: completion
+    title: "DNS Workshop Complete"
+    content: >
+      ✓ DNS purpose and the naming/addressing gap it bridges
+
+      ✓ Hostnames, domains, and FQDNs
+
+      ✓ The DNS hierarchy: root, TLD, authoritative
+
+      ✓ Recursive resolvers and recursive vs. iterative resolution
+
+      ✓ Caching and TTL
+
+      ✓ A, AAAA, CNAME, NS, MX, TXT, PTR, SOA records
+
+      ✓ DNS zones
+
+      ✓ NXDOMAIN, SERVFAIL, and timeout
+
+      ✓ DNS message structure and flags
+
+      ✓ DHCP, NAT, and firewall relationships
+
+      ✓ DNSSEC, DoH/DoT, and split DNS
+
+      ✓ Systematic DNS troubleshooting with nslookup
+
+
+      You now know what happens between typing a website name and obtaining the address needed to
+
+      connect to the service.
+
+
+      But we've mostly been working with IPv4. Modern networks also need to handle a much larger
+
+      addressing system.
+    next_action: "Continue to the next learning experience when you're ready."

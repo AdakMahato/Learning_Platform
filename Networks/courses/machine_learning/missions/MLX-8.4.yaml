@@ -1,0 +1,233 @@
+id: MLX-8.4
+
+type: investigation
+
+arc: "Arc 8 — The Complete Workflow"
+
+experience_number: "8.4"
+
+experience_index_in_arc: 4
+
+experience_count_in_arc: 6
+
+title: "Build, Compare, and Validate"
+
+short_description: "A model producing a number doesn't mean it deserves your trust. Earn that trust with evidence, in the right order."
+
+difficulty: advanced
+
+estimated_time: 58
+
+prerequisites: []
+
+objectives:
+  - "Establish and beat a majority-class baseline computed from training data only."
+  - "Use cross-validation, not the test set, to select between candidate models and settings."
+  - "Explain a threshold as a hyperparameter that changes decisions without changing the underlying model."
+  - "Protect the test set until every selection decision is finalized, then check it exactly once."
+  - "Make a deploy/pilot/revise/reject/collect-more-data decision backed by evidence, not the single highest score."
+
+concepts:
+  - "Baseline"
+  - "Hyperparameter"
+  - "Cross-validation"
+  - "Test-set protection"
+  - "Model decision"
+
+stages:
+  - type: text
+    title: "Confirm the Task"
+    content: "16 training orders, 4 held-out test orders, correctly stratified. Before building anything: why does this remain a classification problem?"
+  - type: question
+    question: "Explain, in your own words, why 'will this delivery be late?' is classification and not regression, clustering, or association - using the actual target column."
+    feedback: >
+      delivery_status is a category (late/on-time), not a number, which rules out regression. A real
+      labeled target exists, which rules out clustering and association (both are unsupervised - no target
+      at all). Classification is the only formulation that matches both facts about this specific column.
+
+  - type: text
+    title: "The Baseline, Computed From Training Data Only"
+    content: >
+      Of the 16 TRAINING orders, 10 are on-time and 6 are late - so the majority-class baseline predicts
+      "on-time" for everyone. Note this baseline is fit on training data only, exactly like every other
+      preprocessing decision - not recomputed from the full 20-row dataset.
+  - type: question
+    question: "Applying 'always predict on-time' to the 4 test orders (true labels: on-time, late, late, on-time) - what's the baseline's test accuracy? Show the arithmetic."
+    feedback: >
+      2 correct out of 4 (the two actual on-time orders) = 2/4 = **50%**. Any real model needs to clearly
+      beat this - and, per Arc 5, also needs real recall on the late class, which this baseline gets 0% of
+      by construction.
+
+  - type: concept
+    title: "One Model Family, Several Settings"
+    content: >
+      Per this course's toolkit: **LogisticRegression** is the method for this problem (Arc 5). The
+      question now isn't "which brand-new algorithm" - it's which SETTINGS of this one method actually
+      deserve to be tested.
+
+  - type: concept
+    title: "Hyperparameter"
+    content: >
+      **A hyperparameter is a setting chosen before or alongside fitting that influences how the method
+      behaves** - it's not learned from data the way a coefficient is; you choose it.
+    sections:
+      - title: "Examples you already know"
+        content: "Polynomial degree (Arc 4). Classification threshold (Arc 5). K, the number of clusters (Arc 6). Minimum support (Arc 7). Every one of these changes the method's behavior without being a different algorithm."
+
+  - type: text
+    title: "Choosing a Validation Strategy"
+    content: "16 training rows is not a lot - a single validation split would hold out maybe 3-4 rows, awfully sensitive to exactly which ones land there."
+  - type: choice
+    question: "Given only 16 training rows, which validation strategy makes more sense here?"
+    options:
+      - "Cross-validation - every row gets a validation turn, giving a more stable estimate than one small fixed split"
+      - "A single validation split - simpler is always better"
+    correct: 0
+    feedback_correct: "Right - with this little data, a single held-out validation slice would be extremely sensitive to which few rows happened to land in it. Cross-validation uses every row for both training and validation, just never at the same time."
+    feedback_incorrect: "With only 16 rows, a single validation split is exactly the fragile case Arc 4.3 warned about. Cross-validation is the safer choice here."
+
+  - type: visualization
+    title: "Compare Baseline vs. LogisticRegression, Using Validation Only"
+    component: ml_validation_lab
+    require_completion: true
+    config:
+      instance_id: ml084_select
+      mode: model_select
+      lower_is_better: false
+      column_label: accuracy
+      models:
+        - {name: "Baseline (majority class)", train: 0.625, validation: 0.625, test: 0.5}
+        - {name: "LogisticRegression (distance, promised_days, order_value, age)", train: 1.0, validation: 0.875, test: 1.0}
+
+  - type: question
+    question: "Have you looked at the test column above yet, before locking in your model choice?"
+    feedback: >
+      No - and that's the entire point. The choice between baseline and LogisticRegression was made using
+      training/validation numbers only. Test stayed hidden until after that choice was locked in, exactly
+      like MLX-4.3's rule: validation selects, test evaluates, never the other way around.
+
+  - type: text
+    title: "Step Through the Cross-Validation"
+    content: "The LogisticRegression pipeline's 4-fold cross-validation on the 16 training rows, computed for real:"
+  - type: visualization
+    title: "4 Folds, Real Scores"
+    component: ml_validation_lab
+    require_completion: true
+    config:
+      instance_id: ml084_kfold
+      mode: kfold
+      fold_examples:
+        - ["O003", "O009", "O013", "O020"]
+        - ["O001", "O007", "O016", "O018"]
+        - ["O005", "O011", "O014", "O002"]
+        - ["O004", "O006", "O008", "O010"]
+      fold_scores: [0.75, 1.0, 0.75, 1.0]
+
+  - type: question
+    question: "The mean cross-validation accuracy came out to 0.875. Is that the SAME number as the model's eventual test accuracy? Should it be?"
+    feedback: >
+      They don't have to match exactly, and here they don't (0.875 CV mean vs. the test result you're about
+      to reveal) - cross-validation estimates how the model tends to perform across different training/validation
+      splits; the test set is one specific, independent sample. Being in the same ballpark is reassuring;
+      being identical was never guaranteed or required.
+
+  - type: text
+    title: "Reveal the Final Test Result"
+    content: "Go back to the model comparison tool above and click 'Reveal test results' now, if you haven't already."
+  - type: question
+    question: "The test accuracy came out to 100% (4/4) - on only 4 examples. Does this number alone mean the model is deployment-ready?"
+    feedback: >
+      Not by itself. A perfect score on just 4 test examples is genuinely encouraging - it beat the 50%
+      baseline by a wide margin and roughly matches the 0.875 cross-validation estimate - but 4 examples is
+      a very small sample. A single unusual future order could easily produce a wrong prediction that this
+      tiny test set had no chance to reveal. Small-sample test results deserve real evidence-based
+      confidence, not blind trust in a clean-looking number.
+
+  - type: text
+    title: "The Threshold Decision"
+    content: >
+      At the default 0.5 threshold, all 4 predictions were correct. Raising the threshold to 0.95 (only
+      flag a delivery as "late" when the model is extremely confident) changes the decisions actually
+      produced, using the exact same fitted model.
+  - type: visualization
+    title: "Same Model, Two Thresholds"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml084_thresh_prec
+      metric: precision
+      mode: worked
+      inputs: {tp: 1, fp: 0}
+  - type: visualization
+    title: "Recall at the Stricter Threshold"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml084_thresh_rec
+      metric: recall
+      mode: worked
+      inputs: {tp: 1, fn: 1}
+  - type: question
+    question: "At threshold=0.95: accuracy dropped to 75%, precision stayed at 100%, but recall dropped to 50% (missing one real late delivery). At threshold=0.5: all three were 100%. Which threshold would you actually deploy, and why?"
+    feedback: >
+      A defensible answer picks 0.5 here, specifically BECAUSE it achieved both perfect precision AND
+      perfect recall on this test set - there's no cost tradeoff pushing toward the stricter 0.95 threshold
+      when the looser one already avoids both false alarms and missed late deliveries. A learner who
+      instead argues for 0.95 because "missing a false alarm is costly here" should also be considered
+      correct if they name a real cost story - the point is that the threshold is a DELIBERATE choice with
+      a real consequence, not a default left at 0.5 by habit.
+
+  - type: text
+    title: "The Decision"
+    content: "Baseline: beaten (50% → 87.5% CV / 100% test). Validation and test evidence roughly agree. Test set was protected until the very end."
+  - type: choice
+    question: "What would you actually recommend to ShopFast?"
+    options:
+      - "Pilot - the evidence is genuinely strong (clear baseline improvement, validation/test agreement), but a 4-row test set is too small to justify immediate full deployment without a wider trial"
+      - "Deploy immediately, full-scale - the test accuracy was 100%"
+      - "Reject - a model this simple can't be trusted"
+    correct: 0
+    feedback_correct: >
+      Right - this is the evidence-proportionate answer. A perfect small-sample test score is real evidence,
+      not proof; a staged pilot lets ShopFast confirm the result on more orders before betting the whole
+      operation on it.
+    feedback_incorrect: >
+      100% test accuracy on just 4 rows is encouraging but not sufficient grounds for immediate full
+      deployment, and the result is far too strong (already clearing the baseline by a wide, validation-backed
+      margin) to simply reject. A staged pilot matches the actual strength and limits of this evidence.
+
+  - type: text
+    title: "Decision Log"
+    content: "Record the reasoning behind your recommendation - this becomes part of the permanent record for this investigation."
+  - type: visualization
+    title: "Log the Decision"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: ml084_decisionlog
+      mode: log
+      labels: {decision: "What did we choose?", reason: "Why?", evidence: "What evidence supported it?", risk: "What uncertainty remains?"}
+      min_entries: 1
+
+  - type: completion
+    title: "YOU CAN NOW SELECT AND VALIDATE A MODEL RESPONSIBLY"
+    content: >
+      ✓ Beat a majority-class baseline computed from training data only, not the full dataset
+
+      ✓ Chose cross-validation over a single split given the small dataset size
+
+      ✓ Compared candidates using validation only, keeping test hidden until after the choice was locked
+
+      ✓ Stepped through real 4-fold cross-validation and interpreted the mean honestly
+
+      ✓ Recognized that a perfect small-sample test score is evidence, not proof
+
+      ✓ Treated the classification threshold as a genuine hyperparameter decision with real consequences
+
+      ✓ Recommended a pilot instead of either blind deployment or reflexive rejection
+
+
+      A model producing a score doesn't mean we're finished. Investigate what could still go wrong.
+
+
+      Continuing this investigation: **Something Went Wrong**

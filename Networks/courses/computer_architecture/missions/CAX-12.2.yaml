@@ -1,0 +1,129 @@
+id: CAX-12.2
+type: investigation
+arc: Arc 12 — Two CPUs, One Machine
+experience_number: '12.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: How Do the CPUs Talk?
+short_description: Core 0, Core 1, and DMA all want memory at once. Run real shared-bus, crossbar, and multistage interconnects, compare their tradeoffs, and find out whether 1.2 GB/s of demand can fit through a 1 GB/s bus.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - CAX-12.1
+objectives:
+  - Explain why a shared interconnect needs a real mechanism to mediate simultaneous demand.
+  - Run real shared-bus, crossbar, and multistage interconnect simulations and compare their tradeoffs.
+  - Compute whether combined core demand fits within a stated interconnect bandwidth.
+  - Distinguish latency from throughput explicitly.
+concepts:
+  - Interconnect
+  - Shared Bus (Interconnect Topology)
+  - Crossbar
+  - Multistage Interconnect
+  - Interconnect Bandwidth
+  - Interconnect Latency
+  - Interconnect Contention
+stages:
+  - type: text
+    title: "Two Engines, One Question: How Do They Talk?"
+    content: >
+      Core 0 and Core 1 can both reach the same shared memory. That raises an immediate question: can they both
+      reach it at the same instant, at full speed, with no coordination at all?
+
+  - type: visualization
+    title: "Can Everyone Reach Memory at Once?"
+    component: multicore_interconnect_lab
+    require_completion: true
+    config:
+      instance_id: cax12_2_intro
+      mode: shared_resource_intro
+
+  - type: visualization
+    title: "Shared Bus"
+    component: multicore_interconnect_lab
+    require_completion: true
+    config:
+      instance_id: cax12_2_bus
+      mode: shared_bus_demo
+      demands:
+        Core 0: 600
+        Core 1: 600
+        DMA: 300
+      capacity: 1000
+
+  - type: visualization
+    title: "Crossbar"
+    component: multicore_interconnect_lab
+    require_completion: true
+    config:
+      instance_id: cax12_2_crossbar
+      mode: crossbar_demo
+      demands:
+        Core 0: 600
+        Core 1: 600
+      capacity_per_path: 800
+
+  - type: visualization
+    title: "Multistage Interconnect"
+    component: multicore_interconnect_lab
+    require_completion: true
+    config:
+      instance_id: cax12_2_multistage
+      mode: multistage_demo
+      demands:
+        Core 0: 600
+        Core 1: 600
+      capacity: 1000
+      stages: 2
+
+  - type: visualization
+    title: "Three Tradeoffs, No Universal Winner"
+    component: multicore_interconnect_lab
+    require_completion: true
+    config:
+      instance_id: cax12_2_comparison
+      mode: comparison_table
+
+  - type: visualization
+    title: "Can Both Sustain Their Full Demand?"
+    component: multicore_interconnect_lab
+    require_completion: true
+    config:
+      instance_id: cax12_2_bandwidth
+      mode: bandwidth_numerical
+      capacity: 1000
+      demands:
+        Core 0: 600
+        Core 1: 600
+
+  - type: choice
+    question: "Interconnect bandwidth = 1 GB/s. Core 0 demands 600 MB/s. Core 1 demands 600 MB/s. Can both sustain their full demand simultaneously?"
+    options:
+      - "Yes - 1.2 GB/s is close enough"
+      - "No - combined demand (1.2 GB/s) exceeds the 1 GB/s capacity"
+    correct: 1
+    explanation: >
+      600 + 600 = 1200 MB/s demanded against 1000 MB/s capacity - genuinely oversubscribed. Additional compute
+      resources are useless if communication becomes the bottleneck.
+
+  - type: visualization
+    title: "Latency vs. Throughput"
+    component: multicore_interconnect_lab
+    require_completion: true
+    config:
+      instance_id: cax12_2_latency
+      mode: latency_vs_throughput
+
+  - type: completion
+    title: "The Interconnect Is a Shared, Finite Resource"
+    content: >
+      ✓ Explained why a shared interconnect needs a mediating mechanism
+
+      ✓ Ran real shared-bus, crossbar, and multistage interconnect simulations
+
+      ✓ Computed whether combined core demand fits within stated bandwidth
+
+      ✓ Distinguished latency from throughput
+
+      Both cores can now reach memory - and reach the same location. What if they both change it? Continuing this
+      investigation: **Two CPUs Just Broke My Program**.

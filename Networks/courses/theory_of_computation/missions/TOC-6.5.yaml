@@ -1,0 +1,117 @@
+id: TOC-6.5
+type: workshop
+arc: Arc 6 — Turn One Machine Into Another
+experience_number: '6.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 6
+title: Turn a DFA Back into a Regex
+short_description: A DFA edge carries one symbol - but eliminating a state means one surviving edge must summarize many paths at once. Meet the GNFA, and state elimination.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-6.4
+objectives:
+  - Explain why a GNFA's edges carry full regular expressions, not single symbols.
+  - Normalize a DFA into GNFA form, including the new start/final states and ∅ for absent paths.
+  - Derive the elimination formula direct(i,j) | incoming(i,k).loop(k)*.outgoing(k,j) from the graph itself.
+  - Explain why different elimination orders can change the resulting expression but never the language.
+concepts:
+  - GNFA
+  - Regex-Labeled Edge
+  - Path Expression
+  - State Elimination
+  - Elimination Order
+stages:
+  - type: visualization
+    title: "Why Ordinary Edges Are Too Limited"
+    component: gnfa_workbench
+    require_completion: true
+    config:
+      mode: why_gnfa
+      instance_id: toc65_why
+
+  - type: visualization
+    title: "The GNFA"
+    component: gnfa_workbench
+    require_completion: true
+    config:
+      mode: gnfa_intro
+      instance_id: toc65_intro
+
+  - type: visualization
+    title: "Normalize to GNFA Form"
+    component: gnfa_workbench
+    require_completion: true
+    config:
+      mode: normalize
+      instance_id: toc65_normalize
+
+  - type: visualization
+    title: "What Edge Labels Mean"
+    component: gnfa_workbench
+    require_completion: true
+    config:
+      mode: edge_label_semantics
+      instance_id: toc65_semantics
+
+  - type: visualization
+    title: "Eliminate One State"
+    component: gnfa_workbench
+    require_completion: true
+    config:
+      mode: eliminate_one
+      instance_id: toc65_eliminate
+
+  - type: visualization
+    title: "Loop Handling — Why (R_kk)*"
+    component: gnfa_workbench
+    require_completion: true
+    config:
+      mode: loop_handling
+      instance_id: toc65_loop
+
+  - type: visualization
+    title: "Direct + Indirect + Parallel Paths"
+    component: gnfa_workbench
+    require_completion: true
+    config:
+      mode: direct_plus_indirect
+      instance_id: toc65_directindirect
+
+  - type: visualization
+    title: "Elimination Order"
+    component: gnfa_workbench
+    require_completion: true
+    config:
+      mode: elimination_order
+      instance_id: toc65_order
+
+  - type: visualization
+    title: "Complete Small Example"
+    component: gnfa_workbench
+    require_completion: true
+    config:
+      mode: complete_example
+      instance_id: toc65_complete
+
+  - type: visualization
+    title: "Verify the Final Regex"
+    component: gnfa_workbench
+    require_completion: true
+    config:
+      mode: verify_final_regex
+      instance_id: toc65_verify
+
+  - type: completion
+    title: "Turn a DFA Back into a Regex — Complete"
+    content: >
+      ✓ Normalized a DFA into GNFA form, with genuine regex-labeled edges
+
+
+      ✓ Derived the elimination formula from the graph itself: direct | incoming · loop* · outgoing
+
+
+      ✓ Confirmed different elimination orders can change the expression, never the language
+
+      You have now traveled the entire pipeline in both directions: regex to machine, and machine back to
+      regex. Next: carry one new language through the complete round trip yourself.

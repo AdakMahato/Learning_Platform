@@ -1,0 +1,104 @@
+id: CC-3.7
+type: workshop
+arc: Arc 3 — Making Sense of Structure
+experience_number: '3.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: From Tree to Meaningful Structure
+short_description: The parse tree faithfully records syntax. Is that really the representation the compiler wants to work with? Build the real AST.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Distinguish meaningful program content from grammar-only scaffolding in a real concrete parse tree.
+  - Build real ForgeLang AST nodes and verify the genuine parse-tree-to-AST transform.
+  - Confirm source spans propagate correctly from tokens through the tree into the AST.
+concepts:
+  - Abstract Syntax Tree
+  - AST Node
+  - AST Schema
+  - Parse-Tree-to-AST Transformation
+  - Source Span
+stages:
+  - type: visualization
+    title: "The Concrete Tree Explosion"
+    component: cc_arc3_ast_workshop
+    require_completion: true
+    config:
+      mode: concrete_tree_explosion
+
+  - type: visualization
+    title: "What Actually Matters?"
+    component: cc_arc3_ast_workshop
+    require_completion: true
+    config:
+      mode: what_matters
+
+  - type: visualization
+    title: "Introduce AST"
+    component: cc_arc3_ast_workshop
+    require_completion: true
+    config:
+      mode: introduce_ast
+
+  - type: visualization
+    title: "What Disappeared?"
+    component: cc_arc3_ast_workshop
+    require_completion: true
+    config:
+      mode: what_disappeared
+
+  - type: visualization
+    title: "AST Node Types"
+    component: cc_arc3_ast_workshop
+    require_completion: true
+    config:
+      mode: ast_node_types
+
+  - type: visualization
+    title: "Binary Expression"
+    component: cc_arc3_ast_workshop
+    require_completion: true
+    config:
+      mode: binary_expression
+
+  - type: visualization
+    title: "AST Construction Workshop"
+    component: cc_arc3_ast_workshop
+    require_completion: true
+    config:
+      mode: ast_construction_workshop
+
+  - type: visualization
+    title: "Source Spans"
+    component: cc_arc3_ast_workshop
+    require_completion: true
+    config:
+      mode: source_spans
+
+  - type: visualization
+    title: "AST Inspector"
+    component: cc_arc3_ast_workshop
+    require_completion: true
+    config:
+      mode: ast_inspector
+
+  - type: visualization
+    title: "AST Construction Challenge"
+    component: cc_arc3_ast_workshop
+    require_completion: true
+    config:
+      mode: ast_construction_challenge
+
+  - type: completion
+    title: "From Tree to Meaningful Structure: Complete"
+    content: >
+      ✓ Separated meaningful program content from grammar-only scaffolding
+
+
+      ✓ Verified the real parse-tree-to-AST transform against hand-specified expectations
+
+
+      ✓ Confirmed source spans propagate correctly into the AST
+
+
+      Next: the integrated Arc 3 capstone - diagnose, repair, transfer, and hand off.

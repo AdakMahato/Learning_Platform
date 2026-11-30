@@ -1,0 +1,253 @@
+id: CAX-3.4
+type: investigation
+arc: Arc 3 — Build the Machine's Calculator
+experience_number: '3.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 7
+title: "RTL and Microoperations: One Notation, Four Kinds of Operation"
+short_description: R2 ← R1 already made sense by ear. Now it becomes a precise notation - Register Transfer Language - and a compact laboratory over every kind of microoperation RTL can describe.
+difficulty: intermediate
+estimated_time: 70
+prerequisites:
+  - CAX-3.3
+objectives:
+  - Read and write Register Transfer Language (RTL) notation for a sequence of transfers.
+  - Explain RTL as a notation for elementary register-level operations, not a programming language.
+  - Define microoperation and identify one from an RTL line.
+  - Classify a microoperation as transfer, arithmetic, logic, or shift from its RTL notation.
+  - Operate every arithmetic, logic, and shift microoperation this arc introduces, predicting before running each one.
+  - Explain why an arithmetic right shift preserves the sign bit and why shifts are not always exact multiply/divide.
+concepts:
+  - RTL
+  - Microoperation
+  - Arithmetic Microoperation
+  - Logic Microoperation
+  - Shift Microoperation
+stages:
+  - type: text
+    title: You Already Speak This Language
+    content: >
+      `R3 ← R1` is already something you can read and predict correctly - the last investigation proved that. This investigation gives that
+      notation a name and a bit more precision: **Register Transfer Language (RTL)**, a compact way of describing exactly what happens to
+      register contents in one cycle.
+
+  - type: visualization
+    title: Step through an RTL program
+    component: register_system_lab
+    require_completion: true
+    config:
+      instance_id: cax3_4_rtl
+      mode: rtl_trace
+      width: 8
+      initial:
+        R1: 7
+        R2: 5
+        R3: 0
+      program:
+        - rtl: "R3 ← R1"
+          dest: R3
+          op: TRANSFER
+          src_a: R1
+          src_b: null
+        - rtl: "R3 ← R3 + R2"
+          dest: R3
+          op: ADD
+          src_a: R3
+          src_b: R2
+        - rtl: "R4 ← R3"
+          dest: R4
+          op: TRANSFER
+          src_a: R3
+          src_b: null
+
+  - type: concept
+    title: RTL Is a Notation, Not a Programming Language
+    content: >
+      RTL describes elementary register-level operations and transfers - what moves where, and what (if anything) gets computed along the way.
+      It has no loops, no functions, no variables beyond register names, and no general-purpose computation model. It exists purely to describe
+      one cycle's worth of register-level behavior, precisely and compactly.
+    sections:
+      - title: "R3 ← R1 + R2: a transformation can happen DURING a transfer"
+        content: >
+          Once the datapath provides a path for it, a single RTL line can both compute a value and store it in one cycle - `R3 ← R1 + R2` means
+          "compute R1 + R2 right now, and load that result into R3 at this cycle's edge." Nothing about the transfer notation changed; the
+          datapath simply made a transformation available along the way.
+
+  - type: choice
+    question: What is the most accurate description of RTL?
+    options:
+      - A general-purpose programming language for writing software
+      - A compact notation for describing register-level transfers and the operations that can accompany them
+      - A hardware description language used only for building the ALU
+    correct: 1
+    explanation: >
+      RTL's entire job is describing what a register-level operation does, in one cycle - it is deliberately not expressive enough to be a
+      programming language, and that's a feature, not a limitation, for what it's used for.
+
+  - type: concept
+    title: Microoperation, Introduced
+    content: >
+      Every single RTL line you just traced - `R3 ← R1`, `R3 ← R3 + R2`, `R4 ← R3` - is one **microoperation**: a basic operation performed on
+      register-held data, in one cycle. A large computation is eventually broken down into a sequence of many of these.
+    sections:
+      - title: What this arc will NOT yet cover
+        content: >
+          How a large instruction actually gets decoded into its specific sequence of microoperations, and how a control unit decides which
+          microoperation happens on which cycle, are both real questions - and both belong to later material, not this investigation. Here, the
+          concept is simply: a microoperation is one basic register-level step, and a sequence of them accomplishes something bigger.
+
+  - type: choice
+    question: Which of these is the most accurate definition of a microoperation?
+    options:
+      - Exactly the same thing as one full machine instruction
+      - A basic operation performed on register-held data, in one cycle
+      - Any operation performed anywhere in the computer, at any timescale
+    correct: 1
+    explanation: >
+      A machine instruction is typically decomposed into SEVERAL microoperations - conflating the two skips over exactly the decomposition idea
+      this concept exists to introduce. A microoperation is deliberately the smaller, more basic unit.
+
+  - type: visualization
+    title: "A Second RTL Program: One Source, Two Destinations"
+    component: register_system_lab
+    require_completion: true
+    config:
+      instance_id: cax3_4_rtl_fanout
+      mode: rtl_trace
+      width: 8
+      initial:
+        R1: 9
+        R2: 0
+        R3: 0
+      program:
+        - rtl: "R2 ← R1"
+          dest: R2
+          op: TRANSFER
+          src_a: R1
+          src_b: null
+        - rtl: "R3 ← R1"
+          dest: R3
+          op: TRANSFER
+          src_a: R1
+          src_b: null
+
+  - type: concept
+    title: You Can Now Read and Write RTL
+    content: >
+      ✓ Read and traced a 3-line RTL program cycle by cycle, with the full register-state snapshot at each step
+
+
+      ✓ Explained RTL as a notation for elementary register-level operations - explicitly not a programming language
+
+
+      ✓ Defined microoperation and correctly distinguished it from a full machine instruction
+
+
+      ✓ Traced a second, structurally different RTL program - one source (R1) feeding two separate destinations (R2, then R3) across two
+      cycles, with R1 itself never changing, exactly like Experience 3.3's fan-out case
+
+  - type: text
+    title: What These Small Operations Actually Do
+    content: >
+      Notation and a program are one thing - but what are the actual small operations RTL lines can perform? That's what comes next.
+
+  - type: text
+    title: A Small, Precise Toolbox
+    content: >
+      Microoperations come in a small number of well-defined kinds. This investigation is a compact laboratory over all of them - run each one
+      on real register values, predict before you see the result, and inspect exactly which bits changed and why.
+
+  - type: visualization
+    title: Run any microoperation
+    component: microoperation_lab
+    require_completion: true
+    config:
+      instance_id: cax3_5_ops
+      mode: operations
+      width: 8
+      r1: 13
+      r2: 5
+      show_classification_table: true
+
+  - type: concept
+    title: Four Classes of Microoperation
+    content: >
+      Every microoperation you just ran belongs to exactly one of four classes, distinguished by what it actually does to the bits.
+    sections:
+      - title: The four classes, with an RTL example each
+        content: |-
+          - **Transfer**: `R2 ← R1` - moves a value, computes nothing.
+          - **Arithmetic**: `R3 ← R1 + R2` - genuine binary arithmetic (add, subtract, increment).
+          - **Logic**: `R3 ← R1 AND R2` - bitwise Boolean operations, position by independent position.
+          - **Shift**: `R3 ← SHL R1` - repositions bits within the register, discarding one and inserting another.
+
+  - type: choice
+    question: Which class does `R3 ← R1 XOR R2` belong to?
+    options:
+      - Arithmetic - it produces a numeric-looking result
+      - Logic - it's a bitwise Boolean operation, position by independent position
+      - Transfer - the value moves into R3
+    correct: 1
+    explanation: >
+      XOR (like AND, OR, NOT) operates on each bit position completely independently of its neighbors, with no carrying between positions -
+      that's exactly what makes it a logic microoperation rather than an arithmetic one.
+
+  - type: concept
+    title: Shift Depth - What Gets Discarded, What Gets Inserted
+    content: >
+      A shift repositions every bit by one place and must decide two things: what falls OFF the register (discarded, gone), and what gets
+      inserted into the newly-empty position.
+    sections:
+      - title: Logical left shift
+        content: "`00101100` → `01011000` - the leftmost bit (0) is discarded, and a 0 is inserted on the right."
+      - title: Logical right shift
+        content: "`00101100` → `00010110` - the rightmost bit (0) is discarded, and a 0 is inserted on the left."
+      - title: Arithmetic right shift - why it's different
+        content: >
+          `11011000` → `11101100` - the sign bit is REPLICATED into the new position instead of inserting a plain 0. This is exactly Arc 1's
+          sign-extension idea, reused: zero-filling a negative value's top bit would silently flip its sign, so an arithmetic right shift
+          protects the sign the same way sign extension always has.
+
+  - type: choice
+    question: Why does an arithmetic right shift insert the sign bit instead of 0, specifically for negative values?
+    options:
+      - It's an arbitrary hardware convention with no particular reason
+      - "Because inserting 0 into the top bit of a negative two's-complement value would silently turn it positive - the same problem zero-filled sign extension had in Arc 1"
+      - Because 0 is reserved for logical shifts only
+    correct: 1
+    explanation: >
+      A two's-complement negative value's meaning depends on its sign bit; overwriting that bit with 0 changes the represented sign, not just
+      the magnitude - exactly the failure mode Arc 1's sign extension was built to avoid.
+
+  - type: text
+    title: A Shift Is Not Always Exact Multiplication or Division
+    content: >
+      A left shift often corresponds to multiplying by 2, and a right shift to dividing by 2 - but only when nothing meaningful gets discarded.
+      Fixed width means a left shift can discard a 1 bit right off the top, silently changing the value in a way that's nothing like multiplying
+      by 2 mathematically. Never assume a shift equals a multiply/divide without checking what, if anything, was actually thrown away.
+
+  - type: choice
+    question: "00101100 (44 decimal, 8-bit) is shifted left once, discarding a 0. Is the result equal to 44 x 2 = 88?"
+    options:
+      - "Yes - left shift always doubles the value"
+      - "Yes, in this specific case, because the discarded bit was 0 - but this would NOT hold if a 1 bit had been discarded instead"
+      - No, shifts never correspond to multiplication
+    correct: 1
+    explanation: >
+      This particular shift's discarded bit happened to be 0, so nothing meaningful was lost and the doubling holds - but that's a property of
+      THIS specific value, not a guarantee shifts provide in general.
+
+  - type: completion
+    title: A Working Toolbox of Microoperations
+    content: >
+      ✓ Classified microoperations into transfer, arithmetic, logic, and shift, from their RTL notation
+
+
+      ✓ Operated and predicted every microoperation this arc uses, with every discarded/inserted bit inspected directly
+
+
+      ✓ Explained arithmetic-right-shift sign preservation, and closed the "shift always equals multiply/divide" misconception
+
+
+      RTL can now describe real computation, one small step at a time. But R3 ← R1 + R2 raises an obvious question: what hardware actually
+      performs that addition? Continuing this investigation: **Build an Adder from Scratch**.

@@ -1,0 +1,110 @@
+id: CC-2.3
+type: workshop
+arc: Arc 2 — Teaching the Compiler to Read
+experience_number: '2.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Give the Pattern a Machine
+short_description: Turn regex patterns into real NFAs through genuine Thompson construction, then run and repair them.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Construct real NFA fragments for literals, alternation, and repetition via Thompson construction.
+  - Run an NFA step by step, exposing move and epsilon closure as separate, inspectable operations.
+  - Diagnose and repair a broken NFA using its own execution trace.
+concepts:
+  - Finite Automaton
+  - State
+  - Transition
+  - Accepting State
+  - NFA
+  - Epsilon Transition
+  - Epsilon Closure
+  - Thompson Construction
+stages:
+  - type: visualization
+    title: "The First Tiny Machine"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: first_tiny_machine
+
+  - type: visualization
+    title: "Multiple Paths"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: multiple_paths
+
+  - type: visualization
+    title: "Why OR Needs Branching"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: why_or_needs_branching
+
+  - type: visualization
+    title: "Epsilon Appears"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: epsilon_appears
+
+  - type: visualization
+    title: "Building Choice"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: building_choice
+
+  - type: visualization
+    title: "Building Repetition"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: building_repetition
+
+  - type: visualization
+    title: "Thompson Construction Workshop"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: thompson_workshop
+
+  - type: visualization
+    title: "Run the NFA"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: run_the_nfa
+
+  - type: visualization
+    title: "Epsilon Closure"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: epsilon_closure_stage
+
+  - type: visualization
+    title: "Repair the Broken NFA"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: repair_broken_nfa
+
+  - type: completion
+    title: "A Real Machine for Every Pattern"
+    content: >
+      ✓ Built real NFA fragments via genuine Thompson construction
+
+
+      ✓ Ran an NFA step by step - move and epsilon closure always shown separately
+
+
+      ✓ Formalized epsilon closure with a fully traceable example
+
+
+      ✓ Diagnosed and repaired a broken NFA using its own execution trace
+
+
+      Next: **Make the Reader Deterministic** - turn many active states into exactly one.

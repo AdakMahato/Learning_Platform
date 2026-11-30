@@ -1,0 +1,81 @@
+id: ML-015
+
+type: puzzle
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "A Model That Looks Smarter Than It Is"
+
+short_description: "Three models. One obvious-looking winner. Is it actually the right choice?"
+
+difficulty: intermediate
+
+estimated_time: 11
+
+prerequisites: []
+
+objectives:
+  - "Choose the strongest model based on generalization, not the highest training score."
+  - "Articulate the reasoning behind that choice, not just select an answer."
+
+concepts:
+  - "Generalization"
+  - "Training Performance"
+  - "Test Error"
+  - "Model Complexity"
+
+stages:
+  - type: text
+    title: "Three Candidates"
+    content: >
+      | | Train | Test |
+      |---|---|---|
+      | **Model A** | 72% | 71% |
+      | **Model B** | 99% | 70% |
+      | **Model C** | 82% | 80% |
+
+
+      Which of these three would you trust most, if you had to pick one to actually deploy?
+
+  - type: choice
+    question: "Which model would you trust most?"
+    options:
+      - "Model A — 72% / 71%"
+      - "Model B — 99% / 70%"
+      - "Model C — 82% / 80%"
+    correct: 2
+    explanation: >
+      Model C performs best on unseen data (80%, the highest test score of the three) and has a
+      small train/test gap (82% → 80%) - both signs of healthy generalization. Model B's 99%
+      training score looks the most impressive, but its test score (70%) is actually the lowest of
+      the three, and the huge gap (99% → 70%) is a red flag, not a strength.
+
+  - type: question
+    question: "Explain your reasoning: why isn't Model B's 99% training score enough to make it the best choice?"
+    feedback: >
+      A training score only tells you how well a model fits data it already saw. Model B's massive
+      train/test gap (29 points) is exactly the pattern you've now seen twice before, in The
+      Memorization Trap and Why Did the Error Change? - strong evidence it memorized rather than
+      generalized.
+
+  - type: concept
+    title: "The Misconception This Activity Targets"
+    content: >
+      **"Highest training score = best model."**
+    sections:
+      - title: "Why this is false"
+        content: >
+          Training score measures fit to known data. What actually matters for a model you'll use
+          on new, real cases is performance on data it hasn't seen - and a model with a smaller,
+          healthier gap between training and test performance is generally the safer bet, even with
+          a lower training score.
+
+  - type: completion
+    title: "You Chose Correctly - and Explained Why"
+    content: >
+      ✓ Chose the model with the best generalization, not the flashiest training score
+
+      ✓ Explained the reasoning, not just the answer
+
+
+      Next up: **The Complexity Dial**

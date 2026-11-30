@@ -1,0 +1,111 @@
+id: CC2-M4
+type: investigation
+arc: Arc 2 — Memory That Finds Its Way Back
+experience_number: '2.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Energy Is the Landscape
+short_description: Predict an energy change, define the Hopfield energy, hand-calculate the energy of the stored and damaged patterns, watch energy fall along a trace,
+  enumerate all 16 states, and see why settled does not mean right.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Calculate E(s) = −Σ_(i<j) w_ij s_i s_j for a given state.
+- Explain why one-unit asynchronous updates never raise the energy, and what that argument assumes.
+- Read an energy table over all 16 states.
+- Explain why a stable state need not be the intended memory.
+stages:
+- type: visualization
+  design_id: CC2-M4-S1
+  title: Predict the energy change
+  component: cc2_energy_lab
+  require_completion: true
+  config:
+    mode: energy_calculation
+    view: predict
+    intro: One asynchronous update will move the damaged cue toward the stored pattern. What do you expect to happen to a single number summarising the state?
+- type: visualization
+  design_id: CC2-M4-S2
+  title: Define the state energy
+  component: cc2_energy_lab
+  require_completion: true
+  config:
+    mode: energy_calculation
+    view: define
+    intro: Energy is a number assigned to a state by the weights. It is not heat, not temperature and not a measured physical quantity. Check that the two equivalent
+      forms agree.
+- type: visualization
+  design_id: CC2-M4-S3
+  title: Calculate the target energy
+  component: cc2_energy_lab
+  require_completion: true
+  config:
+    mode: energy_calculation
+    view: target
+    intro: Expand all six pair terms for the stored pattern and then take the energy.
+- type: visualization
+  design_id: CC2-M4-S4
+  title: Calculate the damaged-state energy
+  component: cc2_energy_lab
+  require_completion: true
+  config:
+    mode: energy_calculation
+    view: corrupt
+    intro: Do the same for the damaged cue. Watch the signs.
+- type: visualization
+  design_id: CC2-M4-S5
+  title: Compare before and after
+  component: cc2_energy_lab
+  require_completion: true
+  config:
+    mode: energy_trace
+    view: before_after
+    intro: Run the update order and read the energy after every step.
+- type: visualization
+  design_id: CC2-M4-S6
+  title: Walk the landscape
+  component: cc2_energy_lab
+  require_completion: true
+  config:
+    mode: state_space
+    view: walk
+    intro: All 16 bipolar states of the four-unit network, with computed energies. Select a state and compare its one-bit neighbours.
+- type: visualization
+  design_id: CC2-M4-S7
+  title: Descent, not destiny
+  component: cc2_energy_lab
+  require_completion: true
+  config:
+    mode: energy_trace
+    view: descent
+    intro: Start from any state. The energy never rises under one-unit updates - but where does each run end up?
+- type: visualization
+  design_id: CC2-M4-S8
+  title: Read a local minimum
+  component: cc2_energy_lab
+  require_completion: true
+  config:
+    mode: state_space
+    view: minimum
+    intro: Store two patterns in the same four units and inspect the stable states.
+- type: visualization
+  design_id: CC2-M4-S9
+  title: Energy calculation gate
+  component: cc2_energy_lab
+  require_completion: true
+  config:
+    mode: energy_calculation
+    view: calc
+    intro: 'Work one update completely: the field, the new state, the energy before and after, and the assumptions behind the claim.'
+- type: completion
+  title: A Landscape With More Than One Valley
+  content: '✓ E(s) = −Σ_(i<j) w_ij s_i s_j; the stored pattern has E = −1.5 and the damaged cue E = 0
+
+
+    ✓ One-unit asynchronous updates with symmetric weights and a zero diagonal never raise the energy
+
+
+    ✓ Energy descent shows settling - not which stable state is reached
+
+
+    *Next: make the settling go wrong on purpose.*'

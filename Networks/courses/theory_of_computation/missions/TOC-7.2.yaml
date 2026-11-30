@@ -1,0 +1,120 @@
+id: TOC-7.2
+type: investigation
+arc: Arc 7 — When Memory Runs Out
+experience_number: '7.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 6
+title: More States, Same Problem
+short_description: Is the problem just that our machine is too small? Test escalating finite budgets and discover that more states can postpone a collision without eliminating it.
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - TOC-7.1
+objectives:
+  - Test escalating finite state budgets against a growing family of histories.
+  - State and apply the pigeonhole principle to force a genuine collision.
+  - Explain why a collision alone never proves failure.
+  - Contrast an unbounded exact count with a genuinely finite modulo count.
+concepts:
+  - Pigeonhole Principle
+  - Finite Summary
+  - Distinguishable Histories
+  - Witness
+stages:
+  - type: visualization
+    title: "Escalating Budgets: 4, Then 8"
+    component: memory_budget_stress
+    require_completion: true
+    config:
+      mode: budget_4_and_8
+      instance_id: toc72_budget48
+
+  - type: visualization
+    title: "A Bigger Budget: 16"
+    component: memory_budget_stress
+    require_completion: true
+    config:
+      mode: budget_16
+      instance_id: toc72_budget16
+
+  - type: visualization
+    title: "The State-Budget Challenge"
+    component: memory_budget_stress
+    require_completion: true
+    config:
+      mode: state_budget_challenge
+      instance_id: toc72_challenge
+
+  - type: visualization
+    title: "Pigeonhole Pressure"
+    component: memory_budget_stress
+    require_completion: true
+    config:
+      mode: collision_visualization
+      instance_id: toc72_pigeonhole
+
+  - type: visualization
+    title: "Does the Collision Prove Failure?"
+    component: memory_budget_stress
+    require_completion: true
+    config:
+      mode: collision_proves_failure_check
+      instance_id: toc72_provefail
+
+  - type: visualization
+    title: "Run the Separator Search"
+    component: memory_budget_stress
+    require_completion: true
+    config:
+      mode: run_separator_search
+      instance_id: toc72_runsearch
+
+  - type: visualization
+    title: "A Genuinely Finite-Memory Comparison"
+    component: memory_budget_stress
+    require_completion: true
+    config:
+      mode: compare_finite_example
+      instance_id: toc72_compare
+
+  - type: visualization
+    title: "Exact Count vs Modulo Count"
+    component: memory_budget_stress
+    require_completion: true
+    config:
+      mode: compare_exact_vs_modulo
+      instance_id: toc72_exactvsmod
+
+  - type: visualization
+    title: "Formal Vocabulary"
+    component: memory_budget_stress
+    require_completion: true
+    config:
+      mode: vocabulary_intro
+      instance_id: toc72_vocab
+
+  - type: visualization
+    title: "Mission Synthesis"
+    component: memory_budget_stress
+    require_completion: true
+    config:
+      mode: mission_synthesis_bridge
+      instance_id: toc72_synthesis
+
+  - type: completion
+    title: "More States, Same Problem — Complete"
+    content: >
+      ✓ Tested escalating finite budgets (4, 8, 16+ states) against a growing history family
+
+
+      ✓ Applied the pigeonhole principle to force a genuine collision
+
+
+      ✓ Confirmed a collision alone never proves failure - a real separator is required
+
+
+      ✓ Contrasted an unbounded exact count with a genuinely finite modulo count
+
+      Adding more states can postpone a collision, but if the language needs arbitrarily many distinguishable
+      histories, every fixed finite machine eventually runs out. Next: what exactly makes two histories
+      require different states?

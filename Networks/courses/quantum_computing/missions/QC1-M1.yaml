@@ -1,0 +1,58 @@
+id: QC1-M1
+type: workshop
+arc: Arc 1 — The Complex-Amplitude Workshop
+experience_number: '1.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: Navigate the Complex Plane
+short_description: 'Arc 0 used amplitudes informally. In the workshop they become tools: you will add, multiply, conjugate
+  and measure complex numbers by hand, and see each operation on the complex plane.'
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Compute arithmetic, conjugate, modulus and argument of complex numbers, and distinguish |z| from |z|^2.
+stages:
+- type: visualization
+  design_id: M1-S1
+  title: 'S1: The complex plane'
+  component: qc_stage
+  config:
+    stage_id: QC1-M1-S1
+- type: visualization
+  design_id: M1-S2
+  title: 'S2: Adding complex numbers'
+  component: qc_stage
+  config:
+    stage_id: QC1-M1-S2
+  require_completion: true
+- type: visualization
+  design_id: M1-S3
+  title: 'S3: Multiplying complex numbers'
+  component: qc_stage
+  config:
+    stage_id: QC1-M1-S3
+  require_completion: true
+- type: visualization
+  design_id: M1-S4
+  title: 'S4: Conjugation and modulus'
+  component: qc_stage
+  config:
+    stage_id: QC1-M1-S4
+  require_completion: true
+- type: visualization
+  design_id: M1-S5
+  title: 'S5: Argument and quadrant'
+  component: qc_stage
+  config:
+    stage_id: QC1-M1-S5
+- type: visualization
+  design_id: M1-S6
+  title: 'S6: Error clinic - repair the broken solution'
+  component: qc_stage
+  config:
+    stage_id: QC1-M1-S6
+  require_completion: true
+- type: completion
+  title: QC1-M1 complete
+  content: You passed the 4 assessed gate(s) of this mission. Compute arithmetic, conjugate, modulus and argument of complex
+    numbers, and distinguish |z| from |z|^2.

@@ -1,0 +1,183 @@
+# UCS619 QC1-M6 - Outer Products and Matrix Construction
+# Source: UCS619_ARC1_DESIGN_CONTRACTED.md section 3 (QC1-M6) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.2 and 5.
+# Locked: entry (i, j) of |u><v| is u_i * conj(v_j). Signs are always recomputed from the exact ket and bra.
+mission:
+  id: QC1-M6
+  title: Outer Products and Matrix Construction
+  entry: >-
+    An inner product turns two vectors into a number. An outer product turns them into a matrix, and for a normalized ket that matrix is the tool that will later describe a measurement outcome.
+  exit: >-
+    Construct outer products, identify matrix shape, and interpret rank-one projectors.
+stages:
+  - id: QC1-M6-S1
+    cls: G
+    title: Shape and orientation
+    teaching: |
+      A ket is an `n x 1` column and a bra is a `1 x n` row. The product `|u><v|` is (column)(row): an `n x m` matrix, valid even when `n != m`. The product ket-times-ket, `(n x 1)(m x 1)`, is **not defined**: the inner dimensions 1 and `m` do not match unless `m = 1`.
+
+      For `|u>` of dimension 2 and `<v|` of dimension 3, give the shape of `|u><v|`, and classify the two products.
+    interaction:
+      kind: form
+      lab: outer
+      lab_args: {op: shape, n: 3, m: 2}
+      blocks:
+        - name: shape
+          type: numeric
+          fields: {rows: "Rows of |u><v|", cols: "Columns of |u><v|"}
+        - name: valid
+          type: classify
+          prompt: "Is each product defined?"
+          items: {outer: "|u><v| with |u> of dimension 2 and <v| of dimension 3", kk: "|u> times |v> as (2x1)(3x1)"}
+          categories: {defined: "Defined", undefined: "Not defined (type/shape mismatch)"}
+    gate:
+      kind: composite
+      parts:
+        shape: {kind: numeric, key: {rows: 2, cols: 3}, tol: 1.0e-9}
+        valid: {kind: classify, key: {outer: defined, kk: undefined}}
+      hints:
+        - "Look at the inner dimensions of the product: they must match."
+        - "(2x1)(1x3) is valid and gives 2x3. (2x1)(3x1) has inner dimensions 1 and 3."
+      misconception: "Dimensions must be equal for an outer product."
+      reveal: "|u><v| is (2x1)(1x3) = 2x3: a rectangular outer product is valid. Ket times ket (2x1)(3x1) is not defined because the inner dimensions 1 and 3 do not match."
+  - id: QC1-M6-S2
+    cls: G
+    title: Build entry by entry
+    teaching: |
+      Entry `(i, j)` of `|u><v|` is `u_i conj(v_j)`: row from the ket, column from the conjugated bra. For `u = (1, i)` and `v = (2, 1)` the bra is `<v| = (2, 1)` (real, so conjugation changes nothing). Fill the four entries.
+    interaction:
+      kind: form
+      lab: outer
+      lab_args: {op: entries, u: "(i, 1)", v: "(3, 4)"}
+      blocks:
+        - name: M
+          type: grid
+          label: "|u><v| for u = (1, i), v = (2, 1)"
+          rows: 2
+          cols: 2
+          complex: true
+    gate:
+      kind: numeric
+      key: {r0c0_re: 2, r0c0_im: 0, r0c1_re: 1, r0c1_im: 0, r1c0_re: 0, r1c0_im: 2, r1c1_re: 0, r1c1_im: 1}
+      tol: 1.0e-10
+      hints:
+        - "Entry (i, j) is u_i times conj(v_j)."
+        - "Row 1 is 1 x (2, 1); row 2 is i x (2, 1)."
+      reveal: "Row 1: 1 x 2 = 2 and 1 x 1 = 1. Row 2: i x 2 = 2i and i x 1 = i. Matrix [[2, 1], [2i, i]], shape 2x2."
+  - id: QC1-M6-S3
+    cls: G
+    title: A worked rank-one matrix
+    teaching: |
+      For `|+> = (1, 1)/sqrt(2)`, every entry of `|+><+|` is a product of two components `1/sqrt(2) x 1/sqrt(2) = 1/2`. So `|+><+| = (1/2) [[1, 1], [1, 1]]`. Its trace is 1 and it equals its own square. Build it.
+    interaction:
+      kind: form
+      lab: outer
+      lab_args: {op: worked, u: "(1, i)/sqrt(2)"}
+      blocks:
+        - name: P
+          type: grid
+          label: "|+><+| (real entries)"
+          rows: 2
+          cols: 2
+          complex: false
+        - name: tr
+          type: numeric
+          fields: {t: "Trace of |+><+|"}
+    gate:
+      kind: composite
+      parts:
+        P: {kind: numeric, key: {r0c0: 0.5, r0c1: 0.5, r1c0: 0.5, r1c1: 0.5}, tol: 1.0e-10}
+        tr: {kind: numeric, key: {t: 1}, tol: 1.0e-9}
+      hints:
+        - "Each component is 1/sqrt(2), not 1."
+        - "Every outer-product entry is (1/sqrt 2)(1/sqrt 2) = 1/2."
+      misconception: "Entering ones: forgetting the 1/sqrt(2) in each factor."
+      reveal: "|+><+| = (1/2)[[1, 1], [1, 1]]. Trace 1/2 + 1/2 = 1, and squaring gives the same matrix."
+  - id: QC1-M6-S4
+    cls: G
+    title: Projector check
+    teaching: |
+      A **projector** `P` satisfies `P^dagger = P` (Hermitian) and `P^2 = P` (idempotent). For a **normalized** ket, `P = |u><u|` is a projector with trace 1. For an unnormalized ket it is still Hermitian, but `P^2` is a multiple of `P`, not `P`.
+
+      Compare `u = (1, i)` and `u_norm = (1, i)/sqrt(2)`. The lab shows the same construction for its own example vector (named above its table). For your task recompute the signs from the exact ket and bra: `|u><u| = [[1, -i], [i, 1]]` for the unnormalized `u = (1, i)`.
+    interaction:
+      kind: form
+      lab: outer
+      lab_args: {op: proj, raw: "(1, 2)", norm: "(1, 2)/sqrt(5)"}
+      blocks:
+        - name: A
+          type: multiselect
+          prompt: "A = |u><u| for u = (1, i) (not normalized). Which properties hold?"
+          options: {herm: "Hermitian (A^dagger = A)", idem: "Idempotent (A^2 = A)"}
+        - name: P
+          type: multiselect
+          prompt: "P = A/2 = |u_norm><u_norm|. Which properties hold?"
+          options: {herm: "Hermitian", idem: "Idempotent (P^2 = P)", tr1: "Trace equals 1", tr2: "Trace equals 2"}
+        - name: nums
+          type: numeric
+          fields: {trA: "Trace of A", k: "k in A^2 = k A"}
+    gate:
+      kind: composite
+      parts:
+        A: {kind: multiselect, correct: [herm], decoy: [idem], min_true: 1}
+        P: {kind: multiselect, correct: [herm, idem, tr1], decoy: [tr2], min_true: 3}
+        nums: {kind: numeric, key: {trA: 2, k: 2}, tol: 1.0e-9}
+      hints:
+        - "Compute A squared entry by entry."
+        - "A^2 = [[2, -2i], [2i, 2]] = 2A, so A alone is not idempotent; dividing by 2 gives a projector."
+      misconception: "Every outer product is a projector."
+      reveal: "A = [[1, -i], [i, 1]]. A is Hermitian, trace 2, and A^2 = 2A, so it is not idempotent. P = A/2 is Hermitian, P^2 = P, trace 1: a projector."
+  - id: QC1-M6-S5
+    cls: G
+    title: Inner or outer product?
+    teaching: |
+      Keep the vectors fixed and change the operation. **Inner** product `<u|v>`: (row)(column), a **scalar**. **Outer** product `|u><v|`: (column)(row), a **matrix**. Choose the operation each task needs.
+    interaction:
+      kind: form
+      lab: outer
+      lab_args: {op: compare}
+      blocks:
+        - name: tasks
+          type: classify
+          prompt: "Which product does each task need?"
+          items: {t1: "Compute the scalar overlap of u and v.", t2: "Construct a matrix acting as a rank-one map."}
+          categories: {inner: "Inner product <u|v> (scalar)", outer: "Outer product |u><v| (matrix)"}
+    gate:
+      kind: classify
+      key: {t1: inner, t2: outer}
+      hints:
+        - "Count the dimensions before multiplying."
+        - "Row times column gives a scalar; column times row gives a matrix."
+      misconception: "Mixing up the inner and outer products."
+      reveal: "A scalar overlap is the inner product <u|v> (row times column). A rank-one matrix is the outer product |u><v| (column times row)."
+  - id: QC1-M6-S6
+    cls: G
+    title: Matrix build challenge
+    teaching: |
+      Build `|u><u|` for the complex vector `u = (1, i)`. Recompute each entry from the exact ket and bra: the bra is `<u| = (1, -i)`. Verify the shape (2x2) and the conjugation sign.
+    interaction:
+      kind: form
+      lab: outer
+      lab_args: {op: proj, raw: "(1, 2)", norm: "(1, 2)/sqrt(5)"}
+      blocks:
+        - name: M
+          type: grid
+          label: "|u><u| for u = (1, i)"
+          rows: 2
+          cols: 2
+          complex: true
+    gate:
+      kind: numeric
+      key: {r0c0_re: 1, r0c0_im: 0, r0c1_re: 0, r0c1_im: -1, r1c0_re: 0, r1c0_im: 1, r1c1_re: 1, r1c1_im: 0}
+      tol: 1.0e-10
+      hints:
+        - "The bra is (1, -i); do not forget the conjugate sign."
+        - "Multiply the column (1, i) by the row (1, -i)."
+      misconception: "Missing the conjugate sign."
+      reveal: "|u><u| = [[1*1, 1*(-i)], [i*1, i*(-i)]] = [[1, -i], [i, 1]]. If u were normalized first, the projector is half this matrix."
+worked_example:
+  title: "|+><+|"
+  text: "|+><+| = (1/2)[[1,1],[1,1]], trace 1, idempotent."
+misconceptions:
+  - Every outer product is a projector.
+  - An outer product needs equal dimensions.
+  - Inner and outer products are the same thing.

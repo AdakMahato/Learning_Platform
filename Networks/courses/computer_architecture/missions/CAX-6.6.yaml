@@ -1,0 +1,173 @@
+id: CAX-6.6
+type: investigation
+arc: Arc 6 — Keep the Pipeline Moving
+experience_number: '6.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 7
+title: What Happens When the Next Instruction Is Wrong?
+short_description: A branch's outcome isn't known until it resolves - by then, the pipeline has already fetched instructions down what might be the wrong path. Control hazards, flush, stall-vs-flush precisely distinguished, branch penalty, and a genuinely different conflict - structural hazards.
+difficulty: advanced
+estimated_time: 65
+prerequisites:
+  - CAX-6.5
+objectives:
+  - Explain why a branch creates uncertainty about the next instruction, not an arithmetic problem.
+  - Trace wrong-path instructions entering the pipeline and being discarded when a branch resolves taken.
+  - Distinguish stall from flush precisely, by what each one does and why.
+  - Compute branch penalty contribution to CPI from branch frequency, taken rate, and penalty cycles.
+  - Explain a structural hazard as a resource conflict, distinct from a data dependency, and state the architectural tradeoff that resolves it.
+concepts:
+  - Control Hazard
+  - Flush
+  - Branch Penalty
+  - Structural Hazard
+stages:
+  - type: text
+    title: "The Pipeline Already Guessed - What If It Guessed Wrong?"
+    content: >
+      Your Arc 5 BEQ instruction doesn't know whether it's taken until it actually resolves - and this pipeline
+      doesn't try to guess early. It just keeps fetching the next sequential instructions while BEQ makes its way
+      through the pipeline. What happens to those already-fetched instructions if the branch turns out to actually be
+      taken?
+
+  - type: visualization
+    title: "Run the same branch both ways and compare"
+    component: branch_hazard_lab
+    require_completion: true
+    config:
+      instance_id: cax6_6_flush
+      mode: flush_demo
+
+  - type: concept
+    title: "Control Hazard — Uncertainty, Not Arithmetic Failure"
+    content: >
+      The problem BEQ creates is never that the ALU computed something wrong - CMP and BEQ both work perfectly. The
+      problem is that, for several cycles, the machine genuinely does not yet know which instruction is correct to run
+      next. This uncertainty about the instruction stream itself is a **control hazard** - a completely different
+      kind of problem from a data hazard.
+    sections:
+      - title: What the trace actually showed
+        content: >
+          When the branch was taken, the two instructions fetched right after it (ADD and SUB, in the demo) really
+          did enter the pipeline and occupy real stages - but both were marked FLUSH the instant BEQ resolved, and
+          neither one ever wrote a register.
+
+  - type: choice
+    question: "Is a control hazard the same kind of problem as a data hazard?"
+    options:
+      - "Yes - both mean some instruction computed the wrong value"
+      - "No - a data hazard is about a dependency between two instructions' VALUES; a control hazard is about not yet knowing WHICH instruction should even run next"
+      - Yes - both are resolved with forwarding
+    correct: 1
+    explanation: >
+      A data hazard never questions which instruction comes next - only whether a needed VALUE is ready yet. A
+      control hazard is exactly the opposite: every instruction involved computes correctly, but the machine doesn't
+      yet know if it's even running the RIGHT ones.
+
+  - type: concept
+    title: "Flush, Named — and Distinguished From Stall"
+    content: |
+      A **flush** discards instructions that were fetched down a path that turns out to be wrong, and redirects fetch to the real target - real, already-occupied pipeline stages, deliberately thrown away.
+      A **stall** holds CORRECT-PATH work that simply isn't ready yet, injecting a bubble - nothing is thrown away, only delayed.
+      These solve OPPOSITE problems: a stall protects correct work that needs to wait; a flush discards work that should never have happened at all.
+
+  - type: choice
+    question: "A colleague says 'a flush is just a longer stall.' What's precisely wrong with that description?"
+    options:
+      - Nothing - a flush really is just a stall that lasts two cycles instead of one
+      - "A stall PRESERVES an instruction to run later (nothing is lost); a flush DISCARDS instructions permanently (their work is thrown away) - different actions with different consequences, not different durations of the same action"
+      - Flushes only apply to LOAD instructions, so the comparison doesn't make sense
+    correct: 1
+    explanation: >
+      Duration isn't the distinguishing fact. A stalled instruction still runs, correctly, later. A flushed
+      instruction is gone - it never completes, never writes a register, and would have been wrong to let finish. That
+      is a difference in KIND, not length.
+
+  - type: visualization
+    title: "Compute the branch penalty's real contribution to CPI"
+    component: branch_hazard_lab
+    require_completion: true
+    config:
+      instance_id: cax6_6_penalty
+      mode: branch_penalty_calc
+      branch_frequency: 0.20
+      taken_rate: 0.60
+      penalty_cycles: 2
+      base_cpi: 1.0
+
+  - type: choice
+    question: "With branch frequency 20%, taken rate 60%, and a 2-cycle penalty, what is the branch contribution to CPI?"
+    options:
+      - "2.0 cycles/instruction - the full penalty applies to every instruction"
+      - "0.24 cycles/instruction = 0.20 × 0.60 × 2 - an AVERAGE smeared across every instruction, most of which aren't even branches"
+      - "0.20 cycles/instruction - just the branch frequency"
+    correct: 1
+    explanation: >
+      The formula multiplies all three real quantities together: how often a branch occurs, how often it's actually
+      taken given that it occurred, and the real cost when it is. 0.20 × 0.60 × 2 = 0.24 - a small, real, precisely
+      computed average cost per instruction, not the full 2-cycle penalty applied everywhere.
+
+  - type: text
+    title: "A Completely Different Kind of Conflict"
+    content: >
+      Dependencies and branches both come from the PROGRAM's own logic. This next conflict comes from somewhere else
+      entirely: two instructions that have nothing to do with each other, both genuinely needing the exact same
+      physical piece of hardware, at the exact same moment.
+
+  - type: visualization
+    title: "Toggle shared vs. separate memory and watch the conflict appear"
+    component: branch_hazard_lab
+    require_completion: true
+    config:
+      instance_id: cax6_6_structural
+      mode: structural_hazard
+
+  - type: concept
+    title: "Structural Hazard — a Resource Conflict, Not a Dependency"
+    content: >
+      A **structural hazard** occurs when two instructions, with no data relationship between them at all, both need
+      the same physical resource in the same cycle. In this pipeline's optional shared-memory configuration, that
+      resource is the single memory port instruction fetch (IF) and a LOAD/STORE's data access (MEM) would otherwise
+      have to fight over.
+    sections:
+      - title: "Two real architectural choices, not one correct answer"
+        content: >
+          Build SEPARATE instruction and data memories (a Harvard-style split), and this exact conflict becomes
+          structurally impossible - at the cost of building and wiring two independent memory ports. Or keep ONE
+          shared memory (simpler, cheaper hardware) and simply accept a real stall cost whenever the conflict actually
+          occurs. Neither choice is free; each is a genuine, defensible tradeoff.
+
+  - type: choice
+    question: "Is a structural hazard a kind of data hazard?"
+    options:
+      - "Yes - both eventually cause a stall, so they're the same underlying problem"
+      - "No - a structural hazard is a conflict over a shared physical RESOURCE between unrelated instructions; a data hazard is a dependency between VALUES two related instructions share"
+      - Yes - structural hazards only occur because of a hidden data dependency
+    correct: 1
+    explanation: >
+      The two instructions colliding over a shared memory port in this demo have no relationship to each other's
+      data at all - the conflict is purely that both physically need the same wire at the same instant. That is a
+      fundamentally different problem from a value one instruction needs from another.
+
+  - type: completion
+    title: "You Found Two More Ways Instructions Collide"
+    content: >
+      ✓ Explained a control hazard as uncertainty about which instruction should run next, not an arithmetic failure
+
+
+      ✓ Traced real wrong-path instructions entering the pipeline and being discarded when a branch resolved taken
+
+
+      ✓ Distinguished stall from flush precisely, by consequence (preserved vs. discarded), not by duration
+
+
+      ✓ Computed branch penalty's real, averaged contribution to CPI from three independently-given quantities
+
+
+      ✓ Explained a structural hazard as a genuine resource conflict, distinct from any data dependency, and named
+      the real architectural tradeoff (shared vs. separate memory) that resolves it
+
+
+      Every kind of conflict this arc set out to teach has now been found, named, and measured. The final
+      investigation puts all of it together into one real, configurable, diagnosable machine. Continuing this
+      investigation: **Keep the Pipeline Moving**.

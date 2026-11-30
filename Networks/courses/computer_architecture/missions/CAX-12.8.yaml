@@ -1,0 +1,143 @@
+id: CAX-12.8
+type: investigation
+arc: Arc 12 — Two CPUs, One Machine
+experience_number: '12.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Break the Multicore Machine
+short_description: "The final instructional capstone. Six genuinely different multicore faults, built from real inconsistent state - not fake labels. Observe, predict, diagnose, trace, repair, and verify each one - then measure and optimize three different workloads."
+difficulty: advanced
+estimated_time: 90
+prerequisites:
+  - CAX-12.7
+objectives:
+  - Diagnose six genuinely distinct multicore faults from real evidence, without any fault type named in advance.
+  - Repair each fault using the mechanism appropriate to its actual cause, and verify against re-derived state.
+  - Explore, quantify, and select optimization candidates for three different workloads, submitting only already-explored candidates.
+  - Recognize that the same optimization does not help every workload equally.
+concepts:
+  - Race Condition
+  - Lock
+  - Cache Coherence
+  - Coherence Traffic
+  - Load Imbalance
+  - Serial Fraction
+  - Synchronization Bottleneck
+  - Memory Contention
+stages:
+  - type: visualization
+    title: "Six Faults, One Loop: Observe, Predict, Diagnose, Trace, Repair, Verify"
+    component: multicore_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax12_8_intro
+      mode: capstone_intro
+
+  - type: visualization
+    title: "Fault A - Race Condition"
+    component: multicore_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax12_8_fault_a
+      mode: capstone_fault
+      fault_id: A
+
+  - type: visualization
+    title: "Fault B - Broken Lock Acquisition"
+    component: multicore_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax12_8_fault_b
+      mode: capstone_fault
+      fault_id: B
+
+  - type: visualization
+    title: "Fault C - Stale Cache Copy"
+    component: multicore_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax12_8_fault_c
+      mode: capstone_fault
+      fault_id: C
+
+  - type: visualization
+    title: "Fault D - Excessive Coherence Traffic"
+    component: multicore_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax12_8_fault_d
+      mode: capstone_fault
+      fault_id: D
+
+  - type: visualization
+    title: "Fault E - Load Imbalance"
+    component: multicore_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax12_8_fault_e
+      mode: capstone_fault
+      fault_id: E
+
+  - type: visualization
+    title: "Fault F - Parallel Speedup Ceiling"
+    component: multicore_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax12_8_fault_f
+      mode: capstone_fault
+      fault_id: F
+
+  - type: question
+    question: "Pick two of the six faults above and explain why the same repair action would not have fixed both. What made each fault's root cause genuinely different?"
+    feedback: >
+      There's no single required wording - the value is in keeping these six genuinely separate causes distinct,
+      the way each fault above forced you to diagnose before touching anything.
+
+  - type: text
+    title: "Every System Above Now Works. Which One Is Fast?"
+    content: >
+      All six repaired systems are now functionally correct. That's a completely different question from which
+      optimization actually helps a GIVEN workload - exactly the lesson Arc 9 built, now applied across the full
+      multicore machine.
+
+  - type: visualization
+    title: "Measure & Optimize"
+    component: multicore_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax12_8_optimize
+      mode: capstone_optimize
+
+  - type: visualization
+    title: "The Complete Machine"
+    component: multicore_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax12_8_doorway
+      mode: capstone_doorway
+
+  - type: completion
+    title: "You Repaired and Optimized the Multicore Machine"
+    content: >
+      ✓ Diagnosed six genuinely distinct multicore faults from real evidence alone
+
+      ✓ Repaired each fault with the mechanism its actual cause required, and verified every repair
+
+      ✓ Explored, quantified, and selected optimization candidates across three different workloads
+
+      ✓ Recognized that no single optimization helps every workload equally
+
+      The full path is yours now: core → shared memory → interconnect → race condition → synchronization →
+      private cache → coherence → parallel performance, with a lost update, a broken lock, a stale cache line, a
+      saturated interconnect, an unbalanced workload, and a serial-fraction ceiling as six genuinely different,
+      diagnosable faults along the way.
+
+
+      You've built every major subsystem of this machine separately, one arc at a time. Adding hardware is easy to
+      describe but difficult to use efficiently - good computer architecture is not merely about adding more
+      hardware, it's about coordinating that hardware without letting the coordination cost consume the
+      performance gained.
+
+
+      You've built every major subsystem separately. Can you now diagnose and optimize the entire computer? That
+      question belongs to the separate, whole-course capstone.

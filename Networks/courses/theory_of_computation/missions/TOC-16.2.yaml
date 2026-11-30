@@ -1,0 +1,109 @@
+id: TOC-16.2
+type: workshop
+arc: Arc 16 — The Case You Haven't Seen
+experience_number: '16.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "Find the Smallest Machine"
+short_description: Construct a real product-state DFA for a language combining two independent constraints,
+  then diagnose a deliberately planted defect in someone else's machine.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+- TOC-16.1
+objectives:
+- Decompose an unfamiliar regular language into two independent constraints.
+- Construct each memory component separately, then combine them via product-state reasoning.
+- Attack the resulting machine with adversarial inputs.
+- Diagnose a planted transition defect in an independently-supplied machine.
+concepts:
+- Deterministic Finite Automata
+- Product Construction
+- DFA Minimization
+stages:
+- type: visualization
+  title: "Parse the Formal Specification"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: formal_specification_parsing
+    instance_id: toc162_formal_specification_parsing
+- type: visualization
+  title: "Boundary Specimens"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: boundary_specimens
+    instance_id: toc162_boundary_specimens
+- type: visualization
+  title: "Two Independent Constraints"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: distinguish_independent_constraints
+    instance_id: toc162_distinguish_independent_constraints
+- type: visualization
+  title: "Construct the Modulo-Memory Component"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: construct_modulo_component
+    instance_id: toc162_construct_modulo_component
+- type: visualization
+  title: "Construct the Suffix-Memory Component"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: construct_suffix_component
+    instance_id: toc162_construct_suffix_component
+- type: visualization
+  title: "Combine via Product-State Reasoning"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: combine_product_state
+    instance_id: toc162_combine_product_state
+- type: visualization
+  title: "Execute the Constructed Machine"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: execute_learner_machine
+    instance_id: toc162_execute_learner_machine
+- type: visualization
+  title: "Attack With Adversarial Inputs"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: attack_adversarial_inputs
+    instance_id: toc162_attack_adversarial_inputs
+- type: visualization
+  title: "Diagnose a Planted Transition Defect"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: diagnose_planted_defect
+    instance_id: toc162_diagnose_planted_defect
+- type: visualization
+  title: "Compare / Minimize States"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: compare_minimize_states
+    instance_id: toc162_compare_minimize_states
+- type: visualization
+  title: "Formal Constructive Conclusion"
+  component: arc16_smallest_machine
+  require_completion: true
+  config:
+    mode: formal_constructive_conclusion
+    instance_id: toc162_formal_constructive_conclusion
+- type: completion
+  title: "Find the Smallest Machine — Complete"
+  content: '✓ Constructed a real 9-state product DFA from two independent memory components
+
+
+    ✓ Attacked it with adversarial inputs and diagnosed a planted defect in an independently-supplied machine
+
+
+    Next: transfer to a language where a single stack, not finite memory, seems to be the right tool.'

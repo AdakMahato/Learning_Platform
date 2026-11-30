@@ -1,0 +1,99 @@
+id: CC7-M4
+type: lab
+arc: Arc 7 — Every Spike Tells a Story · leaky integrate-and-fire neurons and spike codes
+experience_number: '7.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Pause, Reset, Recover
+short_description: Separate reset from refractory suppression. Trace the state machine across a spike and recovery interval.
+difficulty: intermediate
+estimated_time: 20
+objectives:
+- Trace the state machine across a spike and recovery interval.
+- 'Work through real computations in: Refractory Counter; Same Current, Different Pause; Reset Versus Refractory; Paired Pulses.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC7-M4-S1
+  title: Why the Pause?
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: pause
+    view: why
+    intro: Introduce refractory state as a model rule. Set refractory duration.
+- type: visualization
+  design_id: CC7-M4-S2
+  title: Refractory Counter
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: pause
+    view: counter
+    intro: Track remaining refractory steps. Scrub the counter.
+- type: visualization
+  design_id: CC7-M4-S3
+  title: Same Current, Different Pause
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: pause
+    view: compare
+    intro: Compare refraction duration. Choose 0, 1, 2 or 4 steps.
+- type: visualization
+  design_id: CC7-M4-S4
+  title: Reset Versus Refractory
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: pause
+    view: indep
+    intro: Separate immediate reset from post-spike suppression. Toggle the two controls independently.
+- type: visualization
+  design_id: CC7-M4-S5
+  title: Paired Pulses
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: pause
+    view: paired
+    intro: Test a second pulse shortly after a spike. Change pulse gap.
+- type: visualization
+  design_id: CC7-M4-S6
+  title: Boundary of Recovery
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: pause
+    view: recover
+    intro: Find the first step after refractory ends. Advance past counter expiry.
+- type: visualization
+  design_id: CC7-M4-S7
+  title: Broken State Machine
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: pause
+    view: broken
+    intro: Diagnose a bug that decrements counter twice. Inspect wrong/right traces.
+- type: visualization
+  design_id: CC7-M4-S8
+  title: Write the Rule Clearly
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: pause
+    view: rule
+    intro: Summarize reset/refractory conventions. Choose exact sentence from alternatives.
+- type: completion
+  title: Pause Understood
+  content: '✓ Calculated: Spikes in 60 steps for refractory 0, 1, 2, 4: 6, 6, 5, 4; a counter that falls twice per step ends the pause too early.
+
+
+    ✓ Interpretation: Reset restores the voltage; the refractory pause blocks updates for R steps - two independent rules, stated exactly.
+
+
+    ✓ Limitation: Our refractory convention (input ignored, voltage held) is one of several; the event times depend on it.
+
+
+    *Next: what a spike count can and cannot carry.*'

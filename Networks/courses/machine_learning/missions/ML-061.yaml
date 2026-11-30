@@ -1,0 +1,115 @@
+id: ML-061
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "The Leakage Detective"
+
+short_description: "One pipeline order leaks the future into the past. Find it, then build the one that doesn't."
+
+difficulty: intermediate
+
+estimated_time: 28
+
+prerequisites: []
+
+objectives:
+  - "Identify exactly where information from a held-out set enters a preprocessing pipeline too early."
+  - "Construct a safe pipeline order and recognize non-obvious sources of leakage."
+
+concepts:
+  - "Data leakage"
+  - "Preprocessing pipeline"
+
+stages:
+  - type: text
+    title: "A Pipeline That Looks Fine"
+    content: >
+      A colleague's pipeline runs like this:
+
+
+      **Full Dataset → calculate mean/std → standardize → split → train/test**
+
+
+      It runs without errors. The model even performs well. Something is wrong anyway - can you spot it?
+
+  - type: question
+    question: "Where did information from the future test set enter this pipeline, even though no test label was ever explicitly read?"
+    feedback: >
+      At "calculate mean/std" - that mean and standard deviation were computed from the FULL dataset,
+      which includes the rows that later become the test set. The test set's own distribution quietly shaped
+      the transformation applied to the training data.
+
+  - type: text
+    title: "The Safe Version"
+    content: >
+      **Raw Data → split → (train branch: learn preprocessing → transform train) and (test branch: transform
+      test using the training-derived transformation) → train model → evaluate on test**
+
+
+      The critical difference: the split happens FIRST, and every statistic used for preprocessing (mean,
+      std, min, max, category mappings) is learned from the training portion only, then applied - never
+      relearned - on the test portion.
+
+  - type: visualization
+    title: "Build the Safe Order"
+    component: ml_pipeline_builder
+    require_completion: true
+    config:
+      instance_id: ml061_builder
+      slot_count: 5
+      items:
+        - {id: split, label: "Split into train / test", icon: "✂️"}
+        - {id: fit_train_stats, label: "Learn preprocessing statistics from TRAIN only", icon: "📊"}
+        - {id: transform_train, label: "Transform train using those training-derived statistics", icon: "🔧"}
+        - {id: transform_test, label: "Transform test using the SAME training-derived statistics", icon: "🔧"}
+        - {id: train_model, label: "Train the model", icon: "🤖"}
+        - {id: full_dataset_stats, label: "Compute mean/std from the FULL dataset before splitting", icon: "⚠️"}
+      required_ids: [split, fit_train_stats, transform_train, transform_test, train_model]
+      distractor_feedback:
+        full_dataset_stats: "This is exactly the leak from the opening example - computing statistics from the full dataset lets the test set's distribution influence training, even with no label ever read."
+      precedence:
+        - [split, fit_train_stats, "You must split before learning any preprocessing statistics - otherwise 'training statistics' are contaminated by test data."]
+        - [fit_train_stats, transform_train, "You need the training-derived statistics before you can use them to transform anything."]
+        - [fit_train_stats, transform_test, "The test set must be transformed using statistics learned from TRAINING - not recomputed from test data."]
+        - [transform_train, train_model, "The model should train on the transformed training data, not raw values."]
+
+  - type: text
+    title: "Leakage Without Ever Reading a Label"
+    content: >
+      Notice: at no point did the bad pipeline read a single test-set *label*. It still leaked, because the
+      test set's *feature distribution* (its mean, its spread) influenced a transformation applied to
+      training data. **Leakage is about information flow, not just labels.**
+
+  - type: text
+    title: "Other Ways Leakage Sneaks In"
+    content: >
+      A few more simple examples, without going too deep:
+
+      - **Target leakage** — a feature that is only available *after* the outcome you're predicting has
+      already happened (e.g. using "was a refund issued" to predict "will this order be returned").
+
+      - **Preprocessing leakage** — exactly what you just fixed: fitting any transformation on data outside
+      the training set.
+
+      - **Duplicated observations across train/test** — the same real-world record appearing in both splits
+      lets the model "memorize" its own test answer.
+
+      - **Feature engineering using future information** — building a feature (like "average price over the
+      next 30 days") using data that wouldn't actually be available at prediction time.
+
+  - type: completion
+    title: "YOU CAN NOW DETECT PREPROCESSING LEAKAGE"
+    content: >
+      ✓ Located exactly where a full-dataset statistic caused leakage
+
+      ✓ Constructed a safe train-first, transform-consistently pipeline
+
+      ✓ Recognized target leakage, duplicated records, and future-information features as other leakage sources
+
+
+      Next: can you spot leakage in situations you haven't seen laid out step by step?
+
+
+      Next: **Leakage or Safe?**

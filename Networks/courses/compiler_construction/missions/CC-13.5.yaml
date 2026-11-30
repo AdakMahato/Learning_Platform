@@ -1,0 +1,117 @@
+id: CC-13.5
+type: lab
+arc: Arc 13 — Finding What the Program Needs
+experience_number: '13.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "How Facts Travel"
+short_description: "Direction, transfer functions and boundary conditions: decide forward or backward, apply a block's transfer function both ways, choose the boundary, initialize an analysis and assemble the complete equation."
+difficulty: advanced
+estimated_time: 90
+objectives:
+  - "Choose the direction from the question and apply forward and backward transfer functions."
+  - "Choose the boundary condition and see what it changes for a compiler."
+  - "Spot a wrong transfer function and verify one complete block calculation."
+concepts:
+  - Forward Analysis
+  - Backward Analysis
+  - Transfer Function
+  - Boundary Condition
+  - Analysis Initialization
+  - Dataflow Equation
+  - Dataflow Analysis
+stages:
+  - type: visualization
+    title: "Forward or Backward?"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: forward_or_backward
+
+  - type: visualization
+    title: "The Block Changes the Facts"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: block_changes_facts
+
+  - type: visualization
+    title: "Meet the Transfer Function"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: meet_transfer_function
+
+  - type: visualization
+    title: "Apply a Forward Transfer"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: apply_forward_transfer
+
+  - type: visualization
+    title: "Apply a Backward Transfer"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: apply_backward_transfer
+
+  - type: visualization
+    title: "GEN/KILL as a Filter"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: genkill_as_filter
+
+  - type: visualization
+    title: "Choose the Boundary Condition"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: choose_the_boundary
+
+  - type: visualization
+    title: "Initialize the Analysis"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: initialize_the_analysis
+
+  - type: visualization
+    title: "Predict One Complete Block"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: predict_one_block
+
+  - type: visualization
+    title: "Predict a Two-Block Transfer"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: predict_two_blocks
+
+  - type: visualization
+    title: "Spot the Wrong Transfer"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: spot_the_wrong_transfer
+
+  - type: visualization
+    title: "Build the Complete Analysis Equation"
+    component: cc_arc13_m5_how_facts_travel
+    require_completion: true
+    config:
+      mode: build_the_equation
+
+  - type: completion
+    title: "How Facts Travel: Complete"
+    content: >
+      ✓ You applied transfer functions in both directions.
+
+      ✓ You chose a boundary from what the program must preserve.
+
+      ✓ You verified one complete block calculation and found a wrong transfer function.
+
+      Next: What if facts travel around cycles?

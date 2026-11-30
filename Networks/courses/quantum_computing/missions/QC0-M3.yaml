@@ -1,0 +1,59 @@
+id: QC0-M3
+type: workshop
+arc: 'Arc 0 — The Quantum Briefing: Beyond the Bit'
+experience_number: '0.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Amplitudes Are Not Probabilities
+short_description: The team now has to read a state description correctly. The numbers in a qubit state are amplitudes. Before
+  they say anything about measurement they must know what an amplitude is, and what it is not.
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Given a normalized amplitude, state its magnitude, the role of its relative phase and its probability contribution.
+stages:
+- type: visualization
+  design_id: M3-S1
+  title: 'S1: An amplitude is an arrow in the complex plane'
+  component: qc_stage
+  config:
+    stage_id: QC0-M3-S1
+- type: visualization
+  design_id: M3-S2
+  title: 'S2: Magnitude squared'
+  component: qc_stage
+  config:
+    stage_id: QC0-M3-S2
+  require_completion: true
+- type: visualization
+  design_id: M3-S3
+  title: 'S3: The probability budget (normalization)'
+  component: qc_stage
+  config:
+    stage_id: QC0-M3-S3
+  require_completion: true
+- type: visualization
+  design_id: M3-S4
+  title: 'S4: Same probabilities, different states'
+  component: qc_stage
+  config:
+    stage_id: QC0-M3-S4
+  require_completion: true
+- type: visualization
+  design_id: M3-S5
+  title: 'S5: Worked probability lab with complex amplitudes'
+  component: qc_stage
+  config:
+    stage_id: QC0-M3-S5
+  require_completion: true
+- type: visualization
+  design_id: M3-S6
+  title: 'S6: From amplitude to probability - build the chain'
+  component: qc_stage
+  config:
+    stage_id: QC0-M3-S6
+  require_completion: true
+- type: completion
+  title: QC0-M3 complete
+  content: You passed the 5 assessed gate(s) of this mission. Given a normalized amplitude, state its magnitude, the role
+    of its relative phase and its probability contribution.

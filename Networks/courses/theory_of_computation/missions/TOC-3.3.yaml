@@ -1,0 +1,103 @@
+id: TOC-3.3
+type: lab
+arc: Arc 3 — Build the Checker
+experience_number: '3.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 6
+title: The Formal Machine
+short_description: Name the transition function delta, assemble the formal 5-tuple D=(Q,Sigma,delta,q0,F), confirm F is a set that can hold any number of states, connect q0 to epsilon, and learn that acceptance depends only on the final state.
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - TOC-3.2
+objectives:
+  - Name the already-familiar transition lookup as the formal transition function delta.
+  - Assemble and decompose the formal 5-tuple D=(Q,Sigma,delta,q0,F).
+  - Confirm that F is a set that can hold zero, one, several, or all states.
+  - Connect the start state q0 to the empty string epsilon.
+  - Explain why acceptance depends only on the state reached after all input is consumed.
+  - State the definition of the language recognized by a DFA, L(D).
+concepts:
+  - Transition Function
+  - Deterministic Finite Automaton (DFA)
+  - Accepting State
+  - Language Recognized by a Machine
+stages:
+  - type: text
+    title: "The Formal Machine"
+    content: >
+      Everything you've done so far - looking up transitions, drawing the graph, checking
+      completeness - has a precise formal name. This investigation puts that name on it: the
+      Deterministic Finite Automaton, D = (Q, Σ, δ, q0, F).
+
+  - type: visualization
+    title: "δ"
+    component: toc_dfa_formalization
+    require_completion: true
+    config:
+      mode: delta_intro
+
+  - type: visualization
+    title: "D = (Q, Σ, δ, q0, F)"
+    component: toc_dfa_formalization
+    require_completion: true
+    config:
+      mode: formal_tuple_intro
+
+  - type: visualization
+    title: "F Is a Set"
+    component: toc_dfa_formalization
+    require_completion: true
+    config:
+      mode: f_is_a_set
+
+  - type: visualization
+    title: "q0 and ε"
+    component: toc_dfa_formalization
+    require_completion: true
+    config:
+      mode: start_state_epsilon
+
+  - type: visualization
+    title: "Assemble the Tuple"
+    component: toc_dfa_formalization
+    require_completion: true
+    config:
+      mode: formal_assembly
+
+  - type: visualization
+    title: "Only the Final State Matters"
+    component: toc_dfa_formalization
+    require_completion: true
+    config:
+      mode: final_state_emphasis
+
+  - type: visualization
+    title: "The Language Recognized by a DFA"
+    component: toc_dfa_formalization
+    require_completion: true
+    config:
+      mode: recognized_language
+
+  - type: completion
+    title: "D = (Q, Σ, δ, q0, F)"
+    content: >
+      ✓ Named the transition function δ
+
+
+      ✓ Assembled and decomposed the formal 5-tuple
+
+
+      ✓ Confirmed F is a set, not a fixed single state
+
+
+      ✓ Connected q0 to ε
+
+
+      ✓ Confirmed acceptance depends only on the final state
+
+
+      ✓ Defined L(D), the language a DFA actually recognizes
+
+
+      Continuing this investigation: **See It Run**.

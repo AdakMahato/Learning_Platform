@@ -1,0 +1,224 @@
+# UCS619 QC0-M6 - The Quantum Hardware Landscape
+# Source: UCS619_ARC0_DESIGN_CONTRACTED.md section 3 (QC0-M6) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.1 and 4.
+# No real-world current/vendor claim is made anywhere in this mission (see BATCH1_DESIGN_ERRATA.md): all device numbers are SYNTHETIC.
+mission:
+  id: QC0-M6
+  title: The Quantum Hardware Landscape
+  entry: >-
+    A qubit in the previous missions was an abstract information unit. The team now has to look at the machines: physical systems with different carriers, controls and readout, and different engineering constraints.
+  exit: >-
+    Compare broad hardware approaches by physical mechanism, control and readout, connectivity, coherence and noise concerns, and engineering constraints.
+stages:
+  - id: QC0-M6-S1
+    cls: G
+    title: From model to device
+    teaching: |
+      A **qubit** in this course is an *abstract information unit*: a two-level system described by a state. A physical device has to supply three things for that abstraction:
+
+      * something that **carries** the state (the physical qubit),
+      * a way to **operate** on it (control),
+      * a way to **read it out** (measurement).
+
+      Different platforms provide these in different ways, so "the qubit" is not physically the same on every machine. Compare the two views, then match each abstract component to the physical requirement it creates.
+    interaction:
+      kind: form
+      display:
+        - type: table
+          columns: ["Abstract model", "Physical device (requirement)"]
+          rows:
+            - ["Register / state", "A physical carrier of the two-level state"]
+            - ["Allowed operations", "A control mechanism that can act on the carrier"]
+            - ["Measurement", "A readout / detector that produces a classical outcome"]
+      blocks:
+        - name: match
+          type: classify
+          prompt: "Match each abstract component to the physical requirement it creates."
+          items: {register: "Register / state", ops: "Allowed operations", meas: "Measurement"}
+          categories: {carrier: "Physical qubit carrier", control: "Control mechanism", readout: "Readout / detector"}
+        - name: probe_same
+          type: probe
+          prompt: "Is the physical qubit the same kind of object on every platform?"
+          options: {same: "Yes, a qubit is a qubit.", differs: "No. Carrier, control and readout vary by platform; the abstract information model is shared."}
+          feedback: {same: "The abstract description is shared. The device that realises it is not.", differs: "Right: the abstract model is platform-independent; the implementation is not."}
+    gate:
+      kind: classify
+      key: {register: carrier, ops: control, meas: readout}
+      hints:
+        - "Separate the abstract information model from the device that realises it."
+        - "The carrier, the control and the readout can all differ from one platform to another."
+      misconception: "A qubit is physically the same on all platforms."
+      reveal: "Register/state needs a physical carrier of the two-level state. Operations need a control mechanism. Measurement needs a readout or detector. These are requirements; the realisation depends on the platform."
+  - id: QC0-M6-S2
+    cls: G
+    title: Hardware families (survey level)
+    teaching: |
+      Several physical approaches are being explored. At survey level, in terms of mechanism only (this is not a ranking, and no current performance figures are used):
+
+      | Family | Carrier | Control | Readout | One recurring challenge |
+      |---|---|---|---|---|
+      | Superconducting circuits | Josephson-junction circuit | microwave pulses | microwave readout, cryogenic stack | decoherence; wiring and cooling |
+      | Trapped ions | internal state of a confined ion | laser or microwave fields | state-dependent fluorescence | scaling control of long ion chains |
+      | Neutral atoms | laser-cooled atoms held in optical tweezers or arrays | laser fields | fluorescence imaging | loading, rearranging and controlling many atoms |
+      | Photonic systems | a photon's path, polarization or time bin | optical elements, interferometers | photon detectors | photon loss; making photons interact |
+    interaction:
+      kind: form
+      blocks:
+        - name: families
+          type: classify
+          prompt: "Match each family to the description of its mechanism."
+          items: {sc: "Superconducting circuits", ion: "Trapped ions", atom: "Neutral atoms", photon: "Photonic systems"}
+          categories:
+            jj: "Josephson-junction circuit, microwave control, cryogenic stack"
+            ionm: "Confined ion's internal state, laser or microwave control, fluorescence readout"
+            atomm: "Laser-cooled trapped atoms in optical tweezers or arrays"
+            photonm: "Photon path, polarization or time bin with optical sources, interferometers and detectors"
+    gate:
+      kind: classify
+      key: {sc: jj, ion: ionm, atom: atomm, photon: photonm}
+      hints:
+        - "Each platform has its own infrastructure; not all need cryogenics."
+        - "Photonic and atomic optical stacks differ from a superconducting cryogenic system."
+      misconception: "All quantum devices require cryogenics."
+      reveal: "Superconducting: Josephson-junction circuit with microwave control in a cryogenic stack. Trapped ions: a confined ion's internal state, laser or microwave control, fluorescence readout. Neutral atoms: laser-cooled atoms in optical tweezers or arrays. Photonic: photon path, polarization or time bin with optical sources, interferometers and detectors."
+  - id: QC0-M6-S3
+    cls: G
+    title: Error and connectivity trade-offs
+    teaching: |
+      Five properties of a device answer *different* questions:
+
+      * **Coherence time** - how long the state survives.
+      * **Gate fidelity** (two-qubit) - how accurately an operation is done.
+      * **Readout (measurement) fidelity** - how reliably the outcome is read.
+      * **Connectivity** - which qubits can interact directly.
+      * **Crosstalk** - unwanted influence between neighbouring operations.
+
+      They are not interchangeable. Use the routing estimator to see what connectivity changes: if the circuit needs two qubits that are not directly coupled, extra swap operations are inserted. The estimator is an illustration with a fixed qubit order, not a compiler.
+    interaction:
+      kind: form
+      lab: routing
+      blocks:
+        - name: metric
+          type: choice
+          prompt: "Constraint: the circuit is a nearest-neighbour chain and the concern is routing overhead. Which metric is the primary one?"
+          options: {coherence: "Coherence time", fidelity: "Two-qubit gate fidelity", readout: "Readout fidelity", connectivity: "Connectivity (native coupling graph)", crosstalk: "Crosstalk"}
+        - name: reason
+          type: choice
+          prompt: "Why?"
+          options:
+            r1: "Routing burden follows which qubit pairs can interact directly."
+            r2: "Longer coherence time removes the need for routing."
+            r3: "Higher readout fidelity reduces the number of swaps."
+    gate:
+      kind: composite
+      parts:
+        metric: {kind: choice, key: connectivity}
+        reason: {kind: choice, key: r1}
+      hints:
+        - "Route burden follows the native coupling graph."
+        - "Select the metric that says which qubits can interact directly."
+      wrong_feedback: {coherence: "Coherence alone does not decide routing.", fidelity: "Fidelity says how well a gate works, not which pairs can interact.", readout: "Readout is about measurement, not routing.", crosstalk: "Crosstalk is a noise issue, not a routing structure.", r2: "Coherence time affects how long the circuit can run, not which pairs can interact.", r3: "Readout happens at the end; it does not change swap counts."}
+      misconception: "Coherence time alone determines device quality."
+      reveal: "Connectivity is the primary metric for this constraint: the native coupling graph decides how many swaps a given interaction pattern needs. Coherence, fidelity, readout and crosstalk answer other questions and cannot be conflated with it."
+  - id: QC0-M6-S4
+    cls: G
+    title: Hardware is a system
+    teaching: |
+      A working quantum computer is more than its qubits. Every platform surrounds the carrier with a **stack** of non-qubit components, and the stack depends on the platform:
+
+      | Layer | Superconducting | Photonic |
+      |---|---|---|
+      | Environment | cryogenic environment | optical table / integrated optical chip |
+      | Control | microwave control | optical sources and interferometric optical components |
+      | Readout | readout and control electronics | photon detectors |
+
+      Do not assume every platform has the same infrastructure. For each platform below, select the components that belong to it (at least two correct ones, and none from the other platform).
+    interaction:
+      kind: form
+      blocks:
+        - name: sc
+          type: multiselect
+          prompt: "Superconducting platform: select its system components."
+          options: {cryo: "Cryogenic environment", micro: "Microwave control", elec: "Readout and control electronics", sources: "Optical sources and interferometric components", detectors: "Single-photon detectors"}
+        - name: ph
+          type: multiselect
+          prompt: "Photonic platform: select its system components."
+          options: {psources: "Optical sources", pint: "Interferometric / optical components", pdet: "Photon detectors", pmicro: "Microwave control lines for Josephson-junction qubits", pchip: "A Josephson-junction qubit chip"}
+    gate:
+      kind: composite
+      parts:
+        sc: {kind: multiselect, correct: [cryo, micro, elec], decoy: [sources, detectors], min_true: 2}
+        ph: {kind: multiselect, correct: [psources, pint, pdet], decoy: [pmicro, pchip], min_true: 2}
+      hints:
+        - "Hardware is not one architecture: connect each component to its platform's carrier, control and readout."
+        - "Superconducting: cryogenic, microwave, electronics. Photonic: optical sources and components, and detectors."
+      misconception: "Every platform has a dilution refrigerator."
+      reveal: "Superconducting: cryogenic environment, microwave control, readout and control electronics. Photonic: optical sources, interferometric/optical components, photon detectors. A component belonging to the other platform's stack is not accepted."
+  - id: QC0-M6-S5
+    cls: O
+    title: Evidence literacy - sourced fact or illustration? (optional)
+    teaching: |
+      A learner-facing statement about hardware is only a *fact* if it can show **who published it** and **as of when**. A figure with no source or date, or a figure with a source but no date, cannot be shown as "current". An illustrative number, such as the synthetic device profiles in this mission, must be labelled as an illustration.
+
+      This optional stage uses invented example cards only. **No real vendor, programme or performance claim is made in this mission.** A later source-backed industry section would need primary sources checked and dated at authoring time.
+    interaction:
+      kind: form
+      blocks:
+        - name: c1
+          type: probe
+          prompt: 'Card 1: "Device X is the best quantum computer today." (no publisher, no date). How should a learner-facing panel treat it?'
+          options: {fact: "As a current fact.", out: "Exclude it from a 'current' panel: unsourced, undated and no declared metric.", illus: "As a labelled illustration."}
+          feedback: {fact: "There is nothing to verify: no source, no date, no metric.", out: "Correct.", illus: "It is not offered as an illustration; it claims to be current."}
+        - name: c2
+          type: probe
+          prompt: 'Card 2: "Synthetic profile A: readout fidelity 0.992." (labelled synthetic, from this course). How should it be treated?'
+          options: {fact: "As a sourced real-world fact.", out: "Exclude it.", illus: "As a labelled illustration that is allowed because it is clearly synthetic."}
+          feedback: {fact: "It is invented for teaching; calling it real would be a false claim.", out: "It is useful as a teaching fixture when labelled.", illus: "Correct."}
+        - name: c3
+          type: probe
+          prompt: 'Card 3: "Published by an institution, with title, publisher and an as-of date, about a stated metric." How should it be treated?'
+          options: {fact: "As a sourced fact, shown with its publisher and as-of date.", out: "Exclude it.", illus: "Merge it into an illustration."}
+          feedback: {fact: "Correct: publisher, date and metric are what make it checkable.", out: "It meets the evidence requirements.", illus: "Keep sourced facts separate from illustrations."}
+      note: "Optional. Nothing here is scored and skipping it never blocks the mission."
+  - id: QC0-M6-S6
+    cls: G
+    title: Hardware comparison gate (synthetic profiles)
+    teaching: |
+      Three **synthetic** device profiles (invented for this exercise, not real devices) must be judged against a workload with *named* criteria, not a single score.
+
+      Workload W1 is a nearest-neighbour circuit and requires: native nearest-neighbour edges, readout fidelity >= 0.990 and crosstalk <= 0.012. Use the checker to apply the constraints, then choose a device and select the reasons that justify it.
+    interaction:
+      kind: form
+      lab: constraints
+      blocks:
+        - name: device
+          type: choice
+          prompt: "Which synthetic device best fits workload W1?"
+          options: {A: "Profile A", B: "Profile B", C: "Profile C"}
+        - name: reasons
+          type: multiselect
+          prompt: "Select every justified reason."
+          options:
+            conn: "A has native nearest-neighbour (line) connectivity, which W1 needs."
+            readout: "A's readout fidelity 0.992 meets the >= 0.990 requirement."
+            xtalk: "A's crosstalk 0.010 is under the 0.012 ceiling."
+            c2q: "C is best because it has the highest two-qubit fidelity."
+            breadth: "B is best because it has the best readout fidelity."
+    gate:
+      kind: composite
+      parts:
+        device: {kind: choice, key: A}
+        reasons: {kind: multiselect, correct: [conn, readout, xtalk], decoy: [c2q, breadth], min_true: 3}
+      hints:
+        - "Apply all hard constraints of the workload; the highest single metric does not decide it."
+        - "Only A has native line connectivity, readout >= 0.990 and crosstalk <= 0.012."
+      wrong_feedback: {B: "B fails the crosstalk ceiling (0.015 > 0.012).", C: "C fails readout (0.985 < 0.990) and crosstalk (0.030 > 0.012)."}
+      misconception: "The highest single metric wins."
+      reveal: "A is the only profile meeting all constraints: native line connectivity, readout 0.992 >= 0.990 and crosstalk 0.010 <= 0.012 (two-qubit fidelity 0.995). B fails crosstalk (0.015); C fails readout (0.985) and crosstalk (0.030). This is a workload-specific result, not a universal ranking."
+worked_example:
+  title: Nearest-neighbour versus dense interaction
+  text: "A nearest-neighbour two-qubit circuit fits a line-connected device with little routing; a dense all-to-all interaction pattern can need routing swaps on the same device. This is a structural comparison, not a claim that one hardware family is universally superior."
+misconceptions:
+  - All qubits are physically identical.
+  - Coherence time alone determines quality.
+  - Physical qubit count equals useful logical-qubit count.
+  - Quantum hardware is automatically energy-efficient.

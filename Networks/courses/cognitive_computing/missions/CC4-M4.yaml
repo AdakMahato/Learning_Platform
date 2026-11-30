@@ -1,0 +1,104 @@
+id: CC4-M4
+type: lab
+arc: Arc 4 — Let the Network Grow
+experience_number: '4.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Install One, Then Freeze It
+short_description: Inspect the winner, predict which connections freeze, install exactly one unit, refit the output layer by least squares, compare training and validation
+  error, try to edit a frozen weight, and explain frozen versus refittable.
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- 'Install one candidate: one new hidden unit, its incoming weights frozen.'
+- Refit the output coefficients by unregularised least squares on Φ = [1, x, H1].
+- Show that training MSE does not rise after a refit while validation MSE has no such guarantee.
+- Explain frozen incoming weights versus refittable output weights.
+stages:
+- type: visualization
+  design_id: CC4-M4-S1
+  title: Inspect the winner
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: install
+    view: inspect
+    intro: The candidate's incoming weights, bias and activation trace - still only a candidate.
+- type: visualization
+  design_id: CC4-M4-S2
+  title: Predict which connections freeze
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: install
+    view: roles
+    intro: Mark each connection as frozen, refitted, or absent.
+- type: visualization
+  design_id: CC4-M4-S3
+  title: Install exactly one unit
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: install
+    view: install
+    intro: One click adds one hidden unit and freezes its incoming parameters.
+- type: visualization
+  design_id: CC4-M4-S4
+  title: Refit the output layer
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: install
+    view: refit
+    intro: Φ with named columns, and the least-squares coefficients.
+- type: visualization
+  design_id: CC4-M4-S5
+  title: Training error before and after
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: install
+    view: train
+    intro: The intermediate values and the improvement.
+- type: visualization
+  design_id: CC4-M4-S6
+  title: Validation changes independently
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: install
+    view: val
+    intro: A separate measurement - and a trial install showing it can get worse.
+- type: visualization
+  design_id: CC4-M4-S7
+  title: Try to edit a frozen weight
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: install
+    view: frozen
+    intro: The edit is rejected; a what-if edit lives only in an isolated clone.
+- type: visualization
+  design_id: CC4-M4-S8
+  title: Frozen versus refittable
+  component: cc4_candidate_lab
+  require_completion: true
+  config:
+    mode: install
+    view: explain
+    intro: Classify which parameters can change after installation.
+- type: completion
+  title: One Frozen Unit
+  content: '✓ One install adds one hidden unit and freezes its incoming weights
+
+
+    ✓ Output coefficients are refitted by least squares after every install
+
+
+    ✓ Training MSE cannot rise after a refit; validation MSE can
+
+
+    ✓ A frozen weight can only be explored in a clone
+
+
+    *Next: grow a cascade, not a tower.*'

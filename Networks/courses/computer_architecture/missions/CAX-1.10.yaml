@@ -1,0 +1,87 @@
+id: CAX-1.10
+type: investigation
+arc: Arc 1 — Speaking in Bits
+experience_number: '1.10'
+experience_index_in_arc: 8
+experience_count_in_arc: 10
+title: Why 0.1 Isn't Really 0.1
+short_description: The direct, measurable consequence of a repeating binary fraction meeting a finite 23-bit field.
+difficulty: intermediate
+estimated_time: 20
+prerequisites:
+  - CAX-1.8
+objectives:
+  - Explain, with a specific worked example, why a given decimal value is stored only approximately in IEEE 754.
+  - Predict whether two floating-point values will compare equal, then verify.
+concepts:
+  - Precision
+  - Rounding
+stages:
+  - type: text
+    title: A Question You Can Now Actually Answer
+    content: >
+      Experience 7 showed that 0.1's binary expansion never terminates. Experience 9 showed that IEEE 754
+      only has 23 fraction bits to work with. Put those two facts together, and a real, measurable
+      consequence follows.
+
+  - type: visualization
+    title: Encode and decode 0.1
+    component: precision_explorer
+    require_completion: true
+    config:
+      instance_id: cax1_precision
+      value: 0.1
+      show_equality_demo: true
+
+  - type: concept
+    title: Naming What Just Happened
+    content: >
+      The stored value came back different from 0.1, by a tiny but completely real and non-zero amount.
+    sections:
+      - title: Precision and rounding
+        content: >
+          A finite number of fraction bits means only finitely many binary values can be stored exactly.
+          When a value's true binary expansion is longer than the available fraction bits (as with 0.1),
+          it must be **rounded** to the nearest value the format can actually represent - the difference
+          between the intended value and the stored one is genuine **representation error**, not a
+          calculator glitch.
+      - title: Not every value is affected equally
+        content: >
+          0.375 (Experience 7) encoded with zero error, because its binary expansion terminates well
+          within 23 bits. 0.1 did not. Whether a specific decimal value round-trips exactly or not depends
+          entirely on whether its binary expansion terminates in time - the same rule from Experience 7,
+          now with a visible consequence.
+
+  - type: question
+    question: >
+      Given what you just saw, would you expect `0.1 + 0.2` to compare exactly equal to `0.3` in a real
+      program? Predict yes or no, and explain your reasoning, before checking below.
+    feedback: >
+      Predict "no": 0.1, 0.2, and 0.3 are each stored as their own independent rounded approximations, and
+      those small, independent errors don't cancel out when added - the sum lands on a slightly different
+      stored value than 0.3's own stored approximation.
+
+  - type: text
+    title: A Real, Common Consequence
+    content: >
+      This isn't a contrived example or a quirk of one particular language - it's a direct, unavoidable
+      consequence of finite binary floating-point representation, visible in essentially any modern
+      system:
+
+
+      ```python
+      print(0.1 + 0.2 == 0.3)   # False
+      ```
+
+  - type: completion
+    title: Representation Error, Explained Honestly
+    content: >
+      ✓ A real, quantified rounding error, traced directly to a finite significand meeting a repeating
+      binary expansion
+
+      ✓ The 0.1 + 0.2 ≠ 0.3 phenomenon, correctly attributed to representation, not to any particular
+      programming language
+
+
+      Everything so far has used 32 bits. What actually changes if the machine uses 64 instead? Continuing
+      this investigation: **32 Bits, 64 Bits, and What Actually Changes**.

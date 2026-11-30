@@ -1,0 +1,113 @@
+id: TOC-5.6
+type: lab
+arc: Arc 5 — One Rule, Many Views
+experience_number: '5.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 7
+title: Put the Output on the Move
+short_description: What if output belonged to the transition instead of the state? Meet the Mealy machine, contrast its timing against Moore, and convert between the two.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-5.5
+objectives:
+  - Explain a Mealy machine's transition-output function.
+  - Execute a Mealy machine and produce its output trace.
+  - Explain why no Mealy output exists before the first input symbol.
+  - Perform small Moore → Mealy and Mealy → Moore conversions, including state splitting.
+concepts:
+  - Mealy Machine
+  - Transition Output
+stages:
+  - type: text
+    title: "Put the Output on the Move"
+    content: >
+      Same parity idea, different attachment point: output 1 when the current input makes the number of 1s
+      become odd, otherwise output 0. This output is tied to the TRANSITION - the move itself - not to a
+      state you sit in.
+
+  - type: visualization
+    title: "Output Lives on the Edge"
+    component: toc_transducer_view
+    require_completion: true
+    config:
+      mode: mealy_explore
+      instance_id: toc56_explore
+      mealy_ref: parity
+
+  - type: visualization
+    title: "Execute It — No Output Before the First Symbol"
+    component: toc_transducer_view
+    require_completion: true
+    config:
+      mode: mealy_execute
+      instance_id: toc56_execute
+      mealy_ref: parity
+      input_options: ["", "1", "101"]
+
+  - type: visualization
+    title: "Moore vs Mealy, Side by Side"
+    component: toc_transducer_view
+    require_completion: true
+    config:
+      mode: moore_vs_mealy
+      instance_id: toc56_compare
+      moore_ref: parity
+      mealy_ref: parity
+      input_options: ["101", "1010", "0000"]
+
+  - type: choice
+    question: "For the same input, is the Mealy output sequence ever a different LENGTH than the Moore output sequence?"
+    options:
+      - "Yes - Moore's is exactly one entry longer, because of its initial output"
+      - "No - they are always exactly the same length"
+    correct: 0
+    explanation: >
+      Moore's output sequence includes an initial (pre-input) entry that Mealy has no equivalent for - so
+      Moore's sequence is always exactly one entry longer for the same input.
+
+  - type: visualization
+    title: "Convert Moore → Mealy"
+    component: toc_transducer_conversion_workbench
+    require_completion: true
+    config:
+      mode: moore_to_mealy
+      instance_id: toc56_m2me
+
+  - type: visualization
+    title: "Convert Mealy → Moore — State Splitting"
+    component: toc_transducer_conversion_workbench
+    require_completion: true
+    config:
+      mode: mealy_to_moore
+      instance_id: toc56_me2m
+
+  - type: question
+    question: "Why did converting Mealy → Moore require splitting a state into two copies?"
+    feedback: >
+      A single Moore state can carry only ONE output. If that state is entered by transitions requiring
+      different outputs, one Moore state cannot represent both - it must be split into one copy per
+      required output value.
+
+  - type: text
+    title: "Two Timing Conventions, One Underlying Idea"
+    content: >
+      Moore and Mealy can implement the same intended behavior, but never claim their output sequences are
+      simply identical - the timing convention has to be aligned explicitly, as you just saw.
+
+  - type: completion
+    title: "Put the Output on the Move — Complete"
+    content: >
+      ✓ Explored a Mealy machine's transition-attached outputs
+
+
+      ✓ Executed it and confirmed no output exists before the first input
+
+
+      ✓ Compared Moore and Mealy timing side by side on the same input
+
+
+      ✓ Converted Moore → Mealy, and Mealy → Moore with genuine state splitting
+
+      You can now build, execute, and convert between Moore and Mealy machines, with the timing differences
+      made explicit rather than hidden. Next: pull every representation from this arc together.

@@ -1,0 +1,94 @@
+id: CC-0.5
+type: investigation
+arc: Arc 0 — Inside the Compiler
+experience_number: '0.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 6
+title: The Compiler That Builds Itself
+short_description: A new compiler is written in the very language it must compile. Solve the bootstrapping puzzle, then learn to distinguish host from target.
+difficulty: beginner
+estimated_time: 40
+objectives:
+  - Explain bootstrapping conceptually and reason about viable bootstrapping strategies.
+  - Distinguish host from target, and explain native versus cross compilation.
+  - Diagnose common terminology traps about cross compilation.
+concepts:
+  - Host
+  - Target
+  - Native Compilation
+  - Cross Compilation
+  - Bootstrapping
+stages:
+  - type: visualization
+    title: "The Bootstrapping Problem"
+    component: cc_bootstrap
+    require_completion: true
+    config:
+      mode: bootstrap_problem
+
+  - type: visualization
+    title: "Compiler Genealogy"
+    component: cc_bootstrap
+    require_completion: true
+    config:
+      mode: genealogy
+
+  - type: visualization
+    title: "Bootstrapping, Precisely"
+    component: cc_bootstrap
+    require_completion: true
+    config:
+      mode: bootstrap_concept
+
+  - type: visualization
+    title: "Bootstrap Puzzle"
+    component: cc_bootstrap
+    require_completion: true
+    config:
+      mode: bootstrap_puzzle
+
+  - type: visualization
+    title: "Host and Target"
+    component: cc_bootstrap
+    require_completion: true
+    config:
+      mode: host_target_intro
+
+  - type: visualization
+    title: "Host/Target Simulator"
+    component: cc_bootstrap
+    require_completion: true
+    config:
+      mode: simulator
+
+  - type: visualization
+    title: "Terminology Traps"
+    component: cc_bootstrap
+    require_completion: true
+    config:
+      mode: terminology_traps
+
+  - type: visualization
+    title: "Engineering Scenarios"
+    component: cc_bootstrap
+    require_completion: true
+    config:
+      mode: scenarios
+
+  - type: completion
+    title: "The Foundry's Own Engineering Problem"
+    content: >
+      ✓ Solved the bootstrapping puzzle: C0 → C1 → C2
+
+
+      ✓ Distinguished host from target
+
+
+      ✓ Diagnosed terminology traps about cross compilation
+
+
+      ✓ Classified real engineering scenarios
+
+
+      Next: **Welcome to the Compiler Foundry** - integrate everything into your own
+      Compiler Forge Project.

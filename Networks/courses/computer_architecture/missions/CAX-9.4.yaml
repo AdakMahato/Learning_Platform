@@ -1,0 +1,156 @@
+id: CAX-9.4
+type: investigation
+arc: Arc 9 — Why Is This Machine Faster?
+experience_number: '9.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: The CPU Can't Wait for Every Branch
+short_description: Arc 6 gave every taken branch a fixed flush penalty because the pipeline never guessed. Introduce branch prediction as the real solution - static, then a real two-bit dynamic predictor, stepped through one branch at a time.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - CAX-9.3
+objectives:
+  - Explain why an in-order pipeline that never predicts must either wait or risk running wrong-path instructions at every branch.
+  - Distinguish static prediction strategies from a real two-bit dynamic predictor's adaptive behavior.
+  - Predict a two-bit predictor's output and state update one branch at a time, before either is revealed.
+  - Compute the branch CPI contribution and refute "higher accuracy always costs less" using a real counterexample.
+  - Diagnose the first wrong state transition in a genuinely broken predictor trace.
+concepts:
+  - Branch Prediction
+  - Static Prediction
+  - Dynamic Prediction
+  - Two-Bit Predictor
+  - Misprediction
+  - Misprediction Penalty
+  - Branch Recovery
+stages:
+  - type: text
+    title: "What If the CPU Had to Wait Every Time?"
+    content: >
+      Arc 6's pipeline never guessed - it fetched the next two instructions sequentially and, if the branch turned
+      out taken, flushed both. That fixed 2-cycle penalty was the cost of never even trying to guess. What if the CPU
+      guessed instead?
+
+  - type: choice
+    question: "Before any prediction exists at all, what are the CPU's only two real options at a branch it hasn't resolved yet?"
+    options:
+      - "Wait until the branch resolves before fetching anything else, or fetch speculatively and risk being wrong"
+      - "Always execute both possible paths at once and discard the wrong one afterward"
+      - "Branches don't actually need any special handling"
+    correct: 0
+    explanation: >
+      Waiting is Arc 6's own worst case (never actually implemented there - it just paid the flush cost). Fetching
+      speculatively and accepting the RISK of being wrong, recoverably, is exactly what prediction commits to.
+
+  - type: visualization
+    title: "Static Prediction: Guess Without Looking at History"
+    component: branch_predictor_lab
+    require_completion: true
+    config:
+      instance_id: cax9_4_static
+      mode: static_predictor_demo
+      outcomes: [true, true, true, false, true, true, false, true, true, true]
+      directions: [true, true, true, false, true, true, false, true, true, true]
+
+  - type: concept
+    title: "Static vs. Dynamic Prediction"
+    content: >
+      **Static** predictors (always-taken, always-not-taken, backward-taken/forward-not-taken) never look at what
+      actually happened before - they guess the same way for every branch of their kind. **Dynamic** predictors adapt
+      based on a branch's own real, observed history.
+    sections:
+      - title: The concrete dynamic predictor this experience uses
+        content: A two-bit saturating counter - four states, moving exactly one step toward the real outcome each time.
+
+  - type: visualization
+    title: "Predict the Predictor, One Branch at a Time"
+    component: branch_predictor_lab
+    require_completion: true
+    config:
+      instance_id: cax9_4_twobit
+      mode: two_bit_lab
+      outcomes: [true, true, true, false, true, true, true, false, false, false]
+      initial_state: 1
+
+  - type: visualization
+    title: "Prediction, Resolution, Recovery"
+    component: step_sequence
+    config:
+      instance_id: cax9_4_recovery_diagram
+      steps:
+        - title: "Fetch continues on the PREDICTED path"
+          description: "The predictor's guess (taken or not-taken) decides which instructions get fetched next, before the branch itself has resolved."
+          icon: "🔮"
+        - title: "The branch resolves in EX"
+          description: "The real outcome becomes known - exactly where Arc 6's own pipeline resolved BEQ."
+          icon: "⚖️"
+        - title: "Correct? Continue."
+          description: "If the guess matched, the fetched instructions were already the right path - zero cost."
+          icon: "✅"
+        - title: "Wrong? Flush and recover."
+          description: "If not, the wrong-path instructions are flushed (Arc 6's own mechanism) and PC redirects to the real target - this is the misprediction penalty."
+          icon: "🔁"
+
+  - type: choice
+    question: "Does branch prediction make a branch's outcome correct?"
+    options:
+      - "Yes - once predicted, the branch always goes the predicted way"
+      - "No - prediction only tries to avoid WAITING; the branch's real outcome is still whatever the program actually does, and a wrong guess still costs a flush"
+      - "Prediction and the real outcome are unrelated concepts"
+    correct: 1
+    explanation: >
+      Prediction is a bet made to keep the pipeline moving, not a mechanism that influences the actual outcome. A
+      correct bet costs nothing extra; a wrong one still needs the same flush-and-recover Arc 6 already built.
+
+  - type: text
+    title: "What Does a Misprediction Actually Cost?"
+    content: >
+      Time to make the branch CPI contribution numeric - and confront the biggest misconception about prediction
+      accuracy directly.
+
+  - type: visualization
+    title: "The Branch Performance Equation"
+    component: branch_predictor_lab
+    require_completion: true
+    config:
+      instance_id: cax9_4_equation
+      mode: branch_equation
+      branch_frequency: 0.20
+      misprediction_rate: 0.10
+      misprediction_penalty: 6
+
+  - type: visualization
+    title: "Diagnose a Broken Predictor"
+    component: branch_predictor_lab
+    require_completion: true
+    config:
+      instance_id: cax9_4_debug
+      mode: debug
+      outcomes: [true, true, true, false, true, false, true]
+      initial_state: 1
+
+  - type: concept
+    title: "A Note on Modern Predictors"
+    content: >
+      Real modern CPUs use far more sophisticated predictors than this two-bit counter - larger history tables,
+      pattern-matching across multiple past branches, hybrid strategies. The two-bit counter is this course's
+      genuine, simplified teaching model of the core IDEA (adapt based on history, tolerate one anomaly), not a claim
+      about exactly what any specific real processor implements.
+
+  - type: completion
+    title: "Prediction Keeps the Pipeline Moving - It Doesn't Make Branches Correct"
+    content: >
+      ✓ Explained why an unpredicting pipeline must either wait or risk wrong-path work at every branch
+
+
+      ✓ Distinguished static from dynamic prediction, and traced a real two-bit predictor one branch at a time
+
+
+      ✓ Computed the branch CPI contribution, and refuted "higher accuracy = lower cost" with real numbers
+
+
+      ✓ Diagnosed the first wrong transition in a genuinely broken predictor trace
+
+
+      Continuing this investigation: **How Much Parallelism Is Hiding Here?**

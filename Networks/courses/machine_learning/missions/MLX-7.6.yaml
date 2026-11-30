@@ -1,0 +1,203 @@
+id: MLX-7.6
+
+type: investigation
+
+arc: "Arc 7 — Discover the Relationships"
+
+experience_number: "7.6"
+
+experience_index_in_arc: 6
+
+experience_count_in_arc: 7
+
+title: "When Association Rules Lie"
+
+short_description: "Apriori can find mathematically real patterns with total confidence. That doesn't make every one of them trustworthy."
+
+difficulty: advanced
+
+estimated_time: 44
+
+prerequisites: []
+
+objectives:
+  - "Explain why a statistically valid association rule is not evidence of causation."
+  - "Identify common-consequent, low-support/high-lift, aggregation, and instability traps in real rules."
+  - "Classify rules by how much confidence they deserve, with reasoning, not just intuition."
+
+concepts:
+  - "Association ≠ causation"
+  - "Rule stability"
+  - "Aggregation effects"
+  - "Responsible interpretation"
+
+stages:
+  - type: text
+    title: "Bread → Milk. So What?"
+    content: "The rule Bread → Milk has real support, real confidence, real lift. All computed correctly."
+
+  - type: question
+    question: "Does Bread CAUSE Milk purchases?"
+    feedback: >
+      No. The rule describes an observed CO-OCCURRENCE pattern in the data - nothing about the arithmetic
+      tells you why it happens. People might buy both because they're stocking up for breakfast, because a
+      store layout puts them near each other, or for a dozen other reasons the transaction data never
+      recorded. Support/confidence/lift are all purely descriptive.
+
+  - type: text
+    title: "Revisit: The Common Consequent Trap"
+    content: >
+      From an earlier investigation: confidence(Bread → Milk) = 90%, but Milk's own baseline was also 90%,
+      making lift exactly 1. High confidence, by itself, tells you nothing if the consequent was already
+      common everywhere.
+
+  - type: text
+    title: "Rare but Extreme, Revisited"
+    content: "A rule with support 0.1% and lift 15 - seen once already, worth confronting again here."
+
+  - type: question
+    question: "Beyond just 'small sample size' - what specifically would you want to check before trusting a rule with support this low, no matter how high its lift is?"
+    feedback: >
+      Whether it holds up in a different sample or time period (stability), how many actual transactions it's
+      based on (a lift of 15 built on just 2-3 occurrences is far weaker evidence than one built on 50), and
+      whether acting on it is even practical given how rarely the pattern occurs. A single number in isolation
+      - even an extreme one - is never enough justification on its own.
+
+  - type: concept
+    title: "Time Can Create Illusory Associations"
+    content: >
+      Ice cream and sunscreen sales correlate strongly - both peak in summer. Mining transaction data across
+      a whole year might surface "Ice Cream → Sunscreen" as a strong rule.
+    sections:
+      - title: "The caution"
+        content: "This does NOT mean buying ice cream causes sunscreen purchases (or vice versa). A third factor - the season - drives both. This example doesn't prove every co-occurring pair has a hidden third cause; it shows that CONTEXT (like time) can produce a real, mathematically valid association that has nothing to do with either item influencing the other."
+
+  - type: text
+    title: "Aggregation Can Hide Subgroup Structure"
+    content: >
+      Store A: rule X → Y, based on 50 X-transactions, 40 of which also had Y (confidence 80%).
+
+
+      Store B: same rule X → Y, based on 50 X-transactions, only 10 of which also had Y (confidence 20%).
+
+
+      Combine both stores: 100 X-transactions total, 50 of which had Y - combined confidence exactly 50%.
+
+  - type: question
+    question: "The combined confidence (50%) sits right between Store A's (80%) and Store B's (20%) - but does that 50% actually describe EITHER store well? What would you want to check before reporting one company-wide number for this rule?"
+    feedback: >
+      The 50% combined figure describes neither store accurately - it's a blend that hides a real, large
+      difference in behavior between the two locations. Before reporting one number, you'd want to check
+      whether the rule's strength varies meaningfully across meaningful subgroups (stores, regions, customer
+      segments, time periods) - an aggregate pattern can completely mask very different subgroup realities.
+
+  - type: text
+    title: "Stability Check"
+    content: "The same rule, computed separately for two different time periods."
+
+  - type: visualization
+    title: "Compare the Two Periods"
+    component: ml_rule_stability_view
+    require_completion: true
+    config:
+      instance_id: ml076_stability
+      rule_label: "PhoneCase → ScreenProtector"
+      periods:
+        - {label: "Period 1", support: 0.12, confidence: 0.58, lift: 2.2}
+        - {label: "Period 2", support: 0.09, confidence: 0.31, lift: 1.0}
+
+  - type: question
+    question: "Lift dropped from 2.2 to 1.0 between the two periods. Would you deploy a promotion built around this rule right now?"
+    feedback: >
+      Not yet - a lift that collapsed to 1.0 (no association at all) in the more recent period is a strong
+      signal that whatever pattern existed in Period 1 may not be reliable going forward. This doesn't
+      necessarily mean the rule was wrong originally; it means it needs re-validation before being trusted for
+      a live decision.
+
+  - type: choice
+    question: "Rule A: support 35%, confidence 55%, lift 1.2. Rule B: support 0.5%, confidence 90%, lift 8. Which is the better one to INVESTIGATE FURTHER?"
+    options:
+      - "It depends on the goal - Rule A reaches far more customers with a modest signal; Rule B is rare but strikingly strong and worth checking for stability and actionability"
+      - "Rule B is always better because its lift is much higher"
+      - "Rule A is always better because it has much higher support"
+    correct: 0
+    feedback_correct: "Right - neither dominates the other on every dimension. Rule A trades strength for reach; Rule B trades reach for an unusually strong signal that deserves a closer look (and a stability check) before being trusted."
+    feedback_incorrect: "Neither rule is universally 'better' - it depends on what you're optimizing for. Rule A has broad reach but a weak signal (lift barely above 1); Rule B is rare but has an unusually strong signal worth investigating further, not automatically trusting."
+
+  - type: visualization
+    title: "Rule Audit: Classify Each Card"
+    component: ml_leakage_classifier
+    require_completion: true
+    config:
+      instance_id: ml076_audit
+      options: [strong, investigate, misleading, insufficient]
+      labels:
+        strong: "✅ Strong candidate"
+        investigate: "🔎 Investigate further"
+        misleading: "⚠️ Likely misleading"
+        insufficient: "❓ Insufficient evidence"
+      cases:
+        - id: card1
+          text: "support 28%, confidence 65%, lift 2.1, stable across 3 sampled periods."
+          answer: strong
+          explanation: "Meaningful reach, real association (lift well above 1), and confirmed stable - about as trustworthy as a rule gets."
+        - id: card2
+          text: "support 40%, confidence 92%, lift 1.02 (the consequent's baseline is 90%)."
+          answer: misleading
+          explanation: "High confidence, but lift ≈ 1 means the consequent was already nearly this common everywhere - the antecedent adds almost no information."
+        - id: card3
+          text: "support 0.3%, confidence 88%, lift 11, only ever observed 4 times total."
+          answer: investigate
+          explanation: "A striking signal, but with only 4 occurrences it's too early to trust - worth a deliberate follow-up check on more data, not immediate deployment."
+        - id: card4
+          text: "support 15%, confidence 70%, lift 2.5 in Period 1; lift 0.9 in Period 2."
+          answer: misleading
+          explanation: "The association essentially vanished in the second period - the original signal looks like it may not have been a stable, real pattern."
+        - id: card5
+          text: "support 22%, confidence 60%, lift 1.8, computed from a single week of holiday-season data only."
+          answer: investigate
+          explanation: "A real-looking signal, but drawn from an unusual, non-representative time window - worth checking against ordinary weeks before trusting it as a year-round pattern."
+        - id: card6
+          text: "support 5%, confidence 45%, lift 0.6."
+          answer: insufficient
+          explanation: "Lift below 1 means the consequent is actually LESS likely given the antecedent - not a positive rule at all, and not strong enough evidence of a negative one either without more context."
+        - id: card7
+          text: "support 33%, confidence 71%, lift 2.4, but the antecedent and consequent are both flagged as promotional items that were bundled together at checkout that month."
+          answer: investigate
+          explanation: "A store-imposed bundling could itself be creating the co-occurrence (a version of the aggregation/context trap) - worth checking whether the association survives outside the bundling period."
+        - id: card8
+          text: "support 19%, confidence 68%, lift 2.0, stable across 4 different store locations and 3 time periods."
+          answer: strong
+          explanation: "Consistency across BOTH different locations and different time periods is strong evidence this is a genuine, generalizable pattern rather than a fluke of one place or moment."
+
+  - type: concept
+    title: "Responsible Interpretation"
+    content: >
+      Association patterns describe purchasing/behavior data - they do not justify conclusions about the
+      people behind them.
+    sections:
+      - title: "Prefer this"
+        content: "\"This observed transaction pattern shows items A and B co-occurring at a rate above baseline.\""
+      - title: "Avoid this"
+        content: "\"Customers who buy A are the type of person who...\" - a co-occurrence pattern in purchase data says nothing about someone's personality, values, or any protected/sensitive characteristic. Treating a mathematically valid rule as a statement about who someone IS goes far beyond what the data supports."
+
+  - type: completion
+    title: "YOU CAN NOW TELL A TRUSTWORTHY RULE FROM A MISLEADING ONE"
+    content: >
+      ✓ Explained why association is not causation, even for a mathematically valid rule
+
+      ✓ Recognized common-consequent, low-support/high-lift, time-context, and aggregation traps
+
+      ✓ Used period-over-period comparison to judge whether a rule is genuinely stable
+
+      ✓ Classified 8 realistic rule cards with reasoning, not gut feeling
+
+      ✓ Committed to describing rules by observed patterns, never by inferring who a person "is"
+
+
+      A mathematically strong rule is evidence of a pattern in the data - not proof of why that pattern
+      exists, and not automatically ready to act on. Now you'll do the full investigation yourself, end to
+      end, on data you haven't seen before.
+
+
+      Continuing this investigation: **Become the Market-Basket Analyst**

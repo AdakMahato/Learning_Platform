@@ -1,0 +1,97 @@
+id: CAX-11.3
+type: investigation
+arc: Arc 11 — The Machine Meets the Outside World
+experience_number: '11.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Are You Still Waiting?
+short_description: Check status - not ready - check status - not ready... What is the CPU actually doing during all of that, and what does it really cost?
+difficulty: advanced
+estimated_time: 35
+prerequisites:
+  - CAX-11.2
+objectives:
+  - Name busy-waiting precisely and recognize each status check as a real, executed instruction.
+  - Run a real polling loop against genuine controller state.
+  - Compute the CPU-cycle and CPU-time cost of polling from rate and per-check cost.
+  - Frame polling's cost as a tradeoff that scales with wait length, not a universal flaw.
+concepts:
+  - Polling
+  - Busy-Waiting
+stages:
+  - type: text
+    title: "What Is the CPU Doing Right Now?"
+    content: >
+      You already measured 800 register reads at the end of the last experience, without judging whether that's a
+      lot. Before attaching any name to it, look closely at what's actually happening cycle by cycle.
+
+  - type: visualization
+    title: "Check. Not Ready. Check. Not Ready."
+    component: polling_lab
+    require_completion: true
+    config:
+      instance_id: cax11_3_busywait
+      mode: busy_wait_demo
+
+  - type: visualization
+    title: "Run a Real Polling Loop"
+    component: polling_lab
+    require_completion: true
+    config:
+      instance_id: cax11_3_sm
+      mode: polling_state_machine
+      ticks_required: 4
+
+  - type: visualization
+    title: "500 Checks, 2 Cycles Each, 2 GHz - What's the Real Cost?"
+    component: polling_lab
+    require_completion: true
+    config:
+      instance_id: cax11_3_numerical
+      mode: polling_numerical
+      checks: 500
+      cycles_per_check: 2
+      clock_ghz: 2.0
+
+  - type: choice
+    question: "500 checks x 2 cycles each = 1000 cycles. At 2 GHz, how long is that in real time?"
+    options:
+      - "500 nanoseconds"
+      - "1000 nanoseconds"
+      - "2000 nanoseconds"
+    correct: 0
+    explanation: >
+      1000 cycles / 2 GHz (2x10^9 cycles/sec) = 500x10^-9 seconds = 500 ns. Cycles and real time are different
+      quantities that must be explicitly converted through the clock rate.
+
+  - type: visualization
+    title: "5 Checks vs. 5000 Checks - Same Strategy, Very Different Cost"
+    component: polling_lab
+    require_completion: true
+    config:
+      instance_id: cax11_3_tradeoff
+      mode: tradeoff_transfer
+      cycles_per_check: 2
+      short_checks: 5
+      long_checks: 5000
+
+  - type: text
+    title: "The Same Bottleneck Reasoning as Arc 9"
+    content: >
+      This is exactly the cost-accounting discipline Arc 9 built: a per-event cost, multiplied by how often (or how
+      long) the event actually happens. Polling isn't universally good or bad - its real cost is entirely a function
+      of how long the wait actually turns out to be.
+
+  - type: completion
+    title: "Polling, Precisely Costed"
+    content: >
+      ✓ Named busy-waiting and recognized each check as a real, executed instruction
+
+      ✓ Ran a real polling loop against genuine controller state
+
+      ✓ Computed polling's cycle and time cost from rate and per-check cost
+
+      ✓ Framed polling's cost as workload-dependent, not universally bad
+
+      One question remains: could the device tell the CPU when it actually needs attention, instead of being asked
+      over and over? Continuing this investigation: **Let the Device Call You**.

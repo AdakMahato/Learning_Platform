@@ -1,0 +1,126 @@
+id: TOC-15.3
+type: lab
+arc: Arc 15 — Can Any Program Answer This?
+experience_number: '15.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: The Decision Race
+short_description: Build a fair scheduler, race a recognizer for a language against a recognizer for its complement, break
+  the race two ways, and repair it into a decider.
+difficulty: advanced
+estimated_time: 75
+prerequisites:
+- TOC-15.2
+objectives:
+- Run two independent machines under a schedule you build, and predict who accepts first.
+- Explain why an acceptance is evidence and silence is not.
+- Show why a fair alternating schedule halts when the two languages are complementary.
+- 'State and apply: a language is decidable iff it and its complement are recognizable.'
+concepts:
+- Dovetailing
+- Complement Recognizability
+- Decidability
+stages:
+- type: visualization
+  title: One Machine Can Get Stuck
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: one_machine_stuck
+    instance_id: toc153_one_machine_stuck
+- type: visualization
+  title: Two Machines, One Question
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: two_machines
+    instance_id: toc153_two_machines
+- type: visualization
+  title: Build the Alternating Scheduler
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: build_scheduler
+    instance_id: toc153_build_scheduler
+- type: visualization
+  title: Race Round One
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: round_one
+    instance_id: toc153_round_one
+- type: visualization
+  title: Race Round Two
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: round_two
+    instance_id: toc153_round_two
+- type: visualization
+  title: Who Gets to Speak First?
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: who_first
+    instance_id: toc153_who_first
+- type: visualization
+  title: Acceptance Is Evidence
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: acceptance_evidence
+    instance_id: toc153_acceptance_evidence
+- type: visualization
+  title: Why One Answer Is Enough
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: one_answer_enough
+    instance_id: toc153_one_answer_enough
+- type: visualization
+  title: Why the Race Terminates
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: race_terminates
+    instance_id: toc153_race_terminates
+- type: visualization
+  title: Compare Sequential and Dovetailed Execution
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: sequential_vs_dovetailed
+    instance_id: toc153_sequential_vs_dovetailed
+- type: visualization
+  title: Generalize the Theorem
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: generalize_theorem
+    instance_id: toc153_generalize_theorem
+- type: visualization
+  title: Break the Race
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: break_race
+    instance_id: toc153_break_race
+- type: visualization
+  title: Repair the Scheduler
+  component: tm_decision_race_lab
+  require_completion: true
+  config:
+    mode: repair_scheduler
+    instance_id: toc153_repair_scheduler
+- type: completion
+  title: Dovetailing Filed
+  content: '✓ Built a fair scheduler and raced two real machines
+
+
+    ✓ Broke the race with an unfair schedule and with non-complementary machines, then repaired it
+
+
+    ✓ Stated: a language is decidable iff it and its complement are recognizable
+
+
+    Next: a question no machine can answer.'

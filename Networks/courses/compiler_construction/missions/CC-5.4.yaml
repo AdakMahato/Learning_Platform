@@ -1,0 +1,110 @@
+id: CC-5.4
+type: workshop
+arc: Arc 5 — The Parser at Work
+experience_number: '5.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Expand, Match, and Vanish
+short_description: Master the parser action vocabulary - EXPAND, MATCH, EPSILON, ACCEPT - through real stack mutations, real cursor movement, and a real accept gate.
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - Distinguish EXPAND (stack rewrite) from MATCH (token consumption) from EPSILON (removal without consumption) using real step data.
+  - Operate complete real parses of a declaration and an expression, action by action.
+  - Confirm acceptance requires BOTH stack top and lookahead to be EOF, never just "input exhausted".
+concepts:
+  - Parser Action
+  - Terminal Match
+  - Epsilon Action
+  - Accept Condition
+stages:
+  - type: visualization
+    title: "Meet the Action Vocabulary"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: meet_vocabulary
+
+  - type: visualization
+    title: "Expand a Nonterminal"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: expand_nonterminal
+
+  - type: visualization
+    title: "Watch the Stack Mutate"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: watch_stack_mutate
+
+  - type: visualization
+    title: "Match a Terminal"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: match_terminal
+
+  - type: visualization
+    title: "Watch the Cursor Move"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: watch_cursor_move
+
+  - type: visualization
+    title: "Epsilon Appears"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: epsilon_appears
+
+  - type: visualization
+    title: "Why the Token Stayed Still"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: why_token_stayed
+
+  - type: visualization
+    title: "Chain Three Actions"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: chain_three
+
+  - type: visualization
+    title: "Parse One Declaration"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: parse_declaration
+
+  - type: visualization
+    title: "Parse an Expression"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: parse_expression
+
+  - type: visualization
+    title: "The Accept Gate"
+    component: cc_arc5_action_vocabulary
+    require_completion: true
+    config:
+      mode: accept_gate
+
+  - type: completion
+    title: "Expand, Match, and Vanish: Complete"
+    content: >
+      ✓ Mastered EXPAND, MATCH, EPSILON, and ACCEPT using real trace evidence
+
+
+      ✓ Operated complete real parses of a declaration and an expression
+
+
+      ✓ Confirmed the accept gate requires BOTH stack top and lookahead to be EOF
+
+
+      Next: execute a complete predictive parse and reason from its real trace.

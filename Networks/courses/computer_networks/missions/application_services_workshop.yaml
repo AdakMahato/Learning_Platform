@@ -1,0 +1,941 @@
+_milestones: &milestones
+  - Client/Server
+  - File Transfer
+  - Email
+  - Proxy & P2P
+  - Sockets
+  - SNMP
+  - Diagnosis
+  - Complete
+
+id: application_services_workshop
+
+type: workshop
+
+section: "Network Services"
+
+title: "📨 What Happens Inside Network Services?"
+
+short_description: "FTP, email, proxies, P2P, sockets, and SNMP - follow every message a real application sends, and learn what to check when the service itself breaks."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 130
+
+objectives:
+  - "Explain the client/server model and distinguish application protocols from transport protocols."
+  - "Explain FTP's control/data split, active/passive mode, and how SFTP genuinely differs from FTP."
+  - "Trace a complete email journey through SMTP, MX records, and POP3/IMAP."
+  - "Distinguish forward/reverse proxies and client/server from peer-to-peer architecture."
+  - "Explain the socket lifecycle and SNMP's manager/agent/polling/trap model."
+  - "Diagnose a realistic application-service failure independently."
+
+concepts:
+  - "Client/server architecture and service ports"
+  - "FTP control/data connections and active/passive mode"
+  - "SFTP vs. FTP"
+  - "SMTP, MX records, POP3, and IMAP"
+  - "Forward/reverse proxies and peer-to-peer networking"
+  - "Socket lifecycle"
+  - "SNMP manager/agent, polling, and traps"
+
+modern_connections:
+  - "REST APIs and WebSockets"
+  - "HTTP/2 and HTTP/3"
+  - "Cloud service discovery"
+
+stages:
+  # ===========================================================================
+  # CLIENT/SERVER
+  # ===========================================================================
+  - type: visualization
+    title: "What is an application-layer service?"
+    component: client_server_intro
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: as_what_is_service
+      section: what_is_a_service
+
+  - type: visualization
+    title: "Client / server model"
+    component: client_server_intro
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: as_client_server
+      section: client_server_model
+
+  - type: visualization
+    title: "Client/server isn't \"one device = client\""
+    component: client_server_intro
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: as_not_one_device
+      section: not_one_device
+
+  - type: visualization
+    title: "Service ports"
+    component: client_server_intro
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: as_service_ports
+      section: service_ports
+
+  - type: visualization
+    title: "Application protocol + TCP/UDP"
+    component: client_server_intro
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: as_app_v_transport
+      section: app_vs_transport
+
+  - type: visualization
+    title: "What does a server actually do?"
+    component: client_server_intro
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: as_server_workflow
+      section: server_workflow
+
+  - type: choice
+    question: "A laptop runs a web browser AND a small file-sharing server at the same time. What does this tell you?"
+    options:
+      - "This configuration is invalid - a device must be either a client or a server"
+      - "A physical device can run both client and server applications simultaneously - the roles belong to the applications, not the device"
+      - "The laptop is only a server in this case"
+      - "Client/server only applies to dedicated hardware"
+    correct: 1
+    explanation: "Client and server describe roles specific applications play in a specific interaction - not a permanent label for a physical device. The same laptop can run client applications and server applications at once."
+
+  # ===========================================================================
+  # FILE TRANSFER
+  # ===========================================================================
+  - type: visualization
+    title: "FTP motivation"
+    component: ftp_sftp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: as_ftp_motivation
+      section: ftp_motivation
+
+  - type: visualization
+    title: "FTP: control vs. data"
+    component: ftp_sftp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: as_ftp_control_data
+      section: ftp_control_vs_data
+
+  - type: visualization
+    title: "The FTP control connection"
+    component: ftp_sftp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: as_ftp_control_conn
+      section: ftp_control_connection
+
+  - type: visualization
+    title: "The FTP data connection"
+    component: ftp_sftp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: as_ftp_data_conn
+      section: ftp_data_connection
+
+  - type: visualization
+    title: "Active vs. passive FTP"
+    component: ftp_sftp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: as_active_passive
+      section: active_passive
+
+  - type: visualization
+    title: "FTP + firewall/NAT"
+    component: ftp_sftp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: as_ftp_fw_nat
+      section: ftp_firewall_nat
+
+  - type: visualization
+    title: "SFTP"
+    component: ftp_sftp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: as_sftp
+      section: sftp
+
+  - type: visualization
+    title: "FTP vs. SFTP"
+    component: ftp_sftp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: as_ftp_v_sftp
+      section: ftp_vs_sftp
+
+  - type: visualization
+    title: "Guided file transfer"
+    component: ftp_sftp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: as_guided_transfer
+      section: guided_transfer
+
+  - type: visualization
+    title: "File transfer calculation"
+    component: ftp_sftp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: as_transfer_calc
+      section: transfer_calc
+
+  - type: choice
+    question: "FTP control connection (port 21) works, but file listing/download fails. What's the most likely explanation?"
+    options:
+      - "FTP doesn't actually have separate connections, so this shouldn't happen"
+      - "The separate data connection is being blocked, independently of the control connection"
+      - "The username/password is wrong"
+      - "FTP always fails after login"
+    correct: 1
+    explanation: "FTP genuinely uses two separate connections - control and data. A firewall rule or NAT behavior can allow the control channel through while blocking the separate data channel."
+
+  # ===========================================================================
+  # EMAIL
+  # ===========================================================================
+  - type: visualization
+    title: "Sending an email is not one protocol"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_email_problem
+      section: email_problem
+
+  - type: visualization
+    title: "SMTP"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_smtp
+      section: smtp
+
+  - type: visualization
+    title: "SMTP ports"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_smtp_ports
+      section: smtp_ports
+
+  - type: visualization
+    title: "SMTP message flow"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_smtp_flow
+      section: smtp_message_flow
+
+  - type: visualization
+    title: "SMTP practice"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_smtp_practice
+      section: smtp_practice
+
+  - type: visualization
+    title: "Email routing with DNS"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_email_dns
+      section: email_routing_dns
+
+  - type: visualization
+    title: "MX record priority"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_mx_record
+      section: mx_record
+
+  - type: visualization
+    title: "POP3"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_pop3
+      section: pop3
+
+  - type: visualization
+    title: "IMAP"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_imap
+      section: imap
+
+  - type: visualization
+    title: "IMAP vs. POP3"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_imap_v_pop3
+      section: imap_vs_pop3
+
+  - type: visualization
+    title: "Email architecture: full journey"
+    component: email_services
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: as_email_master
+      section: email_master_simulation
+
+  - type: choice
+    question: "mail1.example.com has MX priority 10; mail2.example.com has MX priority 20. Which is preferred?"
+    options:
+      - "mail2.example.com, because higher numbers mean higher priority"
+      - "mail1.example.com, because lower priority values are preferred"
+      - "Both equally, at random"
+      - "Neither - MX priority doesn't affect selection"
+    correct: 1
+    explanation: "Lower MX priority values are preferred. 10 < 20, so mail1.example.com is the preferred mail server under normal MX selection rules."
+
+  # ===========================================================================
+  # PROXY & P2P
+  # ===========================================================================
+  - type: visualization
+    title: "Proxy servers"
+    component: proxy_p2p_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: as_proxy_intro
+      section: proxy_intro
+
+  - type: visualization
+    title: "Forward vs. reverse proxy"
+    component: proxy_p2p_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: as_fwd_rev_proxy
+      section: forward_vs_reverse
+
+  - type: visualization
+    title: "Reverse proxy and load balancing"
+    component: proxy_p2p_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: as_reverse_proxy_lb
+      section: reverse_proxy_lb
+
+  - type: visualization
+    title: "Proxy caching"
+    component: proxy_p2p_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: as_proxy_caching
+      section: proxy_caching
+
+  - type: visualization
+    title: "Cache hit rate and bandwidth savings"
+    component: proxy_p2p_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: as_cache_calc
+      section: cache_calc
+
+  - type: visualization
+    title: "Peer-to-peer (P2P)"
+    component: proxy_p2p_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: as_p2p_intro
+      section: p2p_intro
+
+  - type: visualization
+    title: "P2P vs. client/server"
+    component: proxy_p2p_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: as_p2p_v_cs
+      section: p2p_vs_client_server
+
+  - type: visualization
+    title: "P2P traffic estimation"
+    component: proxy_p2p_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: as_p2p_traffic
+      section: p2p_traffic_calc
+
+  - type: choice
+    question: "A reverse proxy sits in front of three backend web servers. What is it doing?"
+    options:
+      - "Representing the clients to the Internet"
+      - "Distributing incoming client requests across the backend servers"
+      - "Blocking all incoming traffic"
+      - "Acting as a DNS server"
+    correct: 1
+    explanation: "A reverse proxy sits in front of servers (not clients) - here, distributing requests across multiple backend servers, improving availability and scalability."
+
+  # ===========================================================================
+  # SOCKETS
+  # ===========================================================================
+  - type: visualization
+    title: "Sockets, revisited"
+    component: socket_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: as_sockets_intro
+      section: sockets_intro
+
+  - type: visualization
+    title: "Socket lifecycle"
+    component: socket_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: as_socket_lifecycle
+      section: socket_lifecycle
+
+  - type: visualization
+    title: "A practical example"
+    component: socket_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: as_socket_practical
+      section: socket_practical
+
+  - type: visualization
+    title: "Socket addressing practice"
+    component: socket_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: as_socket_addr_practice
+      section: socket_addressing_practice
+
+  - type: visualization
+    title: "A simple socket exchange"
+    component: socket_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: as_socket_demo
+      section: socket_demo
+
+  # ===========================================================================
+  # SNMP
+  # ===========================================================================
+  - type: visualization
+    title: "Monitoring an entire network"
+    component: snmp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: as_snmp_motivation
+      section: snmp_motivation
+
+  - type: visualization
+    title: "SNMP manager / agent"
+    component: snmp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: as_manager_agent
+      section: manager_agent
+
+  - type: visualization
+    title: "SNMP polling"
+    component: snmp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: as_snmp_polling
+      section: snmp_polling
+
+  - type: visualization
+    title: "OIDs"
+    component: snmp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: as_oids
+      section: oids
+
+  - type: visualization
+    title: "SNMP SET"
+    component: snmp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: as_snmp_set
+      section: snmp_set
+
+  - type: visualization
+    title: "Traps / notifications"
+    component: snmp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: as_traps
+      section: traps
+
+  - type: visualization
+    title: "SNMP versions"
+    component: snmp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: as_versions
+      section: versions
+
+  - type: visualization
+    title: "Network monitoring"
+    component: snmp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: as_network_monitoring
+      section: network_monitoring
+
+  - type: visualization
+    title: "Monitoring vs. management/configuration"
+    component: snmp_explorer
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: as_mgmt_v_config
+      section: management_vs_config
+
+  - type: choice
+    question: "A monitoring system polls every 60 seconds. Under a simple uniform event-time assumption, what is the AVERAGE detection delay?"
+    options:
+      - "60 seconds"
+      - "30 seconds"
+      - "0 seconds"
+      - "120 seconds"
+    correct: 1
+    explanation: "Average delay = (0 + 60) / 2 = 30 seconds, under a simple uniform event-time assumption. Worst case is close to the full 60-second interval; a trap/notification can report the event immediately instead."
+
+  # ===========================================================================
+  # DIAGNOSIS
+  # ===========================================================================
+  - type: visualization
+    title: "Application-service diagnostic workflow"
+    component: application_troubleshooting
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: as_ts_workflow
+      section: workflow
+
+  - type: visualization
+    title: "Application service matrix"
+    component: application_troubleshooting
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: as_ts_matrix
+      section: service_matrix
+
+  - type: visualization
+    title: "Guided incident: DNS failure"
+    component: application_troubleshooting
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: as_ts_incident_dns
+      section: guided_incident_dns
+
+  - type: visualization
+    title: "Guided incident: data channel blocked"
+    component: application_troubleshooting
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: as_ts_incident_data
+      section: guided_incident_data_channel
+
+  - type: visualization
+    title: "Guided incident: application error"
+    component: application_troubleshooting
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: as_ts_incident_app
+      section: guided_incident_app_error
+
+  - type: challenge
+    title: "The Service Is Up... But It Still Doesn't Work"
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 6
+    description: >
+      A university application service is reported broken. Investigate DNS, port reachability,
+      service listening status, data channel status, and the application's own response - in
+      whatever order you choose - before diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-labeled - the symptom alone doesn't tell you which layer actually failed."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: application_troubleshooting
+    require_completion: true
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: as_ts_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Client/Server, File Transfer, and Email"
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A consolidated reference for this Workshop's core concepts.
+    sections:
+      - title: "Client/server and file transfer"
+        content: >
+          A **network service** is a function made available to clients over the network; **client**
+          and **server** are roles applications play, not permanent device labels. **FTP** separates
+          a **control connection** (commands, port 21) from a **data connection** (actual transfer) -
+          **active mode** has the server initiate the data connection toward the client (often
+          firewall/NAT-unfriendly); **passive mode** has the client initiate both connections.
+          **SFTP** is SSH File Transfer Protocol - not "FTP with encryption" - a genuinely different,
+          SSH-based protocol design.
+      - title: "Email architecture"
+        content: >
+          Sending mail involves **SMTP** (submission and server-to-server relay, not just client
+          sending) across multiple ports (25, 587, 465) and a **DNS MX lookup** (lower priority
+          value = preferred). Reading mail uses **POP3** (download-oriented) or **IMAP**
+          (server-side synchronized mailbox state) - genuinely different models suited to different
+          needs, not one simply "better" than the other.
+
+  - type: concept
+    title: "📚 Reference: Proxies, P2P, Sockets, and SNMP"
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Reference material for this Workshop's remaining core concepts.
+    sections:
+      - title: "Proxies and P2P"
+        content: >
+          A **forward proxy** represents clients; a **reverse proxy** sits in front of servers
+          (and can load-balance across them). Proxy **caching** serves repeated requests locally
+          (a hit) instead of fetching upstream again (a miss). **P2P** lets peers act as both
+          clients and resource providers simultaneously - genuinely different from client/server's
+          central-service model, with real trade-offs (NAT traversal, coordination, availability).
+      - title: "Sockets and SNMP"
+        content: >
+          The **socket lifecycle** - `socket()`, `bind()`, `listen()`, `accept()` (server) /
+          `socket()`, `connect()` (client), then `send()`/`receive()`, then `close()` - underlies
+          every application protocol in this Workshop. **SNMP** uses a **manager/agent** model:
+          the manager **polls** (GET/SET against **OIDs**) or receives **traps/notifications** the
+          agent sends proactively. **SNMPv3** adds real security missing from the older
+          community-string model.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A dedicated correction for beliefs this Workshop directly contradicts.
+    sections:
+      - title: "\"FTP and SFTP are the same, with different encryption\""
+        content: "**False.** SFTP is SSH-based, with a genuinely different connection model - not FTP with a security layer added on top."
+      - title: "\"SMTP is only for sending from the mail client\""
+        content: "**Incomplete.** SMTP is also used server-to-server, for relaying mail between mail systems - not only client submission."
+      - title: "\"POP3 synchronizes a mailbox across devices exactly like IMAP\""
+        content: "**False.** POP3 is fundamentally download/retrieval-oriented; IMAP is designed specifically around server-side synchronized state."
+      - title: "\"An open port means the application works\""
+        content: "**False.** Port reachability and application health are separate questions - you diagnosed this exact distinction directly in the troubleshooting challenge."
+      - title: "\"HTTP and HTTPS are transport protocols\""
+        content: "**False.** They're application-layer protocols that run on top of a transport protocol (TCP, or QUIC for HTTP/3) - not transport protocols themselves."
+      - title: "\"SNMP is only for monitoring bandwidth\""
+        content: "**False.** SNMP can expose a wide range of management data - uptime, errors, configuration values - well beyond just traffic counters."
+      - title: "\"A proxy is a router\""
+        content: "**False.** A router forwards packets based on network-layer addressing; a proxy operates at the application layer, actually terminating and re-initiating connections."
+      - title: "\"A reverse proxy and forward proxy do the same job\""
+        content: "**False.** A forward proxy represents clients; a reverse proxy represents/sits in front of servers - genuinely opposite roles."
+      - title: "\"P2P has no servers\""
+        content: "**Too simplistic.** Many P2P systems still rely on some server-based coordination (trackers, bootstrap nodes) - \"no central service\" isn't the same as \"no servers anywhere.\""
+      - title: "\"A socket is the same thing as a port\""
+        content: "**False.** A port is one number; a socket is commonly the combination of IP address, port, and protocol - a socket is what an application actually holds and uses."
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive"
+    journey:
+      title: "📨 What Happens Inside Network Services?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      Optional context connecting these services to modern application architecture - none of this
+      is required to understand the core skills already covered.
+    sections:
+      - title: "Modern application patterns"
+        content: >
+          **REST APIs** structure application communication around HTTP verbs and resources.
+          **WebSockets** provide a persistent, bidirectional connection over a single HTTP-upgraded
+          connection - useful for real-time applications that don't fit HTTP's traditional
+          request/response pattern. **gRPC** uses HTTP/2 for efficient, strongly-typed
+          service-to-service communication, common in microservice architectures.
+      - title: "Service discovery and modern transport"
+        content: >
+          In dynamic environments (especially cloud/microservices), applications often can't rely on
+          a fixed IP address - **service discovery** mechanisms (DNS-based, or dedicated service
+          registries) let an application find "where is the service right now?" **HTTP/2**
+          multiplexes multiple requests over one connection; **HTTP/3** runs over QUIC (from the
+          Transport Workshop) instead of TCP - both address limitations in how HTTP/1.1 used its
+          underlying transport connection.
+
+  - type: completion
+    title: "Application Services Workshop Complete"
+    content: >
+      ✓ Client/server architecture and service ports
+
+      ✓ Application protocol vs. transport protocol
+
+      ✓ FTP control/data connections and active/passive mode
+
+      ✓ SFTP vs. FTP
+
+      ✓ SMTP, SMTP ports, and message flow
+
+      ✓ Email routing with DNS and MX records
+
+      ✓ POP3 vs. IMAP
+
+      ✓ Forward vs. reverse proxy, and proxy caching
+
+      ✓ Peer-to-peer networking
+
+      ✓ Socket lifecycle
+
+      ✓ SNMP manager/agent, polling, OIDs, and traps
+
+      ✓ Diagnosing a real application-service problem independently
+
+
+      You now understand how common network services actually communicate, how they use transport
+
+      protocols, and how to diagnose a service when the network itself appears healthy.
+
+
+      The next challenge is to understand how these services and networks are protected by
+
+      cryptography and security protocols.
+    next_action: "Continue to the next learning experience when you're ready."

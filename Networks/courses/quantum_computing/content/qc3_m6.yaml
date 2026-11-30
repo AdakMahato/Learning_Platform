@@ -1,0 +1,171 @@
+# UCS619 QC3-M6 - Rotated Measurement Bases
+# Source: UCS619_ARC3_DESIGN_REVISED.md section 3 (QC3-M6) and section 10 gate registry.
+# Convention: b0 = (cos(t/2), sin(t/2)), b1 = (-sin(t/2), cos(t/2)); U = RY(t) with columns b0, b1; measurement applies U-dagger = RY(-t) then Z.
+mission:
+  id: QC3-M6
+  title: Rotated Measurement Bases
+  entry: >-
+    Z and X are two points on a continuum of real rotated bases. A rotation angle selects the question, and a sign error in the circuit silently asks the wrong one.
+  exit: >-
+    Predict rotated-basis probabilities exactly, keep the cross terms, and apply the adjoint rotation before the Z detector.
+stages:
+  - id: QC3-M6-S1
+    cls: G
+    title: Define the rotated basis
+    teaching: |
+      For an angle `theta`: `|b0> = cos(theta/2)|0> + sin(theta/2)|1>` and `|b1> = -sin(theta/2)|0> + cos(theta/2)|1>`. The amplitudes use the **half angle** `theta/2`. At `theta = pi/4` (worked example): `b0 = (cos(pi/8), sin(pi/8)) = (0.9239, 0.3827)` and `b1 = (-0.3827, 0.9239)`. They are orthonormal. **Your task:** write `b0` and `b1` for `theta = pi/3` and give the overlap `<b0|b1>`.
+    interaction:
+      kind: form
+      lab: qc3_rotated
+      lab_args: {op: define, th: "pi/4"}
+      blocks:
+        - name: b0
+          type: grid
+          label: "b0 at theta = pi/3, a column"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: b1
+          type: grid
+          label: "b1 at theta = pi/3, a column"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: ov
+          type: numeric
+          fields: {o: "<b0|b1>"}
+    gate:
+      kind: composite
+      parts:
+        b0: {kind: numeric, key: {r0c0: 0.8660254037844386, r1c0: 0.5}, tol: 1.0e-9}
+        b1: {kind: numeric, key: {r0c0: -0.5, r1c0: 0.8660254037844386}, tol: 1.0e-9}
+        ov: {kind: numeric, key: {o: 0}, tol: 1.0e-9}
+      hints:
+        - "The amplitudes use the half angle theta/2."
+        - "theta/2 = pi/6: cos = sqrt(3)/2, sin = 1/2."
+      misconception: "Using theta instead of theta/2."
+      reveal: "theta/2 = pi/6. b0 = (cos pi/6, sin pi/6) = (sqrt(3)/2, 1/2); b1 = (-sin pi/6, cos pi/6) = (-1/2, sqrt(3)/2). Norms 1, overlap 0."
+  - id: QC3-M6-S2
+    cls: G
+    title: The basis-change matrix and the measurement transform
+    teaching: |
+      The basis matrix `U` has the columns `b0, b1`: under this convention `U = RY(theta)`. To *measure* in this basis, rotate the state into the detector basis by the **adjoint** `U-dagger = RY(-theta)` and then measure Z. Applying `RY(+theta)` instead asks a different question. Toggle the wrong sign in the lab.
+    interaction:
+      kind: form
+      lab: qc3_rotated
+      lab_args: {op: matrix}
+      blocks:
+        - name: tr
+          type: choice
+          prompt: "Measuring in the rotated basis means applying, before the Z detector:"
+          options: {adj: "U-dagger = RY(-theta)", direct: "U = RY(+theta)", none: "Nothing"}
+    gate:
+      kind: choice
+      key: adj
+      hints:
+        - "Measurement requires the inverse/adjoint basis transform."
+        - "The columns of U are the basis vectors; the detector needs U-dagger."
+      wrong_feedback: {direct: "RY(+theta) maps Z outcomes onto the rotated vectors (preparation direction), not the other way around.", none: "Without a rotation the Z detector measures the Z basis."}
+      misconception: "Applying RY(+theta)."
+      reveal: "The basis matrix is U = RY(theta) with columns b0, b1. A rotated-basis measurement applies U-dagger = RY(-theta) and then measures Z."
+  - id: QC3-M6-S3
+    cls: G
+    title: Exact probabilities for |0>
+    teaching: |
+      For `|0>`: `P(b0) = |<b0|0>|^2 = cos^2(theta/2)` and `P(b1) = sin^2(theta/2)`. At `theta = pi/4` this is `(cos^2(pi/8), sin^2(pi/8)) = (0.8536, 0.1464)`. (Using `sin^2(pi/4)` would be the full-angle mistake.) **Your task:** `theta = pi/3`.
+    interaction:
+      kind: form
+      lab: qc3_rotated
+      lab_args: {op: zero, th: "pi/4"}
+      blocks:
+        - name: p
+          type: numeric
+          fields: {p0: "P(b0)", p1: "P(b1)"}
+    gate:
+      kind: numeric
+      key: {p0: 0.75, p1: 0.25}
+      tol: 1.0e-9
+      hints:
+        - "The basis amplitudes use pi/6, not pi/3."
+        - "cos^2(pi/6) = 3/4."
+      misconception: "Using sin^2(pi/3)."
+      reveal: "P(b0) = cos^2(pi/6) = 3/4 and P(b1) = sin^2(pi/6) = 1/4."
+  - id: QC3-M6-S4
+    cls: G
+    title: A general complex input, with the cross terms
+    teaching: |
+      For `psi = alpha|0> + beta|1>` with `c = cos(theta/2)`, `s = sin(theta/2)`: `P0 = |c alpha + s beta|^2` and `P1 = |-s alpha + c beta|^2`. Expand `P0` and **keep the cross term**: `P0 = |c alpha|^2 + |s beta|^2 + 2 Re(conj(c alpha) s beta)`.
+
+      Worked example: `alpha = 1/sqrt 2`, `beta = e^(i pi)/sqrt 2 = -1/sqrt 2` and `theta = pi/2` (so `c = s = 1/sqrt 2`): the two direct terms are `1/4` and `1/4`, the cross term in `P0` is `-1/2`, so `P0 = 0`; for `P1` the cross term is `+1/2`, so `P1 = 1`. **Your task:** `alpha = 1/sqrt 2`, `beta = e^(i pi/3)/sqrt 2` and `theta = pi/3`.
+    interaction:
+      kind: form
+      lab: qc3_rotated
+      lab_args: {op: complex, bdeg: 90, th: "pi/4"}
+      blocks:
+        - name: p
+          type: numeric
+          fields: {p0: "P0", p1: "P1"}
+        - name: x
+          type: numeric
+          fields: {x0: "Cross term in P0", x1: "Cross term in P1"}
+    gate:
+      kind: composite
+      parts:
+        p: {kind: numeric, key: {p0: 0.7165063509461097, p1: 0.2834936490538903}, tol: 1.0e-9}
+        x: {kind: numeric, key: {x0: 0.21650635094610965, x1: -0.21650635094610965}, tol: 1.0e-9}
+      hints:
+        - "Squared coherent amplitudes include interference."
+        - "P0 = 3/8 + 1/8 + sqrt(3)/8."
+      misconception: "Omitting the cross term."
+      reveal: "c = sqrt(3)/2, s = 1/2: |c alpha|^2 = 3/8, |s beta|^2 = 1/8, cross = +sqrt(3)/8, so P0 = (4 + sqrt 3)/8 = 0.716506. P1 = 1/8 + 3/8 - sqrt(3)/8 = (4 - sqrt 3)/8 = 0.283494. Sum 1."
+  - id: QC3-M6-S5
+    cls: F
+    title: Sampling under a basis change
+    teaching: |
+      Run a shot experiment after the inverse rotation and compare the counts with the theory at the chosen angle. Only the exact probability is a prediction; the counts fluctuate.
+    interaction:
+      kind: form
+      lab: qc3_rotated
+      lab_args: {op: sampling}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "At theta = pi/2 for |0>, the theory is (1/2, 1/2). Does a 1000-shot sample have to give exactly 500 and 500?"
+          options: {exact: "Yes.", fluct: "No: it fluctuates around 500."}
+          feedback: {exact: "Counts fluctuate; only the expectation is 500.", fluct: "Correct."}
+      note: "Formative stochastic exploration; no exact-count grading."
+  - id: QC3-M6-S6
+    cls: G
+    title: Rotated-basis challenge
+    teaching: |
+      The correct circuit for a rotated-basis measurement is `RY(-theta)` then Z; for `|+>` it gives `P0 = (1 + sin theta)/2`. Worked example at `theta = pi/6`: `P0 = 3/4`, `P1 = 1/4`; the wrong sign `RY(+pi/6)` reverses these values. **Your task:** prepare `|+>` and measure in the rotated basis at `theta = pi/3`.
+    interaction:
+      kind: form
+      lab: qc3_rotated
+      lab_args: {op: circuit, th: "pi/6"}
+      blocks:
+        - name: p
+          type: numeric
+          fields: {p0: "P(b0)", p1: "P(b1)"}
+        - name: sign
+          type: choice
+          prompt: "The circuit that implements this measurement is:"
+          options: {adj: "RY(-pi/3) then Z", direct: "RY(+pi/3) then Z"}
+    gate:
+      kind: composite
+      parts:
+        p: {kind: numeric, key: {p0: 0.9330127018922193, p1: 0.0669872981077807}, tol: 1.0e-9}
+        sign: {kind: choice, key: adj}
+      hints:
+        - "Apply the adjoint to rotate into the detector basis."
+        - "<b0|+> = (sqrt(3)/2 + 1/2)/sqrt 2."
+      wrong_feedback: {direct: "That gives the reversed probabilities ((2 - sqrt 3)/4, (2 + sqrt 3)/4)."}
+      misconception: "The same sign as the basis columns."
+      reveal: "<b0|+> = (sqrt(3)/2 + 1/2)/sqrt 2, so P(b0) = (2 + sqrt 3)/4 = 0.933013 and P(b1) = (2 - sqrt 3)/4 = 0.066987. The correct circuit is RY(-pi/3) then Z; RY(+pi/3) reverses the values."
+worked_example:
+  title: "|0>, theta = pi/3"
+  text: "(P0, P1) = (3/4, 1/4)."
+misconceptions:
+  - Using theta instead of theta/2.
+  - Dropping the interference cross term.
+  - Applying the basis matrix instead of its adjoint.

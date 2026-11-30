@@ -1,0 +1,116 @@
+id: CC-11.2
+type: lab
+arc: Arc 11 — Teaching the Machine to Execute
+experience_number: '11.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "Read, Decode, Act"
+short_description: "Fetch, decode and act: what each ForgeIR instruction kind does to temporaries, storage, output and the program counter."
+difficulty: advanced
+estimated_time: 70
+objectives:
+  - "Describe the job of every ForgeIR instruction kind."
+  - "Predict the effect of CONST, READ, WRITE, BIN, UN, PRINT, LABEL, JUMP and CJUMP on the machine."
+  - "Build the instruction-semantics matrix."
+concepts:
+  - Fetch and Decode
+  - Instruction Semantics
+  - Instruction Effect
+  - Data Effect
+  - Control Effect
+  - Observable Effect
+stages:
+  - type: visualization
+    title: "An Instruction Has a Job"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: instruction_has_job
+
+  - type: visualization
+    title: "CONST Under the Microscope"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: const_microscope
+
+  - type: visualization
+    title: "READ Needs a Home"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: read_needs_home
+
+  - type: visualization
+    title: "WRITE Changes a Home"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: write_changes_home
+
+  - type: visualization
+    title: "BIN Produces a Result"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: bin_result
+
+  - type: visualization
+    title: "UN Transforms a Value"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: un_transforms
+
+  - type: visualization
+    title: "PRINT Becomes Observable"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: print_observable
+
+  - type: visualization
+    title: "LABEL Is Not a Value"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: label_not_value
+
+  - type: visualization
+    title: "JUMP Is Not a Computation"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: jump_not_compute
+
+  - type: visualization
+    title: "CJUMP Needs a Condition"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: cjump_condition
+
+  - type: visualization
+    title: "Effect Classification"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: effect_classification
+
+  - type: visualization
+    title: "Instruction Semantics Matrix"
+    component: cc_arc11_m2_read_decode_act
+    require_completion: true
+    config:
+      mode: semantics_matrix
+
+  - type: completion
+    title: "Read, Decode, Act: Complete"
+    content: >
+      ✓ You mapped instruction kinds to runtime effects.
+
+      ✓ You measured data, storage, output and control effects from real executed steps.
+
+      ✓ You built and verified the complete instruction-effect model.
+
+      Next: the next mission looks closely at what exactly changes in the machine state.

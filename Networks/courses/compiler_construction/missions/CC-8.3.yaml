@@ -1,0 +1,113 @@
+id: CC-8.3
+type: lab
+arc: Arc 8 — Passing Information Through Code
+experience_number: '8.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "Facts Flow Up"
+short_description: "Synthesized attributes: a parent learns from its children. Build the rules, draw the dependencies, evaluate a tree, and meet S-attributed definitions."
+difficulty: intermediate
+estimated_time: 55
+objectives:
+  - "Write and evaluate synthesized type rules bottom-up."
+  - "Draw the child-to-parent dependency graph of an expression and schedule it."
+  - "Classify rule sets as S-attributed or not, without confusing attribute class with acyclicity."
+concepts:
+  - Synthesized Attribute
+  - S-Attributed Definition
+  - Topological Order
+stages:
+  - type: visualization
+    title: "The Bottom-Up Problem"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: bottom_up_problem
+
+  - type: visualization
+    title: "Literal Type"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: literal_type
+
+  - type: visualization
+    title: "Unary Type"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: unary_type
+
+  - type: visualization
+    title: "Binary Type"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: binary_type
+
+  - type: visualization
+    title: "Build the Dependency"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: build_dependency
+
+  - type: visualization
+    title: "Evaluate One Parent"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: evaluate_one_parent
+
+  - type: visualization
+    title: "Evaluate the Entire Tree"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: evaluate_tree
+
+  - type: visualization
+    title: "What Does \"Synthesized\" Mean?"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: what_synthesized
+
+  - type: visualization
+    title: "S-Attributed Definition"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: s_attributed_def
+
+  - type: visualization
+    title: "Classify Rule Sets"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: classify_rulesets
+
+  - type: visualization
+    title: "Transfer Case"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: transfer_case
+
+  - type: visualization
+    title: "S-Attribute Construction Checkpoint"
+    component: cc_arc8_m3_facts_up
+    require_completion: true
+    config:
+      mode: s_checkpoint
+
+  - type: completion
+    title: "Facts Flow Up: Complete"
+    content: >
+      ✓ Wrote and evaluated synthesized rules
+
+      ✓ Drew and scheduled a bottom-up dependency graph
+
+      ✓ Classified rule sets as S-attributed or not
+
+      Next: send context downward - inherited attributes.

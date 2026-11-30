@@ -1,0 +1,114 @@
+id: CC-12.8
+type: capstone
+arc: Arc 12 — Making Programs Better
+experience_number: '12.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "The Optimization Review"
+short_description: "The capstone: an optimizer reports a transformation. Check its claim, compare the executions, decide, repair or approve, verify and file the optimization review."
+difficulty: advanced
+estimated_time: 100
+objectives:
+  - "Review an unfamiliar optimizer report from the source, both programs, both executions and the claim's preconditions."
+  - "Decide whether to approve or reject the candidate, and repair what must be repaired."
+  - "Verify the final program and file the review."
+concepts:
+  - Optimization Review
+  - Source to Optimized IR
+  - Before and After Execution
+  - Counterexample
+stages:
+  - type: visualization
+    title: "Read the Optimization Case"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: read_case
+
+  - type: visualization
+    title: "Establish Baseline Behavior"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: baseline_behavior
+
+  - type: visualization
+    title: "Inspect the Candidate"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: inspect_candidate
+
+  - type: visualization
+    title: "Predict the Effect"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: predict_effect
+
+  - type: visualization
+    title: "Check Preconditions"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: check_preconditions
+
+  - type: visualization
+    title: "Execute the Candidate"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: execute_candidate
+
+  - type: visualization
+    title: "Locate Any Difference"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: locate_difference
+
+  - type: visualization
+    title: "Explain the Transformation"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: explain_transformation
+
+  - type: visualization
+    title: "Decide Candidate Validity"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: decide_validity
+
+  - type: visualization
+    title: "Repair or Approve"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: repair_or_approve
+
+  - type: visualization
+    title: "Re-run and Verify"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: rerun_verify
+
+  - type: visualization
+    title: "File the Optimization Review"
+    component: cc_arc12_m8_capstone
+    require_completion: true
+    config:
+      mode: file_review
+
+  - type: completion
+    title: "The Optimization Review: Complete"
+    content: >
+      ✓ You reviewed an optimizer's report from checked evidence.
+
+      ✓ You decided, repaired or approved, and verified the final program against the baseline.
+
+      ✓ You filed the optimization review.
+
+      Next: Arc 13 - we can safely optimize what we can prove is redundant. What happens when local information is not enough to know what the program actually needs?

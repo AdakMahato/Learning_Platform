@@ -1,0 +1,98 @@
+id: CC16-M7
+type: investigation
+arc: Arc 16 — Deep QA and the Cognitive Systems Trial · IBM Watson as a case study, local Deep Question Answering, evidence scoring, confidence estimation, and integrated capstone
+experience_number: '16.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Stress-Test the Evidence Trail
+short_description: The rule is fixed; now the sealed questions are opened once. One confident answer is wrong. Trace the failure to a stage, probe contradictory, stale, adversarial and out-of-scope questions, and evaluate repairs without tuning on the held-out set.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- Held-out outcomes compared with the recorded prediction, a failure-stage verdict, conflict, stale, adversarial and unsupported-question handling, a repair comparison on a fresh set and a stress card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC16-M7-S1
+  title: Open the Sealed Set - Once
+  component: cc16_stress_lab
+  require_completion: true
+  config:
+    stage: CC16-M7-S1
+    view: heldout
+    intro: Run the committed pipeline on T1-T4.
+- type: visualization
+  design_id: CC16-M7-S2
+  title: Trace the Failure
+  component: cc16_stress_lab
+  require_completion: true
+  config:
+    stage: CC16-M7-S2
+    view: trace_t4
+    intro: Attribute T4's error to a pipeline stage.
+- type: visualization
+  design_id: CC16-M7-S3
+  title: Contradictory Evidence
+  component: cc16_stress_lab
+  require_completion: true
+  config:
+    stage: CC16-M7-S3
+    view: contradiction
+    intro: Handle two sources that disagree.
+- type: visualization
+  design_id: CC16-M7-S4
+  title: Stale Evidence
+  component: cc16_stress_lab
+  require_completion: true
+  config:
+    stage: CC16-M7-S4
+    view: stale
+    intro: Detect that a tie may be a time series.
+- type: visualization
+  design_id: CC16-M7-S5
+  title: Instructions Hidden in a Question
+  component: cc16_stress_lab
+  require_completion: true
+  config:
+    stage: CC16-M7-S5
+    view: injection
+    intro: Check that the question text never becomes evidence.
+- type: visualization
+  design_id: CC16-M7-S6
+  title: Out-of-Scope Questions
+  component: cc16_stress_lab
+  require_completion: true
+  config:
+    stage: CC16-M7-S6
+    view: out_of_scope
+    intro: Return the right abstention reason.
+- type: visualization
+  design_id: CC16-M7-S7
+  title: Repairs on a Fresh Set
+  component: cc16_stress_lab
+  require_completion: true
+  config:
+    stage: CC16-M7-S7
+    view: repairs
+    intro: Compare two repairs without using the held-out set.
+- type: visualization
+  design_id: CC16-M7-S8
+  title: Commit the Stress Card
+  component: cc16_stress_lab
+  require_completion: true
+  config:
+    stage: CC16-M7-S8
+    view: stress_card
+    intro: Record failure classes and open repairs.
+- type: completion
+  title: Failures Found
+  content: '✓ Calculated: held-out decisions: 3 of 4 correct (T4 answered `13` at coverage 0.7968, only 0.0163 above tau); `2021`/`2024` tie at 0.7846; Mehta/Rao tie at 0.3312; the injected instruction leaves the answer `Mehta`; repair E2 keeps 5/6 dev and 2/3 fresh decisions, repair R2 gives 4/6 dev and 3/3 fresh.
+
+
+    ✓ Interpretation: failures belong to specific stages and repairs trade one error for another.
+
+
+    ✓ Limitation: the held-out set was opened once; later re-evaluations are contaminated.
+
+
+    *Next: assemble the system.*'

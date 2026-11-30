@@ -1,0 +1,118 @@
+id: CC-11.6
+type: investigation
+arc: Arc 11 — Teaching the Machine to Execute
+experience_number: '11.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "When Execution Fails"
+short_description: "Runtime faults: structured evidence, diagnosis, repair and replay, kept apart from errors found before execution."
+difficulty: advanced
+estimated_time: 80
+objectives:
+  - "Tell run-time faults from errors found before execution."
+  - "Read the evidence of every fault category the machine can raise."
+  - "Diagnose, repair and replay a broken execution."
+concepts:
+  - Runtime Fault
+  - Compile-Time vs Run-Time Errors
+  - Division by Zero
+  - Invalid Program Counter
+  - Missing Control Target
+  - Uninitialized Runtime Access
+  - Inactive Storage Access
+  - Runtime Type Error
+stages:
+  - type: visualization
+    title: "Not Every Failure Happens While Running"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: not_every_failure
+
+  - type: visualization
+    title: "Meet the Runtime Fault Record"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: fault_record
+
+  - type: visualization
+    title: "Division by Zero"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: division_by_zero
+
+  - type: visualization
+    title: "Invalid PC"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: invalid_pc
+
+  - type: visualization
+    title: "Missing Control Target"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: missing_target
+
+  - type: visualization
+    title: "Uninitialized Runtime Read"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: uninitialized
+
+  - type: visualization
+    title: "Inactive Storage Access"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: inactive_storage
+
+  - type: visualization
+    title: "Malformed / Invalid Typed Operand"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: typed_operand
+
+  - type: visualization
+    title: "Locate the First Bad Step"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: first_bad_step
+
+  - type: visualization
+    title: "Repair the Broken Execution"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: repair_execution
+
+  - type: visualization
+    title: "Replay After Repair"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: replay_after_repair
+
+  - type: visualization
+    title: "Write the Incident Evidence"
+    component: cc_arc11_m6_when_execution_fails
+    require_completion: true
+    config:
+      mode: incident_evidence
+
+  - type: completion
+    title: "When Execution Fails: Complete"
+    content: >
+      ✓ You diagnosed and repaired a runtime fault.
+
+      ✓ You read structured fault evidence and kept the successful trace prefix.
+
+      ✓ You verified a repair by replaying it on the machine.
+
+      Next: the next mission runs the whole pipeline end to end.

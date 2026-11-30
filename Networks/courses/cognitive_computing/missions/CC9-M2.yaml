@@ -1,0 +1,98 @@
+id: CC9-M2
+type: lab
+arc: Arc 9 — Reasoning with Uncertain Evidence · Bayesian networks, conditional probability, independence, and posterior inference
+experience_number: '9.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Draw the Dependencies, Not the Story
+short_description: The inquiry needs a model of how overload, fault, alarm and heat relate. Turn a shift report into a graph and learn what a graph does not say.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- A valid NET-1 edge list, parent sets, a topological order, an edge-meaning decision, a rejected cyclic graph and a structure sign-off.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC9-M2-S1
+  title: Read the Shift Report
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M2-S1
+    view: report_to_graph_guess
+    intro: Predict which pairs of variables should be connected before being shown the graph.
+- type: visualization
+  design_id: CC9-M2-S2
+  title: Variables and States
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M2-S2
+    view: variables
+    intro: Define random variables and their binary states precisely.
+- type: visualization
+  design_id: CC9-M2-S3
+  title: Nodes, Arrows and Parent Sets
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M2-S3
+    view: parents
+    intro: Read a parent set from a drawn graph.
+- type: visualization
+  design_id: CC9-M2-S4
+  title: No Loops Allowed
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M2-S4
+    view: acyclic
+    intro: Recognise a cycle and say why a DAG must be acyclic.
+- type: visualization
+  design_id: CC9-M2-S5
+  title: A Valid Order for the Computation
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M2-S5
+    view: topo_order
+    intro: Compute a topological order and see why it matters to the factorisation.
+- type: visualization
+  design_id: CC9-M2-S6
+  title: What an Arrow Does and Does Not Claim
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M2-S6
+    view: arrow_meaning
+    intro: Distinguish a dependency from a causal claim and from a flow of time.
+- type: visualization
+  design_id: CC9-M2-S7
+  title: Build the NET-1 Graph
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M2-S7
+    view: graph_builder
+    intro: Construct the edge set from the shift report with the engine validating each edge.
+- type: visualization
+  design_id: CC9-M2-S8
+  title: Structure Sign-Off
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M2-S8
+    view: structure_signoff
+    intro: Combine the structure facts into one auditable record.
+- type: completion
+  title: The Map Is Drawn
+  content: '✓ Calculated: NET-1 has 4 variables, 3 edges and the topological order O, F, A, T (ties by name).
+
+
+    ✓ Interpretation: the graph states which variables a CPT conditions on.
+
+
+    ✓ Limitation: an arrow is a modelling choice, not proven causation.
+
+
+    *Next: tables that add up.*'

@@ -1,0 +1,98 @@
+id: CC15-M2
+type: lab
+arc: Arc 15 — Sense the Wider World · Big data, Cognitive IoT, predictive analytics, and text / image / speech information extraction
+experience_number: '15.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Clean the Stream Before Trusting It
+short_description: Raw telemetry has duplicates, late arrivals and holes. Clean it step by step, keep an audit trail, and discover that a plausible-looking fix can invent a reading that never happened.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- A recorded problem prediction, de-duplication, re-ordering, a gap fill, a guarded policy, window means under both policies, an audit summary and a cleaning card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC15-M2-S1
+  title: What Is Wrong with This Stream?
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M2-S1
+    view: predict_problems
+    intro: Record a prediction of problem types.
+- type: visualization
+  design_id: CC15-M2-S2
+  title: De-duplicate
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M2-S2
+    view: dedupe
+    intro: Drop repeated event ids, keeping the first.
+- type: visualization
+  design_id: CC15-M2-S3
+  title: Put Events in Order
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M2-S3
+    view: reorder
+    intro: Sort by event time and count what moved.
+- type: visualization
+  design_id: CC15-M2-S4
+  title: Fill the Holes
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M2-S4
+    view: fill
+    intro: Interpolate small gaps.
+- type: visualization
+  design_id: CC15-M2-S5
+  title: A Fix That Invents Data
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M2-S5
+    view: fill_guard
+    intro: Apply the guard and compare window means.
+- type: visualization
+  design_id: CC15-M2-S6
+  title: Window Aggregation
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M2-S6
+    view: tumbling
+    intro: Compute the four tumbling-window means.
+- type: visualization
+  design_id: CC15-M2-S7
+  title: The Audit Trail
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M2-S7
+    view: audit
+    intro: Summarise the cleaning and compare with the prediction.
+- type: visualization
+  design_id: CC15-M2-S8
+  title: Commit the Cleaning Policy
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M2-S8
+    view: clean_card
+    intro: Construct the validated policy.
+- type: completion
+  title: Stream Cleaned, With Receipts
+  content: '✓ Calculated: 23 → 20 events (dropped e03, e08, e13); 1 inversion fixed (2 events move); e07 → 2.0 by interpolation; e16 stays NA under policy FP1 (plain interpolation would invent 3.9); window means 2.04, 2.02, 3.76, 2.95 versus 2.04, 2.02, 3.76, 3.14 with the naive fill.
+
+
+    ✓ Interpretation: every transformation must be logged and checked for artifacts.
+
+
+    ✓ Limitation: FP1''s 2.0 jump limit is a teaching constant.
+
+
+    *Next: spot a change.*'

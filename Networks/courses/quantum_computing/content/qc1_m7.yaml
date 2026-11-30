@@ -1,0 +1,189 @@
+# UCS619 QC1-M7 - Complex Conjugation and State Normalization
+# Source: UCS619_ARC1_DESIGN_CONTRACTED.md section 3 (QC1-M7) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.2 and 5.
+mission:
+  id: QC1-M7
+  title: Complex Conjugation and State Normalization
+  entry: >-
+    A valid state is a normalized vector. This mission turns the tools of the last six into the habit of checking and, when asked, repairing a state, and separates the phase that cannot matter from the phase that can.
+  exit: >-
+    Form bras, normalize a complex state, and distinguish global from relative phase.
+stages:
+  - id: QC1-M7-S1
+    cls: G
+    title: Build a bra
+    teaching: |
+      The **bra** `<psi|` is the *conjugate transpose* of the ket `|psi>`: take the column, turn it into a row (transpose) **and** conjugate each entry. Transposing alone is not enough. Toggle the lab to see the difference, then build the bra of `|psi> = (1 + i, 2i)^T`.
+    interaction:
+      kind: form
+      lab: norm
+      lab_args: {op: bra, v: "(i, -1)"}
+      blocks:
+        - name: bra
+          type: grid
+          label: "<psi| as a row (1 x 2)"
+          rows: 1
+          cols: 2
+          complex: true
+    gate:
+      kind: numeric
+      key: {r0c0_re: 1, r0c0_im: -1, r0c1_re: 0, r0c1_im: -2}
+      tol: 1.0e-9
+      hints:
+        - "Transpose turns the column into a row; conjugation flips the sign of each imaginary part."
+        - "conj(1+i) = 1-i and conj(2i) = -2i."
+      misconception: "Transpose without conjugation."
+      reveal: "<psi| = (conj(1+i), conj(2i)) = (1 - i, -2i), a 1x2 row."
+  - id: QC1-M7-S2
+    cls: G
+    title: Normalize a vector
+    teaching: |
+      For a nonzero vector, `|psi_norm> = |psi> / ||psi||`: divide **every** component by the positive norm. The lab first shows the factor `1/||v||`; you then press **Apply normalization** yourself. Normalize `v = (1, i)`.
+    interaction:
+      kind: form
+      lab: norm
+      lab_args: {op: normalize, v: "(1+i, 1-i)"}
+      blocks:
+        - name: n
+          type: numeric
+          fields: {norm: "||v||"}
+        - name: out
+          type: grid
+          label: "Normalized vector, a column of dimension 2"
+          rows: 2
+          cols: 1
+          complex: true
+    gate:
+      kind: composite
+      parts:
+        n: {kind: numeric, key: {norm: 1.4142135623730951}, tol: 1.0e-9}
+        out: {kind: numeric, key: {r0c0_re: 0.7071067811865476, r0c0_im: 0, r1c0_re: 0, r1c0_im: 0.7071067811865476}, tol: 1.0e-9}
+      hints:
+        - "Compute the norm first."
+        - "||v|| = sqrt(2); divide each component by sqrt(2)."
+      reveal: "||v|| = sqrt(|1|^2 + |i|^2) = sqrt(2). Normalized: (1/sqrt 2, i/sqrt 2). Check: 1/2 + 1/2 = 1."
+  - id: QC1-M7-S3
+    cls: G
+    title: Zero, near-zero and over-normalized vectors
+    teaching: |
+      The **zero vector** cannot be normalized: its norm is 0, so `1/||v||` is undefined. A vector whose norm is nonzero but extremely small is mathematically normalizable, but dividing by a tiny number is numerically unsafe. This course declares a safety threshold: `||v|| < 1e-10` is **refused for numerical stability**, with a message, and is never normalized automatically. A nonzero vector with norm other than 1 (over- or under-normalized) is repairable.
+
+      Test the presets in the lab, then classify.
+    interaction:
+      kind: form
+      lab: norm
+      lab_args: {op: invalid}
+      blocks:
+        - name: kinds
+          type: classify
+          prompt: "Classify each candidate."
+          items: {zero: "(0, 0)", near: "(1e-12, 0)", over: "(1, i)"}
+          categories: {cannot: "Cannot be normalized (norm 0)", unsafe: "Refused by the numerical safety threshold", ok: "Norm at or above the threshold (1e-10): normalized"}
+    gate:
+      kind: classify
+      key: {zero: cannot, near: unsafe, over: ok}
+      hints:
+        - "The reciprocal of the norm must exist, and be computed safely."
+        - "Zero has norm 0. The near-zero case is a numerical-stability refusal, not a mathematical impossibility. (1, i) has norm sqrt(2)."
+      item_feedback: {near: "Separate the mathematics (nonzero, so normalizable in principle) from the numerics (below the declared threshold 1e-10, so refused)."}
+      misconception: "Zero can be normalized."
+      reveal: "(0, 0): norm 0, cannot be normalized. (1e-12, 0): nonzero but below the declared 1e-10 threshold, so it is refused for numerical stability and is not normalized automatically. (1, i): nonzero, norm sqrt(2), normalizable."
+  - id: QC1-M7-S4
+    cls: G
+    title: Global phase
+    teaching: |
+      Multiplying **every** component by the same phase `e^(i phi)` changes the vector but not its norm or any same-basis probability; it describes the same isolated physical state. Apply `e^(i pi/2) = i` to `psi = (1, i)/sqrt(2)`.
+    interaction:
+      kind: form
+      lab: norm
+      lab_args: {op: phase, which: global, psi: "(3, 4i)/5"}
+      blocks:
+        - name: out
+          type: grid
+          label: "psi' = i psi, a column of dimension 2"
+          rows: 2
+          cols: 1
+          complex: true
+        - name: inv
+          type: numeric
+          fields: {n: "Norm of psi'", p0: "Probability of component 0 in psi'"}
+    gate:
+      kind: composite
+      parts:
+        out: {kind: numeric, key: {r0c0_re: 0, r0c0_im: 0.7071067811865476, r1c0_re: -0.7071067811865476, r1c0_im: 0}, tol: 1.0e-9}
+        inv: {kind: numeric, key: {n: 1, p0: 0.5}, tol: 1.0e-9}
+      hints:
+        - "Multiply each component by i."
+        - "i x 1 = i and i x i = -1, all over sqrt(2)."
+      misconception: "A global phase changes the measurement probabilities."
+      reveal: "psi' = i(1, i)/sqrt(2) = (i, -1)/sqrt(2). The norm is still 1 and the component probabilities are still (1/2, 1/2): same isolated physical state."
+  - id: QC1-M7-S5
+    cls: G
+    title: Relative phase
+    teaching: |
+      Multiply only the **second** component by a phase and the *relative* phase between components changes, even though each component's magnitude does not. Same-basis (Z) probabilities stay the same, but another basis can tell the states apart (Arc 3 computes this). Apply a phase of `pi` to the second component of `psi = (1, 1)/sqrt(2)`.
+    interaction:
+      kind: form
+      lab: norm
+      lab_args: {op: phase, which: relative, psi: "(3, 4)/5"}
+      blocks:
+        - name: out
+          type: grid
+          label: "New state, a column of dimension 2"
+          rows: 2
+          cols: 1
+          complex: false
+        - name: pz
+          type: numeric
+          fields: {p0: "Z probability of component 0"}
+        - name: what
+          type: choice
+          prompt: "What changed?"
+          options: {rel: "The relative phase between the components changed; component magnitudes and Z probabilities did not.", mag: "The component magnitudes changed.", prob: "The Z probabilities changed."}
+    gate:
+      kind: composite
+      parts:
+        out: {kind: numeric, key: {r0c0: 0.7071067811865476, r1c0: -0.7071067811865476}, tol: 1.0e-9}
+        pz: {kind: numeric, key: {p0: 0.5}, tol: 1.0e-9}
+        what: {kind: choice, key: rel}
+      hints:
+        - "e^(i pi) = -1, applied to the second component only."
+        - "The first component stays 1/sqrt(2); the second becomes -1/sqrt(2)."
+      wrong_feedback: {mag: "|-1/sqrt(2)| = 1/sqrt(2): magnitudes are unchanged.", prob: "Z probabilities depend only on magnitudes, which did not change."}
+      misconception: "Relative phase is unobservable because probabilities are unchanged."
+      reveal: "(1, -1)/sqrt(2) = |->. Magnitudes and Z probabilities (1/2, 1/2) are unchanged, but the relative phase is now pi. The X-basis interference changes (Arc 3)."
+  - id: QC1-M7-S6
+    cls: G
+    title: Normalize and explain
+    teaching: |
+      Repair the state `v = (1 + i, 1 - i)`. Show the squared-modulus ledger first: the squared modulus of each component, the squared norm `||v||^2`, the norm `||v||` and the repair factor `1/||v||`. Then give the normalized vector.
+    interaction:
+      kind: form
+      lab: norm
+      lab_args: {op: normalize}
+      blocks:
+        - name: led
+          type: numeric
+          fields: {m1: "|1+i|^2", m2: "|1-i|^2", nsq: "||v||^2", n: "||v||", f: "Normalization factor"}
+        - name: out
+          type: grid
+          label: "Normalized vector, a column of dimension 2"
+          rows: 2
+          cols: 1
+          complex: true
+    gate:
+      kind: composite
+      parts:
+        led: {kind: numeric, key: {m1: 2, m2: 2, nsq: 4, n: 2, f: 0.5}, tol: 1.0e-9}
+        out: {kind: numeric, key: {r0c0_re: 0.5, r0c0_im: 0.5, r1c0_re: 0.5, r1c0_im: -0.5}, tol: 1.0e-9}
+      hints:
+        - "Calculate the norm first."
+        - "sqrt(4) = 2, so divide each component by 2, not by 4."
+      misconception: "Dividing by the squared norm."
+      reveal: "|1+i|^2 = 2, |1-i|^2 = 2, ||v||^2 = 4, ||v|| = 2, factor 1/2. Normalized vector ((1+i)/2, (1-i)/2). Check: |(1+i)/2|^2 + |(1-i)/2|^2 = 1/2 + 1/2 = 1."
+worked_example:
+  title: v = (1+i, 1-i)
+  text: "Squared moduli 2 and 2; norm 2; normalized ((1+i)/2, (1-i)/2)."
+misconceptions:
+  - Transpose is enough to make a bra.
+  - Zero vectors can be normalized.
+  - All phases are global.

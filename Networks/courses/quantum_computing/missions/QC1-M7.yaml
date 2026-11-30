@@ -1,0 +1,60 @@
+id: QC1-M7
+type: puzzle
+arc: Arc 1 — The Complex-Amplitude Workshop
+experience_number: '1.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Complex Conjugation and State Normalization
+short_description: A valid state is a normalized vector. This mission turns the tools of the last six into the habit of checking
+  and, when asked, repairing a state, and separates the phase that cannot matter from the phase that can.
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Form bras, normalize a complex state, and distinguish global from relative phase.
+stages:
+- type: visualization
+  design_id: M7-S1
+  title: 'S1: Build a bra'
+  component: qc_stage
+  config:
+    stage_id: QC1-M7-S1
+  require_completion: true
+- type: visualization
+  design_id: M7-S2
+  title: 'S2: Normalize a vector'
+  component: qc_stage
+  config:
+    stage_id: QC1-M7-S2
+  require_completion: true
+- type: visualization
+  design_id: M7-S3
+  title: 'S3: Zero, near-zero and over-normalized vectors'
+  component: qc_stage
+  config:
+    stage_id: QC1-M7-S3
+  require_completion: true
+- type: visualization
+  design_id: M7-S4
+  title: 'S4: Global phase'
+  component: qc_stage
+  config:
+    stage_id: QC1-M7-S4
+  require_completion: true
+- type: visualization
+  design_id: M7-S5
+  title: 'S5: Relative phase'
+  component: qc_stage
+  config:
+    stage_id: QC1-M7-S5
+  require_completion: true
+- type: visualization
+  design_id: M7-S6
+  title: 'S6: Normalize and explain'
+  component: qc_stage
+  config:
+    stage_id: QC1-M7-S6
+  require_completion: true
+- type: completion
+  title: QC1-M7 complete
+  content: You passed the 6 assessed gate(s) of this mission. Form bras, normalize a complex state, and distinguish global
+    from relative phase.

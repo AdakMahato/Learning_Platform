@@ -1,0 +1,110 @@
+id: CC-1.4
+type: workshop
+arc: Arc 1 — Design Your Own Language
+experience_number: '1.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 7
+title: Design ForgeLang
+short_description: The main creative workshop - design ForgeLang V0's full vocabulary on the Language Design Board and test it on the Language Test Bench.
+difficulty: intermediate
+estimated_time: 55
+objectives:
+  - Compare identifier design policies and identify ForgeLang V0's frozen convention.
+  - Design keywords, operators, delimiters, comments, and whitespace conventions with correct scope boundaries.
+  - Test candidate fragments against the full ForgeLang V0 specification.
+concepts:
+  - Language Specification
+  - Reserved Word
+  - Case Sensitivity
+  - Lexical Category
+stages:
+  - type: visualization
+    title: "Design Brief"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: design_brief
+
+  - type: visualization
+    title: "Language Design Board"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: vocabulary_builder
+
+  - type: visualization
+    title: "Identifier Design Workshop"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: identifier_workshop
+
+  - type: visualization
+    title: "Keyword Design"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: keyword_design
+
+  - type: visualization
+    title: "Operator Design"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: operator_design
+
+  - type: visualization
+    title: "Delimiter Design"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: delimiter_design
+
+  - type: visualization
+    title: "Comments and Whitespace"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: comments_whitespace
+
+  - type: visualization
+    title: "Case Sensitivity Trap"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: case_trap
+
+  - type: visualization
+    title: "Build the ForgeLang Language Card"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: build_language_card
+
+  - type: visualization
+    title: "Specification Testing"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: specification_testing
+
+  - type: visualization
+    title: "Compiler Forge Project: ForgeLang V0 Saved"
+    component: cc_language_design
+    require_completion: true
+    config:
+      mode: artifact_update
+
+  - type: completion
+    title: "ForgeLang V0 Is Designed"
+    content: >
+      ✓ Designed the full ForgeLang V0 vocabulary: keywords, identifiers, literals, operators, delimiters, comments, whitespace
+
+
+      ✓ Compared identifier policies and confirmed the frozen convention
+
+
+      ✓ Tested fragments against the real specification
+
+
+      Next: **The Rule Conflict Lab** - discover where your own rules are incomplete.

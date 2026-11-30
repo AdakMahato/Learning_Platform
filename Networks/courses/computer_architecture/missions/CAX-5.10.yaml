@@ -1,0 +1,76 @@
+id: CAX-5.10
+type: lab
+arc: Arc 5 — Upgrade the Brain
+experience_number: '5.10'
+experience_index_in_arc: 8
+experience_count_in_arc: 9
+title: The ISA Is a Contract, Not an Implementation
+short_description: What an ISA actually promises software (opcode meanings, formats, visible state) versus what's completely free to change underneath (timing, internal steps, circuit design) - using this course's own Arc 4 implementation as the real example.
+difficulty: advanced
+estimated_time: 30
+prerequisites:
+  - CAX-5.9
+objectives:
+  - Distinguish what an ISA promises from how any particular implementation happens to deliver it.
+  - Explain why software compiled once can keep running on a completely redesigned, faster implementation of the same ISA.
+concepts:
+  - ISA
+  - Implementation
+stages:
+  - type: text
+    title: One Implementation Is Not the Whole Story
+    content: >
+      The last two investigations measured a concrete tradeoff, then named the RISC/CISC dichotomy it belongs to.
+      This final investigation pulls back once more, to the SYSTEMS PRINCIPLE underneath both: what does an ISA
+      actually promise in the first place? Arc 4 built ONE specific implementation of this ISA - fetch, then decode,
+      then a multi-step SEQUENCED execute (T0, T1, T2...). Is that timing table part of what this ISA fundamentally
+      IS, or just one way of building it?
+
+  - type: visualization
+    title: Predict whether a different implementation could run the same program
+    component: isa_design_lab
+    require_completion: true
+    config:
+      instance_id: cax5_10_contract
+      mode: isa_as_contract
+
+  - type: choice
+    question: "LOAD's real timing table (Experience 4.8) used 3 sequenced steps: EA, then Memory read, then register write. Is that specific sequencing part of the ISA's contract with software?"
+    options:
+      - "Yes - a program compiled for this ISA depends on exactly 3 internal steps happening"
+      - "No - software only depends on LOAD's final, visible outcome (the correct value ending up in the register); however many internal steps get there is an implementation detail"
+    correct: 1
+    explanation: >
+      A program never inspects "how many internal cycles did that LOAD take" - it only ever observes the final
+      register/memory state. That's exactly why a different, faster implementation of the identical ISA can still run
+      the identical compiled program correctly.
+
+  - type: concept
+    title: "The Contract, Stated Precisely"
+    content: |
+      PROMISED (the ISA):                          FREE TO VARY (the implementation):
+      - what each opcode means                      - number of internal cycles per instruction
+      - instruction format / field widths            - whether stages overlap (pipelining - ahead of this course)
+      - visible register/memory semantics             - physical circuit design
+      - addressing mode behavior                      - clock speed
+    sections:
+      - title: Why this is worth caring about at all
+        content: >
+          This is exactly why a program compiled once keeps running correctly on hardware released years later, as
+          long as that hardware still honors the same ISA - the program never had to know, or care, how any
+          instruction was actually carried out underneath.
+
+  - type: completion
+    title: You Separated the Contract From the Implementation
+    content: >
+      ✓ Distinguished exactly what an ISA promises software from how any one implementation happens to deliver it
+
+
+      ✓ Explained why Arc 4's specific timing sequence is an implementation detail, not part of the ISA itself
+
+
+      ✓ Connected this directly to why old software keeps running on genuinely new hardware
+
+
+      Every major Arc 5 idea - register file, stack, procedures, branching, and ISA design tradeoffs - is now in
+      place. Continuing this investigation, the arc's mini-capstone: **Upgrade the Brain**.

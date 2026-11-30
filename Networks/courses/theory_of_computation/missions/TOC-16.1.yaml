@@ -1,0 +1,104 @@
+id: TOC-16.1
+type: puzzle
+arc: Arc 16 — The Case You Haven't Seen
+experience_number: '16.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "Open the Case"
+short_description: A fully unfamiliar regular language. Identify the input universe, generate real examples,
+  and form a first hypothesis — without being told the answer.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+- TOC-15.8
+objectives:
+- Identify the input universe and alphabet of an unfamiliar problem from its formal statement alone.
+- Generate genuine positive and negative examples and record them as evidence.
+- Estimate the memory a solution would require and choose a candidate computational model.
+- Distinguish evidence from proof before committing to a hypothesis.
+concepts:
+- Regular Languages
+- Investigation Method
+- Evidence vs. Proof
+stages:
+- type: visualization
+  title: "Open a New Case"
+  component: arc16_open_the_case
+  require_completion: true
+  config:
+    mode: identify_input_universe
+    instance_id: toc161_identify_input_universe
+- type: visualization
+  title: "Alphabet and Valid Strings"
+  component: arc16_open_the_case
+  require_completion: true
+  config:
+    mode: identify_alphabet_valid_strings
+    instance_id: toc161_identify_alphabet_valid_strings
+- type: visualization
+  title: "Generate Positive Examples"
+  component: arc16_open_the_case
+  require_completion: true
+  config:
+    mode: generate_positive_examples
+    instance_id: toc161_generate_positive_examples
+- type: visualization
+  title: "Generate Negative Examples"
+  component: arc16_open_the_case
+  require_completion: true
+  config:
+    mode: generate_negative_examples
+    instance_id: toc161_generate_negative_examples
+- type: visualization
+  title: "What Does Membership Depend On?"
+  component: arc16_open_the_case
+  require_completion: true
+  config:
+    mode: identify_membership_dependency
+    instance_id: toc161_identify_membership_dependency
+- type: visualization
+  title: "Estimate Required Memory"
+  component: arc16_open_the_case
+  require_completion: true
+  config:
+    mode: estimate_required_memory
+    instance_id: toc161_estimate_required_memory
+- type: visualization
+  title: "Choose a Candidate Model"
+  component: arc16_open_the_case
+  require_completion: true
+  config:
+    mode: choose_candidate_model
+    instance_id: toc161_choose_candidate_model
+- type: visualization
+  title: "Evidence vs. Proof"
+  component: arc16_open_the_case
+  require_completion: true
+  config:
+    mode: distinguish_evidence_from_proof
+    instance_id: toc161_distinguish_evidence_from_proof
+- type: visualization
+  title: "Write Your First Hypothesis"
+  component: arc16_open_the_case
+  require_completion: true
+  config:
+    mode: write_first_hypothesis
+    instance_id: toc161_write_first_hypothesis
+- type: visualization
+  title: "Formulate an Investigation Plan"
+  component: arc16_open_the_case
+  require_completion: true
+  config:
+    mode: formulate_investigation_plan
+    instance_id: toc161_formulate_investigation_plan
+- type: completion
+  title: "Open the Case — Complete"
+  content: '✓ Identified the input universe, alphabet, and real positive/negative examples for an unfamiliar
+    language
+
+
+    ✓ Estimated required memory and chose a candidate model, distinguishing evidence from proof
+
+
+    You have opened your first sealed case. Next: transfer your finite-state construction skills to a language
+    combining two independent conditions.'

@@ -1,0 +1,168 @@
+id: CAX-8.3
+type: investigation
+arc: Arc 8 — Make the Machine Multiply
+experience_number: '8.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Negative Numbers Change the Rules
+short_description: Can 8.2's unsigned algorithm just read a two's-complement bit pattern and work? Watch it fail, then derive Booth's algorithm from the actual inefficiency it fixes - not as a memorized 00/01/10/11 table.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - CAX-8.2
+objectives:
+  - Demonstrate concretely that unsigned shift-and-add misinterprets a two's-complement negative operand.
+  - Distinguish logical from arithmetic right shift, and state why signed computation needs the arithmetic form.
+  - Derive Booth's recoding rule from the real inefficiency of long runs of 1-bits, not as an unexplained table.
+  - Trace Booth's algorithm one iteration at a time, predicting each Q0/Q-1 action before it's revealed.
+  - Diagnose the first wrong state in a faulty Booth trace from evidence alone.
+concepts:
+  - Signed Multiplication
+  - Arithmetic Shift
+  - Booth Multiplication
+stages:
+  - type: text
+    title: "The Question Nobody Asked in 8.2"
+    content: >
+      Every operand in 8.2 was unsigned. Arc 1 built two's complement specifically so the SAME bits could represent
+      negative values. Can we just hand a two's-complement bit pattern to the unsigned shift-and-add algorithm,
+      unmodified, and get the right answer?
+
+  - type: visualization
+    title: "Try It: -6 × 5, Fed Straight Into the Unsigned Algorithm"
+    component: booth_multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_3_naive
+      mode: naive_signed_failure
+      multiplicand: -6
+      multiplier: 5
+      width: 8
+
+  - type: choice
+    question: "Why exactly does the unsigned algorithm get this wrong?"
+    options:
+      - It has a bug in its addition
+      - "It reads the bit pattern for -6 (11111010) as the unsigned number 250 - the algorithm has no concept of sign at all, so it computes 250 x 5, an entirely different problem"
+      - Negative numbers can't be multiplied by hardware at all
+    correct: 1
+    explanation: >
+      The bits never carry a "this is negative" flag by themselves - only the chosen INTERPRETATION does. An
+      algorithm built assuming unsigned interpretation will confidently, silently compute a wrong answer for a
+      signed operand.
+
+  - type: text
+    title: "What Signed Multiplication Actually Needs"
+    content: >
+      Fixing this needs the machine to consistently treat operands as two's complement throughout - including
+      during the one operation shift-and-add relies on every iteration: shifting the accumulator.
+
+  - type: visualization
+    title: "Logical Shift vs. Arithmetic Shift"
+    component: booth_multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_3_shift
+      mode: shift_demo
+      value: -20
+      width: 8
+
+  - type: choice
+    question: "Why does a signed computation specifically need arithmetic (sign-preserving) right shift, not logical right shift?"
+    options:
+      - Arithmetic shift is simply faster in hardware
+      - "Logical shift always inserts 0 at the top, which destroys a negative value's sign bit and turns it into an unrelated positive number; arithmetic shift copies the existing sign bit forward, which is what dividing a two's-complement value by 2 (rounding toward negative infinity) actually requires"
+      - There's no real difference for shifting by exactly one bit
+    correct: 1
+    explanation: >
+      This single distinction is the entire reason Booth's algorithm's shift step must be specified as arithmetic,
+      not logical - get this one detail wrong and every subsequent iteration silently corrupts the sign.
+
+  - type: text
+    title: "The Real Inefficiency Booth Actually Fixes"
+    content: >
+      Picture multiplying by 0111 1110 (a long run of 1-bits). Plain shift-and-add would perform SIX separate
+      additions of the shifted multiplicand - once per 1-bit - even though the value 01111110 is really just
+      "10000000 minus 00000010" (128 - 2 = 126): one addition and one subtraction, if only the hardware could see
+      the PATTERN instead of each bit in isolation.
+
+  - type: choice
+    question: "What is Booth recoding actually looking at, that plain shift-and-add ignores?"
+    options:
+      - The total number of 1-bits in the multiplier
+      - "TRANSITIONS between adjacent bits (comparing each bit to the one before it) - a 0-to-1 transition marks where a run of additions could instead become a single subtraction, and a 1-to-0 transition marks where it should become a single addition"
+      - Whether the multiplier is even or odd
+    correct: 1
+    explanation: >
+      Booth recoding examines each bit together with its immediate predecessor. A long run of 1s becomes exactly
+      two operations (one subtract at the start, one add at the end) instead of one addition per bit in the run.
+
+  - type: visualization
+    title: "Find the Transitions Yourself"
+    component: booth_multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_3_transitions
+      mode: transition_marking
+      pattern: "01111110"
+
+  - type: concept
+    title: "The Booth Decision Table, Now That You Know Why"
+    content: >
+      You just found the run-starts and run-ends boundaries yourself, by hand, on a real pattern. This table is just
+      that same idea, written as a general rule the machine can apply to ANY pattern: at each step, look at the pair
+      (Q0, Q-1) - the multiplier's current low bit, and the bit that was JUST shifted out on the previous step.
+    sections:
+      - title: "00 -> no operation"
+        content: Still inside a run of 0s, or the run hasn't started - nothing to do yet.
+      - title: "01 -> add M"
+        content: The run of 1s is ENDING (a 0 following a 1 as we scan right-to-left) - close it out with one addition.
+      - title: "10 -> subtract M"
+        content: A run of 1s is STARTING (a 1 following a 0) - open it with one subtraction.
+      - title: "11 -> no operation"
+        content: Still inside a run of 1s - already accounted for by the subtraction that opened it.
+
+  - type: visualization
+    title: "Trace Booth: -6 × 5"
+    component: booth_multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_3_explorer
+      mode: bit_explorer
+      multiplicand: -6
+      multiplier: 5
+      width: 8
+      predict: true
+
+  - type: visualization
+    title: "Diagnose a Broken Booth Multiplier"
+    component: booth_multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_3_debug
+      mode: debug
+      multiplicand: -6
+      multiplier: 5
+      width: 8
+      fault: logical_shift
+
+  - type: completion
+    title: "Signed Multiplication, Fully Understood"
+    content: >
+      ✓ Watched the unsigned algorithm concretely fail on a genuine two's-complement negative operand
+
+
+      ✓ Distinguished logical from arithmetic right shift, and why signed computation needs the arithmetic form
+
+
+      ✓ Derived Booth's 00/01/10/11 rule from the real inefficiency of long runs of 1-bits - not memorized cold
+
+
+      ✓ Traced -6 x 5 through Booth's algorithm one iteration at a time, predicting each action
+
+
+      ✓ Diagnosed a genuinely broken Booth multiplier from evidence
+
+
+      Multiplication now works for both unsigned and signed operands. Continuing this investigation: **Division Is
+      Multiplication's Mirror — Until It Isn't**.

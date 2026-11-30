@@ -1,0 +1,98 @@
+id: CC13-M2
+type: lab
+arc: Arc 13 — The Structure Beneath Language · Grammar, parsing, ambiguity, semantic representation, and interpretation
+experience_number: '13.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Write the Grammar
+short_description: The station's incident reports follow a small set of patterns. Write those patterns down as rewriting rules, discover what language they generate, and find out what a single missing rule costs.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- A recorded grammaticality prediction, symbol counts, rewrite steps, a generation exercise, language-size counts, grammaticality verdicts, a missing-production diagnosis and a committed grammar.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC13-M2-S1
+  title: Which Strings Look Right?
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M2-S1
+    view: predict_grammatical
+    intro: Record a grammaticality prediction before the grammar is shown.
+- type: visualization
+  design_id: CC13-M2-S2
+  title: Read the Rules
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M2-S2
+    view: grammar_symbols
+    intro: Count the symbols and productions of G13.
+- type: visualization
+  design_id: CC13-M2-S3
+  title: Rewrite One Step
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M2-S3
+    view: rewrite
+    intro: Apply a chosen production to the leftmost matching symbol.
+- type: visualization
+  design_id: CC13-M2-S4
+  title: Generate a Sentence
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M2-S4
+    view: generate
+    intro: Generate words from a production sequence and lexical choices.
+- type: visualization
+  design_id: CC13-M2-S5
+  title: How Many Sentences?
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M2-S5
+    view: language_size
+    intro: Count the language by length.
+- type: visualization
+  design_id: CC13-M2-S6
+  title: Is It in the Language?
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M2-S6
+    view: membership
+    intro: Decide membership of six strings and compare with the prediction.
+- type: visualization
+  design_id: CC13-M2-S7
+  title: What Breaks When a Rule Goes Missing?
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M2-S7
+    view: missing_rule
+    intro: Measure the effect of deleting P5.
+- type: visualization
+  design_id: CC13-M2-S8
+  title: Commit the Grammar
+  component: cc13_token_lab
+  require_completion: true
+  config:
+    stage: CC13-M2-S8
+    view: commit_grammar
+    intro: Assemble G13 from a catalogue that includes wrong productions.
+- type: completion
+  title: Grammar Written
+  content: '✓ Calculated: G13 has 7 structural productions and 17 lexical rules; it generates 70 sentences of length 3, none of length 4, 980 of length 5 and 2 940 of length 6; removing P5 makes ''the operator closed the valve'' unparsable.
+
+
+    ✓ Interpretation: a grammar is a finite description of an unbounded language.
+
+
+    ✓ Limitation: the grammar says nothing about meaning.
+
+
+    *Next: derive sentences step by step.*'

@@ -1,0 +1,96 @@
+id: TOC-12.1
+type: lab
+arc: Arc 12 — Same Language, Different Machine
+experience_number: '12.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: Two Ways to Describe Structure
+short_description: A grammar and a stack machine, side by side, for the same language - compare their structure before any theorem is named.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-11.8
+objectives:
+  - Compare a grammar's derivation structure against a stack machine's execution structure for the same language.
+  - Identify the structural parallel between grammar obligations and stack obligations.
+  - Distinguish empirical agreement (evidence) from a general theorem.
+concepts:
+  - Context-Free Grammar
+  - Nondeterministic Pushdown Automaton
+stages:
+  - type: visualization
+    title: "Two Descriptions, One Language"
+    component: dual_representation_explorer
+    require_completion: true
+    config:
+      mode: intro_dual_representation
+      instance_id: toc121_intro
+
+  - type: visualization
+    title: "Generate From the Grammar"
+    component: dual_representation_explorer
+    require_completion: true
+    config:
+      mode: generate_from_grammar
+      instance_id: toc121_generate
+
+  - type: visualization
+    title: "Run the Same String Through the Machine"
+    component: dual_representation_explorer
+    require_completion: true
+    config:
+      mode: run_the_pda
+      instance_id: toc121_runpda
+
+  - type: visualization
+    title: "Compare What Each Side Tracks"
+    component: dual_representation_explorer
+    require_completion: true
+    config:
+      mode: compare_obligations
+      instance_id: toc121_compare
+
+  - type: visualization
+    title: "The Structural Parallel"
+    component: dual_representation_explorer
+    require_completion: true
+    config:
+      mode: structural_parallel
+      instance_id: toc121_parallel
+
+  - type: visualization
+    title: "Test Several Strings on Both Sides"
+    component: dual_representation_explorer
+    require_completion: true
+    config:
+      mode: test_multiple_strings
+      instance_id: toc121_teststrings
+
+  - type: visualization
+    title: "Do They Ever Disagree?"
+    component: dual_representation_explorer
+    require_completion: true
+    config:
+      mode: mismatch_or_agreement_check
+      instance_id: toc121_agreement
+
+  - type: visualization
+    title: "Could This Be Systematic?"
+    component: dual_representation_explorer
+    require_completion: true
+    config:
+      mode: could_this_be_systematic
+      instance_id: toc121_systematic
+
+  - type: completion
+    title: "Two Ways to Describe Structure — Complete"
+    content: >
+      ✓ Compared a grammar's structure against a stack machine's structure for the same language
+
+
+      ✓ Identified the structural parallel between grammar obligations and stack obligations
+
+
+      ✓ Distinguished empirical agreement from a general theorem
+
+      Next: build the systematic construction that turns any grammar into a stack machine.

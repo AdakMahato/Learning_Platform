@@ -1,0 +1,111 @@
+id: TOC-7.6
+type: investigation
+arc: Arc 7 — When Memory Runs Out
+experience_number: '7.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 6
+title: Diagnose the Boundary
+short_description: The Arc 7 capstone. Diagnose whether an unfamiliar language fits inside finite memory, and defend exactly where the pressure occurs - transfer, not vocabulary recall.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-7.5
+objectives:
+  - Diagnose an unfamiliar language's finite-memory status from first principles.
+  - Design a compression, generate histories, and locate a genuine collision.
+  - Find a real separating suffix and scale the argument to an arbitrary finite machine.
+  - Defend the final diagnosis with a structured, non-free-text-primary defense.
+concepts:
+  - Machine-Independent Reasoning
+  - Evidence vs Proof
+  - Finite-Memory Diagnosis
+stages:
+  - type: visualization
+    title: "An Unfamiliar Language"
+    component: boundary_diagnosis_capstone
+    require_completion: true
+    config:
+      mode: introduce_and_hypothesis
+      instance_id: toc76_introduce
+
+  - type: visualization
+    title: "What Information Would a Machine Need?"
+    component: boundary_diagnosis_capstone
+    require_completion: true
+    config:
+      mode: identify_information
+      instance_id: toc76_identify
+
+  - type: visualization
+    title: "Design a Finite Compression"
+    component: boundary_diagnosis_capstone
+    require_completion: true
+    config:
+      mode: design_compression
+      instance_id: toc76_design
+
+  - type: visualization
+    title: "Generate Histories and Search"
+    component: boundary_diagnosis_capstone
+    require_completion: true
+    config:
+      mode: generate_histories_search
+      instance_id: toc76_generate
+
+  - type: visualization
+    title: "Does This Collision Matter?"
+    component: boundary_diagnosis_capstone
+    require_completion: true
+    config:
+      mode: analyze_collision
+      instance_id: toc76_analyze
+
+  - type: visualization
+    title: "Find a Separating Suffix"
+    component: boundary_diagnosis_capstone
+    require_completion: true
+    config:
+      mode: find_separator
+      instance_id: toc76_findseparator
+
+  - type: visualization
+    title: "Scale the Argument"
+    component: boundary_diagnosis_capstone
+    require_completion: true
+    config:
+      mode: scale_argument
+      instance_id: toc76_scale
+
+  - type: visualization
+    title: "Evidence vs Proof Checkpoint"
+    component: boundary_diagnosis_capstone
+    require_completion: true
+    config:
+      mode: evidence_vs_proof_checkpoint
+      instance_id: toc76_checkpoint
+
+  - type: visualization
+    title: "Case File Defense"
+    component: boundary_diagnosis_capstone
+    require_completion: true
+    config:
+      mode: case_file_defense
+      instance_id: toc76_defense
+
+  - type: completion
+    title: "Diagnose the Boundary — Complete"
+    content: >
+      ✓ Diagnosed an unfamiliar language's finite-memory status from first principles
+
+
+      ✓ Designed a finite compression, generated histories, and located a genuine collision
+
+
+      ✓ Found a real separating suffix and scaled the argument to an arbitrary finite machine
+
+
+      ✓ Defended the final diagnosis with structured reasoning, not free text alone
+
+      We have discovered the finite-memory wall: a language that requires arbitrarily many distinguishable
+      histories defeats every fixed finite machine, no matter how large. Next, we need a formal proof
+      technique to make this rigorous.

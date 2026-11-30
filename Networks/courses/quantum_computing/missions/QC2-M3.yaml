@@ -1,0 +1,60 @@
+id: QC2-M3
+type: workshop
+arc: Arc 2 — The Hilbert-Space Observatory
+experience_number: '2.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Inner-Product Spaces and Finite Hilbert Spaces
+short_description: The inner product of Arc 1 was a formula. Here it becomes an axiomatic structure, and a vector space equipped
+  with it (and complete) is a Hilbert space, the setting of all later measurement.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- State and test the inner-product axioms, compute induced norms, recognise orthonormal sets, and explain why a finite-dimensional
+  complex inner-product space is a Hilbert space.
+stages:
+- type: visualization
+  design_id: M3-S1
+  title: 'S1: The four inner-product requirements'
+  component: qc_stage
+  config:
+    stage_id: QC2-M3-S1
+  require_completion: true
+- type: visualization
+  design_id: M3-S2
+  title: 'S2: The induced norm'
+  component: qc_stage
+  config:
+    stage_id: QC2-M3-S2
+  require_completion: true
+- type: visualization
+  design_id: M3-S3
+  title: 'S3: Orthogonal and orthonormal sets'
+  component: qc_stage
+  config:
+    stage_id: QC2-M3-S3
+  require_completion: true
+- type: visualization
+  design_id: M3-S4
+  title: 'S4: What is a Hilbert space?'
+  component: qc_stage
+  config:
+    stage_id: QC2-M3-S4
+  require_completion: true
+- type: visualization
+  design_id: M3-S5
+  title: 'S5: Why the quantum course uses Hilbert spaces'
+  component: qc_stage
+  config:
+    stage_id: QC2-M3-S5
+- type: visualization
+  design_id: M3-S6
+  title: 'S6: Hilbert-space gate'
+  component: qc_stage
+  config:
+    stage_id: QC2-M3-S6
+  require_completion: true
+- type: completion
+  title: QC2-M3 complete
+  content: You passed the 5 assessed gate(s) of this mission. State and test the inner-product axioms, compute induced norms,
+    recognise orthonormal sets, and explain why a finite-dimensional complex inner-product space is a Hilbert space.

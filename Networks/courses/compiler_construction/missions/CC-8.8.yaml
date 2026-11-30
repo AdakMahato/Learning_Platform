@@ -1,0 +1,113 @@
+id: CC-8.8
+type: capstone
+arc: Arc 8 — Passing Information Through Code
+experience_number: '8.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "The Information-Flow Review"
+short_description: "The capstone: reconstruct, run, compare and repair the information-flow machinery of an unfamiliar program, then file the verified blueprint in the Compiler Forge."
+difficulty: advanced
+estimated_time: 80
+objectives:
+  - "Reconstruct the attributes, environment, binding and type flows of a program."
+  - "Construct the whole dependency graph, schedule it, run the engine and compare with Arc 7."
+  - "Break and repair the rule set and file the final information-flow blueprint."
+concepts:
+  - Information-Flow Blueprint
+  - Arc 7 Cross-Check
+  - Rule Repair
+stages:
+  - type: visualization
+    title: "Review Briefing"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: briefing
+
+  - type: visualization
+    title: "Attribute Inventory"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: attribute_inventory
+
+  - type: visualization
+    title: "Direction Classification"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: direction_classes
+
+  - type: visualization
+    title: "Environment Flow"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: environment_flow
+
+  - type: visualization
+    title: "Binding Flow"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: binding_flow
+
+  - type: visualization
+    title: "Type Flow"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: type_flow
+
+  - type: visualization
+    title: "Dependency Graph"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: dependency_graph
+
+  - type: visualization
+    title: "Evaluation Schedule"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: evaluation_schedule
+
+  - type: visualization
+    title: "Run the Attribute Engine"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: run_engine
+
+  - type: visualization
+    title: "Compare with Arc 7"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: compare_arc7
+
+  - type: visualization
+    title: "Break and Repair"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: break_and_repair
+
+  - type: visualization
+    title: "Final Information-Flow Blueprint"
+    component: cc_arc8_m8_capstone
+    require_completion: true
+    config:
+      mode: final_blueprint
+
+  - type: completion
+    title: "The Information-Flow Review: Complete"
+    content: >
+      ✓ Reconstructed and ran the information-flow system of an unfamiliar program
+
+      ✓ Compared its facts with Arc 7 and repaired a damaged rule set
+
+      ✓ Filed the verified blueprint in the Compiler Forge
+
+      Next: Arc 9 builds on these facts.

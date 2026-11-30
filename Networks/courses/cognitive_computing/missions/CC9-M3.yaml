@@ -1,0 +1,98 @@
+id: CC9-M3
+type: lab
+arc: Arc 9 — Reasoning with Uncertain Evidence · Bayesian networks, conditional probability, independence, and posterior inference
+experience_number: '9.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Build a Probability Table That Adds Up
+short_description: The structure is agreed; now the station needs numbers. Build the tables and catch the one that does not add up before it poisons every posterior.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Joint, marginal and conditional readings of the BAYES-A table, CPT anatomy for NET-1, a row-sum validation of three candidate tables, the A table built from a story, the full seven-number CPT set and two factorised joint probabilities.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC9-M3-S1
+  title: Four Cells of a Joint Table
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M3-S1
+    view: joint_table
+    intro: Read a joint distribution as a table whose cells add to 1.
+- type: visualization
+  design_id: CC9-M3-S2
+  title: 'Marginals: Sum Out the Rest'
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M3-S2
+    view: marginals
+    intro: Compute a marginal by summing over the other variable.
+- type: visualization
+  design_id: CC9-M3-S3
+  title: Conditional Is Joint Divided by Marginal
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M3-S3
+    view: conditionals
+    intro: Separate P(F=1,A=1) from P(F=1|A=1) and from P(A=1|F=1).
+- type: visualization
+  design_id: CC9-M3-S4
+  title: Anatomy of a CPT
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M3-S4
+    view: cpt_anatomy
+    intro: Read a conditional probability table for a node with a parent.
+- type: visualization
+  design_id: CC9-M3-S5
+  title: Does This Row Add Up?
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M3-S5
+    view: cpt_validate
+    intro: Validate rows by sum, range and finiteness; quantify an error.
+- type: visualization
+  design_id: CC9-M3-S6
+  title: Build a Table from a Story
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M3-S6
+    view: build_A_table
+    intro: Turn a verbal description into CPT numbers.
+- type: visualization
+  design_id: CC9-M3-S7
+  title: Fill the Whole NET-1 Table Set
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M3-S7
+    view: build_net1
+    intro: Enter all seven CPT numbers for NET-1 from a shift report.
+- type: visualization
+  design_id: CC9-M3-S8
+  title: Factorise the Joint
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M3-S8
+    view: factorise
+    intro: Compute joint probabilities from the CPT factorisation.
+- type: completion
+  title: Tables Balance
+  content: '✓ Calculated: the four joint cells 0.019, 0.001, 0.098, 0.882 sum to 1; NET-1 needs 7 CPT numbers and P(O=1,F=1,A=1,T=1)=0.0228.
+
+
+    ✓ Interpretation: a CPT is a set of conditional rows, each normalised.
+
+
+    ✓ Limitation: the numbers are given, not learned.
+
+
+    *Next: update belief with Bayes'' rule.*'

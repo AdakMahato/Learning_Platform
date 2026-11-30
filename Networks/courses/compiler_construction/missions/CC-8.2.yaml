@@ -1,0 +1,113 @@
+id: CC-8.2
+type: workshop
+arc: Arc 8 — Passing Information Through Code
+experience_number: '8.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "Put a Fact on the Tree"
+short_description: "Attributes, instances, values, direction and provenance: learn exactly what it means to attach a semantic fact to a node."
+difficulty: intermediate
+estimated_time: 55
+objectives:
+  - "Build an attribute catalog and classify attributes as inherited, synthesized or intrinsic."
+  - "Create attribute instances and trace a value back to its rule and inputs."
+  - "Follow an instance from UNSET to READY to EVALUATED and repair an invalid attachment."
+concepts:
+  - Attribute Definition
+  - Provenance
+  - Attribute Status
+stages:
+  - type: visualization
+    title: "What Is an Attribute?"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: what_is_attribute
+
+  - type: visualization
+    title: "Definition vs Instance"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: definition_vs_instance
+
+  - type: visualization
+    title: "Intrinsic vs Derived"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: intrinsic_vs_derived
+
+  - type: visualization
+    title: "Build the Attribute Catalog"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: build_catalog
+
+  - type: visualization
+    title: "Direction Assignment"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: direction_assignment
+
+  - type: visualization
+    title: "Create an Attribute Instance"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: create_instance
+
+  - type: visualization
+    title: "Inspect Provenance"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: inspect_provenance
+
+  - type: visualization
+    title: "Multiple Instances"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: multiple_instances
+
+  - type: visualization
+    title: "Attribute Status"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: attribute_status
+
+  - type: visualization
+    title: "Broken Attribute Attachment"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: broken_attachment
+
+  - type: visualization
+    title: "Unfamiliar Tree"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: unfamiliar_tree
+
+  - type: visualization
+    title: "Attribute Blueprint Checkpoint"
+    component: cc_arc8_m2_attributes
+    require_completion: true
+    config:
+      mode: blueprint_checkpoint
+
+  - type: completion
+    title: "Put a Fact on the Tree: Complete"
+    content: >
+      ✓ Built an attribute catalog for six node kinds
+
+      ✓ Created instances and traced provenance
+
+      ✓ Tracked statuses and repaired an invalid attachment
+
+      Next: send facts upward - synthesized attributes.

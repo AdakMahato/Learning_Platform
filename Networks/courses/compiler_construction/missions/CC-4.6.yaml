@@ -1,0 +1,109 @@
+id: CC-4.6
+type: workshop
+arc: Arc 4 — Predicting What Comes Next
+experience_number: '4.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: The Prediction Table
+short_description: Can all of this reasoning become a concrete decision table? Build ForgeLang's real predictive table, cell by cell, with full provenance.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Compute PREDICT(A→α) with the exact formula, symbol by symbol, for both the FIRST-only and ε/FOLLOW cases.
+  - Build ForgeLang's real predictive table row by row, and classify every cell as EMPTY, UNIQUE, or CONFLICT.
+  - Repair a conflict by transforming the grammar (never by editing the table directly), then persist the parser-ready blueprint.
+concepts:
+  - Prediction Set
+  - Prediction Table
+  - Table Entry
+stages:
+  - type: visualization
+    title: "Prediction Sets"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: prediction_sets_intro
+
+  - type: visualization
+    title: "Worked Prediction Example: INTEGER"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: worked_example_integer
+
+  - type: visualization
+    title: "Parenthesized Example"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: worked_example_paren
+
+  - type: visualization
+    title: "ε Example"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: worked_example_epsilon
+
+  - type: visualization
+    title: "One Table Cell"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: one_table_cell
+
+  - type: visualization
+    title: "Build ForgeLang Table"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: build_forgelang_table
+
+  - type: visualization
+    title: "Empty Cells"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: empty_cells
+
+  - type: visualization
+    title: "Conflict Cell"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: conflict_cell
+
+  - type: visualization
+    title: "Table Cell Evidence Inspector"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: cell_evidence_inspector
+
+  - type: visualization
+    title: "Repair the Grammar"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: repair_the_grammar
+
+  - type: visualization
+    title: "Parser-Ready Blueprint"
+    component: cc_arc4_prediction_table
+    require_completion: true
+    config:
+      mode: parser_ready_blueprint
+
+  - type: completion
+    title: "The Prediction Table: Complete"
+    content: >
+      ✓ Computed PREDICT sets with the exact formula, for both the FIRST-only and ε/FOLLOW cases
+
+
+      ✓ Built ForgeLang's real predictive table row by row, with EMPTY/UNIQUE/CONFLICT evidence per cell
+
+
+      ✓ Repaired a conflict by transforming the grammar, then persisted the parser-ready blueprint
+
+
+      Next: use the table to make repeated, real one-token decisions.

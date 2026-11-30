@@ -1,0 +1,134 @@
+id: ML-064
+
+type: workshop
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "The Preprocessing Review"
+
+short_description: "A junior analyst submits their pipeline for review. You're the reviewer - and 'looks fine to me' isn't an acceptable answer."
+
+difficulty: intermediate
+
+estimated_time: 30
+
+prerequisites: []
+
+objectives:
+  - "Diagnose realistic preprocessing mistakes by identifying the specific problem category, not just flagging 'something's wrong.'"
+  - "Justify why each mistake matters and propose a concrete safer alternative."
+
+concepts:
+  - "Data leakage"
+  - "Preprocessing pipeline"
+
+stages:
+  - type: text
+    title: "You're the Reviewer Now"
+    content: >
+      A fictional junior analyst has submitted `preprocessing_pipeline_v1` for review. Below are the actual
+      steps they took. For each one, identify what's genuinely wrong, explain why it matters, and propose
+      what you'd do instead - this isn't a spot-the-red-icon exercise, your reasoning is required for every
+      issue.
+
+  - type: visualization
+    title: "Review preprocessing_pipeline_v1"
+    component: ml_pipeline_audit
+    require_completion: true
+    config:
+      instance_id: ml064_audit
+      issues:
+        - id: i1
+          excerpt: "Missing values in the `income` column were filled in using the mean of the FULL dataset, computed before the train/test split."
+          category_options:
+            - "Test data influenced imputation (leakage)"
+            - "Identifier included without justification"
+            - "Inconsistent categorical values left uncleaned"
+          correct_category: "Test data influenced imputation (leakage)"
+          why_it_matters: "The imputed value was computed using test-set rows, so the 'training' data now indirectly reflects test-set information."
+          safer_action: "Compute the mean from the training split only, then use that same value to fill gaps in both train and test."
+        - id: i2
+          excerpt: "Standardization (z-scores) was fit using mean and standard deviation from the entire dataset, before splitting."
+          category_options:
+            - "Standardization fitted on the full dataset (leakage)"
+            - "Duplicate records not investigated"
+            - "Target leakage (target included in feature preprocessing)"
+          correct_category: "Standardization fitted on the full dataset (leakage)"
+          why_it_matters: "This is the exact ML-061 leak - the test set's distribution shaped a transformation applied to training data."
+          safer_action: "Split first, then fit standardization statistics on the training set only, and reuse them (unchanged) for the test set."
+        - id: i3
+          excerpt: "The `customer_id` column was left in the feature set with no comment on why."
+          category_options:
+            - "Identifier included without justification"
+            - "Test set contamination (repeated use for model selection)"
+            - "Invalid missing-value encoding ('N/A' converted to 0)"
+          correct_category: "Identifier included without justification"
+          why_it_matters: "An identifier usually carries no predictive signal, and including one without checking risks the model 'memorizing' by ID rather than learning genuine patterns."
+          safer_action: "Investigate whether the ID encodes anything meaningful (like signup order); if not, remove it and document that decision."
+        - id: i4
+          excerpt: "Every 'N/A' string in the `years_employed` column was silently converted to the number 0 before training."
+          category_options:
+            - "Invalid missing-value encoding ('N/A' converted to 0)"
+            - "Standardization fitted on the full dataset (leakage)"
+            - "Duplicate records not investigated"
+          correct_category: "Invalid missing-value encoding ('N/A' converted to 0)"
+          why_it_matters: "Zero is a real, meaningful value for years employed - silently substituting it for 'missing' invents false data rather than honestly representing a gap."
+          safer_action: "Treat 'N/A' as a genuine missing value and choose an explicit missing-value strategy (e.g. a flag column plus a principled fill value), not a silent zero."
+        - id: i5
+          excerpt: "A quick row count showed several exact duplicate records, but the analyst moved on without checking them."
+          category_options:
+            - "Duplicate records not investigated"
+            - "Target leakage (target included in feature preprocessing)"
+            - "Identifier included without justification"
+          correct_category: "Duplicate records not investigated"
+          why_it_matters: "Unresolved duplicates can inflate a pattern's apparent frequency, and if any land in both train and test, the model effectively gets to see its own test answer."
+          safer_action: "Investigate each duplicate cluster - decide whether it's a genuine repeat entry that should be deduplicated, or a coincidence worth keeping."
+        - id: i6
+          excerpt: "The `region` column contains 'CA', 'California', and 'california' as three separate values, all left as-is."
+          category_options:
+            - "Inconsistent categorical values left uncleaned"
+            - "Test set contamination (repeated use for model selection)"
+            - "Invalid missing-value encoding ('N/A' converted to 0)"
+          correct_category: "Inconsistent categorical values left uncleaned"
+          why_it_matters: "The model will treat these as three unrelated categories, artificially splitting what's really one group's signal three ways."
+          safer_action: "Normalize casing and merge clearly-equivalent labels into one canonical form, flagging any genuinely ambiguous ones for investigation."
+        - id: i7
+          excerpt: "The target column, `will_default`, was included as an input feature during the encoding step, then removed only right before training."
+          category_options:
+            - "Target leakage (target included in feature preprocessing)"
+            - "Identifier included without justification"
+            - "Inconsistent categorical values left uncleaned"
+          correct_category: "Target leakage (target included in feature preprocessing)"
+          why_it_matters: "Even briefly including the target during a shared preprocessing step (like an encoding that uses target statistics) can let target information leak into the transformed features."
+          safer_action: "Separate features and target before any preprocessing step - the target should never pass through a shared transformation step at all."
+        - id: i8
+          excerpt: "The final model was chosen from 15 candidates, picking whichever one scored best on the test set after checking every candidate's test score."
+          category_options:
+            - "Test set contamination (repeated use for model selection)"
+            - "Standardization fitted on the full dataset (leakage)"
+            - "Duplicate records not investigated"
+          correct_category: "Test set contamination (repeated use for model selection)"
+          why_it_matters: "This is Team A's mistake from ML-060 at 15x scale - the reported test score no longer reflects genuinely unseen performance."
+          safer_action: "Use validation data to compare all 15 candidates, and check the test set exactly once, on the single chosen model, at the very end."
+
+  - type: text
+    title: "A Note on This Review"
+    content: >
+      Every category above needed real reasoning, not a memorized red flag - several excerpts sound similar
+      at a glance (two involve leakage, two involve uncleaned/invalid values) and the difference matters for
+      how you'd actually fix each one.
+
+  - type: completion
+    title: "YOU CAN NOW AUDIT SOMEONE ELSE'S PIPELINE"
+    content: >
+      ✓ Diagnosed eight distinct preprocessing flaws by specific category, not just "something's wrong"
+
+      ✓ Justified why each flaw matters and proposed a concrete fix
+
+      ✓ Reached a defensible final review verdict grounded in the actual issues found
+
+
+      One last challenge: an unfamiliar dataset, no checklist, and the whole workflow is yours to build.
+
+
+      Next: **Ready for the Model?**

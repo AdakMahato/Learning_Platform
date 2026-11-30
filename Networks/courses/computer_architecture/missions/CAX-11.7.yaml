@@ -1,0 +1,124 @@
+id: CAX-11.7
+type: investigation
+arc: Arc 11 — The Machine Meets the Outside World
+experience_number: '11.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Who Owns the Bus?
+short_description: The CPU and the DMA controller you just built can both want the bus at once. Run real fixed-priority and round-robin arbitration on the same demand, watch starvation happen, and oversubscribe real bandwidth.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-11.6
+objectives:
+  - Explain why a shared bus needs an explicit arbitration mechanism.
+  - Run and compare real fixed-priority and round-robin arbitration on identical demand.
+  - Demonstrate starvation under fixed-priority arbitration.
+  - Compute bandwidth oversubscription and proportional achieved bandwidth.
+  - Reject "the CPU is the only bus master" as a false claim.
+concepts:
+  - Shared I/O Interconnect
+  - Bus Master
+  - Bus Arbitration
+  - Fixed-Priority Arbitration
+  - Round-Robin Arbitration
+  - Starvation
+  - Bandwidth
+  - Bandwidth Oversubscription
+  - I/O Processor (IOP)
+stages:
+  - type: text
+    title: "Two Masters, One Bus"
+    content: >
+      The DMA controller you just configured writes to memory over the same interconnect the CPU uses. What happens
+      when both want it at the same moment?
+
+  - type: visualization
+    title: "Two Masters, One Bus"
+    component: bus_arbitration_lab
+    require_completion: true
+    config:
+      instance_id: cax11_7_intro
+      mode: shared_bus_intro
+
+  - type: visualization
+    title: "Fixed-Priority Arbitration"
+    component: bus_arbitration_lab
+    require_completion: true
+    config:
+      instance_id: cax11_7_fp
+      mode: fixed_priority_lab
+      demand:
+        CPU: 3
+        DMA: 4
+        IOP: 2
+      priority_order: [CPU, DMA, IOP]
+
+  - type: visualization
+    title: "Round-Robin Arbitration - Same Demand"
+    component: bus_arbitration_lab
+    require_completion: true
+    config:
+      instance_id: cax11_7_rr
+      mode: round_robin_lab
+      demand:
+        CPU: 3
+        DMA: 4
+        IOP: 2
+
+  - type: visualization
+    title: "Can Fixed-Priority Starve a Requester?"
+    component: bus_arbitration_lab
+    require_completion: true
+    config:
+      instance_id: cax11_7_starve
+      mode: starvation_check
+      demand:
+        CPU: 20
+        IOP: 4
+      priority_order: [CPU, IOP]
+
+  - type: visualization
+    title: "500 + 400 + 300 MB/s Demand vs. 1000 MB/s Capacity"
+    component: bus_arbitration_lab
+    require_completion: true
+    config:
+      instance_id: cax11_7_bandwidth
+      mode: bandwidth_numerical
+      capacity: 1000
+      demands:
+        CPU: 500
+        DMA: 400
+        IOP: 300
+
+  - type: choice
+    question: "CPU wants 500 MB/s, DMA wants 400 MB/s, IOP wants 300 MB/s, over a 1000 MB/s bus. Is this oversubscribed?"
+    options:
+      - "No - 1200 is close enough to 1000"
+      - "Yes - total demand is 1200 MB/s against only 1000 MB/s capacity; each requester gets only a proportional share"
+    correct: 1
+    explanation: "500 + 400 + 300 = 1200 MB/s demanded against 1000 MB/s capacity - genuinely oversubscribed."
+
+  - type: visualization
+    title: "Is the CPU the Only Bus Master?"
+    component: bus_arbitration_lab
+    require_completion: true
+    config:
+      instance_id: cax11_7_master
+      mode: bus_master_misconception
+
+  - type: completion
+    title: "The Bus Is a Shared, Arbitrated Resource"
+    content: >
+      ✓ Explained why a shared bus needs explicit arbitration
+
+      ✓ Ran and compared real fixed-priority and round-robin arbitration
+
+      ✓ Demonstrated starvation under fixed-priority arbitration
+
+      ✓ Computed bandwidth oversubscription and proportional achieved bandwidth
+
+      ✓ Rejected "the CPU is the only bus master"
+
+      Every mechanism this arc built - controllers, polling, interrupts, timing, DMA, and the shared bus - now has to
+      work together. Continuing this investigation: **Break the I/O System**.

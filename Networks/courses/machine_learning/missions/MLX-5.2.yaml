@@ -1,0 +1,224 @@
+id: MLX-5.2
+
+type: investigation
+
+arc: "Arc 5 — Classification"
+
+experience_number: "5.2"
+
+experience_index_in_arc: 2
+
+experience_count_in_arc: 7
+
+title: "Where Should the Boundary Go?"
+
+short_description: "Pass and Fail students occupy different regions of a chart. Can you draw the line between them?"
+
+difficulty: intermediate
+
+estimated_time: 38
+
+prerequisites: []
+
+objectives:
+  - "Read a two-feature scatter plot as a feature space where each point is one example."
+  - "Interactively adjust a decision boundary and observe correct/incorrect classifications change live."
+  - "Recognize that overlapping classes and nonlinear class shapes mean no boundary can be perfect."
+
+concepts:
+  - "Feature space"
+  - "Decision boundary"
+
+stages:
+  - type: text
+    title: "A New Scenario: Will This Student Pass?"
+    content: >
+      A school wants to predict whether a student will **Pass** or **Fail** a course, using two features:
+      `study_hours` per week, and `attendance` percentage.
+
+  - type: visualization
+    title: "The Feature Space"
+    component: ml_boundary_lab
+    require_completion: true
+    config:
+      instance_id: ml052_inspect
+      show_boundary: false
+      class_names: ["Fail", "Pass"]
+      x_label: "study_hours"
+      y_label: "attendance"
+      default_dataset: easy
+      datasets:
+        easy:
+          label: "This class"
+          x: [1, 2, 3, 2, 4, 1, 6, 7, 8, 9, 6, 8]
+          y: [40, 35, 50, 60, 45, 30, 70, 80, 75, 90, 85, 95]
+          classes: [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+
+  - type: question
+    question: "Looking at where Pass (red) and Fail (blue) points sit on the chart, do the two classes appear to occupy different regions?"
+    feedback: >
+      Yes - Fail points cluster in the lower-left (low study hours, low attendance) and Pass points cluster
+      in the upper-right (high study hours, high attendance). Whenever two classes cluster into different
+      regions like this, there's a real pattern for a model to learn.
+
+  - type: visualization
+    title: "Draw a Boundary"
+    component: ml_boundary_lab
+    require_completion: true
+    config:
+      instance_id: ml052_boundary
+      boundary_type: linear
+      class_names: ["Fail", "Pass"]
+      x_label: "study_hours"
+      y_label: "attendance"
+      default_dataset: easy
+      min_tries: 4
+      datasets:
+        easy:
+          label: "This class"
+          x: [1, 2, 3, 2, 4, 1, 6, 7, 8, 9, 6, 8]
+          y: [40, 35, 50, 60, 45, 30, 70, 80, 75, 90, 85, 95]
+          classes: [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+          note: "Drag the slope and intercept sliders - watch the correct/misclassified counts update live."
+
+  - type: question
+    question: "Move the boundary line too far toward the Fail region (very low intercept), then too far toward the Pass region (very high intercept). What changed each time?"
+    feedback: >
+      Push it too low and it starts calling Fail students "Pass" (more false positives for Pass); push it
+      too high and it starts calling Pass students "Fail" (more false negatives). Different bad boundary
+      placements make different kinds of mistakes - not just "more mistakes" uniformly.
+
+  - type: concept
+    title: "Decision Boundary"
+    content: >
+      **A decision boundary separates regions of feature space that the model associates with different
+      predicted classes.**
+
+
+      You've been drawing one this whole time - the line you dragged IS the decision boundary. Everything
+      on one side gets predicted "Pass"; everything on the other side gets predicted "Fail."
+
+  - type: visualization
+    title: "One Feature vs. Two Features"
+    component: ml_boundary_lab
+    require_completion: true
+    config:
+      instance_id: ml052_onefeature
+      boundary_type: vertical
+      class_names: ["Fail", "Pass"]
+      x_label: "study_hours"
+      default_dataset: easy
+      min_tries: 2
+      datasets:
+        easy:
+          label: "study_hours only"
+          x: [1, 2, 3, 2, 4, 1, 6, 7, 8, 9, 6, 8]
+          classes: [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+          note: "With only study_hours, the boundary is a single point on a line, not a line in a plane."
+
+  - type: text
+    title: "Adding the Second Feature Back"
+    content: >
+      With only `study_hours`, the boundary was a single threshold - a point on a number line. Add
+      `attendance` back and the boundary becomes a full line across a 2D plane, exactly like the previous
+      stage. Real datasets often have far more than two features - a boundary in 10 dimensions can't be
+      drawn on a screen at all - but the underlying idea never changes: the boundary is whatever divides
+      "predict Pass" from "predict Fail."
+
+  - type: visualization
+    title: "Overlapping Classes"
+    component: ml_boundary_lab
+    require_completion: true
+    config:
+      instance_id: ml052_overlap
+      boundary_type: linear
+      class_names: ["Fail", "Pass"]
+      x_label: "study_hours"
+      y_label: "attendance"
+      default_dataset: overlap
+      min_tries: 3
+      datasets:
+        overlap:
+          label: "A messier class"
+          x: [1, 2, 3, 2, 4, 1, 5, 5, 6, 6, 6, 7, 8, 9, 6, 8]
+          y: [40, 35, 50, 60, 45, 30, 62, 68, 60, 65, 58, 80, 75, 90, 85, 95]
+          classes: [0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1]
+          note: "Several students around study_hours=5-6 overlap heavily - Pass and Fail examples with nearly identical features."
+
+  - type: question
+    question: "In this overlapping dataset, can ANY boundary line classify every single example correctly? Try to find one."
+    feedback: >
+      No - some Pass and Fail students have nearly identical study_hours/attendance values, so any straight
+      line will misclassify at least a few of them. This is the same lesson as Arc 1: real data contains
+      noise, and forcing perfect separation on training data (if it were even possible) risks overfitting
+      to that noise rather than learning the real pattern.
+
+  - type: visualization
+    title: "Nonlinear Class Shape"
+    component: ml_boundary_lab
+    require_completion: true
+    config:
+      instance_id: ml052_nonlinear
+      boundary_type: linear
+      class_names: ["Class A", "Class B"]
+      x_label: "feature 1"
+      y_label: "feature 2"
+      default_dataset: nonlinear
+      min_tries: 3
+      datasets:
+        nonlinear:
+          label: "A different shape entirely"
+          x: [2, 2, 8, 8, 3, 3, 7, 7]
+          y: [2, 8, 2, 8, 3, 7, 3, 7]
+          classes: [0, 1, 1, 0, 0, 1, 1, 0]
+          note: "Class B sits in opposite corners from Class A - no single straight line can separate this pattern at all."
+
+  - type: question
+    question: "Try every straight-line boundary you can on this dataset. Can a single straight line ever separate Class A from Class B here?"
+    feedback: >
+      No - Class B occupies two opposite corners and Class A occupies the other two, a pattern no single
+      straight line can divide correctly. Some real relationships genuinely aren't linear - a preview of
+      why more flexible models exist, without needing to build one right now.
+
+  - type: visualization
+    title: "TRANSFER: An Unfamiliar Dataset"
+    component: ml_boundary_lab
+    require_completion: true
+    config:
+      instance_id: ml052_transfer
+      boundary_type: linear
+      class_names: ["Not Approved", "Approved"]
+      x_label: "credit_score (hundreds)"
+      y_label: "monthly_income (hundreds)"
+      default_dataset: loans
+      min_tries: 3
+      datasets:
+        loans:
+          label: "Loan applications"
+          x: [5, 5, 6, 6, 7, 7, 8, 8, 9, 6]
+          y: [20, 30, 25, 40, 35, 50, 45, 60, 55, 65]
+          classes: [0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+          note: "A loan-approval dataset you haven't seen before - same idea, new context."
+
+  - type: question
+    question: "In this loan-approval dataset, where would you place a boundary, and where do you think it would still make mistakes?"
+    feedback: >
+      A reasonable boundary separates low credit-score/low-income applicants (Not Approved) from high
+      credit-score/high-income ones (Approved) - but a few mid-range applicants likely sit close enough to
+      the line that either class would be a defensible call, exactly like the overlap dataset earlier.
+
+  - type: completion
+    title: "YOU CAN NOW READ AND DRAW A DECISION BOUNDARY"
+    content: >
+      ✓ Read a two-feature scatter plot as a feature space
+
+      ✓ Interactively adjusted a boundary and watched correct/incorrect counts change live
+
+      ✓ Confirmed that overlapping and nonlinear classes mean no boundary is ever perfect
+
+
+      A classifier needs a rule for deciding which region a new example belongs to. But real systems often
+      produce something softer than simply "yes" or "no."
+
+
+      Continuing this investigation: **Probability Is Not the Prediction**

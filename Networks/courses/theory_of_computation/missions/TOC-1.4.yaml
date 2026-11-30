@@ -1,0 +1,79 @@
+id: TOC-1.4
+type: lab
+arc: Arc 1 — Can This String Pass?
+experience_number: '1.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 6
+title: Does It Belong?
+short_description: Formalize membership with w ∈ L and w ∉ L, tell finite languages apart from infinite ones, and learn to glue two strings together with concatenation.
+difficulty: beginner
+estimated_time: 35
+prerequisites:
+  - TOC-1.3
+objectives:
+  - Interpret and use w ∈ L and w ∉ L, and predict membership before checking it.
+  - Distinguish an element question (w ∈ L) from a set question (S ⊆ L), and explain why one exception is enough to break a subset claim.
+  - Distinguish a finite language from an infinite one, and explain why a language can be infinite even though every string in it is finite.
+  - Perform concatenation of two strings and explain why order matters.
+concepts:
+  - Membership
+  - Subset
+  - Finite / Infinite Language
+  - Concatenation
+stages:
+  - type: visualization
+    title: "Membership"
+    component: toc_language_and_membership
+    require_completion: true
+    config:
+      mode: membership
+
+  - type: visualization
+    title: "Element Question or Set Question?"
+    component: toc_language_and_membership
+    require_completion: true
+    config:
+      mode: membership_vs_subset
+
+  - type: visualization
+    title: "Finite or Infinite?"
+    component: toc_finite_infinite_concat
+    require_completion: true
+    config:
+      mode: finite_infinite
+
+  - type: visualization
+    title: "Concatenation"
+    component: toc_finite_infinite_concat
+    require_completion: true
+    config:
+      mode: concatenation
+      alphabet: ["a", "b"]
+
+  - type: choice
+    question: "A language can contain infinitely many strings even though:"
+    options:
+      - "Some of its strings are themselves infinite"
+      - "Every individual string in it is finite"
+      - "It has no alphabet"
+    correct: 1
+    explanation: >
+      Every individual string has a definite, finite length - but a language can still contain
+      infinitely many such finite strings, the way {ε, a, aa, aaa, ...} never stops.
+
+  - type: completion
+    title: "Belonging, Counted and Combined"
+    content: >
+      ✓ Used w ∈ L / w ∉ L with a real worked example, and the Membership Inspector
+
+
+      ✓ Distinguished an element question (∈) from a set question (⊆)
+
+
+      ✓ Distinguished finite languages from infinite ones
+
+
+      ✓ Concatenated strings and confirmed that order matters
+
+
+      Continuing this investigation: **Attack Your Rule**.

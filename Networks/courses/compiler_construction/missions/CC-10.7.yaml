@@ -1,0 +1,114 @@
+id: CC-10.7
+type: puzzle
+arc: Arc 10 — Where Programs Live
+experience_number: '10.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "Stack, Heap, and Runtime Regions"
+short_description: "Understand regions as lifetime disciplines; keep ForgeLang V1's stack-like storage apart from heap and static transfer examples."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Match regions to lifetime disciplines."
+  - "Separate V1 from transfer examples."
+  - "Repair a region classification."
+concepts:
+  - Stack
+  - Heap
+  - Static Storage
+  - Lifetime Discipline
+stages:
+  - type: visualization
+    title: "Why a Runtime Uses Several Regions"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: why_regions
+
+  - type: visualization
+    title: "Stack-Like Storage"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: stack_like
+
+  - type: visualization
+    title: "The Heap Concept"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: heap_concept
+
+  - type: visualization
+    title: "Static Storage Concept"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: static_concept
+
+  - type: visualization
+    title: "Compare the Lifetime Disciplines"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: compare_lifetimes
+
+  - type: visualization
+    title: "What Belongs to ForgeLang V1?"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: v1_belongs
+
+  - type: visualization
+    title: "What Is Only a Transfer Example?"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: transfer_only
+
+  - type: visualization
+    title: "Diagnose a Lifetime/Region Mismatch"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: diagnose_region
+
+  - type: visualization
+    title: "Correct the 'Stack = Fast, Heap = Slow' Misconception"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: speed_myth
+
+  - type: visualization
+    title: "Build the Region Map"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: build_region_map
+
+  - type: visualization
+    title: "Repair the Region Classification"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: repair_region
+
+  - type: visualization
+    title: "Generalize Regions and Lifetimes"
+    component: cc_arc10_m7_regions
+    require_completion: true
+    config:
+      mode: generalize
+
+  - type: completion
+    title: "Stack, Heap, and Runtime Regions: Complete"
+    content: >
+      ✓ Match regions to lifetime disciplines.
+
+      ✓ Separate V1 from transfer examples.
+
+      ✓ Repair a region classification.
+
+      Next: the following mission builds on this.

@@ -1,0 +1,164 @@
+id: TOC-3.5
+type: workshop
+arc: Arc 3 — Build the Checker
+experience_number: '3.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 6
+title: Build the Checker
+short_description: Build four complete, deterministic DFAs yourself at four decreasing levels of guidance, audit a finished machine against a formal checklist, and diagnose and repair a machine with a semantically wrong (not missing) transition.
+difficulty: advanced
+estimated_time: 70
+prerequisites:
+  - TOC-3.4
+objectives:
+  - Construct a complete, deterministic DFA for a familiar language with full scaffolding.
+  - Construct a DFA with states given but meanings, transitions, start, and accept states left to you.
+  - Construct a DFA where you name your own states, from a plain-language description alone.
+  - Construct a DFA entirely independently, with no scaffolding beyond the target language.
+  - Audit a finished machine against a formal state/transition/start/acceptance/execution checklist.
+  - Diagnose and repair a complete, deterministic machine that is semantically wrong.
+concepts:
+  - Deterministic Finite Automaton (DFA)
+  - Determinism
+  - Completeness
+stages:
+  - type: text
+    title: "Build the Checker"
+    content: >
+      You've retrieved a memory design, formalized it, and watched machines run. Now you build
+      four of your own, from four different starting points - decreasingly scaffolded each time -
+      before auditing one and repairing a machine that lies convincingly.
+
+
+      Every one of your machines is checked behaviorally: your own state names are compared
+      against the real language, never against another machine's internal labels.
+
+  - type: visualization
+    title: "Example 1 — Full Scaffolding: Even Number of 1s"
+    component: toc_dfa_construction_workbench
+    require_completion: true
+    config:
+      mode: build
+      instance_id: toc35_ex1
+      target_ref: case_a
+      guidance: full
+      alphabet: ["0", "1"]
+      preset_states:
+        - ["EVEN", "An even number of 1s have been seen so far."]
+        - ["ODD", "An odd number of 1s have been seen so far."]
+      test_strings: ["", "0", "1", "11", "101", "1011"]
+
+  - type: visualization
+    title: "Example 2 — Guided: Ends in b"
+    component: toc_dfa_construction_workbench
+    require_completion: true
+    config:
+      mode: build
+      instance_id: toc35_ex2
+      target_ref: ends_in_b
+      guidance: guided
+      alphabet: ["a", "b"]
+      preset_states:
+        - ["START", null]
+        - ["LAST_A", null]
+        - ["LAST_B", null]
+      test_strings: ["", "a", "b", "ab", "ba", "aab", "abb", "bb"]
+
+  - type: visualization
+    title: "Example 3 — Partial: Exactly Two a's"
+    component: toc_dfa_construction_workbench
+    require_completion: true
+    config:
+      mode: build
+      instance_id: toc35_ex3
+      target_ref: case_c
+      guidance: partial
+      alphabet: ["a", "b"]
+      test_strings: ["", "a", "aa", "aaa", "baab", "aabb", "aaab"]
+
+  - type: visualization
+    title: "Example 4 — Independent: At Most Two a's"
+    component: toc_dfa_construction_workbench
+    require_completion: true
+    config:
+      mode: build
+      instance_id: toc35_ex4
+      target_ref: at_most_two_a
+      guidance: independent
+      alphabet: ["a", "b"]
+      test_strings: ["", "a", "aa", "aaa", "b", "ab", "aab", "aaab"]
+
+  - type: visualization
+    title: "Machine Audit Checklist"
+    component: toc_dfa_construction_workbench
+    require_completion: true
+    config:
+      mode: audit
+      target_ref: at_most_two_a
+      workbench_instance_id: toc35_ex4
+
+  - type: visualization
+    title: "Machine Debugger"
+    component: toc_dfa_construction_workbench
+    require_completion: true
+    config:
+      mode: debugger
+
+  - type: visualization
+    title: "Case File — Even Number of 1s"
+    component: toc_case_file
+    config:
+      case_id: case_a
+
+  - type: visualization
+    title: "Case File — Exactly Two a's"
+    component: toc_case_file
+    config:
+      case_id: case_c
+
+  - type: choice
+    question: "Why does the machine you build for 'exactly two a's' need a dead state, but the machine for 'ends in b' does not?"
+    options:
+      - "Because 'exactly two a's' is a harder language to describe in English"
+      - "Because past 2 a's, no future input can bring the count back down - ends-in-b's rejecting states can always still recover"
+    correct: 1
+    explanation: >
+      A dead state exists exactly when some history has permanently lost the ability to satisfy
+      the language. Ends-in-b's currently-rejecting states can always recover by reading a b;
+      exceeding two a's can never be undone.
+
+  - type: text
+    title: "Four Machines, One Method"
+    content: >
+      Full scaffolding, guided, partial, and fully independent - the construction steps never
+      changed: understand what matters, define states and meanings, choose a start state and
+      accepting states, define every transition, validate, test, and defend your choices.
+
+
+      One unfamiliar language remains: a capstone with no scaffolding at all.
+
+  - type: completion
+    title: "Four Working Checkers"
+    content: >
+      ✓ Built a complete, deterministic DFA with full scaffolding
+
+
+      ✓ Built one with states given but everything else left to you
+
+
+      ✓ Built one where you named your own states from a plain-language description
+
+
+      ✓ Built one entirely independently
+
+
+      ✓ Audited a finished machine against a formal checklist
+
+
+      ✓ Diagnosed and repaired a machine with a semantically wrong transition
+
+
+      ✓ Extended your persistent Case File with real DFA constructions
+
+
+      Continuing this investigation: **The Capstone**.

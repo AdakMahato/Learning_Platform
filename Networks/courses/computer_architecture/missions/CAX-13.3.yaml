@@ -1,0 +1,97 @@
+id: CAX-13.3
+type: capstone
+arc: "Arc 13 — ATLAS: Build, Break, Diagnose & Optimize a Computer"
+experience_number: "13.3"
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "Where Are the Cycles Going?"
+short_description: "ATLAS now produces correct results - but slower than expected. Diagnose a real pipeline stall, judge whether branch prediction is a real bottleneck, expose real cache conflict misses, compare two cache designs by AMAT, and repair a real arithmetic-unit fault."
+difficulty: advanced
+estimated_time: 70
+prerequisites:
+  - CAX-13.2
+objectives:
+  - Diagnose and repair a real RAW-hazard pipeline stall by enabling forwarding, then verify fewer cycles at the same correct result.
+  - Evaluate whether branch prediction is a meaningful bottleneck from real accuracy/misprediction data, without being told the answer first.
+  - Expose real cache conflict misses from an address trace.
+  - Compare two cache designs by AMAT, then reason about whether lower AMAT guarantees lower whole-program time.
+  - Diagnose and repair a real arithmetic-unit fault caused by a wrong operand, not a broken algorithm.
+concepts:
+  - RAW Hazard
+  - Forwarding (Bypassing)
+  - Branch Prediction
+  - CPI (Cycles Per Instruction)
+  - AMAT (Average Memory Access Time)
+  - Booth Multiplication
+stages:
+  - type: text
+    title: "Phase 4: Pipeline & Memory Diagnosis"
+    content: >
+      The answer is correct. The question now is: where are the cycles going? This reconnects directly to Arc 9's
+      performance-engineering discipline - now diagnosed against ATLAS's own real pipeline, cache, and arithmetic
+      unit.
+
+  - type: visualization
+    title: "A Pipeline Stall"
+    component: atlas_pipeline_memory_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_3_pipe
+      mode: pipeline_fault
+
+  - type: visualization
+    title: "Is Branch Prediction the Bottleneck?"
+    component: atlas_pipeline_memory_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_3_branch
+      mode: branch_prediction_scenario
+
+  - type: visualization
+    title: "A Cache Address Trace"
+    component: atlas_pipeline_memory_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_3_cache
+      mode: cache_scenario
+
+  - type: visualization
+    title: "AMAT: Design A vs. Design B"
+    component: atlas_pipeline_memory_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_3_amat
+      mode: cache_numerical
+
+  - type: visualization
+    title: "An Arithmetic-Unit Fault"
+    component: atlas_pipeline_memory_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_3_arith
+      mode: arithmetic_diagnostic
+
+  - type: visualization
+    title: "ATLAS Repair Ledger"
+    component: atlas_repair_ledger
+    require_completion: true
+    config:
+      instance_id: atlas13_ledger
+      mode: log
+      min_entries: 1
+      title: "Record the pipeline or arithmetic fault you just diagnosed and repaired."
+
+  - type: completion
+    title: "Correctness and Speed Are Different Questions"
+    content: >
+      ✓ Diagnosed and repaired a real pipeline stall by enabling forwarding
+
+      ✓ Evaluated branch prediction from real evidence rather than assumption
+
+      ✓ Exposed real cache conflict misses from an address trace
+
+      ✓ Compared two cache designs by AMAT and reasoned about whole-program impact
+
+      ✓ Diagnosed and repaired a real arithmetic-unit operand fault
+
+      Continuing this investigation: **TLB Miss, Page Fault, or Something Else?**

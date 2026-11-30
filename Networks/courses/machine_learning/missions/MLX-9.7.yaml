@@ -1,0 +1,302 @@
+id: MLX-9.7
+
+type: investigation
+
+arc: "Arc 9 — Trees That Make Decisions"
+
+experience_number: "9.7"
+
+experience_index_in_arc: 7
+
+experience_count_in_arc: 7
+
+title: "Which Model Should We Trust?"
+
+short_description: "Same ShopFast problem from Arc 8. Same split. Three genuinely different model families. You decide which one earns your trust."
+
+difficulty: advanced
+
+estimated_time: 65
+
+prerequisites: []
+
+objectives:
+  - "Compare linear/logistic, decision tree, and random forest model families on the identical task, data, and split."
+  - "Select a model using validation/CV evidence, complexity, and interpretability - not the highest score alone."
+  - "Recognize when model families tie on performance and reason about what should break the tie."
+  - "Test whether a model-selection conclusion is stable to a changed seed or a removed feature, and report the real outcome."
+
+concepts:
+  - "Model-family comparison"
+  - "Linear vs. nonlinear structure"
+  - "Stability challenge"
+  - "Evidence-based model selection"
+
+stages:
+  - type: text
+    title: "PHASE 1 — Same Problem, New Options"
+    content: >
+      Remember ShopFast from Arc 8: predict `delivery_status` (late/on-time) from distance, promised_days,
+      order_value, and age. Same 20 orders, same stratified 16/4 split, same target. This time, you have
+      THREE model families available instead of one.
+
+  - type: question
+    question: "Confirm: why is this still classification, and what would a mistake actually cost ShopFast (missing a real late delivery vs. a false alarm)?"
+    feedback: >
+      delivery_status is a category, not a number - still classification. Missing a genuinely late
+      delivery (a false negative) likely costs more in customer trust than a false alarm, which is worth
+      keeping in mind when a tie needs breaking later in this investigation.
+
+  - type: text
+    title: "PHASE 2 — Baseline"
+    content: "12 of 20 orders are on-time. The majority-class baseline predicts on-time for everyone: 60% accuracy (recall from Arc 8)."
+
+  - type: text
+    title: "PHASE 3 — The Model You Already Know"
+    content: >
+      `LogisticRegression`, exactly as built in Arc 8.4 (scaled features, same 16/4 stratified split).
+      Test accuracy: **1.0** (4/4). This is your baseline-to-beat for the two new model families.
+
+  - type: text
+    title: "PHASE 4 — Decision Tree"
+    content: "Fit a real DecisionTreeClassifier on the identical training rows."
+  - type: visualization
+    title: "Fit the Tree"
+    component: ml_tree_lab
+    require_completion: true
+    config:
+      instance_id: ml097_tree
+      mode: fit
+      task: classification
+      feature_names: [distance, promised_days, order_value, age]
+      class_names: ["On-time", "Late"]
+      max_depth: 3
+      X_train:
+        - [5, 2, 89.99, 34]
+        - [8, 3, 45.50, 28]
+        - [3, 2, 32.10, 45]
+        - [6, 3, 210.00, 39]
+        - [28, 4, 60.25, 23]
+        - [4, 2, 40.00, 61]
+        - [31, 5, 95.75, 47]
+        - [7, 3, 22.30, 33]
+        - [9, 3, 55.00, 58]
+        - [25, 4, 130.00, 41]
+        - [6, 2, 48.90, 36]
+        - [12, 3, 205.00, 27]
+        - [33, 5, 70.00, 50]
+        - [5, 2, 38.40, 44]
+        - [19, 4, 115.00, 31]
+        - [15, 3, 175.00, 29]
+      y_train: [0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1]
+      X_test:
+        - [6, 3, 210.00, 39]
+        - [27, 4, 60.00, 22]
+        - [31, 5, 95.75, 47]
+        - [9, 3, 55.00, 58]
+      y_test: [0, 1, 1, 0]
+
+  - type: text
+    title: "PHASE 5 — Tree Complexity"
+    content: >
+      4-fold cross-validation on the training rows: [1.0, 1.0, 0.75, 1.0], mean = **0.9375**. This depth-3
+      tree, selected via CV rather than a single lucky split, is the tree candidate going forward.
+
+  - type: text
+    title: "PHASE 6 — Random Forest"
+    content: "Fit a real RandomForestClassifier on the same training rows."
+  - type: visualization
+    title: "Interactive Forest Controls"
+    component: ml_forest_fit_lab
+    require_completion: true
+    config:
+      instance_id: ml097_forest
+      mode: controls
+      task: classification
+      feature_names: [distance, promised_days, order_value, age]
+      X_train:
+        - [5, 2, 89.99, 34]
+        - [8, 3, 45.50, 28]
+        - [3, 2, 32.10, 45]
+        - [6, 3, 210.00, 39]
+        - [28, 4, 60.25, 23]
+        - [4, 2, 40.00, 61]
+        - [31, 5, 95.75, 47]
+        - [7, 3, 22.30, 33]
+        - [9, 3, 55.00, 58]
+        - [25, 4, 130.00, 41]
+        - [6, 2, 48.90, 36]
+        - [12, 3, 205.00, 27]
+        - [33, 5, 70.00, 50]
+        - [5, 2, 38.40, 44]
+        - [19, 4, 115.00, 31]
+        - [15, 3, 175.00, 29]
+      y_train: [0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1]
+      X_test:
+        - [6, 3, 210.00, 39]
+        - [27, 4, 60.00, 22]
+        - [31, 5, 95.75, 47]
+        - [9, 3, 55.00, 58]
+      y_test: [0, 1, 1, 0]
+
+  - type: text
+    title: "PHASE 7 — Model Family Comparison Board"
+    content: "All three families, side by side. Choose using validation/CV only - test stays hidden until you lock a choice."
+  - type: visualization
+    title: "Compare All Three Families"
+    component: ml_validation_lab
+    require_completion: true
+    config:
+      instance_id: ml097_board
+      mode: model_select
+      lower_is_better: false
+      column_label: accuracy
+      models:
+        - {name: "Logistic Regression", train: 1.0, validation: 0.9375, test: 1.0}
+        - {name: "Decision Tree (depth=3)", train: 1.0, validation: 0.9375, test: 1.0}
+        - {name: "Random Forest", train: 1.0, validation: 0.9375, test: 1.0}
+
+  - type: question
+    question: "All three families tied EXACTLY on validation and test accuracy. What does this tell you about this specific dataset - and why can't 'highest score' break this tie?"
+    feedback: >
+      There's nothing to break by score alone - a genuine three-way tie. This tells you the underlying
+      signal in this data (distance strongly predicts lateness) is clean and strong enough that multiple,
+      structurally very different model families all find it easily. When this happens, the deciding
+      factors have to be something OTHER than raw accuracy: complexity, interpretability, robustness, and
+      operational cost.
+
+  - type: text
+    title: "PHASE 8 — Does Model Family Ever Matter More?"
+    content: >
+      Two small controlled datasets. **Dataset A**: a roughly linear boundary. **Dataset B**: an XOR-style
+      pattern - the outcome flips depending on a COMBINATION of two features crossing their own
+      thresholds, not on either feature alone.
+  - type: question
+    question: "On Dataset A, LogisticRegression and a DecisionTree both scored 1.0 accuracy. On Dataset B, LogisticRegression scored 0.5 (random guessing) while a DecisionTree scored 0.725. What does this tell you about when model family actually matters?"
+    feedback: >
+      A plain linear model does not automatically represent threshold-style interactions (like "high
+      income AND high visit count" behaving differently from either alone) - it drew a single straight-line
+      boundary and got exactly chance performance on a genuinely non-linear pattern. This does NOT mean
+      linear models can never handle interactions - explicit interaction features (a later topic) could
+      extend a linear model to represent exactly this kind of pattern. A tree, by contrast, naturally
+      partitions on combinations of features without needing to be told the interaction exists in advance.
+
+  - type: concept
+    title: "Trees Find Interactions Naturally"
+    content: >
+      A rule like "income > $50k AND visits > 10 → high-value customer" is exactly the shape of a
+      multi-level tree split - no special interaction term needs to be engineered by hand for a tree to
+      discover it. This is a genuine structural advantage trees have over a plain linear/logistic model on
+      data shaped like Dataset B.
+
+  - type: text
+    title: "PHASE 10 — The Decision"
+    content: "Back to ShopFast, where all three families tied exactly. Which do you select?"
+  - type: choice
+    question: "Given the exact tie, which model would you actually select for ShopFast, and why?"
+    options:
+      - "Logistic Regression - simplest, fastest, fully interpretable via its coefficients, and ties the more complex options on every measured score here"
+      - "Random Forest - always the safest default regardless of the data"
+      - "Decision Tree - trees are always more interpretable, so always prefer them"
+    correct: 0
+    feedback_correct: >
+      A strong, defensible answer: when several model families genuinely tie on validation/test evidence,
+      the simplest one that meets the need should usually win - it's cheaper to maintain, faster to run,
+      and its coefficients are directly interpretable. A learner who instead defends the tree (for its
+      explicit rule-tracing) or forest (for expected robustness to a slightly different future sample) with
+      real reasoning should also be considered correct - the point is CHOOSING WITH A REASON, not
+      "Random Forest always wins" or "trees are always more interpretable" as blanket rules.
+    feedback_incorrect: >
+      Neither blanket rule is correct - forests aren't automatically the safest default, and single trees
+      aren't automatically the most interpretable choice in every situation (a forest can be just as
+      inspectable via feature importance for many practical purposes). With a genuine tie in the evidence,
+      the simplest adequate option is usually the defensible default - though a well-reasoned case for
+      either other option is also acceptable.
+
+  - type: text
+    title: "PHASE 12 — Interpretation"
+    content: "Inspect the forest's feature importance for the selected (or runner-up) model."
+  - type: visualization
+    title: "Feature Importance, One More Time"
+    component: ml_feature_importance_lab
+    require_completion: true
+    config:
+      instance_id: ml097_importance
+      mode: importance
+      task: classification
+      feature_names: [distance, promised_days, order_value, age]
+      X_train:
+        - [5, 2, 89.99, 34]
+        - [8, 3, 45.50, 28]
+        - [3, 2, 32.10, 45]
+        - [6, 3, 210.00, 39]
+        - [28, 4, 60.25, 23]
+        - [4, 2, 40.00, 61]
+        - [31, 5, 95.75, 47]
+        - [7, 3, 22.30, 33]
+        - [9, 3, 55.00, 58]
+        - [25, 4, 130.00, 41]
+        - [6, 2, 48.90, 36]
+        - [12, 3, 205.00, 27]
+        - [33, 5, 70.00, 50]
+        - [5, 2, 38.40, 44]
+        - [19, 4, 115.00, 31]
+        - [15, 3, 175.00, 29]
+      y_train: [0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1]
+
+  - type: text
+    title: "PHASE 13 — Stability Challenge"
+    content: >
+      Actually tested (not assumed): the Random Forest was refit with random_state = 7 and random_state =
+      99 (instead of 42), and separately refit with the `age` feature removed entirely.
+  - type: question
+    question: "In all three variations, test accuracy stayed at exactly 1.0 - the conclusion did NOT change. Does a stability check that finds NO change mean the check wasn't worth doing?"
+    feedback: >
+      No - a real stability check that finds no change is still genuinely informative: it tells you this
+      particular result doesn't hinge on a lucky random seed or on one fragile feature, which is itself
+      valuable evidence the result is trustworthy. Report the actual outcome honestly - don't manufacture
+      instability that isn't really there just to have something dramatic to report.
+
+  - type: text
+    title: "PHASE 14 — Final Decision"
+    content: "Complete the model review - use your actual findings from this investigation."
+  - type: visualization
+    title: "Model Review"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: ml097_review
+      mode: board
+      final_recommendation: true
+      fields:
+        - {key: problem, label: "Problem", type: text}
+        - {key: models_tested, label: "Models tested", type: text}
+        - {key: why_reasonable, label: "Why each was reasonable to try", type: text}
+        - {key: validation_strategy, label: "Validation strategy", type: text}
+        - {key: selected_model, label: "Selected model", type: text}
+        - {key: evidence, label: "Evidence", type: text}
+        - {key: complexity, label: "Complexity", type: text}
+        - {key: interpretability, label: "Interpretability", type: text}
+        - {key: failure_risk, label: "Failure risk", type: text}
+        - {key: stability, label: "Stability", type: text}
+        - {key: final_test_result, label: "Final test result", type: text}
+
+  - type: completion
+    title: "YOU CAN NOW COMPARE MODEL FAMILIES, NOT JUST ALGORITHMS"
+    content: >
+      ✓ Compared linear/logistic, tree, and forest on the exact same task, data, and split
+
+      ✓ Faced a genuine three-way tie and reasoned about what should break it beyond raw score
+
+      ✓ Confirmed model family matters more on genuinely nonlinear/interaction-shaped data than on ShopFast's clean signal
+
+      ✓ Selected a model using complexity and interpretability, not "the forest had the highest score"
+
+      ✓ Ran a real stability check across seeds and a removed feature, and reported the true (unchanged) outcome
+
+      ✓ Delivered a complete model review with a Deploy/Pilot/Revise/Reject/Collect-more-data recommendation
+
+
+      You now have several fundamentally different model families. The next challenge is learning how to
+      improve them deliberately: controlling complexity, engineering better representations, and searching
+      model settings systematically.

@@ -1,0 +1,102 @@
+id: ML-008
+
+type: lab
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "The Prediction Machine"
+
+short_description: "CityBike wants to estimate tomorrow's rentals. Build the pipeline yourself, one piece at a time."
+
+difficulty: beginner
+
+estimated_time: 13
+
+prerequisites: []
+
+objectives:
+  - "Correctly identify training examples, the model, new input, and prediction in a live pipeline."
+  - "Use training, inference, and prediction accurately."
+  - "Explain the flow from historical examples to a prediction on new data, in plain language."
+
+concepts:
+  - "Model"
+  - "Training"
+  - "Prediction"
+  - "Inference"
+  - "Training Performance"
+  - "Learning from Examples"
+  - "Experience"
+
+stages:
+  - type: text
+    title: "Welcome to Arc 1"
+    content: >
+      Arc 0 answered *why* machine learning exists. Arc 1 answers a harder question: **what does
+      it actually mean for a model to learn - and how do we know it learned something useful?**
+
+
+      We'll start with CityBike, a bike-share company that wants to estimate how many rentals to
+      expect tomorrow.
+
+  - type: visualization
+    title: "Build the pipeline yourself"
+    component: ml_prediction_machine
+    require_completion: true
+    config:
+      instance_id: ml008_machine
+
+  - type: visualization
+    title: "The shape of what you just did"
+    component: pipeline_diagram
+    config:
+      instance_id: ml008_pipeline
+      steps:
+        - {icon: "🗂️", label: "Training Examples", caption: "The 4 historical days"}
+        - {icon: "⚙️", label: "Training", caption: "Learn"}
+        - {icon: "🧠", label: "Model", caption: "The learned trend"}
+        - {icon: "📦", label: "New Input", caption: "The temperature you chose"}
+        - {icon: "🔮", label: "Prediction", caption: "Estimated rentals"}
+
+  - type: concept
+    title: "Naming the Pipeline"
+    content: >
+      You've now built this pipeline hands-on twice (Arc 0's DashDrop, and CityBike just now) -
+      time to make sure the vocabulary is solid.
+    sections:
+      - title: "Training"
+        content: "Using examples to learn the model. Pressing Learn is what training looked like here."
+      - title: "Inference"
+        content: "Applying the learned model to new input. This happened the moment you pressed Predict."
+      - title: "Prediction"
+        content: "The output produced for the new input - the estimated rental count."
+      - title: "Parameters, lightly"
+        content: "The trend line's shape is made of parameters - internal values the model learned from the examples. We're not calculating them by hand yet; just know they exist."
+
+  - type: concept
+    title: "Three Easy Mix-Ups"
+    content: >
+      Worth naming directly, now that you've felt the difference yourself.
+    sections:
+      - title: "\"The model is the dataset\""
+        content: "False. The dataset is the 4 historical days. The model is the trend learned from them - notice it can predict for temperatures that were never in the dataset at all."
+      - title: "\"Training is the same as prediction\""
+        content: "False. Training happens once, when you pressed Learn. Prediction happens separately, every time you ask about a new day."
+      - title: "\"A prediction is a certainty\""
+        content: "False. The model's number is its best estimate, not a guarantee - tomorrow's actual rentals could reasonably differ."
+
+  - type: question
+    question: "In your own words: walk through what happened, in order, from the 4 historical days to your final prediction."
+    feedback: "That sequence - training examples, training, model, new input, prediction - is the backbone of everything in this arc."
+
+  - type: completion
+    title: "You've Built the Pipeline"
+    content: >
+      ✓ Training examples vs. new input, clearly distinguished
+
+      ✓ Training, inference, and prediction, correctly used
+
+      ✓ The full pipeline, explained in your own words
+
+
+      Next up: **What Did the Machine Actually Learn?**

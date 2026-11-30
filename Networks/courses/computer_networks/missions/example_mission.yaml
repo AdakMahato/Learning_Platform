@@ -1,0 +1,71 @@
+id: example_mission
+
+title: "Framework Test Mission"
+
+difficulty: beginner
+
+estimated_time: 5
+
+objectives:
+  - "See how the Mission Engine renders every stage type."
+  - "Confirm stage navigation, state, and feedback all work correctly."
+
+concepts:
+  - "mission_framework_demo"
+
+modern_connections: []
+
+stages:
+  - type: text
+    title: "A Quick Scenario"
+    content: >
+      Imagine you're troubleshooting a small office network. Before diving
+      into real networking concepts, let's walk through how this mission
+      system itself works - this is only a framework test, not a real
+      networking lesson.
+
+  - type: question
+    question: >
+      Before we go further: what's one thing you'd personally check first
+      when the internet stops working?
+    feedback: "Good instinct - real missions will build on ideas like this."
+
+  - type: choice
+    question: "Which of these is NOT a typical first troubleshooting step?"
+    options:
+      - "Check if Wi-Fi is connected"
+      - "Restart the router"
+      - "Rewrite the DNS protocol specification"
+      - "Ping a known website"
+    correct: 2
+    explanation: >
+      Rewriting a protocol spec isn't something you'd do while troubleshooting
+      - the other three are common, practical first checks.
+
+  - type: concept
+    title: "What Is a Mission?"
+    content: >
+      A mission is a sequence of stages - text, questions, choices, concepts,
+      visualizations, and challenges - that guide a student from a real-world
+      problem toward a formal understanding of the concept behind it.
+
+  - type: visualization
+    component: network_graph
+    title: "Explore a Sample Network"
+
+  - type: challenge
+    title: "Try It Yourself"
+    description: >
+      In a real mission, this stage would ask you to solve a hands-on
+      problem using the sandbox and simulation tools.
+    instructions:
+      - "Read the scenario carefully."
+      - "Use the sandbox tools (once built) to investigate."
+      - "Submit your findings for feedback."
+
+  - type: completion
+    title: "Framework Test Complete"
+    content: "You've now seen every stage type the Mission Engine supports."
+    next_action: >
+      Real missions, starting with "Wi-Fi Connected, Internet Isn't Working",
+      are coming next.

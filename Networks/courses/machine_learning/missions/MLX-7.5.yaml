@@ -1,0 +1,328 @@
+id: MLX-7.5
+
+type: investigation
+
+arc: "Arc 7 — Discover the Relationships"
+
+experience_number: "7.5"
+
+experience_index_in_arc: 5
+
+experience_count_in_arc: 7
+
+title: "How Does Apriori Search Without Trying Everything?"
+
+short_description: "With enough items, brute-force checking every possible combination becomes impossible. Apriori is how you search anyway - without giving up correctness."
+
+difficulty: advanced
+
+estimated_time: 55
+
+prerequisites: []
+
+objectives:
+  - "Explain why brute-force itemset search becomes infeasible as the number of items grows."
+  - "State the Apriori principle and explain WHY pruning based on it is safe."
+  - "Manually execute a complete Apriori run: candidate generation, pruning, support counting, across multiple levels, to termination."
+  - "Distinguish frequent-itemset mining (Apriori's actual job) from rule generation (a separate step that comes after)."
+
+concepts:
+  - "Candidate itemset"
+  - "Frequent itemset"
+  - "Apriori principle"
+  - "Ck"
+  - "Lk"
+  - "Pruning"
+  - "Termination"
+
+stages:
+  - type: text
+    title: "How Many Combinations Are There, Really?"
+    content: >
+      Suppose a store carries just 20 different products. How many DIFFERENT non-empty combinations of those
+      products could theoretically exist?
+
+  - type: visualization
+    title: "The Combinatorial Explosion"
+    component: ml_apriori_simulator
+    require_completion: false
+    config:
+      instance_id: ml075_explosion
+      mode: explosion
+      n_range: [2, 20]
+
+  - type: concept
+    title: "2^n − 1"
+    content: >
+      With **n** distinct items, the number of possible non-empty subsets (itemsets) is **2^n − 1**.
+    sections:
+      - title: "Scale"
+        content: "2 items → 3 subsets. 5 items → 31. 10 items → 1,023. 20 items → 1,048,575. A real store might carry thousands of products - this number gets astronomical almost immediately. The purpose of this number isn't the arithmetic itself; it's motivating why checking EVERY combination is a dead end."
+
+  - type: question
+    question: "Would you really want to test every single one of those 1,048,575 combinations against every transaction, just for 20 products? What happens as the product catalog grows to thousands of items?"
+    feedback: >
+      No reasonable system does this - the combination count grows exponentially while a real catalog can
+      have thousands of items, making brute-force testing computationally impossible, not just slow. We need
+      a way to eliminate huge chunks of the search space WITHOUT actually testing them.
+
+  - type: concept
+    title: "Candidate vs. Frequent"
+    content: >
+      Two terms that sound similar but mean different things.
+    sections:
+      - title: "Candidate itemset"
+        content: "An itemset we are currently CONSIDERING or about to test - it might or might not turn out to be common."
+      - title: "Frequent itemset"
+        content: "An itemset whose support has been checked and meets the minimum support threshold. Every frequent itemset started out as a candidate; most candidates never become frequent."
+
+  - type: text
+    title: "The Key Observation"
+    content: >
+      Suppose {A, B} is INFREQUENT (its support is below the threshold). Could {A, B, C} possibly be
+      frequent?
+
+  - type: question
+    question: "Think it through: every transaction that contains {A, B, C} - does it also have to contain {A, B}? What does that mean for {A,B,C}'s support if {A,B}'s support is already too low?"
+    feedback: >
+      Every transaction containing {A,B,C} necessarily contains {A,B} too (you can't have all three without
+      having both A and B). So the transactions that could possibly count toward {A,B,C} are a SUBSET of the
+      transactions counting toward {A,B}. If {A,B}'s support is already below the threshold, {A,B,C}'s support
+      - counted over an even smaller pool of transactions - can only be equal or lower. It's mathematically
+      impossible for {A,B,C} to be frequent. No counting required to know this.
+
+  - type: concept
+    title: "The Apriori Principle"
+    content: >
+      **If an itemset is infrequent, every larger itemset that contains it must also be infrequent.**
+
+
+      Equivalently: every subset of a frequent itemset must itself be frequent.
+    sections:
+      - title: "Why this matters"
+        content: "This is the core pruning rule that makes Apriori practical. It lets you throw away huge numbers of candidates WITHOUT counting their support at all - you only need to check whether their smaller subsets already failed."
+
+  - type: text
+    title: "Watch the Pruning Happen"
+    content: >
+      6 transactions, items A, B, C. Minimum support count = 3 (so an itemset needs to appear in at least 3
+      of the 6 transactions to survive).
+
+
+      T1: A, B, C · T2: A, B · T3: A, C · T4: A, B · T5: A, C · T6: A
+
+
+      Counts: A appears in all 6. B appears in T1, T2, T4 = 3. C appears in T1, T3, T5 = 3. So {A}, {B}, {C}
+      are all frequent (L1). Now for pairs: {A,B} appears in T1, T2, T4 = 3 (frequent). {A,C} appears in T1,
+      T3, T5 = 3 (frequent). {B,C} appears ONLY in T1 = 1 (infrequent - below the threshold of 3).
+
+  - type: question
+    question: "L2 = {A,B} and {A,C} only ({B,C} failed). Now consider the candidate {A, B, C} for level 3. Without counting anything, can you tell whether it will be pruned? Which required subset is missing?"
+    feedback: >
+      It will be pruned immediately. {A,B,C}'s three 2-item subsets are {A,B}, {A,C}, and {B,C} - and {B,C}
+      is NOT in L2 (it failed at level 2). By the Apriori principle, {A,B,C} cannot possibly be frequent, so
+      it's removed BEFORE any support counting happens at level 3. This is the computational payoff: an entire
+      candidate was eliminated for free.
+
+  - type: visualization
+    title: "Verify With the Simulator"
+    component: ml_apriori_simulator
+    require_completion: true
+    config:
+      instance_id: ml075_pruning_demo
+      mode: step
+      min_support_count: 3
+      transactions:
+        - [A, B, C]
+        - [A, B]
+        - [A, C]
+        - [A, B]
+        - [A, C]
+        - [A]
+
+  - type: concept
+    title: "Ck and Lk"
+    content: >
+      Standard notation for exactly what you just did by hand.
+    sections:
+      - title: "Ck"
+        content: "The candidate k-itemsets under consideration at level k - before support counting decides which survive."
+      - title: "Lk"
+        content: "The frequent k-itemsets - the candidates from Ck that met the minimum support threshold."
+
+  - type: text
+    title: "Candidate Generation"
+    content: >
+      How do you build Ck from L(k-1) without guessing randomly? JOIN pairs of frequent (k-1)-itemsets that
+      share k-2 items in common, take their union, and check the result has exactly k items. Then apply the
+      Apriori-principle prune: throw away any joined candidate with a subset missing from L(k-1) - BEFORE
+      counting anything.
+
+  - type: question
+    question: "L2 = {A,B}, {A,C}. Joining them (they share the item A) produces the candidate {A,B,C}. Walk through the subset check yourself: is {A,B,C} kept as a candidate for counting, or pruned immediately? List all three 2-item subsets and check each against L2."
+    feedback: >
+      Subsets of {A,B,C}: {A,B}, {A,C}, {B,C}. {A,B} is in L2. {A,C} is in L2. {B,C} is NOT in L2. Since one
+      required subset is missing, {A,B,C} is pruned immediately - it never reaches the counting stage at all.
+      This matches exactly what the simulator showed you above.
+
+  - type: text
+    title: "Manual Complete Run"
+    content: >
+      A different 6-transaction dataset, items A, B, C, minimum support count = 3:
+
+
+      T1: A,B,C · T2: A,B · T3: A,C · T4: B,C · T5: A,B,C · T6: A,B
+
+
+      This time, work out ALL of C1, L1, C2, L2, C3, L3 by hand before checking with the tool. Counts: A → 5,
+      B → 5, C → 4 (all frequent, so L1 = {A},{B},{C}). Pairs: AB → T1,T2,T5,T6 = 4. AC → T1,T3,T5 = 3. BC →
+      T1,T4,T5 = 3. All three pairs meet the threshold of 3, so L2 = {A,B},{A,C},{B,C}.
+
+  - type: question
+    question: "For level 3: joining the three pairs in L2 all produces the same candidate, {A,B,C}. Check its subsets against L2 - does it survive to counting? Then count how many of the 6 transactions actually contain all three items, and decide whether {A,B,C} makes it into L3."
+    feedback: >
+      All three subsets ({A,B}, {A,C}, {B,C}) are in L2, so {A,B,C} DOES survive to counting this time -
+      unlike the previous dataset. But counting it: only T1 and T5 contain all three items, so its count is 2
+      - below the threshold of 3. {A,B,C} is pruned AFTER counting (a different reason than before), giving L3
+      = empty. Apriori terminates at level 3: the frequent itemsets are exactly L1 ∪ L2, nothing of size 3.
+
+  - type: visualization
+    title: "Confirm With the Simulator"
+    component: ml_apriori_simulator
+    require_completion: true
+    config:
+      instance_id: ml075_manual_run
+      mode: step
+      min_support_count: 3
+      transactions:
+        - [A, B, C]
+        - [A, B]
+        - [A, C]
+        - [B, C]
+        - [A, B, C]
+        - [A, B]
+
+  - type: concept
+    title: "Repeated Passes Over the Data"
+    content: >
+      Notice that every level required a fresh scan through ALL the transactions to count support for that
+      level's candidates. Apriori isn't a single pass - it repeats generate → count → prune, once per level,
+      until no candidates survive. This repeated scanning is a real computational cost - the pruning at each
+      level exists specifically to keep each pass's candidate list as small as possible.
+
+  - type: concept
+    title: "Termination"
+    content: >
+      Apriori stops exactly when a level produces zero frequent itemsets - either because pruning-before-
+      counting eliminated every candidate, or because none of the counted candidates met the threshold (or
+      both, on different levels). Either way, C(k) ends up empty and there is nothing left to build C(k+1)
+      from.
+
+  - type: text
+    title: "From Frequent Itemsets to Rules"
+    content: >
+      Suppose Apriori's final output includes the frequent itemset {Bread, Milk, Eggs}. This ONE itemset can
+      generate several different candidate rules by choosing which items go on which side of the arrow:
+
+
+      Bread → Milk + Eggs · Milk → Bread + Eggs · Bread + Milk → Eggs
+
+
+      Frequent-itemset mining (everything you just did) comes FIRST. Rule generation - deciding which
+      direction, and whether the resulting rule is actually good - is a SEPARATE step that comes after.
+
+  - type: text
+    title: "Rule Metrics Callback"
+    content: >
+      In an earlier investigation's 20-transaction dataset, {Bread, Milk, Eggs} had support 15% (3/20), and
+      {Bread} alone had support 50% (10/20). {Milk, Eggs} together had support 15% (3/20).
+
+  - type: visualization
+    title: "Confidence(Bread → Milk + Eggs)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml075_rule_confidence
+      metric: confidence
+      mode: guided
+      inputs:
+        support_xy: 0.15
+        support_x: 0.50
+
+  - type: visualization
+    title: "Lift(Bread → Milk + Eggs)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml075_rule_lift
+      metric: lift
+      mode: guided
+      inputs:
+        confidence: 0.30
+        support_y: 0.15
+
+  - type: text
+    title: "Independent Mini-Run"
+    content: >
+      A brand new dataset, items D, E, F. Minimum support count = 2.
+
+
+      T1: D,E · T2: D,F · T3: D,E,F · T4: E,F · T5: D,E
+
+
+      Work through the entire run yourself first - C1/L1, C2/L2, C3/L3 - THEN use the simulator to check.
+      Explain, in your own words, every candidate that gets pruned and why (before counting, or after).
+
+  - type: visualization
+    title: "Independent Mini-Run: Check Your Work"
+    component: ml_apriori_simulator
+    require_completion: true
+    config:
+      instance_id: ml075_independent
+      mode: step
+      min_support_count: 2
+      transactions:
+        - [D, E]
+        - [D, F]
+        - [D, E, F]
+        - [E, F]
+        - [D, E]
+
+  - type: question
+    question: "Explain what happened at level 3 for the D/E/F dataset: did {D,E,F} get pruned BEFORE counting, or AFTER counting? Walk through the numbers."
+    feedback: >
+      All of D, E, F are frequent individually (counts 4, 4, 3), and all three pairs (DE=3, DF=2, EF=2) meet
+      the threshold of 2, so L2 = {D,E},{D,F},{E,F} - nothing gets pruned before counting at level 3, since
+      {D,E,F}'s three subsets are all present in L2. It survives to counting, where it appears in only 1
+      transaction (T3) - below the threshold of 2 - so it's pruned AFTER counting. L3 is empty and Apriori
+      terminates at level 3.
+
+  - type: question
+    question: "ALGORITHM REVIEW: why is Apriori actually useful? (A correct answer must mention search-space reduction / pruning / repeated level-wise mining - 'because it finds rules' alone is NOT a complete answer.)"
+    feedback: >
+      "Because it finds rules" describes the end GOAL, not how Apriori achieves it, and it skips the actual
+      contribution entirely. The real answer: Apriori makes frequent-itemset mining computationally feasible
+      by using the Apriori principle to PRUNE huge numbers of candidates without counting them, processing the
+      search level-by-level (1-itemsets, then 2-itemsets, then 3-itemsets...) so that each level's candidate
+      generation only builds on itemsets already proven frequent. Rule generation is a separate, later step
+      that happens only after the frequent itemsets have already been found this way.
+
+  - type: completion
+    title: "YOU CAN NOW MINE FREQUENT ITEMSETS BY HAND"
+    content: >
+      ✓ Explained why brute-force search over all possible itemsets is infeasible
+
+      ✓ Stated the Apriori principle and explained WHY the pruning it enables is mathematically safe
+
+      ✓ Manually built Ck → Lk across multiple levels, on two different datasets, to termination
+
+      ✓ Distinguished candidates pruned BEFORE counting from candidates pruned AFTER counting
+
+      ✓ Separated frequent-itemset mining (Apriori's actual job) from rule generation (a later, separate step)
+
+
+      Apriori can now efficiently find mathematically real patterns. But a mathematically real pattern isn't
+      automatically a TRUSTWORTHY one.
+
+
+      Continuing this investigation: **When Association Rules Lie**

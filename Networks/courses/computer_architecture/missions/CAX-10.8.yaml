@@ -1,0 +1,131 @@
+id: CAX-10.8
+type: investigation
+arc: Arc 10 — The Address Isn't What You Think
+experience_number: '10.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Break the Virtual Memory System
+short_description: "The capstone. Six genuinely different virtual-memory faults, built from real inconsistent state - not fake labels. Observe, diagnose, trace, repair, and verify each one - then find out why a fully correct system can still be slow."
+difficulty: advanced
+estimated_time: 75
+prerequisites:
+  - CAX-10.7
+objectives:
+  - Diagnose six genuinely distinct virtual-memory faults from real evidence, without any fault type being named in advance.
+  - Manually trace real VPN/offset/TLB/PTE values for each scenario, not merely select a fault-type label.
+  - Repair each fault using the mechanism appropriate to its actual cause, and verify the repair by re-running the original access.
+  - Diagnose a functionally-correct-but-slow system as a separate, final performance question.
+concepts:
+  - Page Fault
+  - TLB vs. Page Table
+  - Instruction Retry
+  - Effective Access Time
+stages:
+  - type: text
+    title: "Measure, Diagnose, Repair, Verify"
+    content: >
+      Every mechanism this arc built - address splitting, page tables, the TLB, page faults, timing - now has to work
+      together. Six real systems are broken in six genuinely different ways. Nothing here is a fake label: every
+      fault is real, inconsistent state you can inspect directly.
+
+  - type: visualization
+    title: "Fault 1 - A Real Page Fault"
+    component: virtual_memory_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax10_8_fault_e
+      mode: diagnose_repair
+      fault: E
+
+  - type: visualization
+    title: "Fault 2 - Is This the Same Thing?"
+    component: virtual_memory_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax10_8_fault_d
+      mode: diagnose_repair
+      fault: D
+
+  - type: visualization
+    title: "Fault 3 - Present, But Denied"
+    component: virtual_memory_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax10_8_fault_f
+      mode: diagnose_repair
+      fault: F
+
+  - type: visualization
+    title: "Fault 4 - The TLB and the Page Table Disagree"
+    component: virtual_memory_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax10_8_fault_c
+      mode: diagnose_repair
+      fault: C
+
+  - type: visualization
+    title: "Fault 5 - The Mapping Itself Is Wrong"
+    component: virtual_memory_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax10_8_fault_b
+      mode: diagnose_repair
+      fault: B
+
+  - type: visualization
+    title: "Fault 6 - VPN and PFN Are Correct... So What's Wrong?"
+    component: virtual_memory_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax10_8_fault_a
+      mode: diagnose_repair
+      fault: A
+
+  - type: question
+    question: "In your own words: what's the real difference between a TLB miss, a page fault, and a protection violation? Use one of the six faults above as your example."
+    feedback: >
+      There's no single required wording - the value is in keeping these three genuinely separate causes distinct,
+      the way each of the six faults above forced you to.
+
+  - type: text
+    title: "One More Question: Is It Actually Fast?"
+    content: >
+      Every one of the six systems above is now functionally correct. That is a completely different question from
+      whether it performs well - exactly the lesson Arc 9 built, now applied to the subsystem you just repaired.
+
+  - type: visualization
+    title: "It Works. Why Is It Still Slow?"
+    component: virtual_memory_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax10_8_perf
+      mode: performance_phase
+      profile:
+        tlb_hit_rate: 0.80
+        cache_hit_rate: 0.97
+        page_fault_rate: 0.00002
+
+  - type: completion
+    title: "You Repaired the Machine's Memory - and Measured It"
+    content: >
+      ✓ Diagnosed six genuinely distinct virtual-memory faults from real evidence alone
+
+
+      ✓ Manually traced real VPN/offset/TLB/PTE values for each one
+
+
+      ✓ Repaired each fault with the mechanism its actual cause required, and verified every repair
+
+
+      ✓ Diagnosed a functionally-correct-but-slow system as a separate performance question
+
+
+      The full path is yours now: virtual address → split → TLB → page table → PFN → physical address → cache →
+      memory, with TLB misses, page faults, and protection violations as three genuinely different, diagnosable
+      events along the way.
+
+
+      One more question is still open. A page fault's recovery brings the missing page in from backing storage - but
+      we've treated that transfer as a black box the entire time. Who actually performs that transfer, and how does
+      the CPU know when it's finished? That question belongs to **Arc 11 — I/O, DMA & Interrupts**.

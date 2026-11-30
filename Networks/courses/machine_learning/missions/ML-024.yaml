@@ -1,0 +1,160 @@
+id: ML-024
+
+type: lab
+
+section: "Arc 2 — The Language of Data"
+
+title: "What's Typical?"
+
+short_description: "The manager asks a simple question: what's a typical delivery time? Turns out there are three honest answers."
+
+difficulty: beginner
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Calculate the mean of a small dataset by hand, including understanding what it represents."
+  - "Calculate the median for both odd- and even-sized datasets."
+  - "Calculate the mode, and recognize that not every dataset has exactly one."
+  - "Explain when mean, median, and mode each become more or less useful."
+
+concepts:
+  - "Mean"
+  - "Median"
+  - "Mode"
+  - "Count"
+
+stages:
+  - type: text
+    title: "\"What's a Typical Delivery Time?\""
+    content: >
+      DashDrop's operations manager asks a simple-sounding question: **"What's a typical delivery
+      time?"**
+
+
+      Here are 7 recent delivery times, in minutes:
+
+
+      `31, 34, 35, 37, 39, 40, 41`
+
+  - type: question
+    question: "Before calculating anything - just looking at these 7 numbers, what value feels typical to you?"
+    feedback: "Hold onto that number - we're about to calculate three different, equally legitimate answers to 'typical,' and it's worth seeing how your intuition compares to each."
+
+  - type: concept
+    title: "Stage 2: The Mean"
+    content: >
+      The most familiar answer to "typical" is the **mean** (the everyday "average").
+    sections:
+      - title: "The formula"
+        content: >
+          `mean = sum of values ÷ number of values`
+
+
+          **Calculation:**
+
+          ```
+          31 + 34 + 35 + 37 + 39 + 40 + 41 = 257
+
+          number of observations = 7
+
+          mean = 257 ÷ 7 ≈ 36.71
+          ```
+
+
+          The mean is the **balancing point** you get by averaging all the observations together -
+          every single value contributes to it.
+
+  - type: concept
+    title: "Stage 3: The Median"
+    content: >
+      A second honest answer to "typical": the **median**, the middle value once the data is
+      ordered.
+    sections:
+      - title: "Odd number of observations"
+        content: >
+          Ordered: `31  34  35  37  39  40  41`
+
+
+          With 7 (an odd number of) ordered values, the middle value is the **median: 37**.
+      - title: "Even number of observations"
+        content: >
+          What if there's an even number of values? Take a tiny example: `10  20  30  40`.
+
+
+          There's no single middle value - so the median is the **average of the two middle
+          values**:
+
+          ```
+          median = (20 + 30) ÷ 2 = 25
+          ```
+
+  - type: concept
+    title: "Stage 4: The Mode"
+    content: >
+      A third honest answer: the **mode**, the most frequently occurring value.
+    sections:
+      - title: "With a repeated value"
+        content: >
+          Suppose two deliveries both took 37 minutes: `31  34  35  37  37  40  41`
+
+
+          **Mode = 37** - the value that occurs most often.
+      - title: "Not every dataset has exactly one mode"
+        content: >
+          `31  34  35  37  39  40  41` (all different) has **no mode** - nothing repeats.
+
+
+          `31  34  34  37  40  40  41` has **two modes** (34 and 40) - both tied for most frequent.
+          A dataset can have no mode, one mode, or several - don't assume every dataset has exactly
+          one.
+
+  - type: concept
+    title: "Stage 5: Comparing the Three"
+    content: >
+      Three genuinely different ways of answering "what's typical," each with its own trade-off.
+    sections:
+      - title: "Mean"
+        content: "Uses every single value. Can be pulled toward extreme values, since every value counts."
+      - title: "Median"
+        content: "Just the middle ordered value(s). Less sensitive to extreme values - a few very large or very small numbers barely move it."
+      - title: "Mode"
+        content: "The most frequent value. Most useful when you care about repetition, or for categorical data where mean/median don't apply at all."
+      - title: "No universal winner"
+        content: "None of the three is universally 'best' - which one is most useful depends on the data's shape and the question being asked. You'll see this play out directly in the next activity."
+
+  - type: text
+    title: "A Python Bridge"
+    content: >
+      ```python
+      times = [31, 34, 35, 37, 39, 40, 41]
+      mean = sum(times) / len(times)
+
+      import statistics
+      statistics.median(times)
+      statistics.mode(times)
+      ```
+
+
+      Python is automating exactly the calculations you just did by hand - nothing more mysterious
+      than that.
+
+  - type: question
+    question: "Using the second dataset (10, 20, 30, 40, 37, 37) - actually, use this new one: 12, 15, 15, 18, 22. Calculate the mean, median, and mode yourself, and write all three here."
+    feedback: "Mean = (12+15+15+18+22) ÷ 5 = 82 ÷ 5 = 16.4. Ordered: 12, 15, 15, 18, 22 → median = 15 (the middle of 5 values). Mode = 15 (it repeats, everything else appears once)."
+
+  - type: completion
+    title: "You Can Find What's Typical - Three Ways"
+    content: >
+      ✓ Mean, calculated and explained
+
+      ✓ Median, for both odd and even counts
+
+      ✓ Mode, including datasets with none or several
+
+      ✓ No single measure is universally "best"
+
+
+      Next up: **The Average Can Lie**

@@ -1,0 +1,94 @@
+id: ML-043
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "When \"10\" Doesn't Mean What You Think"
+
+short_description: "\"10 km\", \"$45.50\", \"2026-08-25\" — text that secretly means a number, a price, a date."
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Distinguish a value's raw (text) representation from the meaningful (numeric/date) representation it should have."
+  - "Understand data transformation as changing representation, not changing meaning."
+
+concepts:
+  - "Data transformation"
+
+stages:
+  - type: text
+    title: "Numbers Hiding in Text"
+    content: >
+      A field is only useful to a model if its representation matches what it actually means.
+      These fields are all text right now - but they don't all mean text.
+
+  - type: choice
+    question: "The distance field stores \"10 km\" as a string. What's its meaningful representation for calculation?"
+    options:
+      - "The number 10, with the unit understood separately"
+      - "The full string \"10 km\", unchanged"
+      - "The text should be deleted entirely"
+    correct: 0
+    feedback_correct: "Right - \"10 km\" transforms to the number 10 (with kilometers as the known unit), so it can be added, averaged, or compared numerically."
+    feedback_incorrect: "The number itself - 10 - is what a calculation needs; the unit \"km\" is context, not something to keep glued to the value as text."
+
+  - type: choice
+    question: "A price field stores \"$45.50\" as a string. What's its meaningful representation?"
+    options:
+      - "The number 45.50"
+      - "The string \"$45.50\", exactly as shown"
+      - "The number 4550 (cents, with the decimal removed)"
+    correct: 0
+    feedback_correct: "Right - stripping the currency symbol leaves the number 45.50, ready for arithmetic."
+    feedback_incorrect: "The currency symbol is formatting, not part of the value - 45.50 is what you'd actually calculate with."
+
+  - type: choice
+    question: "A field stores \"2026-08-25\" as a string. What's its meaningful representation?"
+    options:
+      - "A date - so operations like 'how many days apart' or 'which came first' work correctly"
+      - "Just leave it as three separate numbers permanently"
+      - "It should be treated as a category, like a color name"
+    correct: 0
+    feedback_correct: "Right - as a real date type, you can compare, sort, and calculate differences between dates correctly - which plain text can't do reliably."
+    feedback_incorrect: "As plain text, \"2026-08-25\" can't be compared or subtracted correctly - converting it to a real date type is what unlocks that."
+
+  - type: concept
+    title: "Data Transformation"
+    content: >
+      Transforming data changes its **representation** so that it can be analyzed or used by a
+      model - without changing what the value actually means. "10 km" and 10 mean the same
+      distance; only the form changed.
+    sections:
+      - title: "A couple more transformation tools"
+        content: >
+          `df["age"].clip(lower=0, upper=100)` forces every value in the column into a valid
+          range - anything below 0 becomes 0, anything above 100 becomes 100. `df["city"].replace({"KTM": "Kathmandu"})`
+          swaps specific values for a corrected version - exactly the kind of fix used in the
+          previous activity, now as real, controlled code rather than manual clicking.
+
+  - type: question
+    question: "Why is \"$45.50\" → 45.50 called a transformation rather than a correction?"
+    feedback: >
+      Because nothing about the underlying value was wrong or being fixed - $45.50 was always a
+      correct, valid price. Only its *representation* changed, from text formatted for humans to a
+      plain number a program can calculate with.
+
+  - type: completion
+    title: "YOU CAN NOW TRANSFORM DATA REPRESENTATIONS"
+    content: >
+      ✓ Converted text-that-means-a-number into a real number
+
+      ✓ Distinguished transformation (changing form) from correction (fixing an error)
+
+
+      Numbers were the easy case. Next: how do you transform a column that isn't numeric at all -
+      like "Bike", "Car", "Scooter"?
+
+
+      Next: **Teach the Machine About Categories**

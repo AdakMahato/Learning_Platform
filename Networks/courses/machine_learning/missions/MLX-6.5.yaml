@@ -1,0 +1,476 @@
+id: MLX-6.5
+
+type: investigation
+
+arc: "Arc 6 — Let the Data Reveal the Groups"
+
+experience_number: "6.5"
+
+experience_index_in_arc: 5
+
+experience_count_in_arc: 7
+
+title: "When Clustering Goes Wrong"
+
+short_description: "K-means works beautifully on round, even blobs. Most real data isn't round, even blobs."
+
+difficulty: advanced
+
+estimated_time: 48
+
+prerequisites: []
+
+objectives:
+  - "Demonstrate concretely that K-means results depend on feature scale and are sensitive to outliers."
+  - "Show K-means failing on elongated, nonlinear, and non-convex cluster shapes."
+  - "Recognize that forcing a K onto structureless data does not create meaningful groups."
+  - "Explain, at an intuitive level, how hierarchical clustering and DBSCAN see structure differently than K-means."
+
+concepts:
+  - "K-means limitations"
+  - "Hierarchical clustering"
+  - "DBSCAN"
+
+stages:
+  - type: text
+    title: "K-Means Isn't Magic"
+    content: >
+      Every experience so far ran K-means on data shaped conveniently for it: round-ish, evenly-sized
+      groups. Real data rarely cooperates that fully. This experience is a failure lab - on purpose.
+
+  - type: visualization
+    title: "Scaling Failure: Raw"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml065_scale_raw
+      mode: kmeans
+      k: 2
+      x_label: age
+      y_label: income
+      note: "Raw scale - income (tens of thousands) dwarfs age (tens)."
+      points:
+        - [22, 25000]
+        - [28, 32000]
+        - [35, 41000]
+        - [45, 60000]
+        - [55, 450000]
+        - [58, 470000]
+        - [50, 430000]
+        - [60, 500000]
+
+  - type: visualization
+    title: "Scaling Failure: Scaled"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml065_scale_scaled
+      mode: kmeans
+      k: 2
+      x_label: "age (scaled 0-1)"
+      y_label: "income (scaled 0-1)"
+      note: "Same 8 customers, both features min-max scaled to [0,1] first."
+      points:
+        - [0, 0]
+        - [0.158, 0.0147]
+        - [0.342, 0.0337]
+        - [0.605, 0.0737]
+        - [0.868, 0.8947]
+        - [0.947, 0.9368]
+        - [0.737, 0.8526]
+        - [1.0, 1.0]
+
+  - type: question
+    question: "Did the clusters change between the raw and scaled runs? Which one groups customers in a way that reflects BOTH age and income, rather than being dominated by one?"
+    feedback: >
+      On raw values, income alone effectively decides the clusters - age barely matters because its scale
+      is so much smaller. Scaled, both features contribute meaningfully. Same data, same algorithm, genuinely
+      different clusters - purely because of representation, exactly Arc 3's and MLX-6.2's warning.
+
+  - type: visualization
+    title: "The Outlier"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml065_outlier
+      mode: kmeans
+      k: 2
+      x_label: "feature 1"
+      y_label: "feature 2"
+      note: "One point at (15,15) - everything else clustered near (3,3) and (7,3)."
+      points:
+        - [6.94, 2.53]
+        - [6.45, 3.57]
+        - [2.84, 2.81]
+        - [3.43, 1.85]
+        - [6.91, 2.56]
+        - [3.81, 2.69]
+        - [7.45, 2.66]
+        - [2.74, 2.46]
+        - [3.73, 1.97]
+        - [3.16, 2.88]
+        - [7.45, 3.25]
+        - [7.57, 2.45]
+        - [3.87, 2.62]
+        - [7.02, 3.29]
+        - [15.0, 15.0]
+
+  - type: question
+    question: "With K=2, the single outlier point at (15,15) pulled one whole centroid far away from where most of its 'real' cluster sits. What happened, and why?"
+    feedback: >
+      A centroid is a MEAN - and means are sensitive to extreme values (the exact Arc 2 lesson about
+      outliers pulling the mean). One far-away point can drag an entire centroid toward it, distorting the
+      whole cluster's shape even though only one point is unusual.
+
+  - type: visualization
+    title: "Elongated Clusters"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml065_elongated
+      mode: kmeans
+      k: 2
+      x_label: "feature 1"
+      y_label: "feature 2"
+      note: "Two long diagonal stripes of points, close together."
+      points:
+        - [0.34, -0.09]
+        - [0.9, 0.97]
+        - [1.62, 1.78]
+        - [2.67, 2.32]
+        - [3.76, 3.68]
+        - [4.32, 4.41]
+        - [5.43, 5.28]
+        - [6.17, 5.93]
+        - [7.22, 7.14]
+        - [8.05, 7.69]
+        - [0.33, -1.47]
+        - [0.81, -0.21]
+        - [1.77, -0.01]
+        - [2.59, 0.71]
+        - [3.77, 1.97]
+        - [4.3, 3.16]
+        - [5.0, 3.94]
+        - [5.81, 4.59]
+        - [6.87, 5.9]
+        - [8.35, 6.43]
+
+  - type: question
+    question: "There are clearly two long diagonal stripes of points here. Did K-means's clusters follow the two stripes, or did it cut straight across both of them?"
+    feedback: >
+      K-means cut across both stripes - splitting each one roughly into a 'first half' and 'second half,'
+      completely missing the actual diagonal structure. K-means partitions space by distance-to-centroid,
+      which naturally produces roughly round/compact regions - it has no built-in concept of "elongated" or
+      "curved" structure at all.
+
+  - type: visualization
+    title: "Two Moons"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml065_moons
+      mode: kmeans
+      k: 2
+      x_label: "feature 1"
+      y_label: "feature 2"
+      note: "Two interleaving crescent shapes."
+      points:
+        - [1.44, 6.56]
+        - [5.92, 2.23]
+        - [7.76, 4.08]
+        - [8.35, 1.7]
+        - [0.35, 3.95]
+        - [0.65, 5.82]
+        - [4.03, 4.9]
+        - [7.56, 5.22]
+        - [11.22, 3.77]
+        - [4.42, 8.4]
+        - [7.36, 5.91]
+        - [4.2, 5.71]
+        - [5.43, 2.51]
+        - [6.3, 7.07]
+        - [5.84, 7.68]
+        - [11.81, 4.8]
+        - [7.08, 1.87]
+        - [10.51, 3.23]
+        - [12.08, 5.58]
+        - [2.42, 7.55]
+        - [0.0, 5.27]
+        - [4.88, 4.06]
+        - [9.46, 2.29]
+        - [3.51, 8.19]
+
+  - type: question
+    question: "The two crescents interleave rather than sitting in separate round regions. Could a straight centroid-based split ever correctly separate two interleaving crescents?"
+    feedback: >
+      No - no straight-line-based partition can separate two curved, interleaving shapes correctly.
+      K-means' clusters are always effectively bounded by straight lines between centroids, which simply
+      cannot bend to follow a crescent.
+
+  - type: visualization
+    title: "Nested Circles"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml065_nested
+      mode: kmeans
+      k: 2
+      x_label: "feature 1"
+      y_label: "feature 2"
+      note: "One ring of points surrounding a denser inner group."
+      points:
+        - [3.04, 1.23]
+        - [3.92, 6.3]
+        - [8.84, 5.05]
+        - [3.25, 4.77]
+        - [8.7, 2.96]
+        - [5.01, 0.77]
+        - [6.3, 5.82]
+        - [8.28, 7.06]
+        - [4.9, 3.35]
+        - [1.44, 7.3]
+        - [7.0, 8.29]
+        - [6.73, 4.8]
+        - [5.03, 6.29]
+        - [4.79, 9.03]
+        - [3.12, 8.49]
+        - [5.78, 3.57]
+        - [3.38, 5.68]
+        - [4.13, 3.78]
+        - [6.44, 3.92]
+        - [1.59, 2.94]
+        - [6.89, 1.63]
+        - [5.96, 6.53]
+        - [3.48, 4.15]
+        - [1.05, 5.16]
+
+  - type: question
+    question: "An inner group surrounded by an outer ring is a 'nested' or 'non-convex' structure. Would you expect K-means to correctly separate the inner group from the ring? Why or why not?"
+    feedback: >
+      No - K-means again fails here, for the same underlying reason as the moons: a centroid-based split
+      can't wrap a boundary AROUND an inner region while excluding an outer ring at every angle. It will
+      instead tend to cut the whole thing into left/right or top/bottom halves, mixing inner and outer
+      points together.
+
+  - type: visualization
+    title: "No Real Clusters"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml065_noise
+      mode: kmeans
+      k: 3
+      x_label: "feature 1"
+      y_label: "feature 2"
+      note: "16 points scattered with no particular structure, forced into K=3."
+      points:
+        - [9.7, 7.75]
+        - [9.39, 8.95]
+        - [5.98, 9.22]
+        - [0.88, 1.96]
+        - [0.45, 3.25]
+        - [3.89, 2.71]
+        - [8.29, 3.57]
+        - [2.81, 5.43]
+        - [1.41, 8.02]
+        - [0.75, 9.87]
+        - [7.72, 1.99]
+        - [0.06, 8.15]
+        - [7.07, 7.29]
+        - [7.71, 0.74]
+        - [3.58, 1.16]
+        - [8.63, 6.23]
+
+  - type: question
+    question: "This data has no real pattern - it's just scattered. K-means still drew three clean-looking colored groups anyway. Did we discover three meaningful groups here, or did the algorithm simply divide the points regardless?"
+    feedback: >
+      The algorithm simply divided the points - K-means ALWAYS produces K clusters when asked, whether or
+      not any real structure exists. A clean-looking colored plot is not proof of meaningful groups. This is
+      one of Arc 6's central lessons: **the algorithm producing clusters does not prove that meaningful
+      natural groups exist.**
+
+  - type: text
+    title: "Would 'Noise' Be a Useful Label?"
+    content: >
+      A dataset with one dense group of customers plus a few isolated, unusual customers scattered far from
+      everyone.
+
+  - type: visualization
+    title: "Density and Noise"
+    component: ml_dbscan_view
+    require_completion: true
+    config:
+      instance_id: ml065_density
+      default_eps: 1.0
+      default_min_samples: 3
+      points:
+        - [5, 5]
+        - [5.2, 5.1]
+        - [4.8, 5]
+        - [5, 4.8]
+        - [5.3, 5.3]
+        - [4.7, 4.9]
+        - [5.1, 4.7]
+        - [4.9, 5.2]
+        - [1, 9]
+        - [9, 1]
+        - [0.5, 0.5]
+
+  - type: question
+    question: "Would it be useful for an algorithm to label the three isolated points as 'noise' rather than forcing each one into the nearest cluster? Why?"
+    feedback: >
+      Often yes - forcing an isolated, unusual point into whichever cluster happens to be nearest can badly
+      distort that cluster's profile, especially for a small dataset. Explicitly labeling sparse points as
+      noise, instead, keeps the "real" clusters clean. This is exactly what **DBSCAN** does, and what you
+      just saw above: the 8 dense points formed one real cluster, and the 3 isolated ones were labeled noise
+      instead of being forced anywhere.
+
+  - type: concept
+    title: "K-Means' Assumptions"
+    content: >
+      K-means tends to work better when groups are reasonably:
+    sections:
+      - title: "Compact"
+        content: "Points cluster tightly around a center, not spread along a thin curve."
+      - title: "Roughly centroid-shaped"
+        content: "Roughly round/blob-shaped, not elongated, crescent-shaped, or nested."
+      - title: "Similarly scaled"
+        content: "Features on comparable scales, so no single feature silently dominates distance."
+      - title: "Not absolute laws"
+        content: "These are tendencies, not mathematical guarantees - K-means can still be a reasonable choice even when a real dataset only roughly satisfies them, especially after appropriate scaling."
+
+  - type: text
+    title: "Different Algorithms See Different Structures"
+    content: >
+      Two other approaches, briefly:
+
+
+      **Hierarchical clustering** never commits to a fixed K upfront - it merges the closest pair of points
+      or groups repeatedly, building a tree of every possible grouping, and lets you decide how many groups
+      to keep afterward.
+
+
+      **DBSCAN** groups points by density - it finds regions packed tightly together and can label sparse,
+      isolated points as noise instead of forcing them into any cluster.
+
+  - type: visualization
+    title: "A Dendrogram"
+    component: ml_hierarchical_view
+    require_completion: true
+    config:
+      instance_id: ml065_dendro
+      points:
+        - [7.64, 7.82]
+        - [8.88, 7.86]
+        - [1.72, 2.33]
+        - [7.64, 9.11]
+        - [1.72, 1.72]
+        - [7.39, 8.19]
+        - [7.46, 7.15]
+        - [7.31, 8.23]
+        - [2.39, 2.91]
+        - [2.95, 2.46]
+        - [2.3, 1.92]
+        - [1.86, 1.86]
+        - [0.97, 1.66]
+        - [7.67, 8.07]
+        - [8.04, 7.15]
+        - [2.15, 0.85]
+
+  - type: question
+    question: "Move the cut line up and down. Does the number of groups change smoothly, or in sudden jumps? What does a very low cut give you? A very high cut?"
+    feedback: >
+      The number of groups changes in jumps, at each merge point. A very low cut gives almost every point
+      its own group; a very high cut merges everything into one. Somewhere in between usually reveals the
+      genuinely separated groups - here, two - without ever having to choose K in advance the way K-means
+      requires.
+
+  - type: visualization
+    title: "DBSCAN on the Two Moons"
+    component: ml_dbscan_view
+    require_completion: true
+    config:
+      instance_id: ml065_dbscan_moons
+      default_eps: 2.0
+      default_min_samples: 3
+      points:
+        - [1.44, 6.56]
+        - [5.92, 2.23]
+        - [7.76, 4.08]
+        - [8.35, 1.7]
+        - [0.35, 3.95]
+        - [0.65, 5.82]
+        - [4.03, 4.9]
+        - [7.56, 5.22]
+        - [11.22, 3.77]
+        - [4.42, 8.4]
+        - [7.36, 5.91]
+        - [4.2, 5.71]
+        - [5.43, 2.51]
+        - [6.3, 7.07]
+        - [5.84, 7.68]
+        - [11.81, 4.8]
+        - [7.08, 1.87]
+        - [10.51, 3.23]
+        - [12.08, 5.58]
+        - [2.42, 7.55]
+        - [0.0, 5.27]
+        - [4.88, 4.06]
+        - [9.46, 2.29]
+        - [3.51, 8.19]
+
+  - type: question
+    question: "At eps=2.0, does DBSCAN separate the two moons more sensibly than K-means did earlier? What's `eps` actually controlling?"
+    feedback: >
+      Yes - DBSCAN follows the dense, curved shape of each crescent instead of forcing a straight-line
+      split. `eps` controls how close two points must be to count as neighbors; `min_samples` is how many
+      neighbors a point needs nearby to anchor a dense region. Neither parameter assumes anything about
+      cluster shape, which is exactly why curved clusters are no problem for it.
+
+  - type: choice
+    question: "METHOD SELECTION 1: a dataset of well-separated, roughly round customer groups on similarly-scaled features. Which method fits best?"
+    options:
+      - "K-means - compact, roughly round groups are exactly what it handles well"
+      - "DBSCAN, because K-means should never be used"
+      - "Investigate first, without trying anything"
+    correct: 0
+    feedback_correct: "Right - this is exactly the situation K-means is well-suited for."
+    feedback_incorrect: "K-means is a good fit here - round, compact, similarly-scaled groups are its strength, not something to avoid it for."
+
+  - type: choice
+    question: "METHOD SELECTION 2: sensor readings with a dense central cluster and a handful of clearly anomalous stray readings. Which method fits best?"
+    options:
+      - "K-means, forcing every stray reading into the nearest cluster"
+      - "DBSCAN - it can label the stray readings as noise instead of distorting a real cluster"
+    correct: 1
+    feedback_correct: "Right - letting genuinely anomalous points be labeled noise, rather than forced into a cluster, is exactly DBSCAN's strength."
+    feedback_incorrect: "DBSCAN fits better here - it can explicitly label the anomalous readings as noise instead of letting them distort a real cluster's centroid, which K-means would do."
+
+  - type: choice
+    question: "METHOD SELECTION 3: an unfamiliar dataset with no visualization done yet at all. What should come first?"
+    options:
+      - "Investigate the data (visualize, check scale, check shape) before committing to any clustering method"
+      - "Immediately run K-means with K=3, since 3 is a common default"
+    correct: 0
+    feedback_correct: "Right - method selection depends on the data's actual shape and scale, which you can't know without looking first."
+    feedback_incorrect: "Investigate first - choosing a method (or a K) before even looking at the data's shape and scale is exactly the mistake this whole experience was built to prevent."
+
+  - type: completion
+    title: "YOU CAN NOW RECOGNIZE WHEN K-MEANS WILL FAIL"
+    content: >
+      ✓ Confirmed scaling changes K-means' actual results, not just the numbers involved
+
+      ✓ Watched a single outlier drag a centroid away from its real cluster
+
+      ✓ Saw K-means fail on elongated, crescent-shaped, and nested structures
+
+      ✓ Confirmed forcing a K onto structureless data still produces clean-looking (meaningless) clusters
+
+      ✓ Compared hierarchical clustering and DBSCAN as methods that see different structure entirely
+
+
+      Clustering methods make assumptions. Choosing a clustering method is part of the modeling decision.
+      Even when an algorithm finds groups, those groups still need interpretation.
+
+
+      Continuing this investigation: **Beyond the Dots**

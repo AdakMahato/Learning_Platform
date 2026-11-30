@@ -1,0 +1,123 @@
+id: CAX-6.4
+type: investigation
+arc: Arc 6 — Keep the Pipeline Moving
+experience_number: '6.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 7
+title: When Instructions Get in Each Other's Way
+short_description: A real dependency between two overlapping instructions, traced cycle by cycle until the conflict is unmistakable - then, and only then, named producer, consumer, dependency, RAW, and data hazard.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-6.3
+objectives:
+  - Identify a real register dependency between two specific instructions from their own text, before any hazard vocabulary is used.
+  - Trace cycle by cycle why a dependent instruction cannot safely read a value that hasn't been produced yet.
+  - Define producer, consumer, dependency, and RAW hazard precisely, in that order.
+  - Explain why this in-order pipeline treats RAW as the hazard that matters, and why WAR/WAW do not arise here.
+concepts:
+  - Producer/Consumer
+  - Dependency
+  - RAW Hazard
+  - Data Hazard
+stages:
+  - type: text
+    title: "Two Real Instructions, Placed Right Next to Each Other"
+    content: >
+      I1: ADD R1, R2, R3 computes a brand-new value for R1. I2: SUB R4, R1, R5, the very next instruction, needs that
+      exact value. Both instructions are now overlapping in the pipeline you built. Before naming anything: can I2
+      actually use R1's new value the instant it needs it?
+
+  - type: visualization
+    title: "Trace whether I2 can actually read what I1 just wrote"
+    component: hazard_lab
+    require_completion: true
+    config:
+      instance_id: cax6_4_dependency
+      mode: dependency_trace
+      i1: "ADD R1, R2, R3"
+      i2: "SUB R4, R1, R5"
+
+  - type: concept
+    title: "Producer, Consumer, Dependency — Named in That Order"
+    content: >
+      I1 is the **producer** - the instruction that creates R1's new value. I2 is the **consumer** - the instruction
+      that needs to read it. Because I2 comes after I1 in program order AND needs a value I1 produces, there is a real
+      **dependency** between them - a genuine constraint on when I2 can safely proceed, not a bug in either
+      instruction.
+    sections:
+      - title: What the trace actually showed
+        content: >
+          Without any shortcut mechanism, I2's need for R1 arrives before I1's result has traveled all the way to
+          somewhere I2 can safely read it - the pipeline had no choice but to stall and wait.
+
+  - type: choice
+    question: "In I1: ADD R1, R2, R3 and I2: SUB R4, R1, R5, which instruction is the consumer, and why?"
+    options:
+      - "I1, because it runs first"
+      - "I2, because it needs to READ a value (R1) that I1 produces - the defining role of a consumer"
+      - Neither - consumer only applies to memory instructions
+    correct: 1
+    explanation: >
+      A consumer is defined purely by role: it reads a value another instruction (the producer) creates. I2 reads R1,
+      which I1 writes - that makes I2 the consumer here, regardless of instruction type.
+
+  - type: concept
+    title: "RAW — Read After Write"
+    content: >
+      This exact shape - a later instruction trying to Read a register After an earlier instruction Writes it, before
+      that write has actually completed - has a name: **RAW (Read After Write)**. It is the specific hazard shape
+      created whenever a consumer's source register matches an earlier, still-in-flight producer's destination
+      register.
+    sections:
+      - title: Why RAW is the hazard that matters here
+        content: >
+          This pipeline is strictly IN-ORDER - instructions always enter, and leave, in exactly the order they were
+          written. Two other orderings exist in principle (a later instruction overwriting a value an earlier one
+          hasn't read yet, called WAR, and two instructions racing to write the same register, called WAW) but both
+          require some instruction to somehow finish OUT of program order - which never happens in this design. RAW is
+          the only one of the three that a strictly in-order pipeline can ever actually create.
+
+  - type: choice
+    question: "Why do WAR and WAW hazards not arise in this course's pipeline, even though they're real concepts elsewhere?"
+    options:
+      - They are simply rare and not worth worrying about
+      - "Both require an instruction to finish executing BEFORE an earlier one in program order - impossible in a strictly in-order pipeline where every instruction proceeds through the same stages in the same sequence it was written"
+      - This pipeline doesn't have enough registers for them to occur
+    correct: 1
+    explanation: >
+      WAR and WAW both depend on execution order differing from program order at some point - a later instruction
+      genuinely finishing before an earlier one. A strictly in-order pipeline, by construction, never lets that
+      happen, so those two hazard shapes are structurally impossible here, not just uncommon.
+
+  - type: concept
+    title: "Data Hazard, Formalized"
+    content: >
+      A **data hazard** is the general problem this specific RAW case is one instance of: overlapping two
+      instructions would produce an incorrect result - or force a delay to avoid one - because of a genuine
+      dependency between them. The stall the trace showed IS the cost of resolving this hazard, using the only tool
+      available so far (waiting).
+    sections:
+      - title: The obvious next question
+        content: >
+          Waiting is correct, but it's also the SLOWEST possible fix. The value I1 computed already existed one
+          cycle earlier than I2's stall let it use it - the next investigation asks whether that earlier availability
+          can be captured directly, instead of always just waiting.
+
+  - type: completion
+    title: "You Found the Real Conflict, Before It Had a Name"
+    content: >
+      ✓ Identified a real register dependency directly from two instructions' own text
+
+
+      ✓ Traced, cycle by cycle, exactly why a consumer's need for a value can arrive before its producer has made it
+      available
+
+
+      ✓ Defined producer, consumer, dependency, RAW, and data hazard, precisely and in that order
+
+
+      ✓ Explained why this in-order pipeline can only ever produce RAW hazards, never WAR or WAW
+
+
+      The conflict is understood completely. Continuing this investigation: **Forward the Result Instead of Waiting**.

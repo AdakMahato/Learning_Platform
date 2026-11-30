@@ -1,0 +1,118 @@
+id: CC-13.3
+type: workshop
+arc: Arc 13 — Finding What the Program Needs
+experience_number: '13.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "What Will the Program Still Need?"
+short_description: "Liveness: look forward from uses, walk backward, classify values as live or dead, build USE and DEF, predict LIVE-OUT and LIVE-IN, and watch a hypothetical new use make the old result stale."
+difficulty: advanced
+estimated_time: 85
+objectives:
+  - "Ask the forward-looking question and walk the graph backward."
+  - "Build USE and DEF and predict LIVE-OUT and LIVE-IN."
+  - "Watch a definition become dead and liveness expand, and verify a complete backward analysis."
+concepts:
+  - Liveness
+  - LIVE-IN
+  - LIVE-OUT
+  - USE Set
+  - DEF Set
+  - Backward Analysis
+  - Live Value
+  - Dead Value
+stages:
+  - type: visualization
+    title: "The Future Matters"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: future_matters
+
+  - type: visualization
+    title: "Find a Use"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: find_a_use
+
+  - type: visualization
+    title: "Walk Backward"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: walk_backward
+
+  - type: visualization
+    title: "Live or Dead?"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: live_or_dead
+
+  - type: visualization
+    title: "Build USE"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: build_use
+
+  - type: visualization
+    title: "Build DEF"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: build_def
+
+  - type: visualization
+    title: "Predict LIVE-OUT"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: predict_live_out
+
+  - type: visualization
+    title: "Predict LIVE-IN"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: predict_live_in
+
+  - type: visualization
+    title: "Watch a Definition Become Dead"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: definition_becomes_dead
+
+  - type: visualization
+    title: "Add a New Use"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: add_a_new_use
+
+  - type: visualization
+    title: "Watch Liveness Expand"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: liveness_expands
+
+  - type: visualization
+    title: "Write the Liveness Equation"
+    component: cc_arc13_m3_what_still_needed
+    require_completion: true
+    config:
+      mode: write_the_equation
+
+  - type: completion
+    title: "What Will the Program Still Need?: Complete"
+    content: >
+      ✓ You separated live from dead values and built USE and DEF.
+
+      ✓ You predicted LIVE-OUT and LIVE-IN and watched liveness expand.
+
+      ✓ You performed a complete backward liveness analysis.
+
+      Next: Now multiple paths can produce different facts.

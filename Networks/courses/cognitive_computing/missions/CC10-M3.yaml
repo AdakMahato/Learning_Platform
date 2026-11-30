@@ -1,0 +1,98 @@
+id: CC10-M3
+type: lab
+arc: Arc 10 — Remember, Reuse, Relate · Case-based reasoning, similarity, solution adaptation, revision, retention, and analogy
+experience_number: '10.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Calculate Similarity by Hand
+short_description: 'A supervisor challenges the ranking: ''show me the arithmetic''. Produce the full calculation for several cases and explain the differences between them.'
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- Contribution tables for Q vs C1, a weight-change comparison, the distance form, a case with a mismatched type, a two-case difference decomposition, an exact-tie decision and a full hand-check on C9.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC10-M3-S1
+  title: Q versus C1, Feature by Feature
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M3-S1
+    view: contrib_c1
+    intro: Produce the complete contribution table.
+- type: visualization
+  design_id: CC10-M3-S2
+  title: Double the Pump-Type Weight
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M3-S2
+    view: one_weight
+    intro: Change one weight and recompute.
+- type: visualization
+  design_id: CC10-M3-S3
+  title: From Similarity to Distance
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M3-S3
+    view: distance
+    intro: Convert to distance and read both.
+- type: visualization
+  design_id: CC10-M3-S4
+  title: A Close Numeric Match, a Wrong Pump
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M3-S4
+    view: c5
+    intro: Compute C5 and see what a categorical mismatch costs.
+- type: visualization
+  design_id: CC10-M3-S5
+  title: Q versus C7
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M3-S5
+    view: c7
+    intro: Compute the near-twin that failed.
+- type: visualization
+  design_id: CC10-M3-S6
+  title: Why Is C1 Ahead of C7?
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M3-S6
+    view: difference
+    intro: Decompose a score difference into per-feature contributions.
+- type: visualization
+  design_id: CC10-M3-S7
+  title: An Exact Tie
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M3-S7
+    view: tie
+    intro: Apply the tie policy using exact arithmetic.
+- type: visualization
+  design_id: CC10-M3-S8
+  title: Hand-Check C9 End to End
+  component: cc10_case_lab
+  require_completion: true
+  config:
+    stage: CC10-M3-S8
+    view: full_check
+    intro: Reproduce a full similarity from raw feature values without prompts.
+- type: completion
+  title: Arithmetic On The Table
+  content: '✓ Calculated: S(Q,C1)=889/900=0.9878; with type weight 4 it is 0.9900; S(Q,C5)=0.7667.
+
+
+    ✓ Interpretation: every score decomposes into per-feature terms that can be audited.
+
+
+    ✓ Limitation: exact ties are possible and are broken by id.
+
+
+    *Next: retrieve the precedent.*'

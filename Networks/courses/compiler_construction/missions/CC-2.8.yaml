@@ -1,0 +1,104 @@
+id: CC-2.8
+type: capstone
+arc: Arc 2 — Teaching the Compiler to Read
+experience_number: '2.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Lexer Incident Room
+short_description: Integrated debugging, transfer, and final Arc 2 demonstration - six real broken-lexer incidents, an unfamiliar mini-language, and the Arc 3 handoff.
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - Diagnose six distinct real lexer defects (pattern, NFA, DFA, arbitration, priority, position tracking) using each one's own execution evidence.
+  - Transfer ForgeLang's lexical design principles to a brand-new unfamiliar mini-language.
+  - Justify the tokenization of a full adversarial ForgeLang suite and receive the Arc 3 handoff.
+concepts:
+  - Lexical Analysis
+  - Longest Match
+  - Rule Priority
+  - Lexical Error
+stages:
+  - type: visualization
+    title: "Incident Intake"
+    component: cc_arc2_incident_room
+    require_completion: true
+    config:
+      mode: incident_intake
+
+  - type: visualization
+    title: "Incident A: Broken Pattern"
+    component: cc_arc2_incident_room
+    require_completion: true
+    config:
+      mode: incident_broken_pattern
+
+  - type: visualization
+    title: "Incident B: Broken NFA"
+    component: cc_arc2_incident_room
+    require_completion: true
+    config:
+      mode: incident_broken_nfa
+
+  - type: visualization
+    title: "Incident C: Broken DFA"
+    component: cc_arc2_incident_room
+    require_completion: true
+    config:
+      mode: incident_broken_dfa
+
+  - type: visualization
+    title: "Incident D: Wrong Match Policy"
+    component: cc_arc2_incident_room
+    require_completion: true
+    config:
+      mode: incident_wrong_match_policy
+
+  - type: visualization
+    title: "Incident E: Keyword Misclassification"
+    component: cc_arc2_incident_room
+    require_completion: true
+    config:
+      mode: incident_keyword_misclassification
+
+  - type: visualization
+    title: "Incident F: Skip/Position Bug"
+    component: cc_arc2_incident_room
+    require_completion: true
+    config:
+      mode: incident_skip_position_bug
+
+  - type: visualization
+    title: "Transfer Case"
+    component: cc_arc2_incident_room
+    require_completion: true
+    config:
+      mode: transfer_case
+
+  - type: visualization
+    title: "Final ForgeLang Build"
+    component: cc_arc2_incident_room
+    require_completion: true
+    config:
+      mode: final_forgelang_build
+
+  - type: visualization
+    title: "Compiler Foundry Handoff"
+    component: cc_arc2_incident_room
+    require_completion: true
+    config:
+      mode: foundry_handoff
+
+  - type: completion
+    title: "Arc 2 Complete: Teaching the Compiler to Read"
+    content: >
+      ✓ Diagnosed and repaired six distinct real lexer defects using genuine execution evidence
+
+
+      ✓ Transferred lexical design principles to an unfamiliar mini-language
+
+
+      ✓ Justified a full adversarial ForgeLang tokenization suite
+
+
+      The compiler can now read characters. But a token stream is not yet a program structure.
+      Arc 2 is complete.

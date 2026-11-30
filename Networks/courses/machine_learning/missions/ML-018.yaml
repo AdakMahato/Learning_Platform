@@ -1,0 +1,80 @@
+id: ML-018
+
+type: lab
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "Your First ML Code"
+
+short_description: "A model, as actual code. Nothing scary - just a function that turns input into output."
+
+difficulty: intermediate
+
+estimated_time: 17
+
+prerequisites: []
+
+objectives:
+  - "Understand a model as a function: input goes in, a prediction comes out."
+  - "Read and modify a tiny piece of Python code, and observe the result change."
+
+concepts:
+  - "Model"
+  - "Prediction"
+  - "Input"
+  - "Output"
+
+stages:
+  - type: text
+    title: "A Model, as Code"
+    content: >
+      Every model you've explored so far - the CityBike trend, the complexity dial, all of it -
+      can be thought of as a function: something that takes an input and produces an output. Let's
+      see the smallest possible version of that idea, in real Python.
+
+  - type: visualization
+    title: "Run it, then change it"
+    component: ml_code_lab
+    require_completion: true
+    config:
+      instance_id: ml018_lab
+
+  - type: concept
+    title: "What This Is - and Isn't"
+    content: >
+      Worth being precise about, now that you've run it yourself.
+    sections:
+      - title: "This is not a trained ML model"
+        content: >
+          `predict(x)` didn't learn its multiplier from any data - you set it directly. This is a
+          tiny mathematical model, not a full machine-learning training system. We're using it to
+          understand one specific idea: **a model transforms input into a prediction** - nothing
+          more, yet.
+
+  - type: text
+    title: "A Tiny Dataset"
+    content: >
+      ```python
+      x_train = [1, 2, 3, 4]
+      y_train = [2, 4, 6, 8]
+      ```
+
+  - type: question
+    question: "Looking at x_train and y_train above, what relationship might this data represent?"
+    feedback: >
+      Each y value is exactly double its x value - the same relationship as `return 2 * x`, the
+      very first version of predict() you ran. We're not formally teaching how a model would learn
+      this multiplier from the data yet - just noticing that the data and the function you already
+      tried are connected.
+
+  - type: completion
+    title: "You've Written (and Changed) ML-Flavored Code"
+    content: >
+      ✓ A model as a function: input → prediction
+
+      ✓ Modified real code and observed the result change
+
+      ✓ This tiny function vs. a real trained model - the difference is now clear
+
+
+      Next up: **Training Is Not Prediction**

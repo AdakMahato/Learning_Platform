@@ -1,0 +1,659 @@
+id: MLX-3.4
+type: investigation
+arc: Arc 3 — The Messy Dataset
+experience_number: '3.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 6
+title: Protect the Experiment
+short_description: The moment you let the test set influence a decision, it stops being able to tell you
+  the truth.
+difficulty: intermediate
+estimated_time: 95
+prerequisites: []
+objectives:
+- Distinguish the roles of training, validation, and test data.
+- Choose a train/validation/test split and understand why no single split is universally correct.
+- Allocate data across train / validation / test and explain the distinct role each piece plays.
+- Reject the idea that one fixed split proportion is always correct.
+- 'Recognize data leakage: information from the test set improperly influencing training or model selection.'
+- Correctly order a preprocessing pipeline so the test set stays genuinely unseen until final evaluation.
+- Understand why repeatedly consulting the test set during development contaminates its evaluation.
+- Connect test-set protection back to generalization and the train/validation/test split.
+- Identify exactly where information from a held-out set enters a preprocessing pipeline too early.
+- Construct a safe pipeline order and recognize non-obvious sources of leakage.
+- Independently classify realistic scenarios as safe, leakage, or needing investigation.
+- Justify each classification by identifying what information moved where.
+concepts:
+- Train/validation/test split
+- Data leakage
+- Test-set protection
+- Generalization
+- Preprocessing pipeline
+source_activity_ids:
+- ML-050
+- ML-059
+- ML-051
+- ML-060
+- ML-061
+- ML-062
+stages:
+- type: text
+  title: 100 Historical Examples
+  content: 'You have 100 historical examples to build and evaluate a model with. You can''t use all 100
+    for everything - you need to split them.
+
+    '
+- type: visualization
+  title: Raw Data → Split
+  component: pipeline_diagram
+  config:
+    orientation: horizontal
+    steps:
+    - icon: 📦
+      label: Raw Data
+      caption: 100 examples
+    - icon: 🔀
+      label: Split
+      caption: divide before doing anything else
+- type: visualization
+  title: Choose Your Allocation
+  component: ml_data_split_lab
+  require_completion: true
+  config:
+    instance_id: ml050_split
+    total: 100
+- type: concept
+  title: Formal Roles
+  content: Each split plays a genuinely different role - none of them is optional if you want a trustworthy
+    evaluation.
+  sections:
+  - title: Training
+    content: Used to learn the model's parameters - the data the model actually 'sees' and adjusts to.
+  - title: Validation
+    content: Used to compare and tune choices (e.g. which settings work best) without touching the test
+      set.
+  - title: Test
+    content: The final evaluation on data the model has never influenced in any way - your honest answer
+      to 'how will this behave in the real world?'
+- type: text
+  title: Is Validation Always Necessary?
+  content: 'Not for every possible workflow - a very simple project with no tuning decisions to compare
+    might get by with just train/test. But the moment you''re comparing multiple options (which settings,
+    which features, which approach), a validation set is what keeps that comparison from quietly contaminating
+    your final test result - which is exactly what the next activity is about.
+
+    '
+- type: choice
+  question: You try 5 different settings and pick whichever one scores best on the test set. What's wrong
+    with this?
+  options:
+  - Nothing - the test set exists to be used for exactly this
+  - The test set has now influenced your choice, so it's no longer a fair, untouched final check
+  - You should have used the training set instead
+  correct: 1
+  feedback_correct: Right - the moment the test set is used to choose between options, it stops being
+    a fair, final check. This is exactly why validation exists as a separate set from test.
+  feedback_incorrect: Using the test set to pick between options means the test set influenced your decision
+    - which defeats its purpose as a final, untouched check. That's what validation is for.
+- type: text
+  title: YOU CAN NOW SPLIT DATA RESPONSIBLY
+  content: '✓ Allocated 100 examples across train / validation / test
+
+    ✓ Distinguished the role of each split
+
+    ✓ Recognized why using the test set for tuning defeats its purpose
+
+
+    Next: one of the most important - and most easily missed - mistakes in all of machine learning.
+
+
+    Continuing this investigation: **Don''t Let the Test Set Teach You**
+
+    '
+- type: text
+  title: 100 Examples. Now What?
+  content: 'You have 100 historical examples ready to use. Before training anything, what should you do
+    with them first? Experiment with dividing them below.
+
+    '
+- type: visualization
+  title: Allocate the Data
+  component: ml_data_split_lab
+  require_completion: true
+  config:
+    instance_id: ml059_split
+    total: 100
+- type: text
+  title: Three Roles, Not Three Copies
+  content: '- **Training** — used to learn the model''s parameters directly.
+
+    - **Validation** — used to compare and tune choices (which settings, which features, which model)
+    without ever touching the test set.
+
+    - **Test** — the final, untouched check on how the finished system performs on data it has genuinely
+    never seen or influenced.
+
+
+    The exact percentages (70/15/15, 80/10/10, or others) depend on the problem and how much data you
+    have - there''s no single number that''s always correct.
+
+    '
+- type: choice
+  question: 'True or False: the test set is basically a second training set you can use if you run out
+    of training data.'
+  options:
+  - True - more data is more data
+  - False - using it to train would destroy its ability to serve as an honest final check
+  correct: 1
+  feedback_correct: Right. The test set's entire value comes from being untouched during development -
+    folding it into training would make the final evaluation meaningless.
+  feedback_incorrect: False. The test set's value depends entirely on staying untouched during development
+    - using it for training would remove its ability to serve as an honest final check.
+- type: choice
+  question: 'True or False: there is one universally correct train/validation/test proportion that should
+    always be used.'
+  options:
+  - True - always use 70/15/15
+  - False - the right split depends on the problem and how much data is available
+  correct: 1
+  feedback_correct: Right. 70/15/15 is a common starting point, not a law - with very little data, you
+    might use a different balance, and some workflows skip a separate validation set entirely in favor
+    of cross-validation.
+  feedback_incorrect: False. There's no universal proportion - the right split depends on the problem
+    and how much data you actually have.
+- type: text
+  title: YOU CAN NOW SPLIT DATA WITH PURPOSE
+  content: '✓ Allocated data across train / validation / test with a clear reason for each share
+
+    ✓ Explained the distinct role each split plays
+
+    ✓ Rejected the idea of one universally correct split proportion
+
+
+    Next: what actually happens if the test set doesn''t stay untouched?
+
+
+    Continuing this investigation: **Why the Test Set Must Wait**
+
+    '
+- type: text
+  title: 98% and a Celebration
+  content: 'A model gets amazing test performance: **98%**. The team celebrates.
+
+
+    You look at the pipeline. Something''s wrong: the test data was used *when choosing the preprocessing
+    parameters* - before the model was ever evaluated on it.
+
+    '
+- type: visualization
+  title: Arrange a Safe Pipeline
+  component: ml_pipeline_builder
+  require_completion: true
+  config:
+    instance_id: ml051_safe
+    slot_count: 6
+    required_ids:
+    - full_dataset
+    - split
+    - scaling
+    - feature_selection
+    - train
+    - test
+    distractor_feedback: {}
+    precedence:
+    - - full_dataset
+      - split
+      - The full dataset needs to exist before you can split it.
+    - - split
+      - scaling
+      - Scaling parameters (like min/max or mean/SD) must be learned from training data only - split has
+        to happen first.
+    - - split
+      - feature_selection
+      - Which features to keep should be decided using training data only, not the test set.
+    - - scaling
+      - train
+      - The model trains on data that's already been consistently scaled.
+    - - feature_selection
+      - train
+      - Feature selection happens before training, so the model only ever sees the chosen features.
+    - - train
+      - test
+      - The model must be fully trained before it's evaluated on the test set.
+    items:
+    - id: full_dataset
+      label: Full dataset
+      icon: 📦
+    - id: split
+      label: Split into train / test
+      icon: 🔀
+    - id: scaling
+      label: Fit & apply scaling
+      icon: 📏
+    - id: feature_selection
+      label: Select features
+      icon: 🧮
+    - id: train
+      label: Train the model
+      icon: 🏋️
+    - id: test
+      label: Evaluate on test
+      icon: ✅
+- type: text
+  title: Now Look at the Dangerous Version
+  content: 'Here''s the pipeline the team actually ran:
+
+
+    **Full dataset → calculate mean/std → standardize everything → split**
+
+
+    The mean and standard deviation used for standardization were calculated from *the entire dataset*
+    - test rows included - before the split ever happened.
+
+    '
+- type: question
+  question: What's wrong with calculating mean/std on the full dataset before splitting?
+  feedback: 'The mean and standard deviation now contain information from the test rows. Every training
+    example gets standardized using numbers that were partly computed *from the test set* - meaning the
+    test set has already, subtly, influenced the training data. The 98% score isn''t trustworthy, because
+    the test set was never truly "unseen."
+
+    '
+- type: concept
+  title: Data Leakage
+  content: '**Data leakage** is when information from the test set improperly influences training or model
+    selection - even indirectly, even through something as ordinary-looking as a mean and a standard deviation.
+
+    '
+  sections:
+  - title: The core rule
+    content: Information from the test set must not influence training or model selection. Anything that
+      is 'fit' or 'learned' from data (a mean, a min/max, which features to keep, which settings work
+      best) must be fit using training data only.
+- type: text
+  title: The Line to Remember
+  content: '**"The test set is there to tell you how your finished system behaves on unseen data. It is
+    not supposed to help you build the system."**
+
+    '
+- type: text
+  title: YOU CAN NOW SPOT AND PREVENT DATA LEAKAGE
+  content: '✓ Built a correctly-ordered, leakage-free pipeline
+
+    ✓ Diagnosed exactly why standardizing before splitting causes leakage
+
+    ✓ Can state the core leakage rule in your own words
+
+
+    Next: put everything from this arc together into one real pipeline.
+
+
+    Continuing this investigation: **Build the Preprocessing Pipeline**
+
+    '
+- type: text
+  title: Two Teams, Same Dataset
+  content: '**Team A** checks their model''s test-set score after every single change they make, and keeps
+    tweaking until that score looks great.
+
+
+    **Team B** builds and tunes their model using only training and validation data, and looks at the
+    test set exactly once, at the very end, after every decision has already been finalized.
+
+    '
+- type: question
+  question: Before reading further - which team's final reported score do you think is more trustworthy,
+    and why?
+  feedback: 'Most people''s instinct is Team B, and that instinct is correct - but it''s worth noticing
+    *why*: it''s not that Team A''s model is necessarily worse, it''s that Team A''s reported test score
+    no longer tells you how the model performs on truly unseen data.
+
+    '
+- type: text
+  title: What Team A's Habit Actually Does
+  content: 'Picture Team A''s process over four rounds: Round 1 they try a model, check the test score,
+    and it''s mediocre. Round 2 they adjust a setting *because* of what they saw on the test set, and
+    the test score improves. Round 3 they adjust again based on the new test score. Round 4 they pick
+    whichever variant scored highest on the test set.
+
+
+    By Round 4, the test set didn''t just measure the model - it actively **shaped** every decision that
+    produced it. The final "great" test score reflects a model that was, in effect, partially fit to the
+    test set itself.
+
+    '
+- type: question
+  question: After four rounds like this, has Team A's test set stayed an untouched, independent final
+    check? Why or why not?
+  feedback: 'No. Even though no test *labels* were copied into training data, the test *score* itself
+    repeatedly influenced which decisions Team A kept - which is enough to compromise it as an honest
+    final check.
+
+    '
+- type: text
+  title: The Key Idea
+  content: '**"If the test set repeatedly influences decisions, it is no longer functioning as an untouched
+    final check."** This is true even if you never look at a single test *label* directly - just seeing
+    the *score* repeatedly and reacting to it is enough to leak information from the test set into your
+    choices.
+
+    '
+- type: question
+  question: How does this connect back to what you learned about generalization, and to the three roles
+    from ML-059's split?
+  feedback: 'Generalization (from Arc 1) is about performance on genuinely unseen data. Validation exists
+    precisely so you have somewhere safe to make repeated comparisons *without* touching test - Team A''s
+    mistake was using the test set for the job validation was supposed to do.
+
+    '
+- type: text
+  title: YOU CAN NOW EXPLAIN WHY TEST-SET PROTECTION MATTERS
+  content: '✓ Recognized that repeated test-score checking contaminates evaluation, even without touching
+    labels
+
+    ✓ Connected test-set protection to generalization and to validation''s real purpose
+
+
+    Next: this same idea - information leaking where it shouldn''t - has a name, and a lot more shapes
+    than just "peeking at test scores."
+
+
+    Continuing this investigation: **The Leakage Detective**
+
+    '
+- type: text
+  title: A Pipeline That Looks Fine
+  content: 'A colleague''s pipeline runs like this:
+
+
+    **Full Dataset → calculate mean/std → standardize → split → train/test**
+
+
+    It runs without errors. The model even performs well. Something is wrong anyway - can you spot it?
+
+    '
+- type: question
+  question: Where did information from the future test set enter this pipeline, even though no test label
+    was ever explicitly read?
+  feedback: 'At "calculate mean/std" - that mean and standard deviation were computed from the FULL dataset,
+    which includes the rows that later become the test set. The test set''s own distribution quietly shaped
+    the transformation applied to the training data.
+
+    '
+- type: text
+  title: The Safe Version
+  content: '**Raw Data → split → (train branch: learn preprocessing → transform train) and (test branch:
+    transform test using the training-derived transformation) → train model → evaluate on test**
+
+
+    The critical difference: the split happens FIRST, and every statistic used for preprocessing (mean,
+    std, min, max, category mappings) is learned from the training portion only, then applied - never
+    relearned - on the test portion.
+
+    '
+- type: visualization
+  title: Build the Safe Order
+  component: ml_pipeline_builder
+  require_completion: true
+  config:
+    instance_id: ml061_builder
+    slot_count: 5
+    items:
+    - id: split
+      label: Split into train / test
+      icon: ✂️
+    - id: fit_train_stats
+      label: Learn preprocessing statistics from TRAIN only
+      icon: 📊
+    - id: transform_train
+      label: Transform train using those training-derived statistics
+      icon: 🔧
+    - id: transform_test
+      label: Transform test using the SAME training-derived statistics
+      icon: 🔧
+    - id: train_model
+      label: Train the model
+      icon: 🤖
+    - id: full_dataset_stats
+      label: Compute mean/std from the FULL dataset before splitting
+      icon: ⚠️
+    required_ids:
+    - split
+    - fit_train_stats
+    - transform_train
+    - transform_test
+    - train_model
+    distractor_feedback:
+      full_dataset_stats: This is exactly the leak from the opening example - computing statistics from
+        the full dataset lets the test set's distribution influence training, even with no label ever
+        read.
+    precedence:
+    - - split
+      - fit_train_stats
+      - You must split before learning any preprocessing statistics - otherwise 'training statistics'
+        are contaminated by test data.
+    - - fit_train_stats
+      - transform_train
+      - You need the training-derived statistics before you can use them to transform anything.
+    - - fit_train_stats
+      - transform_test
+      - The test set must be transformed using statistics learned from TRAINING - not recomputed from
+        test data.
+    - - transform_train
+      - train_model
+      - The model should train on the transformed training data, not raw values.
+- type: text
+  title: Leakage Without Ever Reading a Label
+  content: 'Notice: at no point did the bad pipeline read a single test-set *label*. It still leaked,
+    because the test set''s *feature distribution* (its mean, its spread) influenced a transformation
+    applied to training data. **Leakage is about information flow, not just labels.**
+
+    '
+- type: text
+  title: Other Ways Leakage Sneaks In
+  content: 'A few more simple examples, without going too deep:
+
+    - **Target leakage** — a feature that is only available *after* the outcome you''re predicting has
+    already happened (e.g. using "was a refund issued" to predict "will this order be returned").
+
+    - **Preprocessing leakage** — exactly what you just fixed: fitting any transformation on data outside
+    the training set.
+
+    - **Duplicated observations across train/test** — the same real-world record appearing in both splits
+    lets the model "memorize" its own test answer.
+
+    - **Feature engineering using future information** — building a feature (like "average price over
+    the next 30 days") using data that wouldn''t actually be available at prediction time.
+
+    '
+- type: text
+  title: YOU CAN NOW DETECT PREPROCESSING LEAKAGE
+  content: '✓ Located exactly where a full-dataset statistic caused leakage
+
+    ✓ Constructed a safe train-first, transform-consistently pipeline
+
+    ✓ Recognized target leakage, duplicated records, and future-information features as other leakage
+    sources
+
+
+    Next: can you spot leakage in situations you haven''t seen laid out step by step?
+
+
+    Continuing this investigation: **Leakage or Safe?**
+
+    '
+- type: text
+  title: No Diagram This Time
+  content: 'ML-061 gave you a pipeline diagram to inspect. These eight cases don''t come with one - just
+    a short description of what someone did. Classify each and explain your reasoning before checking.
+
+    '
+- type: visualization
+  title: Classify Each Case
+  component: ml_leakage_classifier
+  require_completion: true
+  config:
+    instance_id: ml062_cases
+    cases:
+    - id: c1
+      text: 1. Standardization statistics (mean, std) were calculated from the training set only, then
+        applied to both train and test.
+      answer: safe
+      explanation: This is exactly the safe pattern from ML-061 - training-derived statistics, consistently
+        applied.
+    - id: c2
+      text: 2. Standardization statistics were calculated from the full dataset, before splitting into
+        train and test.
+      answer: leakage
+      explanation: The test set's distribution influenced the transformation applied to training data
+        - preprocessing leakage.
+    - id: c3
+      text: 3. Test-set labels were used to help choose which of several trained models to ship.
+      answer: leakage
+      explanation: The test set's role is a single untouched final check - using its labels to pick a
+        model turns it into a decision-making tool, contaminating it (this is Team A's mistake from ML-060).
+    - id: c4
+      text: 4. Feature selection (deciding which columns to keep) was performed using only the training
+        data.
+      answer: safe
+      explanation: Any decision derived from data - including which features to keep - should be learned
+        from training only, exactly like this.
+    - id: c5
+      text: 5. The same real-world customer appears as a row in both the training set and the test set
+        (duplicate records, different splits).
+      answer: investigate
+      explanation: This is a potential leak caused by how the split itself was constructed - it needs
+        investigating (and likely a re-split that keeps each real-world entity in only one partition),
+        rather than an automatic verdict either way.
+    - id: c6
+      text: 6. A feature records information that only becomes available AFTER the target event has already
+        happened (e.g. 'refund issued' as a feature for predicting 'will this order be returned').
+      answer: leakage
+      explanation: This is target leakage - the feature couldn't actually exist yet at prediction time
+        in the real world.
+    - id: c7
+      text: 7. The test set was viewed exactly once, after every modeling decision had already been finalized.
+      answer: safe
+      explanation: This is the untouched-final-check pattern from Team B in ML-060 - the ideal case.
+    - id: c8
+      text: 8. A model was chosen because it had the best test score after trying 20 different alternatives
+        and checking each one's test performance.
+      answer: leakage
+      explanation: This is test-set contamination through repeated evaluation - the exact failure mode
+        from ML-060's Team A, just with 20 rounds instead of 4.
+- type: text
+  title: The General Rule
+  content: 'If information about data outside the training set - including future test observations, test
+    labels, or the *results* of repeatedly evaluating on the test set - influences a decision before that
+    decision is finalized, it''s leakage. Some cases (like duplicate records across splits) aren''t automatically
+    leakage or automatically safe; they''re a flag to go investigate the actual data.
+
+    '
+- type: text
+  title: YOU CAN NOW RECOGNIZE LEAKAGE INDEPENDENTLY
+  content: '✓ Classified eight realistic scenarios as safe, leakage, or needing investigation
+
+    ✓ Justified each call by identifying what information moved where
+
+
+    Every split so far has been conceptual - drag-and-drop, or a slider allocating counts. Time to actually
+    write and run it.
+
+    '
+- type: text
+  title: From Concept to Code
+  content: 'You already know WHY you split, and in what order. Here''s the real, executable code that does
+    the splitting itself.
+
+    '
+- type: visualization
+  title: Run the Real Split
+  component: ml_split_code_lab
+  require_completion: true
+  config:
+    instance_id: ml034_run
+    mode: run
+    ids: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20]
+    test_size: 0.2
+- type: concept
+  title: Every Argument, Explained
+  content: '`train_test_split(X, y, test_size=0.2, random_state=42)`'
+  sections:
+  - title: X
+    content: The input features - one row per observation, exactly like every dataset since Arc 2.
+  - title: y
+    content: The target - split using the SAME row order as X, so a given row's features and target stay
+      correctly paired after the split.
+  - title: test_size=0.2
+    content: Hold out 20% of the rows for testing. On 20 rows, that's 4 - which is exactly what you just
+      saw above.
+  - title: random_state=42
+    content: A fixed seed so the "random" split is actually reproducible - the same code, run again, produces
+      the exact same split. Explored properly in the next step.
+- type: question
+  question: 'Above, X_train had 16 rows and X_test had 4. Why must y be split using the exact same row
+    assignment as X, rather than being split independently?'
+  feedback: 'If X and y were split independently, a given row''s features could end up paired with a completely
+    different row''s target - the model would be learning from scrambled, meaningless pairs. train_test_split
+    takes X and y together specifically so the same row-to-split assignment applies to both consistently.'
+- type: text
+  title: Same Seed, Same Split
+  content: 'Does random_state=42 mean something mathematically special? Try it yourself.
+
+    '
+- type: visualization
+  title: Compare Two random_state Values
+  component: ml_split_code_lab
+  require_completion: true
+  config:
+    instance_id: ml034_repro
+    mode: reproducibility
+    ids: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20]
+    test_size: 0.2
+- type: question
+  question: 'Set both random_state boxes above to 42 and run - identical test sets. Now change one to a different number and run again. What does random_state actually control?'
+  feedback: 'random_state controls reproducibility of the randomized split, nothing more. The number 42 has
+    no special mathematical meaning - any fixed integer would work identically for this purpose. What matters
+    is that using the SAME value again reproduces the SAME split, which is essential for debugging, for
+    comparing models fairly on identical data, and for anyone else re-running your experiment.'
+- type: text
+  title: 'Independent Task: Hit an Exact Target'
+  content: 'A 30-row dataset. Set test_size so the test set comes out to exactly 6 rows.
+
+    '
+- type: visualization
+  title: Hit the Target
+  component: ml_split_code_lab
+  require_completion: true
+  config:
+    instance_id: ml034_task
+    mode: argument_task
+    ids: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30]
+    target_test_count: 6
+- type: concept
+  title: Split BEFORE You Learn Anything From the Data
+  content: 'This connects directly back to the leakage lesson earlier in this exact investigation: `train_test_split`
+    must run BEFORE any statistic (a mean, a scaling factor, an encoding) is learned from the data - exactly
+    the ordering `ml_pipeline_builder` has been enforcing this whole time, now backed by real code instead
+    of a diagram.
+
+    '
+- type: completion
+  title: YOU CAN NOW ACTUALLY RUN A TRAIN/TEST SPLIT
+  content: '✓ Ran real `train_test_split(X, y, test_size=0.2, random_state=42)` and inspected its output
+
+    ✓ Explained every argument, including why X and y split together
+
+    ✓ Verified train_rows + test_rows = total_rows with no row appearing in both
+
+    ✓ Compared two random_state values and explained what reproducibility actually means
+
+    ✓ Hit an exact target test-set size by choosing test_size deliberately
+
+
+    Next: stop analyzing other people''s pipelines - build one yourself, end to end.
+
+
+    Continuing this investigation: **Build the Safe Pipeline**
+
+    '

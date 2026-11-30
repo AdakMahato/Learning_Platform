@@ -1,0 +1,155 @@
+id: ML-003
+
+type: investigation
+
+section: "Arc 0 — Welcome to the ML World"
+
+title: "What Exactly Are We Asking the Machine?"
+
+short_description: "Three real-looking datasets. In each one: what is the machine actually trying to predict?"
+
+difficulty: beginner
+
+estimated_time: 15
+
+prerequisites: []
+
+objectives:
+  - "Identify the target (what's being predicted) and features (the evidence used to predict it) in an unfamiliar dataset."
+  - "Recognize that some problems have no target at all."
+  - "Explain why an identifier isn't automatically a useful feature."
+
+concepts:
+  - "Feature"
+  - "Target"
+  - "Input"
+  - "Output"
+  - "Training Example"
+  - "Identifier"
+
+stages:
+  - type: text
+    title: "Case 1: House Prices"
+    content: >
+      A real-estate company records, for each house it has sold:
+
+
+      | Size | Bedrooms | Location | Age | Price |
+      |---|---|---|---|---|
+      | 1400 sq ft | 3 | Downtown | 5 yrs | $310,000 |
+      | 2100 sq ft | 4 | Suburbs | 12 yrs | $275,000 |
+      | 950 sq ft | 2 | Downtown | 30 yrs | $198,000 |
+
+
+      **Task: predict the price of a house that hasn't sold yet.**
+
+
+      What is the machine actually trying to predict here?
+
+  - type: choice
+    question: "Case 1 — what is the TARGET (the thing being predicted)?"
+    options: ["Size", "Bedrooms", "Location", "Age", "Price"]
+    correct: 4
+    explanation: >
+      Price is the target - what we're trying to predict. Size, Bedrooms, Location, and Age are
+      **features**: information the model can use as evidence for its task. This is information
+      the model can use, not the answer itself.
+
+  - type: text
+    title: "Case 2: Spam or Not?"
+    content: >
+      An email provider records, for each message:
+
+
+      | Sender | Subject | Message text | Number of links | Label |
+      |---|---|---|---|---|
+      | unknown@offers.biz | "YOU WON!!!" | "Click now to claim..." | 7 | Spam |
+      | manager@company.com | "Meeting notes" | "Attached are today's..." | 0 | Not Spam |
+
+
+      **Task: predict whether a new incoming message is spam.**
+
+  - type: choice
+    question: "Case 2 — what is the TARGET?"
+    options: ["Sender", "Subject", "Message text", "Number of links", "Spam / Not Spam"]
+    correct: 4
+    explanation: >
+      Spam / Not Spam is the target. Sender, Subject, Message text, and Number of links are all
+      features - each one is potential evidence the model can weigh when deciding.
+
+  - type: text
+    title: "Case 3: Grouping Customers"
+    content: >
+      A retailer records, for each customer:
+
+
+      | Customer age | Visits | Spending | Average order value |
+      |---|---|---|---|
+      | 34 | 12 | $840 | $70 |
+      | 22 | 3 | $95 | $32 |
+      | 51 | 20 | $2,100 | $105 |
+
+
+      **Task: find useful groups of similar customers - for example, for a marketing campaign.**
+
+
+      Nobody has told the retailer *what kind* of groups to find in advance.
+
+  - type: choice
+    question: "Case 3 — what is the TARGET here?"
+    options: ["Customer age", "Visits", "Spending", "Average order value", "There isn't one"]
+    correct: 4
+    explanation: >
+      There isn't one! Unlike Cases 1 and 2, nobody has labeled the "correct" group for any
+      customer in advance - the machine has to discover useful structure in the data on its own.
+      Keep this case in mind - you'll meet this exact kind of problem again very soon.
+
+  - type: text
+    title: "The Identifier Trap"
+    content: >
+      Suppose Case 3's data actually also included a `customer_id` column - a unique number for
+      every customer, like `104829`.
+
+  - type: choice
+    question: "Is customer_id automatically a useful feature, just because it looks like a number?"
+    options:
+      - "Yes — it's numeric, so it works like any other number the model can use"
+      - "No — its numeric appearance doesn't make it meaningful as evidence"
+    correct: 1
+    explanation: >
+      An **identifier** just labels which row is which - it doesn't carry information about the
+      customer's actual behavior. A model that "learns" from customer_id is really just
+      memorizing which ID belongs to which outcome, which is useless for any customer it hasn't
+      seen before. Looking like a number is not the same as being meaningful evidence.
+
+  - type: concept
+    title: "The Vocabulary, Now That You've Used It"
+    content: >
+      You've been doing this already - here are the formal terms for exactly what you just did.
+    sections:
+      - title: "Feature, target, input, output"
+        content: >
+          A **feature** is information the model can use as evidence for its task (Size, Sender,
+          Visits...). The **target** is what the model is trying to predict (Price, Spam/Not
+          Spam...) - only in problems that have one. **Input** is the full set of features fed to
+          the model for one example; **output** is what the model produces for it.
+      - title: "Training example"
+        content: >
+          Each full row in a dataset - one house, one email, one customer - is a **training
+          example**: one complete case the model can learn from.
+      - title: "Identifier"
+        content: >
+          An **identifier** (like `customer_id`) uniquely labels a row. It's rarely a useful
+          feature on its own, since it carries no real information about the thing it labels.
+
+  - type: completion
+    title: "You Can Read Any Dataset This Way Now"
+    content: >
+      ✓ Identifying features and target in an unfamiliar dataset
+
+      ✓ Recognizing a no-target problem before being told about it
+
+      ✓ Spotting the identifier trap
+
+
+      Next up: **Three Ways a Machine Can Learn**

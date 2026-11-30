@@ -1,0 +1,119 @@
+id: CAX-11.6
+type: investigation
+arc: Arc 11 — The Machine Meets the Outside World
+experience_number: '11.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Stop Moving Every Byte Yourself
+short_description: Moving an 8 MiB block one word at a time costs the CPU millions of cycles. Configure and run a real DMA transfer instead - and find out exactly what DMA does and doesn't remove.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-11.5
+objectives:
+  - Compute the real CPU-cycle cost of moving a large block word-by-word.
+  - Configure, start, and run a real DMA transfer against genuine controller state.
+  - Compare CPU-driven vs. DMA-driven cost, and compute the break-even transfer size.
+  - Distinguish CPU cost from wall-clock time explicitly.
+  - Reject "DMA means zero CPU involvement" as a false claim.
+concepts:
+  - DMA (Direct Memory Access)
+  - DMA Controller
+  - DMA Setup
+  - Burst Mode vs. Cycle Stealing
+  - DMA Is Not Zero CPU Involvement
+  - CPU Cost vs. Wall-Clock Time
+stages:
+  - type: text
+    title: "The Black Box, Finally Opened"
+    content: >
+      This is the transfer Arc 10 treated as a black box during page-fault recovery. Here's what actually moves the
+      bytes - and what it costs to do it the naive way first.
+
+  - type: visualization
+    title: "Moving 8 MiB, One Word at a Time"
+    component: dma_lab
+    require_completion: true
+    config:
+      instance_id: cax11_6_cpu_driven
+      mode: cpu_driven_transfer_cost
+      size_bytes: 8388608
+      unit_bytes: 8
+      cycles_per_unit: 6
+      clock_ghz: 2.0
+
+  - type: choice
+    question: "8 MiB moved 8 bytes at a time, 6 cycles per unit. Roughly how many CPU cycles total?"
+    options:
+      - "About 6.3 million cycles"
+      - "About 630,000 cycles"
+      - "About 63 million cycles"
+    correct: 0
+    explanation: >
+      1,048,576 units x 6 cycles = 6,291,456 cycles ≈ 3.146 ms at 2 GHz - all of it spent by the CPU moving data one
+      unit at a time.
+
+  - type: visualization
+    title: "Configure a Real DMA Transfer"
+    component: dma_lab
+    require_completion: true
+    config:
+      instance_id: cax11_6_configure
+      mode: dma_configuration
+
+  - type: visualization
+    title: "Run the Transfer - CPU Uninvolved in the Byte-Moving"
+    component: dma_lab
+    require_completion: true
+    config:
+      instance_id: cax11_6_execute
+      mode: dma_transfer_execution
+      chunk: 128
+
+  - type: visualization
+    title: "CPU-Driven vs. DMA - The Full Comparison"
+    component: dma_lab
+    require_completion: true
+    config:
+      instance_id: cax11_6_comparison
+      mode: dma_vs_cpu_numerical
+      size_bytes: 8388608
+      unit_bytes: 8
+      cycles_per_unit: 6
+      clock_ghz: 2.0
+      dma_rate_bytes_per_sec: 419430400
+      dma_setup_cycles: 1000
+      dma_completion_cycles: 300
+
+  - type: choice
+    question: "DMA setup (1000 cycles) + completion (300 cycles) = 1300 CPU cycles. If moving one unit costs the CPU 6 cycles, below roughly how many units does CPU-driven transfer actually cost the CPU LESS than paying for DMA?"
+    options:
+      - "About 22 units"
+      - "About 217 units"
+      - "About 2170 units"
+    correct: 1
+    explanation: "1300 / 6 = 216.67 -> 217 units. Below that size, DMA's fixed overhead isn't worth paying."
+
+  - type: visualization
+    title: "DMA Is Not 'Zero CPU Involvement'"
+    component: dma_lab
+    require_completion: true
+    config:
+      instance_id: cax11_6_notfree
+      mode: dma_not_free_misconception
+
+  - type: completion
+    title: "The Byte-Moving Black Box Is Open"
+    content: >
+      ✓ Computed the real CPU-cycle cost of a word-by-word transfer
+
+      ✓ Configured, started, and ran a real DMA transfer
+
+      ✓ Compared CPU-driven vs. DMA cost and computed the break-even size
+
+      ✓ Distinguished CPU cost from wall-clock time
+
+      ✓ Rejected "DMA means zero CPU involvement"
+
+      One more question is now unavoidable: if the DMA controller and the CPU can both want the shared bus at the
+      same moment, who actually gets to use it? Continuing this investigation: **Who Owns the Bus?**

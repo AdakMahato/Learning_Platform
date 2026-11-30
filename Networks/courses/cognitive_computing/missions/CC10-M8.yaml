@@ -1,0 +1,95 @@
+id: CC10-M8
+type: capstone
+arc: Arc 10 — Remember, Reuse, Relate · Case-based reasoning, similarity, solution adaptation, revision, retention, and analogy
+experience_number: '10.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Solve a New Station Incident
+short_description: Station 12 reports a new incident the archive has never seen. The best-looking precedent is more than two years old. Decide what Aster may safely reuse and file a case report a supervisor can audit.
+difficulty: advanced
+estimated_time: 28
+objectives:
+- The Station 12 query card, retrieval, staleness/applicability statuses, an adapted interval with warnings, a structural analogy, outcome uncertainty with a stale penalty, a retain/revise decision and the committed case report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC10-M8-S1
+  title: Open the Station 12 File
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M8-S1
+    view: query_q2
+    intro: Validate the held-out query card.
+- type: visualization
+  design_id: CC10-M8-S2
+  title: Retrieve for Station 12
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M8-S2
+    view: retrieve_q2
+    intro: Rank the archive for Q2.
+- type: visualization
+  design_id: CC10-M8-S3
+  title: Staleness and Applicability
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M8-S3
+    view: status_q2
+    intro: Decide what may be reused.
+- type: visualization
+  design_id: CC10-M8-S4
+  title: Adapt the Stale Precedent
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M8-S4
+    view: adapt_q2
+    intro: Adapt C8's interval and flag the reuse.
+- type: visualization
+  design_id: CC10-M8-S5
+  title: Map the Station 12 Layout
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M8-S5
+    view: analogy_q2
+    intro: Score the analogy between Alpha and Station 12.
+- type: visualization
+  design_id: CC10-M8-S6
+  title: How Much Should We Trust This?
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M8-S6
+    view: confidence_q2
+    intro: Compute retrieval confidence with the stale penalty.
+- type: visualization
+  design_id: CC10-M8-S7
+  title: Revise, Retain or Retire?
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M8-S7
+    view: decide_q2
+    intro: Apply RT1 and the revision rule to the planned outcome.
+- type: visualization
+  design_id: CC10-M8-S8
+  title: Commit the Case Report
+  component: cc10_cycle_lab
+  require_completion: true
+  config:
+    stage: CC10-M8-S8
+    view: commit
+    intro: Assemble and commit the arc's evidence; refuse when evidence is missing.
+- type: completion
+  title: Station 12 Filed
+  content: '✓ Calculated: best match C8 (0.8822, stale, piston-compatible); adapted interval 13 days; confidence 0.5881 → 0.2941 after the stale penalty (< 0.50 floor).
+
+
+    ✓ Interpretation: act only after verification; retain the new case and revise C8.
+
+
+    ✓ Limitation: toy rules and a nine-case archive. Arc 10 complete.'

@@ -1,0 +1,109 @@
+id: CC-6.5
+type: workshop
+arc: Arc 6 — When the Parser Breaks
+experience_number: '6.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Repair One Step
+short_description: Phrase-level recovery - insertion, deletion, and replacement, each independently validated through the real parser, never assumed correct just because it looks right.
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - Build and independently test real INSERT/DELETE/REPLACE candidates through actual parser semantics.
+  - Confirm the original token stream is never mutated by any repair operation.
+  - Transfer phrase-level repair skill to a genuinely unfamiliar malformed program.
+concepts:
+  - Phrase-Level Recovery
+  - Token Insertion
+  - Source Immutability
+stages:
+  - type: visualization
+    title: "Sometimes the Damage Is Small"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: damage_is_small
+
+  - type: visualization
+    title: "Delete One Token"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: delete_one_token
+
+  - type: visualization
+    title: "Insert One Token"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: insert_one_token
+
+  - type: visualization
+    title: "Replace One Token"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: replace_one_token
+
+  - type: visualization
+    title: "Compare Candidate Repairs"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: compare_candidates
+
+  - type: visualization
+    title: "Repair Must Preserve Grammar"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: repair_preserves_grammar
+
+  - type: visualization
+    title: "Repair Evidence"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: repair_evidence
+
+  - type: visualization
+    title: "Don't Pretend to Know Intent"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: dont_pretend_intent
+
+  - type: visualization
+    title: "Repair vs Recovery"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: repair_vs_recovery
+
+  - type: visualization
+    title: "Local Repair Bench"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: local_repair_bench
+
+  - type: visualization
+    title: "Unfamiliar Repair"
+    component: cc_arc6_phrase_repair
+    require_completion: true
+    config:
+      mode: unfamiliar_repair
+
+  - type: completion
+    title: "Repair One Step: Complete"
+    content: >
+      ✓ Built and independently validated real INSERT/DELETE/REPLACE candidates
+
+
+      ✓ Confirmed the original token stream is never mutated by any repair
+
+
+      ✓ Transferred phrase-level repair skill to a genuinely unfamiliar program
+
+
+      Next: teach the parser about known mistakes - grammar-assisted diagnosis.

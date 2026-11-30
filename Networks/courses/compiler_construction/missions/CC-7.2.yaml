@@ -1,0 +1,113 @@
+id: CC-7.2
+type: workshop
+arc: Arc 7 — Finding Meaning in Code
+experience_number: '7.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "Build the Name Ledger"
+short_description: "A compiler answers 'what is x?' from a ledger. Build the symbol table yourself and learn what belongs in it."
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - "Decide what information a symbol record must carry."
+  - "Construct and repair symbol-table entries, including duplicates."
+  - "Tell a duplicate declaration from shadowing and from sibling-scope reuse."
+concepts:
+  - Symbol Table
+  - Symbol Identity
+  - Declaration Visibility
+stages:
+  - type: visualization
+    title: "The Empty Symbol Table"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: empty_symbol_table
+
+  - type: visualization
+    title: "What Belongs in a Symbol?"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: what_belongs
+
+  - type: visualization
+    title: "Declare x"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: declare_x
+
+  - type: visualization
+    title: "Stable Identity"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: stable_identity
+
+  - type: visualization
+    title: "Multiple Names"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: multiple_names
+
+  - type: visualization
+    title: "Lookup"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: lookup
+
+  - type: visualization
+    title: "Duplicate Detection"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: duplicate_detection
+
+  - type: visualization
+    title: "What Went Wrong?"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: what_went_wrong
+
+  - type: visualization
+    title: "Visibility"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: visibility
+
+  - type: visualization
+    title: "Ledger Repair"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: ledger_repair
+
+  - type: visualization
+    title: "An Unfamiliar Program"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: unfamiliar_program
+
+  - type: visualization
+    title: "Name Ledger Checkpoint"
+    component: cc_arc7_m2_ledger
+    require_completion: true
+    config:
+      mode: ledger_checkpoint
+
+  - type: completion
+    title: "Build the Name Ledger: Complete"
+    content: >
+      ✓ Chose exactly the fields a symbol record needs
+
+      ✓ Built, looked up and repaired real symbol-table entries
+
+      ✓ Separated duplicates from shadowing
+
+      Next: give scope its walls.

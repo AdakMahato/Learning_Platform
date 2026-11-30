@@ -1,0 +1,114 @@
+id: CC-9.6
+type: lab
+arc: Arc 9 — Turning Code into Instructions
+experience_number: '9.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "From Instructions to Flow"
+short_description: "Partition instructions into basic blocks, derive the control-flow graph, trace paths and find unreachable blocks."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Find leaders and partition a stream into basic blocks."
+  - "Build edges justified by terminators."
+  - "Identify unreachable blocks and repair a broken CFG."
+concepts:
+  - Basic Block
+  - Leader
+  - Control-Flow Graph
+  - Reachability
+stages:
+  - type: visualization
+    title: "Identify Basic Blocks"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: identify_blocks
+
+  - type: visualization
+    title: "Find the Leaders"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: find_leaders
+
+  - type: visualization
+    title: "Partition the Instruction Stream"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: partition_stream
+
+  - type: visualization
+    title: "Identify Terminators"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: identify_terminators
+
+  - type: visualization
+    title: "Build a Fall-Through Edge"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: fall_through_edge
+
+  - type: visualization
+    title: "Build Conditional Edges"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: conditional_edges
+
+  - type: visualization
+    title: "Build the Diamond CFG"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: diamond_cfg
+
+  - type: visualization
+    title: "Trace One Possible Path"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: trace_path
+
+  - type: visualization
+    title: "Identify an Unreachable Block"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: unreachable_block
+
+  - type: visualization
+    title: "A CFG With a Cycle (Transfer Example)"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: cyclic_example
+
+  - type: visualization
+    title: "Repair a Broken CFG"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: repair_cfg
+
+  - type: visualization
+    title: "Verify the CFG Invariants"
+    component: cc_arc9_m6_flow
+    require_completion: true
+    config:
+      mode: verify_cfg
+
+  - type: completion
+    title: "From Instructions to Flow: Complete"
+    content: >
+      ✓ Find leaders and partition a stream into basic blocks.
+
+      ✓ Build edges justified by terminators.
+
+      ✓ Identify unreachable blocks and repair a broken CFG.
+
+      Next: the following mission builds on this.

@@ -1,0 +1,2254 @@
+{
+ "arc": "bench",
+ "title": "Lab Bench",
+ "subtitle": "assessed laboratory stages added to existing missions (model optimisation, spiking networks, edge measurement, speech, NengoDL)",
+ "artifact_key": "cc_lab_bench_labbook",
+ "checks": [
+  {
+   "name": "Pruning",
+   "gates": [
+    "prune_cut"
+   ]
+  },
+  {
+   "name": "Quantisation",
+   "gates": [
+    "quant_round"
+   ]
+  },
+  {
+   "name": "Knowledge extraction",
+   "gates": [
+    "extract_rules"
+   ]
+  },
+  {
+   "name": "Energy proxy",
+   "gates": [
+    "energy_proxy"
+   ]
+  },
+  {
+   "name": "Spiking classifier and tuning (NengoDL G1)",
+   "gates": [
+    "snn_encode",
+    "snn_evaluate",
+    "snn_tune"
+   ]
+  },
+  {
+   "name": "Measured edge latency",
+   "gates": [
+    "edge_judge"
+   ]
+  },
+  {
+   "name": "Speech analytics (spoken digits)",
+   "gates": [
+    "speech_judge",
+    "speaker_judge"
+   ]
+  },
+  {
+   "name": "NengoDL laboratories G2 to G4",
+   "gates": [
+    "lmu_judge",
+    "spa_judge",
+    "spatime_judge",
+    "spatune_judge"
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "design_id": "CC5-M7-B1",
+   "sid": "B1",
+   "title": "Cut the Weights",
+   "host": "CC5-M7",
+   "outcome": "Remove weights, or whole hidden units, from the trained Arc 5 network and read what each cut costs on the validation rows.",
+   "component": "ccbench_prune_lab",
+   "view": "cut",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Method",
+     "kind": "radio",
+     "range": "magnitude weights | whole hidden units",
+     "default": "magnitude weights",
+     "drives": "which parameters are removed and the curve shown"
+    },
+    {
+     "name": "Amount removed",
+     "kind": "slider",
+     "range": "weights 0 to 16 in steps of 2 | units 0 to 8",
+     "default": "0",
+     "drives": "the pruned network, its fit chart, retained count and validation error"
+    },
+    {
+     "name": "Hand-check layer: weights removed",
+     "kind": "slider",
+     "range": "0 to 6",
+     "default": "0",
+     "drives": "the pruned 2 x 3 matrix and its outputs"
+    }
+   ],
+   "vis": "Fit chart of the target, the network and the pruned network; validation error against the percentage removed; a sorted weight table.",
+   "gate": "prune_cut",
+   "method": "Pruning removes parameters from a trained network and asks what it costs. Two ways are offered. **Magnitude pruning** sets the weights of smallest absolute value to zero, wherever they sit. **Unit pruning** removes a whole hidden unit (its input weight, its bias and its output weight), ranked by |W| + |V|. The prunable weights are the network's input weights W and output weights V; biases are never pruned. Weights with equal magnitude are removed in the order W0 ... W7, then V0 ... V7. The *validation error* is the mean squared error on the four validation rows of the Arc 5 bench, and a cut is *acceptable* when that error is at most 1.5 times the unpruned error. A separate set of held-out probe inputs is kept hidden until you have chosen a level from the validation rows, so the choice cannot use it.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the pruned network, the curve and the held-out probe. Session-only: slider positions and attempt counts."
+  },
+  {
+   "design_id": "CC5-M7-B2",
+   "sid": "B2",
+   "title": "Round the Weights",
+   "host": "CC5-M7",
+   "outcome": "Store the trained network's weights on a coarser integer grid and watch the weights, the storage and the predictions change.",
+   "component": "ccbench_quant_lab",
+   "view": "round",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Bits per weight",
+     "kind": "select",
+     "range": "8, 6, 4, 3, 2",
+     "default": "8",
+     "drives": "the integer grid, the scale, every stored weight, the storage and the errors"
+    },
+    {
+     "name": "Range setting",
+     "kind": "radio",
+     "range": "100 %, 75 %, 50 % of the largest weight",
+     "default": "100 %",
+     "drives": "the scale and which weights saturate"
+    },
+    {
+     "name": "Tie rule",
+     "kind": "radio",
+     "range": "away from zero | to even",
+     "default": "away from zero",
+     "drives": "how an exact halfway value is rounded"
+    }
+   ],
+   "vis": "Original against stored weights with the integer levels drawn as lines; the network output before and after; error against bit width; a step-by-step table for the 2 x 3 layer.",
+   "gate": "quant_round",
+   "method": "**The problem.** Aster's field board stores the pump-signal network in memory it shares with other jobs. Every weight is a 32-bit number; if the board could keep each weight in a few bits instead, the model would take much less room - but each weight can then only take a few values. Quantization decides which values, and what the rounding costs.\n\n**The rule used here.** Weights are stored as small signed integers q on a grid of equally spaced values: with *b* bits the codes run from -(2^(b-1) - 1) to 2^(b-1) - 1 (the most negative code is not used), so 2 bits give the codes -1, 0, 1. The *scale* s is the step between neighbouring stored values: s = r / q_max, where q_max = 2^(b-1) - 1 and the range r is the *range setting* times the largest absolute weight of the tensor. A weight w is stored as q = clip(round(w / s), -q_max, q_max) and read back as w_hat = s x q; the error is w_hat - w. A weight larger than the range *saturates* at the end code. Rounding to the nearest integer leaves one open question: a value exactly halfway between two integers is a *tie*; this lab lets you choose *away from zero* or *to the nearest even integer*, and the division is exact, so a tie is a true tie. A tensor whose weights are all zero gets s = 1 and every code 0.\n\n**Two tensors, one convention.** The network's 8 input weights W and 8 output weights V are quantized separately, each with its own scale; biases stay in 32-bit floating point. *Bit width* is how many bits one weight uses; the *parameter count* is how many weights there are. Quantization changes the first and never the second.\n\n**Reading the results.** The *training* error is computed on the five rows the network learned from and is not a test of anything. The *validation* error uses four rows the network never trained on; a held-out probe of eight new inputs stays hidden until you have chosen from the validation rows. Try a variation: switch the tie rule at 2 bits and see how far one rounding convention moves an output.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the quantized network, the error curve and the held-out probe. Session-only: control positions and attempt counts."
+  },
+  {
+   "design_id": "CC5-M7-B3",
+   "sid": "B3",
+   "title": "Extract the Rules",
+   "host": "CC5-M7",
+   "outcome": "Pull a short list of readable rules out of a trained decision model and measure how closely they reproduce it and how often they are right.",
+   "component": "ccbench_extract_lab",
+   "view": "extract",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Rule budget",
+     "kind": "select",
+     "range": "1 to 6 rules",
+     "default": "3",
+     "drives": "the most rules the extractor may use, the rule table and every metric"
+    },
+    {
+     "name": "Threshold resolution",
+     "kind": "radio",
+     "range": "0.5, 0.25, 0.1",
+     "default": "0.25",
+     "drives": "the thresholds the rules may use"
+    },
+    {
+     "name": "Case to trace (v, t)",
+     "kind": "select",
+     "range": "held-out grid",
+     "default": "(0.4, 0.9)",
+     "drives": "the worked trace"
+    }
+   ],
+   "vis": "Teacher, rules and true rule over the (v, t) square with disagreements marked; the rule table; fidelity, rule accuracy and teacher accuracy against the rule budget for the chosen resolution.",
+   "gate": "extract_rules",
+   "method": "**The problem.** The alarm model on Aster's station is a small neural network that nobody can read at a glance. A maintenance engineer asks for rules she can check by eye. Knowledge extraction asks: can we write down a short rule list that behaves like the model, and how well does it?\n\n**Three different questions, three different numbers.** The *teacher* is the model being explained: a small hand-set network (fixed weights, not trained) that takes a vibration level v and a temperature level t, both between 0 and 1, and raises an alarm or not. *Fidelity* is how often the rules give the teacher's answer. *Rule accuracy* is how often the rules give the right answer according to the true rule behind these synthetic cases, the straight line 0.6 v + 0.4 t >= 0.55. *Teacher accuracy* is how often the teacher is right. A rule list can be faithful to a wrong teacher, or more accurate than the teacher while less faithful to it.\n\n**How the rules are made.** The unit square is cut by axis-aligned splits into boxes; each box becomes one rule (IF v ... and t ... THEN alarm / no alarm) taking the majority of the teacher's answers on the 100 *extraction* points that fall in it. You choose the *rule budget* (the most rules allowed) and the *threshold resolution* (rules may split only at multiples of it). For the chosen constraints the extractor finds the rule list that disagrees with the teacher on the fewest extraction points. Everything is then measured on 81 *held-out* points that were never used to build the rules.\n\n**Reading the results.** The trace follows one held-out case: the teacher's score and answer, the rule that fires, whether they agree, and the true answer. Try a variation: raise the budget at resolution 0.5, then at 0.1, and compare the extraction errors with the held-out fidelity.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: the rules and every metric. Session-only: control positions and attempt counts."
+  },
+  {
+   "design_id": "CC7-M6-B1",
+   "sid": "B1",
+   "title": "What Does a Spike Cost?",
+   "host": "CC7-M6",
+   "outcome": "Compare four versions of one layer under stated, adjustable cost assumptions in normalized energy units, and see which conclusions survive when the assumptions move.",
+   "component": "ccbench_energy_lab",
+   "view": "cost",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Cost of an 8-bit multiply-accumulate",
+     "kind": "slider",
+     "range": "0.05 to 1.0 EU",
+     "default": "0.25 (baseline)",
+     "drives": "the 8-bit cost and the comparison"
+    },
+    {
+     "name": "Cost of a synaptic event",
+     "kind": "slider",
+     "range": "0.05 to 3.0 EU",
+     "default": "0.3 (baseline)",
+     "drives": "the spiking cost, the winner and the break-even markers"
+    },
+    {
+     "name": "Spikes per inference",
+     "kind": "slider",
+     "range": "0 to 128",
+     "default": "30 (baseline)",
+     "drives": "the number of synaptic events"
+    },
+    {
+     "name": "Pruned fraction and zero-skipping",
+     "kind": "slider + checkbox",
+     "range": "0 to 90 %, on/off",
+     "default": "50 %, on (baseline)",
+     "drives": "the pruned configuration"
+    },
+    {
+     "name": "Inferences",
+     "kind": "slider",
+     "range": "1 to 1000",
+     "default": "1",
+     "drives": "the workload total"
+    }
+   ],
+   "vis": "A stacked cost breakdown of the four configurations; a sensitivity line for the swept parameter with the winner and the break-even marked; a table of per-inference and total costs.",
+   "gate": "energy_proxy",
+   "method": "**Why a proxy.** Pruning and quantization shrink a model; spiking networks compute only when a spike arrives. It is tempting to say these save energy. Measuring energy needs the real device. Here we do the honest alternative: state assumed relative costs, compute totals from them, and test how much the conclusion depends on the assumptions.\n\n**The unit.** *Estimated normalized energy units (EU)*. They are assumptions for teaching comparisons: they are not joules, not measured power and not measured physical energy consumption.\n\n**The approved baseline.** One multiply-accumulate on a 32-bit floating-point weight costs 1.0 EU (the unit itself); on an 8-bit integer weight, 0.25 EU; one synaptic event (a spike delivered to one target) costs 0.3 EU. The workload is one inference of a layer with 64 inputs and 32 outputs. The four configurations: *dense 32-bit* (every multiply-accumulate at 1.0 EU); *dense 8-bit* (every multiply-accumulate at 0.25 EU); *pruned* (half of the weights removed, on hardware that skips zero weights, so only the remaining multiply-accumulates are paid at 1.0 EU; without zero-skipping hardware nothing is saved); *spiking* (cost = spikes received x outputs reached per spike x cost per event).\n\n**What you vary.** The baseline values stay fixed and visible; the sliders change *sensitivity* parameters: the 8-bit cost, the event cost, the spikes per inference, the pruned fraction, zero-skipping, and the number of inferences in the workload. The winner and the break-even costs update live, and the sensitivity chart sweeps the parameter you choose. Press Reset to return to the baseline.\n\n**What this proxy does not establish.** How much energy any real device would use; that a smaller model uses less energy; that spikes are cheaper than multiplications; or that the ranking would survive a measurement.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: every cost, total and break-even. Session-only: slider positions and attempt counts."
+  },
+  {
+   "design_id": "CC7-M7-B1",
+   "sid": "B1",
+   "title": "Encode the Pulses",
+   "host": "CC7-M7",
+   "outcome": "Turn two sensor pulses into spikes with leaky integrate-and-fire neurons, and find out which code carries the information that separates two faults.",
+   "component": "ccbench_snn_lab",
+   "view": "encode",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Training case",
+     "kind": "slider",
+     "range": "0 to 71",
+     "default": "0",
+     "drives": "which case's pulses, spikes and first-spike times are drawn"
+    },
+    {
+     "name": "Gain (amplitude to current)",
+     "kind": "slider",
+     "range": "0.5 to 4.0",
+     "default": "1.0",
+     "drives": "the currents, every spike train, the code features and the training accuracy"
+    },
+    {
+     "name": "Code",
+     "kind": "radio",
+     "range": "rate (spike counts) | latency (first-spike times)",
+     "default": "rate",
+     "drives": "the feature plot and the training accuracy"
+    },
+    {
+     "name": "Constant current J",
+     "kind": "select",
+     "range": "1.2, 1.5, 2.0, 2.5",
+     "default": "2.5",
+     "drives": "the membrane step table of the worked LIF trace"
+    }
+   ],
+   "vis": "The two input currents with the spike raster of the two sensor neurons; the feature for every training case; a step-by-step membrane table.",
+   "gate": "snn_encode",
+   "method": "**The problem.** Aster's pump station has two sensors: V (vibration) and T (temperature). A bearing fault shows up as a vibration burst *followed by* a temperature rise; a seal leak shows the temperature rise *first*. Each sensor delivers one 20 ms current pulse, and both faults deliver the same two pulses with the same amplitudes (90-110 % of nominal): only the order differs. A spiking network must separate them using *when* its neurons fire, not just how often.\n\n**The neuron.** Each sensor drives one leaky integrate-and-fire (LIF) neuron. In 1 ms steps the membrane value v moves toward the input current J: v <- v + (J - v) x (1 - e^(-0.001 / 0.02)), with membrane time constant 20 ms. When v exceeds the threshold 1 the neuron spikes, v returns to 0 and the neuron rests for a 2 ms refractory period (nengo's convention). From rest and with constant J, v after n steps is J x (1 - a^n) with a = e^(-0.05); a neuron with J of 1 or less never spikes.\n\n**The encoding.** The current is the *gain* times the pulse amplitude. Two hand-set codes read the spikes: the *rate code* counts each neuron's spikes; the *latency code* uses the first-spike step of V minus that of T. A nearest-centroid classifier is fitted on the 72 *training* cases only - the 24 held-out cases are never used on this page - so every accuracy here is a training accuracy, not a test result.\n\n**Try it.** Raise the gain from silence until the neurons fire, then switch between the two codes and watch which one separates the classes. Then use the worked trace to see the membrane value step by step.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load/import: every spike train and accuracy. Session-only: control positions and attempt counts."
+  },
+  {
+   "design_id": "CC7-M7-B2",
+   "sid": "B2",
+   "title": "Train and Judge the Spiking Classifier",
+   "host": "CC7-M7",
+   "outcome": "Train a spiking network in NengoDL on the 72 training cases, then judge it on the 24 held-out cases: confusion matrices, margins, uncertainty and a comparison of two designs.",
+   "component": "ccbench_snn_lab",
+   "view": "train",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Which result",
+     "kind": "radio",
+     "range": "my own run | the reference result",
+     "default": "my own run",
+     "drives": "the result that is checked and analysed"
+    },
+    {
+     "name": "Paste or upload",
+     "kind": "text area / file",
+     "range": "the JSON written by the lab script",
+     "default": "empty",
+     "drives": "validation, every table and chart on the page and the evidence the gate uses"
+    }
+   ],
+   "vis": "Confusion matrices, a loss curve, per-case margins and a comparison table for the two configurations in your result.",
+   "gate": "snn_evaluate",
+   "method": "**What you do.** Run `labs/nengodl/snn_temporal_order.py` in the optional NengoDL environment (commands below), then paste or upload the JSON it writes. The script builds, for each of two designs, a small spiking network, trains it in NengoDL on the 72 training cases and reports its predictions on the 24 held-out cases. The page validates the file, recomputes every metric from the predictions and judges the result.\n\n**The network.** Each sensor's pulse enters a population of LIF neurons through trainable input weights and a short synapse; the spikes of both populations reach two readout units through trainable weights and a longer synapse (30 ms), so the readout holds a decaying trace of when each population was active. *Hand-set:* the LIF model (membrane constant, threshold, refractory period), the neurons' resting bias, the synapse time constants, the input pulses, the presentation length. *Trained by NengoDL:* the input-to-neuron weights and the neuron-to-readout weights (cross-entropy on the last 10 ms of the readout). A spike has no useful derivative, so NengoDL trains through an approximation of the spiking neuron's gradient.\n\n**The split.** 96 cases; the 24 with id mod 8 in (1, 2) are held out, fixed by index before any training; the other 72 train. The held-out cases are used once, to report.\n\n**The design choice.** Configuration A has 4 neurons per channel, B has 16 (change them with the script's options). The page compares accuracy, mean margin, uncertainty and spikes per case.\n\n**Trust.** This is a self-study lab. A result file is evidence you report; the course checks that it is well formed and consistent with its own task and recomputes every number, but it cannot prove that NengoDL ran on your machine. If you cannot install the environment you may analyse the maintainer's reference result: that earns credit for interpreting a result, not for running and training the network.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate and a few short evidence lines about the accepted result (never the uploaded file). Recomputed on load/import: every metric. Session-only: the pasted text and attempt counts."
+  },
+  {
+   "design_id": "CC7-M7-B3",
+   "sid": "B3",
+   "title": "Tune Before You Test",
+   "host": "CC7-M7",
+   "outcome": "Choose between three spiking-network designs using validation cases only, state the rule and its tie-break, and then score the chosen design once on the untouched test cases.",
+   "component": "ccbench_nengo_lab",
+   "view": "tune",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Which result",
+     "kind": "radio",
+     "range": "my own run | the reference result",
+     "default": "my own run",
+     "drives": "the result that is checked and analysed"
+    },
+    {
+     "name": "Paste or upload",
+     "kind": "text area / file",
+     "range": "the JSON written by the lab script",
+     "default": "empty",
+     "drives": "validation, every table and chart on the page and the evidence the gate uses"
+    },
+    {
+     "name": "Candidate to inspect",
+     "kind": "select",
+     "range": "the candidates in the result",
+     "default": "the selected candidate",
+     "drives": "the per-candidate validation detail and loss curve"
+    },
+    {
+     "name": "Validation score of candidates A, B and C",
+     "kind": "number inputs",
+     "range": "0 to 24 each",
+     "default": "20, 22, 22",
+     "drives": "which candidate the selection rule picks, using the same rule the lab script uses"
+    }
+   ],
+   "vis": "A candidate table (validation score, untrained score, weights, spikes per case), the training loss, the selection-rule practice, and, after the gate is passed, the one test result with its Wilson interval, margins and activity.",
+   "gate": "snn_tune",
+   "method": "**What you do.** Run `labs/nengodl/snn_tuning.py` in the optional NengoDL environment (commands below), then paste or upload the JSON it writes. The script trains up to three spiking-network designs (neurons per channel and learning rate) on the same temporal-order task as the previous stage, chooses one on validation cases, and scores that one on the test cases.\n\n**The split.** 96 cases: train 48 (id mod 8 in 0, 5, 6, 7), validation 24 (id mod 8 in 3, 4) and test 24 (id mod 8 in 1, 2 - the same final test as the previous stage). The roles never overlap, and the page recomputes them from the ids.\n\n**What varies.** Candidate size (neurons per channel; the network has 6 weights per neuron-per-channel: 2 channels x (1 input + 2 readout weights)) and learning rate. *Hand-set:* the LIF model, the neurons' resting bias, the synapse time constants, the pulses, the gain. *Trained by NengoDL:* the input-to-neuron weights and the neuron-to-readout weights (RMSprop, cross-entropy on the last 10 ms of the readout).\n\n**The protocol (the same in all four selection labs).** Every candidate is trained on the training cases only and scored on the validation cases. The candidate with the best validation score is selected - the objective and the tie-break are written into the file before any training: ties go to the candidate with fewer trainable parameters, then to the one listed first. Only the selected candidate is trained again and scored ONCE on the test cases. The file lists each candidate's validation predictions and the selected model's test predictions, never the other candidates' test predictions. The page shows the test result only after you have passed the validation questions.\n\n**An honest outcome can be a tie.** With only 24 validation cases two good candidates often score the same. Then the rule picks the smaller model, and the page says that the comparison cannot separate them. That is a result, not a failure.\n\n**Trust.** This is a self-study lab. A result file is evidence you report; the course checks that it is well formed and consistent with its own task and recomputes every number, but it cannot prove that NengoDL ran on your machine. If you cannot install the environment you may analyse the maintainer's reference result: that earns credit for interpreting a result, not for running and training the network.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate and a few short evidence lines about the accepted result (never the uploaded file). Recomputed on load/import: every score, the selection and the answer keys. Session-only: the pasted text, control positions and attempt counts."
+  },
+  {
+   "design_id": "CC8-M7-B1",
+   "sid": "B1",
+   "title": "Remember the Input from Ten Steps Ago",
+   "host": "CC8-M7",
+   "outcome": "Train a real Legendre Memory Unit in NengoDL on a delayed-recall task, compare memory horizons and orders by validation error against a memoryless baseline, and see what the memory state holds.",
+   "component": "ccbench_nengo_lab",
+   "view": "lmu",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Which result",
+     "kind": "radio",
+     "range": "my own run | the reference result",
+     "default": "my own run",
+     "drives": "the result that is checked and analysed"
+    },
+    {
+     "name": "Paste or upload",
+     "kind": "text area / file",
+     "range": "the JSON written by the lab script",
+     "default": "empty",
+     "drives": "validation, every table and chart on the page and the evidence the gate uses"
+    },
+    {
+     "name": "Candidate to inspect",
+     "kind": "select",
+     "range": "the candidates in the result",
+     "default": "the selected candidate",
+     "drives": "the per-candidate validation detail and loss curve"
+    },
+    {
+     "name": "Memory horizon theta",
+     "kind": "slider",
+     "range": "2 to 40 steps",
+     "default": "12",
+     "drives": "the LMU memory simulation, the decoded window and the reconstruction error at the recall lag"
+    },
+    {
+     "name": "Order",
+     "kind": "slider",
+     "range": "1 to 12",
+     "default": "6",
+     "drives": "the number of Legendre coefficients kept, the memory simulation and the reconstruction error"
+    },
+    {
+     "name": "Validation sequence",
+     "kind": "select",
+     "range": "the validation sequence numbers",
+     "default": "first",
+     "drives": "which signal the memory simulation reads"
+    }
+   ],
+   "vis": "The input signal with the LMU's decoded window, the order and theta that fit it, a memoryless baseline, a candidate table with validation errors, and, after the gate is passed, the one test error and per-sequence predictions.",
+   "gate": "lmu_judge",
+   "method": "**What you do.** Run `labs/nengodl/lmu_delay_memory.py` in the optional NengoDL environment (commands below), then paste or upload the JSON it writes.\n\n**The task (synthetic, deterministic).** A smooth signal of 30 steps (two sinusoids). After the last step the network must output the input it saw at step 19, 10 steps back. A model that sees only the current input cannot do this; an LMU's memory state m, the order-d Legendre coefficients of the last theta steps, can - if theta reaches back at least 10 steps.\n\n**The model.** A real NengoDL LMU: m is updated as m(t+1) = A m(t) + B u(t) with A and B fixed from the LMU derivation (zero-order hold, one step per time unit); a 16-unit tanh hidden layer reads the input and m; a linear readout gives the answer. *Adaptation:* the official example's hidden-to-hidden recurrence is removed so that the Legendre memory is the only memory. *Trained by NengoDL:* the weights input-to-hidden, memory-to-hidden and hidden-to-readout (Adam, mean squared error on the final step). *Hand-set:* A, B, the order, theta, the hidden units, the delay.\n\n**The split.** 200 sequences: train 120, validation 40, test 40 (by id mod 5).\n\n**The protocol (the same in all four selection labs).** Every candidate is trained on the training cases only and scored on the validation cases. The candidate with the best validation score is selected - the objective and the tie-break are written into the file before any training: ties go to the candidate with fewer trainable parameters, then to the one listed first. Only the selected candidate is trained again and scored ONCE on the test cases. The file lists each candidate's validation predictions and the selected model's test predictions, never the other candidates' test predictions. The page shows the test result only after you have passed the validation questions.\n\n**In-app explorer.** The explorer below computes the LMU memory in plain NumPy for the order and theta you choose (no training) and decodes the last window, so you can see why theta must reach the recall lag. It is a calculation of the memory only; the trained results come from your run.\n\n**Trust.** This is a self-study lab. A result file is evidence you report; the course checks that it is well formed and consistent with its own task and recomputes every number, but it cannot prove that NengoDL ran on your machine. If you cannot install the environment you may analyse the maintainer's reference result: that earns credit for interpreting a result, not for running and training the network.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate and a few short evidence lines about the accepted result (never the uploaded file). Recomputed on load/import: every score, the selection and the answer keys. Session-only: the pasted text, control positions and attempt counts."
+  },
+  {
+   "design_id": "CC5-M6-B1",
+   "sid": "B1",
+   "title": "Optimise a Semantic-Pointer Memory",
+   "host": "CC5-M6",
+   "outcome": "Optimise a Nengo semantic-pointer retrieval network with NengoDL, choose its size and learning rate by validation, and separate hard look-alike cases from easy ones.",
+   "component": "ccbench_nengo_lab",
+   "view": "spa",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Which result",
+     "kind": "radio",
+     "range": "my own run | the reference result",
+     "default": "my own run",
+     "drives": "the result that is checked and analysed"
+    },
+    {
+     "name": "Paste or upload",
+     "kind": "text area / file",
+     "range": "the JSON written by the lab script",
+     "default": "empty",
+     "drives": "validation, every table and chart on the page and the evidence the gate uses"
+    },
+    {
+     "name": "Candidate to inspect",
+     "kind": "select",
+     "range": "the candidates in the result",
+     "default": "the selected candidate",
+     "drives": "the per-candidate validation detail and loss curve"
+    },
+    {
+     "name": "Stored pair",
+     "kind": "selects",
+     "range": "two different fault codes",
+     "default": "code 0 and code 4",
+     "drives": "the bound memory vector and the unbinding of each role"
+    },
+    {
+     "name": "Query role",
+     "kind": "radio",
+     "range": "role 0 | role 1",
+     "default": "role 0",
+     "drives": "which role is unbound and which filler is similar to the output"
+    },
+    {
+     "name": "Noise on the stored vector",
+     "kind": "slider",
+     "range": "0 to 1",
+     "default": "0",
+     "drives": "the unbound output and its similarity to every fault code"
+    }
+   ],
+   "vis": "A binding and unbinding explainer with cosine similarities to the eight fault codes, a candidate table, hard versus easy validation accuracy and, after the gate is passed, the one test result with its margins.",
+   "gate": "spa_judge",
+   "method": "**What you do.** Run `labs/nengodl/spa_retrieval.py` in the optional NengoDL environment (commands below), then paste or upload the JSON it writes.\n\n**The model.** A station's memory holds two facts in one 32-dimensional semantic pointer: T = ROLE0 (*) FILLER_a + ROLE1 (*) FILLER_b, where (*) is circular convolution and each filler is one of 8 fault codes. A query gives one role; Nengo's `CircularConvolution(n, 32, invert_b=True)` unbinds it (rectified-linear neurons, `nengo.spa.Vocabulary` for the pointers). The answer is the fault code whose pointer is most similar to the output (cosine), with margin = top - runner-up. Fillers 0 and 1 (cosine about 0.70) and 2 and 3 (about 0.64) are deliberately look-alikes: those are the HARD cases.\n\n*Trained by NengoDL:* the weights inside the circular-convolution network (mean squared error to the correct filler's pointer, RMSprop). *Hand-set:* the vocabulary, binding, cue, 32 dimensions, neuron type. Candidates differ in neurons per product ensemble (the model size) and the learning rate. The official example's pretrained weights are not used.\n\n**The split.** 200 cases: train 120, validation 40, test 40 (by id mod 5).\n\n**The protocol (the same in all four selection labs).** Every candidate is trained on the training cases only and scored on the validation cases. The candidate with the best validation score is selected - the objective and the tie-break are written into the file before any training: ties go to the candidate with fewer trainable parameters, then to the one listed first. Only the selected candidate is trained again and scored ONCE on the test cases. The file lists each candidate's validation predictions and the selected model's test predictions, never the other candidates' test predictions. The page shows the test result only after you have passed the validation questions.\n\n**In-app explorer.** The explorer binds and unbinds two fault codes in plain NumPy with a teaching vocabulary of the same construction (32 dimensions, look-alike pairs); it shows the mechanism, not your run.\n\n**Trust.** This is a self-study lab. A result file is evidence you report; the course checks that it is well formed and consistent with its own task and recomputes every number, but it cannot prove that NengoDL ran on your machine. If you cannot install the environment you may analyse the maintainer's reference result: that earns credit for interpreting a result, not for running and training the network.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate and a few short evidence lines about the accepted result (never the uploaded file). Recomputed on load/import: every score, the selection and the answer keys. Session-only: the pasted text, control positions and attempt counts."
+  },
+  {
+   "design_id": "CC6-M7-B1",
+   "sid": "B1",
+   "title": "Hold a Memory Through Time",
+   "host": "CC6-M7",
+   "outcome": "Train a semantic-pointer memory with a delay and a distractor in NengoDL, choose its time constant by validation, and read a time-indexed trace of what the memory holds.",
+   "component": "ccbench_nengo_lab",
+   "view": "spatime",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Which result",
+     "kind": "radio",
+     "range": "my own run | the reference result",
+     "default": "my own run",
+     "drives": "the result that is checked and analysed"
+    },
+    {
+     "name": "Paste or upload",
+     "kind": "text area / file",
+     "range": "the JSON written by the lab script",
+     "default": "empty",
+     "drives": "validation, every table and chart on the page and the evidence the gate uses"
+    },
+    {
+     "name": "Candidate to inspect",
+     "kind": "select",
+     "range": "the candidates in the result",
+     "default": "the selected candidate",
+     "drives": "the per-candidate validation detail and loss curve"
+    },
+    {
+     "name": "Delay",
+     "kind": "radio",
+     "range": "20 ms | 60 ms",
+     "default": "20 ms",
+     "drives": "the leaky-memory illustration and the condition shown"
+    },
+    {
+     "name": "Distractor",
+     "kind": "checkbox",
+     "range": "off | on",
+     "default": "off",
+     "drives": "the leaky-memory illustration"
+    },
+    {
+     "name": "Memory time constant",
+     "kind": "slider",
+     "range": "5 to 100 ms",
+     "default": "30",
+     "drives": "how fast the stored vector decays in the illustration"
+    }
+   ],
+   "vis": "A leaky-memory timeline for the delay, distractor and time constant you choose, a candidate table, accuracy by condition (delay x distractor), and, after the gate is passed, the one test result and a time-indexed trace of one held-out sequence.",
+   "gate": "spatime_judge",
+   "method": "**What you do.** Run `labs/nengodl/spa_temporal_memory.py` in the optional NengoDL environment (commands below), then paste or upload the JSON it writes.\n\n**The story.** A fault code is bound to a role and written into a memory ensemble (recurrent connection plus an input connection with synaptic time constant tau). After a delay of 20 ms or 60 ms, possibly with a distractor event written into the same memory, a query names a role, and a circular-convolution network unbinds the answer. A 90-step timeline (1 step = 1 ms for the plant model, events of 10 steps, the query in the last 10 steps) is simulated by Nengo.\n\n*Trained by NengoDL:* the weights in the unbinding network and the memory (mean squared error on the last 5 steps, RMSprop). *Hand-set:* the vocabulary, the timeline, the delays, the distractor. Candidates differ in memory neurons and tau.\n\n**The split.** 160 sequences in blocks of 4 (each block has all four delay and distractor conditions): train 96, validation 32, test 32.\n\n**The protocol (the same in all four selection labs).** Every candidate is trained on the training cases only and scored on the validation cases. The candidate with the best validation score is selected - the objective and the tie-break are written into the file before any training: ties go to the candidate with fewer trainable parameters, then to the one listed first. Only the selected candidate is trained again and scored ONCE on the test cases. The file lists each candidate's validation predictions and the selected model's test predictions, never the other candidates' test predictions. The page shows the test result only after you have passed the validation questions.\n\n**In-app explorer.** The timeline illustration uses a plain leaky store (exponential decay and an added distractor) to show the effect of delay and time constant; it is an illustration, not your run.\n\n**Trust.** This is a self-study lab. A result file is evidence you report; the course checks that it is well formed and consistent with its own task and recomputes every number, but it cannot prove that NengoDL ran on your machine. If you cannot install the environment you may analyse the maintainer's reference result: that earns credit for interpreting a result, not for running and training the network.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate and a few short evidence lines about the accepted result (never the uploaded file). Recomputed on load/import: every score, the selection and the answer keys. Session-only: the pasted text, control positions and attempt counts."
+  },
+  {
+   "design_id": "CC15-M7-B1",
+   "sid": "B1",
+   "title": "Choose the Features, Then Test Once",
+   "host": "CC15-M7",
+   "outcome": "Work with real recordings of spoken digits: look at their waveforms and spectrograms, build features by hand and by pipeline, choose a feature family and a simple classifier on validation clips, and score the choice once on held-out clips.",
+   "component": "ccbench_speech_lab",
+   "view": "speech",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Recording number",
+     "kind": "slider",
+     "range": "0 to 239",
+     "default": "0",
+     "drives": "which real recording is played, drawn and used in the feature display (its label stays hidden until you tick the box)"
+    },
+    {
+     "name": "Show the label",
+     "kind": "checkbox",
+     "range": "off | on",
+     "default": "off",
+     "drives": "whether the digit label of the chosen recording is shown"
+    },
+    {
+     "name": "Frame number",
+     "kind": "slider",
+     "range": "0 to the last frame",
+     "default": "5",
+     "drives": "the frame of the worked energy and zero-crossing calculation"
+    },
+    {
+     "name": "Feature family",
+     "kind": "radio",
+     "range": "energy and zero crossings | log mel bands | cepstral coefficients",
+     "default": "cepstral coefficients",
+     "drives": "the feature vector, every prediction, the confusion matrix and the validation count"
+    },
+    {
+     "name": "Time slices",
+     "kind": "select",
+     "range": "2, 3, 4, 6",
+     "default": "4",
+     "drives": "how many numbers each clip becomes and every score"
+    },
+    {
+     "name": "Mel bands",
+     "kind": "select",
+     "range": "12, 16, 24",
+     "default": "16",
+     "drives": "the spectral features (shown for the two spectral families)"
+    },
+    {
+     "name": "Standardise",
+     "kind": "checkbox",
+     "range": "on | off",
+     "default": "on",
+     "drives": "whether features are rescaled with the fitting clips' mean and deviation"
+    },
+    {
+     "name": "Classifier and k",
+     "kind": "radio / select",
+     "range": "nearest centroid | k nearest neighbours (k = 1, 3, 5)",
+     "default": "nearest centroid",
+     "drives": "the predictions, margins and every score"
+    }
+   ],
+   "vis": "The waveform and a real spectrogram of the chosen recording, a worked calculation for one frame, the feature vector, the class distances or votes, the validation confusion matrix and per-digit bars, the misclassified clips, a table of six fixed configurations and, after the gate is passed, the one test result.",
+   "gate": "speech_judge",
+   "method": "**What you do.** Listen to real recordings of the digits 0 to 9, look at them, turn each into a short list of numbers, and see which numbers let a very simple classifier tell the digits apart. The task is deliberately small: it is *not* speech recognition, it has ten words, isolated, from three speakers.\n\n**The recordings.** 300 clips from the Free Spoken Digit Dataset (CC BY-SA 4.0; source, licence and the unchanged files are described under 'The recordings' below). 8 kHz, mono, 16-bit. Split by recording index as the dataset's own convention does: fitting = indices 10-15 (180 clips), validation = 5-6 (60), test = 0-1 (60). The three voices are in all three groups.\n\n**Features.** The signal is cut into frames of 200 samples (25 ms) every 80 samples (10 ms); a clip of n samples has 1 + floor((n - 200) / 80) frames. *Frame energy and zero crossings:* ln(mean square + 1e-10) and the share of neighbouring sample pairs of opposite sign. *Log mel bands:* pre-emphasis (y[t] = x[t] - 0.97 x[t-1]), Hamming window, 256-point FFT, power |X|^2 / 256, B triangular mel filters from 0 to 4 kHz, ln(energy + 1e-10). *Cepstral coefficients:* coefficient number j = sum over the bands m of L_m cos(pi j (m + 0.5) / B), j = 1..8. Each series is averaged inside equal time slices of the clip, so every clip becomes a vector of fixed length.\n\n**Classifiers.** Nearest centroid (one average vector per digit) or k nearest neighbours (the k closest fitting clips vote). Standardising rescales each feature with the fitting clips' mean and deviation. Everything about the model is built from the fitting clips only; the validation clips choose; the test clips are scored once, after the choice, and are shown only after you pass the questions.\n\n**Trust and limits.** Nothing here is trained by an external library and no audio of yours is collected or uploaded. A result on 60 test clips has a wide uncertainty, and because the voices repeat across the groups it says nothing about a new speaker.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load: every feature, score and answer key from the recordings (each checked against its SHA-256). Session-only: the controls, the chosen recording and attempt counts. Audio and features are never stored in your progress."
+  },
+  {
+   "design_id": "CC15-M8-B1",
+   "sid": "B1",
+   "title": "Measure Before You Claim",
+   "host": "CC15-M8",
+   "outcome": "Run a real benchmark of one small network in five implementations on a machine you choose, check the file's raw block times, and reason about latency, size and fidelity without confusing measured time with an energy estimate.",
+   "component": "ccbench_edge_lab",
+   "view": "latency",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Weights set to zero",
+     "kind": "slider",
+     "range": "0 to 16",
+     "default": "4",
+     "drives": "the non-zero weights, the hidden units still evaluated, the multiply-adds and the output change of a loop that skips pruned weights"
+    },
+    {
+     "name": "Block to change and its time",
+     "kind": "select / number",
+     "range": "block 1 to 8; 1 000 to 5 000 000 000 ns",
+     "default": "block 4, 150 000 ns",
+     "drives": "the median, mean, p95 and per-example figures of the hypothetical scenario"
+    },
+    {
+     "name": "Which result",
+     "kind": "radio",
+     "range": "my own run | the reference result",
+     "default": "my own run",
+     "drives": "the result that is checked and, after the gate, analysed"
+    },
+    {
+     "name": "Paste or upload",
+     "kind": "text area / file",
+     "range": "the JSON written by the benchmark script",
+     "default": "empty",
+     "drives": "validation of the file and the evidence the gate uses"
+    }
+   ],
+   "vis": "A table of what each implementation stores and gets wrong, a pruning explorer, a timing-summary workbench, and, after the gate is passed, your result's medians, p95s, spread, two Pareto plots and every recorded block.",
+   "gate": "edge_judge",
+   "method": "**What you do.** Run `labs/edge_ai/latency_benchmark.py` on the machine you want to learn about (commands below), then paste or upload the JSON it writes. The script times one small fixed network - the Arc 5 teaching network, 1 input, 8 tanh hidden units, 1 output - on 256 fixed inputs, in five implementations: dense NumPy 64-bit; NumPy with 4 of 16 weights set to zero (zeros still multiplied); dense plain Python; plain Python with 8-bit integer weights; plain Python over the pruned network that really skips pruned weights.\n\n**What is measured.** One block is one call that evaluates all 256 inputs, timed with two calls of `time.perf_counter_ns()`; only the difference means anything. Warm-up blocks come first and are not recorded; the recorded blocks rotate the order of the implementations; nothing but the call is timed. The file holds every raw block time. The course recomputes the median, the 95th percentile (linear interpolation between sorted block times), the minimum, the maximum and the average per-example latency (median / 256) and refuses a file whose summary does not match its own samples. The p95 is a percentile of *block* times, not of single requests.\n\n**Fair comparison.** Same inputs, same number of blocks and warm-ups, same timer, same process. Each implementation's outputs are compared with the dense 64-bit output (largest difference) and with the target function (mean squared error); size is the bytes of numbers that must be stored; operation counts are multiply-adds per example. A smaller size or fewer operations is not proof of lower latency, and a faster program that gives different outputs is a trade-off, not a free win.\n\n**Not the same thing.** Measured time is seconds on one machine. The energy proxy (EU) of the energy lab is an assumed per-operation cost for teaching, not joules. Physical energy would need a power measurement. A run on a laptop is a *host* run; call a run an edge-device run only if you ran it on that device and said so with `--target edge` (the label is your declaration, not something the course can verify).\n\n**Trust.** This is a self-study lab. A result file is evidence you report; the course checks that it is well formed, that its fixture is the course's and that its numbers recompute from its raw samples, but it cannot prove that the script ran on the machine it names. The questions use a fixed scenario and the fixed network, so passing does not depend on your machine's speed. If you cannot run the script you may analyse the maintainer's reference result: that earns credit for interpreting a result, not for running a benchmark.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate and a few short evidence lines about the accepted result (the raw block times, the host summary; never the uploaded file). Recomputed on load/import: every summary. Session-only: the pasted text, control positions and attempt counts."
+  },
+  {
+   "design_id": "CC15-M8-B2",
+   "sid": "B2",
+   "title": "Commit the Lab Bench",
+   "host": "CC15-M8",
+   "outcome": "Bring the laboratory evidence you recorded across the course together: see what is recorded and how it was produced, then commit the record by answering from your own results and by naming what the evidence can and cannot show.",
+   "component": "ccbench_commit_lab",
+   "view": "commit",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Export the lab bench record",
+     "kind": "download",
+     "range": "JSON",
+     "default": "available",
+     "drives": "a copy of the compact record (answers and evidence lines, never uploaded files)"
+    },
+    {
+     "name": "Import a lab bench record",
+     "kind": "file",
+     "range": "JSON up to 100 KB",
+     "default": "none",
+     "drives": "a preview recomputed from the file's evidence; confirming replaces the saved record"
+    }
+   ],
+   "vis": "A table of the eight checks and the provenance of every lab (own run, reference analysis or computed from fixed data), what is still missing, and the commit questions.",
+   "gate": "bench_commit",
+   "method": "**What you do.** Over Arcs 5 to 8 and 15 you added assessed laboratory work to the course. This stage collects it. The table below is read from your saved record: it shows each check, which labs support it, and how each result was produced.\n\n**What counts.** Every lab's evidence is validated again here, against the current rules: a record that is missing, edited, from another lab or from an unapproved environment version does not count, and a claim of 'committed' in a file is ignored - the commit is recomputed from the evidence and from your answers. If a check is open, finish its stage first; this stage names what is missing.\n\n**Own run or reference.** For the model and benchmark labs you chose either your own self-reported run or the maintainer's reference result. Both can be committed, and the record keeps the difference: a reference result earns interpretation credit, never credit for having run anything. Nothing here can authenticate a run.\n\n**The record.** It stores compact answers and short evidence lines, not your files. Export it to keep a copy; the ordinary progress backup does not include it.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of every lab bench gate (including this one) and short evidence lines. Recomputed on load/import: every check, every key and the provenance table. Session-only: control positions and attempt counts."
+  },
+  {
+   "design_id": "CC15-M7-B2",
+   "sid": "B2",
+   "title": "Same Voices or New Voices",
+   "host": "CC15-M7",
+   "outcome": "Find out whether a spoken-digit model that scores well on new recordings of familiar voices still does on voices it has never heard, and learn what each kind of test can and cannot show.",
+   "component": "ccbench_speech_lab",
+   "view": "speaker",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Feature family, time slices, mel bands, standardisation, classifier and k",
+     "kind": "radio / select / checkbox",
+     "range": "the same options as the previous stage",
+     "default": "cepstral coefficients, 4 slices, centroid, standardised",
+     "drives": "the feature vector, every validation score and the confusion matrix of the development speakers"
+    },
+    {
+     "name": "Your expectation",
+     "kind": "radio",
+     "range": "lower | about the same | higher",
+     "default": "about the same",
+     "drives": "nothing is graded; after the gate your expectation is compared with the observed difference"
+    }
+   ],
+   "vis": "A table of speakers, their published descriptions and how many clips each has in each role; the validation confusion matrix and per-digit bars for your configuration on the development speakers; and, after the gate is passed, both evaluations side by side with intervals, per-speaker accuracy, per-digit recall and the clips that were wrong.",
+   "gate": "speaker_judge",
+   "method": "**What you do.** The previous stage tested a model on new *recordings* of the three voices it was fitted on. This stage asks a harder question: does it work for a voice it has never heard? The dataset (Free Spoken Digit Dataset, CC BY-SA 4.0, unchanged files, see 'The recordings') has six speakers. The three development speakers (jackson, nicolas, theo) supply the fitting, validation and recording-split test clips exactly as before. The other three (george, lucas, yweweler) supply 90 clips (indices 0 to 2, ten digits x three speakers x three recordings) that are never used to fit, standardise, choose or tune anything.\n\n**The rule that protects the test.** The unseen speakers were fixed by name before any result on them was computed. The configuration to be tested is the one the previous stage's rule picks (highest validation accuracy on the development speakers, ties to fewer features, then first listed); changing the controls here changes what you inspect on the development speakers, not what is tested. The unseen-speaker clips are scored once, after you pass the questions, for reporting only.\n\n**What you will see.** Both evaluations side by side: counts, 95 % Wilson intervals, per-speaker accuracy, per-digit recall, confusion matrices, and the clips that were wrong. The questions ask about how the two tests are built and what each can justify, never about a score.\n\n**Limits.** Three more speakers do not make a speaker-independent recogniser: all six voices are male, four have a non-American accent, the clips are clean isolated digits, and 90 clips give a wide interval. No audio of yours is collected.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate. Recomputed on load: every feature, score, split fact and answer key from the recordings (each checked against its SHA-256). Session-only: the controls and your expectation. Audio and features are never stored in your progress."
+  },
+  {
+   "design_id": "CC6-M7-B2",
+   "sid": "B2",
+   "title": "Give the Optimiser Enough Data",
+   "host": "CC6-M7",
+   "outcome": "Diagnose why training a semantic-pointer memory on 96 sequences did not make it better on new ones, test the explanation with two candidates that differ only in the amount of training data, and read the result without overclaiming.",
+   "component": "ccbench_nengo_lab",
+   "view": "spatune",
+   "kind": "gated",
+   "controls": [
+    {
+     "name": "Which result",
+     "kind": "radio",
+     "range": "my own run | the reference result",
+     "default": "my own run",
+     "drives": "the result that is checked and analysed"
+    },
+    {
+     "name": "Paste or upload",
+     "kind": "text area / file",
+     "range": "the JSON written by the lab script",
+     "default": "empty",
+     "drives": "validation, every table and chart on the page and the evidence the gate uses"
+    },
+    {
+     "name": "Candidate to inspect",
+     "kind": "select",
+     "range": "the candidates in the result",
+     "default": "the selected candidate",
+     "drives": "the per-condition validation table and the margin chart"
+    },
+    {
+     "name": "Training points and polynomial degree",
+     "kind": "sliders",
+     "range": "6 to 60 points; degree 1 to 9",
+     "default": "12 points, degree 9",
+     "drives": "the fitted curve and the training and validation errors of the overfitting demonstration"
+    }
+   ],
+   "vis": "A small overfitting demonstration (training and validation error against the amount of data), the candidate table with validation accuracy before and after training and the reported squared errors, the C1-C2 comparison and, after the gate is passed, the one test result.",
+   "gate": "spatune_judge",
+   "method": "**What you do.** Run `labs/nengodl/spa_temporal_tuning.py` in the optional NengoDL environment (commands below), then paste or upload the JSON it writes.\n\n**Why this stage exists.** In the previous stage the memory started from a hand-designed configuration that already scored 31 of 32 on validation. Training on the 96 training sequences raised the training accuracy to 96 of 96 but left the validation accuracy where it was (31) and made a weaker candidate worse (28 to 23). That is weak evidence for an optimisation lab, so the question here is *why*. **Hypothesis, written before the lab was tuned:** the optimiser is data-starved - 96 sequences are too few for the number of trainable weights, so it fits them and loses accuracy on new ones. **Prediction:** with more training sequences from the same generator the fall should disappear, and the validation squared error should improve either way.\n\n**The test of it.** The candidates are `extra@tau`: C1 has no extra sequences (the previous stage's regime), C2 has the same time constant and extra sequences, an optional C3 changes the time constant. Everything else is fixed: same network (96 memory neurons, circular-convolution unbinding), same task, same 96 / 32 / 32 split, learning rate and epochs. Extra sequences come from other seeds of the same generator and are never equal to a validation or test sequence. Candidates are trained on their training data and scored on the validation sequences; the best validation score selects (ties to fewer neurons, then first listed); only the selected candidate is trained again and scored once on the test sequences. The squared error before and after training is *reported* by the script (self-reported; the course cannot recompute it from the file) and shown beside the accuracy.\n\n**What would count.** An honest answer is one of: training helps on validation (a gain over the untrained candidate and a positive data effect), or training does not help and the table says so. Nothing is tuned on the test sequences, and the result is for one seed: repeat with `--seed` to see how stable it is.\n\n**The overfitting demonstration below** is a different, tiny problem (fitting a curve to noisy points) that shows the same mechanism with numbers you can change; it is not part of your result.\n\n**Trust.** This is a self-study lab. A result file is evidence you report; the course checks that it is well formed and consistent with its own task and recomputes every count, but it cannot prove that NengoDL ran on your machine. If you cannot install the environment you may analyse the maintainer's reference result: that earns credit for interpreting a result, not for running and training the network.",
+   "solution": "See the worked solution under the gate once you have passed it.",
+   "persist": "Stored: the validated answers of this stage's gate and a few short evidence lines about the accepted result (never the uploaded file). Recomputed on load/import: every score, the selection and the answer keys. Session-only: the pasted text and control positions."
+  }
+ ],
+ "gates": {
+  "prune_cut": {
+   "mission": "CC5-M7",
+   "title": "Cut the Weights",
+   "prompt": "Answer from the instrument above. (1) How many of the network's weights are left when half of them are removed by magnitude? (2) For the hand-check layer, remove its smallest half (three of its six weights) and give the outputs y1 and y2 for x = (1, 2, -1). (3) Using the validation-error table for magnitude pruning, what is the largest percentage of weights you can remove while the validation error stays at most 1.5 times the unpruned value? (4) Why does removing the weights shown at the bottom of the table flatten the whole network? (5) If the removed weights are kept as zeros inside the same matrix, what happens to the file size?",
+   "fields": [
+    {
+     "id": "retained_half",
+     "label": "Weights left when half are removed",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "y1",
+     "label": "Output y1 of the pruned hand-check layer",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "y2",
+     "label": "Output y2 of the pruned hand-check layer",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "safe_percent",
+     "label": "Largest acceptable percentage of weights removed",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "why_flat",
+     "label": "Why the network flattens",
+     "hint": "choose one",
+     "options": [
+      "All eight smallest weights are output weights, so no hidden unit still reaches the output",
+      "The learning rate was too high",
+      "Pruning always removes the most important weights first",
+      "The validation set is too small to show any effect"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "storage",
+     "label": "File size of a zero-filled matrix",
+     "hint": "choose one",
+     "options": [
+      "It stays the same, because the zeros are still stored",
+      "It is halved",
+      "It is doubled",
+      "It depends on the validation error"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "Read the table row for half of the weights removed.",
+    "List the six absolute values in order, cross out the three smallest and recompute each row of the layer.",
+    "Divide each row's validation error by the unpruned one and compare the ratio with 1.5; take the largest percentage that passes."
+   ],
+   "worked": "**Weights left.** The network has 16 prunable weights (8 input weights W and 8 output weights V); half removed leaves **8**.\n\n**Hand-check layer.** W = [[0.8, -0.05, 0.4], [0.02, -0.6, 0.1]], x = (1, 2, -1): the unpruned outputs are y = (0.3, -1.28). The absolute values in order are 0.02, 0.05, 0.1, 0.4, 0.6, 0.8; removing the three smallest (0.02, -0.05, 0.1) leaves [[0.8, 0, 0.4], [0, -0.6, 0]] and **y1 = 0.8 - 0.4 = 0.4, y2 = -0.6 x 2 = -1.2**. Each output moved by at most 0.1 (0.10 and 0.08); both outputs survive. Removing the weakest *row* instead (L1 norms 1.25 and 0.72) also halves the count but deletes output 2 completely: the same number of weights, different damage.\n\n**Validation table.** The unpruned validation error is 0.00757. Removing 2 or 4 weights leaves it at 0.00754 and 0.00772 (ratios 1.0 and 1.02, both at most 1.5); removing 6 raises it to 0.0263 (ratio 3.5). So the largest acceptable level on the grid is **4 of 16 = 25 %**.\n\n**Why it flattens.** The eight smallest weights are all output weights V (they are small because each hidden unit's output is a bounded tanh, not because they do not matter). With every V zero, no hidden unit reaches the output and the network can only return its bias c. Ranking weights by size across layers is therefore a poor proxy for importance; unit pruning ranks whole units instead.\n\n**File size.** A dense matrix stores every entry, zero or not, so the file does not shrink unless a sparse format or a smaller layer is used.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the instrument above and the rule stated under 'Method and background'.",
+   "commit": false
+  },
+  "bench_commit": {
+   "mission": "CC15-M8",
+   "title": "Commit the Lab Bench",
+   "prompt": "Answer from the evidence recorded in your own lab bench: the table above lists, for every lab, what is recorded and how (your own run, a maintainer's reference analysis, or computed in the app from fixed data). The checks are recomputed from that evidence now; a missing, edited or foreign record keeps the bench open. (1) How many of the seven model and benchmark results in your bench are your own self-reported runs (the others are reference analyses)? (2) Which memory horizon theta did the selection in your Legendre-memory lab pick? (3) What did the validation comparison of the spiking tuning lab show for the model it selected? (4) The 8-bit variant in the latency lab stores 104 bytes where the dense 64-bit network stores 200: how many bytes does it save? (5) What does credit for analysing a reference result mean? (6) Which limitation applies to every result on this bench?",
+   "fields": [
+    {
+     "id": "own_runs",
+     "label": "Results in your bench that are your own self-reported runs (of seven)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "lmu_theta",
+     "label": "Memory horizon theta of the model your Legendre-memory lab selected (steps)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "tune_verdict",
+     "label": "What the validation comparison of the spiking tuning lab showed",
+     "hint": "choose one",
+     "options": [
+      "One candidate is clearly best: it leads the others by two or more validation cases",
+      "The best validation score is shared, and the tie-break chose the candidate with fewer weights",
+      "The best candidate leads by a single case, which the validation cases cannot separate from the runner-up"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "bytes_saved",
+     "label": "Bytes the 8-bit variant saves compared with the dense 64-bit network",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "credit_meaning",
+     "label": "What credit for analysing a reference result means",
+     "hint": "choose one",
+     "options": [
+      "Credit for interpreting a result that the maintainer's run produced; it does not show that you ran the model or the benchmark",
+      "Credit for having run the model or the benchmark on your own machine",
+      "A verified measurement of your own device",
+      "Proof that you repeated the maintainer's run and got the same numbers"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "bench_limit",
+     "label": "The limitation that applies to every result on this bench",
+     "hint": "choose one",
+     "options": [
+      "Every result comes from a small synthetic or small-sample fixture and from evidence the course cannot verify, so none of them shows how a real system or device would behave",
+      "The course verifies every result file, so the numbers show how a real device behaves",
+      "The energy proxy in the energy lab is a measurement of joules",
+      "A reference result counts as your own run once it has been accepted"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "The provenance table above marks every result as your own run or a reference analysis. Count the own runs among the seven result files (the Nengo and benchmark labs); the labs computed from fixed data are not runs and are not counted.",
+    "Theta is the memory horizon of the candidate that your Legendre-memory lab marked as selected. The tuning lab's verdict is about how far the selected model led the others on the validation cases: a shared best score is a tie.",
+    "Bytes saved = bytes stored by the dense network - bytes stored by the 8-bit variant. Both numbers are in the question.",
+    "A reference result is a run by the maintainer. Analysing it shows that you can read and judge such a result; it cannot show that you ran anything."
+   ],
+   "worked": "**What the bench holds.** Eight checks, each recomputed from the compact evidence you recorded: pruning, quantisation, knowledge extraction and the energy proxy are computed in the app from fixed teaching fixtures; the spiking classifier and its tuning, the three further NengoDL laboratories and the latency benchmark each rest on a result file that was either your own self-reported run or the maintainer's reference result; the spoken-digit lab is computed from recordings. The committed record keeps this provenance for every lab.\n\n**A calculated trade-off.** 200 bytes - 104 bytes = 96 bytes saved by the 8-bit variant (48 % of the dense size). Sanity check: the saving cannot exceed the dense size, and it was bought with a larger output error (see the latency lab's fidelity column) and, on the host that ran the reference benchmark, with no gain in speed. A smaller model is not by itself a faster one.\n\n**Own run and reference analysis.** Counting your own runs is counting claims you reported yourself: the course checks that a file is well formed and recomputes every number from it, but it cannot prove that the script ran. A reference analysis earns interpretation credit only, and the commit does not turn it into execution credit.\n\n**Limitation.** Every result comes from a small synthetic or small-sample fixture and from evidence that cannot be verified: three speakers share the speech clips' fitting and test groups, the benchmark times one tiny network on one machine, the energy proxy is an assumed teaching cost and not joules, and no result measures a real plant or device.",
+   "pass_message": "Committed - your lab bench record is saved with the provenance of every result.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the provenance table, the lab you are asked about and the numbers in the question.",
+   "commit": true
+  },
+  "quant_round": {
+   "mission": "CC5-M7",
+   "title": "Round the Weights",
+   "prompt": "Keep the range setting at 100 % and let exact ties round away from zero, except where a question says otherwise. Hand-check layer W = [[0.8, -0.05, 0.4], [0.02, -0.6, 0.1]], input x = (1, 2, -1). (1) At 4 bits, what is the scale s (the step between neighbouring codes)? (2) At 4 bits, which integer code q does the weight 0.4 receive? (3) What value w_hat is stored for it? (4) At 2 bits, what output y1 does the quantised layer give when ties round away from zero? (5) What is y1 at 2 bits when ties round to the nearest even integer? (6) At 4 bits, how many bits do the network's 16 quantised weights plus its two 32-bit scales occupy? (7) Using the validation errors of the network at range setting 100 %, what is the fewest bits whose validation error stays at most 1.5 times the 32-bit error? (8) What does reducing the bit width change?",
+   "fields": [
+    {
+     "id": "scale_4",
+     "label": "Scale s at 4 bits (layer)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "q_04",
+     "label": "Integer code q for the weight 0.4 at 4 bits",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "w_hat_04",
+     "label": "Stored (reconstructed) value of the weight 0.4 at 4 bits",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "y1_away",
+     "label": "Output y1 at 2 bits, ties away from zero",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "y1_even",
+     "label": "Output y1 at 2 bits, ties to even",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "bits_total",
+     "label": "Bits for 16 weights plus two scales at 4 bits",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "min_bits",
+     "label": "Fewest bits within 1.5 times the 32-bit validation error",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "meaning",
+     "label": "What reducing the bit width changes",
+     "hint": "choose one",
+     "options": [
+      "Each of the 16 weights is stored with fewer bits; the number of parameters is unchanged",
+      "The network keeps only a quarter of its weights",
+      "Every weight is rounded up, so the weights can only grow",
+      "The validation error is guaranteed to rise at every smaller bit width"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "The scale is the largest absolute weight divided by the largest positive code (2^(bits-1) - 1), not by the number of codes.",
+    "Divide 0.4 by the scale first. Is the quotient exactly halfway between two integers? If so, apply the tie rule stated under 'Method and background'.",
+    "At 2 bits the only codes are -1, 0 and 1, and the scale is the largest weight itself. Recompute each weight's code, rebuild the matrix and multiply by x again; do it once per tie rule.",
+    "Count bits for the weights (number of weights x bits) and add 32 bits for each of the two scales. Then read the validation column of the table, not the training column."
+   ],
+   "worked": "**Scale.** At 4 bits q_max = 2^(4-1) - 1 = 7, so s = max|w| / q_max = 0.8 / 7 = **0.114286**.\n\n**Code for 0.4.** w / s = 0.4 / 0.114286 = 3.5 exactly (0.4 is half of 0.8, so 0.4 / (0.8 / 7) = 7 / 2). That is an exact tie; ties away from zero give **q = 4**, and ties to even would give 4 as well (the even neighbour of 3 and 4).\n\n**Stored value.** w_hat = s x q = 0.114286 x 4 = **0.457143**, an error of +0.057143 = s / 2, the largest error rounding can make.\n\n**Two bits.** q_max = 1 and s = 0.8, so the only stored values are -0.8, 0 and 0.8. The weight 0.4 gives w / s = 0.5, an exact tie: away from zero gives q = 1 (w_hat = 0.8), to even gives q = 0 (w_hat = 0). The other weights do not depend on the rule (0.8 -> 1, -0.05 -> 0, 0.02 -> 0, -0.6 -> -0.75 -> -1, 0.1 -> 0). Row 1 then gives y1 = 0.8 x 1 + 0 x 2 + 0.8 x (-1) = **0** with ties away from zero, but y1 = 0.8 x 1 + 0 + 0 = **0.8** with ties to even; the unquantised value is 0.3. One rounding convention changes the output by 0.8, which is why the convention is part of the specification.\n\n**Storage.** 16 weights x 4 bits = 64 bits, plus two scales x 32 bits = 64 bits: **128 bits**, against 16 x 32 = 512 bits in 32-bit floating point.\n\n**Validation.** Relative to the 32-bit validation error 0.00757: 8 bits 1.04, 6 bits 0.97, 4 bits 1.24, 3 bits 4.69, 2 bits 33.7. Four bits is the fewest within 1.5 times, so the answer is **4**. The 6-bit error is slightly below the 32-bit error: with only four validation rows that is noise, not a sign that rounding helps (the training error moved by about 0.0001, which is noise as well).\n\n**What changes.** The bit width of each weight; the number of weights, 16, does not change.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the table under 'Step by step' and the rule stated under 'Method and background'.",
+   "commit": false
+  },
+  "extract_rules": {
+   "mission": "CC5-M7",
+   "title": "Extract the Rules",
+   "prompt": "Set the controls as each question says. (1) With a rule budget of three and a threshold resolution of 0.25, on how many of the 81 held-out cases do the rules give the same answer as the teacher? (2) On how many of the 81 held-out cases do those rules agree with the true rule? (3) At the same settings, how many more held-out cases does the teacher answer correctly (against the true rule) than the rules do? (4) At a resolution of 0.1, what is the smallest rule budget whose held-out fidelity to the teacher is at least 90 %? (5) At a budget of three, resolution 0.1 fits the extraction points better than resolution 0.5 but agrees with the teacher on fewer held-out cases. Why? (6) Which statement is justified by the measurements?",
+   "fields": [
+    {
+     "id": "fidelity_count",
+     "label": "Held-out cases where the rules match the teacher (of 81)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "rule_accuracy_count",
+     "label": "Held-out cases where the rules match the true rule (of 81)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "teacher_minus_rules",
+     "label": "How many more held-out cases the teacher gets right than the rules (budget three, resolution 0.25)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "min_budget",
+     "label": "Smallest budget with held-out fidelity of at least 90 % at resolution 0.1",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "why_finer",
+     "label": "Why finer thresholds can lower held-out fidelity",
+     "hint": "choose one",
+     "options": [
+      "Finer thresholds can fit quirks of the extraction points that do not carry over to new points",
+      "Finer thresholds always remove rules from the set",
+      "The held-out points were used to choose the thresholds",
+      "The teacher changes when the resolution changes"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "claim",
+     "label": "Which statement the measurements justify",
+     "hint": "choose one",
+     "options": [
+      "The rules agree with the teacher on most held-out cases but not all; equality is not established",
+      "The rules are identical to the teacher",
+      "High fidelity proves the rules are accurate on the true labels",
+      "A bigger rule budget never changes the held-out fidelity"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "Fidelity compares the rules with the teacher's answers; accuracy compares answers with the true rule. Read the right metric for each question, and subtract where a question asks for a difference.",
+    "Set the budget and resolution first, then read the held-out counts under the rule table, not the extraction counts.",
+    "Look at the budget curve for resolution 0.1 and find the first budget whose fidelity reaches 0.90.",
+    "Compare the extraction errors with the held-out fidelity for the two resolutions: which set of points did each rule set choose its thresholds on?"
+   ],
+   "worked": "**What is measured.** The teacher is a small hand-set network (not trained). The rules are fitted to the teacher's answers on 100 extraction points; the 81 held-out points are never used to fit them. *Fidelity* is agreement with the teacher; *rule accuracy* is agreement with the true rule `0.6 v + 0.4 t >= 0.55`; *teacher accuracy* is the teacher's agreement with the true rule. Three different numbers.\n\n**Budget 3, resolution 0.25.** The extractor returns three rules: IF v < 0.5 THEN no alarm; IF v >= 0.5 and t < 0.5 THEN no alarm; IF v >= 0.5 and t >= 0.5 THEN alarm. On the 81 held-out cases they match the teacher on **73** (fidelity 0.901), match the true rule on **69** (0.852), while the teacher matches the true rule on 77 (0.951): the teacher gets **77 - 69 = 8** more held-out cases right than the rules do. The rules disagree with the teacher on 8 cases, e.g. (v, t) = (0.4, 0.9): the teacher raises an alarm, the rules do not.\n\n**Smallest budget at resolution 0.1.** Fidelity by budget is 0.642, 0.778, 0.864, 0.877, 0.901, 0.914 (budgets 1 to 6); 0.901 = 73/81 is the first value of at least 0.90, at budget **5**.\n\n**Finer is not always better.** At budget three, resolution 0.1 lowers the extraction errors from 11 to 8 but the held-out fidelity from 0.901 to 0.864: the rules chose their thresholds to fit quirks of the extraction points, and the quirks do not carry over. Constraints, not just complexity, decide what a rule set generalises to.\n\n**Justified claim.** At best the rules agree with the teacher on most held-out cases (73 of 81 here). Identity with the teacher would need agreement on every possible input, which was not tested; and fidelity says nothing about accuracy on the true labels (at budget 2 the rules' accuracy, 0.802, is higher than their fidelity, 0.778).",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the held-out counts under the rule table and the budget curve.",
+   "commit": false
+  },
+  "energy_proxy": {
+   "mission": "CC7-M6",
+   "title": "What Does a Spike Cost?",
+   "prompt": "Scenario B, a what-if beyond the baseline: the 8-bit multiply-accumulate costs 0.4 EU, a synaptic event costs 0.2 EU, and the spiking layer receives 40 spikes per inference (each delivered to the layer's 32 outputs). The layer has 64 inputs and 32 outputs; every other assumption is the baseline. Set the sliders to Scenario B or calculate by hand. (1) What is the proxy cost of the 8-bit layer for one inference? (2) What is the proxy cost of the spiking layer for one inference? (3) What is the total proxy cost of the spiking layer for 250 inferences? (4) At what cost per synaptic event would the spiking layer cost exactly as much as the 32-bit dense layer (40 spikes per inference)? (5) And as much as the 8-bit layer? (6) Which of these statements are NOT established by the proxy? (7) What would a real energy comparison need?",
+   "fields": [
+    {
+     "id": "e_8bit_b",
+     "label": "Scenario B: proxy cost of the 8-bit layer, one inference (EU)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "e_spiking_b",
+     "label": "Scenario B: proxy cost of the spiking layer, one inference (EU)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "total_spiking_b",
+     "label": "Scenario B: total proxy cost of the spiking layer, 250 inferences (EU)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "break_even_32_b",
+     "label": "Scenario B: cost per event at which spiking equals the 32-bit layer (EU)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "break_even_8_b",
+     "label": "Scenario B: cost per event at which spiking equals the 8-bit layer (EU)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "not_established",
+     "label": "Statements the proxy does not establish",
+     "hint": "choose every statement that applies",
+     "options": [
+      "The spiking layer would use less energy than the dense layer on a real chip",
+      "Under these assumptions the 8-bit layer costs a quarter of the 32-bit dense layer",
+      "Removing half of the weights would halve the energy a real device uses",
+      "Under these assumptions the spiking layer is cheaper than the 8-bit layer only while a synaptic event costs less than the break-even value",
+      "The ranking of the four configurations would survive a measurement"
+     ],
+     "kind": "multi",
+     "spec": ""
+    },
+    {
+     "id": "real_needs",
+     "label": "What a real energy comparison needs",
+     "hint": "choose one",
+     "options": [
+      "Measurements of power on the actual hardware running the actual workload",
+      "A larger value for the event cost",
+      "More inferences in the proxy workload",
+      "Converting the EU to joules with a fixed factor"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "Events per inference = spikes x fan-out, where the fan-out is the number of outputs each spike reaches (32). Multiply by the cost per event.",
+    "The 8-bit layer does every one of its 64 x 32 multiply-accumulates at the 8-bit cost you set, not at 0.25 EU.",
+    "A total is the per-inference cost times the number of inferences in the workload.",
+    "Break-even: set the spiking cost equal to the other layer's cost and solve for the cost per event; the other layer's cost is the one you computed with the Scenario B settings.",
+    "A statement is established only if it follows from the stated assumptions alone. A claim about real chips or real savings does not."
+   ],
+   "worked": "**Workload.** 64 x 32 = 2 048 multiply-accumulates for the dense layer. In Scenario B the spiking layer receives 40 spikes, each delivered to 32 outputs: 40 x 32 = 1 280 synaptic events.\n\n**Costs (EU, estimated normalized energy units).** 8-bit layer: 2 048 x 0.4 = **819.2 EU**. Spiking layer: 1 280 x 0.2 = **256 EU**. Total for 250 inferences: 250 x 256 = **64 000 EU**. (The 32-bit dense layer stays 2 048 x 1.0 = 2 048 EU.)\n\n**Break-even.** Spiking equals the 32-bit layer when 1 280 x c = 2 048, so c = **1.6 EU** per event; it equals the 8-bit layer when 1 280 x c = 819.2, so c = **0.64 EU**. At 0.2 EU the spiking layer is cheapest of the two, but its advantage disappears at 0.64 EU against this 8-bit layer, and at 1.6 EU against the 32-bit layer: the conclusion depends on assumptions nobody measured here.\n\n**The approved baseline for comparison.** With 1.0 / 0.25 / 0.3 EU and 30 spikes: 32-bit 2 048 EU, 8-bit 512 EU, pruned by half with zero-skipping hardware 1 024 EU (2 048 EU without zero-skipping), spiking 288 EU; break-even 2.13 EU against the 32-bit layer and 0.533 EU against the 8-bit layer.\n\n**Not established.** That spikes are cheaper than multiplications on a real chip, that halving the weights halves real energy (storage, memory traffic and hardware support all matter), and that the ranking survives a measurement. What holds is only arithmetic inside the assumptions, such as the break-even costs above.\n\n**Real comparison.** Measured power on the real hardware running the real workload. EU are never converted to joules.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the workload and the baseline assumptions shown above the sliders.",
+   "commit": false
+  },
+  "snn_encode": {
+   "mission": "CC7-M7",
+   "title": "Encode the Pulses",
+   "prompt": "Use the training cases only; nothing on this page uses the held-out cases. Leaky integrate-and-fire (LIF) neuron: 1 ms steps, membrane time constant 20 ms, threshold 1, starting from rest. (1) A sensor neuron receives a constant current J = 1.5. What is its membrane value after 10 steps? (2) After how many steps does that neuron first spike (the smallest number of steps whose membrane value exceeds 1)? (3) And for a constant current J = 2.0? (4) Set the gain to 3.0. How many of the 72 training cases does the nearest-centroid classifier on spike COUNTS (the rate code) get wrong? (5) At gain 3.0, for training case 0, what is the first-spike step of the vibration neuron minus the first-spike step of the temperature neuron? (6) Why does the rate code stay near chance while the latency code separates the classes?",
+   "fields": [
+    {
+     "id": "v_10",
+     "label": "Membrane value after 10 steps at a constant current of 1.5",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "n_15",
+     "label": "Steps until the first spike at a constant current of 1.5",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "n_20",
+     "label": "Steps until the first spike at a constant current of 2.0",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "rate_errors",
+     "label": "Training cases the rate code gets wrong at gain 3.0 (of 72)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "latency_case0",
+     "label": "First-spike step of the vibration neuron minus that of the temperature neuron, training case 0, gain 3.0",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "why",
+     "label": "Why the rate code stays near chance",
+     "hint": "choose one",
+     "options": [
+      "Both classes deliver the same two pulses, so their spike counts match; only the order differs, and a spike count throws the order away",
+      "The sensor neurons fire too slowly to produce any spikes at that gain",
+      "The latency code uses more neurons than the rate code",
+      "A rate code cannot be used with leaky integrate-and-fire neurons"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "After n steps from rest a constant current J gives the value J x (1 - a^n), where a = e^(-0.001 / 0.02) = e^(-0.05) is the factor by which the gap to J shrinks each step.",
+    "The neuron first spikes when J x (1 - a^n) exceeds 1, that is when a^n drops below 1 - 1/J. Take logarithms and round the number of steps up.",
+    "In the lab, set the gain, choose the rate code and read the training-accuracy line; the cases it gets wrong are the 72 minus the cases it gets right. For the feature of case 0, pick that case and read the two first-spike steps off the raster table.",
+    "Count the spikes of the vibration neuron and the temperature neuron in a class-0 case and in a class-1 case: do they differ? What does differ?"
+   ],
+   "worked": "**Membrane after 10 steps.** a = e^(-0.001 / 0.02) = e^(-0.05) = 0.951229. After n steps from rest at constant current J, v = J x (1 - a^n). For J = 1.5 and n = 10: a^10 = e^(-0.5) = 0.606531, so v = 1.5 x (1 - 0.606531) = 1.5 x 0.393469 = **0.5902**. Sanity check: 0 < v < 1, so the neuron has not spiked yet, and v < J.\n\n**First spike.** It spikes when 1.5 x (1 - a^n) > 1, i.e. a^n < 1 - 1/1.5 = 1/3, i.e. n > ln 3 / 0.05 = 21.97, so n = **22** steps (the 22nd step is the first whose value exceeds 1). For J = 2.0: a^n < 1/2, n > ln 2 / 0.05 = 13.86, so n = **14**. A stronger current reaches threshold sooner: latency is how the neuron reports intensity. (At J = 1 or less the value never exceeds 1: the neuron stays silent.)\n\n**Rate code versus latency code.** At gain 3.0 each pulse drives its sensor neuron to fire a handful of spikes whose number depends on the pulse's amplitude (90-110 % of nominal) and not on which class the case belongs to. A nearest-centroid classifier on the two spike counts gets 39 of the 72 training cases right, so **33 wrong** (chance would be 36 right); the class centroids of the counts are almost the same. The latency code uses the order: first-spike step of the vibration neuron minus that of the temperature neuron. For training case 0 the vibration neuron first spikes at step 21 and the temperature neuron at step 62, so the feature is 21 - 62 = **-41**; it is negative when vibration comes first (class 0) and positive when temperature comes first (class 1), and the latency code classifies all 72 training cases correctly. These are training-set results from a hand-set rule: they show what information the codes carry, not how well anything generalises.\n\n**Why.** Both classes deliver the same two pulses, so the counts match; only the order differs, and a count throws the order away.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the membrane equation under 'Method and background' and the numbers shown in the instrument.",
+   "commit": false
+  },
+  "snn_evaluate": {
+   "mission": "CC7-M7",
+   "title": "Train and Judge the Spiking Classifier",
+   "prompt": "Answer from your own result (the one accepted above); the answers are recomputed from the predictions in it. A and B are the two configurations in the result, in order. (1) On how many of the 24 held-out cases does configuration A give the right class? (2) And configuration B? (3) How many seal-leak cases (true class 1) does configuration A label as bearing faults (class 0)? (4) What is the lower end of the 95 % Wilson interval for configuration B's held-out accuracy (z = 1.96)? (5) Which configuration separates the classes with the larger mean margin on the held-out cases (margin toward the true class)? (6) What is configuration B's mean number of spikes per held-out case divided by configuration A's? (7) Which parameters did NengoDL train in this lab? (8) Which statement is the justified limitation?",
+   "fields": [
+    {
+     "id": "evidence",
+     "label": "Accepted result evidence",
+     "hint": "",
+     "options": [],
+     "kind": "hidden",
+     "spec": ""
+    },
+    {
+     "id": "correct_first",
+     "label": "Held-out cases configuration A classifies correctly (of 24)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "correct_second",
+     "label": "Held-out cases configuration B classifies correctly (of 24)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "missed_class1_first",
+     "label": "Seal-leak cases that configuration A labels as bearing faults",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "wilson_low_second",
+     "label": "Lower end of the 95 % Wilson interval for configuration B's held-out accuracy",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "margin_better",
+     "label": "Configuration with the larger mean margin toward the true class",
+     "hint": "choose one",
+     "options": [
+      "The first configuration (A)",
+      "The second configuration (B)",
+      "They are equal within 0.05"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "spike_ratio",
+     "label": "Mean spikes per held-out case of B divided by that of A",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "trained",
+     "label": "Parameters NengoDL trained in this lab",
+     "hint": "choose every statement that applies",
+     "options": [
+      "The input-to-neuron weights",
+      "The neuron-to-readout weights",
+      "The LIF membrane time constant and threshold",
+      "The synapse time constants",
+      "The pulse onsets and the presentation length"
+     ],
+     "kind": "multi",
+     "spec": ""
+    },
+    {
+     "id": "limit",
+     "label": "The justified limitation of this result",
+     "hint": "choose one",
+     "options": [
+      "24 held-out cases from one synthetic split give a wide uncertainty and say nothing about real stations or other tasks",
+      "A perfect held-out score proves the network will work on a real station",
+      "A larger neuron count always generalises better",
+      "The held-out cases can safely be used to pick the best configuration"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "The counts come from the confusion matrix of the configuration you are asked about: correct cases are the diagonal, the other cells are the mistakes. Read the right configuration's matrix.",
+    "A seal-leak case is true class 1. The cell you want is true class 1, predicted class 0.",
+    "Wilson lower bound = (p + z^2/(2n) - z x sqrt(p(1-p)/n + z^2/(4n^2))) / (1 + z^2/n), with p the held-out accuracy, n = 24 and z = 1.96. Use the correct count of configuration B.",
+    "Only the weights are trained here; the neuron model, its bias, the synapse time constants and the input pulses are set by hand before training starts. A held-out set is for reporting, never for choosing."
+   ],
+   "worked": "**What the result shows.** Evidence is read from your own result: for every configuration the predictions on the 24 held-out cases were compared with the course's labels (the file's own summaries were only checked for agreement). Correct cases are the diagonal of the confusion matrix; the seal-leak misses are the true-class-1 row's predicted-class-0 cell.\n\n**Wilson interval.** With k correct of n = 24, p = k / 24 and z = 1.96: lower = (p + z^2/(2n) - z x sqrt(p(1 - p)/n + z^2/(4n^2))) / (1 + z^2/n). For example 24 of 24 gives a lower end of 0.862, not 1; 18 of 24 gives 0.551 to 0.880. A perfect score on 24 cases is compatible with true accuracies as low as about 0.86.\n\n**Margin and spikes.** The margin is the readout's difference between class 1 and class 0, signed toward the true class; a larger mean means the classes are separated more confidently, even when accuracy is equal. The spike ratio compares activity (spikes per case); it is not an energy measurement.\n\n**What was trained.** NengoDL trained the input-to-neuron weights and the neuron-to-readout weights. The neuron model (membrane time constant, threshold, refractory period), the neurons' resting bias, the synapse time constants, the pulse onsets and the presentation length were hand-set; the gradient through a spiking neuron is NengoDL's approximation, because a spike has no useful derivative.\n\n**Limitation.** 24 held-out cases from one synthetic split give a wide uncertainty and say nothing about real stations or other tasks; a perfect score proves nothing about the real world; more neurons do not always generalise better; and the held-out cases are used once, to report, never to choose a configuration. This is a self-study lab: the course cannot verify that the script ran on your machine.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [
+    "snn_encode"
+   ],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the confusion matrices and the comparison table for your own result.",
+   "commit": false
+  },
+  "snn_tune": {
+   "mission": "CC7-M7",
+   "title": "Tune Before You Test",
+   "prompt": "Answer from your own result (the one accepted above). Every number below is about the VALIDATION cases: the candidates were compared on them, and the test cases play no part in these answers. (1) What is the best validation score among the candidates (cases right of 24)? (2) How many candidates share that score? (3) How many neurons per channel does the selected candidate have? (4) How many trainable weights is that (each neuron has one input weight and two readout weights, and there are two channels, so 2 x 3 x neurons per channel)? (5) What is the lower end of the 95 % Wilson interval for the selected candidate's validation accuracy (z = 1.96, n = 24)? (6) What does the validation comparison show? (7) Why must the test cases not be used to choose? (8) What should you expect the one test score to be?",
+   "fields": [
+    {
+     "id": "evidence",
+     "label": "Accepted result evidence",
+     "hint": "",
+     "options": [],
+     "kind": "hidden",
+     "spec": ""
+    },
+    {
+     "id": "val_best",
+     "label": "Best validation score among the candidates (cases right of 24)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "tied_count",
+     "label": "Candidates that share the best validation score",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "selected_neurons",
+     "label": "Neurons per channel of the selected candidate",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "selected_weights",
+     "label": "Trainable weights of the selected candidate (6 per neuron)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "val_wilson_low",
+     "label": "Lower end of the 95 % Wilson interval of the selected candidate's validation accuracy",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "verdict",
+     "label": "What the validation comparison shows",
+     "hint": "choose one",
+     "options": [
+      "One candidate is clearly best: it leads the others by two or more validation cases",
+      "The best validation score is shared, and the tie-break chose the candidate with fewer weights",
+      "The best candidate leads by a single case, which the validation cases cannot separate from the runner-up"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "why_validation",
+     "label": "Why the test cases must not be used to choose",
+     "hint": "choose one",
+     "options": [
+      "Choosing on the test cases would leak information about them into the model, so its test score would be optimistic",
+      "The test cases are too few to be useful",
+      "Validation cases are always easier than test cases",
+      "A test score cannot be computed before a model is selected"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "expect",
+     "label": "What to expect of the single test score",
+     "hint": "choose one",
+     "options": [
+      "About the same as the validation score, or a little lower; choosing the best of several candidates on validation makes the validation score slightly optimistic",
+      "Higher than the validation score, because the model is trained again",
+      "Exactly the validation score, because the same cases are used",
+      "It cannot be predicted at all"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "The validation score of a candidate is its count in the validation column of the candidate table. Count how many candidates equal the largest one before reading the selection.",
+    "Weights = 6 x neurons per channel for this network. The selected candidate is the one named in the table as selected; the tie-break prefers the smaller model.",
+    "Wilson lower bound = (p + z^2/(2n) - z x sqrt(p(1-p)/n + z^2/(4n^2))) / (1 + z^2/n), with p = correct / 24, n = 24, z = 1.96.",
+    "The chosen candidate was picked because its validation score was the best of several, so that score is a little optimistic; the test cases have had no say."
+   ],
+   "worked": "**Selection by validation.** Each candidate was trained on the 48 training cases and scored on the 24 validation cases. The rule (stated before training): highest validation score; ties go to the model with fewer weights, then to the one listed first.\n\n**Wilson interval.** With k correct of n = 24: p = k / 24, z = 1.96, lower = (p + z^2/(2n) - z x sqrt(p(1 - p)/n + z^2/(4n^2))) / (1 + z^2/n). Example: 20 of 24 gives p = 0.8333, then (0.8333 + 0.0800 - 1.96 x sqrt(0.005787 + 0.001667)) / 1.1601 = (0.9133 - 0.1692) / 1.1601 = 0.641. Sanity check: the lower end sits below p and above 0.\n\n**Reading a tie.** If several candidates have the same best score the validation cases cannot tell them apart. The honest reading is 'no evidence that the larger model is better', and the smaller model is kept because it has fewer weights to go wrong. A tie is a result, not a failure.\n\n**Why not choose on the test cases?** Picking the candidate that looks best on a set makes that set's score optimistic: the choice absorbs some of its luck. The test cases must stay untouched until the very end so that their one score is an honest estimate.\n\n**What to expect.** About the validation score or a little lower (validation was used to choose, test was not). One test score from 24 cases still carries a wide interval.\n\n**Limitation.** The test cases were used once, after the selection, to report. A small test set gives a wide uncertainty, one split of one synthetic task says nothing about real systems, and the file is self-reported: the course cannot verify that the script ran on your machine.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [
+    "snn_evaluate"
+   ],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the validation tables and charts for your own result.",
+   "commit": false
+  },
+  "lmu_judge": {
+   "mission": "CC8-M7",
+   "title": "Remember the Input from Ten Steps Ago",
+   "prompt": "Answer from your own result (the one accepted above). The numbers are VALIDATION numbers: the candidates were compared on the 40 validation sequences; the test sequences play no part here. (1) What is the lowest validation mean squared error among the candidates? (2) What memory horizon theta did the selected candidate have? (3) What order? (4) What mean squared error does the memoryless straight-line predictor reach on the same validation sequences (the page fits it on the training sequences and shows it)? (5) Divide your answer to (1) by your answer to (4). (6) Why does a short horizon do badly? (7) Which parts did NengoDL train? (8) What should you expect of the one test error?",
+   "fields": [
+    {
+     "id": "evidence",
+     "label": "Accepted result evidence",
+     "hint": "",
+     "options": [],
+     "kind": "hidden",
+     "spec": ""
+    },
+    {
+     "id": "val_best",
+     "label": "Lowest validation mean squared error among the candidates",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "selected_theta",
+     "label": "Memory horizon theta of the selected candidate (steps)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "selected_order",
+     "label": "Order of the selected candidate",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "baseline_val_mse",
+     "label": "Validation mean squared error of the memoryless straight-line predictor",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "ratio_val",
+     "label": "Best candidate's validation error divided by the memoryless predictor's",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "why_short",
+     "label": "Why a short memory horizon does badly on this task",
+     "hint": "choose one",
+     "options": [
+      "A memory horizon shorter than the delay no longer holds the input that must be recalled, so the model does little better than one without memory",
+      "A short horizon makes the model overfit",
+      "The order was too high",
+      "A short horizon always trains faster and therefore scores better"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "trained",
+     "label": "Parts NengoDL trained in this lab",
+     "hint": "choose every statement that applies",
+     "options": [
+      "Weights from the input to the hidden layer",
+      "Weights from the memory state to the hidden layer",
+      "Weights from the hidden layer to the readout",
+      "The memory matrices A and B",
+      "The memory horizon theta and the order"
+     ],
+     "kind": "multi",
+     "spec": ""
+    },
+    {
+     "id": "expect",
+     "label": "What to expect of the single test error",
+     "hint": "choose one",
+     "options": [
+      "About as good as the validation error, or somewhat worse: the winner was chosen for having a low validation error, which flatters it a little",
+      "Always better than the validation error",
+      "Exactly equal to the validation error",
+      "Unrelated to the validation error"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "The validation column of the candidate table lists each candidate's mean squared error on the 40 validation sequences. The smallest is the one asked for; the selected candidate is marked.",
+    "The memoryless predictor uses only the CURRENT input (the last step) to guess the input 10 steps ago. Its validation error is in the baseline table on the page, next to the line it fitted on the training sequences.",
+    "ratio = best candidate's validation MSE / baseline validation MSE. A ratio near 1 means the memory added nothing; near 0 means it explained almost everything.",
+    "The matrices A and B come from the LMU derivation with the chosen order and theta and were not trained; what NengoDL trained are the weights of the three connections that read x and m and write the output."
+   ],
+   "worked": "**The task.** After 30 steps the network must output the input it saw at step 19, that is 10 steps back. A model that only sees the current input cannot know it.\n\n**The memory.** The Legendre Memory Unit keeps m, the order-d Legendre coefficients of the last theta steps of input. In discrete time m(t+1) = A m(t) + B u(t), with A and B fixed by d and theta. Decoding the signal at lag tau back is u(t - tau) = the sum over i of P_i(tau / theta) times the i-th coefficient of m(t) (P_i are shifted Legendre polynomials). If tau > theta the lag lies outside the window and the decode extrapolates - it is not remembered.\n\n**Tiny example.** Order 1, theta = 4: m is a running average of the last 4 inputs, and the decoded value for every lag in the window is that average. With a window of 4 steps the input 10 steps ago is not in it, so it cannot be recalled.\n\n**Ratio.** ratio = best validation MSE / baseline validation MSE. With a best of 0.020 and a baseline of 0.60 the ratio would be 0.020 / 0.60 = 0.033 (your numbers will differ): the memory explains almost all of the variance that the memoryless model cannot. Sanity check: a ratio cannot be negative, and 1 means no help.\n\n**Trained and fixed.** NengoDL trained the input-to-hidden weights, the memory-to-hidden weights and the hidden-to-readout weights. A and B, the order, theta, the 16 hidden units and the delay were set by hand.\n\n**What to expect.** The test error should be about the validation error or somewhat worse, because the winner was chosen for a low validation error.\n\n**Limitation.** The test cases were used once, after the selection, to report. A small test set gives a wide uncertainty, one split of one synthetic task says nothing about real systems, and the file is self-reported: the course cannot verify that the script ran on your machine.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the validation tables and charts for your own result.",
+   "commit": false
+  },
+  "spa_judge": {
+   "mission": "CC5-M6",
+   "title": "Optimise a Semantic-Pointer Memory",
+   "prompt": "Answer from your own result (the one accepted above). All numbers are about the 40 VALIDATION cases; the test cases play no part here. (1) What is the best validation score among the candidates (cases right of 40)? (2) How many neurons per product ensemble does the selected candidate have? (3) By how many cases did training improve the selected candidate on the validation cases (trained minus untrained)? (4) How many validation cases were hard cases (the right answer is one of the look-alike fillers)? (5) How many of those did the selected candidate get right? (6) Which kind of case is harder for it? (7) How is the answer read from the output vector? (8) What should you expect of the one test score?",
+   "fields": [
+    {
+     "id": "evidence",
+     "label": "Accepted result evidence",
+     "hint": "",
+     "options": [],
+     "kind": "hidden",
+     "spec": ""
+    },
+    {
+     "id": "val_best",
+     "label": "Best validation score among the candidates (cases right of 40)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "selected_neurons",
+     "label": "Neurons per product ensemble of the selected candidate",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "gain",
+     "label": "Validation cases gained by training the selected candidate (trained minus untrained)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "val_hard_total",
+     "label": "Validation cases that are hard cases",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "val_hard_correct",
+     "label": "Hard validation cases the selected candidate gets right",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "harder",
+     "label": "Which cases the selected candidate finds harder",
+     "hint": "choose one",
+     "options": [
+      "The hard cases (a look-alike answer exists)",
+      "The easy cases",
+      "They score equally"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "read",
+     "label": "How the answer is read from the output vector",
+     "hint": "choose one",
+     "options": [
+      "The fault code whose pointer is most similar (highest cosine) to the output vector; the margin is the gap to the runner-up",
+      "The output element with the largest value",
+      "The fault code with the most neurons",
+      "Whichever code was stored first in the memory"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "expect",
+     "label": "What to expect of the single test score",
+     "hint": "choose one",
+     "options": [
+      "About the same as the validation score, or a little lower, and the hard cases are the likeliest to be missed",
+      "Higher than the validation score, because the test cases are easier",
+      "Exactly equal to the validation score",
+      "Always perfect after training"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "Read the candidate table: each row has its validation score, its untrained score and its neuron count. The selected one is marked.",
+    "A hard case is one whose right answer is filler 0, 1, 2 or 3: those come in look-alike pairs (cosine about 0.64 to 0.70). The per-kind table counts them.",
+    "Compare the two accuracies as fractions, not counts: hard-case accuracy = hard right / hard total, easy-case accuracy likewise.",
+    "The decision is a nearest-pointer rule: the output vector is compared with every fault code's pointer; the largest cosine wins and the margin is the gap to the runner-up."
+   ],
+   "worked": "**What is stored.** One 32-dimensional pointer T = ROLE0 (*) FILLER_a + ROLE1 (*) FILLER_b, where (*) is circular convolution, normalised to length 1. To ask 'what is at role q?' Nengo's CircularConvolution network convolves T with the approximate inverse of ROLE_q.\n\n**Tiny example (dimension 3 for illustration).** ROLE0 = (1, 0, 0) is the identity for convolution, so ROLE0 (*) F = F. Unbinding with the inverse of ROLE0 therefore returns F_a plus a cross term from the other binding, which is small when the vectors are nearly orthogonal. With 32 dimensions the cross term is small but not zero, and look-alike fillers (cosine 0.7) differ only in the remaining 30% - a sloppy output is closer to the twin.\n\n**Reading the output.** The answer is the filler whose pointer has the highest cosine similarity with the output; margin = top cosine - runner-up cosine. A small margin means a fragile answer.\n\n**Selection.** Candidates were trained on 120 cases and compared on the 40 validation cases; ties go to the model with fewer neurons. Gain = validation score trained - untrained. Hard accuracy = hard right / hard total; compare it with the easy accuracy.\n\n**What to expect.** About the validation score or a little lower, and the hard cases are the likeliest misses.\n\n**Limitation.** The test cases were used once, after the selection, to report. A small test set gives a wide uncertainty, one split of one synthetic task says nothing about real systems, and the file is self-reported: the course cannot verify that the script ran on your machine.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the validation tables and charts for your own result.",
+   "commit": false
+  },
+  "spatime_judge": {
+   "mission": "CC6-M7",
+   "title": "Hold a Memory Through Time",
+   "prompt": "Answer from your own result (the one accepted above). All numbers are about the 32 VALIDATION cases; the test cases play no part here. (1) What is the best validation score among the candidates (cases right of 32)? (2) What synaptic time constant (ms) does the selected candidate's memory have? (3) By how many cases did training improve the selected candidate on validation (trained minus untrained; zero is a possible answer)? (4) How many of the validation cases with a LONG delay and a distractor does the selected candidate get right? (5) And of the SHORT delay, no distractor cases? (6) Which condition is hardest for the selected candidate on validation? (7) Why does a longer delay with a distractor hurt? (8) What should you expect of the one test score?",
+   "fields": [
+    {
+     "id": "evidence",
+     "label": "Accepted result evidence",
+     "hint": "",
+     "options": [],
+     "kind": "hidden",
+     "spec": ""
+    },
+    {
+     "id": "val_best",
+     "label": "Best validation score among the candidates (cases right of 32)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "selected_tau",
+     "label": "Synaptic time constant of the selected candidate's memory (ms)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "gain",
+     "label": "Validation cases gained by training the selected candidate (trained minus untrained)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "val_long_dist",
+     "label": "Right answers on validation cases with a long delay and a distractor",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "val_short_clean",
+     "label": "Right answers on validation cases with a short delay and no distractor",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "hardest",
+     "label": "The hardest condition for the selected candidate on validation",
+     "hint": "choose one",
+     "options": [
+      "Short delay, no distractor",
+      "Short delay, with distractor",
+      "Long delay, no distractor",
+      "Long delay, with distractor"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "why",
+     "label": "Why a longer delay with a distractor hurts",
+     "hint": "choose one",
+     "options": [
+      "The memory leaks: the stored pointer decays and is blurred by later events, so the longer the delay and the more events, the less of the original binding survives",
+      "Longer delays make the cue harder to read",
+      "The query role changes during a long delay",
+      "Recurrent connections cannot store anything"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "expect",
+     "label": "What to expect of the single test score",
+     "hint": "choose one",
+     "options": [
+      "About the same as the validation score, or a little lower; the long-delay cases with a distractor are the likeliest to be missed",
+      "Higher than the validation score for every condition",
+      "Exactly equal to the validation score",
+      "Unrelated to the validation score"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "The condition table counts validation cases and right answers for each combination of delay (short 20 ms, long 60 ms) and distractor (none, one).",
+    "Gain is the selected candidate's trained validation score minus its untrained validation score. It can be zero: training is not guaranteed to help on every split.",
+    "Hardest = lowest right/total fraction among the four conditions. Compare fractions, not raw counts, if the totals differ.",
+    "The memory is a leaky store: each later event is added into the same vector and the older content decays with the memory's time constant, so more events and more time leave less of the original binding."
+   ],
+   "worked": "**The story.** A fault code is bound to a role and held in a memory ensemble; after a delay (20 ms or 60 ms), possibly after a distractor event written into the same memory, a query names a role and the model must unbind the right fault code.\n\n**Why time matters.** The stored pointer is not frozen: a recurrent memory with synaptic time constant tau holds a decaying copy. Each later event is added to the same vector, so the original binding is both smaller and blurred by a distractor. Illustration: if the original signal decays like exp(-t / tau) and the distractor adds an equally large term, then at 60 ms the original share of the vector is smaller than at 20 ms, and the unbound output is closer to the wrong pointer more often.\n\n**Reading the table.** Per condition: right answers / cases. The hardest condition is the one with the lowest fraction. Gain = trained validation score - untrained validation score; zero means training did not change the validation score for this candidate - an honest, possible outcome.\n\n**The time-indexed trace.** After a pass the page shows, for one held-out test sequence, how similar the memory and the output are to the correct filler as time passes, so you can see the content fade through the delay and recover at the query.\n\n**What to expect.** About the validation score or a little lower; the long-delay cases with a distractor are the likeliest misses.\n\n**Limitation.** The test cases were used once, after the selection, to report. A small test set gives a wide uncertainty, one split of one synthetic task says nothing about real systems, and the file is self-reported: the course cannot verify that the script ran on your machine.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the validation tables and charts for your own result.",
+   "commit": false
+  },
+  "speech_judge": {
+   "mission": "CC15-M7",
+   "title": "Choose the Features, Then Test Once",
+   "prompt": "Use the controls above on the VALIDATION clips only; the test clips play no part in these answers. Configurations A to F are listed in the table above; all use the fitting clips to build the model and the validation clips to score it. (1) How many of the 60 validation clips does configuration A get right? (2) And configuration C? (3) Configurations C and E differ only in standardisation: how many more validation clips does C get right than E (a negative number if E is better)? (4) Which configuration does the selection rule pick? (5) How many validation clips does that configuration get right? (6) Which digit has the lowest validation recall for that configuration (if two digits tie, give the lower one)? (7) The recording 5_theo_10.wav has 2201 samples: how many frames of 200 samples, 80 apart, does it contain? (8) Why must the standardisation statistics come from the fitting clips only? (9) What is the justified limitation of the test result?",
+   "fields": [
+    {
+     "id": "val_A",
+     "label": "Validation clips right with configuration A (of 60)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "val_C",
+     "label": "Validation clips right with configuration C (of 60)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "std_gain",
+     "label": "Validation clips right with C minus validation clips right with E",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "best",
+     "label": "The configuration the selection rule picks",
+     "hint": "choose one",
+     "options": [
+      "A: frame energy and zero crossings, 4 time slices, nearest centroid, standardised",
+      "B: log mel energies (16 bands), 4 slices, nearest centroid, standardised",
+      "C: cepstral coefficients (16 bands), 4 slices, nearest centroid, standardised",
+      "D: cepstral coefficients (16 bands), 4 slices, 3 nearest neighbours, standardised",
+      "E: cepstral coefficients (16 bands), 4 slices, nearest centroid, NOT standardised",
+      "F: cepstral coefficients (24 bands), 6 slices, 3 nearest neighbours, standardised"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "best_val",
+     "label": "Validation clips right with that configuration (of 60)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "worst_digit",
+     "label": "Digit with the lowest validation recall for that configuration (ties: the lower digit)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "fixed_frames",
+     "label": "Frames in 5_theo_10.wav (2201 samples)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "why_fit_only",
+     "label": "Why the standardisation statistics come from the fitting clips only",
+     "hint": "choose one",
+     "options": [
+      "Statistics that include validation or test clips let information about those clips leak into the model, so their scores would be optimistic",
+      "The fitting clips are the only ones with a label, so only they can be averaged",
+      "Standardising with a different mean would change which digit a clip contains",
+      "Validation and test clips are too short to have a mean"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "limit",
+     "label": "The justified limitation of the test result",
+     "hint": "choose one",
+     "options": [
+      "The same three speakers are in the fitting, validation and test clips, so a high score does not show that the model works for a new voice, for other words or for continuous speech",
+      "A test score above 90 % proves the model recognises any speaker saying any digit",
+      "Ten digits are enough to show that the model understands spoken language",
+      "Choosing the configuration with the best test score is fine because the test clips are held out"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "Set the controls to the configuration you are asked about, then read the validation count (not the test one). The table of six fixed configurations lists them in one place.",
+    "A negative difference is allowed. Standardising puts every feature on the same scale before distances are computed; whether that helps depends on the features.",
+    "The selection rule is fixed: highest validation accuracy, ties to fewer features, then the one listed first. Then read the per-digit bars for that configuration and take the shortest bar (the lower digit if two are equal).",
+    "Frames = 1 + floor((n - 200) / 80). With n = 2201: 1 + floor(2001 / 80). The last partial frame is dropped.",
+    "If the standardising mean and deviation included validation or test clips, those clips would have helped to set the scale the model sees - an information leak that makes their scores look better than they are."
+   ],
+   "worked": "**Selection by validation.** Six configurations were built from the 180 fitting clips and scored on the 60 validation clips. The rule, fixed beforehand: highest validation accuracy; ties go to fewer features, then to the one listed first. The test clips (60) were scored once, afterwards.\n\n**Frames.** A clip of n samples has 1 + floor((n - 200) / 80) frames of 200 samples every 80 samples. For n = 2201: 1 + floor(2001 / 80) = 1 + 25 = 26. Sanity check: 25 hops of 80 plus one 200-sample frame spans 2200 samples, one fewer than the clip.\n\n**Per-digit recall.** Recall of a digit = clips of that digit recognised / clips of that digit (6 validation clips per digit here). With 6 clips per digit one miss lowers a digit's recall to 0.83, so ties are common; the rule takes the lower digit.\n\n**Standardisation.** For each feature, z = (value - mean of the fitting clips) / deviation of the fitting clips. Validation and test clips are transformed with the fitting numbers; if they were included, their scores would be optimistic.\n\n**Limitation.** All three speakers appear in the fitting, validation and test clips (the split is by recording index, as in the upstream dataset's convention), the vocabulary is ten words and the clips are isolated: the result is about this small exercise, not about speech recognition in general. A 60-clip test result also carries a wide interval (the page shows its 95 % Wilson interval).",
+   "pass_message": "Validated - your answers are stored in the lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the validation counts, the per-digit bars and the frame formula.",
+   "commit": false
+  },
+  "edge_judge": {
+   "mission": "CC15-M8",
+   "title": "Measure Before You Claim",
+   "prompt": "These questions use a FIXED scenario and the fixed network, not your machine: your own file only has to be accepted above. A hypothetical implementation X was timed in 8 blocks of 256 examples; the block times were 118,000, 121,000, 119,500, 150,000, 118,800, 120,200, 119,000, 123,000 ns. Another implementation Y has a median block time of 61,000 ns. Use linear interpolation for percentiles. (1) What is X's median block time, in microseconds? (2) Its average latency per example, in nanoseconds, derived from the median? (3) The 95th percentile of X's block times, in microseconds? (4) How many times longer is X's median block than Y's? (5) In the course's pruned network, how many hidden units are still evaluated (the table above lists the weights; a unit is skipped when its input or its output weight is zero)? (6) How many bytes does the 8-bit variant store (16 weights of one byte, one 8-byte scale for each of the two tensors, 9 biases of 8 bytes)? (7) By how much, at most, does the 8-bit variant's output differ from the dense 64-bit output on the 256 inputs? (8) And the variant with 4 weights zeroed? (9) What does a p95 of block times mean? (10) Why did zeroing weights in NumPy not speed it up? (11) Which statements do your timings NOT establish? (12) How do EU and measured time relate?",
+   "fields": [
+    {
+     "id": "evidence",
+     "label": "Accepted result evidence",
+     "hint": "",
+     "options": [],
+     "kind": "hidden",
+     "spec": ""
+    },
+    {
+     "id": "scn_median",
+     "label": "Median block time of X (microseconds)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "scn_per_example",
+     "label": "Average latency per example of X, from the median (nanoseconds)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "scn_p95",
+     "label": "95th percentile of X's block times (microseconds)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "scn_ratio",
+     "label": "X's median block time divided by Y's",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "units_kept",
+     "label": "Hidden units still evaluated in the pruned network",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "int8_bytes",
+     "label": "Bytes stored by the 8-bit variant",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "quant_error",
+     "label": "Largest output difference of the 8-bit variant from the dense 64-bit output",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "zeroed_error",
+     "label": "Largest output difference of the variant with 4 weights zeroed",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "p95_meaning",
+     "label": "What a p95 of block times is",
+     "hint": "choose one",
+     "options": [
+      "The 95th percentile of the recorded block times: 19 of 20 blocks took no longer; it is not the tail latency of single requests",
+      "The time that the slowest 5 % of single examples took",
+      "95 % of the median block time",
+      "The time after which the program is guaranteed to have finished"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "zeros_numpy",
+     "label": "Why zeroing weights in NumPy did not make it faster",
+     "hint": "choose one",
+     "options": [
+      "The NumPy code still multiplies every stored value, zeros included; a speed-up needs a code path that skips them, and the skipping must cost less than it saves",
+      "Zero weights make NumPy multiply twice as slowly",
+      "NumPy cannot store zeros",
+      "Pruning only changes the accuracy, never the number of operations"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "not_established",
+     "label": "What your timings do NOT establish",
+     "hint": "choose every statement that applies",
+     "options": [
+      "That the pruned variant would also be faster on a different device",
+      "The energy in joules that any implementation uses",
+      "That the file was produced by a real run on the machine it names",
+      "That the block times in the file recompute to the medians it states",
+      "That the 8-bit variant's outputs differ from the dense outputs by the listed amount"
+     ],
+     "kind": "multi",
+     "spec": ""
+    },
+    {
+     "id": "eu_vs_time",
+     "label": "How the energy proxy (EU) and measured time relate",
+     "hint": "choose one",
+     "options": [
+      "EU is an assumed, normalised cost per operation chosen for teaching, these timings are seconds measured on one machine, and neither is physical energy",
+      "EU are joules and the timings are an estimate of them",
+      "The timings are an estimate of EU, which is the measured quantity",
+      "Both are measured power, one for the chip and one for the program"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "Sort the block times first. With 8 values the median is the mean of the 4th and 5th. The p95 sits at position (8 - 1) x 0.95 = 6.65 counting from 0: interpolate between the 7th and 8th sorted values.",
+    "Per example = median block / 256. Ratio = X's median / Y's median (both in the same unit).",
+    "A hidden unit is skipped when its input weight or its output weight is zero. The pruned network has 12 non-zero weights; count the units for which both weights are non-zero. The tables above list stored bytes and output differences for every implementation.",
+    "A model's file size and its operation count describe the model; the stopwatch describes one program on one machine. Zeros in a dense array are still multiplied unless the code skips them."
+   ],
+   "worked": "**Percentiles by linear interpolation.** Sort the n block times; the p-th percentile sits at position (n - 1) p (counting from 0) and is interpolated between the two neighbouring sorted values. For the 8 hypothetical blocks: sorted 118 000, 118 800, 119 000, 119 500, 120 200, 121 000, 123 000, 150 000 ns. Median: position 3.5 -> (119 500 + 120 200) / 2 = 119 850 ns = 119.85 us. p95: position 6.65 -> 123 000 + 0.65 x (150 000 - 123 000) = 140 550 ns = 140.55 us. Average per example: 119 850 / 256 = 468.2 ns. Ratio to Y: 119 850 / 61 000 = 1.96. Sanity check: the median lies between the smallest and largest block, the p95 between the median and the largest, and one slow block (150 000 ns) moved the p95 far more than the median.\n\n**The network.** Pruning 4 of 16 weights zeroed the output weights of hidden units 0, 1, 5 and 7, so only 4 units are evaluated (8 multiply-adds per example instead of 16). The 8-bit variant stores 16 x 1 byte + 2 x 8 bytes (scales) + 9 x 8 bytes (biases) = 104 bytes against 200 for the dense 64-bit network.\n\n**What timings do and do not say.** They say how long one program took on one machine in one run, with the run-to-run variation shown. They do not say how fast another device is, whether the file came from a genuine run, or how many joules were used. The energy proxy (EU) of the energy lab is a different thing again: assumed costs per operation, not a measurement of anything.\n\n**Limitation.** One tiny network, one machine, plain Python and NumPy; a self-reported file the course cannot verify.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the sorted block times, the interpolation positions and the tables of model facts.",
+   "commit": false
+  },
+  "speaker_judge": {
+   "mission": "CC15-M7",
+   "title": "Same Voices or New Voices",
+   "prompt": "These questions are about how the two evaluations are built, not about a result: no unseen-speaker clip has been scored yet, and nothing below depends on how well the model does on them. Use the table of speakers and clips above. (1) How many speakers appear in both the fitting clips and the recording-split test clips? (2) How many appear in both the fitting clips and the unseen-speaker test clips? (3) How many clips does the unseen-speaker test contain? (4) How many of them are of each digit? (5) Which clips choose the configuration that will be tested? (6) If the accuracy on unseen speakers turns out lower than on the recording split, what is justified? (7) If the two accuracies turn out equal, what could you conclude? (8) Which limitation applies to this comparison, whatever the numbers?",
+   "fields": [
+    {
+     "id": "overlap_record",
+     "label": "Speakers in both the fitting clips and the recording-split test clips",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "overlap_new",
+     "label": "Speakers in both the fitting clips and the unseen-speaker test clips",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "new_clips",
+     "label": "Clips in the unseen-speaker test",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "new_per_digit",
+     "label": "Unseen-speaker clips of each digit",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "selection",
+     "label": "Which clips choose the configuration that is tested",
+     "hint": "choose one",
+     "options": [
+      "The validation clips of the three development speakers only; no unseen-speaker clip took part in choosing it",
+      "Both the validation clips and the unseen-speaker clips, because the more clips the better the choice",
+      "The unseen-speaker clips, because they are the honest test and the validation clips are too few",
+      "The recording-split test clips, because they were never used to fit the model"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "lower",
+     "label": "What a lower unseen-speaker accuracy justifies",
+     "hint": "choose one",
+     "options": [
+      "The model relied partly on voices it had already heard; the size of the gap is uncertain with 90 clips and three voices, and it says nothing about other voices or conditions",
+      "The model is wrong for all new speakers and must be rebuilt",
+      "The unseen speakers were recorded badly, so the difference can be ignored",
+      "The difference proves that accents, not the model, cause the errors"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "same",
+     "label": "What equal accuracies would allow you to conclude",
+     "hint": "choose one",
+     "options": [
+      "That these three unseen voices were recognised about as well as the familiar ones - not that the model is robust to every speaker, accent, microphone or noise",
+      "That the model generalises to every speaker",
+      "That the split by recording was already a test on new voices",
+      "That more unseen speakers would give exactly the same accuracy"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "limit",
+     "label": "The limitation that applies whatever the numbers",
+     "hint": "choose one",
+     "options": [
+      "Six male speakers from one dataset, ten isolated digits and clean recordings: the result says nothing about other demographics, noisy audio, an open vocabulary or continuous speech",
+      "Ninety clips are enough to establish the accuracy for any new speaker to within one clip",
+      "The unseen-speaker split makes the comparison a proof of real-world speech recognition",
+      "The only limitation is that the clips are short"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "Count speakers, not clips: read which speakers have clips in the fitting column and in each test column of the table above.",
+    "The unseen-speaker clips of each speaker are listed per speaker; every speaker has the same number of clips of every digit.",
+    "The configuration is chosen before the unseen speakers are scored, from validation clips that belong to the development speakers. A score you may not use to choose cannot also be the selection data.",
+    "A gap between two accuracies measured on 60 and 90 clips carries wide intervals, and both sets of voices are a handful of people."
+   ],
+   "worked": "**Two evaluations.** The recording split tests the model on *other recordings of the same three voices* it was fitted on: the speakers overlap completely (3 of 3). The unseen-speaker test uses george, lucas and yweweler, who appear in no fitting, validation or recording-split clip (0 of 3 overlap). It has 3 speakers x 10 digits x 3 recordings = 90 clips, 9 of each digit.\n\n**Selection.** The configuration (feature family, time slices, bands, standardisation, classifier) is chosen on the validation clips of the development speakers by a rule fixed beforehand; the standardisation statistics come from the fitting clips only. The unseen-speaker clips are scored once, afterwards, for reporting. Using their score to choose would make them selection data, and the comparison would no longer be a test on unseen voices.\n\n**Reading a difference.** A lower unseen-speaker accuracy suggests the model leaned on familiar voices; with 90 clips the Wilson interval is wide, so the size of the gap is uncertain. Equal accuracies would show that these three voices were handled as well, nothing more. Sanity check: 90 clips / 10 digits = 9; a speaker cannot be in the fitting clips and in a test of unseen speakers.\n\n**Limitation.** All six speakers are male, four have a non-American accent, the clips are clean isolated digits from one dataset: nothing here speaks to other demographics, noise, open vocabulary or continuous speech.",
+   "pass_message": "Validated - your answers are stored in the lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the table of speakers and clips and what each evaluation uses.",
+   "commit": false
+  },
+  "spatune_judge": {
+   "mission": "CC6-M7",
+   "title": "Give the Optimiser Enough Data",
+   "prompt": "Answer from your own result (the one accepted above). The numbers are VALIDATION numbers: the candidates were compared on the 32 validation sequences; the 32 test sequences play no part here. C1 and C2 differ only in the number of extra training sequences. (1) What is the best validation score among the candidates (cases right of 32)? (2) How many extra training sequences does the selected candidate have? (3) What synaptic time constant (ms) does it have? (4) By how many cases did training change the selected candidate's validation score (trained minus untrained; zero or negative is possible)? (5) How many validation sequences does C1 get right? (6) How many more does C2 get right than C1 (negative if fewer)? (7) What explains a validation score that stays flat or falls while the training loss improves? (8) What does the C1-C2 comparison support? (9) What should you expect of the one test score?",
+   "fields": [
+    {
+     "id": "evidence",
+     "label": "Accepted result evidence",
+     "hint": "",
+     "options": [],
+     "kind": "hidden",
+     "spec": ""
+    },
+    {
+     "id": "val_best",
+     "label": "Best validation score among the candidates (cases right of 32)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "selected_extra",
+     "label": "Extra training sequences of the selected candidate",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "selected_tau",
+     "label": "Synaptic time constant of the selected candidate (ms)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "gain",
+     "label": "Validation cases gained by training the selected candidate (trained minus untrained)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "val_c1",
+     "label": "Validation cases C1 gets right (of 32)",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "data_effect",
+     "label": "Validation cases C2 gets right minus validation cases C1 gets right",
+     "hint": "a number (decimals or a fraction such as 3/8 are fine)",
+     "options": [],
+     "kind": "number",
+     "spec": ""
+    },
+    {
+     "id": "why",
+     "label": "What explains validation accuracy that stays flat or falls while the training loss improves",
+     "hint": "choose one",
+     "options": [
+      "The optimiser fits the 96 training sequences (accuracy near 100 %) without improving on new ones, so validation accuracy can stay flat or fall while the training loss improves",
+      "The optimiser ignores the memory time constant, so training can only make the model worse",
+      "Validation sequences are always harder than training sequences, so accuracy must fall",
+      "A lower loss always means more correct answers, so a fall in validation accuracy can only be measurement noise"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "claim",
+     "label": "What the C1-C2 comparison supports",
+     "hint": "choose one",
+     "options": [
+      "It is evidence about the amount of training data for this task, network and seed; other seeds would show how stable it is, and the test score only reports",
+      "Because the selected candidate has the best validation score, it will also have the best test score",
+      "The test sequences show which amount of training data is best, so they may be used to choose it",
+      "One run proves that more training data always improves every memory model"
+     ],
+     "kind": "choice",
+     "spec": ""
+    },
+    {
+     "id": "expect",
+     "label": "What to expect of the single test score",
+     "hint": "choose one",
+     "options": [
+      "About the same as the validation score, or a little lower; the long-delay cases with a distractor are the likeliest to be missed",
+      "Higher than the validation score for every condition",
+      "Exactly equal to the validation score",
+      "Unrelated to the validation score"
+     ],
+     "kind": "choice",
+     "spec": ""
+    }
+   ],
+   "hints": [
+    "Each row of the candidate table gives the validation score before training (untrained) and after training; the selected candidate is marked. C1 is the regime of the previous G4 stage: only the 96 training sequences.",
+    "Gain is the selected candidate's trained validation score minus its untrained one; it can be zero or negative. The data effect compares two different candidates, C2 and C1, on the validation sequences.",
+    "Look at the training score column next to the validation column: a model can fit the sequences it trains on very well and still be no better on new ones.",
+    "One run with one seed supports a statement about that run; the test result is only reported and cannot choose anything."
+   ],
+   "worked": "**The diagnosis that came first.** In the previous G4 stage the optimiser started from a hand-designed memory that already scored well, and training on 96 sequences pushed the training accuracy to 96 of 96 while the validation accuracy stayed put or fell. The hypothesis, stated before this lab was tuned: with 96 sequences the optimiser is data-starved - it fits those sequences without improving on new ones - so more training sequences from the same generator should remove the fall.\n\n**The test of it.** C1 and C2 are identical except for the extra training sequences (C1: none, as before; C2: new sequences from the same generator, never equal to a validation or test sequence). The data effect is C2's validation score minus C1's. The validation squared error to the correct code's pointer, which is what the optimiser actually minimises, is reported by the script for every candidate before and after training; it is not recomputable by the course, so it is shown as reported.\n\n**Reading a gain.** Gain = trained validation score - untrained validation score. A small or zero gain on accuracy is not a failed run when the untrained memory is already near the ceiling of 32; the squared error shows what training did to the quantity it optimises.\n\n**What it supports.** A comparison of two candidates on 32 validation sequences, for this task, network and seed. Repeating with other seeds shows how stable the effect is; the test score is reported once and chooses nothing.\n\n**Limitation.** One synthetic task, one small network, 32 validation sequences and a self-reported result the course cannot verify.",
+   "pass_message": "Validated - that evidence is stored in your lab bench record.",
+   "requires": [],
+   "prediction": false,
+   "boundary": [],
+   "wrong": "At least one answer is not right - recheck the validation columns of the candidate table and the C1 and C2 rows.",
+   "commit": false
+  }
+ }
+}

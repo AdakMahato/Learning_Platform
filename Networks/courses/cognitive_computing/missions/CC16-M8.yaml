@@ -1,0 +1,105 @@
+id: CC16-M8
+type: capstone
+arc: Arc 16 — Deep QA and the Cognitive Systems Trial · IBM Watson as a case study, local Deep Question Answering, evidence scoring, confidence estimation, and integrated capstone
+experience_number: '16.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: The Cognitive Systems Trial
+short_description: A new pump station, pump 9, with a dossier Aster has never read, reports a vibration anomaly at 21 seconds. Assemble the smallest sufficient Aster system from the course's components, trace raw observations to a decision and an answer, find where the QA component is confidently wrong, and defend the resource choice.
+difficulty: advanced
+estimated_time: 28
+objectives:
+- Case-intake facts, a minimal sufficient component set with cost, a fused incident probability and decision, QA answers with one withheld, a schedule count, a resource comparison, failure and abstention behaviour and a committed trace.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC16-M8-S1
+  title: An Unfamiliar Case
+  component: cc16_trial_lab
+  require_completion: true
+  config:
+    stage: CC16-M8-S1
+    view: case
+    intro: State what is new about pump 9.
+- type: visualization
+  design_id: CC16-M8-S2
+  title: Which Components Does the Case Need?
+  component: cc16_trial_lab
+  require_completion: true
+  config:
+    stage: CC16-M8-S2
+    view: components
+    intro: Select the cheapest sufficient set.
+- type: visualization
+  design_id: CC16-M8-S3
+  title: From Observations to a Decision
+  component: cc16_trial_lab
+  require_completion: true
+  config:
+    stage: CC16-M8-S3
+    view: fusion
+    intro: Fuse the two pieces of evidence.
+- type: visualization
+  design_id: CC16-M8-S4
+  title: Ask the Dossier Two Questions
+  component: cc16_trial_lab
+  require_completion: true
+  config:
+    stage: CC16-M8-S4
+    view: dossier_qa
+    intro: Run QA and decide what to release.
+- type: visualization
+  design_id: CC16-M8-S5
+  title: Schedule the Inspection
+  component: cc16_trial_lab
+  require_completion: true
+  config:
+    stage: CC16-M8-S5
+    view: schedule
+    intro: Count feasible assignments under constraints.
+- type: visualization
+  design_id: CC16-M8-S6
+  title: Defend the Resource Choice
+  component: cc16_trial_lab
+  require_completion: true
+  config:
+    stage: CC16-M8-S6
+    view: resources
+    intro: Compare alternatives by estimated cost and demand coverage.
+- type: visualization
+  design_id: CC16-M8-S7
+  title: When a Component Is Missing or Unsure
+  component: cc16_trial_lab
+  require_completion: true
+  config:
+    stage: CC16-M8-S7
+    view: degrade
+    intro: Describe the degraded behaviour.
+- type: visualization
+  design_id: CC16-M8-S8
+  title: Commit the Trial Trace
+  component: cc16_trial_lab
+  require_completion: true
+  config:
+    stage: CC16-M8-S8
+    view: commit
+    intro: Assemble the raw-to-answer trace and refuse if evidence is missing.
+- type: visualization
+  design_id: CC16-M8-D1
+  title: Pick the Tool, Then Prove It
+  component: ccdepth_lab
+  require_completion: true
+  added_in: depth-gap
+  config:
+    stage: CC16-M8-D1
+    view: integrate
+    intro: 'Choose between the course''s analytics tools for five workloads using numbers from their own engines, and commit the record of the depth stages you completed.'
+- type: completion
+  title: Trial Complete
+  content: '✓ Calculated: the minimal sufficient set (cbr, csp, fuse, image, qa, rules, stream) costs 67 ms (estimated); evidence odds 0.0526 x 4 x 3 = 0.6316 -> p = 0.3871 < 0.6 -> monitor; QA answered Mehta and the limit question was withheld although the pipeline''s output `21` had coverage 1.0000; 4 feasible inspection schedules, 2 after fixing Mehta on Tuesday.
+
+
+    ✓ Interpretation: the right system is the smallest one that covers the demands, and its answers carry a trace and their own limits.
+
+
+    ✓ Limitation: declared likelihood ratios, estimated costs, a six-passage dossier. Course capstone complete.'

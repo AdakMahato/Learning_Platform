@@ -1,0 +1,137 @@
+id: CAX-9.7
+type: investigation
+arc: Arc 9 — Why Is This Machine Faster?
+experience_number: '9.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Not Every Optimization Matters
+short_description: Make one part of the machine 10× faster. Predict the whole-program speedup. Watch it fail to deliver - then derive Amdahl's Law as the precise explanation, not a formula dropped from nowhere.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - CAX-9.6
+objectives:
+  - Predict and observe a dramatic-sounding local speedup failing to translate into a proportional whole-program speedup.
+  - Derive Amdahl's Law from first principles rather than accept it as a stated formula.
+  - Distinguish the fraction of execution TIME an optimization affects from the fraction of INSTRUCTIONS it touches.
+  - Evaluate a change that improves one CPI term while worsening another, using the full CPU-time chain.
+concepts:
+  - Speedup
+  - Amdahl's Law
+  - Improved Fraction
+stages:
+  - type: visualization
+    title: "Make the Arithmetic Unit 10× Faster - How Much Faster Is the Whole Program?"
+    component: amdahl_lab
+    require_completion: true
+    config:
+      instance_id: cax9_7_failed
+      mode: failed_optimization
+      improved_fraction: 0.10
+      improvement_factor: 10.0
+
+  - type: text
+    title: "That Gap Needs an Exact Explanation"
+    content: >
+      A 10× local speedup barely moved the whole program. That gap isn't a rounding error - it has an exact
+      mathematical shape. Derive it.
+
+  - type: visualization
+    title: "Deriving Amdahl's Law"
+    component: amdahl_lab
+    require_completion: true
+    config:
+      instance_id: cax9_7_derivation
+      mode: derivation
+
+  - type: visualization
+    title: "Worked Example: f = 0.40, s = 5"
+    component: amdahl_lab
+    require_completion: true
+    config:
+      instance_id: cax9_7_worked
+      mode: worked_example
+      improved_fraction: 0.40
+      improvement_factor: 5.0
+
+  - type: concept
+    title: "Amdahl's Law"
+    content: >
+      **Overall Speedup = 1 / ((1 − f) + f/s)**, where f is the fraction of ORIGINAL execution TIME an optimization
+      affects, and s is how much faster that fraction becomes. As s grows without bound, speedup approaches a hard
+      ceiling: **1 / (1 − f)** - set entirely by the unchanged fraction.
+    sections:
+      - title: "The failed optimization, now exact"
+        content: "f=0.10, s=10 gives speedup ≈ 1.10× - not 10×. The 90% untouched fraction dominates the result."
+
+  - type: visualization
+    title: "The Speedup Ceiling"
+    component: amdahl_lab
+    require_completion: true
+    config:
+      instance_id: cax9_7_slider
+      mode: infinite_limit_slider
+      improved_fraction: 0.5
+
+  - type: text
+    title: "The Fraction Trap"
+    content: >
+      Amdahl's f is measured in TIME, never in instruction count. A minority of instructions can dominate execution
+      time if each one is expensive enough - test this directly before trusting any "X% of instructions" claim again.
+
+  - type: visualization
+    title: "20% of Instructions ≠ 20% of Time"
+    component: amdahl_lab
+    require_completion: true
+    config:
+      instance_id: cax9_7_fraction
+      mode: time_vs_instruction_fraction
+      total_instructions: 1000
+      pct_multiply_divide: 0.20
+      cycles_simple: 1
+      cycles_muldiv: 20
+
+  - type: text
+    title: "Amdahl Meets the Full CPU-Time Chain"
+    content: >
+      A change rarely affects only one clean fraction of time in isolation - it can improve one CPI term while
+      quietly worsening another (a longer cycle time, say). The full IC × CPI × cycle-time chain, not Amdahl alone,
+      has to settle whether it's still worth it.
+
+  - type: visualization
+    title: "One Change, Two Effects - Still Worth It?"
+    component: amdahl_lab
+    require_completion: true
+    config:
+      instance_id: cax9_7_multivar
+      mode: multi_variable_tradeoff
+      improved_misprediction_rate: 0.05
+      clock_rate_penalty_factor: 0.98
+
+  - type: choice
+    question: "Which of these is the SAFEST general lesson from this entire experience?"
+    options:
+      - "A 5× faster component always makes the whole program at least somewhat close to 5× faster"
+      - "The unchanged fraction of a program's time places a hard ceiling on total speedup, no matter how extreme the local improvement - and any local change must be re-checked against the full CPU-time equation, not judged in isolation"
+      - "Amdahl's Law only applies to arithmetic units, not to other kinds of optimization"
+    correct: 1
+    explanation: >
+      Every task in this experience pointed at the same conclusion: the untouched fraction of time, and any
+      side-effects on other terms, both limit how much a local win actually delivers globally.
+
+  - type: completion
+    title: "Not Every Impressive-Sounding Win Is a Real One"
+    content: >
+      ✓ Watched a dramatic local speedup fail to deliver a proportional whole-program speedup, then derived exactly why
+
+
+      ✓ Derived Amdahl's Law from first principles and worked a full numerical example
+
+
+      ✓ Distinguished time fraction from instruction-count fraction with a concrete counterexample
+
+
+      ✓ Evaluated a multi-term tradeoff using the full CPU-time chain, not Amdahl in isolation
+
+
+      Continuing this investigation: **Make the Machine Faster** - the capstone.

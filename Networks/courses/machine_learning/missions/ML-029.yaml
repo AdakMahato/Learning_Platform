@@ -1,0 +1,86 @@
+id: ML-029
+
+type: investigation
+
+section: "Arc 2 — The Language of Data"
+
+title: "Read the Shape of the Data"
+
+short_description: "You know the center and the spread. Is that actually enough to understand a dataset?"
+
+difficulty: intermediate
+
+estimated_time: 20
+
+prerequisites: []
+
+objectives:
+  - "Recognize symmetric, right-skewed, left-skewed, and multi-modal distribution shapes."
+  - "Explain why delivery-time data often skews right, without overgeneralizing to all data."
+
+concepts:
+  - "Distribution"
+  - "Mean"
+  - "Median"
+
+stages:
+  - type: text
+    title: "Is Center and Spread Enough?"
+    content: >
+      You now know how to find the center (mean, median, mode) and the spread (range, variance,
+      standard deviation) of a dataset. **Is that enough to actually understand it?**
+
+
+      Look at the four shapes below.
+
+  - type: visualization
+    title: "Switch between the four shapes"
+    component: ml_distribution_viewer
+    require_completion: true
+    config:
+      instance_id: ml029_shapes
+
+  - type: concept
+    title: "Distribution"
+    content: >
+      What you just switched between has a name.
+    sections:
+      - title: "Distribution"
+        content: "A distribution describes how observations are spread across possible values - not just where the center is, or how far things spread, but the actual shape of that spread."
+
+  - type: text
+    title: "Why Delivery Times Often Skew Right"
+    content: >
+      DashDrop's own delivery times tend to look like shape B - **right-skewed**: many deliveries
+      cluster in a normal range, with a smaller number stretching out to unusually long times.
+
+
+      This makes sense: most deliveries go smoothly, but traffic, weather, or a wrong turn can
+      occasionally add a lot of extra time - rarely the reverse (a delivery almost never finishes
+      in negative time). This is a real, common pattern in delivery-time data - **not** a claim
+      that all delivery-time data everywhere is always right-skewed.
+
+  - type: text
+    title: "Look Again"
+    content: >
+      Switch back to the right-skewed shape (B) if you're not already there.
+
+  - type: question
+    question: "For a right-skewed distribution like this one: where are most observations, where is the 'tail,' and would you expect the mean to be higher or lower than the median?"
+    feedback: >
+      Most observations cluster on the low end; the tail stretches out toward high values. The few
+      very high values pull the mean upward more than the median (which barely notices them) -
+      so for a right-skewed distribution, the mean is typically higher than the median. This is
+      exactly the same effect you saw directly in The Average Can Lie.
+
+  - type: completion
+    title: "You Can Read a Distribution's Shape"
+    content: >
+      ✓ Symmetric, right-skewed, left-skewed, and multi-modal shapes, distinguished
+
+      ✓ Why delivery times commonly skew right
+
+      ✓ Where mean and median tend to sit relative to each other in a skewed distribution
+
+
+      Next up: **Find the Strange One**

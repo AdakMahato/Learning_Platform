@@ -1,0 +1,111 @@
+id: TOC-9.6
+type: puzzle
+arc: Arc 9 — Give It a Stack
+experience_number: '9.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 7
+title: How Does a PDA Accept?
+short_description: Final-state and empty-stack acceptance are two independent conventions, never interchangeable - run real machines under both, then inspect the full formal 7-tuple.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-9.5
+objectives:
+  - Distinguish final-state acceptance from empty-stack acceptance, and confirm the three underlying conditions are independent.
+  - Classify configurations across all four combinations of stack-empty and state-accepting.
+  - Run real machines under both acceptance conventions, including a genuinely nondeterministic one.
+  - Inspect the formal PDA 7-tuple and map a real transition to δ(q, a, X).
+concepts:
+  - Final-State Acceptance
+  - Empty-Stack Acceptance
+  - Pushdown Automaton
+  - Transition Relation
+stages:
+  - type: visualization
+    title: "Two Ways to Accept"
+    component: pda_acceptance
+    require_completion: true
+    config:
+      mode: two_acceptance_conventions
+      instance_id: toc96_twoconventions
+
+  - type: visualization
+    title: "Three Independent Conditions"
+    component: pda_acceptance
+    require_completion: true
+    config:
+      mode: three_independent_conditions
+      instance_id: toc96_threeconditions
+
+  - type: visualization
+    title: "Classify Each Case"
+    component: pda_acceptance
+    require_completion: true
+    config:
+      mode: classify_examples
+      instance_id: toc96_classify
+
+  - type: visualization
+    title: "Run Under FINAL-STATE Acceptance"
+    component: pda_acceptance
+    require_completion: true
+    config:
+      mode: final_state_execution
+      instance_id: toc96_finalexec
+
+  - type: visualization
+    title: "Run Under EMPTY-STACK Acceptance"
+    component: pda_acceptance
+    require_completion: true
+    config:
+      mode: empty_stack_execution
+      instance_id: toc96_emptyexec
+
+  - type: visualization
+    title: "What's the Actual Verdict?"
+    component: pda_acceptance
+    require_completion: true
+    config:
+      mode: acceptance_debugger
+      instance_id: toc96_acceptdebug
+
+  - type: visualization
+    title: "NPDA Acceptance: One Branch Is Enough"
+    component: pda_acceptance
+    require_completion: true
+    config:
+      mode: npda_acceptance
+      instance_id: toc96_npdaacceptance
+
+  - type: visualization
+    title: "The Formal 7-Tuple"
+    component: pda_acceptance
+    require_completion: true
+    config:
+      mode: formal_pda_definition
+      instance_id: toc96_formaldef
+
+  - type: visualization
+    title: "Map a Transition to δ(q, a, X)"
+    component: pda_acceptance
+    require_completion: true
+    config:
+      mode: formal_semantics_check
+      instance_id: toc96_formalcheck
+
+  - type: completion
+    title: "How Does a PDA Accept? — Complete"
+    content: >
+      ✓ Distinguished final-state from empty-stack acceptance and confirmed their independence
+
+
+      ✓ Classified configurations across all four stack/state combinations
+
+
+      ✓ Ran real machines under both acceptance conventions
+
+
+      ✓ Inspected the formal PDA 7-tuple and mapped a real transition to δ(q, a, X)
+
+      You now have the complete formal model. Final investigation: an unfamiliar language, no
+      machine given - build, test, attack, and defend it yourself.

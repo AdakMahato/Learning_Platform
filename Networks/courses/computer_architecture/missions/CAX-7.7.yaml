@@ -1,0 +1,153 @@
+id: CAX-7.7
+type: workshop
+arc: Arc 7 — Keep the CPU Fed
+experience_number: '7.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 7
+title: "Capstone: Keep the CPU Fed"
+short_description: Bring every Arc 7 skill together on one real cache model - predict, trace, diagnose, configure, compare, and debug across four distinct real workloads.
+difficulty: advanced
+estimated_time: 70
+prerequisites:
+  - CAX-7.6
+objectives:
+  - Predict real cache hit/miss behavior before running a workload, then verify against the real model.
+  - Trace a complete real lookup step by step and classify every miss by its true cause.
+  - Reconfigure a real, validated cache live and observe how every derived quantity recomputes.
+  - Compare two real configurations across four workloads and justify a design choice with real numbers.
+  - Diagnose two independent, evidence-first cache faults.
+concepts:
+  - Cache Design Tradeoffs
+  - Workload-Dependent Performance
+  - Evidence-First Debugging
+stages:
+  - type: text
+    title: "Everything Arc 7 Built, on One Real Cache"
+    content: >
+      Locality, hierarchy, block size, address decomposition, mapping, replacement, the three Cs, AMAT, CPI, write
+      policy - every one of those pieces now comes together on a single real cache model, across four workloads built
+      specifically to trigger different behaviors: sequential, hot-repeated, conflicting, and a larger working set.
+
+  - type: visualization
+    title: "Mode 1 — Predict before you run"
+    component: cache_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax7_7_predict
+      mode: predict
+      workload: "A - Sequential traversal"
+
+  - type: visualization
+    title: "Mode 2 — Trace every real access step by step"
+    component: cache_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax7_7_trace
+      mode: trace
+      workload: "C - Conflicting addresses"
+
+  - type: visualization
+    title: "Mode 3 — Diagnose every miss by its true cause"
+    component: cache_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax7_7_diagnose
+      mode: diagnose
+      workload: "D - Larger working set"
+
+  - type: choice
+    question: "Workload D (a larger working set that revisits early addresses after later ones evicted them) is most likely to expose which miss type, beyond the unavoidable first-touch misses?"
+    options:
+      - Compulsory misses only - nothing else is possible
+      - "Capacity misses - the working set genuinely exceeds what a small, fixed cache can hold onto simultaneously, so early blocks get evicted before they're revisited"
+      - Conflict misses only, regardless of cache size
+    correct: 1
+    explanation: >
+      A larger working set than the cache can hold produces real capacity misses - even a fully-associative cache
+      the same total size would still evict old data to make room, which is exactly what separates a capacity miss
+      from a conflict miss.
+
+  - type: text
+    title: "Now Design the Cache Yourself"
+    content: >
+      Every setting below is real and validated - change any one of them and watch lines, sets, and field widths
+      recompute live, exactly the way Experience 7.3's derivations worked, and exactly the way an invalid combination
+      (like associativity that doesn't evenly divide the line count) gets caught with a real, readable error instead
+      of a crash.
+
+  - type: visualization
+    title: "Mode 4 — Configure a real, validated cache"
+    component: cache_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax7_7_optimize
+      mode: optimize
+      workload: "B - Repeated hot addresses"
+
+  - type: visualization
+    title: "Mode 5 — Compare two real configurations across every workload"
+    component: cache_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax7_7_performance
+      mode: performance
+      hit_time: 1.0
+      miss_penalty: 50.0
+
+  - type: text
+    title: "Two Colleagues, Two Broken Caches"
+    content: >
+      Both faults below are real, evidence-based diagnoses - the same skill as Arc 6's pipeline debugging: compare
+      expected vs. actual, and let the evidence (not a guess) name the fault.
+
+  - type: visualization
+    title: "Mode 6 — Debug: the valid bit is being ignored"
+    component: cache_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax7_7_debug1
+      mode: debug
+      fault: valid_bit_ignored
+
+  - type: visualization
+    title: "Mode 6 — Debug: the wrong block is always evicted"
+    component: cache_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax7_7_debug2
+      mode: debug
+      fault: wrong_replacement_victim
+
+  - type: concept
+    title: "What If the Address Isn't Physical?"
+    content: >
+      Every address decomposed in this arc has been treated as a real, physical memory address. Real systems add one
+      more layer first: the address a running program actually uses is usually a **virtual** address, translated into
+      a physical one before any of Arc 7's cache logic even runs.
+    sections:
+      - title: A door left open, not a room explored
+        content: >
+          Virtual memory, address translation, the TLB, and page tables are NOT covered here - that translation step
+          is a genuinely separate mechanism with its own real depth, and belongs to whatever investigation picks up
+          this exact question next. For now: everything you built in Arc 7 sits immediately behind that translation,
+          unchanged by it.
+
+  - type: completion
+    title: "ARC 7 COMPLETE: You Can Keep the CPU Fed"
+    content: >
+      ✓ Predicted, then verified, real cache behavior across distinct workload shapes
+
+
+      ✓ Traced a complete real lookup and classified misses by true cause
+
+
+      ✓ Reconfigured a real, validated cache and watched every derived quantity recompute live
+
+
+      ✓ Compared two real configurations and justified a design choice with real numbers, workload by workload
+
+
+      ✓ Diagnosed two independent, evidence-first cache faults
+
+
+      Arc 7 is complete. The next open question - what happens when an address isn't physical yet - waits at the door.

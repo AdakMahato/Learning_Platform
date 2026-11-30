@@ -1,0 +1,98 @@
+id: CC14-M1
+type: story
+arc: Arc 14 — Make Language Do Work · Practical language workflows, knowledge extraction, extractive summarization, sentiment analysis, controlled generation, and interactive fiction
+experience_number: '14.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: From Document to Workflow
+short_description: A ten-sentence night-shift report lands in Aster's inbox. Before any extraction or summary, turn it into a pipeline of sentences, tokens and intermediate representations, and see what each cleaning step throws away.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- Sentence and token counts, a normalisation-loss measurement, vocabulary sizes under two stop lists, a valid stage order, one sentence's intermediate record, a reproducibility comparison and a validated workflow card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC14-M1-S1
+  title: Raw Text, Clean Text
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M1-S1
+    view: raw_vs_clean
+    intro: See what changes when text is cleaned, before naming any step.
+- type: visualization
+  design_id: CC14-M1-S2
+  title: Sentences and Tokens
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M1-S2
+    view: counts
+    intro: Count sentences, words and tokens under the stated rules.
+- type: visualization
+  design_id: CC14-M1-S3
+  title: What Cleaning Throws Away
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M1-S3
+    view: loss
+    intro: Measure a loss caused by lower-casing.
+- type: visualization
+  design_id: CC14-M1-S4
+  title: Stop Words and Vocabulary
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M1-S4
+    view: vocab
+    intro: Count content tokens and vocabulary under STOP-1 and STOP-0.
+- type: visualization
+  design_id: CC14-M1-S5
+  title: Put the Stages in Order
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M1-S5
+    view: stage_order
+    intro: Order pipeline stages by what each needs.
+- type: visualization
+  design_id: CC14-M1-S6
+  title: One Sentence, All Representations
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M1-S6
+    view: record_s6
+    intro: Fill the intermediate record of sentence 6.
+- type: visualization
+  design_id: CC14-M1-S7
+  title: Same Input, Same Output
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M1-S7
+    view: repro
+    intro: Check reproducibility and what changes it.
+- type: visualization
+  design_id: CC14-M1-S8
+  title: Draw the Workflow Card
+  component: cc14_pipeline_lab
+  require_completion: true
+  config:
+    stage: CC14-M1-S8
+    view: workflow_card
+    intro: Construct a validated draft configuration.
+- type: completion
+  title: Pipeline Sketched
+  content: '✓ Calculated: R14 has 10 sentences, 106 whitespace words, 99 alphabetic tokens, 50 non-stop tokens and 35 distinct non-stop terms; lower-casing makes the person pattern find 0 of 4 mentions.
+
+
+    ✓ Interpretation: every cleaning step is a decision with a cost.
+
+
+    ✓ Limitation: sentence splitting ignores abbreviations.
+
+
+    *Next: extract what the station needs to know.*'

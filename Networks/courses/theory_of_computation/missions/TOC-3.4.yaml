@@ -1,0 +1,91 @@
+id: TOC-3.4
+type: lab
+arc: Arc 3 — Build the Checker
+experience_number: '3.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 6
+title: See It Run
+short_description: Explore one machine through four synchronized views at once - graph, transition table, state meaning, and execution trace - then predict and verify a real run, including a run that dies in a genuine dead state.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-3.3
+objectives:
+  - Explore a DFA's graph, transition table, and state meanings as one synchronized view.
+  - Read formal state labels (q0, q1, ...) alongside a machine's own meaningful state names.
+  - Predict a machine's next state before advancing, then verify the prediction against the real transition.
+  - Step a real execution trace to a final ACCEPT/REJECT verdict, including a run that enters a genuine dead state.
+concepts:
+  - Deterministic Finite Automaton (DFA)
+  - Dead State
+stages:
+  - type: text
+    title: "See It Run"
+    content: >
+      A DFA is not four separate things - a graph, a table, a set of state meanings, and an
+      execution trace are four VIEWS of exactly one machine. Changing your selection in one view
+      changes all of them together.
+
+  - type: visualization
+    title: "Graph, Table, and Meaning — One Machine"
+    component: toc_dfa_synchronized_view
+    require_completion: true
+    config:
+      mode: explore
+      dfa_ref: case_a
+
+  - type: visualization
+    title: "Predict, Then Run"
+    component: toc_dfa_synchronized_view
+    require_completion: true
+    config:
+      mode: execute
+      dfa_ref: case_a
+      input_string: "1011"
+      require_prediction: true
+
+  - type: visualization
+    title: "Formal Labels, Same Machine"
+    component: toc_dfa_synchronized_view
+    require_completion: true
+    config:
+      mode: explore
+      dfa_ref: ends_in_b
+      show_formal_labels: true
+
+  - type: visualization
+    title: "Running Into a Dead State"
+    component: toc_dfa_synchronized_view
+    require_completion: true
+    config:
+      mode: execute
+      dfa_ref: at_most_two_a
+      allow_custom_input: true
+      input_options: ["", "a", "aa", "aaa", "aaaa", "aabb", "bb"]
+
+  - type: choice
+    question: "Once execution enters MORE_THAN_TWO, what could make the machine accept?"
+    options:
+      - "Some continuation, if it's the right one"
+      - "Nothing - no future input can undo a genuine dead state"
+    correct: 1
+    explanation: >
+      MORE_THAN_TWO is a genuine dead state for "at most two a's" - once the count exceeds two,
+      no future input can bring the machine back into the target language.
+
+  - type: completion
+    title: "One Machine, Every View"
+    content: >
+      ✓ Explored a DFA's graph, table, and state meanings as one synchronized view
+
+
+      ✓ Read formal state labels alongside meaningful state names
+
+
+      ✓ Predicted a transition before verifying it
+
+
+      ✓ Ran real execution traces to a final ACCEPT/REJECT verdict, including a dead-state run
+
+
+      Continuing this investigation: **Build the Checker**.

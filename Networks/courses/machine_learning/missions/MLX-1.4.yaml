@@ -1,0 +1,159 @@
+id: MLX-1.4
+type: investigation
+arc: Arc 1 — A Machine That Learns
+experience_number: '1.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 5
+title: Find the Sweet Spot
+short_description: Three different datasets, three different "right" amounts of model complexity - there's
+  no single correct dial setting.
+difficulty: intermediate
+estimated_time: 20
+prerequisites: []
+objectives:
+- Confirm the underfit/good-fit/overfit pattern holds on an unfamiliar problem, not just the ones already
+  seen.
+- Explicitly reject 'more complex is automatically better' as a rule.
+- Recognize that the right model complexity depends on the data, not on a universal rule.
+- Reason about how noise and data quantity change the safe complexity range.
+concepts:
+- Model Complexity
+- Underfitting
+- Overfitting
+- Generalization
+source_activity_ids:
+- ML-016
+- ML-017
+stages:
+- type: text
+  title: A Fresh Problem
+  content: 'You''ve now seen the complexity/error trade-off with CityBike and with the school''s support
+    model. Let''s check it holds up somewhere completely different - this time with a wider complexity
+    range, from very simple (1) to very complex (20).
+
+    '
+- type: visualization
+  title: Explore the full range
+  component: ml_complexity_dial
+  require_completion: true
+  config:
+    instance_id: ml016_dial
+    x_max: 20
+    scenario_label: A New Problem — Complexity 1 to 20
+- type: choice
+  question: Is a more complex model automatically better?
+  options:
+  - Yes, more complexity always improves results
+  - No, there's a point past which it makes things worse
+  correct: 1
+  explanation: You just watched test error fall, bottom out, and rise again as complexity increased -
+    the same pattern as before, on a different problem. More complexity is not automatically better.
+- type: choice
+  question: So what actually matters when choosing a model's complexity?
+  options:
+  - Using the most complex model available
+  - Using the simplest model available
+  - How well it generalizes to unseen data
+  correct: 2
+  explanation: Neither extreme wins by default - what matters is finding the complexity that generalizes
+    best to data the model hasn't seen, which is exactly what the dip in the test-error curve shows you.
+- type: text
+  title: The Pattern Holds
+  content: '✓ Confirmed the underfit/good-fit/overfit pattern on an unfamiliar problem
+
+    ✓ "More complex is automatically better" - rejected, with evidence
+
+
+    Continuing this investigation: **Three Datasets, Three Stories**
+
+    '
+- type: text
+  title: Is There One Right Answer?
+  content: 'So far, every activity has shown you the same shape: too simple underfits, too complex overfits,
+    something in the middle generalizes well. Is the "right" complexity always roughly the same number?
+    Let''s check with three very different datasets.
+
+    '
+- type: text
+  title: 'Dataset A: A Very Clean Pattern'
+  content: 'This dataset has very little noise - the underlying pattern is strong and consistent across
+    almost every example.
+
+    '
+- type: choice
+  question: Dataset A (very clean) — which complexity is more likely to generalize well?
+  options:
+  - Very simple only
+  - Moderate to fairly complex — there's little noise to accidentally fit
+  - As complex as possible, always
+  correct: 1
+  explanation: 'With very little noise, a moderately complex (or even fairly complex) model has little
+    "noise" available to memorize - most of what it fits really is the pattern. That said, "as complex
+    as possible, always" still isn''t right - complexity still has limits, even here.
+
+    '
+- type: text
+  title: 'Dataset B: A Noisy Pattern'
+  content: 'Same kind of task, but this time the examples are much noisier - real variation that isn''t
+    part of the underlying pattern.
+
+    '
+- type: choice
+  question: Dataset B (noisy) — which complexity is more likely to generalize well?
+  options:
+  - Simple to moderate — a complex model would fit the noise, not the real pattern
+  - As complex as possible, to capture every detail
+  - It doesn't matter here - complexity has no effect on noisy data
+  correct: 0
+  explanation: 'Noisy data is exactly where high complexity becomes dangerous - a complex model has enough
+    freedom to bend around the noise itself, which looks like a great training fit and a poor test result,
+    the overfitting pattern you''ve now seen several times.
+
+    '
+- type: text
+  title: 'Dataset C: Very Little Data'
+  content: 'This time, the pattern might even be clean - but there are only a handful of examples to learn
+    from.
+
+    '
+- type: choice
+  question: Dataset C (very little data) — which complexity is more likely to generalize well?
+  options:
+  - Simple — too little evidence to safely support a complex model
+  - Complex — more parameters make better use of limited data
+  - The amount of data doesn't affect which complexity is safe
+  correct: 0
+  explanation: 'A complex model needs enough evidence to learn its shape reliably. With only a handful
+    of examples, there simply isn''t enough evidence to trust a complex model''s guesses about the pattern
+    - a simpler model, needing less evidence, is the safer choice here.
+
+    '
+- type: concept
+  title: The Real Lesson
+  content: 'There is no single "correct" model complexity in general.
+
+    '
+  sections:
+  - title: What complexity should actually depend on
+    content: 'The right complexity depends on the **data**: how much of it you have, how much **noise**
+      it contains, and the **task** itself. The same complexity that works beautifully on Dataset A could
+      overfit badly on Dataset C. This intuition is exactly what later motivates validation and cross-validation
+      - the actual techniques for choosing complexity (and choosing between models generally) with evidence
+      instead of guessing, covered in depth in Arc 4''s "How Good Is Our Model?"
+
+      '
+- type: question
+  question: 'A manager asks you to pick ONE final complexity setting to deploy for Dataset B (the noisy delivery-time data) - not "it depends," an actual choice. Which complexity would you deploy, and what evidence from this experience justifies it?'
+  feedback: 'A defensible answer names the specific complexity (simple/moderate, not complex) and cites the evidence directly: the noisy data made the complex model chase noise rather than the real pattern, so a simpler model that generalizes is the safer deployment choice - "it depends" is true in general, but a real deployment decision still has to pick something and defend it.'
+- type: completion
+  title: Complexity Depends on the Data
+  content: '✓ No universal "correct" complexity
+
+    ✓ How noise changes the safe complexity range
+
+    ✓ How little data changes the safe complexity range
+
+
+    Continuing this investigation: **Your First ML Code**
+
+    '

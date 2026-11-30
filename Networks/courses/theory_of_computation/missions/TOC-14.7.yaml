@@ -1,0 +1,144 @@
+id: TOC-14.7
+type: lab
+arc: Arc 14 — Give It a Tape
+experience_number: '14.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Machines That Describe Machines
+short_description: Build a canonical machine encoding piece by piece - state, symbol, transition, entire machine, machine-plus-input - then simulate one real decoded step before Mission 14.8's full Universal Machine.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-14.6
+objectives:
+  - Encode a state, a symbol, a transition, and an entire real machine as plain data.
+  - Package a machine and an input together as ⟨M, w⟩.
+  - Simulate one real decoded step and inspect the simulated tape it produces.
+  - Reach the machine-as-data realization explicitly, and compare direct vs. simulated execution.
+concepts:
+  - Machine Encoding
+  - Universal Turing Machine
+stages:
+  - type: visualization
+    title: "A Transition Rule as Data"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: transition_rule_as_data
+      instance_id: toc147_ruleasdata
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Encode a State"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: encode_a_state
+      instance_id: toc147_encodestate
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Encode a Symbol"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: encode_a_symbol
+      instance_id: toc147_encodesymbol
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Encode a Transition"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: encode_a_transition
+      instance_id: toc147_encodetransition
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Encode an Entire Machine"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: encode_entire_machine
+      instance_id: toc147_encodemachine
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Encode Machine + Input: ⟨M, w⟩"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: encode_machine_plus_input
+      instance_id: toc147_encodemw
+      experience_type: WORKSHOP
+
+  - type: visualization
+    title: "The Interpreter Idea"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: interpreter_idea
+      instance_id: toc147_interpreter
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Simulate One Step"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: simulate_one_step
+      instance_id: toc147_simstep
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "The Simulated Tape"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: simulated_tape
+      instance_id: toc147_simtape
+      experience_type: SIMULATION
+
+  - type: visualization
+    title: "Machine as Data"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: machine_as_data
+      instance_id: toc147_asdata
+      experience_type: EXPLANATION
+
+  - type: visualization
+    title: "Compare Direct and Simulated Execution"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: compare_direct_and_simulated
+      instance_id: toc147_comparedirect
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "The Universal Machine Concept"
+    component: tm_encoding_lab
+    require_completion: true
+    config:
+      mode: universal_machine_concept
+      instance_id: toc147_universalconcept
+      experience_type: CAPSTONE
+
+  - type: completion
+    title: "Machines That Describe Machines — Complete"
+    content: >
+      ✓ Encoded a state, symbol, transition, and an entire real machine
+
+
+      ✓ Packaged a machine and an input together as ⟨M, w⟩
+
+
+      ✓ Simulated one real decoded step and inspected the simulated tape
+
+
+      ✓ Reached the machine-as-data realization explicitly
+
+      Next: the capstone - build the full Universal Machine pipeline end to end.

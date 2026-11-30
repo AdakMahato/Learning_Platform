@@ -1,0 +1,108 @@
+id: CC15-M1
+type: story
+arc: Arc 15 — Sense the Wider World · Big data, Cognitive IoT, predictive analytics, and text / image / speech information extraction
+experience_number: '15.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: A Station Never Stops Sensing
+short_description: Pump Station 7 emits an event every second from dozens of sensors. Before any analytics, define what an event is, price the flow of data, and learn why a single latest value can hide an incident.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- Valid/invalid event verdicts, a volume calculation, a snapshot-versus-window comparison, raw-stream facts (duplicates, nulls, inversions), simulation-bound verdicts and a validated stream card.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC15-M1-S1
+  title: Now Versus the Last Few Seconds
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M1-S1
+    view: snapshot_window
+    intro: See what a single reading hides.
+- type: visualization
+  design_id: CC15-M1-S2
+  title: What Is an Event?
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M1-S2
+    view: schema
+    intro: Decide which records are valid events.
+- type: visualization
+  design_id: CC15-M1-S3
+  title: How Much Data Is That?
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M1-S3
+    view: volume
+    intro: Compute volume and velocity.
+- type: visualization
+  design_id: CC15-M1-S4
+  title: Snapshot Versus Window
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M1-S4
+    view: window_calc
+    intro: Compute both and explain the difference.
+- type: visualization
+  design_id: CC15-M1-S5
+  title: Event Time Versus Arrival Time
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M1-S5
+    view: order
+    intro: Count out-of-order arrivals.
+- type: visualization
+  design_id: CC15-M1-S6
+  title: Facts About the Raw Stream
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M1-S6
+    view: raw_facts
+    intro: Tabulate STREAM-20.
+- type: visualization
+  design_id: CC15-M1-S7
+  title: A Bounded Local Simulation
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M1-S7
+    view: bounds
+    intro: Respect the simulation limits.
+- type: visualization
+  design_id: CC15-M1-S8
+  title: Describe the Stream
+  component: cc15_stream_lab
+  require_completion: true
+  config:
+    stage: CC15-M1-S8
+    view: stream_card
+    intro: Construct a validated stream card.
+- type: visualization
+  design_id: CC15-M1-D1
+  title: When the Log No Longer Fits
+  component: ccdepth_lab
+  require_completion: true
+  added_in: depth-gap
+  config:
+    stage: CC15-M1-D1
+    view: stream
+    intro: 'Compute the same statistics from 60,000 rows in one batch and in chunks, compare memory and work, and see a cheap one-pass formula fail.'
+- type: completion
+  title: Stream Defined
+  content: '✓ Calculated: 50 sensors at 10 Hz × 24 bytes = 12 000 B/s = 43.2 MB/h; the snapshot at t = 19 is 2.1 while the 5-s window mean is 2.78; STREAM-20 has 23 events, 20 distinct, 3 duplicates, 2 nulls and 5 inversions.
+
+
+    ✓ Interpretation: windows summarise recent history; arrival order is not event order.
+
+
+    ✓ Limitation: the simulation is bounded to 200 events.
+
+
+    *Next: clean the stream.*'

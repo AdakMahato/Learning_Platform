@@ -1,0 +1,569 @@
+# Milestone list for this story's persistent journey tracker.
+_milestones: &milestones
+  - Baseline
+  - Delay
+  - Bandwidth
+  - Loss & Jitter
+  - Congestion
+  - Synthesis
+  - Diagnosis
+  - Complete
+
+id: gaming_lag
+
+type: story
+
+section: "Performance & Connectivity"
+
+title: "🎮 Why Is My Online Game Lagging?"
+
+short_description: "A 500 Mbps connection, and the game still feels laggy - investigate why bandwidth alone doesn't guarantee a good experience."
+
+difficulty: intermediate
+
+prerequisites: []
+
+estimated_time: 55
+
+objectives:
+  - "Explain why high bandwidth does not guarantee low latency or a good real-time experience."
+  - "Distinguish latency, RTT, jitter, and packet loss as related but genuinely different problems."
+  - "Explain how congestion and bufferbloat both cause delay, through different mechanisms."
+  - "Explain why real-time applications often tolerate loss better than delay."
+  - "Independently diagnose a new network-performance problem using the right tool for the evidence."
+
+concepts:
+  - "Latency and RTT"
+  - "Packet loss"
+  - "Jitter"
+  - "Throughput vs. bandwidth"
+  - "Queueing delay and bufferbloat"
+  - "Delay breakdown (propagation, transmission, queueing, processing)"
+
+modern_connections:
+  - "Multiplayer game netcode (client-side prediction, lag compensation)"
+  - "Real-time transport (WebRTC, QUIC) favoring timeliness over reliability"
+  - "ISP/router bufferbloat mitigation (CoDel, fq_codel, SQM)"
+
+stages:
+  # ===========================================================================
+  # OPENING SCENE
+  # ===========================================================================
+  - type: text
+    title: "🎮 Why Is My Online Game Lagging?"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      You just paid for a 500 Mbps internet connection. It should be more than enough for
+      anything - streaming, downloads, video calls. But tonight, in a competitive online game,
+      something feels off: your character seems to teleport instead of move smoothly, shots that
+      should land don't register, and everything feels a beat behind.
+
+
+      **500 Mbps. Still laggy. How is that possible?**
+
+
+      A friend asks the obvious question: *"Isn't 500 Mbps basically unlimited? Why would
+      anything lag?"* By the end of this investigation, you'll be able to answer that question
+      properly - and diagnose a brand-new lag problem entirely on your own.
+
+  # ===========================================================================
+  # STAGE 1: ESTABLISH A BASELINE
+  # ===========================================================================
+  - type: text
+    title: "First, a baseline"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      Before diagnosing anything, let's see what "normal" actually looks like for this
+      connection - not just the bandwidth number on the box, but every metric that could
+      plausibly affect a game.
+
+  - type: visualization
+    title: "Game Network Status (baseline)"
+    component: game_network_dashboard
+    require_completion: true
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: gaming_baseline
+      adjustable: false
+
+  - type: concept
+    title: "What This Dashboard Is Actually Telling You"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      Six numbers, one experience rating - and every one of them is derived from the same
+      underlying network conditions, not chosen independently.
+    sections:
+      - title: "Latency and RTT, quickly"
+        content: >
+          **Latency** is how long a message takes to travel one way. **RTT (round-trip time)** is
+          latency there and back - the number most tools can actually measure directly, since a
+          local clock alone can't precisely time a one-way trip to somewhere else.
+      - title: "Packet loss and jitter, quickly"
+        content: >
+          **Packet loss** is data that never arrives at all. **Jitter** is inconsistency in how
+          long different packets take - two connections can have identical average latency while
+          one feels smooth and the other feels erratic, purely based on jitter.
+      - title: "Throughput and queue status, quickly"
+        content: >
+          **Throughput** is what's actually delivered, which can fall short of the link's rated
+          bandwidth. **Queue status** reflects how close the link currently is to its capacity -
+          a queue that's building up is an early warning sign, not yet a failure.
+
+  # ===========================================================================
+  # STAGE 2: LATENCY AND DELAY
+  # ===========================================================================
+  - type: text
+    title: "\"Isn't 500 Mbps basically unlimited?\""
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 1
+    content: >
+      Let's directly test the assumption. If bandwidth is high, does that automatically mean
+      delay is low?
+
+  - type: visualization
+    title: "Delay Breakdown"
+    component: network_performance
+    require_completion: true
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: gaming_delay_breakdown
+      section: delay_breakdown
+
+  - type: text
+    title: "The answer: no"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 1
+    content: >
+      Notice that increasing bandwidth in that experiment shrinks *transmission* delay - but does
+      nothing at all to *propagation* delay, which is governed purely by physical distance. A
+      500 Mbps connection to a game server on the other side of the planet can easily have worse
+      latency than a 50 Mbps connection to a server down the street. **Bandwidth and latency are
+      answers to two different questions.**
+
+  - type: visualization
+    title: "Latency / RTT"
+    component: network_performance
+    require_completion: true
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: gaming_rtt
+      section: rtt
+
+  # ===========================================================================
+  # STAGE 3: BANDWIDTH VS. THROUGHPUT
+  # ===========================================================================
+  - type: text
+    title: "Wait - is the bandwidth even real?"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      There's a second assumption worth checking too: does a "500 Mbps" connection actually
+      *deliver* 500 Mbps, all the time?
+
+  - type: visualization
+    title: "Bandwidth vs. Throughput"
+    component: network_performance
+    require_completion: true
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: gaming_bandwidth_throughput
+      section: bandwidth_throughput
+
+  - type: text
+    title: "A rating, not a guarantee"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      A link's bandwidth is a ceiling - what it's capable of under ideal conditions - not a
+      promise about what you'll actually get. Loss, congestion, and how much traffic is really
+      being offered can all pull real throughput well below that ceiling. And even when throughput
+      *is* healthy, that alone still says nothing about latency, jitter, or loss - which is exactly
+      why a "500 Mbps, still laggy" complaint isn't a contradiction at all.
+
+  # ===========================================================================
+  # STAGE 4: PACKET LOSS AND JITTER
+  # ===========================================================================
+  - type: text
+    title: "What if data doesn't arrive at all?"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 3
+    content: >
+      Delay is one problem. A completely different one: what happens when a piece of data simply
+      never shows up?
+
+  - type: visualization
+    title: "Packet Loss"
+    component: network_performance
+    require_completion: true
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: gaming_packet_loss
+      section: packet_loss
+
+  - type: concept
+    title: "Why Games Often Tolerate Loss Better Than Delay"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 3
+    content: >
+      This sounds backwards at first - shouldn't losing data always be worse than a bit of extra
+      delay?
+    sections:
+      - title: "A game-state update describes a moment in time"
+        content: >
+          If a game-state update is lost, but a *newer* update already arrived, the newer one has
+          already superseded the lost one - waiting for the old one to be retransmitted would mean
+          displaying stale information *later* than just moving on with what you have now. This is
+          exactly the head-of-line-blocking idea from the TCP vs. UDP comparison you'll revisit
+          shortly: strict reliability can make timeliness *worse*, not better, for this kind of
+          data.
+
+  - type: text
+    title: "Now, timing consistency"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 3
+    content: >
+      Loss is data that never arrives. Jitter is a different problem entirely: data that arrives,
+      just inconsistently.
+
+  - type: visualization
+    title: "Jitter"
+    component: network_performance
+    require_completion: true
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: gaming_jitter
+      section: jitter
+
+  # ===========================================================================
+  # STAGE 5: CONGESTION AND BUFFERBLOAT
+  # ===========================================================================
+  - type: text
+    title: "\"It was fine an hour ago...\""
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      One more common pattern: a connection that's perfectly fine, until a lot of traffic shows
+      up at once - a big download starts, or many people join the same network.
+
+  - type: visualization
+    title: "Congestion / Queuing"
+    component: network_performance
+    require_completion: true
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: gaming_congestion
+      section: congestion_queue
+
+  - type: text
+    title: "\"But we're barely seeing any errors...\""
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      Here's a genuinely counterintuitive case: a connection where latency spikes noticeably under
+      load, yet almost nothing is actually being dropped. That's not a contradiction either - it's
+      a specific, well-known failure mode.
+
+  - type: visualization
+    title: "Bufferbloat"
+    component: network_performance
+    require_completion: true
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: gaming_bufferbloat
+      section: bufferbloat
+
+  # ===========================================================================
+  # STAGE 6: SYNTHESIS
+  # ===========================================================================
+  - type: concept
+    title: "Putting It All Together"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      Six seemingly separate ideas - latency, bandwidth, throughput, loss, jitter, congestion,
+      bufferbloat - are really one connected story about what can go wrong between a link having
+      capacity and a game actually feeling responsive.
+    sections:
+      - title: "The core insight"
+        content: >
+          **Bandwidth measures capacity. It does not measure responsiveness.** A connection can be
+          simultaneously high-bandwidth and laggy, because latency (propagation distance,
+          processing, queuing), jitter (inconsistency), and loss (missing data) are governed by
+          entirely different things than raw capacity.
+      - title: "Why the *distinction* between these problems matters"
+        content: >
+          Each of these has a different root cause and a different fix. Reducing distance-driven
+          latency needs a closer server, not more bandwidth. Reducing jitter needs addressing
+          whatever's causing inconsistent delay, not necessarily more capacity either. Reducing
+          congestion-driven delay needs less offered load or more capacity *at the actual
+          bottleneck*. Reducing bufferbloat needs smaller or better-managed buffers, which is
+          almost the opposite of "add more capacity." Treating "the internet is slow" as one
+          undifferentiated problem means reaching for the wrong fix.
+
+  - type: text
+    title: "One more piece: how the application responds"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      You touched on this with packet loss earlier - now let's look at it directly, alongside TCP
+      and UDP's actual delivery guarantees.
+
+  - type: visualization
+    title: "TCP vs. UDP, in the context of a game"
+    component: tcp_udp_comparison
+    require_completion: true
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: gaming_tcp_udp
+
+  - type: concept
+    title: "🔵 Modern Networking: How Real Games Handle This"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      Real multiplayer games don't just accept lag passively - they actively work around the
+      exact problems you just investigated.
+    sections:
+      - title: "Client-side prediction"
+        content: >
+          Rather than waiting for server confirmation before showing the result of your action,
+          the game client predicts the outcome immediately and corrects itself later if the
+          server's authoritative result differs - hiding latency from the player's perception
+          without actually reducing it.
+      - title: "Lag compensation"
+        content: >
+          Some games rewind server-side state to what a shooting player actually saw at the
+          moment they fired, to judge hits fairly despite network delay - directly compensating
+          for the latency this story investigated.
+      - title: "WebRTC and QUIC"
+        content: >
+          Modern real-time transport protocols are increasingly built specifically to favor
+          *timeliness* over strict reliability for exactly the kind of data this story covered -
+          the same principle behind why UDP-style delivery often suits game-state updates better
+          than TCP-style delivery.
+      - title: "Router-side bufferbloat mitigation"
+        content: >
+          Modern routers increasingly ship with active queue management (technologies like CoDel
+          or fq_codel, often exposed as "Smart Queue Management") specifically to prevent the
+          bufferbloat pattern you just saw - deliberately dropping or reordering some traffic to
+          keep latency bounded, rather than letting a huge buffer fill up unchecked.
+
+  # ===========================================================================
+  # STAGE 7: INDEPENDENT DIAGNOSIS
+  # ===========================================================================
+  - type: text
+    title: "One Last Problem - On Your Own"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      You've now investigated every major cause of a "laggy" connection - latency, bandwidth vs.
+      throughput, packet loss, jitter, congestion, and bufferbloat - each with real cause-and-effect
+      experiments, not just descriptions.
+
+
+      Here's a **new** connection, with a **new** problem. This time, no step-by-step guidance -
+      just the same tools, and a report from a frustrated player.
+
+  - type: challenge
+    title: "Diagnose the Lag"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 6
+    description: >
+      Use the Game Network Status dashboard and any of the Network Performance tools, in whatever
+      order you choose, to gather evidence before diagnosing the root cause.
+    instructions:
+      - "All nine tools are always available, regardless of what's actually wrong - the interface won't hint at the answer."
+      - "Investigate before you diagnose, then submit your root-cause diagnosis for detailed feedback."
+
+  - type: visualization
+    title: "Diagnose the connection"
+    component: game_diagnostic_challenge
+    require_completion: true
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 6
+    config:
+      instance_id: gaming_diagnostic
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Delay, Throughput, and Reliability"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A consolidated reference for this story's core metrics. Full interactive depth for each
+      lives in the Network Performance Simulator (always available in the Sandbox) - this section
+      is the quick-lookup summary.
+    sections:
+      - title: "Latency and RTT"
+        content: >
+          Latency is one-way travel time; RTT is there-and-back. Built from transmission delay
+          (packet size / bandwidth), propagation delay (distance / signal speed), processing
+          delay, and queuing delay. Most tools measure RTT directly since it only needs one clock.
+      - title: "Bandwidth vs. throughput"
+        content: >
+          Bandwidth is a link's rated capacity - a ceiling. Throughput is what's actually
+          delivered, reduced by loss, congestion, protocol overhead, equipment limits, and real
+          traffic patterns. A link can have excellent bandwidth and still deliver poor throughput.
+      - title: "Packet loss"
+        content: >
+          Data that never arrives. Reliable protocols (like TCP) retransmit it, trading delay for
+          correctness. Applications that value timeliness over completeness (many real-time game
+          and voice/video systems) often simply move on instead.
+      - title: "Jitter"
+        content: >
+          Variation in delay between packets in the same stream - not the delay itself. A
+          connection can have fine average latency and still feel unstable if jitter is high. A
+          jitter buffer deliberately holds packets briefly to smooth this out, at the cost of a
+          little added delay.
+
+  - type: concept
+    title: "📚 Reference: Congestion and Bufferbloat"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      The two "why does load make things worse" mechanisms this story covered, side by side.
+    sections:
+      - title: "Congestion"
+        content: >
+          When offered traffic approaches a link's capacity, packets queue up waiting their turn.
+          Queuing delay rises sharply as utilization nears 100% - a link that felt fine at 70%
+          busy can feel dramatically worse at 95% busy, from a modest traffic increase.
+      - title: "Bufferbloat"
+        content: >
+          A very large buffer can avoid immediate packet drops under load, while causing every
+          packet stuck behind a full queue to wait a long time - high latency with very little
+          loss is bufferbloat's signature, not evidence that a link is otherwise healthy. Real
+          mitigation (CoDel, fq_codel) manages queue depth actively rather than just making
+          buffers bigger.
+      - title: "Telling them apart"
+        content: >
+          Both show elevated delay under load. The distinguishing evidence: bufferbloat pairs
+          elevated delay with an unusually large queue and very low loss; ordinary congestion with
+          a normally-sized queue tends to show more loss and less extreme delay once the queue
+          actually fills.
+
+  - type: concept
+    title: "⚠️ Common Misconceptions"
+    journey:
+      title: "🎮 Why Is My Online Game Lagging?"
+      milestones: *milestones
+      current_index: 7
+    content: >
+      A few beliefs worth explicitly correcting, since they're extremely common and this story
+      directly disproves each one.
+    sections:
+      - title: "\"More bandwidth always fixes lag\""
+        content: >
+          Not if the actual bottleneck is propagation distance, jitter, congestion at a specific
+          point, or bufferbloat - none of which more bandwidth addresses. Bandwidth only helps
+          when insufficient capacity is itself the cause.
+      - title: "\"A fast speed test means the connection is fine for gaming\""
+        content: >
+          A speed test typically measures throughput under sustained, bulk transfer - it says
+          little about latency, jitter, or how the connection behaves under the specific bursty,
+          latency-sensitive traffic pattern a game produces.
+      - title: "\"Packet loss is always worse than delay\""
+        content: >
+          For real-time state updates, a lost-but-superseded update is often genuinely fine -
+          waiting to guarantee delivery of stale data can be worse than simply moving on.
+      - title: "\"No dropped packets means the connection is healthy\""
+        content: >
+          Bufferbloat is the direct counterexample - very low loss, while latency degrades
+          substantially under load.
+
+  - type: completion
+    title: "You Can Diagnose Lag Like an Engineer"
+    content: >
+      ✓ Latency and round-trip time (RTT)
+
+      ✓ Bandwidth vs. throughput
+
+      ✓ Packet loss
+
+      ✓ Jitter
+
+      ✓ Congestion and queuing delay
+
+      ✓ Bufferbloat
+
+      ✓ TCP vs. UDP delivery trade-offs
+
+      ✓ Independently diagnosing a brand-new performance problem
+
+
+      "500 Mbps and still laggy" is no longer a contradiction - it's a specific, diagnosable
+      situation, and you now have the tools to investigate it properly instead of just adding
+      bandwidth and hoping.
+    next_action: "More stories are on the way."

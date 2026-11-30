@@ -1,0 +1,131 @@
+id: CAX-5.7
+type: lab
+arc: Arc 5 — Upgrade the Brain
+experience_number: '5.7'
+experience_index_in_arc: 5
+experience_count_in_arc: 9
+title: "A Real Loop: CMP + BEQ + JUMP"
+short_description: JUMP's absolute target vs. BEQ's PC-relative target, worked out by hand first - then a genuine countdown loop, closing the "how does a machine repeat something" question left open since Arc 2.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-5.5
+objectives:
+  - Compute a PC-relative branch target by hand and contrast it with an absolute JUMP target.
+  - Trace a complete CMP/BEQ/JUMP loop and explain looping as a branch whose target lands backward.
+concepts:
+  - Conditional Branch
+  - Branch Target
+  - PC-Relative Addressing
+  - Loop
+stages:
+  - type: text
+    title: Two Kinds of Target
+    content: >
+      JUMP names its destination directly - JUMP 300 always means address 300. This machine's one conditional branch,
+      BEQ, works differently: it names an OFFSET from wherever the machine already is, computed relative to the
+      instruction right after itself.
+
+  - type: visualization
+    title: Work out BEQ's real target by hand
+    component: branch_lab
+    require_completion: true
+    config:
+      instance_id: cax5_7_target
+      mode: target_calc
+      pc_after_fetch: 500
+      offset: 12
+
+  - type: choice
+    question: "Why does BEQ use a PC-relative target instead of an absolute one like JUMP and CALL do?"
+    options:
+      - It's an arbitrary inconsistency in this ISA
+      - "A PC-relative target keeps working correctly even if the whole block of code containing the branch is later moved to a different address - an absolute target would not"
+      - PC-relative targets are simply shorter to write
+    correct: 1
+    explanation: >
+      Because BEQ's target is always "here plus an offset," the branch and its target move TOGETHER if the code is
+      relocated - the branch never needs to be re-encoded just because it now lives somewhere else in memory.
+
+  - type: text
+    title: "An Off-By-One Offset Is a Real, Common Mistake"
+    content: >
+      The formula `target = PC_after_fetch + offset` is simple - which makes an arithmetic slip in the offset easy to
+      miss. Suppose a programmer intends this BEQ to skip exactly 3 one-word instructions ahead and land at address
+      612, but miscounts and writes the offset as 11 instead of 12.
+
+  - type: visualization
+    title: Work out where the mistaken offset actually lands
+    component: branch_lab
+    require_completion: true
+    config:
+      instance_id: cax5_7_target_offbyone
+      mode: target_calc
+      pc_after_fetch: 600
+      offset: 11
+
+  - type: choice
+    question: "PC_after_fetch is 600 and the (mistaken) offset is 11, one less than the intended 12. What actually happens?"
+    options:
+      - "Nothing - the machine detects the offset is wrong and refuses to branch"
+      - "The branch is taken to address 611, not the intended 612 - a real, silent off-by-one landing exactly one instruction too early, with no built-in way to catch it"
+      - The offset automatically rounds up to the nearest intended instruction boundary
+    correct: 1
+    explanation: >
+      The formula is applied exactly as written, with no awareness of what the programmer "meant" - 600 + 11 = 611,
+      one full instruction before the intended 612. This machine has no mechanism to detect or correct this; it
+      executes whatever instruction actually sits at 611 next, which is very unlikely to be the intended landing
+      point.
+
+  - type: concept
+    title: "Where Would a Loop Come From?"
+    content: >
+      Nothing about "repeating instructions" needs new hardware. If a branch's target lands BACKWARD - at an address
+      the machine already executed - the same instructions run again. A loop is simply a backward branch, named.
+
+  - type: visualization
+    title: Trace a real countdown loop, instruction by instruction
+    component: branch_lab
+    require_completion: true
+    config:
+      instance_id: cax5_7_loop
+      mode: loop_trace
+      pc: 100
+
+  - type: choice
+    question: "In the loop you just traced, CMP R1, R0 runs every single iteration. What is it actually for?"
+    options:
+      - It has no real effect - it's just there for style
+      - "It sets zero_flag based on whether R1 has reached 0 yet - BEQ then reads exactly that flag to decide whether to exit the loop"
+      - It directly changes R1's value
+    correct: 1
+    explanation: >
+      CMP never writes a register - its entire job is setting zero_flag from R1 - R0. BEQ then reads that flag to
+      decide whether the loop's exit condition has been reached. Without CMP running every iteration, BEQ would have
+      nothing current to test.
+
+  - type: text
+    title: A Misconception Worth Closing Directly
+    content: >
+      The loop body's five instructions (CMP, BEQ, SUB, STORE, JUMP) never changed across iterations - the SAME
+      instructions executed multiple times because JUMP sent PC backward to an address already visited. Nothing about
+      "looping" required inventing new hardware beyond the branch and jump this experience already covers.
+
+  - type: completion
+    title: You Built a Real Loop From First Principles
+    content: >
+      ✓ Computed a PC-relative branch target by hand, then contrasted it with JUMP's absolute target
+
+
+      ✓ Worked out a real off-by-one offset mistake and confirmed the machine applies it exactly as written, with no
+      built-in detection
+
+
+      ✓ Traced a complete CMP + BEQ + JUMP countdown loop, instruction by instruction
+
+
+      ✓ Explained looping as a backward branch, not a new hardware mechanism
+
+
+      Control flow is now fully open: calls, returns, and loops. Continuing this investigation: **Fewer, Denser
+      Instructions vs. More, Simpler Ones**.

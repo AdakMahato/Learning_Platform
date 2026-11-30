@@ -1,0 +1,133 @@
+id: CC0-M4
+type: puzzle
+arc: "Arc 0 — The Case of Aster's Unreliable Alarm"
+experience_number: '0.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "A Rule Meets Reality"
+short_description: Test the legacy rule against more than one situation. Predict before hindsight, find where a single reading misleads, and learn why 'false alarm' only means something relative to an explicit label.
+difficulty: beginner
+estimated_time: 11
+objectives:
+  - Define what a positive result means before judging a rule.
+  - Predict an outcome before seeing hindsight, then separate what was known then from what is known now.
+  - Use false positive, false negative and detection delay relative to an explicit target label.
+  - Produce a supported counterexample and the limitation it exposes.
+stages:
+  - type: concept
+    design_id: M4-S1
+    title: "Define the decision being evaluated"
+    content: >
+      Before asking "did the rule get it right?", ask: **what does a positive result mean?** Three different things can be called an
+      alert at Aster:
+
+
+      - **Legacy temperature alert** — T07 crosses the threshold (a statement about the rule's output).
+
+      - **Confirmed severe event** — later evidence identifies a severe hazard (a statement about the world).
+
+      - **Needs investigation** — an observation pattern justifies checking further (a statement about what to do).
+
+
+      The same alert can be a *false positive* relative to "confirmed fire" yet still a *useful prompt* for sensor inspection. The
+      label you evaluate against, and the operational purpose, decide what a "false alarm" is.
+
+  - type: visualization
+    design_id: M4-S2
+    title: "Predict before revealing"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m4_predict
+
+  - type: visualization
+    design_id: M4-S3
+    title: "Reveal the later record"
+    component: aster_incident_room
+    require_completion: true
+    config:
+      mode: hindsight_reveal
+      scenario: A
+
+  - type: visualization
+    design_id: M4-S4
+    title: "The missed development"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m4_missed
+
+  - type: visualization
+    design_id: M4-S5
+    title: "Compare cases"
+    component: aster_incident_room
+    require_completion: true
+    config:
+      mode: scenario_comparison
+      hindsight: true
+
+  - type: concept
+    design_id: M4-S6a
+    title: "Error-pattern vocabulary"
+    content: >
+      Three terms, each tied to an explicit target:
+
+
+      - **False positive (relative to a target label):** the model says the target event is present when the evaluation label says it
+      is not.
+
+      - **False negative (relative to a target label):** the model does not flag the target event when the evaluation label says it
+      is present.
+
+      - **Detection delay:** a warning arrives later than it would have under a more useful signal or policy.
+
+
+      Labels and target definitions must be explicit. And four hand-designed scenarios are a set of *examples*, not a measurement:
+      do not turn them into an accuracy figure.
+
+  - type: visualization
+    design_id: M4-S6b
+    title: "Apply the vocabulary"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m4_terms
+
+  - type: visualization
+    design_id: M4-S7
+    title: "Find a counterexample"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m4_counterexample
+
+  - type: visualization
+    design_id: M4-S8
+    title: "Commit the lesson"
+    component: aster_workbench
+    require_completion: true
+    config:
+      mode: gate
+      gate: m4_commit
+
+  - type: completion
+    title: "A Limitation, Recorded"
+    content: >
+      ✓ Predicted before hindsight and separated then from now
+
+
+      ✓ Used false positive / false negative relative to an explicit label
+
+
+      ✓ Selected a counterexample and named the limitation it exposes
+
+
+      ✓ Saved the limitation and your revised hypothesis to your Blueprint
+
+
+      *We can add more rules, but before choosing them we should identify what kind of capability each part of the system actually
+      needs.*

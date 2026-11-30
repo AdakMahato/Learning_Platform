@@ -1,0 +1,104 @@
+id: ML-030
+
+type: puzzle
+
+section: "Arc 2 — The Language of Data"
+
+title: "Find the Strange One"
+
+short_description: "One value doesn't fit. Before you touch it - what should you actually do?"
+
+difficulty: intermediate
+
+estimated_time: 14
+
+prerequisites: []
+
+objectives:
+  - "Identify an observation that looks unusual relative to the rest of a dataset."
+  - "Explain why investigation should come before deletion."
+  - "Recognize that an unusual point is not automatically incorrect."
+
+concepts:
+  - "Outlier"
+
+stages:
+  - type: text
+    title: "A Normal-Looking Dataset"
+    content: >
+      Delivery times, in minutes: `31, 33, 35, 36, 38, 39, 41`. Nothing stands out here.
+
+
+      Now look at this one: `31, 33, 35, 36, 38, 39, 180`.
+
+  - type: visualization
+    title: "See it on a number line"
+    component: ml_number_line
+    config:
+      instance_id: ml030_line
+      label: "Delivery times"
+      values: [31, 33, 35, 36, 38, 39, 180]
+      highlight: 180
+      x_range: [0, 200]
+
+  - type: choice
+    question: "Which value looks unusual, compared to the rest of the dataset?"
+    options: ["31", "33", "35", "36", "38", "39", "180"]
+    correct: 6
+    explanation: "180 sits far away from the tight cluster of every other value - the same thing you noticed directly on the number line."
+
+  - type: text
+    title: "The Critical Question"
+    content: >
+      You've found it. Now: **should we delete it?**
+
+  - type: choice
+    question: "Should we delete the 180-minute delivery right away?"
+    options:
+      - "Yes - anything this far from the rest must be wrong"
+      - "Not yet - investigate first"
+    correct: 1
+    explanation: >
+      An unusual value could be a data-entry error, but it could just as easily be a rare
+      legitimate event, an exceptional delivery, a measurement problem, or an important real-world
+      signal worth understanding. Deleting it before investigating throws away information you
+      don't yet know is wrong.
+
+  - type: concept
+    title: "Outlier"
+    content: >
+      What you just found has a name - chosen carefully.
+    sections:
+      - title: "Outlier"
+        content: >
+          An **outlier** is an observation that appears unusually far from the rest of the data.
+          Notice what this definition does NOT say: it says nothing about whether the value is
+          correct or incorrect. Unusual and incorrect are genuinely different claims.
+
+  - type: text
+    title: "A Second Case: The Unusual Point Is Real"
+    content: >
+      A different delivery batch: `28, 30, 31, 33, 34, 95`. That 95-minute delivery turns out to
+      be a large catering order for a 40-person office event - more stops, more items, a
+      legitimately longer route.
+
+  - type: choice
+    question: "Is this 95-minute delivery necessarily an error?"
+    options: ["Yes - it's still far from the rest, so it must be wrong", "No - it has a legitimate explanation, even though it's numerically unusual"]
+    correct: 1
+    explanation: >
+      This is exactly why "outlier = bad data" is a misconception. The catering order genuinely
+      took longer, for real, explainable reasons - deleting it would throw away a true, useful
+      observation, not clean up an error.
+
+  - type: completion
+    title: "You Know What to Do With an Outlier"
+    content: >
+      ✓ Spotted an unusual observation directly
+
+      ✓ Investigation before deletion, explained and justified
+
+      ✓ Unusual ≠ incorrect, seen in two directions
+
+
+      Next up: **One Dataset, Many Views**

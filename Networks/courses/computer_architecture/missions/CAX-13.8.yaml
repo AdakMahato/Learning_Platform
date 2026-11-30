@@ -1,0 +1,87 @@
+id: CAX-13.8
+type: capstone
+arc: "Arc 13 — ATLAS: Build, Break, Diagnose & Optimize a Computer"
+experience_number: "13.8"
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "Final Architecture Review"
+short_description: "The final machine configuration, a correctness report that would reject a faster-but-wrong design, a before/after performance comparison showing the bottleneck moved rather than vanished, and a mastery matrix built entirely from what you actually did in this capstone."
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - CAX-13.7
+objectives:
+  - Review ATLAS's final configuration and confirm every validation workload still passes.
+  - Understand why a faster but incorrect machine cannot count as a successful optimization.
+  - Read a before/after performance comparison and recognize that optimization moves bottlenecks rather than eliminating them.
+  - Review a mastery matrix mapping every major domain from Arcs 1–12 to real evidence produced in this capstone.
+  - Articulate the course's final systems-thinking lesson in your own words.
+concepts:
+  - Bottleneck
+  - Parallel Speedup
+stages:
+  - type: text
+    title: "Phase 10: Final Architecture Review"
+    content: >
+      This is the final review of the machine you have built, run, broken, diagnosed, repaired, measured, and
+      optimized across the entire course.
+
+  - type: visualization
+    title: "Final Configuration & Correctness"
+    component: atlas_final_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_8_config
+      mode: final_config_and_correctness
+
+  - type: visualization
+    title: "Before / After"
+    component: atlas_final_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_8_perfreport
+      mode: final_performance_report
+
+  - type: visualization
+    title: "Mastery Matrix"
+    component: atlas_final_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_8_mastery
+      mode: mastery_matrix
+
+  - type: question
+    question: "In your own words: what is the single most important thing you now understand about computer architecture that you didn't understand at the start of this course?"
+    feedback: >
+      There's no single required wording here - the value is in having actually formed a real answer after
+      everything you just did with ATLAS.
+
+  - type: visualization
+    title: "ATLAS, Complete"
+    component: atlas_final_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_8_ending
+      mode: course_ending
+
+  - type: completion
+    title: "The Course Is Complete"
+    content: >
+      ✓ Reviewed ATLAS's final configuration and confirmed every validation workload passes
+
+      ✓ Recognized that a faster, incorrect machine is never a successful optimization
+
+      ✓ Read a before/after report showing the bottleneck moved, not vanished
+
+      ✓ Reviewed the mastery matrix connecting every major domain from Arcs 1–12 to real evidence
+
+      ✓ Articulated the course's final systems-thinking lesson
+
+
+      You started with individual bits and logic gates. You ended with a machine containing pipelines, caches,
+      virtual memory, I/O, multiple cores, synchronization, coherence, and several layers of performance
+      tradeoffs. The important lesson was never that you memorized these components - it is that you can now
+      reason about how they interact.
+
+
+      This is the end of Computer Architecture & Organization.

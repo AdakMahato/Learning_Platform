@@ -1,0 +1,98 @@
+id: CC12-M5
+type: investigation
+arc: Arc 12 — Learn a Concept, Explain a Decision · Concept learning, version spaces, counterexamples, explanation-based learning, and operational rules
+experience_number: '12.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Explain a Successful Case
+short_description: The engineers finally hand over their written reasoning. Instead of guessing a pattern from labels, read the domain theory and prove why a logged incident requires shutdown.
+difficulty: intermediate
+estimated_time: 16
+objectives:
+- A recorded explanation prediction, theory statistics, proofs for E1, E2 and E5, a non-provable example, proof counting and a validated explanation report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC12-M5-S1
+  title: Why Was E1 a Shutdown?
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M5-S1
+    view: predict_reason
+    intro: Record a guess of the facts that explain E1.
+- type: visualization
+  design_id: CC12-M5-S2
+  title: Read the Domain Theory
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M5-S2
+    view: theory_stats
+    intro: Count clauses and predicates.
+- type: visualization
+  design_id: CC12-M5-S3
+  title: Prove E1
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M5-S3
+    view: prove_e1
+    intro: Build the proof tree for E1.
+- type: visualization
+  design_id: CC12-M5-S4
+  title: When the First Clause Fails
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M5-S4
+    view: prove_e2
+    intro: Prove E2 and watch the order matter.
+- type: visualization
+  design_id: CC12-M5-S5
+  title: Prove E5
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M5-S5
+    view: prove_e5
+    intro: A proof that uses a different NoBackup clause.
+- type: visualization
+  design_id: CC12-M5-S6
+  title: A Case That Cannot Be Proved
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M5-S6
+    view: prove_fail
+    intro: Locate the failing leaf for a negative example.
+- type: visualization
+  design_id: CC12-M5-S7
+  title: More Than One Proof
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M5-S7
+    view: proof_count
+    intro: Count alternative proofs.
+- type: visualization
+  design_id: CC12-M5-S8
+  title: File the Explanation Report
+  component: cc12_explanation_lab
+  require_completion: true
+  config:
+    stage: CC12-M5-S8
+    view: explain_report
+    intro: Commit an auditable explanation.
+- type: completion
+  title: Reasons on the Table
+  content: '✓ Calculated: E1 is proved by clauses C1, C2, C4 with leaves {VibHigh, OilDirty, LoadHeavy}; E2 uses C3; E5 uses C3 and C5; E3 cannot be proved (VibHigh fails).
+
+
+    ✓ Interpretation: an explanation is a proof under the theory.
+
+
+    ✓ Limitation: the first applicable clause wins; other proofs exist.
+
+
+    *Next: compile the explanation into a rule.*'

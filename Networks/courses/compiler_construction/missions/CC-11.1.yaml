@@ -1,0 +1,115 @@
+id: CC-11.1
+type: investigation
+arc: Arc 11 — Teaching the Machine to Execute
+experience_number: '11.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "The First Step"
+short_description: "Watch an abstract machine take its first steps: execution as a chain of state transitions, each recorded in a trace."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Tell static compiler artifacts from dynamic execution events."
+  - "Predict, execute and explain one state transition."
+  - "Reconstruct a machine state from the instructions."
+concepts:
+  - Execution
+  - Static vs Dynamic
+  - Machine State
+  - State Transition
+  - Execution Trace
+stages:
+  - type: visualization
+    title: "Static or Running?"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: static_or_running
+
+  - type: visualization
+    title: "Meet ForgeMachine"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: meet_machine
+
+  - type: visualization
+    title: "What Is the Machine Looking At?"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: what_is_looked_at
+
+  - type: visualization
+    title: "Predict the Next State"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: predict_next_state
+
+  - type: visualization
+    title: "Take the First Step"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: take_first_step
+
+  - type: visualization
+    title: "State Difference Lens"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: state_difference
+
+  - type: visualization
+    title: "One Instruction, One Transition"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: one_transition
+
+  - type: visualization
+    title: "Watch Another Step"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: watch_another_step
+
+  - type: visualization
+    title: "The Trace Appears"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: trace_appears
+
+  - type: visualization
+    title: "What Counts as Evidence?"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: what_is_evidence
+
+  - type: visualization
+    title: "New Program, Same Rule"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: new_program
+
+  - type: visualization
+    title: "Checkpoint: Explain the Step"
+    component: cc_arc11_m1_first_step
+    require_completion: true
+    config:
+      mode: checkpoint_explain
+
+  - type: completion
+    title: "The First Step: Complete"
+    content: >
+      ✓ You reconstructed a machine transition: from a state and an instruction to the next state.
+
+      ✓ You separated static artifacts from dynamic execution and used trace events as evidence.
+
+      ✓ You predicted a whole unfamiliar run with one rule: one instruction, one transition.
+
+      Next: the next mission asks what each kind of instruction does.

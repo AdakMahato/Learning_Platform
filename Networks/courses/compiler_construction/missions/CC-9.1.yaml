@@ -1,0 +1,114 @@
+id: CC-9.1
+type: investigation
+arc: Arc 9 — Turning Code into Instructions
+experience_number: '9.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "The High-Level Gap"
+short_description: "See why an AST is not yet a sequence of steps, and meet ForgeIR: the explicit instruction vocabulary the rest of Arc 9 lowers into."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Explain why a syntax tree leaves the order of work implicit."
+  - "Read and build single ForgeIR instructions from the closed vocabulary."
+  - "State the lowering invariant: explicit work, unchanged meaning."
+concepts:
+  - ForgeIR
+  - Lowering
+  - Semantic Gate
+  - Instruction Provenance
+stages:
+  - type: visualization
+    title: "Source vs AST"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: source_vs_ast
+
+  - type: visualization
+    title: "Find the Hidden Computation"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: hidden_computation
+
+  - type: visualization
+    title: "Predict the First IR Step"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: predict_first_step
+
+  - type: visualization
+    title: "Facts vs Decisions"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: facts_vs_decisions
+
+  - type: visualization
+    title: "Instruction Anatomy"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: instruction_anatomy
+
+  - type: visualization
+    title: "Assemble One Instruction"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: assemble_one
+
+  - type: visualization
+    title: "Lower print(2)"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: lower_print_literal
+
+  - type: visualization
+    title: "Lower print(2 + 3)"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: lower_print_sum
+
+  - type: visualization
+    title: "Find the Missing Operation"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: find_missing_op
+
+  - type: visualization
+    title: "The Semantic Gate"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: semantic_gate
+
+  - type: visualization
+    title: "Attach Source Provenance"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: attach_provenance
+
+  - type: visualization
+    title: "State the Lowering Invariant"
+    component: cc_arc9_m1_gap
+    require_completion: true
+    config:
+      mode: lowering_invariant
+
+  - type: completion
+    title: "The High-Level Gap: Complete"
+    content: >
+      ✓ Explain why a syntax tree leaves the order of work implicit.
+
+      ✓ Read and build single ForgeIR instructions from the closed vocabulary.
+
+      ✓ State the lowering invariant: explicit work, unchanged meaning.
+
+      Next: the following mission builds on this.

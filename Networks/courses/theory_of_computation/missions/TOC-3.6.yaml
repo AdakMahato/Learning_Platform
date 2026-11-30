@@ -1,0 +1,115 @@
+id: TOC-3.6
+type: capstone
+arc: Arc 3 — Build the Checker
+experience_number: '3.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 6
+title: The Capstone
+short_description: Build a complete, deterministic checker for an unfamiliar language entirely on your own, audit it, and defend every part of your finished machine before this arc closes.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-3.5
+objectives:
+  - Construct a complete, deterministic DFA for a language you have not seen a memory design for before.
+  - Audit your own finished machine against the formal checklist without further scaffolding.
+  - Justify your state meanings, start state, a key transition, and your accepting states in your own words.
+  - Explain why a machine's correctness depends on its transition structure, not the names you chose for its states.
+  - Distinguish evidence (passing your own tests) from a formal guarantee.
+concepts:
+  - Deterministic Finite Automaton (DFA)
+  - Evidence vs. Proof
+stages:
+  - type: text
+    title: "One Last Machine, On Your Own"
+    content: >
+      A final, unfamiliar language: strings over {0,1} with an **odd number of 1s** that **end in
+      0**. No preset states, no guided scaffolding - just the target language and everything
+      you've built across this entire arc.
+
+  - type: visualization
+    title: "Build It"
+    component: toc_dfa_construction_workbench
+    require_completion: true
+    config:
+      mode: build
+      instance_id: capstone_build
+      target_ref: capstone
+      guidance: independent
+      alphabet: ["0", "1"]
+      test_strings: ["", "1", "0", "01", "10", "11", "001", "0101", "0001", "100", "1110", "0110"]
+
+  - type: visualization
+    title: "Audit Your Own Machine"
+    component: toc_dfa_construction_workbench
+    require_completion: true
+    config:
+      mode: audit
+      target_ref: capstone
+      workbench_instance_id: capstone_build
+
+  - type: visualization
+    title: "Defend Your Checker"
+    component: toc_dfa_capstone
+    require_completion: true
+    config:
+      mode: defense
+      workbench_instance_id: capstone_build
+
+  - type: visualization
+    title: "Case File — Even Number of 1s"
+    component: toc_case_file
+    config:
+      case_id: case_a
+
+  - type: visualization
+    title: "Case File — Exactly Two a's"
+    component: toc_case_file
+    config:
+      case_id: case_c
+
+  - type: question
+    question: "Looking back across this entire arc: what is the difference between your machine passing every test string you tried, and your machine being proven correct for every possible string?"
+    feedback: >
+      Passing every test you tried is real evidence - it is not the same as a proof that covers
+      every one of infinitely many possible strings. This distinction becomes formal later in the
+      course, once you have the tools to prove it.
+
+  - type: choice
+    question: "If your capstone machine correctly handles every string you tested, have you proven it correct for every string?"
+    options:
+      - "Yes - enough passing tests is a proof"
+      - "No - it is strong evidence, not a proof covering every possible string"
+    correct: 1
+    explanation: >
+      A finite set of passing tests is evidence, never a proof. This is exactly the evidence-vs-proof
+      distinction from Arc 1, still true here.
+
+  - type: text
+    title: "What's Next"
+    content: >
+      Every machine you've built so far has exactly one possible next state for every situation.
+      A natural question is already forming: what if a machine could legally have more than one
+      option, or none at all, for a given input? That question is where the next investigation
+      picks up.
+
+  - type: completion
+    title: "Arc 3 Complete: Build the Checker"
+    content: >
+      ✓ Built a complete, deterministic DFA for an unfamiliar language, entirely on your own
+
+
+      ✓ Audited your own finished machine against the formal checklist
+
+
+      ✓ Justified state meanings, the start state, a key transition, and your accepting states
+
+
+      ✓ Confirmed correctness depends on transition structure, not the names you chose
+
+
+      ✓ Distinguished passing tests (evidence) from a formal proof
+
+
+      You can now build, validate, execute, debug, and formally describe a Deterministic Finite
+      Automaton - from a plain-language description to a working checker, entirely from scratch.

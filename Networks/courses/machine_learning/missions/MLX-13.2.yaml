@@ -1,0 +1,208 @@
+id: MLX-13.2
+
+type: capstone
+
+arc: "Arc 13 — The ML Incident Room"
+
+experience_number: "13.2"
+
+experience_index_in_arc: 2
+
+experience_count_in_arc: 8
+
+title: "The Data Crime Scene"
+
+short_description: "What can we trust in the data?"
+
+difficulty: advanced
+
+estimated_time: 60
+
+prerequisites: []
+
+objectives:
+  - "Investigate an unfamiliar dataset's schema, missingness, distributions, and correlations using a limited investigation budget."
+  - "Reason about identifiers, missing data, outliers, and redundant features rather than applying blanket rules."
+  - "Determine what information existed at prediction time using real event timestamps."
+  - "Identify a subtle, realistically-named leakage risk from timing metadata and decide how to handle it."
+
+concepts:
+  - "Data auditing"
+  - "Identifiers"
+  - "Missing data policy"
+  - "Distribution/outlier interpretation"
+  - "Redundancy"
+  - "Prediction-time availability"
+  - "Subtle leakage"
+
+stages:
+  - type: visualization
+    title: "Case Header"
+    component: ml_incident_dashboard
+    config:
+      instance_id: arc13_header
+      mode: header
+      incident_title: "PulseMart — Conflicting Quarterly Analytics Reports"
+
+  - type: text
+    title: "The Data Room"
+    content: >
+      You've been given access to PulseMart's real customer dataset — 1,200 customers, spanning subscriptions,
+      support activity, and spend behavior. Every investigation you run here draws on your **experiment budget**
+      (visible in the Case Header). Some checks are free; deeper ones cost tokens. Spend them where they matter.
+
+  - type: visualization
+    title: "Schema Overview (free)"
+    component: ml_data_room_lab
+    require_completion: true
+    config:
+      instance_id: arc13_schema
+      mode: schema
+
+  - type: concept
+    title: "Identifiers"
+    content: "Every customer has a customer_id. Before using anything, decide whether it belongs in a model at all."
+  - type: visualization
+    title: "Investigate customer_id"
+    component: ml_data_room_lab
+    require_completion: true
+    config:
+      instance_id: arc13_identifier
+      mode: identifier
+
+  - type: concept
+    title: "Missing Data"
+    content: "Two numeric columns have real missing values. For each, decide: impute, exclude, or investigate further — and say why."
+  - type: visualization
+    title: "Missing-Data Decision"
+    component: ml_data_room_lab
+    require_completion: true
+    config:
+      instance_id: arc13_missing
+      mode: missing
+
+  - type: concept
+    title: "Distributions and Outliers"
+    content: "Inspect at least one feature's real distribution. Some PulseMart customers spend far more than typical — decide whether that's noise or a genuine segment worth keeping."
+  - type: visualization
+    title: "Inspect a Distribution"
+    component: ml_data_room_lab
+    require_completion: true
+    config:
+      instance_id: arc13_distribution
+      mode: distribution
+      budget_cost: 1
+  - type: question
+    question: "If mean and median differ noticeably for a spend-related feature, does that alone prove the high values are data-entry errors?"
+    feedback: >
+      No — a small number of genuinely high-spending "whale" customers can pull the mean above the median without
+      anything being wrong. The distinguishing question is always whether the value is PLAUSIBLE for a real
+      customer, not just unusual relative to the rest of the data.
+
+  - type: concept
+    title: "Correlation and Redundancy"
+    content: "Run a real correlation matrix across the numeric features."
+  - type: visualization
+    title: "Correlation Matrix"
+    component: ml_data_room_lab
+    require_completion: true
+    config:
+      instance_id: arc13_correlation
+      mode: correlation
+      budget_cost: 2
+  - type: question
+    question: "Suppose two features correlate at 0.98. Does that automatically mean you should drop one of them?"
+    feedback: >
+      Not automatically — it means you should INVESTIGATE why (are they measuring nearly the same thing? Does
+      keeping both change your specific model's stability or interpretation?). High correlation is a prompt for
+      reasoning, not an automatic deletion rule.
+
+  - type: concept
+    title: "Time"
+    content: "PulseMart records signup dates, support-contact dates, and (for churned customers) cancellation dates. Pull a real sample timeline."
+  - type: visualization
+    title: "Timeline Sample"
+    component: ml_data_room_lab
+    require_completion: true
+    config:
+      instance_id: arc13_temporal
+      mode: temporal
+      budget_cost: 1
+  - type: question
+    question: "What information actually existed at the moment you would have wanted to predict whether a customer will cancel — everything in the table, or only some of it?"
+    feedback: >
+      Only some of it. Anything dated at or after the moment you'd want to act on a prediction cannot honestly be
+      used as an input to that prediction, no matter how useful it looks statistically.
+
+  - type: concept
+    title: "A Suspicious Field"
+    content: >
+      One column, `post_service_resolution_score`, looks like a legitimately useful customer-health signal — a
+      0-10 score from the customer's most recent support interaction. Metadata note: **this score is recorded at
+      the time of the customer's most recent support-case RESOLUTION** — not at signup, and its timing relative
+      to any cancellation decision is not fixed.
+  - type: visualization
+    title: "Investigate the Suspicious Field"
+    component: ml_data_room_lab
+    require_completion: true
+    config:
+      instance_id: arc13_leakage
+      mode: leakage_probe
+      budget_cost: 2
+  - type: question
+    question: "Given what you just found about WHEN this score tends to be recorded for cancelled customers, should it be included as a predictive feature, excluded, or investigated further before deciding?"
+    feedback: >
+      The evidence you just gathered (its score is dramatically lower for cancelled customers, and for most of
+      them it's recorded at or after their actual cancellation date) is the real signature of a field that would
+      not honestly be available at prediction time — even though nothing in its name says "leakage," "target," or
+      "outcome." The decision itself is yours to record next.
+
+  - type: concept
+    title: "Data Forensic Report"
+    content: "Consolidate today's findings into a structured forensic record."
+  - type: visualization
+    title: "Data Forensic Report"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_forensic_report
+      mode: board
+      fields:
+        - {key: issue, label: "Primary issue found", type: text}
+        - {key: evidence, label: "Evidence", type: text}
+        - {key: impact, label: "Impact if ignored", type: text}
+        - {key: suspicious_field, label: "post_service_resolution_score decision", type: select, options: ["Include", "Exclude", "Investigate further before deciding"]}
+        - {key: reason, label: "Reason for that decision", type: text}
+
+  - type: concept
+    title: "Lock the Dataset Policy"
+    content: >
+      Your data policy (missing-value handling, identifier exclusion, suspicious-field decision) is now locked
+      into the Case File. Later stages will use it — and if you ever want to change it, that change will be
+      logged, not made silently.
+
+  - type: visualization
+    title: "Case File"
+    component: ml_incident_dashboard
+    require_completion: true
+    config:
+      instance_id: arc13_casefile
+      mode: case_file
+
+  - type: completion
+    title: "DATA POLICY LOCKED"
+    content: >
+      ✓ Investigated schema, missingness, distributions, and correlation under a real budget constraint
+
+      ✓ Reasoned about an identifier's usefulness instead of applying a blanket rule
+
+      ✓ Made and justified real missing-data and outlier decisions
+
+      ✓ Used real event timing to reason about prediction-time availability
+
+      ✓ Investigated a realistically-named suspicious field and made an evidence-based inclusion decision
+
+      ✓ Recorded a structured data forensic report now locked into the Case File
+
+
+      Continuing this investigation: **Choose Your Weapon**

@@ -1,0 +1,185 @@
+id: MLX-9.1
+
+type: investigation
+
+arc: "Arc 9 — Trees That Make Decisions"
+
+experience_number: "9.1"
+
+experience_index_in_arc: 1
+
+experience_count_in_arc: 7
+
+title: "Ask Better Questions"
+
+short_description: "Can a sequence of simple yes/no questions divide messy customers into useful groups?"
+
+difficulty: intermediate
+
+estimated_time: 32
+
+prerequisites: []
+
+objectives:
+  - "Construct a simple decision rule from labeled data before any tree vocabulary is introduced."
+  - "Build a two-level tree of questions by hand and explain why the second question was needed."
+  - "Define decision tree, node, root, branch, split, child node, and leaf."
+  - "Distinguish a decision tree (supervised) from clustering (unsupervised), and a classification tree from a regression tree."
+
+concepts:
+  - "Decision tree"
+  - "Node"
+  - "Root"
+  - "Split"
+  - "Leaf"
+
+stages:
+  - type: text
+    title: "Should This Customer Get Premium Support?"
+    content: |
+      A support team wants a simple rule: given a customer's `monthly_spend`, `support_calls`, and `subscription_length`, should they be offered the premium support plan? Ten customers, already labeled by what actually happened:
+
+
+      | Customer | monthly_spend | support_calls | subscription_length | premium? |
+      |---|---|---|---|---|
+      | C01 | 450 | 1 | 12 | Yes |
+      | C02 | 120 | 5 | 3 | No |
+      | C03 | 380 | 0 | 18 | Yes |
+      | C04 | 90 | 6 | 2 | No |
+      | C05 | 310 | 2 | 10 | Yes |
+      | C06 | 60 | 4 | 1 | No |
+      | C07 | 420 | 1 | 15 | Yes |
+      | C08 | 150 | 3 | 5 | No |
+      | C09 | 330 | 5 | 8 | No |
+      | C10 | 200 | 1 | 6 | No |
+
+  - type: question
+    question: "Without any formal method - just looking at the table - propose a simple rule (or two) that would correctly label most of these customers."
+    feedback: >
+      Most people notice monthly_spend roughly separates the two groups (high spenders tend to be
+      "Yes"), but C09 breaks a spend-only rule - it's high-spend but "No." A single rule based on one
+      column alone won't get everyone right; this is exactly the problem we're about to solve properly.
+
+  - type: visualization
+    title: "One Question: monthly_spend"
+    component: ml_split_lab
+    require_completion: true
+    config:
+      instance_id: ml091_threshold
+      mode: threshold
+      x_label: monthly_spend
+      class_names: ["Not premium", "Premium"]
+      points:
+        - {x: 450, label: C01, class: 1}
+        - {x: 120, label: C02, class: 0}
+        - {x: 380, label: C03, class: 1}
+        - {x: 90, label: C04, class: 0}
+        - {x: 310, label: C05, class: 1}
+        - {x: 60, label: C06, class: 0}
+        - {x: 420, label: C07, class: 1}
+        - {x: 150, label: C08, class: 0}
+        - {x: 330, label: C09, class: 0}
+        - {x: 200, label: C10, class: 0}
+
+  - type: question
+    question: "Move the threshold to 300. Did this one question separate the outcomes perfectly? Which customer(s) end up on the 'wrong' side?"
+    feedback: >
+      At threshold 300: the left group (spend ≤ 300) is perfectly "No" - clean. The right group (spend >
+      300) is C01, C03, C05, C07, C09 - four "Yes" and one "No" (C09). One question got most of the way
+      there, but not all the way.
+
+  - type: text
+    title: "A Second Question, Just for the Right Group"
+    content: >
+      Take only the five customers with spend > 300: C01, C03, C05, C07, C09. Can a second question clean
+      up the remaining mess?
+
+  - type: question
+    question: "Within just this group of five, propose a second question using support_calls that would correctly separate C09 from the other four."
+    feedback: >
+      support_calls > 3? C09 has 5 calls (> 3) → predicted No. C01 (1), C03 (0), C05 (2), C07 (1) all have
+      ≤ 3 calls → predicted Yes. Two questions, applied in sequence, now classify all ten customers
+      correctly.
+
+  - type: concept
+    title: "Question → Split → Question → Split"
+    content: >
+      What you just built has a structure: **monthly_spend > 300?** splits everyone into two groups. The
+      "No" branch (spend ≤ 300) is already clean - it becomes a final answer. The "Yes" branch (spend >
+      300) still needs another question - **support_calls > 3?** - which splits it again into two clean
+      final answers.
+
+  - type: concept
+    title: "Decision Tree"
+    content: >
+      **A decision tree is a supervised learning model that recursively partitions observations using
+      feature-based decision rules**, until each resulting group is used to make a prediction.
+    sections:
+      - title: "Root"
+        content: "The very first question, applied to all the data (monthly_spend > 300? in your example)."
+      - title: "Node"
+        content: "Any point in the tree where a question is asked (or a final answer lives)."
+      - title: "Branch / split"
+        content: "The two paths (Yes/No, or ≤/>) leading out of a question node."
+      - title: "Child node"
+        content: "A node reached by following one branch out of a parent node."
+      - title: "Leaf"
+        content: "A node with no further questions - it holds the final prediction (here: Premium or Not Premium)."
+
+  - type: question
+    question: "In your two-question tree, name the root, and name all the leaves."
+    feedback: >
+      Root: monthly_spend > 300? Leaves: (1) spend ≤ 300 → Not Premium, (2) spend > 300 AND support_calls
+      > 3 → Not Premium, (3) spend > 300 AND support_calls ≤ 3 → Premium. Three leaves total, reached by
+      two questions.
+
+  - type: concept
+    title: "Why Is This 'Supervised'?"
+    content: >
+      Every question you picked was justified by looking at the KNOWN premium/not-premium outcome for
+      each customer. This is exactly what makes a decision tree supervised, unlike clustering (Arc 6),
+      which groups observations with no known outcome to check against at all.
+
+  - type: concept
+    title: "Classification Tree vs. Regression Tree"
+    content: >
+      Everything above predicted a CATEGORY (Premium / Not Premium) - a **classification tree**. If the
+      target were a NUMBER instead (say, predicted monthly revenue), the exact same question-and-split
+      idea still applies - it becomes a **regression tree**, with each leaf holding a numeric prediction
+      instead of a class. The full mechanics of a regression tree's leaf come later in this investigation.
+
+  - type: text
+    title: "TRANSFER: Could a Tree Plausibly Help Here?"
+    content: "Four new scenarios. For each, reason about whether a decision tree of feature-based questions could plausibly be useful."
+  - type: question
+    question: "1) Approve or deny a loan application. 2) Predict whether a delivery will be late. 3) Estimate a house's sale price. 4) Predict whether a customer will cancel their subscription. For each, is this classification or regression, and could a tree plausibly help?"
+    feedback: >
+      1) Classification (approve/deny) - a tree could plausibly ask about income, existing debt, credit
+      history. 2) Classification (late/on-time) - exactly the ShopFast problem from Arc 8, now with a new
+      model family available. 3) Regression (a price is a number) - a regression tree could ask about
+      square footage, location, age. 4) Classification (churn/not) - a tree could ask about usage
+      frequency, support calls, tenure. In every case, "could plausibly help" doesn't mean "is guaranteed
+      to be the best choice" - that judgment comes later in this arc.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN WHAT A DECISION TREE IS"
+    content: >
+      ✓ Built a two-question decision rule by hand, without any tree vocabulary
+
+      ✓ Discovered why a second question was needed for one group but not the other
+
+      ✓ Defined node, root, branch, split, child node, and leaf using your own tree
+
+      ✓ Explained why a decision tree is supervised, unlike clustering
+
+      ✓ Distinguished a classification tree from a regression tree
+
+      ✓ Reasoned about four transfer scenarios
+
+
+      A decision tree is a sequence of questions that partitions data into smaller regions. But there were
+      many possible first questions we could have asked. How does a tree actually decide which one
+      deserves to go first?
+
+
+      Continuing this investigation: **How Does a Tree Choose a Split?**

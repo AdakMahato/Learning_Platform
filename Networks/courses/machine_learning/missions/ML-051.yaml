@@ -1,0 +1,107 @@
+id: ML-051
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Don't Let the Test Set Teach You"
+
+short_description: "98% test accuracy. The team celebrates. Then you look closer at the pipeline."
+
+difficulty: intermediate
+
+estimated_time: 25
+
+prerequisites: []
+
+objectives:
+  - "Recognize data leakage: information from the test set improperly influencing training or model selection."
+  - "Correctly order a preprocessing pipeline so the test set stays genuinely unseen until final evaluation."
+
+concepts:
+  - "Data leakage"
+
+stages:
+  - type: text
+    title: "98% and a Celebration"
+    content: >
+      A model gets amazing test performance: **98%**. The team celebrates.
+
+
+      You look at the pipeline. Something's wrong: the test data was used *when choosing the
+      preprocessing parameters* - before the model was ever evaluated on it.
+
+  - type: visualization
+    title: "Arrange a Safe Pipeline"
+    component: ml_pipeline_builder
+    require_completion: true
+    config:
+      instance_id: ml051_safe
+      slot_count: 6
+      required_ids: [full_dataset, split, scaling, feature_selection, train, test]
+      distractor_feedback: {}
+      precedence:
+        - [full_dataset, split, "The full dataset needs to exist before you can split it."]
+        - [split, scaling, "Scaling parameters (like min/max or mean/SD) must be learned from training data only - split has to happen first."]
+        - [split, feature_selection, "Which features to keep should be decided using training data only, not the test set."]
+        - [scaling, train, "The model trains on data that's already been consistently scaled."]
+        - [feature_selection, train, "Feature selection happens before training, so the model only ever sees the chosen features."]
+        - [train, test, "The model must be fully trained before it's evaluated on the test set."]
+      items:
+        - {id: full_dataset, label: "Full dataset", icon: "📦"}
+        - {id: split, label: "Split into train / test", icon: "🔀"}
+        - {id: scaling, label: "Fit & apply scaling", icon: "📏"}
+        - {id: feature_selection, label: "Select features", icon: "🧮"}
+        - {id: train, label: "Train the model", icon: "🏋️"}
+        - {id: test, label: "Evaluate on test", icon: "✅"}
+
+  - type: text
+    title: "Now Look at the Dangerous Version"
+    content: >
+      Here's the pipeline the team actually ran:
+
+
+      **Full dataset → calculate mean/std → standardize everything → split**
+
+
+      The mean and standard deviation used for standardization were calculated from *the entire
+      dataset* - test rows included - before the split ever happened.
+
+  - type: question
+    question: "What's wrong with calculating mean/std on the full dataset before splitting?"
+    feedback: >
+      The mean and standard deviation now contain information from the test rows. Every training
+      example gets standardized using numbers that were partly computed *from the test set* -
+      meaning the test set has already, subtly, influenced the training data. The 98% score isn't
+      trustworthy, because the test set was never truly "unseen."
+
+  - type: concept
+    title: "Data Leakage"
+    content: >
+      **Data leakage** is when information from the test set improperly influences training or
+      model selection - even indirectly, even through something as ordinary-looking as a mean and
+      a standard deviation.
+    sections:
+      - title: "The core rule"
+        content: "Information from the test set must not influence training or model selection. Anything that is 'fit' or 'learned' from data (a mean, a min/max, which features to keep, which settings work best) must be fit using training data only."
+
+  - type: text
+    title: "The Line to Remember"
+    content: >
+      **"The test set is there to tell you how your finished system behaves on unseen data. It is
+      not supposed to help you build the system."**
+
+  - type: completion
+    title: "YOU CAN NOW SPOT AND PREVENT DATA LEAKAGE"
+    content: >
+      ✓ Built a correctly-ordered, leakage-free pipeline
+
+      ✓ Diagnosed exactly why standardizing before splitting causes leakage
+
+      ✓ Can state the core leakage rule in your own words
+
+
+      Next: put everything from this arc together into one real pipeline.
+
+
+      Next: **Build the Preprocessing Pipeline**

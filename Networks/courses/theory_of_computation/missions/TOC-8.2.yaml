@@ -1,0 +1,143 @@
+id: TOC-8.2
+type: puzzle
+arc: Arc 8 — Prove It Can't Be Done
+experience_number: '8.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 7
+title: Who Chooses What?
+short_description: Flip the Pumping Lemma around into an adversarial disproof - track exactly who controls p, w, the decomposition, and i, and build the first non-regularity claim.
+difficulty: intermediate
+estimated_time: 45
+prerequisites:
+  - TOC-8.1
+objectives:
+  - Order the Pumping Lemma's own quantifier structure and identify who controls each quantity.
+  - Order the disproof's quantifier structure and correctly reverse control of w and i.
+  - Reject the misconceptions "we can choose p" and "one broken decomposition is enough."
+  - Handle every valid decomposition of a witness for 0^n1^n and construct the closing contradiction.
+concepts:
+  - Quantifier Order
+  - Universal Decomposition
+  - Existential Witness
+  - Contradiction
+stages:
+  - type: visualization
+    title: "Order the Theorem"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: order_the_theorem
+      instance_id: toc82_order_theorem
+
+  - type: visualization
+    title: "Who Controls Each Choice? (Theorem Side)"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: who_controls_theorem
+      instance_id: toc82_control_theorem
+
+  - type: visualization
+    title: "Flipping the Lemma Around"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: role_reversal_intro
+      instance_id: toc82_reversal
+
+  - type: visualization
+    title: "Order the Disproof"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: order_the_game
+      instance_id: toc82_order_game
+
+  - type: visualization
+    title: "Who Controls Each Choice? (Disproof Side)"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: who_controls_game
+      instance_id: toc82_control_game
+
+  - type: visualization
+    title: "Misconception Check: Choosing p"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: choose_p_misconception
+      instance_id: toc82_misconception_p
+
+  - type: visualization
+    title: "Choose a Witness"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: choose_w_practice
+      instance_id: toc82_choose_w
+
+  - type: visualization
+    title: "Handle Every Valid Decomposition"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: handle_all_decompositions
+      instance_id: toc82_all_decomp
+
+  - type: visualization
+    title: "Misconception Check: One Decomposition"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: why_not_pick_one
+      instance_id: toc82_why_not_one
+
+  - type: visualization
+    title: "Choose i to Break Each Decomposition"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: choose_i_for_each
+      instance_id: toc82_choose_i
+
+  - type: visualization
+    title: "State the Contradiction"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: contradiction_statement
+      instance_id: toc82_contradiction
+
+  - type: visualization
+    title: "Case File: Record the Claim"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: first_claim_record
+      instance_id: toc82_record
+
+  - type: visualization
+    title: "Reflect and Transfer"
+    component: quantifier_tracker
+    require_completion: true
+    config:
+      mode: reflect_transfer
+      instance_id: toc82_reflect
+
+  - type: completion
+    title: "Who Chooses What? — Complete"
+    content: >
+      ✓ Ordered the theorem's own quantifier structure and identified who controls each quantity
+
+
+      ✓ Ordered the disproof's structure, correctly reversing control of w and i
+
+
+      ✓ Rejected the "choose p" and "one decomposition is enough" misconceptions
+
+
+      ✓ Handled every valid decomposition of a real witness and built the closing contradiction
+
+      You now have a complete non-regularity claim for 0^n1^n. Next, we build this argument into
+      a fully structured, checkable proof.

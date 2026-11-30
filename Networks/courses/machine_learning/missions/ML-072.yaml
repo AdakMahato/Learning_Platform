@@ -1,0 +1,80 @@
+id: ML-072
+
+type: investigation
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Meet the Residual Again"
+
+short_description: "Actual = 42. Predicted = 38. The gap between them has a name you already know."
+
+difficulty: intermediate
+
+estimated_time: 16
+
+prerequisites: []
+
+objectives:
+  - "Recompute the residual formula in the regression context and connect it to Arc 1's error concept."
+  - "Interpret the sign of a residual correctly."
+
+concepts:
+  - "Residual"
+
+stages:
+  - type: text
+    title: "An Old Idea, New Context"
+    content: >
+      Back in Arc 1, you calculated residuals as `actual − predicted`. In regression, a
+      residual is exactly that same thing - the vertical gap between an actual data point and
+      where the line predicts it should be. You already saw these gaps as dashed segments in the
+      last few activities.
+
+  - type: concept
+    title: "The Residual Formula"
+    content: "`e = y − ŷ`"
+    sections:
+      - title: "y"
+        content: "The actual observed value."
+      - title: "ŷ (y-hat)"
+        content: "The model's predicted value."
+      - title: "e"
+        content: "The residual - positive if the model under-predicted, negative if it over-predicted."
+
+  - type: question
+    question: "Actual = 42, predicted = 38. Calculate the residual, and say whether the model over- or under-predicted."
+    feedback: "e = 42 − 38 = 4 (positive). A positive residual means the model UNDER-predicted - the real value was higher than expected."
+
+  - type: question
+    question: "Actual = 30, predicted = 34. Calculate the residual, and say whether the model over- or under-predicted."
+    feedback: "e = 30 − 34 = -4 (negative). A negative residual means the model OVER-predicted - the real value was lower than expected."
+
+  - type: choice
+    question: "What would a residual of exactly 0 mean?"
+    options:
+      - "The model's prediction exactly matched the actual value for that point"
+      - "The model made no prediction at all"
+      - "There's a data-quality error"
+    correct: 0
+    feedback_correct: "Right - a residual of 0 simply means a perfect prediction for that one point."
+    feedback_incorrect: "A residual of 0 just means predicted equals actual for that observation - a perfect prediction, nothing more or less."
+
+  - type: text
+    title: "Every Point Has One"
+    content: >
+      Every single point in a dataset has its own residual once you fit a line - some positive,
+      some negative, most somewhere in between. The next activity asks a hard question: why can't
+      we just find a line where every residual is 0?
+
+  - type: completion
+    title: "YOU CAN NOW CALCULATE AND INTERPRET RESIDUALS"
+    content: >
+      ✓ Recalculated the residual formula in a regression context
+
+      ✓ Correctly read positive and negative residuals as under- and over-prediction
+
+
+      Next: why doesn't a perfect line exist?
+
+
+      Next: **Why Doesn't the Line Just Hit Every Point?**

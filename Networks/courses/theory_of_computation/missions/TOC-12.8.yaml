@@ -1,0 +1,94 @@
+id: TOC-12.8
+type: capstone
+arc: Arc 12 — Same Language, Different Machine
+experience_number: '12.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Same Language, Different Machine
+short_description: The final integrated investigation - an unfamiliar language, never 0^n1^n again. Construct a CFG, build the equivalent NPDA, check determinism, and defend your conclusion.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-12.7
+objectives:
+  - Form and test a structural hypothesis for an unfamiliar language.
+  - Construct a real CFG and its equivalent NPDA via the real construction.
+  - Classify the constructed machine's determinism using the real structural check.
+  - Defend a complete, traceable conclusion connecting every step.
+concepts:
+  - CFG-NPDA Equivalence
+  - Grammar-to-Machine Construction
+stages:
+  - type: visualization
+    title: "A New Case: Unfamiliar Specimens"
+    component: same_language_different_machine
+    require_completion: true
+    config:
+      mode: inspect_unfamiliar_specimens
+      instance_id: toc128_inspect
+
+  - type: visualization
+    title: "Construct a CFG"
+    component: same_language_different_machine
+    require_completion: true
+    config:
+      mode: construct_cfg
+      instance_id: toc128_constructcfg
+
+  - type: visualization
+    title: "Test Your Grammar"
+    component: same_language_different_machine
+    require_completion: true
+    config:
+      mode: test_cfg
+      instance_id: toc128_testcfg
+
+  - type: visualization
+    title: "Construct the Equivalent NPDA"
+    component: same_language_different_machine
+    require_completion: true
+    config:
+      mode: construct_npda
+      instance_id: toc128_constructnpda
+
+  - type: visualization
+    title: "Run the Constructed Machine"
+    component: same_language_different_machine
+    require_completion: true
+    config:
+      mode: run_npda
+      instance_id: toc128_runnpda
+
+  - type: visualization
+    title: "Deterministic or Nondeterministic?"
+    component: same_language_different_machine
+    require_completion: true
+    config:
+      mode: determinism_check
+      instance_id: toc128_determinismcheck
+
+  - type: visualization
+    title: "Defend Your Conclusion"
+    component: same_language_different_machine
+    require_completion: true
+    config:
+      mode: defend_conclusion
+      instance_id: toc128_defend
+
+  - type: completion
+    title: "Same Language, Different Machine — Complete"
+    content: >
+      ✓ Formed and tested a structural hypothesis for an unfamiliar language
+
+
+      ✓ Constructed a real CFG and its equivalent NPDA
+
+
+      ✓ Classified the constructed machine's determinism
+
+
+      ✓ Defended a complete, traceable conclusion
+
+      Arc 12 is complete. A recursive grammar and a nondeterministic stack machine characterize the same
+      language family - and determinism is a genuine restriction on that machine. Next: when even a stack
+      isn't enough.

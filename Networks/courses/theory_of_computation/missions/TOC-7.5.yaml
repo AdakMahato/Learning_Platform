@@ -1,0 +1,127 @@
+id: TOC-7.5
+type: investigation
+arc: Arc 7 — When Memory Runs Out
+experience_number: '7.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 6
+title: The Finite-Memory Wall
+short_description: The most formal mission of the arc. Turn the collision idea into a machine-independent candidate impossibility argument - without the Pumping Lemma or Myhill-Nerode.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - TOC-7.4
+objectives:
+  - Construct a genuine contradiction from a real collision and a real separator.
+  - Distinguish "this machine fails" from "every finite machine fails."
+  - Parameterize the pigeonhole argument by an arbitrary finite N.
+  - Distinguish evidence from proof, and name the result honestly as a candidate impossibility argument.
+concepts:
+  - Pigeonhole Reasoning
+  - Contradiction
+  - Arbitrary Finite Machine
+  - Candidate Impossibility Argument
+stages:
+  - type: visualization
+    title: "The Pigeonhole Visualization"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: pigeonhole_and_why_not_enough
+      instance_id: toc75_pigeonhole
+
+  - type: visualization
+    title: "Select the Collision Pair"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: select_collision_pair
+      instance_id: toc75_selectpair
+
+  - type: visualization
+    title: "Construct the Contradiction"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: construct_contradiction
+      instance_id: toc75_contradiction
+
+  - type: visualization
+    title: "This Machine vs Every Finite Machine"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: particular_vs_every
+      instance_id: toc75_particularvsevery
+
+  - type: visualization
+    title: "Parameterize by N"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: parameterize_by_n
+      instance_id: toc75_parameterize
+
+  - type: visualization
+    title: "The Proof Skeleton"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: proof_skeleton
+      instance_id: toc75_skeleton
+
+  - type: visualization
+    title: "Remove the Particular Machine"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: remove_particular_machine
+      instance_id: toc75_removemachine
+
+  - type: visualization
+    title: "Classify the Evidence"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: classify_evidence_strength
+      instance_id: toc75_classifyevidence
+
+  - type: visualization
+    title: "Evidence vs Proof"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: evidence_vs_proof
+      instance_id: toc75_evidencevsproof
+
+  - type: visualization
+    title: "Naming What We Have"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: candidate_impossibility_phrase
+      instance_id: toc75_phrase
+
+  - type: visualization
+    title: "Formal Synthesis"
+    component: finite_memory_wall
+    require_completion: true
+    config:
+      mode: formal_synthesis_bridge
+      instance_id: toc75_synthesis
+
+  - type: completion
+    title: "The Finite-Memory Wall — Complete"
+    content: >
+      ✓ Constructed a genuine contradiction from a real collision and a real separator
+
+
+      ✓ Distinguished "this machine fails" from "every finite machine fails"
+
+
+      ✓ Parameterized the pigeonhole argument by an arbitrary finite N
+
+
+      ✓ Named the result honestly: a candidate impossibility argument, not yet a completed formal proof
+
+      We now know WHY a rigorous proof technique is needed. Mission 7.6 asks you to apply this entire
+      reasoning chain, independently, to a language you have not seen before.

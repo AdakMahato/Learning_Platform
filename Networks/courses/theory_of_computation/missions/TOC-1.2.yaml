@@ -1,0 +1,78 @@
+id: TOC-1.2
+type: lab
+arc: Arc 1 — Can This String Pass?
+experience_number: '1.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 6
+title: Anatomy of a String
+short_description: Inspect a string position by position, discover that zero symbols still makes a string, and untangle three objects that look alike but are not - ε, ∅, and {ε}.
+difficulty: beginner
+estimated_time: 35
+prerequisites:
+  - TOC-1.1
+objectives:
+  - Inspect a string's individual positions and determine its length using |w| notation.
+  - Explain why a string of zero symbols (ε) is still a valid string.
+  - Distinguish the empty string ε, the empty set ∅, and the singleton set {ε} from one another.
+  - State the minimum vocabulary of sets needed to talk about languages.
+concepts:
+  - String Length
+  - Empty String
+  - Empty Set
+stages:
+  - type: visualization
+    title: "String Anatomy"
+    component: toc_symbol_alphabet_string
+    require_completion: true
+    config:
+      mode: anatomy
+      example_string: "10110"
+
+  - type: visualization
+    title: "The Empty String"
+    component: toc_epsilon_and_sets
+    require_completion: true
+    config:
+      mode: empty_string
+
+  - type: visualization
+    title: "Three Objects That Look Similar"
+    component: toc_epsilon_and_sets
+    require_completion: true
+    config:
+      mode: triad
+
+  - type: visualization
+    title: "Sets"
+    component: toc_epsilon_and_sets
+    require_completion: true
+    config:
+      mode: set_intro
+
+  - type: choice
+    question: "Which statement is correct?"
+    options:
+      - "{ε} is empty, just like ∅"
+      - "{ε} contains exactly one element - the empty string - so it is not empty"
+      - "ε and ∅ are two different notations for the same object"
+    correct: 1
+    explanation: >
+      {ε} is a set with one member (ε itself), so it has size 1, not 0. ε is a string with
+      zero symbols; ∅ is a set with zero elements. All three are genuinely different objects.
+
+  - type: completion
+    title: "Zero Symbols, Still a String"
+    content: >
+      ✓ Inspected string positions and computed length with |w|
+
+
+      ✓ Discovered that a string of zero symbols is still a valid string
+
+
+      ✓ Distinguished ε, ∅, and {ε} from one another
+
+
+      ✓ Learned the minimum vocabulary of sets this course needs
+
+
+      Continuing this investigation: **All the Strings There Could Be**.

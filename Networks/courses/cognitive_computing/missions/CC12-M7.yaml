@@ -1,0 +1,98 @@
+id: CC12-M7
+type: investigation
+arc: Arc 12 — Learn a Concept, Explain a Decision · Concept learning, version spaces, counterexamples, explanation-based learning, and operational rules
+experience_number: '12.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Test Where the Rule Breaks
+short_description: The supervisors will trust the rule only if it survives tests it was not built on. Compare the two approaches on held-out cases, break the theory on purpose and audit what the rule does when a reading is missing.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- Confusion counts and ratios for the three-rule base, the held-out comparison, a theory-revision failure, a missing-value check, a disagreement set, a hold-out discipline check and a comparison report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC12-M7-S1
+  title: Score the Three-Rule Base
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M7-S1
+    view: conf_ebl3
+    intro: Compute its confusion counts on all 48 instances.
+- type: visualization
+  design_id: CC12-M7-S2
+  title: Precision and Recall
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M7-S2
+    view: ratios
+    intro: Compare the two learners' ratios.
+- type: visualization
+  design_id: CC12-M7-S3
+  title: Eight Cases Nobody Trained On
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M7-S3
+    view: holdout8
+    intro: Score both learners on the held-out set HO8.
+- type: visualization
+  design_id: CC12-M7-S4
+  title: What If the Theory Is Wrong?
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M7-S4
+    view: revised_theory
+    intro: Revise the theory and see an unsound rule appear.
+- type: visualization
+  design_id: CC12-M7-S5
+  title: A Reading Is Missing
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M7-S5
+    view: unknown_value
+    intro: Apply the unknown-value policy.
+- type: visualization
+  design_id: CC12-M7-S6
+  title: Where the Two Learners Disagree
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M7-S6
+    view: disagree
+    intro: List the instances on which they differ.
+- type: visualization
+  design_id: CC12-M7-S7
+  title: Keep the Test Set Clean
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M7-S7
+    view: hygiene
+    intro: Classify evaluation procedures as valid or leaking.
+- type: visualization
+  design_id: CC12-M7-S8
+  title: The Comparison Report
+  component: cc12_field_lab
+  require_completion: true
+  config:
+    stage: CC12-M7-S8
+    view: compare_report
+    intro: Commit the comparison with recomputed numbers.
+- type: completion
+  title: Rule Stress-Tested
+  content: '✓ Calculated: the three-rule base has TP 8, FP 0, FN 1, TN 39 (precision 1.0, recall 0.8889); on the held-out 8 it is right on 7 versus 4 for the inductive hypothesis; if the theory loses clause C5 rule C produces 2 false positives.
+
+
+    ✓ Interpretation: a sound rule is only as good as its theory.
+
+
+    ✓ Limitation: closed-world labels.
+
+
+    *Next: publish a field rule.*'

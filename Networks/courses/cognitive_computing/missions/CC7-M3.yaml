@@ -1,0 +1,100 @@
+id: CC7-M3
+type: lab
+arc: Arc 7 — Every Spike Tells a Story · leaky integrate-and-fire neurons and spike codes
+experience_number: '7.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: The First Spike on the Wire
+short_description: Understand threshold crossing, event emission, and reset order. Compute first spike index and post-spike state.
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- Compute first spike index and post-spike state.
+- 'Work through real computations in: Emit Before Reset; Reset and Resume; Threshold Edge Case; No Spike Case.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC7-M3-S1
+  title: Scan for the Crossing
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: events
+    view: first
+    intro: Find the first v≥threshold. Move threshold and inspect crossing.
+- type: visualization
+  design_id: CC7-M3-S2
+  title: Emit Before Reset
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: events
+    view: emit
+    intro: Separate crossing voltage from reset voltage. Step to the crossing then inspect state.
+- type: visualization
+  design_id: CC7-M3-S3
+  title: Reset and Resume
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: events
+    view: resume
+    intro: Simulate a post-spike step. Advance one more sample.
+- type: visualization
+  design_id: CC7-M3-S4
+  title: Threshold Edge Case
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: events
+    view: edge
+    intro: Test equality to threshold. Set an exact threshold-crossing fixture.
+- type: visualization
+  design_id: CC7-M3-S5
+  title: No Spike Case
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: events
+    view: nospike
+    intro: Handle subthreshold and zero current. Run an edge fixture.
+- type: visualization
+  design_id: CC7-M3-S6
+  title: Multiple Spikes
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: events
+    view: multi
+    intro: Run sustained input with reset. Move time cursor across repeated cycles.
+- type: visualization
+  design_id: CC7-M3-S7
+  title: Event Count
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: events
+    view: count
+    intro: Compute N_spikes over a window. Select inclusive/exclusive time boundaries.
+- type: visualization
+  design_id: CC7-M3-S8
+  title: Trace-to-Event Audit
+  component: cc7_event_lab
+  require_completion: true
+  config:
+    mode: events
+    view: audit
+    intro: Cross-check voltage and event train. Compare oracle and plotted spike indices.
+- type: completion
+  title: First Spike Found
+  content: '✓ Calculated: At the first crossing the stored voltage is reset in the same step; with reset on, I = 1 fires at steps 9, 18, 27, 36, and an equality case (v = threshold)
+    fires because the rule is v ≥ threshold.
+
+
+    ✓ Interpretation: Events are recorded from the pre-reset value; counts and rates need an inclusive window convention and a trial with no spike has no latency.
+
+
+    ✓ Limitation: One sustained input and one declared event rule - other conventions give other step indices.
+
+
+    *Next: the refractory pause.*'

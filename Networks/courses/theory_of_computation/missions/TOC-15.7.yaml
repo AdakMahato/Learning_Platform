@@ -1,0 +1,105 @@
+id: TOC-15.7
+type: lab
+arc: Arc 15 — Can Any Program Answer This?
+experience_number: '15.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Ask What the Program Means
+short_description: Test properties of real machines by experiment - description, behavior or language - and learn exactly
+  when Rice's Theorem applies and when it does not.
+difficulty: advanced
+estimated_time: 70
+prerequisites:
+- TOC-15.6
+objectives:
+- Separate properties of the language from properties of the description and of the behavior.
+- Find positive and negative example machines and test nontriviality by experiment.
+- Show with a construction that a decider for a nontrivial semantic property would decide HALT.
+- Explain, for each property, whether Rice's Theorem applies and why.
+concepts:
+- Rice's Theorem
+- Semantic Property
+- Nontrivial Property
+stages:
+- type: visualization
+  title: Programs Have Properties
+  component: tm_rice_property_microscope
+  require_completion: true
+  config:
+    mode: properties_exist
+    instance_id: toc157_properties_exist
+- type: visualization
+  title: What Does the Property Talk About?
+  component: tm_rice_property_microscope
+  require_completion: true
+  config:
+    mode: what_is_it_about
+    instance_id: toc157_what_is_it_about
+- type: visualization
+  title: Syntax or Meaning?
+  component: tm_rice_property_microscope
+  require_completion: true
+  config:
+    mode: syntax_or_meaning
+    instance_id: toc157_syntax_or_meaning
+- type: visualization
+  title: Find a Positive Example
+  component: tm_rice_property_microscope
+  require_completion: true
+  config:
+    mode: positive_example
+    instance_id: toc157_positive_example
+- type: visualization
+  title: Find a Negative Example
+  component: tm_rice_property_microscope
+  require_completion: true
+  config:
+    mode: negative_example
+    instance_id: toc157_negative_example
+- type: visualization
+  title: Is the Property Nontrivial?
+  component: tm_rice_property_microscope
+  require_completion: true
+  config:
+    mode: nontrivial
+    instance_id: toc157_nontrivial
+- type: visualization
+  title: Test Rice's Conditions
+  component: tm_rice_property_microscope
+  require_completion: true
+  config:
+    mode: test_conditions
+    instance_id: toc157_test_conditions
+- type: visualization
+  title: Try the Decider
+  component: tm_rice_property_microscope
+  require_completion: true
+  config:
+    mode: try_decider
+    instance_id: toc157_try_decider
+- type: visualization
+  title: Properties Rice Does Not Cover
+  component: tm_rice_property_microscope
+  require_completion: true
+  config:
+    mode: not_covered
+    instance_id: toc157_not_covered
+- type: visualization
+  title: Explain the Classification
+  component: tm_rice_property_microscope
+  require_completion: true
+  config:
+    mode: explain
+    instance_id: toc157_explain
+- type: completion
+  title: Property Classification Filed
+  content: '✓ Told properties of the language from properties of the description and the behavior by experiment
+
+
+    ✓ Showed that a decider for a nontrivial semantic property would decide HALT
+
+
+    ✓ Explained, for several properties, why Rice''s Theorem does or does not apply
+
+
+    Next: draw the boundary of what can be computed.'

@@ -1,0 +1,109 @@
+id: CC-4.5
+type: lab
+arc: Arc 4 — Predicting What Comes Next
+experience_number: '4.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Make the Grammar Predictable
+short_description: What must be true for one-token prediction to be reliable? Diagnose FIRST/FIRST conflicts, then eliminate left recursion and left-factor shared prefixes.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Diagnose a real FIRST/FIRST conflict with full evidence - overlapping productions, prediction sets, and their intersection.
+  - Eliminate direct left recursion and left-factor a shared prefix, recomputing FIRST/FOLLOW/prediction after each transformation.
+  - Detect indirect left recursion in a bounded example grammar and distinguish it from the direct case.
+concepts:
+  - FIRST/FIRST Conflict
+  - Left Recursion
+  - Left Factoring
+stages:
+  - type: visualization
+    title: "Two Productions, One Lookahead"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: two_productions_one_lookahead
+
+  - type: visualization
+    title: "FIRST/FIRST Conflict"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: first_first_conflict
+
+  - type: visualization
+    title: "Conflict Evidence"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: conflict_evidence
+
+  - type: visualization
+    title: "Left Factoring Motivation"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: left_factoring_motivation
+
+  - type: visualization
+    title: "Left Factoring Transformation"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: left_factoring_transformation
+
+  - type: visualization
+    title: "Left Factoring Workshop"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: left_factoring_workshop
+
+  - type: visualization
+    title: "Left Recursion Appears"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: left_recursion_appears
+
+  - type: visualization
+    title: "Direct Left Recursion"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: direct_left_recursion
+
+  - type: visualization
+    title: "Eliminate Direct Left Recursion"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: eliminate_direct_left_recursion
+
+  - type: visualization
+    title: "Indirect Left Recursion"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: indirect_left_recursion
+
+  - type: visualization
+    title: "LL(1) Readiness"
+    component: cc_arc4_grammar_predictable
+    require_completion: true
+    config:
+      mode: ll1_readiness
+
+  - type: completion
+    title: "Make the Grammar Predictable: Complete"
+    content: >
+      ✓ Diagnosed a real FIRST/FIRST conflict with full overlap evidence
+
+
+      ✓ Eliminated direct left recursion and left-factored a shared prefix, step by step
+
+
+      ✓ Detected indirect left recursion and distinguished FIRST/FIRST from LL(1) readiness generally
+
+
+      Next: turn all of this into a concrete predictive table.

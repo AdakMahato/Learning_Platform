@@ -1,0 +1,70 @@
+id: ML-005
+
+type: lab
+
+section: "Arc 0 — Welcome to the ML World"
+
+title: "The Reward Loop"
+
+short_description: "Drive a delivery robot around a grid and feel the state → action → reward → new state loop firsthand."
+
+difficulty: beginner
+
+estimated_time: 10
+
+prerequisites: []
+
+objectives:
+  - "Experience the state → action → reward → new state loop directly, by acting as the decision-maker."
+  - "Contrast reinforcement learning's trial-and-feedback loop with supervised learning's labeled-answer approach."
+
+concepts:
+  - "State"
+  - "Action"
+  - "Reward"
+  - "Feedback Loop"
+
+stages:
+  - type: text
+    title: "One More Robot, One More Kind of Learning"
+    content: >
+      DashDrop is testing a small delivery robot. Nobody has told it the correct path to the
+      delivery point - it only finds out an action was good or bad *after* trying it.
+
+
+      You're driving. Every move costs a little; reaching the goal pays off; hitting a wall costs
+      more.
+
+  - type: visualization
+    title: "Deliver the package"
+    component: ml_reward_grid
+    require_completion: true
+    config:
+      instance_id: ml005_grid
+
+  - type: concept
+    title: "The Loop You Just Lived"
+    content: >
+      Every move you made followed the exact same four-step loop.
+    sections:
+      - title: "State → Action → Reward → New State"
+        content: >
+          You were in a **state** (a position on the grid). You chose an **action** (a
+          direction). You got a **reward** (a number - positive, negative, or a small negative
+          "cost of moving"). That put you in a **new state** - and the loop repeated. This
+          repeating cycle is the **feedback loop** reinforcement learning is built around.
+      - title: "Supervised vs. reinforcement, side by side"
+        content: >
+          Supervised learning: *"Here is the correct answer."* Reinforcement learning: *"Try an
+          action and see what happens."* Nobody handed you the shortest path - you discovered it
+          (or didn't) through your own attempts and their consequences.
+
+  - type: completion
+    title: "You've Felt the Reward Loop"
+    content: >
+      ✓ State, action, reward, and the feedback loop
+
+      ✓ Reinforcement learning vs. supervised learning, felt directly, not just defined
+
+
+      Next up: **When Is a Learning Problem Well-Posed?**

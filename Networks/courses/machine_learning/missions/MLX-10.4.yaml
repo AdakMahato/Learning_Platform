@@ -1,0 +1,236 @@
+id: MLX-10.4
+
+type: investigation
+
+arc: "Arc 10 — Make the Model Better"
+
+experience_number: "10.4"
+
+experience_index_in_arc: 4
+
+experience_count_in_arc: 7
+
+title: "Penalize Complexity"
+
+short_description: "How can we explicitly discourage unnecessary model complexity, right inside the learning objective?"
+
+difficulty: advanced
+
+estimated_time: 50
+
+prerequisites: []
+
+objectives:
+  - "Calculate a Ridge loss and a Lasso loss by hand from MSE, coefficients, and lambda."
+  - "Explain what alpha/lambda controls, and reject 'it's a learned model parameter.'"
+  - "Predict and observe real coefficient shrinkage as alpha increases for both Ridge and Lasso."
+  - "Explain the structural difference between Ridge (shrinks) and Lasso (can zero out) using real fitted coefficients."
+
+concepts:
+  - "Ridge regression"
+  - "Lasso regression"
+  - "Regularization strength (alpha/lambda)"
+  - "Coefficient shrinkage"
+
+stages:
+  - type: text
+    title: "Two Models, Similar Fit"
+    content: >
+      Model A: small coefficients (β₁=1, β₂=1). Model B: large coefficients (β₁=2, β₂=3). Suppose both fit
+      the training data almost equally well.
+  - type: question
+    question: "If their predictive error is nearly identical, should we have a built-in way to prefer the simpler one (smaller coefficients)?"
+    feedback: >
+      A reasonable "yes" - large coefficients are more sensitive to small changes in input, and often
+      signal that the model is leaning heavily on a few features in a way that may not generalize. Having
+      the LEARNING PROCESS itself express a mild preference for smaller coefficients, when the fit is
+      otherwise similar, is exactly what regularization adds.
+
+  - type: concept
+    title: "Recall: The Original Objective"
+    content: >
+      Arc 4 introduced the cost function - what a model's fitting process actually tries to minimize (like
+      MSE). Regularization doesn't replace this; it ADDS to it.
+
+  - type: concept
+    title: "Ridge Loss"
+    content: >
+      **Ridge Loss = MSE + λ · Σβⱼ²**
+    sections:
+      - title: "MSE"
+        content: "The ordinary data-fit term from Arc 4 - how far off the predictions are."
+      - title: "λ (lambda)"
+        content: "Regularization strength - how heavily to penalize large coefficients. A setting YOU choose, not something learned from data."
+      - title: "βⱼ"
+        content: "One model coefficient."
+      - title: "Σβⱼ²"
+        content: "The sum of every coefficient, squared - the total 'penalty' for how large the coefficients are, together."
+
+  - type: visualization
+    title: "Calculate Ridge Loss: Configuration 1"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml104_ridge1
+      metric: ridge_loss
+      mode: worked
+      inputs: {mse: 10, b1: 2, b2: 3, lam: 1}
+  - type: visualization
+    title: "Calculate Ridge Loss: Configuration 2"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml104_ridge2
+      metric: ridge_loss
+      mode: worked
+      inputs: {mse: 10, b1: 1, b2: 1, lam: 1}
+
+  - type: question
+    question: "Configuration 1 (β=2,3) scored 23. Configuration 2 (β=1,1) scored 12, with the SAME MSE of 10 in both cases. What does this toy example actually demonstrate - and what does it NOT prove?"
+    feedback: >
+      It demonstrates that the Ridge OBJECTIVE genuinely prefers Configuration 2, purely because of its
+      smaller coefficients, when data-fit is held equal. It does NOT prove that smaller coefficients always
+      produce better real-world predictions - this is about what the optimization is being asked to
+      minimize, not a guarantee about which configuration a real fitting process would actually find, or
+      which one would perform better on new data.
+
+  - type: text
+    title: "The Alpha Slider"
+    content: >
+      A real regression problem: 2 genuinely useful features (x1, x2) plus 5 irrelevant noise features,
+      all standardized. Real Ridge fits at increasing alpha.
+  - type: visualization
+    title: "Ridge: Explore Alpha"
+    component: ml_regularization_lab
+    require_completion: true
+    config:
+      instance_id: ml104_ridge_slider
+      mode: alpha_slider
+      method: ridge
+      feature_names: [x1, x2, noise1, noise2, noise3, noise4, noise5]
+      alpha_options: [0, 0.01, 0.1, 1, 10, 100]
+      X_train: [[-1.608,0.187,1.83,-0.096,-0.462,0.556,-1.181],[-1.185,-1.311,-0.531,-0.291,0.034,1.957,-1.736],[1.241,0.327,-1.12,2.115,-0.083,1.617,-0.133],[-0.94,1.012,0.285,0.015,-0.802,-0.506,0.044],[-1.517,-0.602,1.083,0.401,1.269,0.608,-0.549],[1.179,-0.378,0.187,0.45,0.278,-1.111,-1.239],[1.006,-0.506,0.951,0.78,-0.561,0.218,0.542],[-0.031,0.965,-0.541,-0.574,-1.873,-2.505,-0.111],[-0.05,1.371,-0.69,-0.539,1.026,-0.96,1.514],[0.939,-1.582,-1.586,1.805,2.21,-0.872,-1.751],[-1.212,-1.523,-1.71,-2.386,-0.026,0.18,1.483],[0.588,0.144,0.847,-0.91,0.028,0.768,1.091],[1.515,0.721,-0.808,-0.527,-0.302,0.161,-1.019],[0.117,1.202,1.319,0.972,-0.861,-0.426,1.39],[1.394,-0.906,0.864,-1.53,0.668,-0.668,0.936],[-0.401,0.178,-0.634,0.141,-0.623,0.397,-0.113],[-0.845,0.587,-0.319,0.065,1.109,-0.026,1.064],[-1.106,0.043,1.292,0.056,-0.205,0.96,0.463],[0.603,1.001,0.75,-0.849,-2.173,0.429,-0.43],[0.613,-2.062,-0.583,0.867,0.436,-1.265,0.225],[-0.298,1.133,-0.885,0.035,0.914,0.49,-0.49]]
+      y_train: [32.94,25.57,59.27,40.93,31.45,59.87,53.21,49.17,56.8,45.13,25.17,58.29,62.08,58.86,48.57,49.34,40.14,40.06,57.96,39.91,47.94]
+      X_val: [[-1.097,-1.608,-0.179,0.368,0.587,0.132,-0.612],[0.197,-1.517,1.852,-1.044,1.205,-0.381,0.194],[-0.147,-2.011,0.209,0.647,-0.249,0.529,-0.299],[0.499,0.386,-1.241,-0.665,1.606,-0.678,0.019],[-1.372,-0.929,0.444,-1.338,1.294,-0.744,0.441],[-0.533,-0.499,-0.056,0.836,0.262,-0.044,-1.592],[0.031,-1.696,-0.232,0.641,-1.188,0.655,-0.476],[1.378,-2.065,-0.87,-1.248,1.383,-1.222,-1.011],[1.411,-0.446,0.853,0.949,0.784,0.102,0.844]]
+      y_val: [26.65,37.06,33.95,54.06,27.25,42.21,39.85,49.02,63.78]
+
+  - type: question
+    question: "At alpha=0, is the penalty term contributing anything at all? At alpha=100, what happened to training R² compared to validation R²?"
+    feedback: >
+      At alpha=0, the penalty term is exactly zero regardless of the coefficients - Ridge reduces to
+      ordinary, unregularized least squares. At alpha=100, real training R² collapses toward roughly 0.32
+      while validation collapses even further - this is UNDER-fitting from the opposite direction: the
+      penalty became so dominant that the model could no longer fit the real signal at all, not even in
+      training.
+
+  - type: choice
+    question: "Does Ridge regularization DELETE features by setting some coefficients to exactly zero?"
+    options:
+      - "No - Ridge shrinks coefficients toward zero, but they stay nonzero (however small) except in the exact limit"
+      - "Yes - that's the whole point of Ridge"
+    correct: 0
+    feedback_correct: "Right - even at alpha=100 in the experiment above, every coefficient shrank toward zero without landing exactly on it. Ridge never removes a feature; it just discourages leaning on it too heavily."
+    feedback_incorrect: "This is a common misconception - Ridge shrinks every coefficient smoothly toward zero but essentially never sets one to EXACTLY zero. Deleting features entirely is Lasso's distinguishing behavior, covered next."
+
+  - type: concept
+    title: "Lasso Loss"
+    content: >
+      **Lasso Loss = MSE + λ · Σ|βⱼ|**
+    sections:
+      - title: "The one difference from Ridge"
+        content: "Absolute value instead of squaring. This sounds like a small change, but it has a real structural consequence: Lasso can drive some coefficients to EXACTLY zero, effectively removing those features from the model - Ridge, mathematically, essentially never does this."
+
+  - type: visualization
+    title: "Calculate Lasso Loss (Same Numbers as Ridge)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml104_lasso_calc
+      metric: lasso_loss
+      mode: guided
+      inputs: {mse: 10, b1: 2, b2: 3, lam: 1}
+
+  - type: text
+    title: "Lasso on the Same Data"
+    content: >
+      The exact same 7-feature dataset (2 real signals, 5 noise), fit with real Lasso at increasing alpha.
+      At **alpha=1**, the real fitted coefficients were: x1=8.00, x2=5.17, and **all five noise
+      coefficients at exactly 0.000**.
+  - type: question
+    question: "Lasso correctly zeroed out exactly the 5 truly irrelevant features and kept the 2 real ones (with somewhat shrunk values: 8.00 vs. the underlying ~9, 5.17 vs. the underlying ~6). Does this mean Lasso always finds the TRUE important features?"
+    feedback: >
+      Not always - this is a genuinely good result on this particular, fairly clean dataset, but Lasso's
+      selection depends on the specific data, the correlations between features, and alpha itself. With
+      correlated real features, Lasso can arbitrarily keep one and zero out another equally-valid one. "It
+      worked well here" is evidence, not a universal guarantee.
+
+  - type: text
+    title: "Ridge vs. Lasso: Coefficient Paths"
+    content: "The same data, both methods, across a full range of alpha values."
+  - type: visualization
+    title: "Compare the Paths"
+    component: ml_regularization_lab
+    require_completion: true
+    config:
+      instance_id: ml104_paths
+      mode: coefficient_path
+      feature_names: [x1, x2, noise1, noise2, noise3, noise4, noise5]
+      alpha_range: [0.001, 0.01, 0.1, 1, 10, 100]
+      X_train: [[-1.608,0.187,1.83,-0.096,-0.462,0.556,-1.181],[-1.185,-1.311,-0.531,-0.291,0.034,1.957,-1.736],[1.241,0.327,-1.12,2.115,-0.083,1.617,-0.133],[-0.94,1.012,0.285,0.015,-0.802,-0.506,0.044],[-1.517,-0.602,1.083,0.401,1.269,0.608,-0.549],[1.179,-0.378,0.187,0.45,0.278,-1.111,-1.239],[1.006,-0.506,0.951,0.78,-0.561,0.218,0.542],[-0.031,0.965,-0.541,-0.574,-1.873,-2.505,-0.111],[-0.05,1.371,-0.69,-0.539,1.026,-0.96,1.514],[0.939,-1.582,-1.586,1.805,2.21,-0.872,-1.751],[-1.212,-1.523,-1.71,-2.386,-0.026,0.18,1.483],[0.588,0.144,0.847,-0.91,0.028,0.768,1.091],[1.515,0.721,-0.808,-0.527,-0.302,0.161,-1.019],[0.117,1.202,1.319,0.972,-0.861,-0.426,1.39],[1.394,-0.906,0.864,-1.53,0.668,-0.668,0.936],[-0.401,0.178,-0.634,0.141,-0.623,0.397,-0.113],[-0.845,0.587,-0.319,0.065,1.109,-0.026,1.064],[-1.106,0.043,1.292,0.056,-0.205,0.96,0.463],[0.603,1.001,0.75,-0.849,-2.173,0.429,-0.43],[0.613,-2.062,-0.583,0.867,0.436,-1.265,0.225],[-0.298,1.133,-0.885,0.035,0.914,0.49,-0.49]]
+      y_train: [32.94,25.57,59.27,40.93,31.45,59.87,53.21,49.17,56.8,45.13,25.17,58.29,62.08,58.86,48.57,49.34,40.14,40.06,57.96,39.91,47.94]
+
+  - type: concept
+    title: "This Connects Straight Back to Arc 1 and Arc 4"
+    content: >
+      Arc 1 named the complexity/generalization tradeoff. Arc 4 defined the cost function models actually
+      optimize. Regularization is what happens when you literally ADD a complexity term to that same cost
+      function - the exact same generalization goal, pursued from inside the objective instead of only
+      from outside it (validation, feature selection, tree depth).
+
+  - type: concept
+    title: "Real sklearn"
+    content: >
+      ```python
+      from sklearn.linear_model import Ridge, Lasso
+
+      ridge = Ridge(alpha=1.0)
+      lasso = Lasso(alpha=1.0)
+      ```
+    sections:
+      - title: "alpha, not necessarily λ everywhere"
+        content: "scikit-learn calls its regularization-strength parameter `alpha` for both classes. This is the same role as the λ in the formulas above, but don't assume every library or textbook uses identical notation or an identical exact scale - always check what a specific implementation's parameter actually controls."
+
+  - type: text
+    title: "Independent Regularization Lab"
+    content: "Go back to the Ridge alpha slider above. Try alpha = 0, 0.01, 0.1, 1, 10, and 100 in order."
+  - type: question
+    question: "Classify each of the six alpha values you tried as under-regularized, usefully regularized, or over-regularized - using the actual train/validation numbers you saw, not a guess."
+    feedback: >
+      A defensible classification: alpha=0 and 0.01 are under-regularized (essentially unregularized -
+      validation R² barely moves from the unpenalized case). alpha=0.1 to 1 is the useful range here
+      (mild shrinkage, validation holds up or improves slightly). alpha=10 and especially 100 are
+      over-regularized (both training AND validation R² collapse, since the penalty has overwhelmed the
+      actual data-fit term).
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN AND USE REGULARIZATION"
+    content: >
+      ✓ Calculated Ridge loss (23, then 12) and Lasso loss (15) by hand from MSE, coefficients, and lambda
+
+      ✓ Explained alpha/lambda as a chosen setting, never something learned from the training data
+
+      ✓ Watched real coefficients shrink toward zero as alpha increased, confirming Ridge never zeroes them exactly
+
+      ✓ Confirmed real Lasso coefficients hitting EXACTLY zero for all 5 irrelevant features at alpha=1
+
+      ✓ Compared real Ridge and Lasso coefficient paths across a full alpha range
+
+      ✓ Classified six real alpha values as under/usefully/over-regularized using actual evidence
+
+
+      Regularization gives the learning process another goal: fit the data, but avoid unnecessarily
+      complex parameter values. Now we have depth, leaf size, alpha, number of trees, and other settings.
+      How should we search them?
+
+
+      Continuing this investigation: **Stop Guessing Hyperparameters**

@@ -7,8 +7,18 @@ from typing import Any, Dict, List, Optional
 import streamlit as st
 
 import core_loader as loader
+import homepage_ui
+import master_ui
 import master_ui as ui
 import unified_persistence as persistence
+import numpy as np
+
+if not hasattr(np, "exceptions"):
+    class _NpExceptions:
+        RankWarning = getattr(np, "RankWarning", UserWarning)
+    np.exceptions = _NpExceptions()
+elif not hasattr(np.exceptions, "RankWarning"):
+    np.exceptions.RankWarning = getattr(np, "RankWarning", UserWarning)
 
 logger = logging.getLogger("learning_platform")
 
@@ -30,20 +40,28 @@ def sync_query_params() -> None:
     params = st.query_params
     should_clear_case = False
 
+    raw_view = str(params.get("view", "")).strip().lower()
+
     if "subject" in params:
         raw_subject = str(params["subject"]).strip()
         if raw_subject in VALID_SUBJECTS:
             st.session_state["nav_subject"] = raw_subject
+            st.session_state["nav_view"] = "workspace"
         else:
             st.session_state["nav_subject"] = "home"
+            st.session_state["nav_view"] = "workspace"
             st.session_state["nav_case"] = None
             st.session_state["_invalid_param_notice"] = (
                 f"Unknown track parameter '{raw_subject}' was redirected to All Tracks."
             )
             st.query_params.clear()
             return
+    elif raw_view == "workspace":
+        st.session_state["nav_subject"] = "home"
+        st.session_state["nav_view"] = "workspace"
     else:
         st.session_state["nav_subject"] = "home"
+        st.session_state["nav_view"] = "landing"
 
     active_subject = st.session_state.get("nav_subject", "home")
     if "case" in params:
@@ -57,6 +75,7 @@ def sync_query_params() -> None:
                 data = loader.load_subject_data(active_subject)
                 if parsed_case in data["stories_by_id"]:
                     st.session_state["nav_case"] = parsed_case
+                    st.session_state["nav_view"] = "workspace"
                 else:
                     should_clear_case = True
                     st.session_state["nav_case"] = None
@@ -74,9 +93,21 @@ def sync_query_params() -> None:
         del st.query_params["case"]
 
 
-def update_query_params(subject_id: str, case_id: Optional[int] = None) -> None:
+def update_query_params(subject_id: str, case_id: Optional[int] = None, view: str = "landing") -> None:
     """Updates shareable browser query parameters without disrupting active reruns."""
     safe_subject = subject_id if subject_id in VALID_SUBJECTS else "home"
+    if view == "landing" and safe_subject == "home" and case_id is None:
+        if st.query_params.get("view") != "landing":
+            st.query_params["view"] = "landing"
+        if "subject" in st.query_params:
+            del st.query_params["subject"]
+        if "case" in st.query_params:
+            del st.query_params["case"]
+        return
+
+    # Inside learning workspace
+    if "view" in st.query_params:
+        del st.query_params["view"]
     if st.query_params.get("subject") != safe_subject:
         st.query_params["subject"] = safe_subject
     target_case = str(case_id) if (case_id is not None and safe_subject != "home") else None
@@ -93,9 +124,48 @@ def _navigate_to(subject_id: str, case_id: Optional[int] = None, mod_id: Optiona
     safe_case = case_id if (case_id is not None and safe_subject != "home") else None
     st.session_state["nav_subject"] = safe_subject
     st.session_state["nav_case"] = safe_case
+    st.session_state["nav_view"] = "workspace"
     if safe_case is not None:
         target_mod = mod_id if mod_id is not None else persistence.get_active_module(safe_subject, safe_case)
         st.session_state[f"active_mod_{safe_subject}_{safe_case}"] = max(1, int(target_mod))
+
+
+def _go_home() -> None:
+    """Navigates directly back to the Public Home Page from anywhere."""
+    st.session_state["nav_view"] = "landing"
+    st.session_state["nav_subject"] = "home"
+    st.session_state["nav_case"] = None
+    update_query_params("home", None, "landing")
+
+
+def _list_pinned_cases() -> List[Dict[str, Any]]:
+    """Resolves bookmarked subject:case keys to validated navigation entries."""
+    items: List[Dict[str, Any]] = []
+    for raw_key in sorted(st.session_state.get("bookmarks", set())):
+        if ":" not in str(raw_key):
+            continue
+        sid, cid_raw = str(raw_key).split(":", 1)
+        if sid not in loader.SUBJECT_REGISTRY:
+            continue
+        try:
+            cid = int(cid_raw)
+        except ValueError:
+            continue
+        data = loader.load_subject_data(sid)
+        story = data.get("stories_by_id", {}).get(cid)
+        if not story:
+            continue
+        meta = loader.SUBJECT_REGISTRY[sid]
+        items.append(
+            {
+                "subject": sid,
+                "case_id": cid,
+                "short_name": meta["short_name"],
+                "icon": meta.get("icon", ""),
+                "title": story["title"],
+            }
+        )
+    return items
 
 
 def _on_sidebar_subject_change() -> None:
@@ -116,38 +186,8 @@ def _on_case_jumper_change(subject_id: str) -> None:
 
 
 def _render_account_controls(display_label: str, is_authenticated: bool) -> None:
-    """Renders account sign-in, registration, and sign-out controls in the sidebar."""
-    with st.expander(f"Workspace Account ({display_label})", expanded=False):
-        if is_authenticated:
-            st.caption(f"Signed in as {display_label}. Progress is persisted per account.")
-            if st.button("Sign Out", key="sidebar_signout_btn", use_container_width=True):
-                persistence.set_authenticated_user(None)
-                st.rerun()
-            return
-
-        tab_in, tab_up = st.tabs(["Sign In", "Create Account"])
-        with tab_in:
-            with st.form("sidebar_signin_form", clear_on_submit=False):
-                u_in = st.text_input("Username", key="sb_login_user", placeholder="engineer_id")
-                p_in = st.text_input("Password", type="password", key="sb_login_pass")
-                if st.form_submit_button("Sign In", type="primary", use_container_width=True):
-                    ok, msg = persistence.authenticate_user(u_in, p_in)
-                    if ok:
-                        persistence.set_authenticated_user(msg)
-                        st.rerun()
-                    else:
-                        st.error(msg)
-        with tab_up:
-            with st.form("sidebar_register_form", clear_on_submit=True):
-                u_reg = st.text_input("New Username", key="sb_reg_user", placeholder="3-32 chars")
-                p_reg = st.text_input("Password", type="password", key="sb_reg_pass", placeholder="Min 8 chars")
-                if st.form_submit_button("Create Account", use_container_width=True):
-                    ok, msg = persistence.register_user(u_reg, p_reg)
-                    if ok:
-                        persistence.set_authenticated_user(msg)
-                        st.rerun()
-                    else:
-                        st.error(msg)
+    """No-op: User accounts and database storage are disabled."""
+    pass
 
 
 def render_auth_gate() -> None:
@@ -189,69 +229,88 @@ def render_auth_gate() -> None:
                         st.error(msg)
 
 
-def render_top_bar(active_subj: str, global_stats: Dict[str, Any], display_label: str) -> None:
-    """Renders the compact Obsidian/Zinc top navigation header."""
+def render_top_bar(active_subj: str, global_stats: Dict[str, Any], display_label: str, active_view: str = "landing") -> None:
+    """Renders the workspace top navigation header with clean 2-row utility layout."""
+    logo_b64 = master_ui.get_thapar_logo_b64()
+    pinned_items = _list_pinned_cases()
     with st.container(border=True):
-        c_brand, c_xp = st.columns([3.4, 2.3], vertical_alignment="center")
+        st.markdown('<div class="top-header-panel-anchor" style="display:none;"></div>', unsafe_allow_html=True)
+        c_brand, c_pin, c_action = st.columns([2.9, 1.05, 1.25], gap="small", vertical_alignment="center")
         with c_brand:
             st.markdown(
-                """
-                <div class="master-brand">
-                  <div class="brand-mark">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="8 6 2 12 8 18"></polyline>
-                      <polyline points="16 6 22 12 16 18"></polyline>
-                      <line x1="14" y1="4" x2="10" y2="20"></line>
-                    </svg>
+                f"""
+                <a href="?view=landing" target="_self" class="master-brand" title="Back to Home Page">
+                  <div class="thapar-brand-logo-wrap">
+                    <img src="data:image/png;base64,{logo_b64}" alt="Thapar Institute" class="thapar-brand-logo-img" />
                   </div>
                   <div>
                     <div class="brand-title">Engineering Story Labs</div>
-                    <div class="brand-subtitle">Interactive Systems, Algorithms &amp; Architecture Workbench</div>
+                    <div class="brand-subtitle">Thapar Institute of Engineering &amp; Technology</div>
                   </div>
-                </div>
+                </a>
                 """,
                 unsafe_allow_html=True,
             )
-        with c_xp:
-            safe_rank = html.escape(str(global_stats["rank"]))
-            safe_user = html.escape(str(display_label))
-            st.markdown(
-                f"""
-                <div class="nav-xp-wrap">
-                  <div class="nav-xp-badge">
-                    <span class="xp-points">{global_stats['total_xp']:,} XP</span>
-                    <span class="xp-rank">{safe_rank}</span>
-                    <span class="xp-user-tag">{safe_user}</span>
-                  </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+        with c_pin:
+            with st.popover(f"★ Pinned ({len(pinned_items)})", use_container_width=True):
+                if not pinned_items:
+                    st.caption("No pinned cases yet. Use ☆ Pin Case inside any lab to bookmark it here.")
+                else:
+                    for item in pinned_items:
+                        lbl = f"{item['icon']} {item['short_name']} #{item['case_id']:02d} · {item['title']}"
+                        if st.button(lbl, key=f"top_pin_jump_{item['subject']}_{item['case_id']}", use_container_width=True):
+                            _navigate_to(item["subject"], item["case_id"])
+                            st.rerun()
+        with c_action:
+            resume = global_stats.get("last_activity")
+            if active_subj != "home":
+                if st.button("❖ All Tracks", key="top_all_tracks_btn", use_container_width=True):
+                    _navigate_to("home", None)
+                    st.rerun()
+            elif isinstance(resume, dict) and resume.get("subject") in loader.SUBJECT_REGISTRY:
+                r_sid = resume["subject"]
+                r_cid = int(resume["case_id"])
+                r_mod = int(resume.get("module", 1))
+                r_short = loader.SUBJECT_REGISTRY[r_sid]["short_name"]
+                if st.button(f"▶ {r_short} #{r_cid:02d}", key="top_resume_btn", type="primary", use_container_width=True):
+                    _navigate_to(r_sid, r_cid, r_mod)
+                    st.rerun()
+            else:
+                first_sid = next(iter(loader.SUBJECT_REGISTRY))
+                first_stories = loader.load_subject_data(first_sid)["stories"]
+                first_cid = int(first_stories[0]["id"]) if first_stories else 0
+                if st.button("▶ Start Lab", key="top_start_first_btn", type="primary", use_container_width=True):
+                    _navigate_to(first_sid, first_cid, 1)
+                    st.rerun()
 
         st.markdown('<div class="top-nav-divider"></div>', unsafe_allow_html=True)
 
-        nav_cols = st.columns([0.98, 0.90, 0.72, 0.72, 0.90, 1.12, 0.80, 1.16, 0.98], gap="small")
-        with nav_cols[0]:
-            if st.button(
-                "All Tracks",
-                key="top_nav_home",
-                use_container_width=True,
-                type="primary" if active_subj == "home" else "secondary",
-            ):
-                _navigate_to("home", None)
+        col_home, col_sel = st.columns([1.05, 4.15], gap="small", vertical_alignment="center")
+        with col_home:
+            if st.button("← Home", key="top_to_landing_btn", use_container_width=True):
+                _go_home()
                 st.rerun()
+        with col_sel:
+            subj_options = ["home"] + list(loader.SUBJECT_REGISTRY.keys())
+            subj_labels = {"home": "❖ All Tracks Overview"}
+            for sid, meta in loader.SUBJECT_REGISTRY.items():
+                subj_labels[sid] = f"{meta.get('icon', '')} {meta['name']}"
 
-        for idx, (sid, meta) in enumerate(loader.SUBJECT_REGISTRY.items()):
-            with nav_cols[idx + 1]:
-                nav_label = f"{meta.get('icon', '')} {meta['short_name']}"
-                if st.button(
-                    nav_label,
-                    key=f"top_nav_{sid}",
-                    use_container_width=True,
-                    type="primary" if active_subj == sid else "secondary",
-                ):
-                    _navigate_to(sid, None)
-                    st.rerun()
+            curr_selection = active_subj if active_subj in subj_options else "home"
+            st.session_state["top_quick_track_select"] = curr_selection
+
+            def _on_top_track_change():
+                chosen = st.session_state.get("top_quick_track_select", "home")
+                _navigate_to(chosen, None)
+
+            st.selectbox(
+                "Track Selector",
+                options=subj_options,
+                format_func=lambda x: subj_labels.get(x, x),
+                key="top_quick_track_select",
+                label_visibility="collapsed",
+                on_change=_on_top_track_change,
+            )
 
 
 def render_sidebar(
@@ -260,25 +319,27 @@ def render_sidebar(
     global_stats: Dict[str, Any],
     display_label: str,
     is_authenticated: bool,
+    active_view: str = "landing",
 ) -> None:
     """Renders the fixed left navigation rail, module navigator, and safe reset controls."""
     with st.sidebar:
         pct = global_stats["global_pct"]
-        safe_rank = html.escape(str(global_stats["rank"]))
-        safe_user = html.escape(str(display_label))
+        cur_rank, next_rank, _, xp_rem = _rank_progress_info(global_stats["total_xp"])
+        tier_hint = f"{xp_rem:,} XP to {next_rank}" if xp_rem > 0 else "Max mastery tier achieved"
+        safe_rank = html.escape(str(cur_rank))
         st.markdown(
             f"""
             <div class="sidebar-profile-card">
               <div class="sidebar-section-label" style="margin-top:0;">Workspace Telemetry</div>
-              <div style="font-size:1.05rem;font-weight:700;color:#FAFAFA;">{safe_rank}</div>
-              <div style="font-size:0.76rem;color:#71717A;margin-top:2px;">Account: {safe_user}</div>
-              <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:0.82rem;">
-                <span style="color:#A1A1AA;">Total XP</span>
+              <div style="font-size:1.05rem;font-weight:700;color:#F8FAFC;">{safe_rank}</div>
+              <div style="font-size:0.72rem;color:#737D90;margin-top:2px;">{html.escape(tier_hint)}</div>
+              <div style="display:flex;justify-content:space-between;margin-top:9px;font-size:0.82rem;">
+                <span style="color:#9CA3AF;">Total XP</span>
                 <span style="color:#A5B4FC;font-weight:700;font-family:'JetBrains Mono',monospace;">{global_stats['total_xp']:,} XP</span>
               </div>
               <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:0.82rem;">
-                <span style="color:#A1A1AA;">Completed</span>
-                <span style="color:#34D399;font-weight:700;font-family:'JetBrains Mono',monospace;">{global_stats['total_completed']} / {global_stats['total_cases']} ({pct}%)</span>
+                <span style="color:#9CA3AF;">Completed</span>
+                <span style="color:#16C79A;font-weight:700;font-family:'JetBrains Mono',monospace;">{global_stats['total_completed']} / {global_stats['total_cases']} ({pct}%)</span>
               </div>
               <div class="progress-track-outer">
                 <div class="progress-track-fill" style="width:{pct}%;"></div>
@@ -288,13 +349,24 @@ def render_sidebar(
             unsafe_allow_html=True,
         )
 
-        _render_account_controls(display_label, is_authenticated)
+        # Quick Navigation Modes (Landing vs Workspace)
+        st.markdown('<div class="sidebar-section-label">Navigation Mode</div>', unsafe_allow_html=True)
+        sb_c1, sb_c2 = st.columns(2, gap="small")
+        with sb_c1:
+            if st.button("Home", key="sb_nav_landing", use_container_width=True, type="primary" if active_view == "landing" else "secondary"):
+                _go_home()
+                st.rerun()
+        with sb_c2:
+            if st.button("Workspace", key="sb_nav_ws", use_container_width=True, type="primary" if (active_view == "workspace" and active_subj == "home") else "secondary"):
+                st.session_state["nav_view"] = "workspace"
+                _navigate_to("home", None)
+                st.rerun()
 
         st.markdown('<div class="sidebar-section-label">Track Switcher</div>', unsafe_allow_html=True)
         subj_options = ["home"] + list(loader.SUBJECT_REGISTRY.keys())
         subj_labels = {"home": "All Tracks Overview"}
         for sid, meta in loader.SUBJECT_REGISTRY.items():
-            subj_labels[sid] = meta["name"]
+            subj_labels[sid] = f"{meta.get('icon', '')} {meta['name']}"
 
         st.session_state["sidebar_subj_select"] = active_subj if active_subj in subj_options else "home"
         st.selectbox(
@@ -449,19 +521,25 @@ def _diff_chip_class(diff_str: str) -> str:
 
 
 def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str, Any]) -> None:
-    """Renders the advanced Obsidian/Zinc engineering workbench dashboard."""
+    """Renders the executive-tier Midnight Indigo engineering workbench dashboard."""
     total_modules = sum(
         len(loader.get_case_modules(s["meta"]["id"], st_item["id"]))
         for s in all_subjects
         for st_item in s["stories"]
     )
+    user_key, display_label, _ = persistence.get_current_identity()
+    safe_user = html.escape(str(display_label))
+
     st.markdown(
         f"""
         <div class="hub-header-strip">
           <div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;color:#7167F8;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">
+              ENGINEERING WORKSPACE &middot; {safe_user.upper()}
+            </div>
             <h1 class="hub-header-title">Interactive Engineering Case Labs</h1>
             <p class="hub-header-sub">
-              Production incident investigations, online Python &amp; C++ algorithm judges, SQL sandboxes, and system capacity labs.
+              {global_stats['total_cases']} production-grade incident investigations, live Python &amp; C++ algorithm judges, SQL sandboxes, and distributed capacity models.
             </p>
           </div>
           <div class="hub-stat-bar">
@@ -479,7 +557,7 @@ def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str
             </div>
             <div class="hub-stat-item">
               <div class="hub-stat-label">Solved</div>
-              <div class="hub-stat-value" style="color:#34D399;">{global_stats['total_completed']}</div>
+              <div class="hub-stat-value" style="color:#16C79A;">{global_stats['total_completed']}</div>
             </div>
           </div>
         </div>
@@ -487,73 +565,78 @@ def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str
         unsafe_allow_html=True,
     )
 
-    cur_rank, next_rank, rank_pct, xp_rem = _rank_progress_info(global_stats["total_xp"])
-    rank_detail = (
-        f"{xp_rem:,} XP to <strong>{html.escape(next_rank)}</strong>"
-        if xp_rem > 0
-        else "Top engineering tier unlocked"
-    )
-    st.markdown(
-        f"""
-        <div class="rank-strip">
-          <div class="rank-meta">
-            <span class="rank-badge-pill">{html.escape(cur_rank)}</span>
-            <span>{rank_detail}</span>
-          </div>
-          <div class="rank-bar-wrap">
-            <div class="rank-bar-outer"><div class="rank-bar-fill" style="width:{rank_pct}%;"></div></div>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#A1A1AA;">{rank_pct}%</span>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown('<div style="margin-top:18px;"></div>', unsafe_allow_html=True)
 
-    # 8-Track Live Mastery Ribbon
-    seg_html = []
-    for subj_bundle in all_subjects:
-        m_meta = subj_bundle["meta"]
-        m_sid = m_meta["id"]
-        c_cnt, t_cnt, m_pct, _ = persistence.get_subject_stats(m_sid, len(subj_bundle["stories"]))
-        m_col = html.escape(m_meta["color"])
-        seg_html.append(
-            f'<div class="mastery-seg" style="--seg-color:{m_col};">'
-            f'<div class="mastery-seg-top"><span>{html.escape(m_meta.get("icon", ""))} {html.escape(m_meta["short_name"])}</span>'
-            f'<span style="color:#A1A1AA;font-family:\'JetBrains Mono\',monospace;">{c_cnt}/{t_cnt}</span></div>'
-            f'<div class="mastery-seg-bar"><div class="mastery-seg-fill" style="width:{m_pct}%;"></div></div>'
-            f'</div>'
-        )
-    st.markdown(f'<div class="mastery-ribbon">{"".join(seg_html)}</div>', unsafe_allow_html=True)
+    # Prominent Continue Learning / Recommended Starting Lab Section
+    r_story = None
+    r_meta = None
+    r_sid = None
+    r_cid = None
+    r_mod = 1
+    resume_label_text = "Active Investigation"
 
     resume = global_stats.get("last_activity")
     if isinstance(resume, dict) and resume.get("subject") in loader.SUBJECT_REGISTRY:
-        r_sid = resume["subject"]
-        r_cid = int(resume["case_id"])
-        r_mod = int(resume.get("module", 1))
-        r_meta = loader.SUBJECT_REGISTRY[r_sid]
-        r_data = loader.load_subject_data(r_sid)
-        r_story = r_data["stories_by_id"].get(r_cid)
-        if r_story:
-            r_col1, r_col2 = st.columns([4.4, 1.3], vertical_alignment="center")
-            with r_col1:
-                st.markdown(
-                    f"""
-                    <div class="resume-box">
-                      <div class="resume-label">Resume Active Investigation</div>
-                      <div class="resume-title">{html.escape(r_meta['short_name'])} &middot; Case {r_cid:02d}: {html.escape(r_story['title'])} &middot; Module {r_mod}</div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-            with r_col2:
-                if st.button("Resume Lab", key="hub_resume_btn", type="primary", use_container_width=True):
-                    _navigate_to(r_sid, r_cid, r_mod)
-                    st.rerun()
+        try:
+            cand_sid = resume["subject"]
+            cand_cid = int(resume["case_id"])
+            cand_mod = int(resume.get("module", 1))
+            cand_meta = loader.SUBJECT_REGISTRY[cand_sid]
+            cand_data = loader.load_subject_data(cand_sid)
+            if cand_cid in cand_data["stories_by_id"]:
+                r_sid = cand_sid
+                r_cid = cand_cid
+                r_mod = cand_mod
+                r_meta = cand_meta
+                r_story = cand_data["stories_by_id"][r_cid]
+                resume_label_text = "Resume Active Investigation"
+        except Exception:
+            pass
 
-    # Quick Cross-Track Lab Finder
+    if not r_story:
+        # Find first incomplete lab across all subjects
+        for s_bundle in all_subjects:
+            c_sid = s_bundle["meta"]["id"]
+            comp_set = st.session_state.get("completed", {}).get(c_sid, set())
+            for st_item in s_bundle["stories"]:
+                if int(st_item["id"]) not in comp_set:
+                    r_sid = c_sid
+                    r_cid = int(st_item["id"])
+                    r_mod = persistence.get_active_module(r_sid, r_cid)
+                    r_meta = s_bundle["meta"]
+                    r_story = st_item
+                    resume_label_text = "Recommended Starting Investigation"
+                    break
+            if r_story:
+                break
+
+    if r_story and r_meta:
+        r_hook = r_story.get("hook") or r_story.get("primary") or "Interactive incident investigation."
+        r_col1, r_col2 = st.columns([4.4, 1.3], vertical_alignment="center")
+        with r_col1:
+            st.markdown(
+                f"""
+                <div class="resume-box" style="border-left-color:{html.escape(r_meta.get('color', '#7167F8'))};">
+                  <div class="resume-label">{resume_label_text}</div>
+                  <div class="resume-title">
+                    {html.escape(r_meta.get('icon', ''))} {html.escape(r_meta['short_name'])} &middot; Case {r_cid:02d}: {html.escape(r_story['title'])} &middot; Module {r_mod}
+                  </div>
+                  <div style="font-size:0.80rem;color:#9CA3AF;margin-top:4px;">{html.escape(str(r_hook))}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with r_col2:
+            btn_txt = "Resume Lab →" if "Resume" in resume_label_text else "Start Lab →"
+            if st.button(btn_txt, key="hub_resume_btn", type="primary", use_container_width=True):
+                _navigate_to(r_sid, r_cid, r_mod)
+                st.rerun()
+
+    # Quick Cross-Track Lab Finder (Global Search)
+    st.markdown('<div style="margin-top:20px;"></div>', unsafe_allow_html=True)
     hub_q = st.text_input(
         "Quick Finder",
-        placeholder=f"Quick search across all {global_stats['total_cases']} labs (e.g., B+ Tree, Kadane, Wiener, Rate Limiter, RAII)...",
+        placeholder=f"Search all {global_stats['total_cases']} labs by concept, algorithm, or keyword (e.g. B+ Tree, Kadane, Wiener, RAII, Consistent Hashing)...",
         label_visibility="collapsed",
         key="hub_global_search",
     ).strip().lower()
@@ -579,36 +662,72 @@ def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str
                 m_cid = int(m_story["id"])
                 m_color = html.escape(m_meta["color"])
                 with qcols[qi]:
-                    st.markdown(
-                        f"""
-                        <div class="case-catalog-card" style="--track-accent:{m_color};min-height:168px;">
-                          <div>
-                            <div class="case-card-top">
-                              <span class="case-num-pill">{html.escape(m_meta.get('icon', ''))} {html.escape(m_meta['short_name'])} &middot; CASE {m_cid:02d}</span>
-                              <span class="stat-pill">{html.escape(str(m_story.get('difficulty', 'Core')))}</span>
+                    with st.container(border=True):
+                        st.markdown(
+                            f"""
+                            <div class="quick-search-card-body" style="--track-accent:{m_color};">
+                              <div>
+                                <div class="case-card-top">
+                                  <span class="case-num-pill">{html.escape(m_meta.get('icon', ''))} {html.escape(m_meta['short_name'])} &middot; CASE {m_cid:02d}</span>
+                                  <span class="stat-pill">{html.escape(str(m_story.get('difficulty', 'Core')))}</span>
+                                </div>
+                                <div class="case-card-title">{html.escape(str(m_story['title']))}</div>
+                                <div class="case-card-meta">{html.escape(str(m_story.get('hook') or m_story.get('primary') or ''))}</div>
+                              </div>
                             </div>
-                            <div class="case-card-title">{html.escape(str(m_story['title']))}</div>
-                            <div class="case-card-meta">{html.escape(str(m_story.get('hook') or m_story.get('primary') or ''))}</div>
-                          </div>
-                        </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
-                    if st.button(f"Launch {m_meta['short_name']} #{m_cid:02d}", key=f"qjump_{m_sid}_{m_cid}", use_container_width=True):
-                        _navigate_to(m_sid, m_cid)
-                        st.rerun()
+                            """,
+                            unsafe_allow_html=True,
+                        )
+                        if st.button(f"Launch #{m_cid:02d} →", key=f"qjump_{m_sid}_{m_cid}", use_container_width=True):
+                            _navigate_to(m_sid, m_cid)
+                            st.rerun()
+
+    all_dom_label = f"All ({len(all_subjects)})"
+    track_domains = {
+        all_dom_label: None,
+        "Systems & Infra": {"dbms", "sd", "cn", "ca", "cc", "cloud", "se"},
+        "Algorithms & Core": {"dsa", "oop", "toc", "qc"},
+        "AI, Data & Math": {"ai", "ml", "cog", "ip"},
+    }
+    active_domain = st.session_state.get("hub_domain_filter", all_dom_label)
+    if active_domain not in track_domains:
+        active_domain = all_dom_label
+
+    filtered_subjects = [
+        sb for sb in all_subjects
+        if track_domains[active_domain] is None or sb["meta"]["id"] in track_domains[active_domain]
+    ]
 
     st.markdown(
-        '<div style="font-size:1.10rem;font-weight:700;letter-spacing:-0.015em;color:#FAFAFA;margin:14px 0 10px 0;">Curriculum Tracks</div>',
+        f"""
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px 0;">
+          <div style="font-size:1.20rem;font-weight:700;letter-spacing:-0.02em;color:#F1F3F8;">Curriculum Tracks</div>
+          <div style="font-size:0.78rem;color:#737D90;font-family:'JetBrains Mono',monospace;">{len(filtered_subjects)} Shown &middot; {global_stats['total_cases']} Forensic Labs</div>
+        </div>
+        """,
         unsafe_allow_html=True,
     )
 
-    for row_start in range(0, len(all_subjects), 3):
-        cols = st.columns(3, gap="medium")
-        for i in range(3):
-            if row_start + i >= len(all_subjects):
+    d_cols = st.columns(len(track_domains), gap="small")
+    for idx_d, dom_label in enumerate(track_domains):
+        with d_cols[idx_d]:
+            if st.button(
+                dom_label,
+                key=f"hub_dom_{idx_d}",
+                use_container_width=True,
+                type="primary" if active_domain == dom_label else "secondary",
+            ):
+                st.session_state["hub_domain_filter"] = dom_label
+                st.rerun()
+
+    st.markdown('<div style="margin-top:8px;"></div>', unsafe_allow_html=True)
+
+    for row_start in range(0, len(filtered_subjects), 2):
+        cols = st.columns(2, gap="medium")
+        for i in range(2):
+            if row_start + i >= len(filtered_subjects):
                 break
-            subj_bundle = all_subjects[row_start + i]
+            subj_bundle = filtered_subjects[row_start + i]
             meta = subj_bundle["meta"]
             sid = meta["id"]
             track_num = row_start + i + 1
@@ -619,40 +738,44 @@ def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str
                 safe_icon = html.escape(meta.get("icon", ""))
                 safe_color = html.escape(meta["color"])
                 progress_pct = int((comp_cnt / max(1, total_cnt)) * 100)
-                ring_svg = _svg_progress_ring(progress_pct, meta["color"])
-                st.markdown(
-                    f"""
-                    <div class="subject-deck-card" style="--track-accent:{safe_color};">
-                      <div>
-                        <div class="subject-card-top">
-                          <span class="subject-track-meta">
-                            <span class="subject-icon">{safe_icon}</span>
-                            <span class="track-dot" style="background:{safe_color};"></span>
-                            TRACK {track_num:02d}
-                          </span>
-                          <span class="svg-ring-wrap">{ring_svg}<span>{comp_cnt}/{total_cnt} &middot; {subj_xp} XP</span></span>
+                with st.container(border=True):
+                    st.markdown(
+                        f"""
+                        <div class="subject-card-body" style="--track-accent:{safe_color};">
+                          <div>
+                            <div class="subject-card-top">
+                              <span class="subject-track-meta">
+                                <span class="subject-icon">{safe_icon}</span>
+                                <span class="track-dot" style="background:{safe_color};"></span>
+                                TRACK {track_num:02d}
+                              </span>
+                              <span class="subject-card-xp">{subj_xp} XP</span>
+                            </div>
+                            <div class="subject-card-title">{html.escape(meta['name'])}</div>
+                            <div class="subject-card-tagline">{html.escape(meta['tagline'])}</div>
+                            <div class="tag-container">{tags_html}</div>
+                          </div>
+                          <div class="subject-meta-footer">
+                            <div class="card-progress-labels">
+                              <span>{comp_cnt} / {total_cnt} Solved</span>
+                              <span>{progress_pct}%</span>
+                            </div>
+                            <div class="card-progress-outer">
+                              <div class="card-progress-fill" style="width:{progress_pct}%;background:{safe_color};"></div>
+                            </div>
+                          </div>
                         </div>
-                        <div class="subject-card-title">{html.escape(meta['name'])}</div>
-                        <div class="subject-card-tagline">{html.escape(meta['tagline'])}</div>
-                      </div>
-                      <div class="subject-meta-footer">
-                        <div class="tag-container">{tags_html}</div>
-                        <div class="card-progress-outer">
-                          <div class="card-progress-fill" style="width:{progress_pct}%;background:{safe_color};"></div>
-                        </div>
-                      </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-                if st.button(
-                    f"Open {meta['short_name']}",
-                    key=f"hub_enter_{sid}",
-                    use_container_width=True,
-                    type="primary",
-                ):
-                    _navigate_to(sid, None)
-                    st.rerun()
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                    if st.button(
+                        f"Explore {meta['short_name']} →",
+                        key=f"hub_enter_{sid}",
+                        use_container_width=True,
+                        type="primary",
+                    ):
+                        _navigate_to(sid, None)
+                        st.rerun()
 
 
 def render_subject_catalog(subject_id: str) -> None:
@@ -682,11 +805,11 @@ def render_subject_catalog(subject_id: str) -> None:
             </div>
             <div class="hub-stat-item">
               <div class="hub-stat-label">Solved</div>
-              <div class="hub-stat-value" style="color:#34D399;">{comp_cnt}</div>
+              <div class="hub-stat-value" style="color:#55C69A;">{comp_cnt}</div>
             </div>
             <div class="hub-stat-item">
               <div class="hub-stat-label">Track XP</div>
-              <div class="hub-stat-value" style="color:#A5B4FC;">{xp_subj}</div>
+              <div class="hub-stat-value" style="color:#A5A0F5;">{xp_subj}</div>
             </div>
           </div>
         </div>
@@ -694,39 +817,41 @@ def render_subject_catalog(subject_id: str) -> None:
         unsafe_allow_html=True,
     )
 
-    f_col, s_col, d_col, v_col, b_col = st.columns([2.6, 1.15, 1.15, 0.9, 1.1], vertical_alignment="center")
-    with f_col:
+    c_search, c_back = st.columns([3.8, 1.2], vertical_alignment="center")
+    with c_search:
         search_q = st.text_input(
             "Filter cases",
-            placeholder="Filter cases by title, topic, or case number...",
+            placeholder=f"Search {total_cnt} cases in {meta['short_name']} by title, concept, or case #...",
             label_visibility="collapsed",
             key=f"catalog_search_{subject_id}",
         ).strip().lower()
-    with s_col:
+    with c_back:
+        if st.button("← All Tracks", key=f"cat_back_{subject_id}", use_container_width=True):
+            _navigate_to("home", None)
+            st.rerun()
+
+    f1, f2, f3 = st.columns([1.5, 1.5, 1.2], gap="small")
+    with f1:
         status_filter = st.selectbox(
             "Status Filter",
             options=["All Statuses", "In Progress", "Completed", "Pinned"],
             label_visibility="collapsed",
             key=f"catalog_status_{subject_id}",
         )
-    with d_col:
+    with f2:
         diff_filter = st.selectbox(
             "Difficulty Filter",
             options=["All Levels", "Beginner", "Intermediate", "Advanced", "Expert"],
             label_visibility="collapsed",
             key=f"catalog_diff_{subject_id}",
         )
-    with v_col:
+    with f3:
         view_mode = st.selectbox(
             "View Mode",
             options=["Grid View", "List View"],
             label_visibility="collapsed",
             key=f"catalog_view_{subject_id}",
         )
-    with b_col:
-        if st.button("Back to All Tracks", key=f"cat_back_{subject_id}", use_container_width=True):
-            _navigate_to("home", None)
-            st.rerun()
 
     filtered_cases = []
     for c in stories:
@@ -810,36 +935,39 @@ def render_subject_catalog(subject_id: str) -> None:
             mod_progress_pct = int((min(active_mod, total_mods) / max(1, total_mods)) * 100) if not is_solved else 100
 
             with cols[i]:
-                st.markdown(
-                    f"""
-                    <div class="case-catalog-card" style="--track-accent:{safe_color};">
-                      <div>
-                        <div class="case-card-top">
-                          <span class="case-num-pill">CASE {cid:02d}</span>
-                          <span style="display:inline-flex;gap:6px;align-items:center;">{pin_html}<span class="diff-chip {d_cls}">{html.escape(diff_val)}</span><span class="case-status-pill {status_cls}">{status_text}</span></span>
+                with st.container(border=True):
+                    st.markdown(
+                        f"""
+                        <div class="case-card-body" style="--track-accent:{safe_color};">
+                          <div>
+                            <div class="case-card-top">
+                              <span class="case-num-pill">CASE {cid:02d}</span>
+                              <span style="display:inline-flex;gap:6px;align-items:center;">{pin_html}<span class="diff-chip {d_cls}">{html.escape(diff_val)}</span><span class="case-status-pill {status_cls}">{status_text}</span></span>
+                            </div>
+                            <div class="case-card-title">{html.escape(str(c['title']))}</div>
+                            <div class="case-card-meta">{summary_clean}</div>
+                          </div>
+                          <div>
+                            <div class="case-card-stats">
+                              <span class="stat-pill">{total_mods} Modules</span>
+                              <span class="stat-pill">{primary_lbl}</span>
+                            </div>
+                            <div class="card-progress-outer">
+                              <div class="card-progress-fill" style="width:{mod_progress_pct}%;background:{safe_color};"></div>
+                            </div>
+                          </div>
                         </div>
-                        <div class="case-card-title">{html.escape(str(c['title']))}</div>
-                        <div class="case-card-meta">{summary_clean}</div>
-                      </div>
-                      <div class="case-card-stats">
-                        <span class="stat-pill">{total_mods} Modules</span>
-                        <span class="stat-pill">{primary_lbl}</span>
-                      </div>
-                      <div class="card-progress-outer">
-                        <div class="card-progress-fill" style="width:{mod_progress_pct}%;background:{safe_color};"></div>
-                      </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-                if st.button(
-                    f"Open Case {cid:02d}",
-                    key=f"enter_case_{subject_id}_{cid}",
-                    use_container_width=True,
-                    type="primary",
-                ):
-                    _navigate_to(subject_id, cid, min(active_mod, total_mods))
-                    st.rerun()
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                    if st.button(
+                        f"Open Case {cid:02d} →",
+                        key=f"enter_case_{subject_id}_{cid}",
+                        use_container_width=True,
+                        type="primary",
+                    ):
+                        _navigate_to(subject_id, cid, min(active_mod, total_mods))
+                        st.rerun()
 
 
 def render_case_investigation(subject_id: str, case_id: int) -> None:
@@ -1023,26 +1151,90 @@ def main() -> None:
     try:
         all_subjects = [loader.load_subject_data(sid) for sid in loader.SUBJECT_REGISTRY]
         global_stats = persistence.get_global_stats(all_subjects)
+        
+        active_view = st.session_state.get("nav_view", "landing")
         active_subj = st.session_state.get("nav_subject", "home")
         if active_subj not in VALID_SUBJECTS:
             active_subj = "home"
             st.session_state["nav_subject"] = "home"
         active_case = st.session_state.get("nav_case", None)
-        update_query_params(active_subj, active_case)
+        update_query_params(active_subj, active_case, active_view)
 
-        render_top_bar(active_subj, global_stats, display_label)
-        render_sidebar(active_subj, active_case, global_stats, display_label, is_authenticated)
+        if active_view == "landing":
+            # 1. Hide sidebar on landing & align symmetrical full-width floating containers
+            st.markdown(
+                """
+                <style>
+                [data-testid="stSidebar"],
+                [data-testid="collapsedControl"],
+                [data-testid="stExpandSidebarButton"],
+                header[data-testid="stHeader"],
+                section[data-testid="stSidebar"] {
+                    display: none !important;
+                }
+                [data-testid="stMain"]:has(.workspace-body-panel-anchor),
+                .stApp:has(section[data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stMain"]:has(.workspace-body-panel-anchor),
+                .stApp:has([data-testid="stSidebar"][aria-expanded="false"]) [data-testid="stMain"]:has(.workspace-body-panel-anchor) {
+                    padding: 16px 20px !important;
+                }
+                [data-testid="stMainBlockContainer"]:has(.workspace-body-panel-anchor),
+                [data-testid="stMain"] .block-container {
+                    max-width: 1560px !important;
+                }
+                @media (max-width: 900px) {
+                    [data-testid="stMain"]:has(.workspace-body-panel-anchor),
+                    .stApp:has(section[data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stMain"]:has(.workspace-body-panel-anchor),
+                    .stApp:has([data-testid="stSidebar"][aria-expanded="false"]) [data-testid="stMain"]:has(.workspace-body-panel-anchor) {
+                        padding: 10px 12px !important;
+                    }
+                }
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
 
-        if active_subj == "home":
-            render_master_hub(all_subjects, global_stats)
-        elif active_case is not None:
-            render_case_investigation(active_subj, int(active_case))
+            def _on_explore_tracks():
+                st.session_state["nav_view"] = "workspace"
+                st.session_state["nav_subject"] = "home"
+                st.session_state["nav_case"] = None
+                st.rerun()
+
+            def _on_enter_workspace():
+                st.session_state["nav_view"] = "workspace"
+                st.session_state["nav_subject"] = "home"
+                st.session_state["nav_case"] = None
+                st.rerun()
+
+            def _on_select_track(sid: str):
+                st.session_state["nav_view"] = "workspace"
+                _navigate_to(sid, None)
+                st.rerun()
+
+            homepage_ui.render_homepage(
+                all_subjects,
+                global_stats,
+                _on_explore_tracks,
+                _on_enter_workspace,
+                _on_select_track,
+            )
         else:
-            render_subject_catalog(active_subj)
+            # 2. Workspace View: static detached top bar, floating sidebar, and independent scrolling lower content panel
+            render_top_bar(active_subj, global_stats, display_label, active_view)
+            render_sidebar(active_subj, active_case, global_stats, display_label, is_authenticated, active_view)
+
+            with st.container(border=True):
+                st.markdown('<div class="workspace-body-panel-anchor" style="display:none;"></div>', unsafe_allow_html=True)
+                if active_subj == "home":
+                    render_master_hub(all_subjects, global_stats)
+                elif active_case is not None:
+                    render_case_investigation(active_subj, int(active_case))
+                else:
+                    render_subject_catalog(active_subj)
     except Exception:
         logger.exception("Unhandled error during page rendering")
         st.error("An unexpected rendering error occurred. Your progress has been preserved.")
         if st.button("Return to All Tracks", key="fatal_recover_btn"):
+            st.session_state["nav_view"] = "workspace"
             _navigate_to("home", None)
             st.rerun()
 

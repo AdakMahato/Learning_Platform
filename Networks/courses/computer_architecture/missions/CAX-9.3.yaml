@@ -1,0 +1,98 @@
+id: CAX-9.3
+type: investigation
+arc: Arc 9 — Why Is This Machine Faster?
+experience_number: '9.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Find Where the Cycles Went
+short_description: If CPU time depends on CPI, where did the extra cycles above the ideal baseline actually come from? Reconnect Arc 6's stalls and Arc 7's cache misses into one real, state-driven CPI breakdown.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-9.2
+objectives:
+  - Build up effective CPI as base CPI plus real, independently-computed stall contributions.
+  - Explicitly reconnect Arc 6's data-hazard/branch stalls and Arc 7's cache misses as CPI contributions.
+  - Diagnose which of two machines' CPI profiles represents the more actionable bottleneck, using calculation rather than visual size alone.
+concepts:
+  - CPI (Cycles Per Instruction)
+  - Stall Cycles
+  - Bottleneck
+stages:
+  - type: text
+    title: "If CPI Isn't Always 1, Where Did the Rest Come From?"
+    content: >
+      Arc 6 showed CPI climbs above its ideal baseline of 1 because of real stalls. Arc 7 showed cache misses add
+      still more. This is an accounting question: exactly how much of a real machine's CPI came from where?
+
+  - type: visualization
+    title: "Build the Real CPI Stack"
+    component: cpi_stack_lab
+    require_completion: true
+    config:
+      instance_id: cax9_3_stack
+      mode: cpi_stack
+      base_cpi: 1.0
+      branch_frequency: 0.20
+      misprediction_rate: 0.10
+      misprediction_penalty: 6
+      mem_instruction_fraction: 0.30
+      miss_rate: 0.05
+      miss_penalty_cycles: 40
+
+  - type: concept
+    title: "Effective CPI: a Teaching Accounting Model"
+    content: >
+      **Effective CPI = Base CPI + Branch contribution + Memory contribution + ...** - a useful accounting model for
+      this teaching machine. Real processors can account for CPI in more complicated ways, but the core idea
+      (a hazard-free baseline, plus each real stall source added on top) is genuinely how Arc 6 and Arc 7 already
+      taught it.
+    sections:
+      - title: "Traced back to Arc 6"
+        content: "RAW dependency → stall → extra cycles → higher CPI. Branch misprediction → flush → lost work → extra cycles → higher CPI."
+      - title: "Traced back to Arc 7"
+        content: "Cache miss → memory wait → extra cycles → higher CPI → longer CPU time. Nothing here is new machinery - it's the same mechanisms, now counted."
+
+  - type: text
+    title: "Two Machines, Two Different Profiles"
+    content: >
+      Now a real diagnostic question: given two machines' CPI breakdowns, which one is actually worth investigating
+      first? The biggest bar is a tempting shortcut - test whether it's the right one.
+
+  - type: visualization
+    title: "Where Should You Actually Look First?"
+    component: cpi_stack_lab
+    require_completion: true
+    config:
+      instance_id: cax9_3_bottleneck
+      mode: bottleneck_discovery
+      machines:
+        A: {base: 1.0, memory: 1.0, branch: 0.1}
+        B: {base: 1.0, memory: 0.2, branch: 0.8}
+      instruction_count: 1000000
+      clock_ghz: 3.0
+
+  - type: choice
+    question: "Why isn't 'pick whichever bar is visually biggest' a reliable bottleneck-finding strategy?"
+    options:
+      - "It actually is reliable - the biggest number is always the best target"
+      - "Because how much you could realistically improve a contribution matters as much as its raw size - a smaller bar that makes up a bigger SHARE of the avoidable CPI can be the better target"
+      - "Because CPI breakdowns are never accurate enough to compare directly"
+    correct: 1
+    explanation: >
+      Your own calculation just showed this: halving each machine's own largest contribution produced different real
+      CPU-time improvements - the raw size of a bar doesn't by itself say how much of an improvement fixing it buys.
+
+  - type: completion
+    title: "Every Cycle Now Has a Traceable Source"
+    content: >
+      ✓ Built a real, state-driven CPI stack from base + branch + memory contributions
+
+
+      ✓ Explicitly reconnected Arc 6's stalls and Arc 7's cache misses as CPI contributions
+
+
+      ✓ Diagnosed which of two machines has the more actionable bottleneck, by calculation rather than eyeballing
+
+
+      Continuing this investigation: **The CPU Can't Wait for Every Branch**.

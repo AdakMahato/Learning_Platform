@@ -1,0 +1,127 @@
+id: TOC-10.3
+type: workshop
+arc: Arc 10 — Build the Rules
+experience_number: '10.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Grow a String, One Rule at a Time
+short_description: Sentential forms, one-step derivation, and the multi-step chain that finally spells out a string.
+difficulty: intermediate
+estimated_time: 35
+prerequisites:
+  - TOC-10.2
+objectives:
+  - Distinguish a sentential form (may contain nonterminals) from a completed terminal string.
+  - Apply real one-step derivations (=>) and chain them into a full derivation (=>*).
+  - Explain WHY a derivation step is valid, not just what it produces.
+  - Apply the evidence-vs-proof discipline to a bounded derivation search.
+concepts:
+  - Sentential Form
+  - One-Step Derivation
+  - Derivation
+  - Bounded Search
+stages:
+  - type: visualization
+    title: "The Sentential Form"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: sentential_form_intro
+      instance_id: toc103_intro
+
+  - type: visualization
+    title: "Sentential Form or Completed String?"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: sentential_vs_string
+      instance_id: toc103_svs
+      item_index: 0
+
+  - type: visualization
+    title: "One-Step Derivation: =>"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: one_step_notation
+      instance_id: toc103_notation
+
+  - type: visualization
+    title: "Choose a Production, Watch It Apply"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: choose_and_apply
+      instance_id: toc103_chooseapply
+
+  - type: visualization
+    title: "Why Was That Step Valid?"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: explain_why_valid
+      instance_id: toc103_whyvalid
+
+  - type: visualization
+    title: "Continue the Derivation"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: continue_derivation
+      instance_id: toc103_continue
+
+  - type: visualization
+    title: "Reaching Completion: =>*"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: reach_completion_and_star_notation
+      instance_id: toc103_reachcomplete
+
+  - type: visualization
+    title: "Two Very Different Conveyors"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: not_a_reading_machine
+      instance_id: toc103_notreading
+
+  - type: visualization
+    title: "Nonterminals Never Survive"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: nonterminals_never_final
+      instance_id: toc103_neverfinal
+
+  - type: visualization
+    title: "Searching for a Derivation, Honestly"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: bounded_search_honesty
+      instance_id: toc103_boundedhonesty
+
+  - type: visualization
+    title: "Spot-Check a Derivation Step"
+    component: derivation_workbench
+    require_completion: true
+    config:
+      mode: verify_a_trace
+      instance_id: toc103_verifytrace
+
+  - type: completion
+    title: "Grow a String, One Rule at a Time — Complete"
+    content: >
+      ✓ Distinguished sentential forms from completed strings
+
+
+      ✓ Applied real one-step (=>) and multi-step (=>*) derivations
+
+
+      ✓ Explained WHY a derivation step is valid
+
+
+      ✓ Practiced evidence-vs-proof for bounded derivation search
+
+      A derivation is a sequence of steps. Next, we look at the STRUCTURE those steps actually build: the parse tree.

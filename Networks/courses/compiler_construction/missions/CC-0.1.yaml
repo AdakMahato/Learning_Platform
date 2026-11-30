@@ -1,0 +1,122 @@
+id: CC-0.1
+type: investigation
+arc: Arc 0 — Inside the Compiler
+experience_number: '0.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 6
+title: The Strange Program
+short_description: A ForgeLang program arrives at the Foundry in several unexplained forms. Investigate what happened before any formal vocabulary is introduced.
+difficulty: beginner
+estimated_time: 35
+objectives:
+  - Recognize that a program's text contains structured, distinguishable information.
+  - Distinguish source program, source language, and target language/representation.
+  - Explain what compilation is and what a compiler does.
+concepts:
+  - Compiler
+  - Source Program
+  - Source Language
+  - Target Language
+  - Target Representation
+  - Compilation
+stages:
+  - type: text
+    title: "Mission Brief: The Strange Program"
+    content: >
+      A small ForgeLang program has arrived at the Foundry. The machine cannot simply execute
+      the source text in its current form. Several internal representations have appeared
+      alongside it. Your job, as a new Compiler Engineer at the Foundry, is to investigate
+      what happened - before anyone hands you a single piece of formal vocabulary.
+
+  - type: visualization
+    title: "Source Inspection"
+    component: cc_source_transform
+    require_completion: true
+    config:
+      mode: source_inspect
+
+  - type: visualization
+    title: "Representation Evidence"
+    component: cc_source_transform
+    require_completion: true
+    config:
+      mode: representations
+
+  - type: visualization
+    title: "What Changed?"
+    component: cc_source_transform
+    require_completion: true
+    config:
+      mode: predict_change
+
+  - type: text
+    title: "Introducing Compilation"
+    content: >
+      **Source program** — the program as the programmer wrote it. **Source language** — the
+      language that source program is written in (here, ForgeLang).
+
+
+      **Target language / target representation** — whatever form the source is transformed
+      into (a token stream, three-address code, or target-oriented instructions, depending on
+      how far the transformation goes).
+
+
+      **Compilation** — the process of transforming a program from its source language into a
+      target language/representation while preserving its meaning.
+
+
+      **Compiler** — the system that performs compilation.
+
+
+      Each of these connects directly to what you just inspected: the ForgeLang text was the
+      source program; the three panels you compared were candidate target representations of
+      the very same program.
+
+  - type: visualization
+    title: "Black Box / Open View"
+    component: cc_source_transform
+    require_completion: true
+    config:
+      mode: black_box
+
+  - type: visualization
+    title: "High-Level Transformation Trace"
+    component: cc_source_transform
+    require_completion: true
+    config:
+      mode: trace
+
+  - type: visualization
+    title: "Understanding Check"
+    component: cc_source_transform
+    require_completion: true
+    config:
+      mode: understanding_check
+
+  - type: visualization
+    title: "Compiler Forge Project: Initialized"
+    component: cc_source_transform
+    require_completion: true
+    config:
+      mode: artifact_init
+
+  - type: completion
+    title: "The Mystery Is Named"
+    content: >
+      ✓ Established that program text carries structured, distinguishable information
+
+
+      ✓ Distinguished source program from target representation
+
+
+      ✓ Defined compilation and compiler
+
+
+      ✓ Opened the compiler's black box and walked a full transformation trace
+
+
+      ✓ Initialized your Compiler Forge Project
+
+
+      Next: **Who Understands the Program?** - compilation is only one way a machine can
+      process a program.

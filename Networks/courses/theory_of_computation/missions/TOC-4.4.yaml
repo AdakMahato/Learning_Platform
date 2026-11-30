@@ -1,0 +1,117 @@
+id: TOC-4.4
+type: lab
+arc: Arc 4 — What If There Are Multiple Possibilities?
+experience_number: '4.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 6
+title: Move Without Reading
+short_description: Discover epsilon-transitions - the machine can change state without consuming an input symbol - and build up epsilon-closure from a single hop to a full, cycle-safe expansion.
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - TOC-4.3
+objectives:
+  - Recall epsilon as the empty string from Arc 1.
+  - Explain that an epsilon-transition changes state without consuming input.
+  - Confirm the input cursor never moves on an epsilon-transition.
+  - Confirm epsilon is not itself an alphabet symbol.
+  - Explain why a state is always included in its own epsilon-closure (zero or more moves).
+  - Define and compute epsilon-closure, including through a cycle.
+  - Compute the epsilon-closure of a whole set of states.
+  - Execute a complete epsilon-NFA step: closure, consume, closure again.
+concepts:
+  - Epsilon-Transition
+  - Epsilon-Closure
+stages:
+  - type: text
+    title: "Move Without Reading"
+    content: >
+      Every move you've made so far consumed one input symbol. This investigation introduces a
+      second kind of move entirely: one that changes the machine's state while consuming nothing
+      at all.
+
+  - type: visualization
+    title: "Retrieve: ε"
+    component: toc_nfa_epsilon
+    require_completion: true
+    config:
+      mode: retrieve_epsilon
+
+  - type: visualization
+    title: "ε-Transition"
+    component: toc_nfa_epsilon
+    require_completion: true
+    config:
+      mode: epsilon_transition_intro
+
+  - type: visualization
+    title: "The Input Cursor Does Not Move"
+    component: toc_nfa_epsilon
+    require_completion: true
+    config:
+      mode: input_cursor_unchanged
+
+  - type: visualization
+    title: "ε Is Not an Alphabet Symbol"
+    component: toc_nfa_epsilon
+    require_completion: true
+    config:
+      mode: not_alphabet_symbol
+
+  - type: visualization
+    title: "Zero or More ε-Transitions"
+    component: toc_nfa_epsilon
+    require_completion: true
+    config:
+      mode: zero_or_more
+
+  - type: visualization
+    title: "ε-Closure"
+    component: toc_nfa_epsilon
+    require_completion: true
+    config:
+      mode: name_closure
+
+  - type: visualization
+    title: "ε-Cycle"
+    component: toc_nfa_epsilon
+    require_completion: true
+    config:
+      mode: epsilon_cycle_demo
+
+  - type: visualization
+    title: "ε-Closure of a Set"
+    component: toc_nfa_epsilon
+    require_completion: true
+    config:
+      mode: closure_of_set
+
+  - type: visualization
+    title: "A Complete ε-NFA Step"
+    component: toc_nfa_synchronized_view
+    require_completion: true
+    config:
+      mode: execute
+      nfa_ref: alternative
+      allow_custom_input: true
+      input_options: ["", "a", "ab", "ba", "bba"]
+
+  - type: completion
+    title: "ε-Transitions and ε-Closure"
+    content: >
+      ✓ Retrieved ε's exact meaning from Arc 1
+
+
+      ✓ Confirmed an ε-transition consumes no input and never moves the input cursor
+
+
+      ✓ Confirmed ε is not an alphabet symbol
+
+
+      ✓ Defined ε-closure, including through a cycle, and computed the ε-closure of a set
+
+
+      ✓ Executed a complete ε-NFA step: closure, consume, closure again
+
+
+      Continuing this investigation: **Build a Nondeterministic Machine**.

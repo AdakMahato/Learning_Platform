@@ -1,0 +1,130 @@
+id: CAX-1.6
+type: lab
+arc: Arc 1 — Speaking in Bits
+experience_number: '1.6'
+experience_index_in_arc: 5
+experience_count_in_arc: 10
+title: When the Machine Lies About the Answer
+short_description: A believable-looking addition produces a visibly wrong sign. The machine doesn't crash - it just lies, and you have to catch it.
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - CAX-1.4
+objectives:
+  - Predict whether a signed addition will overflow, before calculating, using the sign-bit rule.
+  - Explain overflow using the rule "same-sign operands, opposite-sign result" - never carry-out.
+  - Distinguish overflow from truncation using a concrete example of each.
+concepts:
+  - Overflow
+  - Wrapping
+  - Truncation
+stages:
+  - type: text
+    title: A Suspicious Result
+    content: >
+      Two ordinary-looking positive numbers, added together, just produced a *negative* result. The
+      machine didn't crash, throw an error, or refuse the operation - it simply reported a wrong answer
+      as if nothing were unusual. This is signed overflow, and catching it is now your job.
+
+  - type: visualization
+    title: Predict before you calculate
+    component: overflow_explorer
+    require_completion: true
+    config:
+      instance_id: cax1_overflow
+      mode: overflow
+      width: 8
+      a: 100
+      b: 50
+
+  - type: concept
+    title: Deriving the Real Rule
+    content: >
+      100 + 50 = 150 mathematically - but an 8-bit signed field only goes up to 127. The true result
+      didn't fit, so it wrapped around and came out negative.
+    sections:
+      - title: The pattern
+        content: >
+          Two **positive** numbers produced a **negative** result. That mismatch - not any carry bit - is
+          the actual signal that something didn't fit.
+      - title: The rule, stated precisely
+        content: >
+          **Signed overflow occurs when two operands share the same sign, but their sum's sign differs
+          from theirs.** Positive + positive → negative is one case; negative + negative → positive is the
+          mirror case, covered next.
+
+  - type: visualization
+    title: The mirror case - two negatives
+    component: overflow_explorer
+    require_completion: true
+    config:
+      instance_id: cax1_overflow_neg
+      mode: overflow
+      width: 8
+      a: -70
+      b: -70
+
+  - type: choice
+    question: -70 + -70 = -140 mathematically, which doesn't fit an 8-bit signed field (min -128). What sign will the stored 8-bit result actually show?
+    options:
+      - Negative, just a smaller negative number
+      - "Positive - the true result wrapped past the minimum and re-entered from the maximum end"
+      - The machine will refuse to store a result at all
+    correct: 1
+    explanation: >
+      Two negative operands producing a positive result is overflow at the opposite boundary from the
+      100+50 example - the same sign-bit rule, applied in the other direction.
+
+  - type: concept
+    title: Carry-Out Is Not the Test
+    content: >
+      It's tempting to assume "a carry-out bit appeared, so the addition overflowed." That assumption is
+      false, and worth explicitly un-learning now.
+    sections:
+      - title: Why carry-out is the wrong signal
+        content: >
+          A carry-out can occur on additions that are completely correct (unsigned arithmetic uses it
+          constructively), and overflow can occur on additions where the raw bit-level carry behavior
+          looks unremarkable. Signed overflow is entirely about comparing the **signs** of the operands
+          against the sign of the result - never about whether a carry bit happened to appear.
+
+  - type: text
+    title: A Different Phenomenon Entirely
+    content: >
+      Overflow comes from an arithmetic result not fitting. **Truncation** is a different problem with a
+      different cause: deliberately storing a wider value into a narrower field, with no arithmetic
+      involved at all.
+
+  - type: visualization
+    title: A genuine truncation example
+    component: overflow_explorer
+    require_completion: true
+    config:
+      instance_id: cax1_truncation
+      mode: truncation
+      wide_bits: '0000000100000000'
+      narrow_width: 8
+
+  - type: choice
+    question: What is the key difference between the overflow you saw earlier and this truncation example?
+    options:
+      - There is no real difference - both just produce a "wrong" number
+      - Overflow happens during an addition whose result doesn't fit; truncation happens when a value is stored into a narrower field, with no addition at all
+      - Truncation only happens with negative numbers
+    correct: 1
+    explanation: >
+      Overflow's cause is always an arithmetic operation. Truncation's cause is simply a width mismatch -
+      you can truncate a value that was never part of any calculation.
+
+  - type: completion
+    title: You Can Catch the Machine Lying
+    content: >
+      ✓ The real overflow rule - same-sign in, opposite-sign out - derived from two worked examples
+
+      ✓ Carry-out explicitly ruled out as the test
+
+      ✓ Overflow and truncation, told apart by their actual cause
+
+
+      Whole numbers are solid now. But not everything a program needs is whole. Continuing this
+      investigation: **Numbers That Aren't Whole**.

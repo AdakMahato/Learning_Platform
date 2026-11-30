@@ -1,0 +1,117 @@
+id: CC-12.1
+type: investigation
+arc: Arc 12 — Making Programs Better
+experience_number: '12.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "The Redundant Workbench"
+short_description: "A correct program can still do unnecessary work: find a candidate, apply one real rewrite, run both versions and measure the same behavior at a lower abstract cost."
+difficulty: advanced
+estimated_time: 70
+objectives:
+  - "Tell a correct program from a necessary one."
+  - "Find an optimization candidate, predict its effect and apply a real transformation."
+  - "Compare the baseline and the candidate: instructions, behavior and abstract cost."
+concepts:
+  - Compiler Optimization
+  - Optimization Candidate
+  - Transformation
+  - Baseline vs Candidate
+  - Static Cost
+  - Dynamic Cost
+  - Cost Model
+stages:
+  - type: visualization
+    title: "Correct Doesn't Mean Necessary"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: correct_not_necessary
+
+  - type: visualization
+    title: "Meet the Optimization Candidate"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: meet_candidate
+
+  - type: visualization
+    title: "Count the Instructions"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: count_instructions
+
+  - type: visualization
+    title: "Watch the Same Program Run"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: watch_run
+
+  - type: visualization
+    title: "Find the Repeated Work"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: find_repeated_work
+
+  - type: visualization
+    title: "Predict the Simplification"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: predict_simplification
+
+  - type: visualization
+    title: "Apply the First Transformation"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: apply_first_transformation
+
+  - type: visualization
+    title: "Compare Before and After IR"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: compare_ir
+
+  - type: visualization
+    title: "Run Both Versions"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: run_both
+
+  - type: visualization
+    title: "Compare Their Behavior"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: compare_behavior
+
+  - type: visualization
+    title: "Compare Their Cost"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: compare_cost
+
+  - type: visualization
+    title: "What Did We Actually Improve?"
+    component: cc_arc12_m1_redundant_workbench
+    require_completion: true
+    config:
+      mode: what_improved
+
+  - type: completion
+    title: "The Redundant Workbench: Complete"
+    content: >
+      ✓ You separated a correct program from a necessary one.
+
+      ✓ You applied a real, verified transformation and kept the baseline untouched.
+
+      ✓ You measured the same observable behavior at a lower abstract cost.
+
+      Next: the next mission computes what is known before the program runs.

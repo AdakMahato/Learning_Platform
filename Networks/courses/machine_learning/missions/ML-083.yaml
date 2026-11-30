@@ -1,0 +1,71 @@
+id: ML-083
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Read the Model"
+
+short_description: "model.coef_ and model.intercept_ — the m and b, learned from data, not chosen by hand."
+
+difficulty: intermediate
+
+estimated_time: 20
+
+prerequisites: []
+
+objectives:
+  - "Inspect a fitted model's slope and intercept via model.coef_ and model.intercept_."
+  - "Confirm a manual y = mx + b calculation against model.predict() on the same input."
+
+concepts:
+  - "Coefficient"
+
+stages:
+  - type: text
+    title: "What Did fit() Actually Learn?"
+    content: >
+      `model.fit(X, y)` didn't just make predictions appear - it found specific numbers for
+      slope and intercept. You can read them directly.
+
+  - type: visualization
+    title: "Inspect and Verify"
+    component: ml_regression_fit_lab
+    require_completion: true
+    config:
+      instance_id: ml083_read
+      section: read_model
+      x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      y: [42, 48, 55, 58, 63, 68, 74, 78, 84, 90]
+      x_label: "study_hours"
+      y_label: "exam_score"
+
+  - type: concept
+    title: "Coefficients Are Learned, Not Chosen"
+    content: >
+      `model.coef_` and `model.intercept_` are the exact m and b from `y = mx + b` - but neither
+      was picked by a person. Both were found by the fitting process (least squares, via
+      gradient descent or an equivalent closed-form method) minimizing cost on the training data.
+
+  - type: question
+    question: "If you retrained this same model on a different (but similar) dataset of study hours and exam scores, would you expect model.coef_ to be exactly the same number?"
+    feedback: >
+      Not necessarily exactly the same - coefficients are learned from whatever specific data
+      they're fit on. A different (even similar) dataset would likely produce a somewhat
+      different slope and intercept, since the fitting process depends entirely on the training
+      data it sees.
+
+  - type: completion
+    title: "YOU CAN NOW READ A FITTED MODEL"
+    content: >
+      ✓ Inspected model.coef_ and model.intercept_ directly
+
+      ✓ Verified a hand calculation against model.predict()
+
+      ✓ Understood coefficients as learned, not chosen
+
+
+      Next: is this model actually any good?
+
+
+      Next: **How Good Is the Model?**

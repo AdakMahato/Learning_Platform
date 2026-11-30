@@ -1,0 +1,116 @@
+id: CC-12.3
+type: lab
+arc: Arc 12 — Making Programs Better
+experience_number: '12.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "Pass the Value Along"
+short_description: "Constant and copy propagation: a value can be propagated only when we know which write supplies it at the use - bounded, local and checked."
+difficulty: advanced
+estimated_time: 80
+objectives:
+  - "Follow a read back to the write that supplied it."
+  - "Apply safe propagations and reject the one an intervening write invalidates."
+  - "Find a counterexample and state the preconditions."
+concepts:
+  - Constant Propagation
+  - Copy Propagation
+  - Local Knowledge
+  - Unsafe Transformation
+  - Counterexample
+  - Pass Interaction
+stages:
+  - type: visualization
+    title: "Where Did This Value Come From?"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: where_did_value_come_from
+
+  - type: visualization
+    title: "Track a Known Value"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: track_known_value
+
+  - type: visualization
+    title: "Constant or Not?"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: constant_or_not
+
+  - type: visualization
+    title: "Follow the Definition"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: follow_definition
+
+  - type: visualization
+    title: "Predict the Propagation"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: predict_propagation
+
+  - type: visualization
+    title: "Apply the Rewrite"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: apply_rewrite
+
+  - type: visualization
+    title: "Check for an Intervening Change"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: check_intervening_change
+
+  - type: visualization
+    title: "Reject the Unsafe Propagation"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: reject_unsafe_propagation
+
+  - type: visualization
+    title: "Execute Before and After"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: execute_before_after
+
+  - type: visualization
+    title: "Compare the Result"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: compare_results
+
+  - type: visualization
+    title: "Find a Counterexample"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: find_counterexample
+
+  - type: visualization
+    title: "State the Preconditions"
+    component: cc_arc12_m3_pass_the_value_along
+    require_completion: true
+    config:
+      mode: state_preconditions
+
+  - type: completion
+    title: "Pass the Value Along: Complete"
+    content: >
+      ✓ You propagated known values and refused a stale one.
+
+      ✓ You built a counterexample and saw where an unsafe rewrite hides.
+
+      ✓ You stated the preconditions of both propagation rules.
+
+      Next: the next mission simplifies algebra without lying.

@@ -1,0 +1,99 @@
+id: CC5-M2
+type: investigation
+arc: Arc 5 — Follow the Error Trail · gradient descent and backpropagation
+experience_number: '5.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: The Slope of a Mistake
+short_description: Turn “which way should the weight move?” into local slope evidence. You will calculate a derivative, state its sign, and explain local scope.
+difficulty: beginner
+estimated_time: 16
+objectives:
+- Calculate a derivative, state its sign, and explain local scope.
+- 'Work through real computations in: Derivative as Local Change; Sign Tells Direction; A Flat Patch; Central Difference Check.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC5-M2-S1
+  title: A Curve Has a Slope
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: slope
+    view: secant
+    intro: Read rise/run from two nearby loss points. Drag two points on a bounded curve.
+- type: visualization
+  design_id: CC5-M2-S2
+  title: Derivative as Local Change
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: slope
+    view: tangent
+    intro: Introduce dL/dw as a local rate of change. Change the probe distance and compare estimates.
+- type: visualization
+  design_id: CC5-M2-S3
+  title: Sign Tells Direction
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: slope
+    view: sign
+    intro: Connect gradient sign to increasing/decreasing loss. Move weight a little left/right.
+- type: visualization
+  design_id: CC5-M2-S4
+  title: A Flat Patch
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: slope
+    view: flat
+    intro: Explore a small gradient and a near-stationary point. Move probe through a flat region.
+- type: visualization
+  design_id: CC5-M2-S5
+  title: Central Difference Check
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: slope
+    view: central
+    intro: Use [L(w+h)−L(w−h)]/(2h). Adjust h within safe bounds.
+- type: visualization
+  design_id: CC5-M2-S6
+  title: Derivative of Half-Square
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: slope
+    view: deriv
+    intro: Derive d[½(ŷ−t)²]/dŷ=ŷ−t. Reveal one algebra line at a time.
+- type: visualization
+  design_id: CC5-M2-S7
+  title: Gradient Map
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: slope
+    view: gradmap
+    intro: Compare gradients for w and b. Sweep a small two-parameter grid.
+- type: visualization
+  design_id: CC5-M2-S8
+  title: Slope Report
+  component: cc5_error_lab
+  require_completion: true
+  config:
+    mode: slope
+    view: report
+    intro: Explain a gradient estimate and its caveat. Choose step size and inspect numerical error.
+- type: completion
+  title: Slope Read
+  content: '✓ Calculated: dL/dŷ = ŷ − t = 0.5 at ŷ = 0.8, t = 0.3; the training-loss slope at w = 0.6 is +0.25 (a central difference with h = 0.1 gives the same value).
+
+
+    ✓ Interpretation: The sign of the slope says which way is downhill; a central difference is a cheap check on an analytic derivative.
+
+
+    ✓ Limitation: A small gradient marks a flat patch, not a proven global minimum, and finite differences are only a diagnostic with a step-size sweet spot.
+
+
+    *Next: follow derivatives through a chain of computations.*'

@@ -1,0 +1,105 @@
+id: CC2-M8
+type: capstone
+arc: Arc 2 — Memory That Finds Its Way Back
+experience_number: '2.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: 'Shift Handover: Which Memory Should Aster Trust?'
+short_description: Recover an unseen damaged pattern with a configuration you choose, read the endpoint honestly, compare it with the Boltzmann model's exact distribution
+  and a drawn sample, state a limitation your own run supports, and commit the Associative Memory Journal.
+difficulty: advanced
+estimated_time: 24
+objectives:
+- Configure and run a Hopfield retrieval on an unseen cue and read the endpoint without equating stability with success.
+- Distinguish a most-probable state, an observed sample and a certain outcome.
+- Support a stated limitation with evidence from your own run.
+- Save a reproducible journal whose derived values are recomputed from your inputs.
+stages:
+- type: text
+  design_id: CC2-M8-S1
+  title: Handover request
+  content: 'Aster''s technical reviewer wants an Associative Memory Journal for the pattern-recovery bench. It must let someone else reproduce what you ran, and show
+    what each model does and does not tell you.
+
+
+    You will: predict the behaviour of an unseen cue; choose a stored memory set and an update order; run the Hopfield retrieval and read the endpoint; set a temperature,
+    seed and sample count for the Boltzmann model and compare its exact distribution with a drawn sample; choose a limitation your own run supports; confirm the dossier;
+    and defend the design before committing the journal.'
+- type: visualization
+  design_id: CC2-M8-S2
+  title: Predict recall behaviour
+  component: cc2_handover_lab
+  require_completion: true
+  config:
+    mode: comparison
+    view: predict
+    intro: Here is an unseen cue. Before you choose any configuration, predict what will happen.
+- type: visualization
+  design_id: CC2-M8-S3
+  title: Choose a Hopfield configuration
+  component: cc2_handover_lab
+  require_completion: true
+  config:
+    mode: comparison
+    view: configure
+    intro: Pick a stored memory set and an update order from the offered options. The same cue is used for everyone.
+- type: visualization
+  design_id: CC2-M8-S4
+  title: Execute and inspect
+  component: cc2_handover_lab
+  require_completion: true
+  config:
+    mode: comparison
+    view: execute
+    intro: Run your configuration and read the trace. Check the endpoint against the intended pattern, the stored patterns and their inverses.
+- type: visualization
+  design_id: CC2-M8-S5
+  title: Compare the stochastic alternative
+  component: cc2_handover_lab
+  require_completion: true
+  config:
+    mode: comparison
+    view: compare
+    intro: Choose sampling settings, then compare the Boltzmann model's exact distribution with a drawn sample.
+- type: visualization
+  design_id: CC2-M8-S6
+  title: Diagnose the limitation
+  component: cc2_handover_lab
+  require_completion: true
+  config:
+    mode: comparison
+    view: limit
+    intro: Choose a limitation and the observation from your own run that supports it.
+- type: visualization
+  design_id: CC2-M8-S7
+  title: Build the handover record
+  component: cc2_handover_lab
+  require_completion: true
+  config:
+    mode: dossier
+    view: review
+    intro: Review the dossier. Every value is recomputed from your saved inputs - nothing is taken on trust.
+- type: visualization
+  design_id: CC2-M8-S8
+  title: Defend the design
+  component: cc2_handover_lab
+  require_completion: true
+  config:
+    mode: commit
+    view: defend
+    intro: Answer three questions about what your results do and do not show, then commit the journal.
+- type: completion
+  title: The Memory Bench Handover
+  content: '✓ A stable endpoint is not necessarily the intended memory
+
+
+    ✓ A Boltzmann sample is one random draw sequence; the exact distribution is a calculation
+
+
+    ✓ Every derived value in your journal is recomputed from the inputs you saved
+
+
+    ✓ The patterns and parameters are synthetic and hand-set - nothing here is a real Aster safety rule
+
+
+    *You can export the journal as a JSON file; the ordinary progress backup does not include it.*'

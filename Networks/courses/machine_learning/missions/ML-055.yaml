@@ -1,0 +1,95 @@
+id: ML-055
+
+type: lab
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Standardization Practice Lab"
+
+short_description: "Six fresh cases, one formula, zero given answers. Prove you can standardize independently."
+
+difficulty: beginner
+
+estimated_time: 25
+
+prerequisites: []
+
+objectives:
+  - "Compute z-scores independently across the full range of cases: at the mean, above, below, and at exactly ±1 SD."
+  - "Avoid the common arithmetic mistakes that produce a wrong sign or wrong magnitude."
+
+concepts:
+  - "Standardization"
+  - "Z-score"
+
+stages:
+  - type: text
+    title: "Real Independent Practice"
+    content: >
+      ML-053 walked you through standardization step by step. This lab doesn't repeat that walkthrough - it
+      gives you six fresh cases and asks you to work through the full process yourself, including two cases
+      designed to test whether you truly understand what z=0 and z=±1 mean, not just how to punch numbers
+      into a formula.
+
+  - type: text
+    title: "The Workflow"
+    content: >
+      For every problem:
+
+      1. Identify x (the observation)
+
+      2. Identify μ (the mean)
+
+      3. Identify σ (the standard deviation)
+
+      4. Write the formula: z = (x − μ) / σ
+
+      5. Substitute the numbers
+
+      6. Calculate the numerator first, then divide
+
+      7. Interpret: what does the resulting sign and magnitude actually mean?
+
+  - type: visualization
+    title: "Six Cases"
+    component: ml_standardization_lab
+    require_completion: true
+    config:
+      instance_id: ml055_practice
+      section: practice
+      items:
+        - {x: 6, mu: 6, sigma: 2}
+        - {x: 10, mu: 6, sigma: 2}
+        - {x: 2, mu: 6, sigma: 2}
+        - {x: 8, mu: 6, sigma: 2}
+        - {x: 4, mu: 6, sigma: 2}
+        - {x: 17, mu: 12, sigma: 4}
+
+  - type: choice
+    question: "Which of these is a genuine, common standardization mistake?"
+    options:
+      - "Computing (x − μ) / σ, then reporting that result as 'z'"
+      - "Reversing x and μ - computing (μ − x) / σ instead - which flips the sign of the result"
+      - "Rounding z to two decimal places"
+    correct: 1
+    feedback_correct: "Right - reversing x and μ silently flips the sign, turning 'above the mean' into 'below the mean' and vice versa. Other real mistakes: forgetting parentheses (so only part of the numerator gets divided), treating σ as if it were variance, and reporting the original x value instead of z."
+    feedback_incorrect: "The mistake is reversing x and μ: (μ − x) / σ instead of (x − μ) / σ silently flips the sign of every result. Watch also for forgetting parentheses, confusing σ with variance, and reporting x itself instead of z."
+
+  - type: question
+    question: "Fresh example, no hints: x = 54, μ = 60, σ = 3. What is z, and what does it mean?"
+    feedback: "z = (54 − 60) / 3 = −6 / 3 = −2. This observation is 2 standard deviations below the mean."
+
+  - type: completion
+    title: "YOU CAN NOW STANDARDIZE INDEPENDENTLY"
+    content: >
+      ✓ Computed z across the mean, above, below, and exactly ±1 SD
+
+      ✓ Avoided the sign-reversal and formula mistakes that trip up beginners
+
+      ✓ Interpreted an unfamiliar case with no guided scaffolding
+
+
+      Next: is standardization always the right transformation? Compare it directly with normalization.
+
+
+      Next: **Normalization or Standardization?**

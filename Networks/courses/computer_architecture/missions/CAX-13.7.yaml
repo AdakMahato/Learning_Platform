@@ -1,0 +1,71 @@
+id: CAX-13.7
+type: capstone
+arc: "Arc 13 — ATLAS: Build, Break, Diagnose & Optimize a Computer"
+experience_number: "13.7"
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "Break It Yourself, Then Solve the Unknown"
+short_description: "Reverse the direction: choose a real cause, predict its effect, inject it, and compare. Then face one final, unfamiliar workload with values you have never seen before - and find the real bottleneck without being told which subsystem is responsible."
+difficulty: advanced
+estimated_time: 65
+prerequisites:
+  - CAX-13.6
+objectives:
+  - Predict the effect of a genuine, self-selected fault BEFORE injecting it, then compare prediction to real observation.
+  - Investigate a final, unfamiliar mixed workload combining branch-heavy execution, memory traversal, a function call, arithmetic, an I/O/DMA transfer, and a shared-core reduction.
+  - Identify the real dominant bottleneck in that unfamiliar workload using frequency x penalty reasoning, not the most suspicious-sounding label.
+concepts:
+  - Page Fault
+  - RAW Hazard
+  - DMA (Direct Memory Access)
+  - Cache Coherence
+  - Bottleneck
+stages:
+  - type: text
+    title: "Phase 9: Break Your Own Machine"
+    content: >
+      Every previous fault ran symptom -> diagnosis. This time you go the OTHER direction: you choose the cause,
+      predict what should happen, then inject it and check whether reality matches your prediction. Forward
+      reasoning is a genuinely different skill from backward diagnosis.
+
+  - type: visualization
+    title: "Cause → Prediction → Observe → Diagnose"
+    component: atlas_final_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_7_inject
+      mode: fault_injection_lab
+
+  - type: text
+    title: "One Final, Unfamiliar Workload"
+    content: >
+      This last workload does not reuse any example from earlier in the course. It combines a branch-heavy loop,
+      memory traversal, a function call, signed arithmetic, an I/O/DMA transfer, and a two-core shared reduction -
+      with parameters you have never seen. You are not told which arc each piece belongs to.
+
+  - type: visualization
+    title: "The Symptom"
+    component: atlas_final_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_7_bosssymptom
+      mode: boss_workload_symptom
+
+  - type: visualization
+    title: "The Investigation"
+    component: atlas_final_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_7_bossinvestigate
+      mode: boss_workload_investigation
+
+  - type: completion
+    title: "You Can Reason Forward and Backward"
+    content: >
+      ✓ Predicted a self-chosen fault's effect before observing it
+
+      ✓ Investigated an unfamiliar, never-seen-before mixed workload
+
+      ✓ Identified its real dominant bottleneck using frequency × penalty reasoning
+
+      Continuing this investigation: **Final Architecture Review**.

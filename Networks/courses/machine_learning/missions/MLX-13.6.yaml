@@ -1,0 +1,189 @@
+id: MLX-13.6
+
+type: capstone
+
+arc: "Arc 13 — The ML Incident Room"
+
+experience_number: "13.6"
+
+experience_index_in_arc: 6
+
+experience_count_in_arc: 8
+
+title: "When the Model Breaks"
+
+short_description: "Can you diagnose a failure you've never seen before?"
+
+difficulty: advanced
+
+estimated_time: 55
+
+prerequisites: []
+
+objectives:
+  - "Diagnose an unfamiliar, unlabeled failure mode from real symptoms rather than a named category."
+  - "Predict an intervention's effect before running it, then compare against the real result."
+  - "Recognize that a plausible intervention can genuinely fail to help, and treat that as evidence."
+  - "Solve at least four cold numerical checkpoints drawn from across the course's toolkit."
+
+concepts:
+  - "Unfamiliar failure diagnosis"
+  - "Predict-before-running discipline"
+  - "Failed experiments as evidence"
+  - "Cross-toolkit mathematical fluency"
+
+stages:
+  - type: visualization
+    title: "Case Header"
+    component: ml_incident_dashboard
+    config:
+      instance_id: arc13_header
+      mode: header
+      incident_title: "PulseMart — Conflicting Quarterly Analytics Reports"
+
+  - type: text
+    title: "A New Report Comes In"
+    content: >
+      "The new tree model looked perfect in training, but it's making strange predictions on new customers." No
+      one has told you what's wrong. Find out.
+
+  - type: visualization
+    title: "Failure Report"
+    component: ml_incident_diagnosis_lab
+    require_completion: true
+    config:
+      instance_id: arc13_failure_report
+      mode: failure_report
+
+  - type: concept
+    title: "Diagnose"
+    content: "State your likely cause and an alternative you're ruling out, with evidence for both."
+  - type: visualization
+    title: "Diagnosis"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_diagnosis
+      mode: board
+      fields:
+        - {key: likely_cause, label: "Likely cause", type: text}
+        - {key: alternative_cause, label: "Alternative cause you're ruling out", type: text}
+        - {key: evidence, label: "Evidence for your diagnosis", type: text}
+
+  - type: concept
+    title: "Propose, Predict, Run"
+    content: "Pick an intervention, state what you expect BEFORE running it, then run it for real. Not every reasonable-sounding fix will work — that's real information too."
+  - type: visualization
+    title: "Intervention Lab"
+    component: ml_incident_diagnosis_lab
+    require_completion: true
+    config:
+      instance_id: arc13_intervention
+      mode: intervention
+
+  - type: question
+    question: "If your intervention didn't meaningfully improve validation performance, does that mean the investigation failed?"
+    feedback: >
+      No — a real intervention that doesn't help is genuine evidence about what the cause is NOT. Recognizing that
+      is exactly what separates disciplined iteration (Arc 10's regularization search, Arc 12's hyperparameter
+      experiments) from randomly trying things until one sticks.
+
+  - type: concept
+    title: "Mathematical Checkpoint 1 — Classification Metrics"
+    content: "Cold, no scaffolding: TP=82, TN=910, FP=38, FN=70."
+  - type: visualization
+    title: "Accuracy"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: arc13_check_accuracy
+      metric: accuracy
+      mode: independent
+      inputs: {tp: 82, tn: 910, fp: 38, fn: 70}
+  - type: visualization
+    title: "Precision"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: arc13_check_precision
+      metric: precision
+      mode: independent
+      inputs: {tp: 82, fp: 38}
+  - type: visualization
+    title: "Recall"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: arc13_check_recall
+      metric: recall
+      mode: independent
+      inputs: {tp: 82, fn: 70}
+  - type: question
+    question: "Given these same TP/TN/FP/FN counts, if missing an actual positive (a customer who WILL cancel, predicted as won't) is especially costly to PulseMart, which single metric matters most, and why?"
+    feedback: >
+      Recall — it directly measures how many actual positives (real cancellations) were caught. Accuracy (90.2%)
+      looks reassuring here but is inflated by the large true-negative count; precision matters more when false
+      alarms are the expensive mistake, not missed positives.
+
+  - type: concept
+    title: "Mathematical Checkpoint 2 — Explained Variance"
+    content: "Cold: eigenvalues = [45, 25, 15, 10, 5]."
+  - type: visualization
+    title: "Components for ≥80% Cumulative Explained Variance"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: arc13_check_evr
+      metric: cumulative_evr
+      mode: independent
+      inputs: {eigenvalues: [45, 25, 15, 10, 5], k: 3}
+
+  - type: concept
+    title: "Mathematical Checkpoint 3 — Neuron Weighted Sum + Sigmoid"
+    content: "Cold: x1=2, x2=-1, w1=0.6, w2=-0.5, b=0.2."
+  - type: visualization
+    title: "z, then sigmoid(z)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: arc13_check_sigmoid
+      metric: sigmoid
+      mode: guided
+      inputs: {z: 1.9}
+  - type: question
+    question: "Before checking the sigmoid value: what is z = w1·x1 + w2·x2 + b for x1=2, x2=-1, w1=0.6, w2=-0.5, b=0.2?"
+    feedback: "z = 0.6(2) + (-0.5)(-1) + 0.2 = 1.2 + 0.5 + 0.2 = 1.9 — the exact value fed into the sigmoid check above."
+
+  - type: concept
+    title: "Mathematical Checkpoint 4 — Regularization Objective"
+    content: "Cold: MSE=8, β1=2, β2=-3, λ=0.5."
+  - type: visualization
+    title: "Ridge Objective"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: arc13_check_ridge
+      metric: ridge_loss
+      mode: independent
+      inputs: {mse: 8, b1: 2, b2: -3, lam: 0.5}
+
+  - type: text
+    title: "Debrief"
+    content: >
+      You diagnosed a failure without being told its name, predicted before you tested, accepted a real
+      non-improvement as evidence, and solved four cold checkpoints spanning classification, PCA, neural
+      networks, and regularization — the actual breadth of this course's toolkit.
+
+  - type: completion
+    title: "FAILURE DIAGNOSED, MATH VERIFIED"
+    content: >
+      ✓ Diagnosed an unfamiliar failure from real symptoms, not a named category
+
+      ✓ Predicted an intervention's effect before running it
+
+      ✓ Recognized a genuinely non-improving intervention as real evidence
+
+      ✓ Solved four cold numerical checkpoints across classification, PCA, neural networks, and regularization
+
+
+      Continuing this investigation: **The Evidence Board**

@@ -1,0 +1,305 @@
+id: MLX-0.2
+type: investigation
+arc: Arc 0 — Welcome to the ML World
+experience_number: '0.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 4
+title: Teach the Machine
+short_description: Instead of writing more rules, what if we just showed the machine examples and let
+  it figure out the pattern?
+difficulty: beginner
+estimated_time: 20
+prerequisites: []
+objectives:
+- Directly manipulate training data and observe how it changes a model's predictions.
+- Correctly use the terms training, inference, and prediction.
+- Distinguish a model from the raw data it was trained on.
+- Identify the target (what's being predicted) and features (the evidence used to predict it) in an unfamiliar
+  dataset.
+- Recognize that some problems have no target at all.
+- Explain why an identifier isn't automatically a useful feature.
+concepts:
+- Model
+- Training
+- Prediction
+- Inference
+- Feature
+- Target
+- Input
+- Output
+- Training Example
+- Identifier
+source_activity_ids:
+- ML-002
+- ML-003
+stages:
+- type: text
+  title: A Platform That Wants to Help, Earlier
+  content: 'An online learning platform has a goal: **identify students who may need extra support, before
+    they fall behind** - not after.
+
+
+    For every student, the platform already tracks: practice attempts, average quiz score, time spent
+    studying, and help requests. And for existing students, it already knows the outcome: did they end
+    up needing extra support, or not?
+
+
+    Your job: teach the machine using these existing students, then see what it predicts for someone brand
+    new.
+
+    '
+- type: visualization
+  title: Teach it, then predict
+  component: ml_teach_the_machine
+  require_completion: true
+  config:
+    instance_id: ml002_teach
+- type: concept
+  title: Naming What Just Happened
+  content: 'You just did all three of these, in order - now let''s put names to them.
+
+    '
+  sections:
+  - title: Training
+    content: '**Training** = using examples to learn the model. That''s what happened when you pressed
+      Teach.'
+  - title: Inference
+    content: '**Inference** = applying the learned model to new input. That''s what happened when the
+      model looked at your new student.'
+  - title: Prediction
+    content: '**Prediction** = the output produced for the new input - ''likely to need support'' or not.'
+  - title: Parameters (lightly)
+    content: The threshold number the model learned is an example of a **parameter** - an internal value
+      the model learns from data. We won't go deeper than that for now.
+- type: visualization
+  title: The shape of what you just did
+  component: step_sequence
+  config:
+    instance_id: ml002_pipeline
+    groups:
+    - label: TRAINING
+      steps:
+      - icon: 🗂️
+        title: Training Data
+        description: Students you selected
+      - icon: ⚙️
+        title: Training
+        description: The learning process computes a threshold from those students
+      - icon: 🧠
+        title: Trained Model
+        description: The learned threshold - ready for new students
+    - label: INFERENCE / PREDICTION
+      steps:
+      - icon: 🙋
+        title: New Input
+        description: The new student
+      - icon: 🧠
+        title: Trained Model
+        description: Applies the learned threshold to this new student
+      - icon: 🔮
+        title: Prediction
+        description: Likely to need support?
+- type: concept
+  title: Four Easy Mix-Ups
+  content: 'Now that you''ve done this hands-on, these mix-ups are worth naming directly so they never
+    trip you up later.
+
+    '
+  sections:
+  - title: '"The model is the dataset"'
+    content: False. The dataset is the raw examples. The model is what training *produces from* those
+      examples - in your case, one learned number.
+  - title: '"Training is the same as testing"'
+    content: False. Training is teaching the model with known examples. You'll meet testing - checking
+      a model on examples it didn't train on - later in the course.
+  - title: '"Prediction happens during training"'
+    content: False. Prediction happens afterward, when the already-trained model is applied to something
+      new.
+  - title: '"A prediction is a certainty"'
+    content: False. A prediction is the model's best guess, based on the pattern it learned - not a guarantee.
+- type: text
+  title: Put the Pipeline in Order
+  content: 'One more check before moving on - four quick questions, same four ideas, no new content.
+
+    '
+- type: choice
+  question: What comes 1st in the pipeline?
+  options:
+  - Training Data
+  - Model
+  - New Input
+  - Prediction
+  correct: 0
+  explanation: Everything starts with the examples you already have.
+- type: choice
+  question: What comes 2nd in the pipeline?
+  options:
+  - Training Data
+  - Model
+  - New Input
+  - Prediction
+  correct: 1
+  explanation: Training the examples produces the model.
+- type: choice
+  question: What comes 3rd in the pipeline?
+  options:
+  - Training Data
+  - Model
+  - New Input
+  - Prediction
+  correct: 2
+  explanation: The trained model is then given something it hasn't seen before.
+- type: choice
+  question: What comes 4th in the pipeline?
+  options:
+  - Training Data
+  - Model
+  - New Input
+  - Prediction
+  correct: 3
+  explanation: Applying the model to the new input is what produces the prediction.
+- type: text
+  title: You Taught a Machine
+  content: '✓ Training changes the model; the model changes predictions
+
+    ✓ Training, inference, and prediction, correctly used
+
+    ✓ A model is learned from data - it is not the data itself
+
+
+    Continuing this investigation: **What Exactly Are We Asking the Machine?**
+
+    '
+- type: text
+  title: 'Case 1: House Prices'
+  content: |
+    A real-estate company records, for each house it has sold:
+
+    | Size | Bedrooms | Location | Age | Price |
+    |---|---|---|---|---|
+    | 1400 sq ft | 3 | Downtown | 5 yrs | $310,000 |
+    | 2100 sq ft | 4 | Suburbs | 12 yrs | $275,000 |
+    | 950 sq ft | 2 | Downtown | 30 yrs | $198,000 |
+
+    **Task: predict the price of a house that hasn't sold yet.**
+
+    What is the machine actually trying to predict here?
+- type: choice
+  question: Case 1 — what is the TARGET (the thing being predicted)?
+  options:
+  - Size
+  - Bedrooms
+  - Location
+  - Age
+  - Price
+  correct: 4
+  explanation: 'Price is the target - what we''re trying to predict. Size, Bedrooms, Location, and Age
+    are **features**: information the model can use as evidence for its task. This is information the
+    model can use, not the answer itself.
+
+    '
+- type: text
+  title: 'Case 2: Spam or Not?'
+  content: |
+    An email provider records, for each message:
+
+    | Sender | Subject | Message text | Number of links | Label |
+    |---|---|---|---|---|
+    | unknown@offers.biz | "YOU WON!!!" | "Click now to claim..." | 7 | Spam |
+    | manager@company.com | "Meeting notes" | "Attached are today's..." | 0 | Not Spam |
+
+    **Task: predict whether a new incoming message is spam.**
+- type: choice
+  question: Case 2 — what is the TARGET?
+  options:
+  - Sender
+  - Subject
+  - Message text
+  - Number of links
+  - Spam / Not Spam
+  correct: 4
+  explanation: 'Spam / Not Spam is the target. Sender, Subject, Message text, and Number of links are
+    all features - each one is potential evidence the model can weigh when deciding.
+
+    '
+- type: text
+  title: 'Case 3: Grouping Customers'
+  content: |
+    A retailer records, for each customer:
+
+    | Customer age | Visits | Spending | Average order value |
+    |---|---|---|---|
+    | 34 | 12 | $840 | $70 |
+    | 22 | 3 | $95 | $32 |
+    | 51 | 20 | $2,100 | $105 |
+
+    **Task: find useful groups of similar customers - for example, for a marketing campaign.**
+
+    Nobody has told the retailer *what kind* of groups to find in advance.
+- type: choice
+  question: Case 3 — what is the TARGET here?
+  options:
+  - Customer age
+  - Visits
+  - Spending
+  - Average order value
+  - There isn't one
+  correct: 4
+  explanation: 'There isn''t one! Unlike Cases 1 and 2, nobody has labeled the "correct" group for any
+    customer in advance - the machine has to discover useful structure in the data on its own. Keep this
+    case in mind - you''ll meet this exact kind of problem again very soon.
+
+    '
+- type: text
+  title: The Identifier Trap
+  content: 'Suppose Case 3''s data actually also included a `customer_id` column - a unique number for
+    every customer, like `104829`.
+
+    '
+- type: choice
+  question: Is customer_id automatically a useful feature, just because it looks like a number?
+  options:
+  - Yes — it's numeric, so it works like any other number the model can use
+  - No — its numeric appearance doesn't make it meaningful as evidence
+  correct: 1
+  explanation: 'An **identifier** just labels which row is which - it doesn''t carry information about
+    the customer''s actual behavior. A model that "learns" from customer_id is really just memorizing
+    which ID belongs to which outcome, which is useless for any customer it hasn''t seen before. Looking
+    like a number is not the same as being meaningful evidence.
+
+    '
+- type: concept
+  title: The Vocabulary, Now That You've Used It
+  content: 'You''ve been doing this already - here are the formal terms for exactly what you just did.
+
+    '
+  sections:
+  - title: Feature, target, input, output
+    content: 'A **feature** is information the model can use as evidence for its task (Size, Sender, Visits...).
+      The **target** is what the model is trying to predict (Price, Spam/Not Spam...) - only in problems
+      that have one. **Input** is the full set of features fed to the model for one example; **output**
+      is what the model produces for it.
+
+      '
+  - title: Training example
+    content: 'Each full row in a dataset - one house, one email, one customer - is a **training example**:
+      one complete case the model can learn from.
+
+      '
+  - title: Identifier
+    content: 'An **identifier** (like `customer_id`) uniquely labels a row. It''s rarely a useful feature
+      on its own, since it carries no real information about the thing it labels.
+
+      '
+- type: completion
+  title: You Can Read Any Dataset This Way Now
+  content: '✓ Identifying features and target in an unfamiliar dataset
+
+    ✓ Recognizing a no-target problem before being told about it
+
+    ✓ Spotting the identifier trap
+
+
+    Continuing this investigation: **Three Ways a Machine Can Learn**
+
+    '

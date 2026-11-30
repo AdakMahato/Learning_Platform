@@ -1,0 +1,202 @@
+id: MLX-7.3
+
+type: investigation
+
+arc: "Arc 7 — Discover the Relationships"
+
+experience_number: "7.3"
+
+experience_index_in_arc: 3
+
+experience_count_in_arc: 7
+
+title: "From Groups to Rules"
+
+short_description: "Support tells you an itemset is common. It says nothing about direction - when X happens, how often does Y happen too?"
+
+difficulty: intermediate
+
+estimated_time: 40
+
+prerequisites: []
+
+objectives:
+  - "Distinguish a rule's antecedent and consequent, and explain why X→Y and Y→X are different rules."
+  - "Compute confidence by hand and interpret its denominator correctly."
+  - "Explain why a high-confidence rule can still be uninformative when the consequent is already common."
+
+concepts:
+  - "Association rule"
+  - "Antecedent"
+  - "Consequent"
+  - "Confidence"
+
+stages:
+  - type: text
+    title: "One Itemset, Two Possible Rules"
+    content: >
+      Take the itemset {Bread, Milk}. It can become a DIRECTIONAL rule two different ways:
+
+
+      **Bread → Milk** ("when Bread is bought, Milk tends to be bought too")
+
+      **Milk → Bread** ("when Milk is bought, Bread tends to be bought too")
+
+  - type: question
+    question: "Are 'Bread → Milk' and 'Milk → Bread' the same rule? Why or why not?"
+    feedback: >
+      No - they're different rules built from the same itemset. Each measures a different conditional
+      question (given ONE side, how often does the OTHER side follow?), and as you'll see shortly, they can
+      have very different confidence values even though they come from the exact same pair of items.
+
+  - type: concept
+    title: "Antecedent and Consequent"
+    content: >
+      A rule is written **Antecedent → Consequent**. For **Bread → Milk**: Bread is the antecedent, Milk is
+      the consequent.
+    sections:
+      - title: "Important caution"
+        content: "The arrow describes how the measurement is CONDITIONED - 'given this side, how often does that side follow?' - it does NOT mean the antecedent causes the consequent. Buying bread doesn't cause someone to buy milk; the arrow is a direction of measurement, not a direction of cause and effect."
+
+  - type: concept
+    title: "Confidence"
+    content: >
+      **Confidence(X → Y)** answers: "Among transactions that already contain X, what proportion ALSO
+      contain Y?"
+
+
+      **Confidence(X → Y) = Support(X ∪ Y) / Support(X)**
+    sections:
+      - title: "What each symbol means"
+        content: "Support(X ∪ Y) is how common the FULL combined itemset (both X and Y together) is. Support(X) is how common X is by itself. Dividing tells you: of everyone who had X, what fraction also had Y? Note the denominator is Support(X) - the antecedent alone, not the whole dataset."
+
+  - type: text
+    title: "Complete Worked Example"
+    content: >
+      100 transactions total. Bread appears in 50 of them. Bread + Milk appears in 30 of them.
+
+  - type: visualization
+    title: "Calculate Confidence(Bread → Milk)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml073_confidence_worked
+      metric: confidence
+      mode: worked
+      inputs:
+        support_xy: 0.30
+        support_x: 0.50
+
+  - type: question
+    question: "Confidence(Bread → Milk) came out to 30/50 = 0.60 = 60%. Put that into a full sentence explaining what it means about actual customers."
+    feedback: >
+      "Among customers who bought Bread, 60% of them also bought Milk." Notice the denominator is 50 (Bread
+      buyers), NOT 100 (everyone) - confidence only looks at the subgroup defined by the antecedent.
+
+  - type: text
+    title: "Picture the Slice"
+    content: >
+      Picture all 100 transactions as one big group. Bread buyers are a slice of 50 inside it. Within JUST
+      that slice of 50, 30 also bought Milk - that inner 30-out-of-50 slice is exactly what confidence
+      measures. Confidence never looks outside the antecedent's slice.
+
+  - type: text
+    title: "Now Reverse It"
+    content: >
+      Same 100 transactions. This time: Milk appears in 80 of them. Bread + Milk still appears in 30.
+
+  - type: visualization
+    title: "Calculate Confidence(Milk → Bread)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml073_confidence_reverse
+      metric: confidence
+      mode: worked
+      inputs:
+        support_xy: 0.30
+        support_x: 0.80
+
+  - type: question
+    question: "Confidence(Bread → Milk) = 60%, but Confidence(Milk → Bread) = 37.5% - same two items, same 30-transaction overlap. Why are the two confidence values so different?"
+    feedback: >
+      Because the denominators differ. Confidence(Bread→Milk) divides the 30-transaction overlap by 50 (how
+      common Bread is). Confidence(Milk→Bread) divides that SAME 30 by 80 (how common Milk is). Dividing the
+      same numerator by a bigger denominator gives a smaller result - Milk is more common overall, so a
+      smaller FRACTION of Milk buyers also buy Bread, even though the raw overlap (30) never changed.
+
+  - type: concept
+    title: "Support vs. Confidence: Not the Same Question"
+    content: >
+      Two genuinely different questions about the same data.
+    sections:
+      - title: "Support"
+        content: "How common is the WHOLE combination, out of everything? Support(Bread ∪ Milk) = 30/100 = 30%."
+      - title: "Confidence"
+        content: "Among transactions that already have X, how often is Y also there? Confidence(Bread→Milk) = 30/50 = 60%. Confidence looks at a SUBGROUP; support looks at EVERYONE."
+
+  - type: text
+    title: "Independent Practice"
+    content: "X appears in 40 transactions out of 100. X and Y together appear in 28. Calculate BOTH support(X∪Y) and confidence(X→Y), then interpret each in one sentence."
+
+  - type: visualization
+    title: "Support(X ∪ Y)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml073_practice_support
+      metric: support
+      mode: independent
+      inputs:
+        count_x: 28
+        total: 100
+
+  - type: visualization
+    title: "Confidence(X → Y)"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml073_practice_confidence
+      metric: confidence
+      mode: independent
+      inputs:
+        support_xy: 0.28
+        support_x: 0.40
+
+  - type: text
+    title: "The Confidence Trap"
+    content: >
+      X appears in 20 transactions. X and Y together appear in 18. Confidence(X→Y) = 18/20 = 90% - that
+      sounds impressive.
+
+
+      But here's the twist: Y ALONE appears in 95 out of 100 transactions - Y is already extremely common,
+      with or without X.
+
+  - type: question
+    question: "Does X necessarily tell us much about Y, given that Y already shows up in 95% of all transactions anyway?"
+    feedback: >
+      No - if Y already happens 95% of the time everywhere, then finding Y in 90% of X's transactions is
+      actually SLIGHTLY BELOW what you'd expect by pure chance, not an exciting discovery. A high confidence
+      number, by itself, tells you nothing about whether X is actually informative about Y - you need to
+      compare it against how often Y happens on its own. That comparison is coming up next.
+
+  - type: completion
+    title: "YOU CAN NOW TURN ITEMSETS INTO DIRECTIONAL RULES"
+    content: >
+      ✓ Distinguished antecedent from consequent, and X→Y from Y→X
+
+      ✓ Computed confidence by hand and identified its correct denominator (support of the antecedent)
+
+      ✓ Explained why reversing a rule can produce a very different confidence value
+
+      ✓ Distinguished support (everyone) from confidence (a subgroup)
+
+      ✓ Discovered the confidence trap: high confidence can still be uninformative if Y is already common
+
+
+      Confidence tells us what happens WHEN X occurs. But what if Y is common even when X does NOT occur? We
+      need something to compare confidence against.
+
+
+      Continuing this investigation: **Is This Rule Actually Interesting?**

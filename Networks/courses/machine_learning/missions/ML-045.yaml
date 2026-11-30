@@ -1,0 +1,93 @@
+id: ML-045
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "The Scale Problem"
+
+short_description: "age: 18–65. income: 20,000–500,000. Which one silently dominates a comparison?"
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Recognize that features on very different numeric scales can distort distance-based comparisons."
+  - "Build intuition for why feature scaling exists, before naming any specific algorithm."
+
+concepts:
+  - "Feature scaling"
+
+stages:
+  - type: text
+    title: "Two Features, Two Very Different Scales"
+    content: >
+      Two features about customers: `age` (roughly 18 to 65) and `income` (roughly 20,000 to
+      500,000). Look at how differently these two ranges stretch out.
+
+  - type: visualization
+    title: "Age Range"
+    component: ml_number_line
+    config:
+      label: "age: 18 – 65"
+      values: [18, 65]
+      x_range: [0, 550000]
+
+  - type: visualization
+    title: "Income Range"
+    component: ml_number_line
+    config:
+      label: "income: 20,000 – 500,000"
+      values: [20000, 500000]
+      x_range: [0, 550000]
+
+  - type: text
+    title: "On the Same Axis, Age Nearly Disappears"
+    content: >
+      Plotted on the same scale, the entire spread of `age` (18 to 65) is a tiny sliver compared
+      to `income`'s spread. That's the problem in a nutshell.
+
+  - type: text
+    title: "Comparing Two Customers"
+    content: >
+      Person A: age = 20, income = 50,000. Person B: age = 25, income = 60,000.
+
+
+      A simple way to compare "how different" two people are is to look at the difference in each
+      feature: age differs by |20 − 25| = **5**. Income differs by |50,000 − 60,000| = **10,000**.
+
+  - type: question
+    question: "Which feature can dominate a comparison between these two people, simply because its numbers are larger — and why is that a problem?"
+    feedback: >
+      Income dominates - a difference of 10,000 completely swamps a difference of 5, even though
+      neither feature is inherently "more important." Any calculation that combines these two
+      differences (like a distance calculation) would end up almost entirely driven by income,
+      no matter how relevant age actually is to the question being asked.
+
+  - type: concept
+    title: "Feature Scaling"
+    content: >
+      **Feature scaling** is the general idea of putting features on comparable numeric ranges,
+      so that no feature dominates a calculation purely because of the units or range it happens
+      to be measured in.
+    sections:
+      - title: "We haven't named an algorithm yet"
+        content: >
+          This problem shows up for many kinds of models, especially ones that compare data
+          points by distance. The next two activities teach two concrete ways to fix it.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN THE SCALE PROBLEM"
+    content: >
+      ✓ Saw two features with very different ranges plotted on the same axis
+
+      ✓ Calculated how one feature can numerically dominate a comparison
+
+
+      Next: the first concrete fix - squeezing every feature into the same 0–1 range.
+
+
+      Next: **Put Every Feature on the Same Starting Line**

@@ -1,0 +1,60 @@
+id: ML-012
+
+type: lab
+
+section: "Arc 1 — A Machine That Learns"
+
+title: "Too Simple, Too Complicated"
+
+short_description: "Same data. Three candidate models. Which one actually fits well?"
+
+difficulty: intermediate
+
+estimated_time: 13
+
+prerequisites: []
+
+objectives:
+  - "Visually distinguish underfitting, good generalization, and overfitting on the same dataset."
+  - "Recognize the useful middle ground between a too-simple and a too-complex model."
+
+concepts:
+  - "Underfitting"
+  - "Overfitting"
+  - "Model Complexity"
+  - "Generalization"
+  - "Generalization Gap"
+
+stages:
+  - type: text
+    title: "One Dataset, Three Candidates"
+    content: >
+      Below is one dataset, with three different candidate models fitted to it. Look closely at
+      each one before deciding what it is.
+
+  - type: visualization
+    title: "Classify each model"
+    component: ml_fit_scatter
+    require_completion: true
+    config:
+      instance_id: ml012_scatter
+
+  - type: concept
+    title: "The Three Regimes, Named"
+    content: >
+      You just identified all three by eye - here's the vocabulary attached to what you saw.
+    sections:
+      - title: "Underfitting"
+        content: "Too simple to capture the real pattern - it misses the trend even on the data it was fit to."
+      - title: "Good generalization"
+        content: "Captures the real trend without chasing every small variation - the kind of fit likely to hold up on new data."
+      - title: "Overfitting"
+        content: "Bends to match every single point exactly, including noise that isn't part of the real pattern."
+
+  - type: completion
+    title: "You Can Tell the Three Apart, by Eye"
+    content: >
+      ✓ Underfitting, good fit, and overfitting - visually distinguished on the same data
+
+
+      Next up: **Why Did the Error Change?**

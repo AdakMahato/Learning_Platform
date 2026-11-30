@@ -1,0 +1,55 @@
+id: ML-032
+
+type: lab
+
+section: "Arc 2 — The Language of Data"
+
+title: "Your First DataFrame"
+
+short_description: "Everything you've done by eye and by hand - now let's do it with real code."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Explain what a DataFrame represents, in terms of rows and columns already understood."
+  - "Predict, then verify, what df.head(), df.shape, df.columns, and df.info() each show."
+
+concepts:
+  - "Observation"
+  - "Variable"
+  - "Count"
+
+stages:
+  - type: text
+    title: "From Table to Code"
+    content: >
+      You already know: **rows = observations, columns = variables.** That's exactly what a
+      **DataFrame** is - a table-like data structure that lets us work with rows and columns using
+      Python. Let's meet it for real.
+
+  - type: visualization
+    title: "Predict, then run"
+    component: ml_dataframe_lab
+    require_completion: true
+    config:
+      instance_id: ml032_lab
+      section: inspect
+      dataset: deliveries
+
+  - type: question
+    question: "In your own words: what does df.shape tell you, and how is it different from df.columns?"
+    feedback: "df.shape gives you two numbers - (rows, columns) - the size of the table. df.columns gives you the actual names of every variable. One is about how much data there is; the other is about what's in it."
+
+  - type: completion
+    title: "You've Inspected a Real DataFrame"
+    content: >
+      ✓ df.head(), df.shape, df.columns, df.info() - each predicted, then verified
+
+      ✓ A DataFrame, understood as rows and columns you already know how to read
+
+
+      Next up: **Ask the Dataset a Question**

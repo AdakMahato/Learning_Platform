@@ -1,0 +1,113 @@
+id: CC-10.8
+type: capstone
+arc: Arc 10 — Where Programs Live
+experience_number: '10.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "The Runtime Memory Review"
+short_description: "The capstone: build the storage map, scope events and lifetimes of an unfamiliar program, resolve every access, repair a seeded fault and file the runtime storage contract."
+difficulty: advanced
+estimated_time: 80
+objectives:
+  - "Construct symbol and temporary locations for an unfamiliar program."
+  - "Derive the blueprint, shadowing evidence and access resolution from your own map."
+  - "Repair a seeded fault and file the verified runtime memory review."
+concepts:
+  - Runtime Handoff
+  - Storage-Resolution Verification
+  - Memory Layout Contract
+stages:
+  - type: visualization
+    title: "Read the Semantic and IR Handoff"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: read_handoff
+
+  - type: visualization
+    title: "Inventory the Runtime Storage Objects"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: inventory
+
+  - type: visualization
+    title: "Construct the Symbol Locations"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: symbol_locations
+
+  - type: visualization
+    title: "Construct the Temporary Locations"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: temp_locations
+
+  - type: visualization
+    title: "Build the Frame Blueprint"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: frame_blueprint
+
+  - type: visualization
+    title: "Build the Scope-Stack Timeline"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: scope_timeline
+
+  - type: visualization
+    title: "Build the Lifetime Timeline"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: lifetime_timeline
+
+  - type: visualization
+    title: "Verify the Shadowed `limit` Locations"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: verify_shadowed
+
+  - type: visualization
+    title: "Resolve Arc 9's READ/WRITE Instructions"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: resolve_accesses
+
+  - type: visualization
+    title: "A Seeded Storage Fault"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: seeded_fault
+
+  - type: visualization
+    title: "Diagnose and Repair the Fault"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: repair_fault
+
+  - type: visualization
+    title: "The Final Runtime Memory Review"
+    component: cc_arc10_m8_capstone
+    require_completion: true
+    config:
+      mode: final_review
+
+  - type: completion
+    title: "The Runtime Memory Review: Complete"
+    content: >
+      ✓ Construct symbol and temporary locations for an unfamiliar program.
+
+      ✓ Derive the blueprint, shadowing evidence and access resolution from your own map.
+
+      ✓ Repair a seeded fault and file the verified runtime memory review.
+
+      Next: Arc 11 — Teaching the Machine to Execute.

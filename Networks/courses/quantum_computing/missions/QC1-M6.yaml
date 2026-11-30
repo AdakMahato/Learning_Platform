@@ -1,0 +1,60 @@
+id: QC1-M6
+type: lab
+arc: Arc 1 — The Complex-Amplitude Workshop
+experience_number: '1.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Outer Products and Matrix Construction
+short_description: An inner product turns two vectors into a number. An outer product turns them into a matrix, and for a
+  normalized ket that matrix is the tool that will later describe a measurement outcome.
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Construct outer products, identify matrix shape, and interpret rank-one projectors.
+stages:
+- type: visualization
+  design_id: M6-S1
+  title: 'S1: Shape and orientation'
+  component: qc_stage
+  config:
+    stage_id: QC1-M6-S1
+  require_completion: true
+- type: visualization
+  design_id: M6-S2
+  title: 'S2: Build entry by entry'
+  component: qc_stage
+  config:
+    stage_id: QC1-M6-S2
+  require_completion: true
+- type: visualization
+  design_id: M6-S3
+  title: 'S3: A worked rank-one matrix'
+  component: qc_stage
+  config:
+    stage_id: QC1-M6-S3
+  require_completion: true
+- type: visualization
+  design_id: M6-S4
+  title: 'S4: Projector check'
+  component: qc_stage
+  config:
+    stage_id: QC1-M6-S4
+  require_completion: true
+- type: visualization
+  design_id: M6-S5
+  title: 'S5: Inner or outer product?'
+  component: qc_stage
+  config:
+    stage_id: QC1-M6-S5
+  require_completion: true
+- type: visualization
+  design_id: M6-S6
+  title: 'S6: Matrix build challenge'
+  component: qc_stage
+  config:
+    stage_id: QC1-M6-S6
+  require_completion: true
+- type: completion
+  title: QC1-M6 complete
+  content: You passed the 6 assessed gate(s) of this mission. Construct outer products, identify matrix shape, and interpret
+    rank-one projectors.

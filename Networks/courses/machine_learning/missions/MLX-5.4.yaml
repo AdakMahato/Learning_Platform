@@ -1,0 +1,481 @@
+id: MLX-5.4
+
+type: investigation
+
+arc: "Arc 5 — Classification"
+
+experience_number: "5.4"
+
+experience_index_in_arc: 4
+
+experience_count_in_arc: 7
+
+title: "Build the Confusion Matrix"
+
+short_description: "When a classifier is wrong, what kind of mistake did it actually make?"
+
+difficulty: intermediate
+
+estimated_time: 45
+
+prerequisites: []
+
+objectives:
+  - "Distinguish Actual (ground truth) from Predicted (the classifier's decision)."
+  - "Explain that Positive/Negative are class roles chosen for the problem, never a judgment of good or bad."
+  - "Derive True Positive, True Negative, False Positive, and False Negative from first principles, one at a time."
+  - "Construct a confusion matrix from raw examples and read it both by actual class and by predicted class."
+  - "Derive accuracy from first principles and show, with a concrete example, why it can be misleading under class imbalance."
+
+concepts:
+  - "Confusion matrix"
+  - "True Positive"
+  - "True Negative"
+  - "False Positive"
+  - "False Negative"
+  - "Accuracy"
+
+stages:
+  - type: text
+    title: "The Manager's Question"
+    content: |
+      DashDrop's late-delivery classifier has made predictions on four new deliveries:
+
+
+      | Delivery | Actual | Predicted |
+      |---|---|---|
+      | D101 | Late | Late |
+      | D102 | Late | On Time |
+      | D103 | On Time | Late |
+      | D104 | On Time | On Time |
+
+
+      The manager asks a simple question: **"How many did the model get right?"**
+
+  - type: question
+    question: "Before any formal vocabulary - just look at the table. How many of the four predictions were right, and which ones?"
+    feedback: >
+      Two out of four: D101 (Late/Late) and D104 (On Time/On Time) match. D102 and D103 don't - the model
+      said one thing and reality was the other. Nothing more complicated than that yet.
+
+  - type: concept
+    title: "Actual vs. Predicted"
+    content: >
+      Two columns, two very different sources:
+    sections:
+      - title: "ACTUAL — what really happened"
+        content: "The real-world outcome, recorded after the fact. This is ground truth for this evaluation set - not a guess, not a model output."
+      - title: "PREDICTED — what the model said"
+        content: "The classifier's decision, made without knowing the actual outcome in advance. This is the thing being evaluated."
+
+  - type: choice
+    question: "D103: Actual = On Time, Predicted = Late. Which column tells you what the model believed BEFORE the delivery outcome was known?"
+    options:
+      - "Actual"
+      - "Predicted"
+    correct: 1
+    feedback_correct: "Right - Predicted is always the model's decision, made in advance. Actual is only known afterward."
+    feedback_incorrect: "Predicted is the model's decision, made without knowing the real outcome yet. Actual is only known after the fact - that's what makes it 'ground truth.'"
+
+  - type: visualization
+    title: "Sort: Correct or Incorrect?"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_correctness
+      section: sort
+      sort_mode: correct_incorrect
+      examples:
+        - {id: D105, actual: Late, predicted: Late}
+        - {id: D106, actual: On Time, predicted: On Time}
+        - {id: D107, actual: Late, predicted: On Time}
+        - {id: D108, actual: On Time, predicted: Late}
+        - {id: D109, actual: On Time, predicted: On Time}
+        - {id: D110, actual: Late, predicted: Late}
+
+  - type: text
+    title: "Positive Does NOT Mean Good"
+    content: >
+      For this problem: **Positive = Late, Negative = On Time.**
+
+  - type: question
+    question: "Does 'Positive' mean the model said something good happened?"
+    feedback: >
+      No. Positive and Negative are just **class labels chosen for this classification problem** - they
+      describe which class is the "class of interest," not whether an outcome is desirable. "Late" being
+      Positive doesn't mean late deliveries are good; it just means Late is the class this classifier exists
+      to detect.
+
+  - type: concept
+    title: "The Convention Changes by Problem"
+    content: >
+      Positive is always whichever class the model is built to detect - and that changes entirely by
+      context:
+    sections:
+      - title: "Fraud detection"
+        content: "Positive = Fraud (the class of interest, not the 'good' one)."
+      - title: "Spam detection"
+        content: "Positive = Spam."
+      - title: "Churn prediction"
+        content: "Positive = Churn."
+      - title: "Connection to Arc 3"
+        content: "This is the same lesson MLX-5.1 already drew from Arc 3's encoding work: a label like 'Positive' or '1' represents class membership, not a magnitude or a value judgment. 1 isn't 'more' or 'better' than 0 - it's just which group something belongs to."
+
+  - type: choice
+    question: "A hospital builds a classifier to flag patients who may have a disease. What should Positive mean here?"
+    options:
+      - "Positive = has the disease (the class of interest)"
+      - "Positive = healthy, since that's the good outcome"
+    correct: 0
+    feedback_correct: "Right - Positive is the class of interest (disease present), regardless of it being the less desirable outcome to have."
+    feedback_incorrect: "Positive should be 'has the disease' - the class the classifier exists to detect - even though it's the less desirable outcome. Positive never means 'good.'"
+
+  - type: visualization
+    title: "True or False?"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_truefalse
+      section: sort
+      sort_mode: true_false
+      examples:
+        - {id: D111, actual: Late, predicted: Late}
+        - {id: D112, actual: On Time, predicted: On Time}
+        - {id: D113, actual: Late, predicted: On Time}
+        - {id: D114, actual: On Time, predicted: Late}
+
+  - type: text
+    title: "True and False, Defined"
+    content: >
+      **TRUE** = the prediction matches the actual outcome. **FALSE** = it doesn't. That's the entire
+      meaning of those two words here - nothing about which class was predicted.
+
+  - type: visualization
+    title: "Building Cell 1: True Positive"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_reveal_tp
+      section: reveal_cell
+      cell: TP
+      positive_label: Late
+      negative_label: On Time
+      example: {actual: Late, predicted: Late}
+      filled_before: []
+      consequence: "The model correctly caught a delivery that really was going to be late."
+
+  - type: visualization
+    title: "Building Cell 2: True Negative"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_reveal_tn
+      section: reveal_cell
+      cell: TN
+      positive_label: Late
+      negative_label: On Time
+      example: {actual: On Time, predicted: On Time}
+      filled_before: [TP]
+      consequence: "The model correctly cleared a delivery that really was on time."
+
+  - type: visualization
+    title: "Building Cell 3: False Positive"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_reveal_fp
+      section: reveal_cell
+      cell: FP
+      positive_label: Late
+      negative_label: On Time
+      example: {actual: On Time, predicted: Late}
+      filled_before: [TP, TN]
+      consequence: "A false alarm - the model warned the delivery would be late, but it arrived on time. Not automatically evidence of a 'bad model' by itself - just one kind of mistake."
+
+  - type: visualization
+    title: "Building Cell 4: False Negative"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_reveal_fn
+      section: reveal_cell
+      cell: FN
+      positive_label: Late
+      negative_label: On Time
+      example: {actual: Late, predicted: On Time}
+      filled_before: [TP, TN, FP]
+      consequence: "A missed positive - the model let an actually-late delivery through without warning anyone."
+
+  - type: choice
+    question: "Quick check: a False Negative means..."
+    options:
+      - "The model predicted Positive, and was wrong"
+      - "The model predicted Negative, and was wrong (the actual case was Positive)"
+      - "The model predicted Negative, and was right"
+    correct: 1
+    feedback_correct: "Right - False Negative means the model said Negative, but reality was Positive. The model MISSED a real positive case."
+    feedback_incorrect: "A False Negative is the model predicting Negative when the actual class was Positive - a MISSED positive case, not an incorrectly-predicted positive."
+
+  - type: visualization
+    title: "The Complete Matrix - Click Any Cell"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_explain
+      section: explain_matrix
+      positive_label: Late
+      negative_label: On Time
+      counts: {tp: 1, tn: 1, fp: 1, fn: 1}
+      cell_examples:
+        TP: {actual: Late, predicted: Late}
+        TN: {actual: On Time, predicted: On Time}
+        FP: {actual: On Time, predicted: Late}
+        FN: {actual: Late, predicted: On Time}
+      consequences:
+        TP: "Correctly caught a real late delivery."
+        TN: "Correctly cleared a real on-time delivery."
+        FP: "False alarm - flagged an on-time delivery as late."
+        FN: "Missed a real late delivery entirely."
+
+  - type: visualization
+    title: "Read It Two Ways"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_dual
+      section: dual_read
+      positive_label: Late
+      negative_label: On Time
+      counts: {tp: 1, tn: 1, fp: 1, fn: 1}
+      frame: actual_vs_predicted
+
+  - type: choice
+    question: "Reading BY ACTUAL CLASS, which two cells make up 'everything that was actually Late'?"
+    options:
+      - "TP and FN"
+      - "TP and FP"
+      - "TN and FP"
+    correct: 0
+    feedback_correct: "Right - TP (found) and FN (missed) together are every actually-Late delivery, regardless of what the model predicted."
+    feedback_incorrect: "Everything actually Late is TP (correctly found) plus FN (missed) - both have 'actual = Late' in common, regardless of the prediction."
+
+  - type: choice
+    question: "Reading BY PREDICTED CLASS, which two cells make up 'everything the model predicted Late'?"
+    options:
+      - "TP and FN"
+      - "TP and FP"
+      - "FN and TN"
+    correct: 1
+    feedback_correct: "Right - TP (correct) and FP (wrong) together are every delivery the model called Late, regardless of what actually happened."
+    feedback_incorrect: "Everything predicted Late is TP (actually right) plus FP (actually wrong) - both have 'predicted = Late' in common."
+
+  - type: visualization
+    title: "Construct the Matrix Yourself"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_construct
+      section: sort
+      sort_mode: cell
+      positive_label: Late
+      examples:
+        - {id: D201, actual: Late, predicted: Late}
+        - {id: D202, actual: Late, predicted: On Time}
+        - {id: D203, actual: On Time, predicted: Late}
+        - {id: D204, actual: On Time, predicted: On Time}
+        - {id: D205, actual: Late, predicted: Late}
+        - {id: D206, actual: On Time, predicted: On Time}
+        - {id: D207, actual: On Time, predicted: On Time}
+        - {id: D208, actual: Late, predicted: On Time}
+        - {id: D209, actual: Late, predicted: Late}
+        - {id: D210, actual: On Time, predicted: Late}
+
+  - type: question
+    question: "From the 10 deliveries you just sorted: how many landed in TP? TN? FP? FN? Then confirm: does TP + TN + FP + FN equal the total number of deliveries (10)?"
+    feedback: >
+      TP = 3 (D201, D205, D209) · TN = 3 (D204, D206, D207) · FP = 2 (D203, D210) · FN = 2 (D202, D208).
+      3 + 3 + 2 + 2 = **10** - exactly the total. Every single evaluated prediction lands in exactly one of
+      the four cells; nothing is left over and nothing is double-counted. That's not a coincidence or a
+      theorem to memorize - it's just the complete accounting of what could happen: right or wrong, crossed
+      with positive or negative.
+
+  - type: choice
+    question: "Which two cells represent CORRECT predictions?"
+    options:
+      - "TP and TN"
+      - "TP and FP"
+      - "FN and FP"
+    correct: 0
+    feedback_correct: "Right - TP and TN are exactly the cells where the prediction matched reality."
+    feedback_incorrect: "TP and TN are the correct predictions - both are cases where Predicted matched Actual, regardless of which class."
+
+  - type: question
+    question: "Using TP=3, TN=3, FP=2, FN=2 from your matrix: what's 'correct predictions' as a fraction of 'all predictions'? Write it as a fraction before calculating a decimal."
+    feedback: "Correct predictions = TP + TN = 3 + 3 = 6. All predictions = TP+TN+FP+FN = 10. So the fraction is 6/10 - which is exactly what accuracy measures, before it even has a name."
+
+  - type: concept
+    title: "Now It Has a Name: Accuracy"
+    content: >
+      **Accuracy = correct predictions / all predictions = (TP + TN) / (TP + TN + FP + FN)**
+
+
+      You just derived this yourself in the previous two stages - the formula is only naming something you
+      already worked out by hand.
+
+  - type: visualization
+    title: "Full Worked Example"
+    component: ml_metric_calculator
+    require_completion: true
+    config:
+      instance_id: ml054_accuracy
+      metric: accuracy
+      mode: worked
+      inputs: {tp: 40, tn: 50, fp: 5, fn: 5}
+
+  - type: text
+    title: "What 90% Actually Means - and Doesn't"
+    content: >
+      "The classifier made the correct class prediction for 90 of the 100 evaluated examples." That's all
+      90% means.
+
+
+      **It does NOT mean "the model is 90% accurate, therefore it is good."** Accuracy alone says nothing
+      about which KIND of mistake the other 10 examples were - all False Positives? All False Negatives? A
+      mix? The next two stages show exactly why that gap matters.
+
+  - type: text
+    title: "A Realistic Split: 95 On Time, 5 Late"
+    content: >
+      A new dataset: 95 On Time deliveries, 5 Late deliveries - the kind of imbalance real delivery data
+      often has. A "model" predicts **On Time for every single delivery**, without looking at any feature.
+      Worked out directly: TN = 95, FN = 5, TP = 0, FP = 0. Accuracy = (0 + 95) / 100 = **95%**.
+
+
+      The interactive version below uses the same 19-to-1 ratio at a smaller scale (19 On Time, 1 Late) so
+      you can toggle through it by hand - the math and the lesson are identical.
+
+  - type: visualization
+    title: "Would You Deploy This?"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_trap
+      section: live_flip
+      positive_label: Late
+      negative_label: On Time
+      allow_preset_all_negative: true
+      examples:
+        - {id: D1, actual: 0}
+        - {id: D2, actual: 0}
+        - {id: D3, actual: 0}
+        - {id: D4, actual: 0}
+        - {id: D5, actual: 0}
+        - {id: D6, actual: 0}
+        - {id: D7, actual: 0}
+        - {id: D8, actual: 0}
+        - {id: D9, actual: 0}
+        - {id: D10, actual: 0}
+        - {id: D11, actual: 0}
+        - {id: D12, actual: 0}
+        - {id: D13, actual: 0}
+        - {id: D14, actual: 0}
+        - {id: D15, actual: 0}
+        - {id: D16, actual: 0}
+        - {id: D17, actual: 0}
+        - {id: D18, actual: 0}
+        - {id: D19, actual: 0}
+        - {id: D20, actual: 1}
+
+  - type: question
+    question: "Click the 'predict On Time for everyone' preset. What's the accuracy? How many actual late deliveries did the model find?"
+    feedback: >
+      Accuracy = 95% (19/20) - genuinely high by the numbers. But it found **0** of the actual late
+      deliveries - not one. "The model found none of the actual late deliveries" is the entire problem,
+      hiding directly behind that impressive-looking accuracy number.
+
+  - type: choice
+    question: "MANAGER: 'Should we deploy this classifier?'"
+    options:
+      - "YES — 95% accuracy is excellent"
+      - "NO — it misses every single late delivery, the exact thing we built it to catch"
+      - "NEED MORE INFORMATION before deciding"
+    correct: 1
+    feedback_correct: "Right - accuracy alone hid a classifier that is completely useless at the one job it was built for. ('Need more information' is a defensible instinct in general, but here you already have everything needed: it finds 0% of late deliveries.)"
+    feedback_incorrect: "The classifier finds 0% of actual late deliveries - not a 'need more info' situation, and definitely not a 'deploy it' situation. High accuracy alone hid a model that fails at its actual job. Accuracy can look excellent whenever one class dominates the data."
+
+  - type: visualization
+    title: "TRANSFER: Spam or Not Spam"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_transfer
+      section: sort
+      sort_mode: cell
+      positive_label: Spam
+      examples:
+        - {id: E1, actual: Spam, predicted: Spam}
+        - {id: E2, actual: Spam, predicted: Not Spam}
+        - {id: E3, actual: Not Spam, predicted: Spam}
+        - {id: E4, actual: Not Spam, predicted: Not Spam}
+        - {id: E5, actual: Spam, predicted: Spam}
+        - {id: E6, actual: Not Spam, predicted: Not Spam}
+        - {id: E7, actual: Not Spam, predicted: Spam}
+        - {id: E8, actual: Spam, predicted: Not Spam}
+
+  - type: question
+    question: "For this spam filter, what is the positive class, and what does a False Positive mean in plain language for an actual email user?"
+    feedback: >
+      Positive = Spam (the class of interest, exactly like Late was for DashDrop). A False Positive here
+      means a real, wanted email got flagged as spam and buried - a completely different real-world
+      consequence than DashDrop's false alarm, even though it's structurally the exact same cell.
+
+  - type: visualization
+    title: "Two Questions About the Same Matrix"
+    component: ml_confusion_matrix_lab
+    require_completion: true
+    config:
+      instance_id: ml054_preview
+      section: dual_read
+      positive_label: Late
+      negative_label: On Time
+      counts: {tp: 3, tn: 3, fp: 2, fn: 2}
+      frame: metrics_preview
+
+  - type: text
+    title: "Two Different Questions"
+    content: >
+      "Of everything the model called Late, how much was actually Late?" uses **TP and FP**.
+
+      "Of everything that was actually Late, how much did the model find?" uses **TP and FN**.
+
+
+      Those are genuinely different questions about the exact same matrix - and that difference is the
+      entire reason two separate metrics exist. Which positive predictions can I actually trust?
+
+  - type: completion
+    title: "YOU CAN NOW BUILD AND READ A CONFUSION MATRIX"
+    content: >
+      ✓ Told Actual (ground truth) apart from Predicted (the model's decision)
+
+      ✓ Confirmed Positive/Negative are class roles, never a judgment of good or bad - and that the
+      convention changes by problem (Fraud, Spam, Churn)
+
+      ✓ Derived True Positive, True Negative, False Positive, and False Negative one at a time, from first
+      principles
+
+      ✓ Constructed a full matrix from raw examples and confirmed TP+TN+FP+FN always equals the total
+
+      ✓ Read the same matrix two ways: by actual class (TP/FN) and by predicted class (TP/FP)
+
+      ✓ Derived accuracy from "correct ÷ all" before ever seeing the formula, and calculated 90% by hand
+
+      ✓ Discovered that 95% accuracy can hide a model that finds zero of the thing that actually matters
+
+      ✓ Transferred every idea to a completely unfamiliar spam-filtering scenario
+
+
+      Those two different ways of looking at the positive class - predicted-positive (TP, FP) and
+      actual-positive (TP, FN) - are the reason we need two new metrics.
+
+
+      Continuing this investigation: **Which Mistake Matters More?**

@@ -1,0 +1,103 @@
+id: CC-3.5
+type: investigation
+arc: Arc 3 — Making Sense of Structure
+experience_number: '3.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: Expression Wars
+short_description: How can the compiler know which structure an expression is supposed to have? Build two competing real trees for the same tokens and find out why.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Construct two genuinely valid, differently-structured parse trees for the same token sequence under an ambiguous grammar.
+  - Explain why a layered grammar structurally forces precedence, rather than relying on convention.
+  - Distinguish precedence from associativity using real witness trees.
+concepts:
+  - Ambiguity
+  - Precedence
+  - Associativity
+  - Grouping
+stages:
+  - type: visualization
+    title: "Innocent Expression"
+    component: cc_arc3_expression_wars
+    require_completion: true
+    config:
+      mode: innocent_expression
+
+  - type: visualization
+    title: "Flat Expression Grammar"
+    component: cc_arc3_expression_wars
+    require_completion: true
+    config:
+      mode: flat_expression_grammar
+
+  - type: visualization
+    title: "Construct Tree A"
+    component: cc_arc3_expression_wars
+    require_completion: true
+    config:
+      mode: construct_tree_a
+
+  - type: visualization
+    title: "Construct Tree B"
+    component: cc_arc3_expression_wars
+    require_completion: true
+    config:
+      mode: construct_tree_b
+
+  - type: visualization
+    title: "Same Leaves, Different Trees"
+    component: cc_arc3_expression_wars
+    require_completion: true
+    config:
+      mode: same_leaves_diff_trees
+
+  - type: visualization
+    title: "Name the Problem"
+    component: cc_arc3_expression_wars
+    require_completion: true
+    config:
+      mode: name_ambiguity
+
+  - type: visualization
+    title: "Why the Compiler Cares"
+    component: cc_arc3_expression_wars
+    require_completion: true
+    config:
+      mode: why_compiler_cares
+
+  - type: visualization
+    title: "Repair with Precedence"
+    component: cc_arc3_expression_wars
+    require_completion: true
+    config:
+      mode: repair_with_precedence
+
+  - type: visualization
+    title: "Parentheses"
+    component: cc_arc3_expression_wars
+    require_completion: true
+    config:
+      mode: parentheses
+
+  - type: visualization
+    title: "Associativity"
+    component: cc_arc3_expression_wars
+    require_completion: true
+    config:
+      mode: associativity
+
+  - type: completion
+    title: "Expression Wars: Complete"
+    content: >
+      ✓ Built two real, valid, differently-structured trees for the same token sequence
+
+
+      ✓ Repaired ambiguity structurally, by layering the grammar - not by convention
+
+
+      ✓ Distinguished precedence from associativity using genuine witness trees
+
+
+      Next: use these same skills to debug broken grammars with real evidence.

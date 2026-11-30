@@ -1,0 +1,72 @@
+id: QC2-M8
+type: capstone
+arc: Arc 2 — The Hilbert-Space Observatory
+experience_number: '2.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Register Assembly Studio
+short_description: 'Everything in the observatory is now one task: assemble a three-qubit register from its factors, in the
+  locked order, validate it, translate it into Dirac notation and a projector, find a planted fault, and report the evidence.'
+difficulty: intermediate
+estimated_time: 26
+objectives:
+- Assemble, validate and report a multi-qubit register state under the locked ordering convention.
+stages:
+- type: visualization
+  design_id: M8-S1
+  title: 'S1: Assembly brief'
+  component: qc_stage
+  config:
+    stage_id: QC2-M8-S1
+- type: visualization
+  design_id: M8-S2
+  title: 'S2: Build the factors'
+  component: qc_stage
+  config:
+    stage_id: QC2-M8-S2
+  require_completion: true
+- type: visualization
+  design_id: M8-S3
+  title: 'S3: Assemble with Kronecker products'
+  component: qc_stage
+  config:
+    stage_id: QC2-M8-S3
+  require_completion: true
+- type: visualization
+  design_id: M8-S4
+  title: 'S4: Global validation'
+  component: qc_stage
+  config:
+    stage_id: QC2-M8-S4
+  require_completion: true
+- type: visualization
+  design_id: M8-S5
+  title: 'S5: From the register to its projector'
+  component: qc_stage
+  config:
+    stage_id: QC2-M8-S5
+  require_completion: true
+- type: visualization
+  design_id: M8-S6
+  title: 'S6: Debug a register'
+  component: qc_stage
+  config:
+    stage_id: QC2-M8-S6
+  require_completion: true
+- type: visualization
+  design_id: M8-S7
+  title: 'S7: Final assembly report'
+  component: qc_stage
+  config:
+    stage_id: QC2-M8-S7
+  require_completion: true
+- type: visualization
+  design_id: M8-S8
+  title: 'S8: Arc 2 complete - hand-off to Arc 3'
+  component: qc_stage
+  config:
+    stage_id: QC2-M8-S8
+- type: completion
+  title: QC2-M8 complete
+  content: You passed the 6 assessed gate(s) of this mission. You can work in finite-dimensional Hilbert spaces and assemble
+    registers.

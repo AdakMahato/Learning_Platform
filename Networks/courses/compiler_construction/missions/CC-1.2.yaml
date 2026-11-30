@@ -1,0 +1,115 @@
+id: CC-1.2
+type: workshop
+arc: Arc 1 — Design Your Own Language
+experience_number: '1.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 7
+title: Inside a String
+short_description: An interactive string laboratory - characters, symbols, alphabets, length, the empty string, concatenation, and prefix/suffix/substring.
+difficulty: beginner
+estimated_time: 50
+objectives:
+  - Distinguish character from symbol, and define alphabet, string, and empty string precisely.
+  - Calculate string length and perform concatenation, tracking intermediate state.
+  - Identify prefixes, suffixes, and substrings of a string.
+concepts:
+  - Symbol
+  - Alphabet
+  - String
+  - Empty String
+  - String Length
+  - Concatenation
+  - Prefix
+  - Suffix
+  - Substring
+stages:
+  - type: visualization
+    title: "Character Microscope"
+    component: cc_string_lab
+    require_completion: true
+    config:
+      mode: character_microscope
+      example_string: "print(x + 4);"
+
+  - type: visualization
+    title: "Character vs Symbol"
+    component: cc_string_lab
+    require_completion: true
+    config:
+      mode: character_vs_symbol
+
+  - type: visualization
+    title: "Alphabet Builder"
+    component: cc_string_lab
+    require_completion: true
+    config:
+      mode: alphabet_builder
+
+  - type: visualization
+    title: "String Length"
+    component: cc_string_lab
+    require_completion: true
+    config:
+      mode: string_length
+
+  - type: visualization
+    title: "Empty String"
+    component: cc_string_lab
+    require_completion: true
+    config:
+      mode: empty_string
+
+  - type: visualization
+    title: "Concatenation"
+    component: cc_string_lab
+    require_completion: true
+    config:
+      mode: concatenation
+
+  - type: visualization
+    title: "Prefix / Suffix / Substring"
+    component: cc_string_lab
+    require_completion: true
+    config:
+      mode: prefix_suffix_substring
+
+  - type: visualization
+    title: "String Surgery Game"
+    component: cc_string_lab
+    require_completion: true
+    config:
+      mode: string_surgery
+
+  - type: visualization
+    title: "Programming Connection"
+    component: cc_string_lab
+    require_completion: true
+    config:
+      mode: programming_connection
+
+  - type: visualization
+    title: "Checkpoint"
+    component: cc_string_lab
+    require_completion: true
+    config:
+      mode: checkpoint
+
+  - type: completion
+    title: "The Vocabulary of Strings"
+    content: >
+      ✓ Distinguished character from symbol
+
+
+      ✓ Built and explored an alphabet with bounded generation
+
+
+      ✓ Calculated string length, concatenated strings, and reasoned about ε
+
+
+      ✓ Identified prefixes, suffixes, and substrings
+
+
+      ✓ Saved a formal-notation reference to your Compiler Forge Project
+
+
+      Next: **What Counts as a Word?** - dividing source text into lexical pieces.

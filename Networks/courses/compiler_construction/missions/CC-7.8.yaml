@@ -1,0 +1,115 @@
+id: CC-7.8
+type: capstone
+arc: Arc 7 — Finding Meaning in Code
+experience_number: '7.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "The Semantic Code Review"
+short_description: "Review an unfamiliar, syntactically valid program end to end: scopes, symbols, bindings, types, violations, evidence and a verified repair."
+difficulty: advanced
+estimated_time: 90
+objectives:
+  - "Reconstruct scope map, symbols, bindings and types for an unfamiliar program before running the analyzer."
+  - "Reconcile your predictions with the authoritative result and separate genuine violations from legal-looking code."
+  - "Repair the program through the real pipeline and file a semantic review."
+concepts:
+  - Semantic Model
+  - Diagnostic Evidence
+  - Syntax vs Semantics
+stages:
+  - type: visualization
+    title: "Review Briefing"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: briefing
+
+  - type: visualization
+    title: "Read the Source"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: read_source
+
+  - type: visualization
+    title: "Build the Scope Map"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: scope_map
+
+  - type: visualization
+    title: "Build the Symbol Table"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: symbol_table
+
+  - type: visualization
+    title: "Predict the Bindings"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: predict_bindings
+
+  - type: visualization
+    title: "Predict the Types"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: predict_types
+
+  - type: visualization
+    title: "Run the Authoritative Analyzer"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: run_analyzer
+
+  - type: visualization
+    title: "Evidence Reconciliation"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: reconcile
+
+  - type: visualization
+    title: "Locate the Genuine Violations"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: locate_violations
+
+  - type: visualization
+    title: "Repair One Problem"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: repair_one
+
+  - type: visualization
+    title: "Re-run the Pipeline"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: rerun
+
+  - type: visualization
+    title: "Final Semantic Review"
+    component: cc_arc7_m8_capstone
+    require_completion: true
+    config:
+      mode: final_review
+
+  - type: completion
+    title: "The Semantic Code Review: Complete"
+    content: >
+      ✓ Reviewed an unfamiliar program's scopes, symbols, bindings and types
+
+      ✓ Reconciled predictions with the authoritative analyzer
+
+      ✓ Repaired the program through a real pipeline re-run and filed the review
+
+      The Compiler Forge is now semantic-ready: AST + scopes + symbols + bindings + types + diagnostics.
+
+      Arc 8 will ask how all these facts become attached to, and carried through, the syntax tree.

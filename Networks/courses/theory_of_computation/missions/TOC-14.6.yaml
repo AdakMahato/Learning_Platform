@@ -1,0 +1,136 @@
+id: TOC-14.6
+type: lab
+arc: Arc 14 — Give It a Tape
+experience_number: '14.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: One Machine, Many Representations
+short_description: Stay-put moves, multi-tape execution, and nondeterministic branching - each demonstrated through a real construction and real execution, never asserted as a slogan about equivalence.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-14.5
+objectives:
+  - Simulate a STAY move with a real right-then-left construction.
+  - Execute a genuine multi-tape machine and view its combined-track encoding.
+  - State existential acceptance precisely for a real nondeterministic computation tree.
+  - Separate representation convenience from computational power.
+concepts:
+  - Stay-Put Move
+  - Multi-Tape Turing Machine
+  - Nondeterministic Turing Machine
+stages:
+  - type: visualization
+    title: "The Stay-Put Move"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: stay_put_move
+      instance_id: toc146_staymove
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Simulating STAY With Ordinary Moves"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: simulate_stay_with_lr
+      instance_id: toc146_simstay
+      experience_type: SIMULATION
+
+  - type: visualization
+    title: "Multiple Tapes"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: multiple_tapes
+      instance_id: toc146_multitapes
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Multi-Tape Execution"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: multi_tape_execution
+      instance_id: toc146_multiexec
+      experience_type: SIMULATION
+
+  - type: visualization
+    title: "Encode Multiple Tapes on One"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: encode_multiple_tapes_on_one
+      instance_id: toc146_encodemulti
+      experience_type: EXPLANATION
+
+  - type: visualization
+    title: "One-Tape Simulation, Viewed Across Time"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: one_tape_simulation
+      instance_id: toc146_onetapesim
+      experience_type: SIMULATION
+
+  - type: visualization
+    title: "Nondeterministic Branching"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: nondeterministic_branching
+      instance_id: toc146_ndbranch
+      experience_type: PUZZLE
+
+  - type: visualization
+    title: "Existential Acceptance"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: existential_acceptance
+      instance_id: toc146_existential
+      experience_type: CLASSIFICATION_CHALLENGE
+
+  - type: visualization
+    title: "Convenience vs. Computational Power"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: compare_convenience_vs_power
+      instance_id: toc146_convenience
+      experience_type: CLASSIFICATION_CHALLENGE
+
+  - type: visualization
+    title: "Representation Equivalence"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: representation_equivalence
+      instance_id: toc146_equivalence
+      experience_type: EXPLANATION
+
+  - type: visualization
+    title: "Formal Conclusion"
+    component: tm_variant_lab
+    require_completion: true
+    config:
+      mode: formal_conclusion
+      instance_id: toc146_conclusion
+      experience_type: CAPSTONE
+
+  - type: completion
+    title: "One Machine, Many Representations — Complete"
+    content: >
+      ✓ Simulated a STAY move with a real right-then-left construction
+
+
+      ✓ Executed a genuine multi-tape machine and viewed its combined-track encoding
+
+
+      ✓ Stated existential acceptance precisely for a real computation tree
+
+
+      ✓ Separated representation convenience from computational power
+
+      Next: discover that a machine description can itself become data.

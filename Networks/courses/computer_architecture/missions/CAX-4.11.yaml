@@ -1,0 +1,242 @@
+id: CAX-4.11
+type: workshop
+arc: Arc 4 — Give Your Machine a Brain
+experience_number: '4.11'
+experience_index_in_arc: 6
+experience_count_in_arc: 6
+title: Why the Simple Computer Isn't Enough
+short_description: A new, unseen program to transfer your understanding to - then the arc's mini-capstone, Bring the Machine to Life - execute, diagnose, and repair a real program across three independent fault types, before honestly naming this machine's real limitations.
+difficulty: advanced
+estimated_time: 80
+prerequisites:
+  - CAX-4.9
+objectives:
+  - Apply instruction decoding, addressing, control reasoning, and datapath tracing to a genuinely new, previously-unseen program.
+  - Diagnose three independent injected control faults from raw evidence alone, without being told the cause.
+  - Name concrete, real limitations of this teaching computer, motivating the next arc's problem.
+concepts:
+  - Instruction Cycle
+  - Control Unit
+stages:
+  - type: text
+    title: "Transfer Task: A Program You Haven't Seen"
+    content: |-
+      Here is a new, complete program - not a variation on the last one, a genuinely different sequence:
+
+          100  ADDI  R1, R0, #6
+          101  ADDI  R2, R0, #3
+          102  SUB   R3, R1, R2
+          103  STORE R3, [30]
+          104  HALT
+
+      Before running anything: what will Memory[30] hold once this halts? Work it out using everything you now know -
+      ADDI's meaning, R0's fixed value, and SUB's operation - not by pattern-matching the previous program's shape.
+
+  - type: visualization
+    title: Predict, then run this new program
+    component: program_tracer
+    require_completion: true
+    config:
+      instance_id: cax4_11_transfer
+      mode: run_program
+      program:
+        - "ADDI R1, R0, #6"
+        - "ADDI R2, R0, #3"
+        - "SUB R3, R1, R2"
+        - "STORE R3, [30]"
+        - "HALT"
+      data_memory:
+        30: 0
+      pc: 100
+      target_addr: 30
+      target_desc: "Memory[30]"
+
+  - type: choice
+    question: "ADDI R1, R0, #6 computes R1 <- R0 + 6. Since R0 is always 0, what does this instruction actually accomplish?"
+    options:
+      - It has no effect, since R0 contributes nothing
+      - It's a way to load a literal constant (6) into R1, using addition with a guaranteed-zero register
+      - It's invalid - ADDI requires a non-zero source register
+    correct: 1
+    explanation: >
+      Adding an immediate to a register that's always 0 is a legitimate, deliberate technique for loading a constant -
+      exactly the same "R0 = 0" convention that made direct addressing possible in Experience 4.5, reused here for a
+      different purpose.
+
+  - type: text
+    title: "Bring the Machine to Life: the Arc's Mini-Capstone"
+    content: >
+      You've now decoded, addressed, controlled, and traced a program you'd never seen before. The mini-capstone puts
+      every one of those skills together one more time - but this time, something is going to be genuinely wrong, and
+      the only way to find it is from evidence.
+
+  - type: text
+    title: Something Is Wrong With This Cycle
+    content: >
+      A single cycle from a running program didn't produce the expected result. Below is only what a real engineer
+      would actually have: the instruction, its decoded fields, the control signals that actually fired, and the
+      resulting state, compared against what the specification says should have happened. Nothing here will tell you
+      the cause directly.
+
+  - type: visualization
+    title: Diagnose the first fault
+    component: program_tracer
+    require_completion: true
+    config:
+      instance_id: cax4_11_diag1
+      mode: diagnosis
+      fault: wrong_alu_control
+      instruction: "ADD R3, R1, R2"
+      registers:
+        1: 7
+        2: 5
+        3: 12
+      pc: 100
+
+  - type: choice
+    question: "The evidence shows correct source registers and a correct destination, but the numeric result doesn't match ADD's expected output. Which single control decision would explain this?"
+    options:
+      - The wrong destination register received the result
+      - "The ALU was actually told to perform a different operation than the instruction specifies"
+      - The instruction was never fetched at all
+    correct: 1
+    explanation: >
+      Correct sources and a correct destination, but a wrong VALUE, isolates the fault to whatever decides the actual
+      computation - the ALU's control signal, not the source/destination selection.
+
+  - type: text
+    title: A Second, Different Fault
+    content: >
+      Diagnosis is a transferable skill, not a memorized answer for one broken cycle. Here is a different broken
+      variant - work through the same evidence-based process independently.
+
+  - type: visualization
+    title: Diagnose a second, independent fault
+    component: program_tracer
+    require_completion: true
+    config:
+      instance_id: cax4_11_diag2
+      mode: diagnosis
+      fault: wrong_destination
+      instruction: "ADD R3, R1, R2"
+      registers:
+        1: 7
+        2: 5
+        3: 12
+      pc: 100
+
+  - type: choice
+    question: "This time, the computed numeric value is exactly correct, but it appears in a different register than the specification named. What does that combination of evidence indicate?"
+    options:
+      - The ALU computed the wrong value
+      - "The computation itself was correct - only the final destination-register selection was wrong"
+      - Memory was written instead of a register
+    correct: 1
+    explanation: >
+      A correctly-computed value landing in the wrong place is the specific signature of a destination-selection fault -
+      everything upstream (sources, operation) worked exactly as intended.
+
+  - type: text
+    title: A Third, Different Fault
+    content: >
+      One more independent variant. This one won't look like either of the last two - nothing will look "wrong," in the
+      sense of a bad value. Read the evidence carefully before deciding what that itself tells you.
+
+  - type: visualization
+    title: Diagnose a third, independent fault
+    component: program_tracer
+    require_completion: true
+    config:
+      instance_id: cax4_11_diag3
+      mode: diagnosis
+      fault: wrong_memwrite_control
+      instruction: "STORE R3, [22]"
+      registers:
+        1: 7
+        2: 5
+        3: 12
+      pc: 100
+
+  - type: choice
+    question: "This time, decoding looks correct and the control signals mostly match expectations, but comparing expected-vs-actual state shows Memory[22] simply never changed at all. What does that combination of evidence indicate?"
+    options:
+      - The ALU computed the wrong value for the address
+      - "The write itself never actually happened - the control signal that should have authorized writing memory did not fire, even though everything else about the instruction was decoded correctly"
+      - The wrong register was read as the source
+    correct: 1
+    explanation: >
+      A store that changes nothing, with correct decoding otherwise, is the signature of a write-enable control fault -
+      the instruction was understood correctly, but the one signal that actually permits memory to be written never
+      asserted, so the store silently produced no effect at all.
+
+  - type: concept
+    title: What You Can Now Explain, Completely
+    content: >
+      Take any instruction from this arc's teaching ISA and you can now explain, step by step: where it came from in
+      memory, how it was encoded, how it was fetched, what its fields mean, where its operands come from, how its
+      effective address is calculated when relevant, which control signals it generates, which datapath components
+      activate, which registers or memory locations change, and how PC advances afterward. That is a complete account,
+      not a recitation of "fetch, decode, execute."
+
+  - type: concept
+    title: "Now, Honestly: Where This Machine Falls Short"
+    content: >
+      This teaching computer genuinely works - you just proved that twice, on two different programs. But naming its
+      real limitations honestly is just as important as understanding how it succeeds.
+    sections:
+      - title: Concrete, real limitations of THIS machine
+        content: |-
+          - Only one instruction progresses through the cycle at a time - the next instruction's fetch cannot begin until the current one fully finishes.
+          - Several datapath and control resources sit idle during parts of every instruction - the ALU does nothing while a result is being written back, for instance.
+          - Memory accesses (LOAD, STORE) take real time, and nothing else useful happens while they're in progress.
+          - Every instruction still takes multiple internal cycles, even a simple one like MOV.
+          - A richer instruction set than this eight-instruction ISA would need real additional encoding and control complexity - nothing here has scaled to that yet.
+      - title: A brief, honest modern comparison
+        content: |-
+          TEACHING COMPUTER:  one instruction -> decode -> execute -> next instruction, strictly in sequence.
+          MODERN CPU (conceptually):  instruction stream -> a complex front-end -> multiple execution resources -> sophisticated control -> optimized execution.
+
+          This is a simplified teaching model of concepts found in real processors - not a claim that any real processor
+          implements this exact datapath. Real processors may overlap stages, use multiple execution resources, support
+          far more complex instruction encodings, and use techniques (caches, speculative execution, and more) that
+          this course has not taught yet, on purpose.
+
+  - type: choice
+    question: Is it accurate to say modern CPUs work by "fetching, decoding, and executing one instruction completely before starting the next," exactly like this teaching computer?
+    options:
+      - "Yes - all real CPUs work exactly this way"
+      - "No - this teaching computer strictly finishes one instruction before starting the next; real modern CPUs typically overlap and parallelize this process in ways not yet covered"
+      - Real CPUs don't use fetch/decode/execute at all
+    correct: 1
+    explanation: >
+      The fetch-decode-execute IDEA genuinely does appear in real processors - but this teaching computer's strict
+      one-at-a-time sequencing is a deliberate simplification, not an accurate description of how modern hardware
+      actually overlaps and accelerates that same basic idea.
+
+  - type: text
+    title: The Question This Leaves Open
+    content: >
+      Several parts of this machine sit idle for much of any given instruction's execution. Can the machine be
+      organized so more work happens efficiently, using resources that would otherwise just be waiting? That question is
+      not answered here - it's exactly where the next investigation of this machine begins.
+
+  - type: completion
+    title: "You Gave Your Machine a Brain"
+    content: >
+      ✓ Applied instruction decoding, addressing, control reasoning, and datapath tracing to a genuinely new,
+      previously-unseen program - not a reskinned version of an old one
+
+
+      ✓ Diagnosed three independent, evidence-only faults, correctly identifying an ALU-control fault, a
+      destination-selection fault, and a write-enable (silent no-op) fault from raw state comparison alone
+
+
+      ✓ Named this teaching computer's real limitations honestly, and distinguished it clearly from the (not yet
+      taught) sophistication of real modern processors
+
+
+      Arc 4, **Give Your Machine a Brain**, is complete. Bits became logic, logic became decisions and state, state
+      became registers and a datapath, and now instructions, addressing, fetch, decode, control, and sequencing have
+      turned that datapath into a machine that runs real programs on its own. It can decide what to do and remember what
+      it did - but it still executes everything strictly one instruction at a time, with real resources sitting idle
+      along the way. Can the machine be organized so more work happens efficiently? That is the next investigation.

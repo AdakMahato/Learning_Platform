@@ -1,0 +1,114 @@
+id: CC-10.4
+type: lab
+arc: Arc 10 — Where Programs Live
+experience_number: '10.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "Scope Opens, Storage Follows"
+short_description: "Follow storage through scope entry, activation, use, exit and deactivation; keep the logical scope stack apart from frames."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Predict allocation, activation and deactivation."
+  - "Build scope events from an execution."
+  - "Repair a lifetime model."
+concepts:
+  - Runtime Lifetime
+  - Activation
+  - Logical Scope Stack
+  - Inactive Storage
+stages:
+  - type: visualization
+    title: "Find the Lexical Scopes"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: find_scopes
+
+  - type: visualization
+    title: "Enter a Scope"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: enter_scope
+
+  - type: visualization
+    title: "Activate the Inner Storage"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: activate_inner
+
+  - type: visualization
+    title: "Which Locations Are Active?"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: active_locations
+
+  - type: visualization
+    title: "Use an Outer Symbol from an Inner Scope"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: outer_from_inner
+
+  - type: visualization
+    title: "Exit the Scope"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: exit_scope
+
+  - type: visualization
+    title: "What Is Left Behind?"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: location_state
+
+  - type: visualization
+    title: "Build the Scope Events"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: build_scope_stack
+
+  - type: visualization
+    title: "Scope Stack vs Call Stack"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: scope_vs_call
+
+  - type: visualization
+    title: "Diagnose an Inactive Access"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: diagnose_inactive
+
+  - type: visualization
+    title: "Repair the Lifetime Model"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: repair_lifetime
+
+  - type: visualization
+    title: "Generalize Scope Activation"
+    component: cc_arc10_m4_scope
+    require_completion: true
+    config:
+      mode: generalize
+
+  - type: completion
+    title: "Scope Opens, Storage Follows: Complete"
+    content: >
+      ✓ Predict allocation, activation and deactivation.
+
+      ✓ Build scope events from an execution.
+
+      ✓ Repair a lifetime model.
+
+      Next: the following mission builds on this.

@@ -1,0 +1,186 @@
+# UCS619 QC2-M4 - Dirac Notation: Kets, Bras and Brackets
+# Source: UCS619_ARC2_DESIGN_REVISED_CONTRACTED.md section 3 (QC2-M4) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.3 and 6.
+mission:
+  id: QC2-M4
+  title: "Dirac Notation: Kets, Bras and Brackets"
+  entry: >-
+    Quantum texts write everything in bra-ket notation. This mission translates between that notation and the column, row and matrix calculations you already know.
+  exit: >-
+    Translate kets, bras, inner products and outer products into explicit vectors and matrices, and read short bra-ket expressions by type.
+stages:
+  - id: QC2-M4-S1
+    cls: F
+    title: Ket notation
+    teaching: |
+      A **ket** `|psi>` is a named state vector, conventionally written as a **column**. The label inside the ket is only a name. Choose a vector and see the ket and its column form side by side.
+    interaction:
+      kind: form
+      lab: qc2_dirac
+      lab_args: {op: ket, v: "(i, 1)"}
+      blocks:
+        - name: q
+          type: probe
+          prompt: "Conventionally a ket |psi> is written as:"
+          options: {col: "A column vector", row: "A row vector", scalar: "A single number"}
+          feedback: {col: "Correct.", row: "Rows are bras (conjugate transposed).", scalar: "A ket is a vector; an inner product is the scalar."}
+      note: "Formative. Nothing here is scored."
+  - id: QC2-M4-S2
+    cls: G
+    title: Bra notation
+    teaching: |
+      The **bra** `<psi|` is built from the ket by the **conjugate transpose**: transpose the column into a row **and** conjugate each entry. Simple transpose is not the bra. Construct the bra of `|psi> = (1, i)^T`.
+    interaction:
+      kind: form
+      lab: qc2_dirac
+      lab_args: {op: bra, v: "(i, 1)"}
+      blocks:
+        - name: bra
+          type: grid
+          label: "<psi| as a row (1 x 2)"
+          rows: 1
+          cols: 2
+          complex: true
+    gate:
+      kind: numeric
+      key: {r0c0_re: 1, r0c0_im: 0, r0c1_re: 0, r0c1_im: -1}
+      tol: 1.0e-9
+      hints:
+        - "Transpose, then conjugate."
+        - "Change i to -i."
+      misconception: "A simple transpose is the bra."
+      reveal: "<psi| = (conj(1), conj(i)) = (1, -i), a 1x2 row."
+  - id: QC2-M4-S3
+    cls: G
+    title: The bracket as an inner product
+    teaching: |
+      `<phi|psi>` means **row times column**: the bra of `phi` (conjugated) multiplied by the ket of `psi`. The result is a **scalar**. For `|u> = (1, i)^T` and `|v> = (i, -1)^T`, form the bra of `u`, then multiply.
+    interaction:
+      kind: form
+      lab: qc2_dirac
+      lab_args: {op: bracket, phi: "(i, 1)", psi: "(1, 2)"}
+      blocks:
+        - name: bra
+          type: grid
+          label: "<u| as a row"
+          rows: 1
+          cols: 2
+          complex: true
+        - name: ip
+          type: complex
+          complexes: {z: "<u|v>"}
+        - name: kind
+          type: choice
+          prompt: "The result is a:"
+          options: {scalar: "Scalar", matrix: "2 x 2 matrix", vector: "Vector"}
+    gate:
+      kind: composite
+      parts:
+        bra: {kind: numeric, key: {r0c0_re: 1, r0c0_im: 0, r0c1_re: 0, r0c1_im: -1}, tol: 1.0e-9}
+        ip: {kind: numeric, key: {z_re: 0, z_im: 2}, tol: 1.0e-9}
+        kind: {kind: choice, key: scalar}
+      hints:
+        - "Conjugate the bra-side vector, u."
+        - "Use (1, -i) as the row: 1 x i + (-i)(-1) = i + i."
+      misconception: "Multiplying v by its conjugate."
+      reveal: "<u| = (1, -i). <u|v> = 1 x i + (-i)(-1) = i + i = 2i, a scalar."
+  - id: QC2-M4-S4
+    cls: G
+    title: The outer product
+    teaching: |
+      `|psi><phi|` means **column times row**: a **matrix**. For `|u> = (1, i)^T` and `|v> = (2, 1)^T`, entry `(i, j)` is `u_i conj(v_j)`. Toggle between the bracket orders in the lab to see the type change from scalar to matrix, then build `|u><v|`.
+    interaction:
+      kind: form
+      lab: qc2_dirac
+      lab_args: {op: outer, phi: "(i, 1)", psi: "(1, 2)"}
+      blocks:
+        - name: M
+          type: grid
+          label: "|u><v| for u = (1, i), v = (2, 1)"
+          rows: 2
+          cols: 2
+          complex: true
+    gate:
+      kind: numeric
+      key: {r0c0_re: 2, r0c0_im: 0, r0c1_re: 1, r0c1_im: 0, r1c0_re: 0, r1c0_im: 2, r1c1_re: 0, r1c1_im: 1}
+      tol: 1.0e-10
+      hints:
+        - "Column times row gives four entries, not a scalar."
+        - "Row 1 is 1 x (2, 1); row 2 is i x (2, 1)."
+      misconception: "Answering with a scalar."
+      reveal: "|u><v| = [[1*2, 1*1], [i*2, i*1]] = [[2, 1], [2i, i]], a 2x2 matrix."
+  - id: QC2-M4-S5
+    cls: G
+    title: Reading bra-ket expressions
+    teaching: |
+      Read an expression by its **types**: count rows and columns before computing. With 2-dimensional kets and a 2x2 matrix `A`: `<psi|psi>` is (1x2)(2x1), a scalar; `|psi><psi|` is (2x1)(1x2), a matrix; `<phi|A|psi>` is (1x2)(2x2)(2x1), a scalar (a sandwich; operator mechanics come later).
+    interaction:
+      kind: form
+      lab: qc2_dirac
+      lab_args: {op: reading}
+      blocks:
+        - name: types
+          type: classify
+          prompt: "Classify each expression."
+          items: {a: "<psi|psi>", b: "|psi><psi|", c: "<phi|A|psi>"}
+          categories: {scalar: "Scalar", matrix: "2 x 2 matrix"}
+    gate:
+      kind: classify
+      key: {a: scalar, b: matrix, c: scalar}
+      hints:
+        - "Identify the row and column count."
+        - "A ket-bra expression is a matrix."
+      misconception: "All brackets mean scalar."
+      reveal: "<psi|psi> is a scalar, |psi><psi| is a 2x2 matrix, <phi|A|psi> is a scalar. No operator value is needed."
+  - id: QC2-M4-S6
+    cls: G
+    title: Translation challenge
+    teaching: |
+      With `|psi> = (1, i)^T`: compute `<psi|psi>`, build `A = |psi><psi|`, and decide whether it is a projector; then normalize first and repeat. Recompute each entry from the exact ket and bra.
+    interaction:
+      kind: form
+      lab: qc2_dirac
+      lab_args: {op: outer}
+      blocks:
+        - name: nsq
+          type: numeric
+          fields: {n: "<psi|psi>"}
+        - name: A
+          type: grid
+          label: "A = |psi><psi| (unnormalized)"
+          rows: 2
+          cols: 2
+          complex: true
+        - name: Aprops
+          type: multiselect
+          prompt: "Properties of A."
+          options: {herm: "Hermitian", idem: "Idempotent (A^2 = A)"}
+        - name: P
+          type: grid
+          label: "P = |psi_norm><psi_norm| for psi_norm = psi/sqrt(2)"
+          rows: 2
+          cols: 2
+          complex: true
+        - name: Pprops
+          type: multiselect
+          prompt: "Properties of P."
+          options: {herm: "Hermitian", idem: "Idempotent", tr1: "Trace 1", r1: "Rank 1", tr2: "Trace 2"}
+    gate:
+      kind: composite
+      parts:
+        nsq: {kind: numeric, key: {n: 2}, tol: 1.0e-9}
+        A: {kind: numeric, key: {r0c0_re: 1, r0c0_im: 0, r0c1_re: 0, r0c1_im: -1, r1c0_re: 0, r1c0_im: 1, r1c1_re: 1, r1c1_im: 0}, tol: 1.0e-10}
+        Aprops: {kind: multiselect, correct: [herm], decoy: [idem], min_true: 1}
+        P: {kind: numeric, key: {r0c0_re: 0.5, r0c0_im: 0, r0c1_re: 0, r0c1_im: -0.5, r1c0_re: 0, r1c0_im: 0.5, r1c1_re: 0.5, r1c1_im: 0}, tol: 1.0e-10}
+        Pprops: {kind: multiselect, correct: [herm, idem, tr1, r1], decoy: [tr2], min_true: 4}
+      hints:
+        - "A projector must be idempotent; normalize the ket first."
+        - "A^2 = 2A, so A is not a projector; P = A/2 is."
+      misconception: "A is a projector because it has rank one."
+      reveal: "<psi|psi> = 2. A = [[1, -i], [i, 1]] is Hermitian but A^2 = 2A, so it is not idempotent. P = A/2 = (1/2)[[1, -i], [i, 1]] is Hermitian, idempotent, trace 1 and rank 1: a projector."
+worked_example:
+  title: "<u|v> and |u><v|"
+  text: "For u = (1, i), v = (i, -1): <u|v> = 2i. For u = (1, i), v = (2, 1): |u><v| = [[2,1],[2i,i]]."
+misconceptions:
+  - A simple transpose is the bra.
+  - All brackets mean scalar.
+  - Every rank-one matrix is a projector.

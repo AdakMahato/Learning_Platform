@@ -1,0 +1,100 @@
+id: CC7-M1
+type: story
+arc: Arc 7 — Every Spike Tells a Story · leaky integrate-and-fire neurons and spike codes
+experience_number: '7.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: Threshold Watch
+short_description: From a leaky membrane to spike codes. Introduce continuous membrane state and discrete event. Predict whether/when a threshold event appears.
+difficulty: beginner
+estimated_time: 14
+objectives:
+- Predict whether/when a threshold event appears.
+- 'Work through real computations in: Event or Signal?; Threshold Line; No Crossing, No Spike; The Event Marker.'
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC7-M1-S1
+  title: The Quiet Trace
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: watch
+    view: opener
+    intro: 'From a leaky membrane to spike codes. Ungraded opener: inspect a quiet membrane. Play a fixed stimulus trace and predict event timing.'
+- type: visualization
+  design_id: CC7-M1-S2
+  title: Event or Signal?
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: watch
+    view: event_signal
+    intro: Separate continuous voltage from discrete spikes. Toggle raw voltage/spike event layer.
+- type: visualization
+  design_id: CC7-M1-S3
+  title: Threshold Line
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: watch
+    view: threshold
+    intro: Read a threshold crossing. Drag threshold within safe range.
+- type: visualization
+  design_id: CC7-M1-S4
+  title: No Crossing, No Spike
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: watch
+    view: nocross
+    intro: Find a subthreshold current. Lower current or raise threshold.
+- type: visualization
+  design_id: CC7-M1-S5
+  title: The Event Marker
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: watch
+    view: marker
+    intro: Inspect the exact first crossing index. Scrub time cursor.
+- type: visualization
+  design_id: CC7-M1-S6
+  title: Reset Is a Rule
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: watch
+    view: reset
+    intro: Predict state after a spike. Toggle reset-to-zero vs no-reset diagnostic.
+- type: visualization
+  design_id: CC7-M1-S7
+  title: What the Model Is Not
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: watch
+    view: scope
+    intro: Separate teaching LIF from biological claims. Audit a set of claims.
+- type: visualization
+  design_id: CC7-M1-S8
+  title: Sketch a Prediction
+  component: cc7_membrane_lab
+  require_completion: true
+  config:
+    mode: watch
+    view: plan
+    intro: Plan the next experiment. Choose one variable to change.
+- type: completion
+  title: Threshold Watched
+  content: '✓ Calculated: With I = 1, α = 0.9 and threshold 0.6 the voltage first reaches the threshold at step 9 (v = 0.6126) and is reset to 0; without the reset the next
+    step would be 0.6513.
+
+
+    ✓ Interpretation: A spike is a discrete event produced by a rule on a continuous voltage; whether and when it appears depends on the current, the leak and the threshold.
+
+
+    ✓ Limitation: This is a normalised teaching model with declared rules; it makes no biological claim.
+
+
+    *Next: the leaky-bucket update, one step at a time.*'

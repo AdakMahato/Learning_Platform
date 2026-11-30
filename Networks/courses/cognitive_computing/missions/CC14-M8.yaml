@@ -1,0 +1,105 @@
+id: CC14-M8
+type: capstone
+arc: Arc 14 — Make Language Do Work · Practical language workflows, knowledge extraction, extractive summarization, sentiment analysis, controlled generation, and interactive fiction
+experience_number: '14.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Ship a Language Workflow
+short_description: A new report, R15, arrives from another site. Run the whole pipeline on it, compare every output with the annotators' expectations, find out exactly where it fails and export a configuration that reproduces the result.
+difficulty: advanced
+estimated_time: 28
+objectives:
+- R15's sentence and token counts, extraction evaluation, sentiment accuracy and errors, summary evaluation, the generated message, the story path, error attribution and the committed workflow report with its configuration export.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC14-M8-S1
+  title: Open R15
+  component: cc14_ship_lab
+  require_completion: true
+  config:
+    stage: CC14-M8-S1
+    view: open_r15
+    intro: Normalise and count the held-out report.
+- type: visualization
+  design_id: CC14-M8-S2
+  title: Evaluate the Extraction
+  component: cc14_ship_lab
+  require_completion: true
+  config:
+    stage: CC14-M8-S2
+    view: eval_extract
+    intro: Compare R15 extraction with annotation.
+- type: visualization
+  design_id: CC14-M8-S3
+  title: Evaluate the Sentiment
+  component: cc14_ship_lab
+  require_completion: true
+  config:
+    stage: CC14-M8-S3
+    view: eval_tone
+    intro: Compare R15 labels with human labels.
+- type: visualization
+  design_id: CC14-M8-S4
+  title: Evaluate the Summary
+  component: cc14_ship_lab
+  require_completion: true
+  config:
+    stage: CC14-M8-S4
+    view: eval_summary
+    intro: Compare R15 selections with the gold set.
+- type: visualization
+  design_id: CC14-M8-S5
+  title: Generate and Link the Message
+  component: cc14_ship_lab
+  require_completion: true
+  config:
+    stage: CC14-M8-S5
+    view: message_r15
+    intro: Fill T1 for R15.
+- type: visualization
+  design_id: CC14-M8-S6
+  title: Run the Story
+  component: cc14_ship_lab
+  require_completion: true
+  config:
+    stage: CC14-M8-S6
+    view: story_r15
+    intro: Follow R15 through ST-1.
+- type: visualization
+  design_id: CC14-M8-S7
+  title: Where Did It Go Wrong, and Why?
+  component: cc14_ship_lab
+  require_completion: true
+  config:
+    stage: CC14-M8-S7
+    view: error_analysis
+    intro: Attribute each error to a pipeline stage.
+- type: visualization
+  design_id: CC14-M8-S8
+  title: Commit the Workflow Report
+  component: cc14_ship_lab
+  require_completion: true
+  config:
+    stage: CC14-M8-S8
+    view: commit
+    intro: Assemble, export and commit; refuse when evidence is missing.
+- type: visualization
+  design_id: CC14-M8-D1
+  title: A Language Agent You Can Audit
+  component: ccdepth_lab
+  require_completion: true
+  added_in: depth-gap
+  config:
+    stage: CC14-M8-D1
+    view: agent
+    intro: 'Send requests to a local agent that routes them through the extractor, sentiment scorer, summariser and controlled generator - and trace every line of its answer back to a tool and to report sentences.'
+- type: completion
+  title: Workflow Shipped
+  content: '✓ Calculated: on R15 extraction has TP 21, FP 2, FN 0 (precision 0.9130, recall 1.0), sentiment accuracy 0.7500 (errors on sentences 2 and 7), the MMR summary [1, 2, 6] scores F1 0.6667 against gold {1, 2, 7}, the message is ''ALERT: fault near compressor at 21:05, reported by Iyer. Latest status: safe.'' and the story path is N1 → N2 → N3 → N4 → N5 → N6.
+
+
+    ✓ Interpretation: a pipeline''s numbers on its own training report overstate its quality.
+
+
+    ✓ Limitation: one held-out report. Arc 14 complete.'

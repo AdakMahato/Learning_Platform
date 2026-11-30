@@ -1,0 +1,102 @@
+id: CC-3.6
+type: lab
+arc: Arc 3 — Making Sense of Structure
+experience_number: '3.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: The Grammar Repair Shop
+short_description: What does a broken syntax specification look like, and how can we repair it? Debug six real grammar defects with real evidence.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Diagnose missing alternatives, wrong terminals, broken nesting, and broken repetition using real derivability evidence.
+  - Distinguish under-generation from over-generation with concrete examples.
+  - Repair real precedence and associativity defects and re-run a fixture suite before and after.
+concepts:
+  - Under-generation
+  - Over-generation
+  - Unambiguous Grammar
+stages:
+  - type: visualization
+    title: "Missing Alternative"
+    component: cc_arc3_grammar_repair
+    require_completion: true
+    config:
+      mode: missing_alternative
+
+  - type: visualization
+    title: "Wrong Terminal"
+    component: cc_arc3_grammar_repair
+    require_completion: true
+    config:
+      mode: wrong_terminal
+
+  - type: visualization
+    title: "Broken Nesting"
+    component: cc_arc3_grammar_repair
+    require_completion: true
+    config:
+      mode: broken_nesting
+
+  - type: visualization
+    title: "Broken Repetition"
+    component: cc_arc3_grammar_repair
+    require_completion: true
+    config:
+      mode: broken_repetition
+
+  - type: visualization
+    title: "Under-generation"
+    component: cc_arc3_grammar_repair
+    require_completion: true
+    config:
+      mode: under_generation
+
+  - type: visualization
+    title: "Over-generation"
+    component: cc_arc3_grammar_repair
+    require_completion: true
+    config:
+      mode: over_generation
+
+  - type: visualization
+    title: "Precedence Defect"
+    component: cc_arc3_grammar_repair
+    require_completion: true
+    config:
+      mode: precedence_defect
+
+  - type: visualization
+    title: "Associativity Defect"
+    component: cc_arc3_grammar_repair
+    require_completion: true
+    config:
+      mode: associativity_defect
+
+  - type: visualization
+    title: "Repair-and-Test Loop"
+    component: cc_arc3_grammar_repair
+    require_completion: true
+    config:
+      mode: repair_and_test_loop
+
+  - type: visualization
+    title: "Syntax Contract Review"
+    component: cc_arc3_grammar_repair
+    require_completion: true
+    config:
+      mode: syntax_contract_review
+
+  - type: completion
+    title: "The Grammar Repair Shop: Complete"
+    content: >
+      ✓ Diagnosed six distinct real grammar defects using derivability and tree evidence
+
+
+      ✓ Distinguished under-generation from over-generation with concrete examples
+
+
+      ✓ Reviewed and marked the syntax contract as tested
+
+
+      Next: turn the validated parse tree into the AST later compiler stages actually want.

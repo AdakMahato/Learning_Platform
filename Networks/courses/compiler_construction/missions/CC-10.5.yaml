@@ -1,0 +1,113 @@
+id: CC-10.5
+type: investigation
+arc: Arc 10 — Where Programs Live
+experience_number: '10.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "Shadowing and Lifetime"
+short_description: "Make storage identity unforgettable: two variables spelled x, two symbols, two homes - resolved, traced and repaired."
+difficulty: advanced
+estimated_time: 65
+objectives:
+  - "Resolve a shadowed name inside and after a block."
+  - "Verify the outer value is unchanged."
+  - "Repair a shared-slot shadowing bug."
+concepts:
+  - Shadowing (storage view)
+  - Storage Identity
+  - Lifetime Interval
+stages:
+  - type: visualization
+    title: "Two Variables, One Spelling"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: two_symbols
+
+  - type: visualization
+    title: "Give Them Distinct Homes"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: distinct_homes
+
+  - type: visualization
+    title: "Enter the Inner Scope"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: enter_inner
+
+  - type: visualization
+    title: "Resolve `x` Inside the Block"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: resolve_x
+
+  - type: visualization
+    title: "Read the Inner `x`"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: read_inner
+
+  - type: visualization
+    title: "Leave the Block"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: exit_scope
+
+  - type: visualization
+    title: "Resolve `x` Again"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: resolve_again
+
+  - type: visualization
+    title: "Verify the Outer Value Is Unchanged"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: outer_unchanged
+
+  - type: visualization
+    title: "Diagnose the Shared-Slot Bug"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: diagnose_shared
+
+  - type: visualization
+    title: "Repair the Shadowing Collision"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: repair_collision
+
+  - type: visualization
+    title: "Compare Names, Symbols, Locations and Values"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: compare_layers
+
+  - type: visualization
+    title: "Generalize Shadowing and Identity"
+    component: cc_arc10_m5_shadow
+    require_completion: true
+    config:
+      mode: generalize
+
+  - type: completion
+    title: "Shadowing and Lifetime: Complete"
+    content: >
+      ✓ Resolve a shadowed name inside and after a block.
+
+      ✓ Verify the outer value is unchanged.
+
+      ✓ Repair a shared-slot shadowing bug.
+
+      Next: the following mission builds on this.

@@ -1,0 +1,74 @@
+id: ML-068
+
+type: lab
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Draw Your First Prediction Line"
+
+short_description: "Two sliders. One scatter plot. Find a line that fits before you ever see a formula."
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Build intuition for slope and intercept by manually adjusting a line to fit real data."
+  - "Observe how residual gaps change as the line moves, without yet naming least squares."
+
+concepts:
+  - "Slope"
+  - "Intercept"
+
+stages:
+  - type: text
+    title: "Fit a Line With Your Own Hands"
+    content: >
+      Here's the real distance/delivery_time data from the last activity. This time, you control
+      a line directly with two sliders - no formula required yet.
+
+  - type: visualization
+    title: "Move the Line"
+    component: ml_draggable_line
+    require_completion: true
+    config:
+      instance_id: ml068_line
+      x: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      y: [13, 16, 21, 24, 27, 32, 34, 40, 42, 47]
+      x_label: "distance_km"
+      y_label: "delivery_time"
+      slope_range: [-1, 8]
+      intercept_range: [-5, 30]
+      default_slope: 1.0
+      default_intercept: 0.0
+
+  - type: text
+    title: "What Did You Notice?"
+    content: >
+      As you dragged the sliders, some positions clearly looked worse: the line too high above
+      every point, too low below every point, too steep, too shallow. Others looked reasonable -
+      close to most points, without being pulled far off by any one of them.
+
+  - type: question
+    question: "Describe what happened when your slope was too shallow (small), and separately, what happened when your intercept was too high. How would you move the line to fix each?"
+    feedback: >
+      A too-shallow slope makes the line fail to keep up with the data's real upward trend - it
+      predicts too low for far deliveries and too high for close ones. A too-high intercept
+      shifts the whole line upward, making every prediction too large, regardless of distance.
+      The fix in each case is intuitive before it's ever a formula: steepen the slope, or lower
+      the whole line.
+
+  - type: completion
+    title: "YOU'VE BUILT INTUITION FOR A REGRESSION LINE"
+    content: >
+      ✓ Adjusted slope and intercept and watched residual gaps respond
+
+      ✓ Recognized several ways a line can be a poor fit
+
+
+      You found a line you liked by eye. Next: use it to actually predict something.
+
+
+      Next: **Prediction from a Line**

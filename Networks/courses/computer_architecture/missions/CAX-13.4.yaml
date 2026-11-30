@@ -1,0 +1,116 @@
+id: CAX-13.4
+type: capstone
+arc: "Arc 13 — ATLAS: Build, Break, Diagnose & Optimize a Computer"
+experience_number: "13.4"
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "TLB Miss, Page Fault, or Something Else?"
+short_description: "Three genuinely distinct memory-translation outcomes, told apart from real evidence alone. Then a real I/O controller fault, an objective-specific polling-vs-interrupt comparison, and a real DMA misconfiguration - diagnosed and repaired."
+difficulty: advanced
+estimated_time: 70
+prerequisites:
+  - CAX-13.3
+objectives:
+  - Distinguish a TLB miss with a present PTE (not a fault) from a genuine page fault from a protection violation, using real translation results.
+  - Recover from a real page fault and verify the SAME access now succeeds.
+  - Diagnose and repair a real I/O controller command fault.
+  - Answer an objective-specific polling-vs-interrupt question, not a vague "which is best."
+  - Diagnose and repair a real DMA destination misconfiguration.
+concepts:
+  - Translation Lookaside Buffer
+  - TLB Miss
+  - TLB Hit
+  - Page Fault
+  - Memory Protection
+  - Page Table
+  - I/O Controller
+  - Polling
+  - Interrupt
+  - DMA (Direct Memory Access)
+stages:
+  - type: text
+    title: "Phase 5: Virtual Memory & I/O Diagnosis"
+    content: >
+      Three memory-translation outcomes look superficially similar but have genuinely different causes and
+      genuinely different repairs. Then the same evidence-first discipline applies to ATLAS's I/O subsystem.
+
+  - type: visualization
+    title: "Case 1: TLB Miss, PTE Present"
+    component: atlas_vm_io_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_4_tlbmiss
+      mode: vm_case_tlb_miss
+
+  - type: visualization
+    title: "Case 2: Page Fault"
+    component: atlas_vm_io_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_4_pagefault
+      mode: vm_case_page_fault
+
+  - type: visualization
+    title: "Case 3: Protection Violation"
+    component: atlas_vm_io_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_4_protection
+      mode: vm_case_protection
+
+  - type: visualization
+    title: "Which Term Actually Dominates?"
+    component: atlas_vm_io_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_4_vmperf
+      mode: vm_performance_case
+
+  - type: visualization
+    title: "A Real Controller Fault"
+    component: atlas_vm_io_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_4_iofault
+      mode: io_controller_fault
+
+  - type: visualization
+    title: "Polling vs. Interrupt - Objective-Specific"
+    component: atlas_vm_io_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_4_pvi
+      mode: polling_vs_interrupt
+
+  - type: visualization
+    title: "A Real DMA Configuration Fault"
+    component: atlas_vm_io_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_4_dma
+      mode: dma_fault
+
+  - type: visualization
+    title: "ATLAS Repair Ledger"
+    component: atlas_repair_ledger
+    require_completion: true
+    config:
+      instance_id: atlas13_ledger
+      mode: log
+      min_entries: 1
+      title: "Record the VM or I/O fault you just diagnosed and repaired."
+
+  - type: completion
+    title: "Three Distinct Failures, Two Repaired I/O Faults"
+    content: >
+      ✓ Distinguished TLB miss, page fault, and protection violation from real evidence
+
+      ✓ Recovered from a real page fault and re-verified the same access
+
+      ✓ Diagnosed and repaired a real I/O controller command fault
+
+      ✓ Answered an objective-specific polling-vs-interrupt comparison
+
+      ✓ Diagnosed and repaired a real DMA destination fault
+
+      Continuing this investigation: **Two Cores, Cascading Failures**.

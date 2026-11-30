@@ -1,0 +1,245 @@
+id: CAX-2.8
+type: investigation
+arc: Arc 2 — Make the Machine Choose
+experience_number: '2.8'
+experience_index_in_arc: 4
+experience_count_in_arc: 5
+title: The Machine Learns to Remember
+short_description: Press the same button twice and get two different results - the first real limit of "current input alone." Then the clock, the edge, and the D flip-flop that only listens at that one instant, with a rendered D(t)/Q(t) timeline making the timing visible, not just described.
+difficulty: intermediate
+estimated_time: 75
+prerequisites:
+  - CAX-2.6
+objectives:
+  - Observe a real case where identical current input produces different output depending on history.
+  - Contrast this directly against a combinational gate's current-input-only behavior.
+  - State the combinational/sequential distinction from direct observation, before ever using either term.
+  - Explain why a memory element needs a controlled moment to change, not continuous tracking of its input.
+  - Distinguish D (what's offered) from Q (what's actually stored) in a D flip-flop.
+  - Trace flip-flop behavior across D changes, clock edges, and reset, including cases with no edge at all, and verify the "no edge, no change" claim by direct prediction and check rather than a self-report caption.
+concepts:
+  - Combinational Logic
+  - Sequential Logic
+  - Clock
+  - Flip-Flop
+  - Reset
+stages:
+  # ===================== PART 1 — THE MACHINE HAS A MEMORY PROBLEM (was CAX-2.8) =====================
+  - type: text
+    title: "Part 1 — Every Mechanism So Far Has Had One Property"
+    content: >
+      AND, OR, NOT, XOR, the composed access rule, the MUX, the DEMUX, the decoder, the encoder - every single one of
+      them shares a property you may not have noticed precisely because it never broke: **the same inputs always produced
+      the same output.** No mechanism so far ever needed to know anything about what happened a moment earlier. This
+      investigation is about to find the first case where that stops being true.
+
+  - type: question
+    question: "Predict before continuing: is there any real everyday device where pressing the exact same button twice in a row does two DIFFERENT things?"
+    feedback: >
+      Hold onto your answer - a light switch operated by a single push-button (not a flip toggle) is exactly this kind
+      of device, and it's what the next activity uses.
+
+  - type: visualization
+    title: Compare an AND gate against a toggle lamp
+    component: sequential_logic_lab
+    require_completion: true
+    config:
+      instance_id: cax2_8_compare
+      mode: comb_vs_seq
+      show_edge_case: true
+
+  - type: concept
+    title: Combinational Logic - Output Depends Only on Current Input
+    content: >
+      The AND gate you just compared against is an example of **combinational logic**: its output at any moment is
+      completely determined by its inputs at that same moment, with nothing else involved. Feed it (1,1) today,
+      tomorrow, or a hundred times in a row - the output is 1 every single time, with zero exceptions.
+    sections:
+      - title: Why "combinational" is the right word
+        content: >
+          The output is a direct combination of the current inputs - nothing is being remembered, accumulated, or
+          carried over between evaluations. Every gate and mechanism built in this arc up through the encoder is
+          combinational, including the composed access-control rule from earlier in this investigation.
+
+  - type: concept
+    title: Sequential Logic - Output Depends on History, Too
+    content: >
+      The toggle lamp is different in one specific, important way: pressing the button (input = 1) does NOT tell you
+      what the output will be. You also need to know what the lamp was already doing. This is **sequential logic**:
+      behavior that depends on the current input *and* something remembered from before.
+    sections:
+      - title: The exact evidence, stated precisely
+        content: >
+          You pressed the button (input = 1) more than once. The input was identical every time. The output was NOT
+          identical every time - it flipped, tracking what the lamp had been doing just before. That single fact - same
+          input, different output, depending on stored history - is the entire distinction, demonstrated rather than
+          asserted.
+
+  - type: choice
+    question: Which statement correctly distinguishes combinational from sequential logic?
+    options:
+      - Sequential logic is just combinational logic with more inputs
+      - "Combinational logic's output depends only on current inputs; sequential logic's output also depends on something remembered from before"
+      - Combinational logic is only used for arithmetic, sequential logic is only used for storage
+    correct: 1
+    explanation: >
+      The distinction is specifically about WHAT the output depends on - current inputs alone, versus current inputs
+      plus retained history - not about input count or a specific application area.
+
+  - type: text
+    title: A Misconception Worth Ruling Out Directly
+    content: >
+      It's tempting to think "sequential logic continuously follows its input, the way a wire would." The toggle lamp
+      demonstrates the opposite: it very deliberately does NOT follow the input continuously - it reacts once per press
+      and then holds that reaction until the next press, remembering it in between. The remembering is the entire point.
+
+  - type: choice
+    question: Is a plain AND gate capable of "remembering" whether it was ever fed (1,1) in the past?
+    options:
+      - "Yes, briefly"
+      - "No - a combinational gate has no memory of any kind; every evaluation is completely independent of every previous one"
+    correct: 1
+    explanation: >
+      This is precisely what "depends only on current inputs" means: there is nothing inside a combinational gate that
+      could even represent "I was fed (1,1) before" - no storage exists for it to be remembered in.
+
+  - type: text
+    title: "Part 1 Complete — You Found the Limit of \"Current Inputs Only\""
+    content: >
+      ✓ Observed identical current input producing different output, directly, before either term was used
+
+      ✓ Contrasted this against a combinational gate's strict current-inputs-only behavior
+
+      ✓ Stated the combinational/sequential distinction from direct evidence, and ruled out the "sequential =
+      continuously follows input" misconception
+
+
+      The toggle lamp clearly remembers *something*. This investigation continues with the obvious next question:
+      exactly when is that memory allowed to change? **Give the Machine a Beat**.
+
+  # ============ PART 2 — GIVE THE MACHINE A BEAT (was CAX-2.9) ============
+  - type: text
+    title: "Part 2 — The Obvious Next Question"
+    content: >
+      The toggle lamp remembers something. But *when*, exactly, is it allowed to change what it remembers? If it could
+      change at any instant, in response to any flicker on its input, its stored value would be constantly unstable -
+      never something you could actually rely on being a specific thing at a specific moment. Real machines solve this
+      with a **clock**: a signal that ticks at a steady, predictable rate, and memory elements agree to update only at
+      one very specific moment relative to that tick.
+
+  - type: text
+    title: The Clock Signal
+    content: |
+      A clock signal alternates between low and high at a steady rate, drawn as a simple square wave:
+
+          _|‾|_|‾|_|‾|_
+
+      The moment it switches from low to high is called a rising **edge** - and it's the single instant, out of the
+      entire cycle, where a clocked memory element is allowed to change. Between edges, no matter what else changes,
+      stored values hold steady.
+
+  - type: visualization
+    title: Operate a D flip-flop against a clock
+    component: flipflop_clock_lab
+    require_completion: true
+    config:
+      instance_id: cax2_9_ff
+      mode: flipflop
+      show_no_edge_check: true
+
+  - type: concept
+    title: D and Q Are Not the Same Thing
+    content: >
+      A **D flip-flop** has two distinct signals that are easy to conflate at first: **D** is what's currently being
+      *offered* to it - free to change any time, with no effect by itself. **Q** is what it actually *stores* - and Q
+      only ever updates at the instant of a clock edge, taking on whatever D happens to be at that exact moment.
+    sections:
+      - title: What you should have directly observed
+        content: >
+          Flipping D with no clock edge in between leaves Q completely unchanged - you can toggle D as many times as you
+          like, and Q simply doesn't react until an edge actually occurs. The rendered D(t)/Q(t) timeline above makes
+          this literally visible: Q's step always lines up with an EDGE or RST marker, D's does not have to.
+
+  - type: choice
+    question: D is set to 1. No clock edge occurs. What is Q?
+    options:
+      - "1, matching D immediately"
+      - Whatever Q already was before - unchanged, since no edge has occurred
+      - Undefined
+    correct: 1
+    explanation: >
+      Q only takes on D's value AT an edge. With no edge, Q holds its previous value exactly, regardless of what D is
+      currently offering.
+
+  - type: choice
+    question: "Sequence: Q starts at 0. D is set to 1. A clock edge occurs. Then D is changed to 0, with no further edge. What is Q now?"
+    options:
+      - "0, matching D's latest value"
+      - "1 - Q captured D=1 at the edge, and holds that captured value until the NEXT edge, regardless of D changing afterward"
+    correct: 1
+    explanation: >
+      This is the exact behavior that makes reliable storage possible: Q reflects what D was AT the edge, not whatever
+      D happens to be doing right now. D can change freely after the edge without disturbing what's stored.
+
+  - type: concept
+    title: Reset - Starting From a Known State
+    content: >
+      **Reset** forces Q immediately to a known value (0), independent of the clock. Without it, a newly-built machine's
+      stored values would start out completely unpredictable - reset exists specifically to guarantee a defined starting
+      point before anything else happens.
+    sections:
+      - title: Reset is not an ordinary input
+        content: >
+          D only matters at a clock edge. Reset overrides both D and the clock - when reset is asserted, Q goes to 0
+          immediately, on its own, without waiting for any edge at all.
+
+  - type: choice
+    question: Reset is asserted while D=1 and a clock edge is also occurring at the same instant. What does Q become?
+    options:
+      - "1, since D=1 and an edge occurred together"
+      - "0 - reset overrides D and the clock edge, unconditionally"
+    correct: 1
+    explanation: >
+      Reset's entire purpose is establishing a guaranteed known state - if D or a coincidental edge could override it,
+      it would fail at the one job it exists to do.
+
+  - type: text
+    title: Two Misconceptions Worth Closing Now
+    content: >
+      "A flip-flop is just a wire" - a wire has no memory at all; a flip-flop's whole purpose is holding a value between
+      edges, which a plain wire cannot do. And "the clock carries the data" - it doesn't; the clock only carries the
+      *timing signal* for when D gets sampled into Q. D carries the data; the clock carries permission for exactly when
+      that data is allowed to be captured.
+
+  - type: choice
+    question: A colleague says "the clock signal is basically carrying the D value into the flip-flop, the way a wire would." What's wrong with that description?
+    options:
+      - Nothing - that's an accurate description of what a clock does
+      - "The clock carries no data at all - it only carries the timing permission for WHEN D gets sampled into Q; D itself is the only signal carrying the actual value"
+      - The clock carries the data, but only on falling edges, never rising edges
+    correct: 1
+    explanation: >
+      Conflating "the clock" with "the data" misses the entire point of the D/clock split: D is the value, the clock is
+      pure timing. A flip-flop is also not "just a wire" for the mirror reason - a wire has no memory of any kind, while
+      Q's whole job is holding a value steady between edges, which a wire structurally cannot do.
+
+  - type: completion
+    title: The Machine Now Remembers, on Schedule
+    content: >
+      ✓ Observed identical current input producing different output, before either "combinational" or "sequential" was
+      ever used
+
+
+      ✓ Explained why a controlled update moment (the clock edge) is necessary, not just convenient
+
+
+      ✓ Distinguished D (offered) from Q (stored), including a full D-changes-without-an-edge trace that was
+      predicted, checked against real recorded evidence, and confirmed - not just self-reported
+
+
+      ✓ Explained reset as an unconditional override to a known state, and closed two flip-flop misconceptions directly
+
+
+      The machine can decide, route, and now remember, on a controlled schedule. The final investigation of this arc
+      puts all of it together into one small, genuinely stateful controller. Continuing this investigation: **What
+      State Are We In?**

@@ -1,0 +1,119 @@
+id: CAX-3.1
+type: investigation
+arc: Arc 3 — Build the Machine's Calculator
+experience_number: '3.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 7
+title: One Bit Isn't Enough
+short_description: The machine from Arc 2 can remember one bit. Can it remember 37? Individual bit cells become one grouped register.
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - CAX-2.10
+objectives:
+  - Explain a register as a group of storage elements operated as one unit, not a new kind of memory.
+  - Distinguish a bit, a group of bits, and a register from one another precisely.
+  - Use 2^n to reason about a register's total number of representable patterns at several widths.
+concepts:
+  - Register
+  - Register Width
+stages:
+  - type: text
+    title: Can Your Machine Remember 37?
+    content: >
+      Arc 2 ended with a machine that can remember exactly one bit, on a controlled clock edge, with a clean reset. That's real progress - but
+      here's the obvious next question: **can that machine remember the number 37?** You already know from Arc 1 that 37 = 100101₂ - six bits.
+      One flip-flop clearly isn't enough to hold six bits. What would actually be enough?
+
+  - type: question
+    question: "Before continuing: if one flip-flop holds one bit, how would you get a machine to hold a 6-bit value like 100101?"
+    feedback: >
+      Hold onto your answer - the next activity builds exactly that, one bit cell per position, and then asks what makes them behave like ONE value instead of six separate ones.
+
+  - type: choice
+    question: "Before you touch anything below: this register is built from 8 bit cells, all operated together as one value. Using Arc 1's 2^n relationship, how many total distinct patterns can an 8-bit register hold?"
+    options:
+      - "16"
+      - "128"
+      - "256"
+    correct: 2
+    explanation: >
+      2^8 = 256. Eight bit cells, each an independent binary choice, multiply together (2 x 2 x 2 x 2 x 2 x 2 x 2 x 2) to give 256 total distinct
+      patterns - not 128 (that would be 2^7) and not 16 (that would be 2^4). Toggle bits in the register below and confirm this for yourself:
+      every combination you can produce is one of exactly 256 possibilities.
+
+  - type: visualization
+    title: Six separate bit cells, or one grouped value?
+    component: register_system_lab
+    require_completion: true
+    config:
+      instance_id: cax3_1_register
+      mode: single_register
+      width: 8
+      show_width_comparison: true
+
+  - type: concept
+    title: The Register - a Group of Storage Elements, Operated as One
+    content: >
+      What you just used is called a **register**: a fixed-width collection of one-bit storage elements (Arc 2's flip-flops) that are all read
+      and written together, as a single unit, rather than as separate, independently-managed bits.
+    sections:
+      - title: Bit, group of bits, and register - three distinct ideas
+        content: |-
+          - A **bit** is one flip-flop, one stored 0 or 1.
+          - A **group of bits** is just several bits sitting next to each other, with no guarantee they're managed together.
+          - A **register** is specifically a group of bits that ARE managed together - one shared width, one shared load/clock behavior, interpreted as one value.
+      - title: A register is not RAM
+        content: >
+          RAM is addressable memory - many storage locations, each reached by supplying an address. A register has no address at all; it's a
+          single, directly-named storage location built into the datapath itself. Both are built from similar storage principles, but they solve
+          different problems and are not interchangeable ideas.
+
+  - type: choice
+    question: What is the most precise way to describe a register?
+    options:
+      - A single flip-flop that happens to be bigger than usual
+      - A fixed-width group of one-bit storage elements, all loaded and read together as one value
+      - A section of RAM reserved for temporary values
+    correct: 1
+    explanation: >
+      A register groups multiple Arc 2 flip-flops - the same mechanism, unchanged - and adds exactly one new idea: they're all operated together,
+      as one value with one width, not RAM and not a single bigger flip-flop.
+
+  - type: concept
+    title: "Register Width, Precisely: 2ⁿ, Range, and Precision Are Not the Same Thing"
+    content: >
+      A register's **width** is how many bit cells it has. This directly determines how many distinct patterns it can hold - exactly Arc 1's
+      2ⁿ relationship, reused without modification.
+    sections:
+      - title: Three things that are easy to conflate
+        content: |-
+          - **Number of patterns**: 2ⁿ - purely a count of distinct bit arrangements.
+          - **Numeric range**: which actual numbers those patterns represent (0 to 2ⁿ−1 unsigned, from Arc 1).
+          - **Precision**: how finely a value can be distinguished from a neighboring one - relevant for floating point (Arc 1), not for a plain integer register.
+
+  - type: choice
+    question: A register widens from 4 bits to 8 bits. What happens to its number of representable patterns?
+    options:
+      - It doubles, from 16 to 32
+      - "It grows from 2^4=16 to 2^8=256 - far more than double"
+      - It stays the same; width doesn't affect pattern count
+    correct: 1
+    explanation: >
+      Each additional bit DOUBLES the pattern count (one more binary choice at every existing pattern), so going from 4 to 8 bits - four
+      additional bits - multiplies the count by 2⁴ = 16, from 16 patterns to 256, not merely doubling once.
+
+  - type: completion
+    title: A Group of Bits Just Became a Register
+    content: >
+      ✓ Built a register from individual bit cells, and connected it to Arc 1's value/representation/width/interpretation vocabulary
+
+
+      ✓ Distinguished bit, group of bits, register, and (register vs. RAM) precisely
+
+
+      ✓ Reused 2ⁿ to reason about pattern count at several widths, and separated it from range and precision
+
+
+      A register can hold a complete value. The next investigation asks what actually makes it behave like a register instead of just a wire -
+      continuing this investigation: **Pack the Bits Together**.

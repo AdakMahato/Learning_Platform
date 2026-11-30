@@ -1,0 +1,162 @@
+id: CAX-8.2
+type: investigation
+arc: Arc 8 — Make the Machine Multiply
+experience_number: '8.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Build a Binary Multiplier
+short_description: Move from intuition to a real, complete unsigned multiplier - step, run, and reset it across five genuinely different examples, then discover why a full product needs twice as many bits as either operand.
+difficulty: advanced
+estimated_time: 40
+prerequisites:
+  - CAX-8.1
+objectives:
+  - Run a complete unsigned shift-and-add multiplication end to end, across genuinely different operand patterns.
+  - State why a full n-bit x n-bit product may need up to 2n bits, connecting directly to Arc 1's overflow/truncation vocabulary.
+  - Distinguish the mathematical result, the full machine result, and a truncated fixed-width result as three different things.
+concepts:
+  - Shift-and-Add Multiplication
+  - Product Width
+  - Arithmetic Microoperation
+stages:
+  - type: text
+    title: "From One Worked Example to a Real Machine"
+    content: >
+      8.1 walked through 3 x 5 one bit at a time. That's the whole algorithm - there's nothing more to add
+      conceptually. What's left is running it on operands that actually stress it: zero, one, an alternating bit
+      pattern, and the largest values this width can hold.
+
+  - type: visualization
+    title: "Example 1: 3 × 5"
+    component: multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_2_ex1
+      mode: bit_explorer
+      multiplicand: 3
+      multiplier: 5
+      width: 8
+      predict: false
+
+  - type: visualization
+    title: "Example 2: 7 × 2"
+    component: multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_2_ex2
+      mode: bit_explorer
+      multiplicand: 7
+      multiplier: 2
+      width: 8
+      predict: false
+
+  - type: choice
+    question: "Before running Example 3 (0 × 200): what should the accumulator look like after every single iteration?"
+    options:
+      - It grows steadily, just more slowly than usual
+      - "It stays exactly zero the entire time - the multiplier's bit is 0 at every position that isn't already 0, but more fundamentally, EVERY multiplier bit of 0 (0000 0000) is 0, so no addition ever happens"
+      - It equals 200 after the first iteration
+    correct: 1
+    explanation: >
+      Zero has no 1-bits at all, so shift-and-add never adds anything in - the accumulator starts at zero and simply
+      stays there. This is worth predicting explicitly, because it's easy to assume "multiplying by zero" needs
+      special-case hardware, when it actually falls straight out of the same bit-by-bit rule as everything else.
+
+  - type: visualization
+    title: "Example 3: 0 × 200"
+    component: multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_2_ex3
+      mode: bit_explorer
+      multiplicand: 0
+      multiplier: 200
+      width: 8
+      predict: false
+
+  - type: visualization
+    title: "Example 4: An Alternating Bit Pattern — 170 × 85"
+    component: multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_2_ex4
+      mode: bit_explorer
+      multiplicand: 170
+      multiplier: 85
+      width: 8
+      predict: false
+
+  - type: text
+    title: "Example 5: Push It to the Edge"
+    content: >
+      255 x 255 - the largest two values an 8-bit register can hold. Watch the accumulator closely on the final
+      iterations.
+
+  - type: visualization
+    title: "Example 5: 255 × 255"
+    component: multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_2_ex5
+      mode: bit_explorer
+      multiplicand: 255
+      multiplier: 255
+      width: 8
+      predict: false
+
+  - type: choice
+    question: "255 x 255 = 65025. Did that number fit comfortably in the 16-bit accumulator you just watched fill up?"
+    options:
+      - "No, it overflowed"
+      - "Yes - 65025 fits in 16 bits (max 16-bit unsigned value is 65535), because the accumulator was built 2x as wide as each 8-bit operand from the start"
+      - It only worked because 255 is a special value
+    correct: 1
+    explanation: >
+      This is the exact question the next stage makes explicit: a 2n-bit accumulator is wide enough for ANY two
+      n-bit unsigned operands, with room to spare. The question worth asking is what happens if the DESTINATION is
+      only n bits, not 2n.
+
+  - type: visualization
+    title: "How Many Bits Does a Product Actually Need?"
+    component: multiplier_lab
+    require_completion: true
+    config:
+      instance_id: cax8_2_width
+      mode: product_width
+      width: 4
+
+  - type: concept
+    title: "Three Different Results, Not One"
+    content: >
+      **Mathematical result**: the true product, exact, unbounded (1111 x 1111 = 225 in decimal, 11100001 in binary).
+
+
+      **Full machine result**: the same value, computed exactly, stored in a 2n-bit register - this is what the
+      shift-and-add hardware you just ran actually produces.
+
+
+      **Truncated fixed-width result**: what remains if only the low n bits are kept - potentially a completely
+      different, wrong number.
+    sections:
+      - title: This is Arc 1's overflow vocabulary, not a new idea
+        content: >
+          Arc 1 already established that a fixed-width destination can silently lose information - unsigned
+          addition overflow was the first example. A multiplication result that doesn't fit its destination is the
+          exact same phenomenon, just at a different arithmetic operation and a bigger scale (2n bits needed vs. n
+          available, rather than n+1 needed vs. n available).
+
+  - type: completion
+    title: "A Real Multiplier, Run End to End"
+    content: >
+      ✓ Ran shift-and-add across five genuinely different operand patterns: typical, small, zero, alternating-bit,
+      and maximum-value
+
+
+      ✓ Established that a full n-bit x n-bit product needs up to 2n bits - never more, but genuinely that many
+
+
+      ✓ Distinguished the mathematical result, the full machine result, and a truncated fixed-width result as three
+      different things, using Arc 1's own overflow/truncation vocabulary
+
+
+      Unsigned multiplication is fully built. Continuing this investigation: **Negative Numbers Change the Rules**.

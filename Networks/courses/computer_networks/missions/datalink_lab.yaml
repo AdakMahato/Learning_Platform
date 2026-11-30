@@ -1,0 +1,743 @@
+_milestones: &milestones
+  - Errors
+  - Detection
+  - Correction
+  - ARQ
+  - Medium Access
+  - Diagnosis
+  - Complete
+
+id: datalink_lab
+
+type: lab
+
+section: "Data Link Layer"
+
+title: "🔗 What If a Bit Gets Flipped?"
+
+short_description: "A single bit changes in transit. Learn how the Data Link Layer detects it, sometimes corrects it, retransmits when needed, and shares the medium without chaos."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 105
+
+objectives:
+  - "Calculate BER, parity bits, and one's-complement checksums by hand."
+  - "Perform real modulo-2 CRC division and Hamming code encode/syndrome/correction."
+  - "Calculate Stop-and-Wait efficiency, BDP, and Go-Back-N/Selective Repeat window sizes."
+  - "Explain ALOHA throughput, CSMA/CD, and binary exponential backoff."
+  - "Diagnose a real data-link problem independently."
+
+concepts:
+  - "Bit error rate"
+  - "Parity and checksum"
+  - "CRC (cyclic redundancy check)"
+  - "Hamming distance and Hamming codes"
+  - "ARQ and sequence numbers"
+  - "Sliding window (Go-Back-N, Selective Repeat)"
+  - "Flow control"
+  - "ALOHA and CSMA/CD"
+
+modern_connections:
+  - "Forward Error Correction in modern links"
+  - "Wi-Fi's CSMA/CA"
+  - "TCP windowing"
+
+stages:
+  # ===========================================================================
+  # ERRORS
+  # ===========================================================================
+  - type: visualization
+    title: "What if a bit gets flipped?"
+    component: datalink_errors
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: dl_opening
+      section: opening_scenario
+
+  - type: visualization
+    title: "Single-bit vs. burst errors"
+    component: datalink_errors
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: dl_error_types
+      section: error_types
+
+  - type: visualization
+    title: "Bit error rate (BER)"
+    component: datalink_errors
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: dl_ber
+      section: ber
+
+  - type: visualization
+    title: "Why redundancy?"
+    component: datalink_errors
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: dl_redundancy
+      section: redundancy
+
+  # ===========================================================================
+  # DETECTION
+  # ===========================================================================
+  - type: visualization
+    title: "The parity bit"
+    component: parity_checksum
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dl_parity_intro
+      section: parity_intro
+
+  - type: visualization
+    title: "Parity practice"
+    component: parity_checksum
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dl_parity_practice
+      section: parity_practice
+
+  - type: visualization
+    title: "Two-dimensional parity"
+    component: parity_checksum
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dl_2d_parity
+      section: 2d_parity
+
+  - type: visualization
+    title: "Checksum"
+    component: parity_checksum
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dl_checksum
+      section: checksum
+
+  - type: visualization
+    title: "XOR refresher"
+    component: crc_explorer
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dl_xor
+      section: xor_refresher
+
+  - type: visualization
+    title: "Why CRC?"
+    component: crc_explorer
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dl_crc_motivation
+      section: crc_motivation
+
+  - type: visualization
+    title: "CRC worked example"
+    component: crc_explorer
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dl_crc_worked
+      section: crc_worked_example
+
+  - type: visualization
+    title: "CRC error detection"
+    component: crc_explorer
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dl_crc_detect
+      section: crc_error_detection
+
+  - type: choice
+    question: "A single parity bit is added to 1011000 for even parity. What is the parity bit?"
+    options:
+      - "0"
+      - "1"
+      - "It depends on which bit is checked first"
+      - "Parity doesn't apply to this data"
+    correct: 1
+    explanation: "1011000 has three 1s (odd) - the parity bit must be 1 to make the total count of 1s even (four)."
+
+  # ===========================================================================
+  # CORRECTION
+  # ===========================================================================
+  - type: visualization
+    title: "Error detection vs. error correction"
+    component: hamming_code
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: dl_detect_v_correct
+      section: detection_vs_correction
+
+  - type: visualization
+    title: "Hamming distance"
+    component: hamming_code
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: dl_hamming_distance
+      section: hamming_distance
+
+  - type: visualization
+    title: "Detection and correction capability"
+    component: hamming_code
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: dl_capability
+      section: detection_correction_capability
+
+  - type: visualization
+    title: "Building a Hamming code"
+    component: hamming_code
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: dl_hamming_encode
+      section: hamming_encode
+
+  - type: visualization
+    title: "Syndrome calculation and correction"
+    component: hamming_code
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: dl_syndrome
+      section: syndrome_correction
+
+  - type: visualization
+    title: "Do it by hand"
+    component: hamming_code
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: dl_hamming_handwork
+      section: handwork
+
+  - type: choice
+    question: "Two codewords have a minimum Hamming distance of 3. What is the correction capability?"
+    options:
+      - "3 errors"
+      - "2 errors"
+      - "1 error"
+      - "0 errors - distance 3 only allows detection"
+    correct: 2
+    explanation: "Correction capability = floor((d_min - 1) / 2) = floor(2/2) = 1 error. Detection capability (d_min - 1 = 2) is higher than correction capability - a common point of confusion."
+
+  # ===========================================================================
+  # ARQ
+  # ===========================================================================
+  - type: visualization
+    title: "ARQ — Automatic Repeat Request"
+    component: arq_flow_control
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dl_arq_intro
+      section: arq_intro
+
+  - type: visualization
+    title: "Stop-and-Wait ARQ"
+    component: arq_flow_control
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dl_stop_and_wait
+      section: stop_and_wait
+
+  - type: visualization
+    title: "Stop-and-Wait efficiency"
+    component: arq_flow_control
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dl_saw_efficiency
+      section: stop_and_wait_efficiency
+
+  - type: visualization
+    title: "Bandwidth-delay product, revisited"
+    component: arq_flow_control
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dl_bdp
+      section: bdp_connection
+
+  - type: visualization
+    title: "Sliding window"
+    component: arq_flow_control
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dl_sliding_window
+      section: sliding_window
+
+  - type: visualization
+    title: "Go-Back-N vs. Selective Repeat"
+    component: arq_flow_control
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dl_gbn_sr
+      section: gbn_vs_sr
+
+  - type: visualization
+    title: "Window-size calculation"
+    component: arq_flow_control
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dl_window_size
+      section: window_size_calculation
+
+  - type: visualization
+    title: "Flow control"
+    component: arq_flow_control
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dl_flow_control
+      section: flow_control
+
+  - type: choice
+    question: "A link uses 3-bit sequence numbers. What is the maximum window size for Selective Repeat?"
+    options:
+      - "8"
+      - "7"
+      - "4"
+      - "3"
+    correct: 2
+    explanation: "Selective Repeat's maximum window = 2^(m-1) = 2^2 = 4 - half of Go-Back-N's 2^m - 1 = 7, specifically to avoid ambiguity between old and new frames sharing a sequence number."
+
+  # ===========================================================================
+  # MEDIUM ACCESS
+  # ===========================================================================
+  - type: visualization
+    title: "ALOHA"
+    component: medium_access
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dl_aloha
+      section: aloha_intro
+
+  - type: visualization
+    title: "Slotted ALOHA"
+    component: medium_access
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dl_slotted_aloha
+      section: slotted_aloha
+
+  - type: visualization
+    title: "ALOHA efficiency"
+    component: medium_access
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dl_aloha_efficiency
+      section: aloha_efficiency
+
+  - type: visualization
+    title: "CSMA — Carrier Sense Multiple Access"
+    component: medium_access
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dl_csma
+      section: csma
+
+  - type: visualization
+    title: "Propagation delay and the vulnerable period"
+    component: medium_access
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dl_prop_delay
+      section: propagation_delay
+
+  - type: visualization
+    title: "CSMA/CD — collision detection"
+    component: medium_access
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dl_csma_cd
+      section: csma_cd
+
+  - type: visualization
+    title: "Binary exponential backoff"
+    component: medium_access
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dl_backoff
+      section: backoff
+
+  - type: visualization
+    title: "Collision domains: hub vs. switch"
+    component: medium_access
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dl_collision_domain
+      section: collision_domain
+
+  - type: visualization
+    title: "HDLC and PPP"
+    component: medium_access
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dl_hdlc_ppp
+      section: hdlc_ppp
+
+  - type: choice
+    question: "Pure ALOHA reaches its maximum throughput of about 18.4% at G=0.5. Why is maximum throughput so far below 100%?"
+    options:
+      - "The formula is only an approximation with no real basis"
+      - "Collisions between overlapping transmissions consume capacity without delivering useful data"
+      - "Because ALOHA always uses half-duplex links"
+      - "Maximum throughput is actually 100% at higher G"
+    correct: 1
+    explanation: "As offered load increases, more transmissions overlap and collide - wasting capacity on failed attempts. Throughput actually decreases again past the peak, since more collisions occur faster than useful throughput can grow."
+
+  # ===========================================================================
+  # DIAGNOSIS
+  # ===========================================================================
+  - type: visualization
+    title: "Data-link diagnostic workflow"
+    component: datalink_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dl_workflow
+      section: workflow
+
+  - type: visualization
+    title: "Guided incident: corruption"
+    component: datalink_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dl_incident_corruption
+      section: guided_incident_corruption
+
+  - type: visualization
+    title: "Guided incident: medium contention"
+    component: datalink_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dl_incident_contention
+      section: guided_incident_contention
+
+  - type: visualization
+    title: "Guided incident: window too small"
+    component: datalink_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dl_incident_window
+      section: guided_incident_window
+
+  - type: challenge
+    title: "Diagnose the Data-Link Fault"
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      Throughput on a link is far below expected. Investigate BER statistics, the collision log,
+      receiver buffer status, and window vs. BDP analysis - in whatever order you choose - before
+      diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-labeled - low throughput alone doesn't tell you which layer is at fault."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: datalink_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dl_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Error Detection and Correction"
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A consolidated reference for this Lab's error-control mechanisms.
+    sections:
+      - title: "Parity, checksum, and CRC"
+        content: >
+          **BER** = erroneous bits / total bits. A **parity bit** makes the total count of 1s even
+          (or odd) - it detects any single-bit error but can miss two-bit errors that restore the
+          original parity. A **checksum** (one's-complement) sums fixed-size blocks with end-around
+          carry, then complements - stronger than parity, still detection-only. **CRC** divides the
+          data (padded with generator-degree zeros) by a generator polynomial using XOR (modulo-2
+          division); the remainder becomes the transmitted check bits, and a zero remainder at the
+          receiver means no detected error.
+      - title: "Hamming codes"
+        content: >
+          **Hamming distance** counts differing bit positions between two codewords. **Detection
+          capability** = d_min - 1; **correction capability** = floor((d_min-1)/2) - correction
+          capability is always less than or equal to detection capability. A Hamming code needs the
+          smallest r such that 2^r >= m + r + 1; parity bits sit at power-of-2 positions, each
+          covering a specific set of positions. The **syndrome** - recomputing each parity check at
+          the receiver - directly identifies the erroneous bit position, enabling correction without
+          retransmission.
+
+  - type: concept
+    title: "📚 Reference: ARQ and Medium Access"
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Reference material for retransmission, flow control, and shared-medium access.
+    sections:
+      - title: "ARQ and flow control"
+        content: >
+          **Sequence numbers** let a receiver distinguish a retransmission from new data. **Stop-
+          and-Wait** utilization = transmission time / (transmission + RTT + ACK processing) - often
+          very low on long-delay or high-speed links, exactly why the **sliding window** exists.
+          **Go-Back-N** (max window 2^m - 1) retransmits from the lost frame onward; **Selective
+          Repeat** (max window 2^(m-1)) retransmits only the lost frame, at the cost of more receiver
+          buffering. **Flow control** (can the receiver keep up?) is a genuinely separate concern
+          from error control (did the data arrive correctly?).
+      - title: "Medium access"
+        content: >
+          **Pure ALOHA** throughput S = G·e^(-2G), peaking near 18.4% at G=0.5; **Slotted ALOHA**
+          S = G·e^(-G), peaking near 36.8% at G=1 - slot boundaries reduce the vulnerable period.
+          **CSMA** listens before transmitting, but **propagation delay** means collisions can still
+          occur. **CSMA/CD** detects collisions during transmission and stops immediately, followed
+          by **binary exponential backoff** (retry delay range doubles with each collision). A
+          **collision domain** is the set of devices where transmissions could collide - a switch
+          port typically forms its own, in typical full-duplex operation.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A dedicated correction for beliefs this Lab directly contradicts.
+    sections:
+      - title: "\"Parity always detects an error\""
+        content: "**False.** You saw this directly - a two-bit error can restore even parity, escaping detection entirely."
+      - title: "\"CRC always detects every error\""
+        content: "**False.** A specific error pattern that happens to be a multiple of the generator can escape detection - well-chosen generators make this rare, not impossible."
+      - title: "\"Detection and correction capability are the same number\""
+        content: "**False.** Correction capability is always less than or equal to detection capability - floor((d_min-1)/2) vs. d_min-1, exactly the choice-question distinction from earlier."
+      - title: "\"Hamming codes can correct any number of errors\""
+        content: "**False.** A given Hamming code has a specific, calculable correction capability - beyond that, results become unreliable or actively wrong."
+      - title: "\"More window size is always better\""
+        content: "**Not automatically.** Window size should match the link's bandwidth-delay product - oversized windows waste buffer space without improving throughput once the pipe is already full."
+      - title: "\"Flow control and error control are the same thing\""
+        content: "**False.** Flow control asks whether the receiver can keep up; error control asks whether data arrived correctly - genuinely separate problems, as the final diagnostic challenge required distinguishing."
+      - title: "\"CSMA prevents all collisions\""
+        content: "**False.** Propagation delay means two stations can both correctly sense an idle medium and still collide - exactly the vulnerable-period scenario you worked through."
+      - title: "\"Modern switched Ethernet still relies on CSMA/CD\""
+        content: "**False.** Full-duplex switched Ethernet normally doesn't experience the collisions CSMA/CD was designed to handle - it remains historically important for shared half-duplex Ethernet specifically."
+      - title: "\"Backoff time is fixed after a collision\""
+        content: "**False.** Binary exponential backoff's range genuinely grows with repeated collisions - not a single fixed retry delay."
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive"
+    journey:
+      title: "🔗 What If a Bit Gets Flipped?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Optional context connecting these mechanisms to modern networking - none of this is required
+      to understand the core skills already covered.
+    sections:
+      - title: "Modern error correction and access"
+        content: >
+          **Forward Error Correction (FEC)** is used in many modern high-speed/optical and wireless
+          links, applying correction-capable codes proactively rather than relying purely on
+          retransmission. **Wi-Fi's CSMA/CA** (Collision Avoidance) adapts the CSMA family of ideas
+          to a wireless medium, where collision *detection* the way wired CSMA/CD performs it isn't
+          generally practical.
+      - title: "Modern window-based flow control"
+        content: >
+          **TCP's sliding window** (covered in earlier course material) applies the same underlying
+          windowing concept from this Lab, with considerably more sophistication - dynamic window
+          sizing, congestion control, and selective acknowledgment mechanisms beyond this Lab's
+          simplified Go-Back-N/Selective Repeat models.
+
+  - type: completion
+    title: "Data-Link Layer Mastered"
+    content: >
+      ✓ Bit error rate and redundancy
+
+      ✓ Parity and one's-complement checksum
+
+      ✓ CRC (modulo-2 binary division)
+
+      ✓ Hamming distance, detection/correction capability
+
+      ✓ Hamming code encoding, syndrome calculation, and correction
+
+      ✓ ARQ, Stop-and-Wait, and sequence numbers
+
+      ✓ Bandwidth-delay product and sliding windows
+
+      ✓ Go-Back-N and Selective Repeat
+
+      ✓ Flow control
+
+      ✓ ALOHA, CSMA, CSMA/CD, and binary exponential backoff
+
+      ✓ Diagnosing a real data-link problem independently
+
+
+      A single flipped bit is no longer a mystery - you can detect it, sometimes correct it without
+
+      ever asking for a retransmission, and understand exactly how shared media avoid chaos when
+
+      multiple devices want to talk at once.
+    next_action: "Continue to the next learning experience when you're ready."

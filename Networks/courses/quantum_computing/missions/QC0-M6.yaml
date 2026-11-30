@@ -1,0 +1,60 @@
+id: QC0-M6
+type: investigation
+arc: 'Arc 0 — The Quantum Briefing: Beyond the Bit'
+experience_number: '0.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: The Quantum Hardware Landscape
+short_description: 'A qubit in the previous missions was an abstract information unit. The team now has to look at the machines:
+  physical systems with different carriers, controls and readout, and different engineering constraints.'
+difficulty: beginner
+estimated_time: 22
+objectives:
+- Compare broad hardware approaches by physical mechanism, control and readout, connectivity, coherence and noise concerns,
+  and engineering constraints.
+stages:
+- type: visualization
+  design_id: M6-S1
+  title: 'S1: From model to device'
+  component: qc_stage
+  config:
+    stage_id: QC0-M6-S1
+  require_completion: true
+- type: visualization
+  design_id: M6-S2
+  title: 'S2: Hardware families (survey level)'
+  component: qc_stage
+  config:
+    stage_id: QC0-M6-S2
+  require_completion: true
+- type: visualization
+  design_id: M6-S3
+  title: 'S3: Error and connectivity trade-offs'
+  component: qc_stage
+  config:
+    stage_id: QC0-M6-S3
+  require_completion: true
+- type: visualization
+  design_id: M6-S4
+  title: 'S4: Hardware is a system'
+  component: qc_stage
+  config:
+    stage_id: QC0-M6-S4
+  require_completion: true
+- type: visualization
+  design_id: M6-S5
+  title: 'S5: Evidence literacy - sourced fact or illustration? (optional)'
+  component: qc_stage
+  config:
+    stage_id: QC0-M6-S5
+- type: visualization
+  design_id: M6-S6
+  title: 'S6: Hardware comparison gate (synthetic profiles)'
+  component: qc_stage
+  config:
+    stage_id: QC0-M6-S6
+  require_completion: true
+- type: completion
+  title: QC0-M6 complete
+  content: You passed the 5 assessed gate(s) of this mission. Compare broad hardware approaches by physical mechanism, control
+    and readout, connectivity, coherence and noise concerns, and engineering constraints.

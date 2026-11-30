@@ -1,0 +1,120 @@
+id: CC-14.3
+type: workshop
+arc: Arc 14 — Build, Break, and Rescue the Compiler
+experience_number: '14.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "Give Every Value a Home"
+short_description: "Runtime storage seen from the target: a value is not a register. Read and build the storage map, see why variables are keyed by identity under shadowing, follow a temporary, see what must reach memory at a block boundary and measure the memory-only baseline."
+difficulty: advanced
+estimated_time: 85
+objectives:
+  - "Read and build the storage map for a program, including two variables spelled alike."
+  - "Follow a value through its homes: a register, its canonical cell and a spill slot."
+  - "See what must reach memory at a block boundary, find a broken map and measure the memory-only baseline."
+concepts:
+  - Register
+  - Memory Location
+  - Target Cost
+  - Memory-Only Backend
+  - Storage Map
+  - Canonical Home
+  - Variable Identity versus Spelling
+  - Storage at a Block Boundary
+  - Materialization
+  - Block-Local Allocation
+stages:
+  - type: visualization
+    title: "A Value Is Not a Register"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: value_is_not_a_register
+
+  - type: visualization
+    title: "Read the Storage Map"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: read_the_storage_map
+
+  - type: visualization
+    title: "Build a Target Storage Map"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: build_a_target_storage_map
+
+  - type: visualization
+    title: "The Memory-Only Backend"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: the_memory_only_backend
+
+  - type: visualization
+    title: "Follow a Temporary"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: follow_a_temporary
+
+  - type: visualization
+    title: "What Can Stay in a Register?"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: what_can_stay_in_a_register
+
+  - type: visualization
+    title: "Storage at a Block Boundary"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: storage_at_a_block_boundary
+
+  - type: visualization
+    title: "Shadowing Changes Identity Not Physics"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: shadowing_changes_identity
+
+  - type: visualization
+    title: "Same Value Different Home"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: same_value_different_home
+
+  - type: visualization
+    title: "Repair the Broken Storage Map"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: repair_the_broken_storage_map
+
+  - type: visualization
+    title: "Measure the Baseline"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: measure_the_baseline
+
+  - type: visualization
+    title: "Storage Mapping Review"
+    component: cc_arc14_m3_give_every_value_a_home
+    require_completion: true
+    config:
+      mode: storage_mapping_review
+
+  - type: completion
+    title: "Target Storage Contract"
+    content: >
+      ✓ You built a storage map keyed by variable identity.
+
+      ✓ You followed a value through its homes and saw what a block boundary requires.
+
+      ✓ You found a broken map and measured the memory-only baseline.
+
+      Next: Now decisions: how paths become jumps.

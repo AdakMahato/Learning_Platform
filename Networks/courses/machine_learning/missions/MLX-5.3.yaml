@@ -1,0 +1,179 @@
+id: MLX-5.3
+
+type: investigation
+
+arc: "Arc 5 — Classification"
+
+experience_number: "5.3"
+
+experience_index_in_arc: 3
+
+experience_count_in_arc: 7
+
+title: "Probability Is Not the Prediction"
+
+short_description: "The classifier says 82%. What does that actually mean - and who decides it becomes a Yes?"
+
+difficulty: intermediate
+
+estimated_time: 42
+
+prerequisites: []
+
+objectives:
+  - "Distinguish a classifier's probability output from the final predicted class."
+  - "Explain that a threshold - not the model's probability - determines the class decision, and that moving the threshold never changes the probability itself."
+  - "Read the sigmoid function intuitively: z=0 -> p=0.5, z>0 -> p>0.5, z<0 -> p<0.5."
+
+concepts:
+  - "Probability"
+  - "Threshold"
+  - "Logistic regression"
+  - "Sigmoid function"
+
+stages:
+  - type: visualization
+    title: "Different Confidences"
+    component: ml_zscore_interpreter
+    require_completion: true
+    config:
+      instance_id: ml053_confidence
+      intro: "Three customers, three predicted probabilities of churning. Are these equally confident predictions?"
+      cases:
+        - id: compare_confidence
+          prompt: "Customer A → 0.51, Customer B → 0.82, Customer C → 0.97. Which prediction is the classifier LEAST confident about?"
+          options: ["Customer A (0.51)", "Customer B (0.82)", "Customer C (0.97)"]
+          correct_index: 0
+          explanation: "0.51 is barely above the halfway point - the model is nearly as unsure as a coin flip here, while 0.97 reflects real confidence."
+        - id: place_51
+          prompt: "Where does a probability of 0.51 sit on a 0 (unlikely) → 0.5 (uncertain) → 1 (likely) scale?"
+          options: ["Squarely in the 'unlikely' zone", "Right at the 'uncertain' boundary", "Squarely in the 'likely' zone"]
+          correct_index: 1
+          explanation: "0.51 sits essentially right on the uncertain midpoint - only a hair over 0.5."
+        - id: place_82
+          prompt: "Where does 0.82 sit on that same scale?"
+          options: ["Unlikely", "Uncertain", "Likely"]
+          correct_index: 2
+          explanation: "0.82 is well past the midpoint - solidly in 'likely' territory, though not as extreme as 0.97."
+        - id: place_97
+          prompt: "Where does 0.97 sit?"
+          options: ["Unlikely", "Uncertain", "Likely"]
+          correct_index: 2
+          explanation: "0.97 is about as confident as this scale gets - very likely."
+
+  - type: question
+    question: "A model outputs probability = 0.72 for a new customer. Does this automatically mean the final predicted class is 'Positive'?"
+    feedback: >
+      Not by itself - 0.72 is just a probability. Whether it becomes a final "Positive" prediction depends
+      on a decision rule (a threshold) being applied to it. Without that rule, 0.72 is just a number, not a
+      decision.
+
+  - type: visualization
+    title: "The Threshold Rule"
+    component: ml_probability_threshold
+    require_completion: true
+    config:
+      instance_id: ml053_flip
+      mode: flip
+      probability: 0.72
+      label: "This customer"
+
+  - type: question
+    question: "You just moved the threshold from 0.50 up toward 0.80 while this customer's probability stayed fixed at 0.72. At threshold 0.50 they're predicted Positive; at threshold 0.80 they're predicted Negative. Did the MODEL change its mind about this customer?"
+    feedback: >
+      No - the model's estimate never moved from 0.72. Only the deployment's decision rule (the threshold)
+      changed. This is the single most important distinction in this experience: probability estimation and
+      class decision are two separate steps.
+
+  - type: visualization
+    title: "The Sigmoid Curve"
+    component: ml_sigmoid_explorer
+    require_completion: true
+    config:
+      instance_id: ml053_sigmoid
+
+  - type: text
+    title: "Where That Curve Comes From"
+    content: >
+      A classification model computes a raw score, `z`, from the features (similar in spirit to
+      regression's `y = mx + b`). But `z` can be any real number - useless as a probability, which must
+      stay between 0 and 1.
+
+
+      **We need a smooth way to turn any model score into a value between 0 and 1.** That's exactly what
+      the S-shaped curve you just explored does. Its formula is called the **sigmoid function**:
+
+
+      `p = 1 / (1 + e^(−z))`
+
+
+      - **p** — the resulting probability of the positive class
+
+      - **z** — the model's raw score for this example (can be any real number, positive or negative)
+
+      - **e** — a fixed mathematical constant (≈2.718) - you never need to compute with it by hand; the
+      curve you already explored shows exactly what it does.
+
+  - type: question
+    question: "Using what you saw on the sigmoid curve: if z = 0, what is p? If z is a large positive number, is p closer to 0 or 1? If z is a large negative number?"
+    feedback: "z=0 → p=0.5 exactly (the curve's midpoint). Large positive z → p approaches 1. Large negative z → p approaches 0 - exactly what you dragged the slider through."
+
+  - type: text
+    title: "Numerical Practice: Reading Precomputed Probabilities"
+    content: |
+      You never need to compute `e^(−z)` by hand. Here are five precomputed (z, p) pairs from the exact sigmoid formula:
+
+
+      | z | p |
+      |---|---|
+      | −2 | 0.12 |
+      | −1 | 0.27 |
+      | 0 | 0.50 |
+      | 1 | 0.73 |
+      | 2 | 0.88 |
+
+  - type: choice
+    question: "Using the table above: at threshold 0.50, which of these z values get predicted 'Positive'?"
+    options:
+      - "Only z = 2"
+      - "z = 0, z = 1, and z = 2 (every p ≥ 0.50)"
+      - "All five values"
+    correct: 1
+    feedback_correct: "Right - p=0.50, 0.73, and 0.88 all meet the ≥0.50 threshold; p=0.12 and 0.27 don't."
+    feedback_incorrect: "At threshold 0.50, every p ≥ 0.50 counts as Positive: that's z=0 (p=0.50), z=1 (p=0.73), and z=2 (p=0.88) - three of the five."
+
+  - type: choice
+    question: "Same table, but now at threshold 0.80: which z values get predicted 'Positive'?"
+    options:
+      - "Only z = 2 (p = 0.88 is the only value ≥ 0.80)"
+      - "z = 1 and z = 2"
+      - "None of them"
+    correct: 0
+    feedback_correct: "Right - only p=0.88 (z=2) clears the higher 0.80 bar. Raising the threshold shrank the Positive set from three values to one - none of the underlying probabilities changed."
+    feedback_incorrect: "Only p=0.88 (z=2) is ≥ 0.80. Notice how raising the threshold from 0.50 to 0.80 shrank the Positive set - without changing a single probability."
+
+  - type: concept
+    title: "The Full Pipeline"
+    content: >
+      Every classifier you'll build from here follows exactly this chain:
+    sections:
+      - title: "features → model score (z) → sigmoid → probability (p) → threshold → predicted class"
+        content: "Features go in. The model computes a raw score z. The sigmoid turns z into a probability p between 0 and 1. A threshold turns that probability into a final Positive/Negative decision. Every step is separate - and every step you've now seen in isolation."
+
+  - type: completion
+    title: "YOU CAN NOW SEPARATE PROBABILITY FROM DECISION"
+    content: >
+      ✓ Distinguished a probability estimate from a final class decision
+
+      ✓ Confirmed the threshold changes the decision, never the probability
+
+      ✓ Read the sigmoid function: z=0→0.5, z>0→p>0.5, z<0→p<0.5
+
+      ✓ Traced the full pipeline: features → score → sigmoid → probability → threshold → class
+
+
+      The classifier produces a probability-like score, and the threshold turns that into a class decision.
+      Now let's see how those predictions actually compare with reality.
+
+
+      Continuing this investigation: **Build the Confusion Matrix**

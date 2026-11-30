@@ -1,0 +1,137 @@
+id: TOC-8.5
+type: workshop
+arc: Arc 8 — Prove It Can't Be Done
+experience_number: '8.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 7
+title: Build the Machine That Combines Them
+short_description: Closure properties are real machines, not claims - build union, intersection, difference, complement, concatenation, star, and reversal, and inspect a product machine's own pair-state identity.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-8.4
+objectives:
+  - Match every closure operation to its meaning and explain why completeness must be checked before complementing.
+  - Build and verify complement, intersection, union (two independent ways), and difference as real machines.
+  - Build and verify concatenation, star, and reversal via epsilon-composition and subset construction.
+  - Inspect a product machine's pair-state identity and write a structured closure argument.
+concepts:
+  - Closure Property
+  - Product Construction
+  - Complement
+  - Concatenation
+  - Star
+  - Reversal
+stages:
+  - type: visualization
+    title: "The Closure Factory"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: intro_closure_properties
+      instance_id: toc85_intro
+
+  - type: visualization
+    title: "Completeness, Checked Explicitly"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: complement_completeness_check
+      instance_id: toc85_completeness
+
+  - type: visualization
+    title: "Complement A"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: complement_construction
+      instance_id: toc85_complement
+
+  - type: visualization
+    title: "Product DFA Visualizer"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: product_dfa_visualizer
+      instance_id: toc85_product
+
+  - type: visualization
+    title: "Verify Intersection"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: intersection_verify
+      instance_id: toc85_intersection
+
+  - type: visualization
+    title: "Union, Two Independent Ways"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: union_two_ways
+      instance_id: toc85_union
+
+  - type: visualization
+    title: "Difference (A − B)"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: difference_construction
+      instance_id: toc85_difference
+
+  - type: visualization
+    title: "Concatenation (A·B)"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: concatenation_construction
+      instance_id: toc85_concat
+
+  - type: visualization
+    title: "Star (A*)"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: star_construction
+      instance_id: toc85_star
+
+  - type: visualization
+    title: "Reversal (A^R)"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: reversal_construction
+      instance_id: toc85_reversal
+
+  - type: visualization
+    title: "Write a Closure Argument"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: closure_argument_writing
+      instance_id: toc85_argument
+
+  - type: visualization
+    title: "Case File: Record the Closure Work"
+    component: closure_factory
+    require_completion: true
+    config:
+      mode: case_file_record
+      instance_id: toc85_record
+
+  - type: completion
+    title: "Build the Machine That Combines Them — Complete"
+    content: >
+      ✓ Matched every closure operation to its meaning and explained the completeness requirement
+
+
+      ✓ Built and verified complement, product-based intersection/union, and epsilon-composed union
+
+
+      ✓ Built and verified difference, concatenation, star, and reversal as real machines
+
+
+      ✓ Inspected a product machine's pair-state identity and wrote a structured closure argument
+
+      Every one of these constructions terminates and produces a real machine. Next, we use exactly
+      that fact to answer yes/no questions about languages algorithmically.

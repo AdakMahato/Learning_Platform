@@ -1,0 +1,148 @@
+id: TOC-12.2
+type: workshop
+arc: Arc 12 — Same Language, Different Machine
+experience_number: '12.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: From Rules to a Stack Machine
+short_description: The Derivation-to-Stack Synchronizer - a discrete, step-by-step walk from grammar obligations to real stack obligations, ending in the formal CFG-to-NPDA construction.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - TOC-12.1
+objectives:
+  - Track unfinished grammar work as real stack obligations, step by step.
+  - Correctly handle right-hand-side order, terminal matching, and epsilon productions on a real stack.
+  - Understand why multiple productions make the constructed machine genuinely nondeterministic.
+  - State the CFG-to-NPDA construction formally.
+concepts:
+  - Grammar-to-Machine Construction
+  - Stack Obligation
+stages:
+  - type: visualization
+    title: "Unfinished Grammar Work"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: unfinished_grammar_work
+      instance_id: toc122_unfinished
+
+  - type: visualization
+    title: "A Stack Can Track Unfinished Work Too"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: stack_as_unfinished_work
+      instance_id: toc122_stackwork
+
+  - type: visualization
+    title: "Starting the Machine: Push S"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: push_nonterminal
+      instance_id: toc122_pushnt
+
+  - type: visualization
+    title: "Choose a Production, Replace the Obligation"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: choose_and_replace_obligation
+      instance_id: toc122_chooserep
+
+  - type: visualization
+    title: "The Right-Hand Side, In Order"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: handle_rhs
+      instance_id: toc122_handlerhs
+
+  - type: visualization
+    title: "A Terminal Reaches the Top"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: terminal_appears
+      instance_id: toc122_termappears
+
+  - type: visualization
+    title: "Matching Terminal to Input"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: match_terminal_input
+      instance_id: toc122_matchterm
+
+  - type: visualization
+    title: "Popping After a Match"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: pop_symbol
+      instance_id: toc122_popsym
+
+  - type: visualization
+    title: "The Cycle Continues"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: continue_derivation
+      instance_id: toc122_continue
+
+  - type: visualization
+    title: "Applying S -> Epsilon"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: epsilon_production
+      instance_id: toc122_epsprod
+
+  - type: visualization
+    title: "When a Nonterminal Has Multiple Productions"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: multiple_productions
+      instance_id: toc122_multiprod
+
+  - type: visualization
+    title: "A Complete Trace"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: complete_trace
+      instance_id: toc122_completetrace
+
+  - type: visualization
+    title: "Repeat With a Different Grammar"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: repeat_another_grammar
+      instance_id: toc122_repeatgrammar
+
+  - type: visualization
+    title: "Formalizing: CFG -> NPDA"
+    component: derivation_stack_synchronizer
+    require_completion: true
+    config:
+      mode: formalize_construction
+      instance_id: toc122_formalize
+
+  - type: completion
+    title: "From Rules to a Stack Machine — Complete"
+    content: >
+      ✓ Tracked unfinished grammar work as real stack obligations, step by step
+
+
+      ✓ Correctly handled right-hand-side order, terminal matching, and epsilon productions
+
+
+      ✓ Understood why multiple productions create genuine nondeterminism
+
+
+      ✓ Formalized the CFG-to-NPDA construction
+
+      Next: build this construction yourself, with structured controls.

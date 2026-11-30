@@ -1,0 +1,585 @@
+_milestones: &milestones
+  - Mystery
+  - Notation
+  - Address Types
+  - SLAAC
+  - Dual Stack
+  - Diagnosis
+  - Complete
+
+id: ipv6_story
+
+type: story
+
+section: "Advanced Networking"
+
+title: "🌐 Half My Devices Can't Reach the New Server"
+
+short_description: "Some devices connect instantly to the new server. Others time out. The difference isn't broken hardware - it's IPv4 vs. IPv6."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 95
+
+objectives:
+  - "Read, compress, and expand 128-bit IPv6 addresses."
+  - "Classify IPv6 addresses by type (link-local, unique-local, global unicast, multicast)."
+  - "Explain SLAAC, EUI-64, DHCPv6, and Neighbor Discovery Protocol."
+  - "Explain dual-stack networking and how it relates to routing, DNS, and firewall policy."
+  - "Systematically diagnose dual-stack connectivity problems."
+
+concepts:
+  - "IPv6 128-bit addressing and notation"
+  - "Address compression and expansion"
+  - "Address types (link-local, unique local, global unicast, multicast)"
+  - "SLAAC and EUI-64"
+  - "Router Advertisements"
+  - "Neighbor Discovery Protocol"
+  - "DHCPv6"
+  - "Dual-stack networking"
+
+modern_connections:
+  - "IPv6-only data center and cloud deployments"
+  - "NAT64/DNS64"
+  - "IPv6 in mobile networks"
+
+stages:
+  # ===========================================================================
+  # MYSTERY
+  # ===========================================================================
+  - type: visualization
+    title: "Half my devices can't reach the new server"
+    component: ipv6_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: ipv6_mystery
+      section: opening_mystery
+
+  - type: visualization
+    title: "Why does IPv6 exist?"
+    component: ipv6_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: ipv6_why
+      section: why_ipv6
+
+  # ===========================================================================
+  # NOTATION
+  # ===========================================================================
+  - type: visualization
+    title: "128 bits"
+    component: ipv6_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: ipv6_128bit
+      section: 128_bit
+
+  - type: visualization
+    title: "Compressing an IPv6 address"
+    component: ipv6_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: ipv6_compression
+      section: compression
+
+  - type: visualization
+    title: "Compression practice"
+    component: ipv6_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: ipv6_compression_practice
+      section: compression_practice
+
+  - type: visualization
+    title: "Expansion practice"
+    component: ipv6_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: ipv6_expansion_practice
+      section: expansion_practice
+
+  - type: visualization
+    title: "Address structure"
+    component: ipv6_fundamentals
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: ipv6_structure
+      section: address_structure
+
+  - type: choice
+    question: "The full address 2001:0db8:0000:0000:0000:0000:0000:0001 compresses to which of these?"
+    options:
+      - "2001:db8:0:0:0:0:0:1"
+      - "2001:db8::1"
+      - "2001::db8::1"
+      - "2001:0db8::0001"
+    correct: 1
+    explanation: "Drop the leading zeros within each group, then replace the single longest run of all-zero groups with '::' - giving 2001:db8::1. A second '::' (as in option 3) is never valid in one address."
+
+  # ===========================================================================
+  # ADDRESS TYPES
+  # ===========================================================================
+  - type: visualization
+    title: "Link-local addresses"
+    component: ipv6_address_types
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: ipv6_link_local
+      section: link_local
+
+  - type: visualization
+    title: "Unique local addresses (ULA)"
+    component: ipv6_address_types
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: ipv6_ula
+      section: unique_local
+
+  - type: visualization
+    title: "Global unicast addresses"
+    component: ipv6_address_types
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: ipv6_global
+      section: global_unicast
+
+  - type: visualization
+    title: "Multicast — IPv6 has no broadcast"
+    component: ipv6_address_types
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: ipv6_multicast
+      section: multicast
+
+  - type: visualization
+    title: "Classify these addresses"
+    component: ipv6_address_types
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: ipv6_classify_practice
+      section: classification_practice
+
+  # ===========================================================================
+  # SLAAC
+  # ===========================================================================
+  - type: visualization
+    title: "Router Advertisement"
+    component: ipv6_slaac
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: ipv6_ra
+      section: router_advertisement
+
+  - type: visualization
+    title: "SLAAC: Stateless Address Autoconfiguration"
+    component: ipv6_slaac
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: ipv6_slaac_eui64
+      section: slaac_eui64
+
+  - type: visualization
+    title: "SLAAC vs. DHCPv4"
+    component: ipv6_slaac
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: ipv6_slaac_v_dhcp
+      section: slaac_vs_dhcp
+
+  - type: visualization
+    title: "DHCPv6"
+    component: ipv6_slaac
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: ipv6_dhcpv6
+      section: dhcpv6
+
+  - type: visualization
+    title: "Neighbor Discovery Protocol"
+    component: ipv6_slaac
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: ipv6_ndp
+      section: neighbor_discovery
+
+  - type: visualization
+    title: "Duplicate Address Detection"
+    component: ipv6_slaac
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: ipv6_dad
+      section: dad
+
+  - type: choice
+    question: "A device's MAC address is 02:1A:2B:3C:4D:5E. What's the first step of the EUI-64 process?"
+    options:
+      - "Split the MAC into two 24-bit halves"
+      - "Immediately append the announced prefix"
+      - "Convert the MAC to decimal"
+      - "Discard the MAC entirely and generate a random ID"
+    correct: 0
+    explanation: "EUI-64 splits the 48-bit MAC into two 24-bit halves, inserts FFFE between them, and flips the universal/local bit - only afterward does the resulting 64-bit interface ID get combined with the announced /64 prefix."
+
+  # ===========================================================================
+  # DUAL STACK
+  # ===========================================================================
+  - type: visualization
+    title: "Dual stack"
+    component: ipv6_dual_stack
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: ipv6_dual_concept
+      section: dual_stack_concept
+
+  - type: visualization
+    title: "IPv6 routing"
+    component: ipv6_dual_stack
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: ipv6_routing
+      section: ipv6_routing
+
+  - type: visualization
+    title: "IPv6 + DNS"
+    component: ipv6_dual_stack
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: ipv6_dns
+      section: ipv6_dns
+
+  - type: visualization
+    title: "IPv6 + firewall"
+    component: ipv6_dual_stack
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: ipv6_firewall
+      section: ipv6_firewall
+
+  - type: visualization
+    title: "Transition mechanisms"
+    component: ipv6_dual_stack
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: ipv6_transition
+      section: transition_mechanisms
+
+  - type: visualization
+    title: "Solving the mystery"
+    component: ipv6_dual_stack
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: ipv6_mystery_resolution
+      section: mystery_resolution
+
+  # ===========================================================================
+  # DIAGNOSIS
+  # ===========================================================================
+  - type: visualization
+    title: "IPv6 troubleshooting workflow"
+    component: ipv6_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: ipv6_workflow
+      section: workflow
+
+  - type: visualization
+    title: "Guided incident: no SLAAC configuration"
+    component: ipv6_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: ipv6_incident_no_slaac
+      section: guided_incident_no_slaac
+
+  - type: visualization
+    title: "Guided incident: no route to destination"
+    component: ipv6_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: ipv6_incident_no_route
+      section: guided_incident_no_route
+
+  - type: visualization
+    title: "Guided incident: destination is IPv4-only"
+    component: ipv6_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: ipv6_incident_dest_v4
+      section: guided_incident_dest_ipv4_only
+
+  - type: challenge
+    title: "Diagnose the Dual-Stack Fault"
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      A device can't reach a specific server. Investigate the client's IPv6 address, route status,
+      the destination's own address info, and IPv4 status - in whatever order you choose - before
+      diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-labeled - it might not even be an IPv6 problem."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: ipv6_troubleshooting
+    require_completion: true
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: ipv6_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: IPv6 Notation and Address Types"
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A consolidated reference for this story's core concepts.
+    sections:
+      - title: "Notation"
+        content: >
+          IPv6 addresses are **128 bits**, written as 8 groups of 16 bits in hexadecimal. Leading
+          zeros within a group can be dropped; the single longest run of consecutive all-zero
+          groups can be replaced with `::` (only once per address, since a second `::` would make
+          expansion ambiguous). A /64 prefix is the standard subnet size, splitting the address
+          into a 64-bit network prefix and a 64-bit interface ID.
+      - title: "Address types"
+        content: >
+          **Link-local (fe80::/10)** - valid only on the local link, auto-configured on every
+          interface. **Unique local (fc00::/7)** - IPv6's private-addressing counterpart to RFC
+          1918. **Global unicast (2000::/3)** - publicly routable, generally without needing NAT.
+          **Multicast (ff00::/8)** - replaces IPv4 broadcast entirely; IPv6 has no broadcast
+          address.
+
+  - type: concept
+    title: "📚 Reference: SLAAC and Dual Stack"
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Reference material for self-configuration and coexisting with IPv4.
+    sections:
+      - title: "SLAAC, EUI-64, and NDP"
+        content: >
+          A **Router Advertisement** announces a network prefix; **SLAAC** lets a device combine
+          it with a self-generated interface ID (commonly via **EUI-64**: split the MAC, insert
+          FFFE, flip the universal/local bit) - no central server required. **DHCPv6** can assign
+          addresses (stateful) or supply only extra configuration alongside SLAAC (stateless).
+          **Neighbor Discovery Protocol** replaces ARP, using multicast instead of broadcast.
+          **Duplicate Address Detection** confirms a self-generated address isn't already in use.
+      - title: "Dual stack"
+        content: >
+          Running IPv4 and IPv6 **simultaneously** is the dominant real-world transition strategy.
+          Routing, DNS (A and AAAA together), and firewall/ACL policy all need explicit attention
+          for both protocols - an IPv4-only firewall rule does not automatically cover IPv6
+          traffic. **Tunneling** and **NAT64/DNS64** are additional transition mechanisms for
+          specific IPv6-only/IPv4-only interoperability needs.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A dedicated correction for beliefs this story directly contradicts.
+    sections:
+      - title: "\"IPv6 is just IPv4 with more digits\""
+        content: "**False.** Different notation, different address-type structure, no broadcast, and a genuinely different self-configuration mechanism (SLAAC) - not simply a longer number."
+      - title: "\"IPv6 doesn't need NAT because it's inherently more secure\""
+        content: "**False.** IPv6's larger address space makes NAT unnecessary for basic connectivity - that's an addressing-scale fact, not a security guarantee. IPv6 still needs its own firewall/ACL policy."
+      - title: "\"A device only has one IPv6 address\""
+        content: "**False.** A typical device has a link-local address AND one or more global/ULA addresses simultaneously - you saw this directly in the address-types sections."
+      - title: "\"DHCPv6 always assigns the IP address, just like DHCPv4\""
+        content: "**False.** Stateless DHCPv6 supplies only extra configuration (like DNS servers) while SLAAC handles the actual address."
+      - title: "\"IPv6 uses broadcast, just like IPv4\""
+        content: "**False.** IPv6 has no broadcast address at all - multicast replaces it entirely, including for Neighbor Discovery."
+      - title: "\"ARP still works the same way under IPv6\""
+        content: "**False.** IPv6 replaces ARP entirely with Neighbor Discovery Protocol, which works differently (multicast-based) even though it serves an analogous purpose."
+      - title: "\"If a device has an IPv6 address, it can reach anything\""
+        content: "**False.** A link-local address can't route beyond the local link, and even a global address needs a valid route to the destination - exactly the story's own mystery."
+      - title: "\"Dual stack means IPv4 and IPv6 are merged into one protocol\""
+        content: "**False.** They remain two separate, fully independent protocol stacks running side by side on the same device/network."
+      - title: "\"If IPv6 works, IPv4 must also work (or vice versa)\""
+        content: "**False.** These are independent paths - one can work while the other is broken, exactly as the mystery-resolution section demonstrated directly."
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive"
+    journey:
+      title: "🌐 Half My Devices Can't Reach the New Server"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Optional context connecting IPv6 to modern deployments - none of this is required to
+      understand the core skills already covered.
+    sections:
+      - title: "IPv6-only environments"
+        content: >
+          Some modern data centers and cloud environments run **IPv6-only** internally, using
+          **NAT64/DNS64** specifically for the cases where reaching an IPv4-only legacy service is
+          still necessary - inverting the traditional "IPv4 primary, IPv6 secondary" assumption.
+      - title: "Mobile and large-scale deployments"
+        content: >
+          Many mobile carrier networks are substantially **IPv6-first** internally, given the sheer
+          number of devices involved. Privacy extensions (temporary, rotating interface
+          identifiers) are commonly used alongside or instead of plain EUI-64 specifically to
+          reduce long-term device trackability via a stable interface ID.
+
+  - type: completion
+    title: "Dual-Stack Mystery Solved"
+    content: >
+      ✓ 128-bit addressing and compression/expansion notation
+
+      ✓ Link-local, unique-local, global unicast, and multicast address types
+
+      ✓ Router Advertisement and SLAAC
+
+      ✓ EUI-64 interface ID generation
+
+      ✓ DHCPv6 (stateful and stateless)
+
+      ✓ Neighbor Discovery Protocol, replacing ARP
+
+      ✓ Duplicate Address Detection
+
+      ✓ Dual-stack networking and its relationship to routing, DNS, and firewall policy
+
+      ✓ Transition mechanisms
+
+      ✓ Systematically diagnosing dual-stack connectivity problems
+
+
+      The devices that couldn't reach the server weren't broken - they simply never received a
+
+      usable IPv6 configuration, while the server itself was reachable only over IPv6.
+
+
+      You've now covered addressing at both Layer 3 protocol generations. The next challenge is
+
+      putting every piece - switching, routing, addressing, and security - together into one
+
+      complete, working network design.
+    next_action: "Continue to the next learning experience when you're ready."

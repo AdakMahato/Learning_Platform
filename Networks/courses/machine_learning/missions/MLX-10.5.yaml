@@ -1,0 +1,249 @@
+id: MLX-10.5
+
+type: investigation
+
+arc: "Arc 10 — Make the Model Better"
+
+experience_number: "10.5"
+
+experience_index_in_arc: 5
+
+experience_count_in_arc: 7
+
+title: "Stop Guessing Hyperparameters"
+
+short_description: "How can we systematically search model settings without contaminating our evaluation?"
+
+difficulty: advanced
+
+estimated_time: 52
+
+prerequisites: []
+
+objectives:
+  - "Define hyperparameter precisely, distinguishing it from a learned model parameter."
+  - "Calculate the size of a hyperparameter search grid and run a real GridSearchCV over it."
+  - "Explain exactly what GridSearchCV does internally: fold splitting, training, validating, averaging, comparing."
+  - "Explain why the scoring metric changes which configuration is selected as best, and why the test set stays locked until after selection."
+
+concepts:
+  - "Hyperparameter"
+  - "Search grid"
+  - "GridSearchCV"
+  - "RandomizedSearchCV"
+  - "Test-set protection"
+
+stages:
+  - type: concept
+    title: "Hyperparameter"
+    content: >
+      **A hyperparameter is a setting chosen OUTSIDE the fitted model parameters that influences how the
+      method behaves.** It is not learned from data the way a coefficient or a split threshold is - you
+      choose it, then the fitting process learns everything else around that choice.
+    sections:
+      - title: "Examples you already know"
+        content: "Tree max_depth and min_samples_leaf (Arc 9). Forest n_estimators (Arc 9). Polynomial degree (Arc 4). Regularization alpha (this arc). K in K-means (Arc 6). A classification threshold is a related, but distinct, POST-hoc decision rather than a fitting-time hyperparameter - worth keeping separate in your head."
+
+  - type: text
+    title: "Manual Search, One Value at a Time"
+    content: "A DecisionTreeClassifier on the ShopFast delivery data. Try max_depth = 2, 4, and 6, one at a time."
+  - type: visualization
+    title: "Reveal Each Real CV Score"
+    component: ml_search_lab
+    require_completion: true
+    config:
+      instance_id: ml105_manual
+      mode: manual
+      estimator: tree
+      param_name: max_depth
+      candidates: [2, 4, 6]
+      cv: 4
+      scoring: f1
+      X_train:
+        - [5, 2, 89.99, 34]
+        - [8, 3, 45.50, 28]
+        - [3, 2, 32.10, 45]
+        - [22, 4, 150.00, 52]
+        - [6, 3, 210.00, 39]
+        - [28, 4, 60.25, 23]
+        - [4, 2, 40.00, 61]
+        - [31, 5, 95.75, 47]
+        - [7, 3, 22.30, 33]
+        - [15, 3, 175.00, 29]
+        - [9, 3, 55.00, 58]
+        - [25, 4, 130.00, 41]
+        - [6, 2, 48.90, 36]
+        - [12, 3, 205.00, 27]
+        - [33, 5, 70.00, 50]
+        - [5, 2, 38.40, 44]
+      y_train: [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+
+  - type: text
+    title: "This IS Hyperparameter Tuning"
+    content: "You just did it by hand: try a value, measure it with cross-validation, compare. Everything from here is about doing this systematically instead of one value at a time."
+
+  - type: concept
+    title: "The Search Space Explodes Fast"
+    content: >
+      max_depth: {2, 4, 6, 8} → 4 options. min_samples_leaf: {1, 3, 5} → 3 options. n_estimators: {100,
+      200, 300} → 3 options.
+  - type: question
+    question: "How many total combinations does trying every pairing of all three settings require? Show the multiplication."
+    feedback: "4 × 3 × 3 = **36** combinations. Each one needs its own cross-validation run to score fairly - the cost adds up fast as more settings and more values per setting are added."
+
+  - type: concept
+    title: "GridSearchCV"
+    content: >
+      Automates exactly the manual process above, across an entire grid.
+  - type: visualization
+    title: "Run a Real Grid Search"
+    component: ml_search_lab
+    require_completion: true
+    config:
+      instance_id: ml105_grid
+      mode: gridsearch
+      estimator: tree
+      param_grid: {max_depth: [2, 4, 6], min_samples_leaf: [1, 3, 5]}
+      cv: 4
+      scoring: f1
+      X_train:
+        - [5, 2, 89.99, 34]
+        - [8, 3, 45.50, 28]
+        - [3, 2, 32.10, 45]
+        - [22, 4, 150.00, 52]
+        - [6, 3, 210.00, 39]
+        - [28, 4, 60.25, 23]
+        - [4, 2, 40.00, 61]
+        - [31, 5, 95.75, 47]
+        - [7, 3, 22.30, 33]
+        - [15, 3, 175.00, 29]
+        - [9, 3, 55.00, 58]
+        - [25, 4, 130.00, 41]
+        - [6, 2, 48.90, 36]
+        - [12, 3, 205.00, 27]
+        - [33, 5, 70.00, 50]
+        - [5, 2, 38.40, 44]
+      y_train: [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+      X_test:
+        - [6, 3, 210.00, 39]
+        - [27, 4, 60.00, 22]
+        - [31, 5, 95.75, 47]
+        - [9, 3, 55.00, 58]
+      y_test: [0, 1, 1, 0]
+
+  - type: concept
+    title: "What GridSearchCV Is Actually Doing"
+    content: >
+      Not magic - the exact same loop you just did by hand, repeated automatically for every candidate:
+  - type: visualization
+    title: "The Real Sequence"
+    component: step_sequence
+    config:
+      steps:
+        - {icon: "🎛️", label: "One candidate parameter set", caption: "e.g. max_depth=2, min_samples_leaf=5"}
+        - {icon: "✂️", label: "Split into CV folds", caption: "the same folds for every candidate"}
+        - {icon: "🏋️", label: "Train", caption: "on the training folds"}
+        - {icon: "🧪", label: "Validate", caption: "on the held-out fold"}
+        - {icon: "🔁", label: "Repeat across all folds", caption: "every fold gets a validation turn"}
+        - {icon: "📊", label: "Average the score", caption: "one mean CV score per candidate"}
+        - {icon: "🏆", label: "Compare all candidates", caption: "keep the one with the best mean score"}
+
+  - type: question
+    question: "Look at search.best_params_ and search.best_score_ from your real run above. Is best_score_ the model's final, real-world test performance?"
+    feedback: >
+      No - best_score_ is the best CROSS-VALIDATION score achieved during the search, using training data
+      only. It's a genuinely useful estimate for CHOOSING a configuration, but it is not the same thing as
+      a final, untouched test evaluation - which is exactly what the revealed test score above is for,
+      and why it only gets checked once, after the search is already finished.
+
+  - type: text
+    title: "The Metric You Choose Changes What 'Best' Means"
+    content: >
+      The same tree, at depth=1, on a different (imbalanced) dataset, scored with three different metrics:
+      **accuracy = 0.900, recall = 0.750, f1 = 0.700.**
+  - type: question
+    question: "All three metrics happened to prefer the same depth here. Does that mean the CHOICE of scoring metric didn't matter?"
+    feedback: >
+      It still mattered a great deal - even agreeing on which depth is best, the metrics tell very
+      different stories about how good that depth actually is (90% accuracy sounds great; 70% F1 on the
+      same model is a lot less impressive, especially if the minority class is the one that matters). If a
+      different scoring metric had been used, best_params_ could easily have picked a DIFFERENT
+      configuration entirely - which is exactly why Arc 5's metric-selection reasoning has to happen before
+      a search, not be treated as an afterthought.
+
+  - type: text
+    title: "Test Protection, Restated"
+    content: >
+      `search.fit(X_train, y_train)` - notice the test set never appears in that call. The best
+      configuration is chosen entirely from training data (via internal CV folds); only afterward does it
+      get evaluated once against test.
+  - type: question
+    question: "What would go wrong if you ran GridSearchCV, checked the test score, weren't happy, changed the param_grid, and re-ran it against the same test set?"
+    feedback: |
+      This is Arc 3/4/8's leakage-through-repeated-checking problem, now at the hyperparameter-search level: each re-run based on a peek at the test score lets that score quietly influence your choices, until the final "test" result no longer reflects genuinely unseen performance at all.
+
+  - type: concept
+    title: "RandomizedSearchCV"
+    content: >
+      Instead of exhaustively trying every grid combination, **sample a specified NUMBER of combinations
+      at random** and only evaluate those.
+  - type: visualization
+    title: "Run a Real Randomized Search"
+    component: ml_search_lab
+    require_completion: true
+    config:
+      instance_id: ml105_randomized
+      mode: randomized
+      estimator: tree
+      param_distributions: {max_depth: [2, 3, 4, 5, 6, 7, 8], min_samples_leaf: [1, 2, 3, 4, 5]}
+      n_iter: 5
+      cv: 4
+      scoring: f1
+      X_train:
+        - [5, 2, 89.99, 34]
+        - [8, 3, 45.50, 28]
+        - [3, 2, 32.10, 45]
+        - [22, 4, 150.00, 52]
+        - [6, 3, 210.00, 39]
+        - [28, 4, 60.25, 23]
+        - [4, 2, 40.00, 61]
+        - [31, 5, 95.75, 47]
+        - [7, 3, 22.30, 33]
+        - [15, 3, 175.00, 29]
+        - [9, 3, 55.00, 58]
+        - [25, 4, 130.00, 41]
+        - [6, 2, 48.90, 36]
+        - [12, 3, 205.00, 27]
+        - [33, 5, 70.00, 50]
+        - [5, 2, 38.40, 44]
+      y_train: [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+
+  - type: question
+    question: "This search space has 7 × 5 = 35 total combinations, but RandomizedSearchCV only evaluated 5. Would testing 1,000 arbitrary parameter values automatically produce a better result than these 5 well-chosen candidates?"
+    feedback: >
+      No - search QUALITY depends on whether the ranges being searched are actually meaningful for the
+      problem, not on raw quantity. 1,000 values crammed into a range that doesn't contain a good setting
+      finds nothing useful; a handful of values spanning a sensible, well-reasoned range can find a strong
+      configuration efficiently. More search is not automatically better search.
+
+  - type: completion
+    title: "YOU CAN NOW SEARCH HYPERPARAMETERS SYSTEMATICALLY"
+    content: >
+      ✓ Defined hyperparameter precisely and distinguished it from a learned coefficient
+
+      ✓ Calculated a real search-grid size (4×3×3=36) before ever running a search
+
+      ✓ Ran a real GridSearchCV and explained its internal fold-by-fold process, not as a black box
+
+      ✓ Distinguished best_score_ (CV evidence) from a genuine final test result
+
+      ✓ Confirmed the scoring metric changes what "best" means, even when it happens to agree on one case
+
+      ✓ Ran a real RandomizedSearchCV and rejected "more search is always better"
+
+
+      Hyperparameter search is controlled experimentation, not score shopping. Our search is only
+      trustworthy if the preprocessing around it is also trustworthy.
+
+
+      Continuing this investigation: **Build the Real Pipeline**

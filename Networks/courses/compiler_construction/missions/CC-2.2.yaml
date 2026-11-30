@@ -1,0 +1,114 @@
+id: CC-2.2
+type: workshop
+arc: Arc 2 — Teaching the Compiler to Read
+experience_number: '2.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Patterns the Machine Can Read
+short_description: Introduce regular expressions as a practical pattern language for lexical rules, backed by a real regex engine throughout.
+difficulty: intermediate
+estimated_time: 55
+objectives:
+  - Build literal, character-class, concatenation, alternation, and repetition patterns using a real regex engine.
+  - Predict precedence and grouping before seeing the real syntax tree.
+  - Build and verify real ForgeLang patterns for IDENTIFIER, INTEGER, COMMENT, and WHITESPACE.
+concepts:
+  - Regular Expression
+  - Literal
+  - Character Class
+  - Character Range
+  - Concatenation
+  - Alternation
+  - Kleene Star
+  - One-or-More
+  - Grouping
+  - Precedence
+  - Escape
+  - Negated Character Class
+stages:
+  - type: visualization
+    title: "From English Rule to Pattern"
+    component: cc_arc2_regex_builder
+    require_completion: true
+    config:
+      mode: english_to_pattern
+
+  - type: visualization
+    title: "Literal Characters"
+    component: cc_arc2_regex_builder
+    require_completion: true
+    config:
+      mode: literal_characters
+
+  - type: visualization
+    title: "Character Classes"
+    component: cc_arc2_regex_builder
+    require_completion: true
+    config:
+      mode: character_classes
+
+  - type: visualization
+    title: "Character Ranges"
+    component: cc_arc2_regex_builder
+    require_completion: true
+    config:
+      mode: character_ranges
+
+  - type: visualization
+    title: "Concatenation"
+    component: cc_arc2_regex_builder
+    require_completion: true
+    config:
+      mode: concatenation
+
+  - type: visualization
+    title: "Alternation"
+    component: cc_arc2_regex_builder
+    require_completion: true
+    config:
+      mode: alternation
+
+  - type: visualization
+    title: "Repetition"
+    component: cc_arc2_regex_builder
+    require_completion: true
+    config:
+      mode: repetition
+
+  - type: visualization
+    title: "Grouping and Precedence"
+    component: cc_arc2_regex_builder
+    require_completion: true
+    config:
+      mode: grouping_precedence
+
+  - type: visualization
+    title: "Escaping and Negated Classes"
+    component: cc_arc2_regex_builder
+    require_completion: true
+    config:
+      mode: escaping_negated
+
+  - type: visualization
+    title: "ForgeLang Pattern Workshop"
+    component: cc_arc2_regex_builder
+    require_completion: true
+    config:
+      mode: pattern_workshop
+
+  - type: completion
+    title: "Patterns, Not Just Strings"
+    content: >
+      ✓ Built literal, class, range, concatenation, alternation, and repetition patterns
+
+
+      ✓ Predicted precedence and grouping before seeing real syntax trees
+
+
+      ✓ Distinguished regex metacharacters from ForgeLang's own literal operators
+
+
+      ✓ Built and verified real patterns for every ForgeLang token category
+
+
+      Next: **Give the Pattern a Machine** - turn these patterns into an actual automaton.

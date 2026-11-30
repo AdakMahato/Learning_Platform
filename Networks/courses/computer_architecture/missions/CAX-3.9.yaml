@@ -1,0 +1,193 @@
+id: CAX-3.9
+type: investigation
+arc: Arc 3 — Build the Machine's Calculator
+experience_number: '3.9'
+experience_index_in_arc: 6
+experience_count_in_arc: 7
+title: Give the Machine More Operations
+short_description: Arithmetic, logic, and shift hardware all exist now. A MUX (from Arc 2) picks which one's result actually reaches the output - the ALU. Then the shared bus these results travel on.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-3.6
+objectives:
+  - Explain the ALU as a MUX-selected composition of the arithmetic/logic/shift hardware already built, not a new primitive.
+  - Operate ALU operation selection and read the Zero/Negative/Carry/Overflow flags directly off a real result.
+  - Explain three-state outputs, high impedance, and bus contention, and why a shared bus needs controlled drivers.
+concepts:
+  - ALU
+  - Operation Select
+  - Flags
+  - Bus
+  - High Impedance
+  - Bus Contention
+stages:
+  - type: text
+    title: "Why Build a Separate Output Path for Every Operation?"
+    content: >
+      Arithmetic hardware (3.6-3.8), bitwise logic gates (Arc 2), and shifters (3.5) all exist now, each computing its own result in parallel.
+      Here's the practical question: how does the machine choose WHICH ONE of those results actually becomes the answer for a given cycle?
+
+  - type: concept
+    title: "The Answer Is Already Built: a MUX"
+    content: >
+      This is the exact multiplexer from Arc 2, reused with no modification: several candidate results compete, and select bits (here, an
+      "operation code") choose which single one reaches the output. Nothing new has to be invented to solve this routing problem - it's the
+      identical mechanism, now selecting a COMPUTED result instead of a stored data value.
+
+  - type: visualization
+    title: Operate the ALU
+    component: alu_lab
+    require_completion: true
+    config:
+      instance_id: cax3_9_alu
+      mode: alu
+      width: 8
+      a: 13
+      b: 5
+      show_zero_flag_example: true
+      show_overflow_example: true
+
+  - type: concept
+    title: "The ALU: What It Is, Precisely"
+    content: >
+      An **ALU (Arithmetic Logic Unit)** performs one SELECTED operation over its input data, chosen by an operation code fed to its internal
+      MUX. That's the complete, precise scope - not "the part of the CPU that does everything," which overstates what it actually does.
+    sections:
+      - title: Operation selection, concretely
+        content: |-
+          000 → ADD    001 → SUB    010 → AND    011 → OR
+          100 → XOR    101 → SHL    110 → SHR    111 → SHR (arithmetic)
+
+          This exact encoding isn't sacred - a real design could choose different codes. The concept that matters is: control bits select an
+          operation, the same way select bits chose a MUX input in Arc 2.
+      - title: What the ALU does NOT do
+        content: >
+          It does not choose its own operation - something outside the ALU (a control signal, ultimately decided by mechanisms built in a later
+          arc) supplies the operation code. The ALU only executes whichever operation it's told to.
+
+  - type: choice
+    question: What is the most accurate description of what an ALU actually is?
+    options:
+      - A single, indivisible piece of hardware that performs every CPU function
+      - A composition of the arithmetic, logic, and shift hardware already built, with a MUX selecting which result reaches the output based on an operation code
+      - Just another name for the adder
+    correct: 1
+    explanation: >
+      Every piece the ALU uses - the adder/subtractor, the logic gates, the shifters, the MUX - was already built in earlier experiences. The
+      ALU's only genuinely new contribution is the operation-select wiring that combines them.
+
+  - type: concept
+    title: "Flags: Basic Status, Read Directly Off the Real Result"
+    content: >
+      A small set of status flags summarize something about the result that's often useful to check afterward, without recomputing it.
+    sections:
+      - title: The four flags used here
+        content: |-
+          - **Zero**: 1 exactly when the result is all-zero.
+          - **Negative**: 1 exactly when the result's sign bit is 1.
+          - **Carry**: the adder's carry-out (only meaningful for ADD/SUB).
+          - **Overflow**: the same signed-overflow test from 3.8 (only meaningful for ADD/SUB).
+      - title: Carry ≠ overflow, once more, at the ALU level
+        content: >
+          100 + 50 in 8-bit signed arithmetic produces Carry=0 but Overflow=1 - the two flags disagreeing is not a malfunction, it's the direct,
+          expected consequence of them measuring genuinely different things.
+
+  - type: choice
+    question: An ALU computes 9 SUB 9. What should the Zero flag read, and why?
+    options:
+      - "0, because subtraction never produces exactly zero flags"
+      - "1 - the result bits are all zero, and Zero is defined as exactly that condition"
+      - Undefined - Zero only applies to ADD, not SUB
+    correct: 1
+    explanation: >
+      Zero is computed directly from the actual result bits, for any operation that produces a result - 9-9=0 in binary is all-zero bits, which
+      is exactly the condition the Zero flag reports.
+
+  - type: text
+    title: "One More Piece: How Do Results Actually Travel?"
+    content: >
+      Registers hold values, and the ALU computes new ones - but something has to physically carry a value from a register to the ALU, and from
+      the ALU back to a register. Wiring every register directly to every other register and to the ALU would need an enormous number of
+      dedicated wires. A **bus** - one shared set of wires multiple things can use - solves that, but creates a new problem of its own.
+
+  - type: visualization
+    title: Who's allowed to drive the shared bus?
+    component: alu_lab
+    require_completion: true
+    config:
+      instance_id: cax3_9_bus
+      mode: three_state_bus
+      values:
+        R1: 13
+        R2: 42
+        R3: 7
+      show_bus_count_tradeoff: true
+
+  - type: concept
+    title: "Three-State Outputs and High Impedance (Z)"
+    content: >
+      A normal logic output is 0 or 1. A **three-state** output adds a third state, **Z (high impedance)**: effectively disconnected from the
+      shared bus, contributing nothing to it. Every register wired to a shared bus needs exactly this kind of output, controlled by its own
+      enable signal.
+    sections:
+      - title: Why Z, specifically, is what makes sharing work
+        content: >
+          If every non-selected driver goes to Z instead of actively outputting 0 or 1, then only the ONE enabled driver actually influences the
+          bus - exactly like the MUX/DEMUX select bits from Arc 2, but implemented at the level of "who's even connected right now" rather than
+          "which stored data value wins."
+      - title: A conceptual boundary worth stating explicitly
+        content: >
+          This is a logical-design guarantee about how the intended shared-bus architecture is meant to behave when used correctly - not a
+          claim about how real physical voltage conflicts resolve on an actual wire, which is a separate, lower-level electrical concern.
+
+  - type: choice
+    question: Two registers are both enabled onto the same shared bus at once. What is the correct way to describe this?
+    options:
+      - "A safe, defined situation - the bus will show whichever value is larger"
+      - "Bus contention: an invalid condition for this shared-bus design, with no well-defined resulting logical value"
+      - The bus automatically disables both drivers to protect itself
+    correct: 1
+    explanation: >
+      Multiple simultaneously-enabled drivers is precisely bus contention - a violation of the "exactly one enabled driver" assumption the
+      shared-bus design depends on, not a situation with any safely-defined resulting value.
+
+  - type: text
+    title: "Contention Is Reproducible. Is It Fixable?"
+    content: >
+      You just deliberately caused bus contention above. Predicting and recognizing it is one skill - repairing it is a different one. Suppose
+      this cycle's design intent is specific: **R2's value is what needs to reach the destination this cycle**, and R1 and R2 are both
+      (wrongly) enabled at once, causing contention.
+
+  - type: choice
+    question: >
+      R1 and R2 are both enabled onto the shared bus (contention), but this cycle's design intent is for R2's value specifically to reach the
+      destination. What is the correct single fix?
+    options:
+      - "Disable R1's enable line, leaving R2 enabled - exactly one driver remains, and it is the intended one"
+      - "Disable R2's enable line, leaving R1 enabled - this also resolves the contention, but sends the wrong register's value"
+      - "Leave both enabled - the bus will automatically pass through whichever value is larger"
+    correct: 0
+    explanation: >
+      Resolving contention only requires getting back down to exactly one enabled driver - option 2 technically achieves that too, but sends
+      R1's value when the design intent was R2's, which is just as wrong as leaving the contention unresolved. There is no "automatic" bus
+      resolution (option 3) - an idle or contending bus does not self-correct. The one fix that is both valid AND correct for this specific
+      intent is disabling the driver that should NOT be the one heard this cycle.
+
+  - type: completion
+    title: The Machine Can Now Choose Its Operation and Share Its Wires
+    content: >
+      ✓ Explained the ALU as a MUX-selected composition of already-built arithmetic/logic/shift hardware
+
+
+      ✓ Operated ALU operation selection and read Zero/Negative/Carry/Overflow directly off real computed results
+
+
+      ✓ Explained three-state outputs, high impedance, and bus contention, and reproduced contention deliberately
+
+
+      ✓ Diagnosed AND repaired a specific bus-contention scenario, given a stated design intent, not just recognized that contention occurred
+
+
+      Registers, transfers, microoperations, the ALU, and a shared bus all exist now, as separate pieces. The final investigation of this arc
+      assembles all of them into one working system. Continuing this investigation: **Assemble the Datapath**.

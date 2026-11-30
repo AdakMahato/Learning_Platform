@@ -1,0 +1,148 @@
+id: TOC-12.4
+type: puzzle
+arc: Arc 12 — Same Language, Different Machine
+experience_number: '12.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: From Stack Runs Back to Rules
+short_description: The PDA-to-CFG Explorer - reconstruct a real grammar from Arc 9's own stack machine, discovering how a grammar variable can summarize a whole family of stack computations.
+difficulty: advanced
+estimated_time: 60
+prerequisites:
+  - TOC-12.3
+objectives:
+  - Identify what a stack push-then-matching-pop represents as one balanced computation segment.
+  - Interpret a grammar summary variable A[p,q] precisely, not as "just a state pair."
+  - Construct real productions from push/pop pairs, nested computations, and split computations.
+  - Compare a reconstructed grammar's language against its real source machine.
+concepts:
+  - Machine-to-Grammar Construction
+  - Computation Summary
+stages:
+  - type: visualization
+    title: "The Same Machine, Going the Other Way"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: inspect_normalized_pda
+      instance_id: toc124_inspectnorm
+
+  - type: visualization
+    title: "What Does Each Push Represent?"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: identify_stack_obligations
+      instance_id: toc124_identifyobl
+
+  - type: visualization
+    title: "One Computation Segment"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: inspect_computation_segment
+      instance_id: toc124_inspectsegment
+
+  - type: visualization
+    title: "Complete Obligation Removal"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: complete_obligation_removal
+      instance_id: toc124_completeremoval
+
+  - type: visualization
+    title: "Introducing A[p,q]"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: introduce_summary_variable
+      instance_id: toc124_introvar
+
+  - type: visualization
+    title: "What A[p,q] Actually Means"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: interpret_summary_variable
+      instance_id: toc124_interpretvar
+
+  - type: visualization
+    title: "Construct One Real Production"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: construct_simple_production
+      instance_id: toc124_constructsimple
+
+  - type: visualization
+    title: "Nested and Split Computations"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: handle_nested_and_split_computation
+      instance_id: toc124_nestedsplit
+
+  - type: visualization
+    title: "Handling Alternatives"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: handle_alternatives
+      instance_id: toc124_alternatives
+
+  - type: visualization
+    title: "The Complete Constructed Grammar"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: build_small_grammar
+      instance_id: toc124_buildgrammar
+
+  - type: visualization
+    title: "Generate With the Constructed Grammar"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: generate_with_grammar
+      instance_id: toc124_generate
+
+  - type: visualization
+    title: "Run the Original Source Machine"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: run_source_pda
+      instance_id: toc124_runsource
+
+  - type: visualization
+    title: "Compare: PDA vs Its Constructed Grammar"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: compare_pda_and_grammar
+      instance_id: toc124_compare
+
+  - type: visualization
+    title: "Formalizing: PDA -> CFG"
+    component: pda_to_cfg_explorer
+    require_completion: true
+    config:
+      mode: formalize_relationship
+      instance_id: toc124_formalize
+
+  - type: completion
+    title: "From Stack Runs Back to Rules — Complete"
+    content: >
+      ✓ Identified what a push/pop pair represents as one balanced computation segment
+
+
+      ✓ Precisely interpreted the A[p,q] summary variable
+
+
+      ✓ Constructed real productions from push/pop pairs, nested and split computations
+
+
+      ✓ Compared a reconstructed grammar against its real source machine
+
+      You've now built the construction in both directions. Next: the equivalence theorem itself.

@@ -1,0 +1,888 @@
+# Milestone list for this puzzle's persistent journey tracker.
+_milestones: &milestones
+  - Mystery
+  - DORA
+  - Configuration
+  - Pool & Leases
+  - Relay
+  - Diagnosis
+  - Complete
+
+id: wifi_dhcp_puzzle
+
+type: puzzle
+
+section: "Performance & Connectivity"
+
+title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+
+short_description: "Your phone says it's connected to Wi-Fi, but nothing loads. Investigate why - and discover how devices actually get their network configuration."
+
+difficulty: intermediate
+
+prerequisites: []
+
+estimated_time: 60
+
+objectives:
+  - "Explain why Wi-Fi association and IP configuration are separate processes."
+  - "Trace the full DHCP Discover/Offer/Request/ACK exchange, including what each message accomplishes."
+  - "Explain DHCP pools, leases, renewal (T1/T2), and relay agents."
+  - "Independently diagnose a realistic DHCP configuration failure using evidence."
+
+concepts:
+  - "Wi-Fi connectivity vs. complete IP configuration"
+  - "DHCP DORA process (Discover/Offer/Request/ACK)"
+  - "IP address, subnet mask, gateway, and DNS assignment"
+  - "DHCP lease"
+  - "Multiple DHCP offers"
+
+modern_connections:
+  - "DHCP snooping and rogue DHCP server risks"
+  - "DHCPv6 alongside SLAAC and Router Advertisements"
+  - "Enterprise/cloud DHCP high availability"
+
+stages:
+  # ===========================================================================
+  # OPENING + CORE DORA EXCHANGE
+  # ===========================================================================
+  - type: text
+    title: "📱 My New Phone"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      You just connected a new phone to your home Wi-Fi.
+
+
+      The phone says:
+
+
+      **"Connected to Wi-Fi"** ✅
+
+
+      But:
+
+
+      🌐 Websites won't load.
+
+      📱 Apps aren't connecting.
+
+
+      Meanwhile, on the same network:
+
+
+      💻 Laptop → Internet ✅
+
+      📺 Smart TV → Internet ✅
+
+      📱 New Phone → Internet ❌
+
+
+      **If the phone is connected to Wi-Fi, why isn't anything loading?**
+
+
+      That question is the mystery this puzzle investigates.
+
+  - type: visualization
+    title: "You joined the Wi-Fi. Now what?"
+    component: dhcp_exchange
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: dhcp_mystery
+      section: mystery_opening
+
+  - type: concept
+    title: "Wi-Fi Connection ≠ Complete IP Configuration"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 0
+    content: >
+      This is the key idea behind the whole mystery - worth making completely explicit before
+      investigating further.
+    sections:
+      - title: "The short version"
+        content: >
+          Being connected to a Wi-Fi access point does not automatically mean a device has
+          complete IP network configuration. "Connected" describes the wireless link; it says
+          nothing on its own about whether the device can actually communicate on the network.
+      - title: "The fuller picture"
+        content: >
+          ```
+          Wi-Fi association
+                ↓
+          IP configuration
+                ↓
+          Routing
+                ↓
+          Name resolution
+                ↓
+          Internet access
+          ```
+          Each arrow is a separate thing that has to work. The phone successfully completed the
+          first step (Wi-Fi association) - that's exactly why it shows "Connected." Whatever is
+          actually broken lives somewhere further down this chain, and the rest of this puzzle is
+          about figuring out exactly where.
+
+  - type: visualization
+    title: "What does the phone actually need?"
+    component: dhcp_exchange
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: dhcp_missing
+      section: what_is_missing
+
+  - type: visualization
+    title: "Who provides this configuration?"
+    component: dhcp_exchange
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: dhcp_who
+      section: who_provides_it
+
+  - type: visualization
+    title: "Reconstruct DORA"
+    component: dhcp_exchange
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dhcp_dora_seq
+      section: dora_sequencing
+
+  - type: visualization
+    title: "DHCP Discover"
+    component: dhcp_exchange
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dhcp_discover
+      section: discover
+
+  - type: visualization
+    title: "DHCP Offer"
+    component: dhcp_exchange
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dhcp_offer
+      section: offer
+
+  - type: visualization
+    title: "Multiple offers"
+    component: dhcp_exchange
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dhcp_choose
+      section: choose_offer
+
+  - type: visualization
+    title: "DHCP Request"
+    component: dhcp_exchange
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dhcp_request
+      section: request
+
+  - type: visualization
+    title: "DHCP ACK"
+    component: dhcp_exchange
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dhcp_ack
+      section: ack
+
+  - type: visualization
+    title: "Full DORA replay"
+    component: dhcp_exchange
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: dhcp_replay
+      section: full_replay
+
+  # ===========================================================================
+  # WHAT DID DHCP ACTUALLY CONFIGURE?
+  # ===========================================================================
+  - type: concept
+    title: "What Did DHCP Actually Configure?"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      Four values came from that exchange: IP address, subnet mask, default gateway, and DNS
+      server. What actually happens if one of them is wrong, or missing? (These explanations
+      describe typical, not universal, behavior - exact symptoms can vary by operating system and
+      network.)
+    sections:
+      - title: "Wrong or missing gateway"
+        content: >
+          The device can usually still communicate with other devices on its own local network,
+          but struggles to reach anything on a remote network - it has no way to leave the local segment.
+      - title: "Wrong or missing DNS"
+        content: >
+          Basic IP connectivity can still work, but resolving domain names to addresses fails - a
+          user might be able to reach a website by typing its raw IP address, but not by its name.
+      - title: "Wrong subnet mask"
+        content: >
+          The host can miscalculate which destinations are local versus remote, sometimes trying
+          to reach a genuinely local device as if it were remote (or vice versa) - causing subtle,
+          confusing connectivity problems.
+      - title: "Wrong IP address"
+        content: >
+          An address conflict (two devices believing they own the same address) or general
+          communication problems can occur, depending on exactly how the conflict manifests.
+
+  # ===========================================================================
+  # GUIDED CLI INVESTIGATION - VERIFY THE CONFIGURATION VIA TERMINAL
+  # ===========================================================================
+  - type: text
+    title: "Let's Check This a Different Way"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      So far you've watched the phone's configuration appear visually, one DORA message at a
+      time. Real troubleshooting often uses a more direct tool: a command-line terminal, typing
+      the same kinds of commands a network technician actually uses.
+
+
+      This isn't a replacement for what you just learned - it's the same information, inspected a
+      different way.
+
+  - type: visualization
+    title: "Inspect the phone's configuration via terminal"
+    component: cli_terminal
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: dhcp_cli_ipconfig
+      intro: "Type `ipconfig` and press Run to check the phone's own network configuration."
+      why: "This is the standard command for checking a device's own network configuration - the terminal equivalent of the phone's settings screen from the very first mystery."
+      look_for: "The IP address, subnet mask, gateway, and DNS values - do they match what DORA just configured?"
+      state_overrides:
+        device_config:
+          hostname: "students-phone"
+          ip: "192.168.10.42"
+          prefix: "24"
+          gateway: "192.168.10.1"
+          dns: "192.168.10.1"
+          mac: "AA:BB:CC:PH:0N:E1"
+        routing_table:
+          - ["192.168.10.0", 24, "connected", "wlan0"]
+          - ["0.0.0.0", 0, "192.168.10.1", "wlan0"]
+      show_hints: false
+
+  - type: concept
+    title: "Same Configuration, Two Views"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      Compare what `ipconfig` just reported against the ACK message from a few screens ago.
+    sections:
+      - title: "What happened"
+        content: >
+          `ipconfig` reported IP `192.168.10.42`, subnet mask `255.255.255.0` (shown as `/24`),
+          gateway `192.168.10.1`, and DNS `192.168.10.1` - exactly the same values the DHCP ACK
+          delivered. The terminal isn't a separate source of truth; it's reading the exact same
+          configuration state you just watched DHCP set up.
+      - title: "Why this matters for troubleshooting"
+        content: >
+          A real network technician often starts *here* - typing `ipconfig` first, before assuming
+          anything about what's wrong. You now know both what this command shows and *why* those
+          particular values are there, instead of memorizing command syntax without understanding
+          the result.
+
+  - type: visualization
+    title: "Confirm the gateway actually responds"
+    component: cli_terminal
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: dhcp_cli_ping
+      intro: "Type `ping 192.168.10.1` and press Run to test whether the gateway actually responds."
+      why: "This is exactly the kind of evidence-gathering step that distinguishes \"the configuration looks right\" from \"the configuration actually works.\""
+      look_for: "Whether you get replies, and how much packet loss is reported."
+      state_overrides:
+        device_config:
+          hostname: "students-phone"
+          ip: "192.168.10.42"
+          prefix: "24"
+          gateway: "192.168.10.1"
+          dns: "192.168.10.1"
+          mac: "AA:BB:CC:PH:0N:E1"
+        dns_zone:
+          example.com: "192.168.10.1"
+        routing_table:
+          - ["192.168.10.0", 24, "connected", "wlan0"]
+          - ["0.0.0.0", 0, "192.168.10.1", "wlan0"]
+      show_hints: false
+
+  - type: concept
+    title: "What Ping Confirms That Ipconfig Can't"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 2
+    content: >
+      `ipconfig` and `ping` answer genuinely different questions - worth being explicit about the
+      distinction.
+    sections:
+      - title: "What just happened"
+        content: >
+          `ping` sent real (simulated) packets to the gateway and got replies back, with 0% loss -
+          direct evidence that this specific address isn't just *configured*, it's actually
+          reachable right now. `ipconfig` alone couldn't tell you that; it only reports what the
+          device believes its own configuration is, not whether any of it is currently working.
+      - title: "This distinction becomes important later"
+        content: >
+          Later in this puzzle, you'll investigate a scenario where the configuration *looks*
+          completely normal in `ipconfig`, but something is still broken - exactly the kind of case
+          where a command like `ping` (or others you'll meet in the final challenge) becomes
+          essential.
+
+  # ===========================================================================
+  # DHCP POOL / SCOPE
+  # ===========================================================================
+  - type: visualization
+    title: "DHCP address pool / scope"
+    component: dhcp_pool
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dhcp_pool_intro
+      section: pool_intro
+
+  - type: visualization
+    title: "Where does the pool come from?"
+    component: dhcp_pool
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dhcp_pool_calc
+      section: calculation
+
+  - type: visualization
+    title: "Allocate an address"
+    component: dhcp_pool
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dhcp_pool_alloc
+      section: allocation
+
+  - type: visualization
+    title: "Pool exhaustion"
+    component: dhcp_pool
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dhcp_pool_exhaust
+      section: exhaustion
+
+  # ===========================================================================
+  # LEASES AND RENEWAL
+  # ===========================================================================
+  - type: visualization
+    title: "DHCP lease"
+    component: dhcp_lease
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dhcp_lease_intro
+      section: lease_intro
+
+  - type: visualization
+    title: "Lease timeline"
+    component: dhcp_lease
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dhcp_lease_timeline
+      section: timeline
+
+  - type: visualization
+    title: "Renewal: T1 and T2"
+    component: dhcp_lease
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: dhcp_lease_renewal
+      section: renewal
+
+  # ===========================================================================
+  # RESERVATION AND STATIC VS DHCP
+  # ===========================================================================
+  - type: concept
+    title: "DHCP Reservation"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 3
+    content: >
+      A printer needs to consistently receive `192.168.10.50`, but administrators still want it
+      managed through DHCP rather than configured by hand on the device itself.
+    sections:
+      - title: "How reservation solves this"
+        content: >
+          A **reservation** ties a specific address to a specific device's identifier (typically its
+          MAC address) on the DHCP server itself. Every time that device requests an address, the
+          server recognizes it and offers the same reserved address - the device still goes through
+          the normal DORA exchange, it just always receives the same result.
+      - title: "Reservation is not the same as a static IP"
+        content: >
+          With a static IP, the address is configured directly on the device, and DHCP is never
+          involved at all. With a reservation, DHCP is still fully involved - the device is still a
+          DHCP client, still goes through DORA, and still has a lease with an expiration - it just
+          always gets the same answer. This distinction matters for central management: reserved
+          addresses can be changed from the DHCP server without touching the device itself; static
+          addresses require reconfiguring the device directly.
+
+  - type: concept
+    title: "Static Configuration vs. DHCP"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 3
+    content: >
+      With DHCP's full picture in view, compare it directly against manually configuring a device.
+    sections:
+      - title: "Static advantages"
+        content: >
+          Predictable, unchanging addresses without depending on a DHCP server being available -
+          often preferred for some infrastructure roles (servers, network devices) where a
+          consistent, known address matters more than convenience.
+      - title: "DHCP advantages"
+        content: >
+          Central management (change configuration in one place, not on every device), scalable to
+          large numbers of devices without manual work, and easy to change (update the pool/scope
+          rather than reconfiguring every device by hand).
+      - title: "Most real networks use both"
+        content: >
+          Infrastructure devices (servers, routers, printers via reservation) often use static or
+          reserved addressing, while general end-user devices (laptops, phones) almost universally
+          use DHCP - a deliberate mixture rather than an all-or-nothing choice.
+
+  # ===========================================================================
+  # DHCP RELAY
+  # ===========================================================================
+  - type: visualization
+    title: "What if the server is somewhere else?"
+    component: dhcp_relay
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dhcp_relay_intro
+      section: relay_intro
+
+  - type: visualization
+    title: "DHCP relay agent"
+    component: dhcp_relay
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dhcp_relay_viz
+      section: visualization
+
+  - type: visualization
+    title: "Configure the relay"
+    component: dhcp_relay
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: dhcp_relay_config
+      section: configuration
+
+  # ===========================================================================
+  # DHCP OPTIONS, DHCPV4 VS V6, SECURITY PREVIEW (deeper/modern material)
+  # ===========================================================================
+  - type: concept
+    title: "What Else Can DHCP Provide?"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      IP address, subnet mask, gateway, DNS, and lease time are the core values DHCP provides -
+      but the ACK message can carry more than that.
+    sections:
+      - title: "DHCP options"
+        content: >
+          Beyond the core fields already covered, DHCP can also supply optional configuration such
+          as an **NTP server** (for time synchronization) or **domain/search configuration** (so a
+          device can resolve short hostnames without typing a full domain name). Not every option
+          is used by every network, and this isn't a list to memorize - the pattern that matters is
+          `DHCP server → configuration options → client configuration`, the exact same delivery
+          mechanism you already traced through DORA, just carrying more than the four core values.
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive: DHCPv4 vs. DHCPv6"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      Everything so far has been DHCPv4. IPv6 handles automatic configuration meaningfully
+      differently - optional material, not required for the core puzzle.
+    sections:
+      - title: "DHCPv6 is not simply \"DHCP with longer addresses\""
+        content: >
+          IPv6 introduces **SLAAC (Stateless Address Autoconfiguration)**, where a device can
+          construct its own address using information from **Router Advertisements** sent by a
+          local router - without necessarily needing a DHCP server at all for basic addressing.
+          **DHCPv6** still exists and plays an important role (for example, providing DNS server
+          information, or full stateful address assignment in networks that want it), but its
+          relationship to address configuration is genuinely different from DHCPv4's - IPv6 has
+          more than one way to get configured, and they can work together rather than DHCPv6 being
+          the only mechanism.
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive: DHCP Snooping and Rogue Servers"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      A brief, optional security preview - not a full security lesson.
+    sections:
+      - title: "The rogue DHCP server problem"
+        content: >
+          A malicious or even accidentally-misconfigured **rogue DHCP server** can respond to
+          Discover broadcasts with incorrect configuration - wrong gateway, wrong DNS - potentially
+          redirecting a client's traffic without them realizing anything is wrong.
+      - title: "DHCP snooping"
+        content: >
+          Switches supporting **DHCP snooping** can distinguish trusted ports (where a legitimate
+          DHCP server is expected to be connected) from untrusted, client-facing ports, and block
+          DHCP server-type messages (like Offer and ACK) arriving from untrusted ports - preventing
+          a rogue server plugged into a regular client port from interfering at all.
+
+  # ===========================================================================
+  # KNOWLEDGE CHECK
+  # ===========================================================================
+  - type: text
+    title: "Knowledge Check"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 4
+    content: >
+      Before the final independent diagnosis, a quick checkpoint - explanations follow every
+      answer either way.
+
+  - type: choice
+    question: "Why does a DHCP client's initial Discover message use broadcast addressing?"
+    options:
+      - "Broadcast is always faster than unicast"
+      - "The client doesn't yet have an IP address, and doesn't yet know the DHCP server's address, so it can't address anything specifically"
+      - "DHCP requires broadcast for every single message in its lifecycle"
+      - "Broadcast is required by the Wi-Fi standard, not DHCP"
+    correct: 1
+    explanation: "The client is in a genuine chicken-and-egg situation - no address of its own, no known destination - broadcast is the only way to reach a server it doesn't know the location of yet. Later DHCP messages don't always need broadcast, since more information becomes available."
+
+  - type: choice
+    question: "Why does DHCP Request exist as a separate step from Offer, instead of the client just using an offer immediately?"
+    options:
+      - "It doesn't serve any real purpose"
+      - "It lets the client explicitly confirm its choice, especially useful when multiple servers made offers, so other servers know their offer wasn't selected"
+      - "It's required so the server can verify the client's Wi-Fi password"
+      - "Request always comes before Discover, not after Offer"
+    correct: 1
+    explanation: "You saw this directly in the multiple-offers puzzle - Request is how the client communicates its selection, letting non-selected servers release their tentatively-reserved addresses."
+
+  - type: choice
+    question: "A device shows IP address 169.254.12.34, no gateway, no DNS. What does this suggest?"
+    options:
+      - "The Wi-Fi hardware itself is broken"
+      - "Normal DHCP-based configuration did not succeed, and the device fell back to a link-local address - though the specific underlying cause still needs investigation"
+      - "This is a completely normal, correctly-functioning configuration"
+      - "The device is configured with a static IP address"
+    correct: 1
+    explanation: "169.254.x.x (APIPA/link-local) is a strong troubleshooting clue, not a diagnosis by itself - the actual cause (server down, pool exhausted, relay missing, etc.) still has to be investigated."
+
+  # ===========================================================================
+  # FINAL CHALLENGE - INDEPENDENT DIAGNOSIS
+  # ===========================================================================
+  - type: visualization
+    title: "Something's wrong"
+    component: dhcp_failure_lab
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dhcp_failure_mystery
+      section: failure_intro
+
+  - type: visualization
+    title: "Guided investigation"
+    component: dhcp_failure_lab
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dhcp_failure_guided
+      section: guided_investigation
+
+  - type: challenge
+    title: "Diagnose the DHCP Failure"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      A student can connect to campus Wi-Fi but cannot reach the Internet. Investigate using the
+      DHCP message log, server status, address pool, and relay configuration - in whatever order
+      you choose - before diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-highlighted - inspect the evidence yourself."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: dhcp_failure_lab
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dhcp_failure_final
+      section: final_challenge
+
+  # ===========================================================================
+  # CLI DIAGNOSTIC MODE - THE SAME KIND OF INVESTIGATION, VIA TERMINAL
+  # ===========================================================================
+  - type: text
+    title: "One More Way to Investigate"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 5
+    content: >
+      You just diagnosed a phone problem using the visual tools built throughout this puzzle.
+      Earlier, you also used a real terminal to check `ipconfig` and `ping` a gateway - now put
+      that skill to the real test.
+
+
+      **📱 INCIDENT — "My Phone Says Connected"**
+
+
+      A new phone joins the home Wi-Fi. Wi-Fi shows connected. The Internet doesn't work.
+
+
+      > "Find out what's wrong, and explain how you know."
+
+
+      This time, the investigation happens entirely through the terminal - `ipconfig`, `ping`,
+      `nslookup`, `route print`, `arp -a`, and anything else available. Choose **Practice Mode**
+      if you'd like hints and starter suggestions along the way, or **Challenge Mode** for a
+      stricter, scored attempt.
+
+  - type: visualization
+    title: "Diagnostic Mode Challenge"
+    component: cli_challenge
+    require_completion: true
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: dhcp_cli_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: DHCP Fundamentals and DORA"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A consolidated reference for this puzzle's core concepts.
+    sections:
+      - title: "DHCP fundamentals"
+        content: >
+          **DHCP (Dynamic Host Configuration Protocol)** lets a device (the **client**) obtain
+          network configuration automatically from a **DHCP server** - which can run as a service
+          on a router, firewall, dedicated server, or other appliance, not necessarily dedicated
+          hardware.
+      - title: "DORA"
+        content: >
+          **Discover** (client broadcasts, looking for any server) → **Offer** (a server proposes
+          configuration) → **Request** (client confirms its chosen offer) → **ACK** (server
+          confirms the lease). Initial Discover commonly uses broadcast addressing since the client
+          lacks the information for normal unicast communication yet - not every message in DHCP's
+          full lifecycle behaves the same way.
+      - title: "Transport"
+        content: >
+          DHCPv4 commonly uses UDP, with the server listening on port **67** and the client on port
+          **68**.
+
+  - type: concept
+    title: "📚 Reference: Pools, Leases, and Relay"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Reference material for address management and cross-subnet DHCP.
+    sections:
+      - title: "Pool / scope and leases"
+        content: >
+          A **pool** (or **scope**) is the specific address range an administrator designates for
+          DHCP, chosen within (not necessarily equal to) the full subnet. A **lease** is a
+          time-bound assignment - at **T1**, the client attempts renewal with the original server;
+          if unsuccessful, at **T2** it attempts broader **rebinding** with any server; if the
+          lease still expires, the address is no longer valid and DORA must restart.
+      - title: "Reservation"
+        content: >
+          Ties a specific address to a specific device (by MAC address) on the server, so that
+          device always receives the same address through normal DHCP - distinct from a static IP,
+          since the device remains a full DHCP client with a real, expiring lease.
+      - title: "DHCP relay"
+        content: >
+          Routers generally don't forward ordinary broadcast traffic between subnets - a **relay
+          agent** (often running on the router itself) receives DHCP broadcasts from clients and
+          re-sends them as unicast directly to a configured DHCP server, enabling centralized DHCP
+          across multiple subnets.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "📱 My Phone Says Connected... So Why Is Nothing Loading?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A dedicated correction for beliefs this puzzle directly contradicts.
+    sections:
+      - title: "\"Connecting to Wi-Fi automatically gives me an IP address\""
+        content: "**Not necessarily.** Wi-Fi association (the link-layer connection) and IP configuration are separate processes - exactly the mystery this entire puzzle investigated."
+      - title: "\"Wi-Fi gives me my IP address\""
+        content: "**Not directly.** The Wi-Fi access point handles the wireless link; IP configuration is a separate process (normally DHCP) that happens *after* the phone has already joined the Wi-Fi network."
+      - title: "\"DHCP always uses broadcast\""
+        content: "**Not universally**, throughout DHCP's entire lifecycle. Initial discovery commonly uses broadcast; later behavior can differ depending on state and network."
+      - title: "\"The DHCP server must be a dedicated physical server\""
+        content: "**False.** It commonly runs as a service on a router, firewall, or other appliance."
+      - title: "\"DHCP and DNS are the same thing\""
+        content: "**False.** DHCP provides configuration (including, often, which DNS server to use) - DNS itself is a separate name-resolution system."
+      - title: "\"DHCP gives a device Internet access\""
+        content: "**Not directly.** DHCP provides configuration; actual Internet access depends on the configured network and upstream services actually working."
+      - title: "\"DHCP is the Internet\""
+        content: "**False.** DHCP is a local configuration protocol - it hands a device the settings needed to *attempt* communication. It has no direct involvement in whether the wider Internet connection itself is working."
+      - title: "\"DHCP reservation is the same as static IP configuration\""
+        content: "**Not exactly.** A reservation still uses the full DHCP process with a real lease; a static IP is configured directly on the device with DHCP never involved."
+      - title: "\"Static IP is always better\""
+        content: "**False.** Static addressing gives predictability, useful for some infrastructure roles - but for ordinary client devices like phones and laptops, DHCP's automatic, centrally-managed configuration is generally far more practical, not inferior."
+      - title: "\"169.254.x.x means the Wi-Fi is broken\""
+        content: "**Not necessarily.** It's a troubleshooting clue about IPv4 configuration specifically, not proof that the wireless connection itself has any problem."
+      - title: "\"DHCP relay is just another router\""
+        content: "**Not exactly.** A relay performs a specific forwarding role for DHCP messages - a router doesn't automatically do this without relay functionality specifically configured."
+
+  - type: completion
+    title: "DHCP Configuration Puzzle Complete"
+    content: >
+      ✓ DHCP purpose and the client/server model
+
+      ✓ Discover, Offer, Request, ACK
+
+      ✓ Address pools and allocation
+
+      ✓ Leases, renewal, and T1/T2
+
+      ✓ DHCP relay
+
+      ✓ Reservations and static vs. DHCP
+
+      ✓ DHCP options
+
+      ✓ DHCPv4 vs. DHCPv6
+
+      ✓ Independently diagnosing a real DHCP failure
+
+
+      Your device now knows how to configure itself. But configuration is only one part of network
+      connectivity. The next question is: how does a private device communicate with the wider
+      Internet?
+    next_action: "Continue to the next learning experience when you're ready."

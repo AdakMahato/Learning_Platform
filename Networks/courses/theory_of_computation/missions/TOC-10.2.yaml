@@ -1,0 +1,111 @@
+id: TOC-10.2
+type: lab
+arc: Arc 10 — Build the Rules
+experience_number: '10.2'
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: Anatomy of a Grammar
+short_description: Now that you've built strings by hand, let's name every moving piece and see exactly how this is more general than Arc 5's grammars.
+difficulty: intermediate
+estimated_time: 30
+prerequisites:
+  - TOC-10.1
+objectives:
+  - Formally define G = (V, Sigma, P, S) - nonterminals, terminals, productions, start symbol.
+  - Inspect a production's left-hand side and right-hand side directly.
+  - Contrast Arc 5's restricted right-linear form (A -> 0B) against this arc's general CFG form (S -> 0S1).
+  - See that a general CFG allows multiple nonterminals in one production's right-hand side.
+concepts:
+  - Nonterminal
+  - Terminal
+  - Production
+  - Start Symbol
+  - Right-Linear Grammar
+stages:
+  - type: visualization
+    title: "Naming What You Already Built"
+    component: grammar_anatomy_inspector
+    require_completion: true
+    config:
+      mode: name_the_parts
+      instance_id: toc102_parts
+
+  - type: visualization
+    title: "Classify Every Symbol"
+    component: grammar_anatomy_inspector
+    require_completion: true
+    config:
+      mode: terminals_vs_nonterminals
+      instance_id: toc102_tvn
+
+  - type: visualization
+    title: "The Start Symbol"
+    component: grammar_anatomy_inspector
+    require_completion: true
+    config:
+      mode: start_symbol_role
+      instance_id: toc102_startrole
+
+  - type: visualization
+    title: "Inspecting a Production"
+    component: grammar_anatomy_inspector
+    require_completion: true
+    config:
+      mode: production_shape
+      instance_id: toc102_prodshape
+
+  - type: visualization
+    title: "Assembling G = (V, Sigma, P, S)"
+    component: grammar_anatomy_inspector
+    require_completion: true
+    config:
+      mode: formal_tuple_assembly
+      instance_id: toc102_tuple
+
+  - type: visualization
+    title: "Recalling Arc 5's Grammar"
+    component: grammar_anatomy_inspector
+    require_completion: true
+    config:
+      mode: recall_right_linear_form
+      instance_id: toc102_recall
+
+  - type: visualization
+    title: "Two Shapes, Side by Side"
+    component: grammar_anatomy_inspector
+    require_completion: true
+    config:
+      mode: contrast_with_right_linear
+      instance_id: toc102_contrast
+
+  - type: visualization
+    title: "Even More General"
+    component: grammar_anatomy_inspector
+    require_completion: true
+    config:
+      mode: beyond_one_nonterminal
+      instance_id: toc102_beyond
+
+  - type: visualization
+    title: "The Formal Definition"
+    component: grammar_anatomy_inspector
+    require_completion: true
+    config:
+      mode: formalize_definition
+      instance_id: toc102_formalize
+
+  - type: completion
+    title: "Anatomy of a Grammar — Complete"
+    content: >
+      ✓ Formally defined G = (V, Sigma, P, S)
+
+
+      ✓ Inspected a production's LHS and RHS
+
+
+      ✓ Contrasted right-linear grammars against general CFGs
+
+
+      ✓ Saw that a CFG allows multiple nonterminals per production
+
+      Now that you know the pieces, let's watch a derivation grow one rule at a time.

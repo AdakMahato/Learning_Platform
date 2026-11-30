@@ -1,0 +1,109 @@
+id: CAX-13.2
+type: capstone
+arc: "Arc 13 — ATLAS: Build, Break, Diagnose & Optimize a Computer"
+experience_number: "13.2"
+experience_index_in_arc: 2
+experience_count_in_arc: 8
+title: "Make It Run, Then Break It"
+short_description: "Run a real 14-instruction program on ATLAS and establish the correct baseline. Then diagnose four genuinely different functional faults - ALU/control, addressing, branch/PC, and stack/call-return - each from evidence alone."
+difficulty: advanced
+estimated_time: 75
+prerequisites:
+  - CAX-13.1
+objectives:
+  - Execute a real teaching program (SUM_ARRAY) on ATLAS and establish its correct expected result.
+  - Diagnose an ALU/control-signal fault from evidence, repair the actual corrupted instruction word, and verify.
+  - Diagnose an addressing fault, repair it, and verify.
+  - Diagnose a branch/PC fault, repair it, and verify.
+  - Diagnose a stack/call-return fault by inspecting the actual corrupted return-address value, repair it, and verify.
+  - Begin the ATLAS Repair Ledger with real diagnostic reasoning.
+concepts:
+  - ALU
+  - Program Counter (PC)
+  - Conditional Branch
+  - Procedure Call
+  - Return Address
+  - Stack Pointer (SP)
+stages:
+  - type: text
+    title: "Phase 2: Make It Run"
+    content: >
+      ATLAS is about to execute a real program: initialize an array pointer, count, and accumulator; CALL a
+      subroutine that loops through 4 array elements; accumulate their sum; STORE the result; HALT. Establish the
+      correct baseline before anything is broken.
+
+  - type: visualization
+    title: "Run SUM_ARRAY"
+    component: atlas_execution_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_2_exec
+      mode: program_execution
+
+  - type: text
+    title: "Phase 3: Functional Diagnosis"
+    content: >
+      Four genuinely different faults are hiding in small standalone instruction sequences. Each fault is a real,
+      different instruction WORD (or, for the stack fault, a genuinely corrupted return-address value) - ATLAS
+      executes it completely faithfully. You will not be told which subsystem is responsible until you've gathered
+      the evidence yourself.
+
+  - type: visualization
+    title: "Functional Fault F1 - ALU / Control"
+    component: atlas_execution_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_2_f1
+      mode: fault_f1
+
+  - type: visualization
+    title: "Functional Fault F2 - Addressing"
+    component: atlas_execution_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_2_f2
+      mode: fault_f2
+
+  - type: visualization
+    title: "Functional Fault F3 - Branch / PC"
+    component: atlas_execution_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_2_f3
+      mode: fault_f3
+
+  - type: visualization
+    title: "Functional Fault F4 - Call / Return / Stack"
+    component: atlas_execution_lab
+    require_completion: true
+    config:
+      instance_id: atlas13_2_f4
+      mode: fault_f4
+
+  - type: visualization
+    title: "ATLAS Repair Ledger"
+    component: atlas_repair_ledger
+    require_completion: true
+    config:
+      instance_id: atlas13_ledger
+      mode: log
+      min_entries: 1
+      title: "Record at least one of the four faults you just repaired: symptom, evidence, hypothesis, diagnosis, repair, verification, and measured effect."
+
+  - type: completion
+    title: "Four Faults, Four Real Repairs"
+    content: >
+      ✓ Established ATLAS's correct baseline result for SUM_ARRAY
+
+      ✓ Diagnosed and repaired an ALU/control-signal fault from evidence alone
+
+      ✓ Diagnosed and repaired an addressing fault
+
+      ✓ Diagnosed and repaired a branch/PC fault
+
+      ✓ Diagnosed and repaired a stack/call-return fault from a genuinely corrupted return address
+
+      ✓ Began the ATLAS Repair Ledger
+
+      ATLAS now produces correct results again - but is it fast? Continuing this investigation:
+      **Where Are the Cycles Going?**

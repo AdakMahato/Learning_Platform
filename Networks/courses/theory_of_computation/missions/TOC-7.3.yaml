@@ -1,0 +1,128 @@
+id: TOC-7.3
+type: investigation
+arc: Arc 7 — When Memory Runs Out
+experience_number: '7.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 6
+title: What Must a State Remember?
+short_description: The conceptual center of the arc. Build the Future Behavior Matrix and the witness/separator finder, then assemble the full collision-to-contradiction chain.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-7.2
+objectives:
+  - State the same-state constraint precisely and connect it to determinism.
+  - Build and read a Future Behavior Matrix (prefixes x suffixes -> accept/reject).
+  - Use a bounded separator search correctly, without over-claiming equivalence.
+  - Assemble the causal chain from collision to contradiction.
+concepts:
+  - Future Behavior
+  - Separating Suffix
+  - Witness
+  - Contradiction
+stages:
+  - type: visualization
+    title: "If Two Histories Share a State..."
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: same_state_and_examples
+      instance_id: toc73_samestate
+
+  - type: visualization
+    title: "A Prefix's Future Behavior Profile"
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: future_behavior_profile
+      instance_id: toc73_profile
+
+  - type: visualization
+    title: "The Future Behavior Matrix"
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: compare_profiles
+      instance_id: toc73_compareprofiles
+
+  - type: visualization
+    title: "The Witness Finder"
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: witness_finder
+      instance_id: toc73_witnessfinder
+
+  - type: visualization
+    title: "Choose a Separating Suffix"
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: choose_separator
+      instance_id: toc73_chooseseparator
+
+  - type: visualization
+    title: "No Short Witness Found"
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: no_short_witness
+      instance_id: toc73_noshortwitness
+
+  - type: visualization
+    title: "Many Prefixes, Finite States"
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: pigeonhole_pressure
+      instance_id: toc73_pigeonhole
+
+  - type: visualization
+    title: "The Contradiction Chain"
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: collision_separator_sequence
+      instance_id: toc73_sequence
+
+  - type: visualization
+    title: "Reverse-Engineer the Required Memory"
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: reverse_engineer_memory
+      instance_id: toc73_reverse
+
+  - type: visualization
+    title: "Classify: Compressible or Not?"
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: classify_compressible
+      instance_id: toc73_classify
+
+  - type: visualization
+    title: "Formal Synthesis"
+    component: future_behavior_explorer
+    require_completion: true
+    config:
+      mode: formal_synthesis_bridge
+      instance_id: toc73_synthesis
+
+  - type: completion
+    title: "What Must a State Remember? — Complete"
+    content: >
+      ✓ Established that sharing a state forces identical future behavior
+
+
+      ✓ Built and read the Future Behavior Matrix over real prefixes and suffixes
+
+
+      ✓ Used a bounded separator search correctly, never claiming "equivalent" from silence
+
+
+      ✓ Assembled the full collision-to-contradiction chain
+
+      Recall Arc 6: states merge when no future distinguishes them. Now ask the inverse question - what if a
+      language requires arbitrarily many histories to remain distinguishable? Mission 7.4 investigates which
+      kinds of information create that pressure.

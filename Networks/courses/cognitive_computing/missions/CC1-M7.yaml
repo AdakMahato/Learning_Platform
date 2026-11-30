@@ -1,0 +1,112 @@
+id: CC1-M7
+type: puzzle
+arc: "Arc 1 — From Signal to Decision"
+experience_number: '1.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: "The XOR Trick"
+short_description: Try to separate four points with one straight line, prove from the labels that it cannot be done, then run a small hand-built hidden-layer network that gets all four right.
+difficulty: intermediate
+estimated_time: 14
+objectives:
+  - Show that no single linear threshold unit represents XOR, using the four inequalities.
+  - Execute a two-hidden-unit ReLU network on all four XOR inputs.
+  - Explain why the hidden layer's representation makes the classes separable.
+  - Distinguish a representational demonstration from a training algorithm.
+stages:
+  - type: visualization
+    design_id: CC1-M7-S1
+    title: "Four points, one impossible line"
+    component: cc1_xor_lab
+    require_completion: true
+    config:
+      mode: linear_separation
+      view: line
+      intro: >
+        XOR is 1 when exactly one input is 1. Its two class-1 points sit on opposite corners. Use the sliders to place one straight line; the plot marks every misclassified point and the table updates with your parameters.
+  - type: visualization
+    design_id: CC1-M7-S2
+    title: "What a single neuron can draw"
+    component: cc1_xor_lab
+    require_completion: true
+    config:
+      mode: linear_separation
+      view: zero_locus
+      intro: >
+        A unit with two inputs decides by the sign of z = w₁x₁ + w₂x₂ + b. The places where z = 0 form **one** straight line. Select a corner and compute its z yourself from your own parameters.
+  - type: visualization
+    design_id: CC1-M7-S3
+    title: "Find the counterexample"
+    component: cc1_xor_lab
+    require_completion: true
+    config:
+      mode: linear_separation
+      view: counterexample
+      intro: >
+        This unit gets exactly one point wrong. What happens if you slide its line just far enough to fix that point?
+  - type: visualization
+    design_id: CC1-M7-S4
+    title: "A guided impossibility argument"
+    component: cc1_xor_lab
+    require_completion: true
+    config:
+      mode: linear_separation
+      view: proof
+      intro: >
+        Experiments suggest the limitation; an argument *proves* it. Turn each XOR label into an inequality, then combine them. This is a claim about **one linear threshold unit**, not about neural networks in general.
+  - type: visualization
+    design_id: CC1-M7-S5
+    title: "Add a hidden representation"
+    component: cc1_xor_lab
+    require_completion: true
+    config:
+      mode: xor_network
+      view: hidden
+      intro: >
+        Two hidden ReLU units are given the same sum x₁ + x₂ with different offsets. The output layer will see their activations instead of the raw inputs. Step through the four inputs and watch where each lands in the hidden space.
+  - type: visualization
+    design_id: CC1-M7-S6
+    title: "The XOR network executes"
+    component: cc1_xor_lab
+    require_completion: true
+    config:
+      mode: xor_network
+      view: execute
+      intro: >
+        The hidden values are known. Compute the output layer yourself - the logit, the sigmoid score and the class - and compare with the truth table.
+  - type: visualization
+    design_id: CC1-M7-S7
+    title: "Compare representational power"
+    component: cc1_xor_lab
+    require_completion: true
+    config:
+      mode: xor_network
+      view: compare
+      intro: >
+        Toggle between the best a single linear unit can do and the hidden-layer network's actual score surface. Both are computed, not drawn by hand.
+  - type: visualization
+    design_id: CC1-M7-S8
+    title: "Transfer"
+    component: cc1_xor_lab
+    require_completion: true
+    config:
+      mode: xor_network
+      view: transfer
+      intro: >
+        Explain the limitation in your own terms and trace one XOR row that you have not computed yet.
+  - type: completion
+    title: "Why a Hidden Layer Matters"
+    content: >
+      ✓ One linear threshold unit cannot represent XOR - the four inequalities contradict each other
+
+
+      ✓ A hidden layer with a nonlinearity changes the representation so one more unit can separate the classes
+
+
+      ✓ The network shown is a **hand-specified construction**, not a trained solution
+
+
+      ✓ Matching four rows is not evidence of generalisation, and a hidden layer does not solve every task
+
+
+      *Now collect what you can truthfully say about this model into a handover.*

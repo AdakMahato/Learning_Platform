@@ -1,0 +1,118 @@
+id: CC-13.1
+type: investigation
+arc: Arc 13 — Finding What the Program Needs
+experience_number: '13.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: "The Missing Information"
+short_description: "Arc 12 optimized one block at a time. Here a read depends on which path ran: see why a local window cannot answer, learn what a definition, a use and an analysis fact are, and build a first fact map."
+difficulty: advanced
+estimated_time: 75
+objectives:
+  - "See that a whole-program question cannot be answered inside one block."
+  - "Mark definitions and uses by variable identity and link uses to definitions."
+  - "Separate a static fact from the values of one run, and build a fact map over a small graph."
+concepts:
+  - Program Analysis
+  - Static Analysis
+  - Analysis Fact
+  - Variable Definition
+  - Variable Use
+  - Definition Identity
+  - Use-Def Chain
+  - Iterative Analysis
+stages:
+  - type: visualization
+    title: "Local Isn't Enough"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: local_isnt_enough
+
+  - type: visualization
+    title: "One Block, Many Paths"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: one_block_many_paths
+
+  - type: visualization
+    title: "Meet the Analysis Fact"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: meet_analysis_fact
+
+  - type: visualization
+    title: "Definitions and Uses"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: definitions_and_uses
+
+  - type: visualization
+    title: "Mark the Definitions"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: mark_definitions
+
+  - type: visualization
+    title: "Mark the Uses"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: mark_uses
+
+  - type: visualization
+    title: "Build the First Def-Use Links"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: build_first_links
+
+  - type: visualization
+    title: "Static Facts vs Runtime Values"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: static_vs_runtime
+
+  - type: visualization
+    title: "What Could Reach Here?"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: what_could_reach_here
+
+  - type: visualization
+    title: "What Might Be Needed Later?"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: what_might_be_needed_later
+
+  - type: visualization
+    title: "Why One Walk Fails"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: why_one_walk_fails
+
+  - type: visualization
+    title: "The Analysis Problem"
+    component: cc_arc13_m1_missing_information
+    require_completion: true
+    config:
+      mode: the_analysis_problem
+
+  - type: completion
+    title: "The Missing Information: Complete"
+    content: >
+      ✓ You saw why one block cannot answer a whole-program question.
+
+      ✓ You marked definitions and uses by identity and linked uses to definitions.
+
+      ✓ You built a fact map over a small control-flow graph.
+
+      Next: The next mission asks where a value could have come from.

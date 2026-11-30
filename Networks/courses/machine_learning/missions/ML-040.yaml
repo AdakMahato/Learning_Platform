@@ -1,0 +1,88 @@
+id: ML-040
+
+type: puzzle
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Garbage In, Model Out"
+
+short_description: "age = -12. distance_km = 9999. What do you do, and what happens if you don't?"
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Recognize values that violate domain rules and understand their effect on summary statistics."
+  - "Avoid the shortcut 'anything unusual should be removed' in favor of investigating what a rule violation actually means."
+
+concepts:
+  - "Invalid values"
+
+stages:
+  - type: text
+    title: "Four Impossible Values"
+    content: >
+      This delivery dataset has rows where the numbers simply can't be true:
+
+
+      `age = -12` · `distance_km = 9999` · `delivery_time = -40` · `order_value = -500`
+
+
+      None of these can exist in reality. But "impossible" doesn't automatically mean "delete."
+
+  - type: visualization
+    title: "Decide Row by Row"
+    component: ml_invalid_value_lab
+    require_completion: true
+    config:
+      instance_id: ml040_invalid
+      summary_column: "value"
+      rows:
+        - {id: "age_row", label: "Customer age", column: "age", value: -12}
+        - {id: "distance_row", label: "Delivery distance", column: "distance_km", value: 9999}
+        - {id: "time_row", label: "Delivery time", column: "delivery_time", value: -40}
+        - {id: "value_row", label: "Order value", column: "order_value", value: -500}
+
+  - type: concept
+    title: "Not \"Delete Anything Unusual\""
+    content: >
+      It's tempting to say: "anything strange gets removed." That's too blunt a rule.
+    sections:
+      - title: "What a violation might actually mean"
+        content: >
+          `age = -12` is probably a typo or a sign-flip bug (maybe it should be 12, or maybe the
+          field got corrupted). `distance_km = 9999` might be a sensor error - or it might be a
+          real but extreme long-haul delivery that got miscategorized. `delivery_time = -40` is
+          almost certainly a timestamp-subtraction bug. `order_value = -500` could be a refund
+          being logged in the same column as a purchase.
+      - title: "The actual rule"
+        content: >
+          Values that violate domain rules (an age can't be negative; a delivery can't take
+          negative time) need **investigation** - not an automatic verdict. Sometimes the fix is
+          correcting an obvious error (flip the sign). Sometimes it's understanding a legitimate
+          but unusual case (a genuinely long delivery). Sometimes it's discovering a data-pipeline
+          bug that needs fixing at the source, not just patching the symptom.
+
+  - type: question
+    question: "Which of the four values did you REMOVE, and which did you CORRECT or INVESTIGATE instead? Explain your reasoning for one of each."
+    feedback: >
+      There's no single required split here. Strong answers explain the *reasoning*: e.g.
+      correcting an obvious sign error (age = -12 → 12) versus investigating something that could
+      be a real edge case (distance_km = 9999 might be a genuinely long delivery, not junk) versus
+      removing a value with no plausible correction and no clear investigation path.
+
+  - type: completion
+    title: "YOU CAN NOW HANDLE INVALID VALUES"
+    content: >
+      ✓ Distinguished correction, investigation, and removal for values that break domain rules
+
+      ✓ Watched a live summary statistic react to each decision
+
+
+      Next: what happens when the same real-world category is spelled four different ways?
+
+
+      Next: **Same City, Four Names**

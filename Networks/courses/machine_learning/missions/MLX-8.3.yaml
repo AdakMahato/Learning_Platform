@@ -1,0 +1,293 @@
+id: MLX-8.3
+
+type: investigation
+
+arc: "Arc 8 — The Complete Workflow"
+
+experience_number: "8.3"
+
+experience_index_in_arc: 3
+
+experience_count_in_arc: 6
+
+title: "What Should We Do With This Data?"
+
+short_description: "You know what's wrong with ShopFast's data. Now decide what to actually DO about every piece of it, in the right order."
+
+difficulty: advanced
+
+estimated_time: 55
+
+prerequisites: []
+
+objectives:
+  - "Decide, with reasoning, which columns to use, exclude, or investigate for a specific formulation."
+  - "Commit to a target/feature design before seeing whether it was the intended one."
+  - "Choose an encoding and a scaling strategy and justify each choice against the alternative."
+  - "Run a real, leakage-safe train/test split, using stratify where the target is imbalanced."
+  - "Build a majority-class baseline and explain why the pipeline must earn its complexity over it."
+
+concepts:
+  - "Feature selection"
+  - "Target design"
+  - "Encoding"
+  - "Scaling"
+  - "Preprocessing leakage"
+  - "Baseline"
+
+stages:
+  - type: text
+    title: "From Understanding to Preparing"
+    content: >
+      You've audited ShopFast's data. Now: turn that understanding into decisions. This investigation
+      assumes the classification formulation from earlier - predicting `delivery_status` (late/on-time) -
+      since that's the question ShopFast actually asked.
+
+  - type: visualization
+    title: "Feature Decision Board"
+    component: ml_feature_selector
+    require_completion: true
+    config:
+      instance_id: ml083_features
+      show_counts: true
+      require_reasoning: true
+      features:
+        - {name: order_id, description: "Uniquely identifies each order - no repeatable pattern across rows."}
+        - {name: customer_id, description: "Identifies the customer - could be a feature if a customer's history matters, or just an identifier if not."}
+        - {name: region, description: "Where the order is being delivered."}
+        - {name: device, description: "What device the order was placed from."}
+        - {name: category, description: "Product category ordered."}
+        - {name: order_value, description: "Total dollar value of the order."}
+        - {name: distance, description: "Distance from warehouse to delivery address."}
+        - {name: promised_days, description: "Days ShopFast promised at checkout."}
+        - {name: age, description: "Customer's age."}
+        - {name: actual_delivery_days, description: "How long the delivery actually took, start to finish."}
+        - {name: post_delivery_rating, description: "Customer's star rating, submitted after delivery."}
+        - {name: delivery_status, description: "Whether the delivery was late or on-time - the target."}
+
+  - type: question
+    question: "You marked order_id and customer_id 'Exclude' or 'Investigate' rather than an automatic blanket 'all identifiers are useless.' What would make customer_id worth investigating rather than dropping outright?"
+    feedback: >
+      If ShopFast has REPEAT customers with delivery history, customer_id could stand in for something
+      real (e.g. a customer's typical region or order pattern) once properly aggregated into features -
+      using the raw ID directly as a feature is still wrong (the model would just memorize IDs), but the
+      identity behind it isn't automatically worthless. This is the same nuance from Arc 2 and Arc 3: "usually
+      not useful as-is" is not the same claim as "always useless."
+
+  - type: text
+    title: "Commit to a Target Before Seeing the Answer"
+    content: "For 'will this delivery be late?' - commit to X and y before the next stage confirms it."
+  - type: choice
+    question: "Which is y, and which columns belong in X?"
+    options:
+      - "y = delivery_status. X = region, device, category, order_value, distance, promised_days, age (NOT actual_delivery_days or post_delivery_rating)"
+      - "y = actual_delivery_days. X = everything else including delivery_status"
+      - "y = delivery_status. X = everything else, including actual_delivery_days and post_delivery_rating"
+    correct: 0
+    feedback_correct: >
+      Right - actual_delivery_days and post_delivery_rating are exactly the two illegal-at-prediction-time
+      columns from the last investigation. Including either in X would let the model peek at outcome
+      information no one would actually have at order time.
+    feedback_incorrect: >
+      y must be delivery_status (that's what's being predicted). X should exclude actual_delivery_days and
+      post_delivery_rating specifically because they don't exist yet at order time - including them would
+      be leakage, not a legitimate feature.
+
+  - type: text
+    title: "Cleaning Decisions, With Justification"
+    content: "For each issue found in the last investigation, record the action you're taking and why - not just what's wrong."
+  - type: visualization
+    title: "Cleaning Decision Log"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: ml083_cleaning
+      mode: log
+      labels: {decision: "Issue", reason: "Action", evidence: "Justification", risk: "What if I did nothing?"}
+      min_entries: 4
+
+  - type: concept
+    title: "Encoding the Categorical Columns"
+    content: "region, device, and category all need to become numbers before most models can use them."
+  - type: visualization
+    title: "The Wrong Way First"
+    component: ml_encoding_lab
+    require_completion: true
+    config:
+      instance_id: ml083_encode_bad
+      section: bad
+  - type: question
+    question: "North=1, South=2, East=3, West=4. What problem does this specific encoding create that one-hot encoding avoids?"
+    feedback: >
+      It invents a false ORDER and false DISTANCE relationship (West − North = 3, as if West were "3 more"
+      than North, or East were "between" North and South) - regions have no natural ranking, so a model
+      using these numbers directly could learn spurious relationships based purely on which number a
+      region happened to be assigned.
+  - type: visualization
+    title: "One-Hot Encoding"
+    component: ml_encoding_lab
+    require_completion: true
+    config:
+      instance_id: ml083_encode_good
+      section: onehot
+
+  - type: concept
+    title: "Should We Scale?"
+    content: "order_value ranges roughly $20-$1250+. distance ranges roughly 3-35. age ranges roughly 20-60. items ranges 1-6."
+  - type: visualization
+    title: "Compare the Raw Ranges"
+    component: ml_scale_compare
+    require_completion: true
+    config:
+      instance_id: ml083_scale_compare
+      section: compare
+      columns: [value, distance, age, items]
+      rows:
+        - {value: 89.99, distance: 5, age: 34, items: 2}
+        - {value: 150.00, distance: 22, age: 52, items: 4}
+        - {value: 32.10, distance: 3, age: 45, items: 3}
+        - {value: 210.00, distance: 6, age: 39, items: 1}
+        - {value: 60.25, distance: 28, age: 23, items: 2}
+        - {value: 175.00, distance: 15, age: 29, items: 3}
+  - type: visualization
+    title: "Scale, or Not?"
+    component: ml_scale_compare
+    require_completion: true
+    config:
+      instance_id: ml083_scale_scenarios
+      section: scenarios
+      scenarios:
+        - {id: sc1, text: "You're about to fit LogisticRegression, which is sensitive to feature scale, on order_value ($20-1250) and age (20-60) together.", answer: standardization}
+        - {id: sc2, text: "A colleague says 'just always scale everything, it never hurts.' Is that right for a model like this?", answer: standardization}
+        - {id: sc3, text: "You're about to build a simple lookup table that only ever splits on one raw threshold per feature (no distance or gradient math involved at all).", answer: neither}
+        - {id: sc4, text: "distance ranges 3-35 and you want to compare it directly against the [0,1]-scaled discount column on the same plot.", answer: normalization}
+  - type: question
+    question: "Is 'always scale' correct? Is 'never scale' correct?"
+    feedback: >
+      Neither extreme is correct. Distance-based and gradient-based methods (like the logistic regression
+      you're about to use) are sensitive to raw scale, so scaling genuinely matters for them. Methods that
+      only ever compare one raw feature against its own threshold at a time don't need it. The right answer
+      depends on the method being used - the same "no universal rule" lesson from Arc 3, applied here.
+
+  - type: text
+    title: "Split Before You Fit Anything"
+    content: "20 clean orders remain after removing the duplicate and the four invalid rows. Run the real split."
+  - type: visualization
+    title: "Run the Split"
+    component: ml_split_code_lab
+    require_completion: true
+    config:
+      instance_id: ml083_split
+      mode: run
+      ids: [O001, O002, O003, O004, O005, O006, O007, O008, O009, O010, O011, O012, O013, O014, O015, O016, O017, O018, O019, O020]
+      test_size: 0.2
+
+  - type: concept
+    title: "Supervised Path Confirmed"
+    content: >
+      Because this is a supervised formulation (a real target, delivery_status, exists), the split produces
+      X_train/X_test/y_train/y_test - four aligned pieces, not just a feature set. Had ShopFast instead
+      asked an unsupervised question ("group our customers"), there would be no y at all - just a feature
+      set, split (if at all) for a different purpose like checking cluster stability rather than testing
+      prediction accuracy.
+
+  - type: text
+    title: "8 of 20 Deliveries Are Late (40%)"
+    content: "Not a severe imbalance like Arc 5's fraud example, but not perfectly even either. Does an ordinary random split reliably preserve that 40%?"
+  - type: visualization
+    title: "Random vs. Stratified, on ShopFast's Real Labels"
+    component: ml_split_code_lab
+    require_completion: true
+    config:
+      instance_id: ml083_stratify
+      mode: stratified
+      ids: [O001, O002, O003, O004, O005, O006, O007, O008, O009, O010, O011, O012, O013, O014, O015, O016, O017, O018, O019, O020]
+      labels: [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0]
+  - type: question
+    question: "The ordinary random split above put ZERO late deliveries in the test set. Why does this matter for evaluating a classifier?"
+    feedback: >
+      A test set with zero examples of one class can't measure how well the model detects that class at
+      all - recall on 'late' would be mathematically undefined or trivially perfect-looking, telling you
+      nothing real. stratify=y fixed this by preserving the roughly 40% late rate in both train and test,
+      which is exactly why it's the right choice here, not an optional nicety.
+
+  - type: concept
+    title: "Preprocessing Leakage, One More Time"
+    content: >
+      **BAD:** fit the scaler on the full 20-row dataset, THEN split. **GOOD:** split first, fit the scaler
+      on the training rows only, then apply that same fitted transform to test.
+  - type: choice
+    question: "Which order is safe?"
+    options:
+      - "GOOD - split first, fit preprocessing on train only, apply consistently to test"
+      - "BAD - fit on everything first, it's more efficient"
+    correct: 0
+    feedback_correct: "Right - this is Arc 3's leakage rule, unchanged: anything learned from data (a mean, a scaling factor, an encoding) must be learned from training data only."
+    feedback_incorrect: "The BAD order lets the test set's distribution influence the transformation applied to training data - exactly the preprocessing leakage Arc 3 warned about. Split first, always."
+
+  - type: concept
+    title: "A Real sklearn.Pipeline"
+    content: >
+      Chaining preprocessing and modeling into one object keeps the split-then-fit order automatic and
+      hard to get wrong by accident.
+    sections:
+      - title: "The code"
+        content: "```python\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\npipe = Pipeline([\n    (\"scale\", StandardScaler()),\n    (\"model\", LogisticRegression())\n])\n\npipe.fit(X_train, y_train)\npredictions = pipe.predict(X_test)\n```"
+      - title: "What each piece means"
+        content: "Pipeline([...]) chains named steps in order. Calling pipe.fit(X_train, y_train) fits StandardScaler on X_train ONLY, transforms X_train, then fits LogisticRegression on the transformed result - all in one call. Calling pipe.predict(X_test) automatically applies the SAME already-fitted scaler to X_test before predicting - it is structurally impossible to accidentally refit the scaler on test data, which is exactly the leakage risk from the concept above."
+      - title: "Why this matters here"
+        content: "Every step you've done by hand this whole arc - split, then fit preprocessing on train, then apply it consistently - is what Pipeline enforces automatically. It isn't a new idea, just a safer way to write the idea you already understand."
+
+  - type: text
+    title: "The Baseline"
+    content: "12 of the 20 clean orders are on-time, 8 are late. A baseline that always predicts the majority class ('on-time') needs no model at all."
+  - type: question
+    question: "What accuracy would the 'always predict on-time' baseline achieve? Show the arithmetic."
+    feedback: >
+      12/20 = 0.60 = 60%. Any real classifier needs to clearly beat 60% accuracy (and, given Arc 5's lesson,
+      needs to do more than just match this on accuracy alone - it also needs genuine recall on the late
+      class, which the baseline gets 0% of) to be worth the effort of building and maintaining it.
+
+  - type: text
+    title: "Ready for Modeling?"
+    content: "X and y are defined. Categories are encoded. Scaling is decided. The split is done, correctly, with stratification. A baseline exists."
+  - type: choice
+    question: "READY FOR MODELING, or NOT READY? Justify your answer using the actual decisions made above."
+    options:
+      - "READY - target and features are leakage-free, categories are encoded, scaling is decided based on the method, the split is stratified, and a baseline exists"
+      - "NOT READY - more cleaning is always better, so keep investigating before doing anything else"
+    correct: 0
+    feedback_correct: >
+      Right - every necessary decision has been made and justified. Note the rejected option's own
+      reasoning: "more cleaning is always better" is a misconception in itself - at some point, further
+      investigation has diminishing returns and it's time to test the pipeline against real evidence.
+    feedback_incorrect: >
+      The pipeline IS ready: leakage-free target/features, an encoding decision, a scaling decision tied to
+      the method, a correctly stratified split, and a working baseline are exactly what "ready" requires.
+      "More cleaning is always better" is itself a misconception - endless investigation isn't automatically
+      virtuous.
+
+  - type: completion
+    title: "YOU CAN NOW TURN MESSY DATA INTO TRUSTWORTHY MODEL INPUT"
+    content: >
+      ✓ Made and justified use/exclude/investigate decisions for every column
+
+      ✓ Committed to X and y before confirmation, correctly excluding both leakage columns
+
+      ✓ Logged cleaning decisions with justification, not just problem identification
+
+      ✓ Chose one-hot encoding over an ordinal encoding that would have invented false structure
+
+      ✓ Rejected both "always scale" and "never scale" in favor of a method-dependent decision
+
+      ✓ Ran a real, reproducible split and confirmed stratification prevents an all-one-class test set
+
+      ✓ Read and explained a real sklearn.Pipeline instead of treating it as a black box
+
+      ✓ Established a 60% majority-class baseline before building anything more complex
+
+
+      The data is ready. Now you must decide what approach deserves to be tested.
+
+
+      Continuing this investigation: **Build, Compare, and Validate**

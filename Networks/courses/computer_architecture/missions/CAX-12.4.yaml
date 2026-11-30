@@ -1,0 +1,149 @@
+id: CAX-12.4
+type: investigation
+arc: Arc 12 — Two CPUs, One Machine
+experience_number: '12.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Make the Critical Section Safe
+short_description: A real lock, a genuinely broken non-atomic acquisition, test-and-set, compare-and-swap, and the race from 12.3 finally repaired and re-verified at 2.
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - CAX-12.3
+objectives:
+  - Define critical section and mutual exclusion, and explain why "just don't overlap" isn't a mechanism.
+  - Operate a real lock and observe genuine blocking when a second core attempts to acquire it.
+  - Construct the actual non-atomic acquisition sequence that produces a double-acquisition.
+  - Explain test-and-set and compare-and-swap as atomic primitives.
+  - Re-run the 12.3 counter program with synchronization applied and verify it reaches 2.
+  - Compute the fraction of a simplified critical-section/wait period spent waiting.
+  - Reject "atomic means fast" explicitly.
+concepts:
+  - Critical Section
+  - Synchronization
+  - Mutual Exclusion
+  - Lock
+  - Atomic Operation
+  - Test-and-Set
+  - Compare-and-Swap
+  - Lock Contention
+  - Synchronization Overhead
+stages:
+  - type: visualization
+    title: "The Critical Section"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_cs
+      mode: critical_section_intro
+
+  - type: visualization
+    title: "What If We Just Told Them Not to Overlap?"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_naive
+      mode: naive_idea_reveal
+
+  - type: visualization
+    title: "A Real Lock"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_lock
+      mode: lock_model_intro
+
+  - type: visualization
+    title: "Why the Acquisition Itself Must Be Atomic"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_atomic
+      mode: atomicity_demo
+
+  - type: visualization
+    title: "Test-and-Set: One Atomic Call"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_tas
+      mode: test_and_set_intro
+
+  - type: visualization
+    title: "Compare-and-Swap"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_cas
+      mode: compare_and_swap_intro
+
+  - type: visualization
+    title: "The Race, Repaired"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_repair
+      mode: race_repair_trace
+
+  - type: visualization
+    title: "A Spinning Lock Is Still Busy-Waiting"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_spin
+      mode: busy_waiting_callback
+
+  - type: visualization
+    title: "Lock Contention"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_contention
+      mode: lock_contention_lab
+
+  - type: visualization
+    title: "What Fraction of Time Is Spent Waiting?"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_numerical
+      mode: synchronization_numerical
+      critical_section_ns: 200
+      average_wait_ns: 300
+
+  - type: choice
+    question: "A simplified period has 200 ns of real work and 300 ns of waiting. What fraction of the total is spent waiting?"
+    options:
+      - "40%"
+      - "60%"
+      - "150%"
+    correct: 1
+    explanation: "300 / (200+300) = 300/500 = 0.60 = 60%. High waiting means synchronization is limiting useful parallel progress in this simplified model."
+
+  - type: visualization
+    title: "Atomic ≠ Fast"
+    component: synchronization_lab
+    require_completion: true
+    config:
+      instance_id: cax12_4_notfast
+      mode: atomic_not_fast_misconception
+
+  - type: completion
+    title: "The Critical Section Is Now Safe"
+    content: >
+      ✓ Defined critical section and mutual exclusion
+
+      ✓ Operated a real lock and observed genuine blocking
+
+      ✓ Constructed the actual broken non-atomic acquisition sequence
+
+      ✓ Explained test-and-set and compare-and-swap
+
+      ✓ Re-verified the 12.3 counter program now reaches 2 under synchronization
+
+      ✓ Computed a waiting-fraction numerical
+
+      ✓ Rejected "atomic means fast"
+
+      We just gave both cores a private cache. Can both caches safely keep their own copy of the same shared value?
+      Continuing this investigation: **Now Give Each CPU a Cache**.

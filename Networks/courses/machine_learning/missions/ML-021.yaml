@@ -1,0 +1,75 @@
+id: ML-021
+
+type: story
+
+section: "Arc 2 — The Language of Data"
+
+title: "Open the Dataset"
+
+short_description: "Before DashDrop builds another model, the manager wants you to actually understand the data."
+
+difficulty: beginner
+
+estimated_time: 15
+
+prerequisites: []
+
+objectives:
+  - "Correctly distinguish a row (observation) from a column (variable) in a real table."
+  - "Correctly count the number of observations in a dataset without confusing it with the number of variables."
+
+concepts:
+  - "Dataset"
+  - "Observation"
+  - "Variable"
+  - "Count"
+
+stages:
+  - type: text
+    title: "Welcome to Arc 2"
+    content: >
+      Arc 1 answered what it means for a model to learn and generalize. Arc 2 asks a more basic
+      question: **what exactly is inside the data a model learns from?**
+
+
+      DashDrop's operations manager puts it directly: **"Before we build another model, I want
+      you to understand the data we're giving it."**
+
+
+      You open `deliveries.csv`.
+
+  - type: visualization
+    title: "Click a row, click a column"
+    component: ml_data_table
+    require_completion: true
+    config:
+      instance_id: ml021_table
+
+  - type: concept
+    title: "Rows and Columns, Named"
+    content: >
+      You've now pointed at both kinds of "slice" through the table - time to attach the real
+      vocabulary.
+    sections:
+      - title: "Observation"
+        content: "One row is one observation (also called a record or instance) - everything recorded about a single delivery."
+      - title: "Variable"
+        content: "One column is one variable - the same kind of measurement, recorded for every delivery."
+      - title: "Count"
+        content: "The number of observations tells you how many rows the dataset has - completely separate from how many variables (columns) it has."
+
+  - type: question
+    question: "In your own words: what is the difference between a row and a column in this dataset?"
+    feedback: "A row is one specific delivery - everything about that single event. A column is one specific kind of information, tracked across every delivery. Neither one is 'the data' by itself - together they make the table."
+
+  - type: completion
+    title: "You Can Read a Dataset's Structure"
+    content: >
+      ✓ Row = observation
+
+      ✓ Column = variable
+
+      ✓ Number of observations ≠ number of variables
+
+
+      Next up: **What Is a Feature?**

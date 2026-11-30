@@ -1,0 +1,107 @@
+id: CC-2.4
+type: workshop
+arc: Arc 2 — Teaching the Compiler to Read
+experience_number: '2.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Make the Reader Deterministic
+short_description: Introduce subset construction and the DFA as an engineering response to NFA branching, using real, fully-worked examples.
+difficulty: advanced
+estimated_time: 60
+objectives:
+  - Construct DFA states as real sets of NFA states via genuine subset construction.
+  - Distinguish move from epsilon closure as two separate steps, never collapsed.
+  - Repair an incorrect subset-construction transition using real move/closure evidence.
+concepts:
+  - DFA
+  - Determinism
+  - Subset Construction
+  - DFA State As NFA-State Set
+  - Trap State
+stages:
+  - type: visualization
+    title: "The Many-Paths Problem"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: many_paths_problem
+
+  - type: visualization
+    title: "State as a Set"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: state_as_a_set
+
+  - type: visualization
+    title: "First Subset Construction"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: first_subset_construction
+
+  - type: visualization
+    title: "Move Then Closure"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: move_then_closure
+
+  - type: visualization
+    title: "Build the DFA State Table"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: dfa_state_table
+
+  - type: visualization
+    title: "Discovering New States"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: discovering_new_states
+
+  - type: visualization
+    title: "Accepting Subsets"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: accepting_subsets
+
+  - type: visualization
+    title: "DFA Runner"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: dfa_runner
+
+  - type: visualization
+    title: "Trap State"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: trap_state
+
+  - type: visualization
+    title: "Determinization Repair"
+    component: cc_arc2_automata_builder
+    require_completion: true
+    config:
+      mode: determinization_repair
+
+  - type: completion
+    title: "Exactly One Current State"
+    content: >
+      ✓ Built real DFA states as sets of NFA states via subset construction
+
+
+      ✓ Kept move and epsilon closure as two separate, inspectable steps throughout
+
+
+      ✓ Determined acceptance for every subset using real evidence
+
+
+      ✓ Repaired a flawed transition using move + closure, not a guess
+
+
+      Next: **Teach One Machine About Every Token** - connect automata to real lexical analysis.

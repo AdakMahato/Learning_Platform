@@ -1,0 +1,151 @@
+id: CAX-9.8
+type: investigation
+arc: Arc 9 — Why Is This Machine Faster?
+experience_number: '9.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: Make the Machine Faster
+short_description: "The capstone. One real machine, three real workloads. Measure, diagnose, choose, quantify, and verify - and discover that the best optimization for one workload can be the wrong one for another."
+difficulty: advanced
+estimated_time: 70
+prerequisites:
+  - CAX-9.7
+objectives:
+  - Compute a real workload's effective CPI and CPU time as an engineering baseline.
+  - Diagnose the largest actionable bottleneck from evidence, without it ever being named in advance.
+  - Quantify six real candidate architectural changes and choose the genuinely best one, verified numerically.
+  - Discover that the best optimization can differ across workloads with different profiles.
+  - Test a plausible-sounding performance claim against the full CPU-time model rather than accept it at face value.
+concepts:
+  - Bottleneck
+  - Speedup
+  - CPI (Cycles Per Instruction)
+  - CPU Performance Equation
+stages:
+  - type: text
+    title: "Performance Engineering: Measure, Diagnose, Choose, Verify"
+    content: >
+      Everything from 9.1 through 9.7 was one mechanism at a time. Real performance engineering means combining
+      them: measure where time actually goes, diagnose the real bottleneck, choose an intervention, calculate its
+      expected effect, apply it, and verify the result - then do it again, because the answer isn't fixed.
+
+  - type: visualization
+    title: "Phase 1 - Baseline"
+    component: performance_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax9_8_baseline1
+      mode: baseline
+      workload: branch_heavy
+
+  - type: visualization
+    title: "Phase 2 - Find the Bottleneck"
+    component: performance_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax9_8_bottleneck1
+      mode: find_bottleneck
+      workload: branch_heavy
+
+  - type: text
+    title: "Six Real Candidates"
+    content: >
+      Here are six genuinely different architectural changes. None is labeled as "the answer" - quantify each one
+      for yourself using the real, recomputed model.
+
+  - type: visualization
+    title: "Phases 3-5 - Quantify Every Candidate"
+    component: performance_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax9_8_quantify1
+      mode: quantify_candidates
+      workload: branch_heavy
+
+  - type: visualization
+    title: "Phase 6 - Choose and Justify"
+    component: performance_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax9_8_choose1
+      mode: choose_and_justify
+      workload: branch_heavy
+
+  - type: question
+    question: "In your own words: why did you choose that optimization for this workload, and what evidence from the CPI breakdown supports it?"
+    feedback: >
+      There's no single required wording here - the value is in connecting your choice back to the actual numbers
+      you calculated (the branch and memory contributions, and each candidate's real speedup).
+
+  - type: text
+    title: "A Different Workload, the Same Toolbox"
+    content: >
+      Same machine, same six candidates available - but a genuinely different workload profile. Don't assume the
+      previous winner still wins.
+
+  - type: visualization
+    title: "Phase 7 - Workload 2"
+    component: performance_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax9_8_switch2
+      mode: workload_switch
+      workload: memory_heavy
+
+  - type: visualization
+    title: "Phase 7 - Workload 3"
+    component: performance_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax9_8_switch3
+      mode: workload_switch
+      workload: parallel_friendly
+
+  - type: choice
+    question: "Across the three workloads, was the same candidate always the best choice?"
+    options:
+      - "Yes - the strongest candidate overall always wins regardless of workload"
+      - "No - the best choice genuinely differed depending on the workload's own CPI profile"
+    correct: 1
+    explanation: >
+      An optimization excellent for one workload can be mediocre for another - exactly why real performance
+      engineering re-measures and re-diagnoses for each new workload, rather than reusing yesterday's answer.
+
+  - type: visualization
+    title: "Phase 8 - Test the Claim"
+    component: performance_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax9_8_claim
+      mode: misleading_claim
+
+  - type: visualization
+    title: "Phase 9 - Final Performance Report"
+    component: performance_capstone_lab
+    require_completion: true
+    config:
+      instance_id: cax9_8_report
+      mode: final_report
+
+  - type: completion
+    title: "You Built It. Now You Can Make It Faster - and Prove It."
+    content: >
+      ✓ Computed a real baseline effective CPI and CPU time
+
+
+      ✓ Diagnosed the actual bottleneck from evidence, never from a name given in advance
+
+
+      ✓ Quantified six real candidates and chose the genuinely best one, verified numerically
+
+
+      ✓ Discovered the best optimization differs across workloads with different profiles
+
+
+      ✓ Tested a plausible performance claim against the full model and found the real number
+
+
+      Every mechanism this whole course built - representation, logic, registers, the ALU, the datapath, control,
+      the pipeline, the cache, multi-cycle arithmetic - now has a place in one coherent question: where is the
+      execution time, how much of it can I actually affect, and what does the whole machine do after I change it?
+      That is performance engineering.

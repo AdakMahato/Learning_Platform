@@ -1,0 +1,104 @@
+id: CAX-10.3
+type: investigation
+arc: Arc 10 — The Address Isn't What You Think
+experience_number: '10.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: Build the Translation Table
+short_description: You can split an address and translate it once you're GIVEN the mapping. But where does the machine learn which physical frame belongs to a virtual page in the first place?
+difficulty: advanced
+estimated_time: 50
+prerequisites:
+  - CAX-10.2
+objectives:
+  - Predict what kind of structure must record every VPN-to-PFN mapping, before the page table is named.
+  - Perform a real page-table-driven translation, given a PTE.
+  - Distinguish "not present" from "invalid address," and "present but not permitted" from "missing."
+  - Compute the size of a flat page table from real address and page-size parameters.
+concepts:
+  - Page Table
+  - Page-Table Entry
+  - Present/Valid Bit
+  - Memory Protection
+  - Page-Table Size
+stages:
+  - type: visualization
+    title: "Where Does the Mapping Live?"
+    component: page_table_lab
+    require_completion: true
+    config:
+      instance_id: cax10_3_intro
+      mode: table_intro
+
+  - type: text
+    title: "Not Byte-to-Byte"
+    content: >
+      Keep last experience's invariant in view: the page table maps **VPN → PFN** - a whole page to a whole frame. It
+      never maps individual bytes. The offset (already yours from 10.2) is what picks out the byte position, and the
+      page table never touches it.
+
+  - type: visualization
+    title: "A Real Page-Table Lookup"
+    component: page_table_lab
+    require_completion: true
+    config:
+      instance_id: cax10_3_numerical
+      mode: pte_lookup_numerical
+      virtual_address_bits: 13
+      page_size_bytes: 128
+      mapped_vpn: 43
+      pfn: 13
+      offset: 26
+
+  - type: visualization
+    title: "Present = 1 vs. Present = 0"
+    component: page_table_lab
+    require_completion: true
+    config:
+      instance_id: cax10_3_present
+      mode: present_bit_demo
+
+  - type: visualization
+    title: "Present, But Not Permitted"
+    component: page_table_lab
+    require_completion: true
+    config:
+      instance_id: cax10_3_protection
+      mode: protection_demo
+
+  - type: choice
+    question: "A page is present=1, permission=RW, and the CPU performs a READ. What happens?"
+    options:
+      - "Protection violation - READ is never automatically allowed"
+      - "The access succeeds - RW permission allows both READ and WRITE, and the page is present"
+    correct: 1
+    explanation: >
+      RW permission allows both reads and writes; combined with present=1, this access has nothing wrong with it at all.
+
+  - type: visualization
+    title: "How Big Is a Flat Page Table?"
+    component: page_table_lab
+    require_completion: true
+    config:
+      instance_id: cax10_3_size
+      mode: page_table_size_micro
+      virtual_address_bits: 10
+      page_size_bytes: 64
+      pte_size_bytes: 4
+
+  - type: completion
+    title: "Translation Now Has a Real Table Behind It"
+    content: >
+      ✓ Predicted, then confirmed, that mapping information needs its own real table
+
+
+      ✓ Performed a full page-table-driven translation
+
+
+      ✓ Distinguished "not present" from "invalid," and "present but denied" from "missing"
+
+
+      ✓ Computed a flat page table's real size from real parameters
+
+
+      Continuing this investigation: **The Table Is Bigger Than the Memory**.

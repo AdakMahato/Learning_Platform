@@ -1,0 +1,108 @@
+id: ML-058
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Too Many Features?"
+
+short_description: "A team hands you 200 columns. You can't review them one at a time forever - but the decisions are the same ones you just practiced."
+
+difficulty: beginner
+
+estimated_time: 20
+
+prerequisites: []
+
+objectives:
+  - "Apply KEEP/REMOVE/INVESTIGATE reasoning at scale, watching feature count change live."
+  - "Understand that feature reduction is a tradeoff, not an automatic improvement."
+
+concepts:
+  - "Feature reduction"
+  - "Dimensionality"
+
+stages:
+  - type: text
+    title: "200 Features, One Model"
+    content: >
+      A team hands you a dataset with **200 features** for a single prediction task. Reviewing every one
+      individually the way you did in ML-057 is still the right instinct - it just needs to scale. Below is a
+      representative sample of the kinds of columns that show up in a dataset like this: some genuinely
+      useful, some redundant, some irrelevant, some constant, and a few outright suspicious.
+
+  - type: visualization
+    title: "Sort the Sample"
+    component: ml_feature_selector
+    require_completion: true
+    config:
+      instance_id: ml058_review
+      show_counts: true
+      require_reasoning: true
+      features:
+        - name: account_id
+          description: "A unique, purely sequential identifier - re-issued in signup order."
+        - name: monthly_revenue
+          description: "The core revenue figure for this account, known to be highly predictive."
+        - name: monthly_revenue_copy
+          description: "An exact duplicate of monthly_revenue, created by an earlier export error."
+        - name: signup_channel
+          description: "How the customer originally signed up (referral, ad, organic)."
+        - name: signup_channel_code
+          description: "A numeric code that 1-to-1 re-encodes signup_channel."
+        - name: is_active_flag
+          description: "Every single row in this extract has the same value: 1."
+        - name: last_login_country
+          description: "The country the account last logged in from."
+        - name: support_tickets_opened
+          description: "Number of support tickets this account has opened - known to correlate with churn risk."
+        - name: random_internal_uuid
+          description: "An internally generated UUID used only for database joins, unrelated to the account's behavior."
+        - name: days_since_last_purchase
+          description: "Days since the account's most recent purchase."
+        - name: raw_click_log_json
+          description: "An unparsed blob of raw clickstream JSON - potentially useful, but not usable as-is without real feature engineering."
+        - name: employee_notes_field
+          description: "Free-text notes occasionally left by a support agent - mostly empty, format inconsistent."
+        - name: account_tier
+          description: "Basic / Premium / Enterprise tier, known to relate strongly to usage patterns."
+        - name: server_timezone_offset
+          description: "The timezone offset of the server that happened to log the row - an artifact of infrastructure, not the customer."
+
+  - type: text
+    title: "The Tradeoff"
+    content: >
+      Fewer features can mean simpler data, less computation, and easier interpretation. But removing a
+      genuinely useful feature can hurt a model's performance just as much as keeping a useless one hurts its
+      clarity. **Feature reduction is not automatically an improvement** - it's a deliberate tradeoff, made
+      one justified decision at a time, exactly like you just did above.
+
+  - type: text
+    title: "Connecting the Dots"
+    content: >
+      This is the same skill from Arc 2 (telling a genuine feature apart from an identifier or a target) and
+      ML-057 (KEEP / REMOVE / INVESTIGATE) - just applied at a scale where you can't eyeball every column at
+      once. The decision criteria don't change; only the volume does.
+
+  - type: text
+    title: "A Look Ahead"
+    content: >
+      With enough features, a new kind of difficulty appears: relationships between features can get harder
+      to reason about, and unhelpful ones can crowd out useful signal even if none of them is individually
+      "wrong." Formal techniques exist for automatically discovering which combinations of features matter
+      most - that's a deeper topic for another day, and not something this course covers yet.
+
+  - type: completion
+    title: "YOU CAN NOW REASON ABOUT FEATURE REDUCTION AT SCALE"
+    content: >
+      ✓ Applied KEEP/REMOVE/INVESTIGATE reasoning to a large, realistic feature sample
+
+      ✓ Watched feature count change live as decisions were made
+
+      ✓ Understood reduction as a tradeoff, not a guaranteed improvement
+
+
+      Next: once your features are ready, how should the data itself be divided for training?
+
+
+      Next: **The Split You Must Make**

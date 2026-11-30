@@ -1,0 +1,142 @@
+id: MLX-12.3
+
+type: investigation
+
+arc: "Arc 12 — Teach the Machine to See"
+
+experience_number: "12.3"
+
+experience_index_in_arc: 3
+
+experience_count_in_arc: 8
+
+title: "From Score to Probability"
+
+short_description: "How does a network turn an internal score into a useful prediction?"
+
+difficulty: advanced
+
+estimated_time: 40
+
+prerequisites: []
+
+objectives:
+  - "Distinguish a logit from a probability and a class label."
+  - "Explain the binary pipeline z -> sigmoid(z) -> probability -> threshold -> class, and that changing the threshold does not retrain the network."
+  - "Compute a real 3-class softmax distribution from FreshCheck logits by hand."
+  - "Explain softmax's shift-invariance and why probability is not certainty."
+
+concepts:
+  - "Logit"
+  - "Probability threshold"
+  - "Multiclass output"
+  - "Softmax shift-invariance"
+  - "Probability vs certainty"
+
+stages:
+  - type: text
+    title: "The Network Can Transform Signals Now"
+    content: >
+      MLX-12.2 gave the network tools to reshape scores nonlinearly. But what should its FINAL output actually
+      mean? This investigation answers that.
+
+  - type: concept
+    title: "Logit"
+    content: >
+      A **logit** is the raw output score BEFORE the output activation is applied - just a real number, not yet a
+      probability. Keep three things distinct: the logit (raw score), the probability (after output activation),
+      and the class label (after a threshold or argmax decision).
+
+  - type: concept
+    title: "The Binary Pipeline"
+    content: "z → sigmoid(z) → probability → threshold → class."
+  - type: visualization
+    title: "Sigmoid Probability Graph"
+    component: ml_sigmoid_explorer
+    require_completion: true
+    config:
+      instance_id: ml123_sigmoid
+  - type: question
+    question: "At z=-2, z=0, and z=2, what probabilities does sigmoid produce?"
+    feedback: "σ(-2)≈0.119, σ(0)=0.5, σ(2)≈0.881 - the same real values from MLX-12.2, now read as FreshCheck 'ripe' probabilities."
+
+  - type: concept
+    title: "Threshold Slider"
+    content: "A probability alone isn't a class - a threshold (default usually 0.5) converts it to one, exactly like Arc 5."
+  - type: visualization
+    title: "Move the Threshold"
+    component: ml_probability_threshold
+    require_completion: true
+    config:
+      instance_id: ml123_threshold
+      mode: flip
+      probability: 0.62
+      label: "This fruit's predicted probability of being ripe"
+  - type: question
+    question: "Does moving the threshold change the network's underlying weights, or the probability it computed?"
+    feedback: >
+      Neither - the threshold is a POST-HOC decision rule applied to an already-computed probability. Changing it
+      changes which class gets predicted at the boundary, but it does not retrain the network or alter the
+      probability value itself.
+
+  - type: concept
+    title: "Multiclass Output"
+    content: >
+      FreshCheck actually needs three classes: unripe, ripe, overripe. A multiclass output layer produces one
+      logit PER CLASS.
+
+  - type: concept
+    title: "Softmax, Again - Real FreshCheck Logits"
+    content: "logits = [2.5, 1.2, -0.5] for [unripe, ripe, overripe]."
+  - type: visualization
+    title: "Compute the Real Probabilities"
+    component: ml_activation_lab
+    require_completion: true
+    config:
+      instance_id: ml123_softmax
+      mode: softmax_intro
+      names: ["unripe", "ripe", "overripe"]
+      logits: [2.5, 1.2, -0.5]
+
+  - type: concept
+    title: "Shift-Invariance"
+    content: >
+      A valuable nuance: softmax is **shift-invariant** - adding the same constant to every logit does not change
+      the resulting probabilities. [2.5, 1.2, -0.5] and [7.5, 6.2, 4.5] (each logit +5) produce IDENTICAL
+      probabilities, because the shift cancels out in the exp-and-normalize calculation.
+  - type: question
+    question: "Why might shift-invariance matter in practice?"
+    feedback: >
+      It means only the DIFFERENCES between logits determine the output distribution, not their absolute scale -
+      a useful numerical-stability property (implementations often subtract the max logit before exponentiating,
+      for exactly this reason), and a reminder that a logit's raw magnitude alone doesn't tell you much.
+
+  - type: concept
+    title: "Probability Is Not Certainty"
+    content: >
+      A predicted probability of 0.90 for "ripe" means the model's LEARNED function currently assigns high
+      probability to that class - it is a model estimate, not a guarantee, and not necessarily a well-calibrated
+      real-world frequency. Whether a model's probabilities are actually calibrated (e.g. "of all times it says
+      90%, is it right 90% of the time?") is a separate question this course does not fully resolve here.
+
+  - type: text
+    title: "Debrief"
+    content: >
+      The network produces scores internally. Output activations turn those scores into prediction probabilities.
+      But a network cannot learn unless we can measure how wrong it is.
+
+  - type: completion
+    title: "YOU CAN NOW EXPLAIN SCORES, PROBABILITIES, AND LABELS"
+    content: >
+      ✓ Distinguished logit, probability, and class label
+
+      ✓ Traced the binary pipeline z→sigmoid→probability→threshold→class, and confirmed threshold changes don't retrain anything
+
+      ✓ Computed a real 3-class FreshCheck softmax distribution by hand
+
+      ✓ Verified softmax's shift-invariance with real numbers
+
+      ✓ Stated clearly that a predicted probability is not certainty
+
+
+      Continuing this investigation: **How Wrong Is the Network?**

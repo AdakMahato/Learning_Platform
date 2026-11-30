@@ -1,0 +1,200 @@
+# UCS619 QC0-M3 - Amplitudes Are Not Probabilities
+# Source: UCS619_ARC0_DESIGN_CONTRACTED.md section 3 (QC0-M3) and UCS619_BATCH1_ASSESSMENT_CONTRACTS_QC0_QC2.md sections 2.1 and 4.
+mission:
+  id: QC0-M3
+  title: Amplitudes Are Not Probabilities
+  entry: >-
+    The team now has to read a state description correctly. The numbers in a qubit state are amplitudes. Before they say anything about measurement they must know what an amplitude is, and what it is not.
+  exit: >-
+    Given a normalized amplitude, state its magnitude, the role of its relative phase and its probability contribution.
+stages:
+  - id: QC0-M3-S1
+    cls: F
+    title: An amplitude is an arrow in the complex plane
+    teaching: |
+      Think of an **amplitude** as a directed quantity in the *complex plane*: horizontal axis = real part, vertical axis = imaginary part.
+
+      * its **length** is the **magnitude** `|z|`,
+      * its **direction** encodes the **phase**.
+
+      Rotate a unit phasor (length 1) through 0, 90, 180 and 270 degrees. The arrow turns; its length does not change. Formal complex arithmetic comes in Arc 1.
+    interaction:
+      kind: phasor_lab
+      angles: [0, 90, 180, 270]
+      question:
+        prompt: "As you rotate the unit phasor, which property changes and which stays the same?"
+        options:
+          a: "The direction (phase) changes; the length (magnitude) stays 1."
+          b: "The length changes; the direction stays the same."
+          c: "Both change together."
+        feedback:
+          a: "Right: rotating changes the phase, not the magnitude."
+          b: "Look at the numeric panel: the magnitude stays 1 at every angle."
+          c: "Magnitude and phase are independent properties of an amplitude."
+      note: "Formative. Nothing here is scored."
+  - id: QC0-M3-S2
+    cls: G
+    title: Magnitude squared
+    teaching: |
+      For an outcome amplitude `alpha` in a normalized state, the probability of that outcome is
+
+      `P = |alpha|^2 = alpha * conj(alpha)`.
+
+      The magnitude squared is never negative, and **changing only the phase does not change this probability** (in the same measurement basis). Use the lab to set a magnitude `r` and a phase `phi`, and watch `r^2`.
+
+      In a normalized two-outcome state the other outcome has the remaining probability `1 - r^2`.
+    interaction:
+      kind: magnitude_lab
+      r_default: 0.5
+      r_step: 0.01
+      phases: {"0": 0.0, "pi/6": 0.5235987755982988, "pi/4": 0.7853981633974483, "pi/3": 1.0471975511965976, "pi/2": 1.5707963267948966, "pi": 3.141592653589793, "3pi/2": 4.71238905358979, "2pi": 6.283185307179586}
+      phase_default: "pi/3"
+      fixture_text: "alpha = 0.6 e^(i pi/2) is one component of a normalized state; the other component has magnitude 0.8."
+      prompt: "For the fixture, give |alpha|, the probability |alpha|^2, the probability of the other outcome, and the phase of alpha."
+      fields: {mag: "|alpha|", prob: "|alpha|^2 (probability of this outcome)", comp: "Probability of the other outcome"}
+      phase_prompt: "Phase of alpha"
+      phase_options: {"0": "0", "pi/2": "pi/2", "pi": "pi", "3pi/2": "3pi/2"}
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {mag: 0.6, prob: 0.36, comp: 0.64}, tol: 1.0e-9}
+        phase: {kind: choice, key: "pi/2"}
+      hints:
+        - "Probability is the modulus squared, never the amplitude itself and never negative."
+        - "Multiply alpha by its conjugate: 0.6 x 0.6 = 0.36; the other outcome gets the remaining 1 - 0.36."
+      misconception: "A phase makes the probability imaginary or negative."
+      reveal: "|alpha| = 0.6, so |alpha|^2 = 0.36 (the phase pi/2, i.e. the factor i, has magnitude 1 and does not change it). The other outcome has magnitude 0.8, so probability 0.64, and 0.36 + 0.64 = 1."
+  - id: QC0-M3-S3
+    cls: G
+    title: The probability budget (normalization)
+    teaching: |
+      Over a complete set of measurement outcomes the probabilities add to **1**. For a two-outcome state this means
+
+      `|alpha|^2 + |beta|^2 = 1`.
+
+      The meter below shows how much of the budget the two amplitudes use. It reports **under**, **normalized** or **over**, and the exact deficit or excess. It **never corrects anything by itself**: if you want a repaired copy you must press **Apply repair**, which multiplies every amplitude by one common factor `1 / sqrt(total)`.
+
+      The assessed pair is (0.6, 0.6).
+    interaction:
+      kind: budget_lab
+      defaults: {a: "0.6", b: "0.6"}
+      fixture: {a: 0.6, b: 0.6}
+      prompt: "For the pair (0.6, 0.6): give the squared norm, the norm, the repair factor, and the magnitude of each component after repair."
+      fields: {norm_sq: "Squared norm |alpha|^2 + |beta|^2", norm: "Norm", factor: "Repair factor 1/norm", repaired: "Magnitude of each repaired component"}
+      explain_prompt: "Explain the correction: choose the best statement for each of the three parts."
+      explain_slots:
+        operation:
+          label: "1. What operation was applied?"
+          tiles: {ok: "Every amplitude was multiplied by the same factor, 1 / sqrt(0.72).", vague: "The numbers were adjusted until they looked right.", bad: "The two amplitudes were added together until they summed to 1."}
+        why:
+          label: "2. Why that operation?"
+          tiles: {ok: "The squared magnitudes must sum to 1, and one common factor keeps the ratio of the two outcomes unchanged.", vague: "Because it makes the total better.", bad: "Because any pair of amplitudes is already a valid state."}
+        check:
+          label: "3. How do you know it worked?"
+          tiles: {ok: "Recompute the budget: 0.7071^2 + 0.7071^2 = 1.", vague: "It looks fine on the meter.", bad: "The amplitudes 0.7071 + 0.7071 now sum to about 1.41, so it needs another pass."}
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {norm_sq: 0.72, norm: 0.848528137423857, factor: 1.178511301977579, repaired: 0.7071067811865476}, tol: 1.0e-9}
+        explain:
+          kind: rubric
+          min_score: 3
+          slots:
+            operation: {correct: ok, critical: [bad]}
+            why: {correct: ok, critical: [bad]}
+            check: {correct: ok, critical: [bad]}
+      hints:
+        - "Sum the squared magnitudes, not the amplitudes themselves."
+        - "Scale every component by one common reciprocal of the norm: 1 / sqrt(0.72)."
+      item_feedback: {"explain:operation:critical": "The amplitudes themselves do not need to sum to 1; their squared magnitudes do. Scaling is by one common factor.", "explain:why:critical": "A valid state needs total probability 1.", "explain:check:critical": "Check the squared magnitudes, not the amplitudes themselves."}
+      misconception: "The amplitudes themselves must sum to 1."
+      reveal: "0.6^2 + 0.6^2 = 0.72, so the pair is under budget (deficit 0.28). The norm is sqrt(0.72) = 0.848528..., the repair factor is 1/0.848528... = 1.178511..., and each repaired magnitude is 0.6 x 1.178511... = 0.707107... = 1/sqrt(2). Both components are scaled by the same factor, so the ratio of the outcomes is unchanged."
+  - id: QC0-M3-S4
+    cls: G
+    title: Same probabilities, different states
+    teaching: |
+      Compare `0.6|0> + 0.8|1>` and `0.6|0> - 0.8|1>`. In the Z basis both give `P(0) = 0.36` and `P(1) = 0.64`, because only the *magnitudes* of the components matter there. They are not the same state: the second component differs in sign, i.e. in **relative phase**.
+
+      Toggle the phase between 0 and pi: the Z histogram does not move. Your task then asks for the two named states `|+>` and `|->`. A different measurement basis can tell the two states apart; that waits for Arc 3.
+    interaction:
+      kind: phase_compare
+      demo: [0.6, 0.8]
+      fields: {plus_p0: "P(0) for |+>", minus_p0: "P(0) for |->"}
+      prompt: "Predict the Z probabilities, then choose the correct statement."
+      statement_prompt: "Which statement is correct?"
+      statements:
+        a: "Both give the same Z probabilities, but they are different states (they differ in relative phase)."
+        b: "Same Z probabilities means the states are identical."
+        c: "|-> has a negative probability of outcome 1."
+        d: "The sign changes the magnitude of the second amplitude."
+    gate:
+      kind: composite
+      parts:
+        nums: {kind: numeric, key: {plus_p0: 0.5, minus_p0: 0.5}, tol: 1.0e-9}
+        statement: {kind: choice, key: a}
+      hints:
+        - "The Z measurement ignores the relative phase."
+        - "The sign of the second component changes, its magnitude 1/sqrt(2) does not."
+      wrong_feedback: {b: "This measurement ignores relative phase, so identical Z statistics do not imply identical states.", c: "Probabilities are modulus squares: they cannot be negative.", d: "The magnitude of -1/sqrt(2) is 1/sqrt(2)."}
+      misconception: "Same Z distribution means same state."
+      reveal: "For |+> and |-> the component magnitudes are both 1/sqrt(2), so P(0) = P(1) = 1/2 for each. The states differ in the sign (relative phase) of the second component, which a Z measurement cannot see."
+  - id: QC0-M3-S5
+    cls: G
+    title: Worked probability lab with complex amplitudes
+    teaching: |
+      Step through a two-outcome state. With `alpha = 0.5` and `beta = i sqrt(0.75) = 0.866i` (a different state from the one you will be assessed on):
+
+      `|alpha|^2 = 0.5 x 0.5 = 0.25`, `|beta|^2 = (0.866i)(-0.866i) = 0.75`, total `= 1`.
+
+      The `i` in `beta` is a phase of 90 degrees. It does **not** make a probability negative or imaginary. Enter each amplitude as a **real part** and an **imaginary part** (so `0.8i` is real 0, imaginary 0.8) and predict the probabilities for the fixture below, then use the formula pane on any state to check your method.
+    interaction:
+      kind: amplitude_lab
+      alpha_magnitudes: [0.0, 0.5, 0.6, 0.8, 1.0]
+      alpha_default: 0.5
+      phases: {"0": 0.0, "pi/2": 1.5707963267948966, "pi": 3.141592653589793, "3pi/2": 4.71238905358979}
+      phase_default: "pi/2"
+      fixture_text: "alpha = 0.6 and beta = 0.8i. Enter each as a real part and an imaginary part in the fields below."
+      prompt_amps: "Enter the fixture amplitudes as real and imaginary parts."
+      prompt_probs: "Predict the outcome probabilities and the squared norm."
+      fields: {p0: "P(0) = |alpha|^2", p1: "P(1) = |beta|^2", norm_sq: "Squared norm |alpha|^2 + |beta|^2"}
+    gate:
+      kind: composite
+      parts:
+        amps: {kind: numeric, key: {a_re: 0.6, a_im: 0.0, b_re: 0.0, b_im: 0.8}, tol: 1.0e-9}
+        probs: {kind: numeric, key: {p0: 0.36, p1: 0.64, norm_sq: 1.0}, tol: 1.0e-9}
+      hints:
+        - "Use beta times its conjugate, not beta itself: probabilities are modulus squares."
+        - "(0.8i)(-0.8i) = 0.64. The imaginary unit has magnitude 1, so it never makes a probability negative."
+      misconception: "i makes the probability of beta negative."
+      reveal: "alpha = 0.6 + 0i and beta = 0 + 0.8i. P(0) = 0.6^2 = 0.36 and P(1) = (0.8i)(-0.8i) = 0.64. The amplitudes are unchanged by the calculation and the squared norm is 0.36 + 0.64 = 1."
+  - id: QC0-M3-S6
+    cls: G
+    title: From amplitude to probability - build the chain
+    teaching: |
+      Put the five ideas of this mission into the order in which each one is *defined from the previous one*. Each card shows its defining formula. After you submit, the links that the definitions do not support are marked; the correct order is not shown until you ask for the worked solution.
+    interaction:
+      kind: order_cards
+      cards:
+        amplitude: "Amplitude alpha (a complex number a + bi)"
+        magnitude: "Magnitude |alpha| = sqrt(a^2 + b^2)"
+        square: "Magnitude squared |alpha|^2 = (magnitude)^2 = alpha x conj(alpha)"
+        probability: "Outcome probability P = |alpha|^2"
+        check: "Normalization check: the probabilities of a complete basis sum to 1"
+      initial: [probability, check, amplitude, square, magnitude]
+    gate:
+      kind: order
+      report: links
+      key: [amplitude, magnitude, square, probability, check]
+      hints:
+        - "A probability is a nonnegative scalar; start from the thing that is complex."
+        - "Take the modulus first, then square it; only then can you call it a probability and test the total."
+      misconception: "The amplitude is the probability."
+      reveal: "Amplitude -> magnitude -> magnitude squared -> probability, and then the complete set of outcome probabilities is checked to sum to 1."
+worked_example:
+  title: beta = i/2
+  text: "|beta|^2 = (i/2)(-i/2) = 1/4. The phase i has unit magnitude and does not turn the probability negative. If the other amplitude has squared magnitude 3/4, the total probability is 1."
+misconceptions:
+  - i/2 means probability 0.5.
+  - A negative amplitude means a negative probability.
+  - Phase is decorative.
+  - The amplitudes themselves must sum to 1.

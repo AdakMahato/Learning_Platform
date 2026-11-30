@@ -1,0 +1,92 @@
+id: TOC-2.4
+type: puzzle
+arc: Arc 2 — Remembering Just Enough
+experience_number: '2.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 5
+title: Can the Future Tell Them Apart?
+short_description: Test whether a future continuation can expose a difference between two histories, consolidate state sufficiency, and discover that a state can combine more than one relevant fact.
+difficulty: intermediate
+estimated_time: 45
+prerequisites:
+  - TOC-2.3
+objectives:
+  - Test whether a future continuation makes two histories behave differently, and distinguish that evidence from proof.
+  - Explain state sufficiency: a memory summary is sufficient when it gives the machine everything needed for every possible continuation.
+  - Discover that a state can summarize more than one relevant fact at once.
+concepts:
+  - State Sufficiency
+  - Evidence vs. Proof
+  - Subset
+stages:
+  - type: visualization
+    title: "Can the Future Tell Them Apart? — Case #001"
+    component: toc_future_distinction_tester
+    require_completion: true
+    config:
+      mode: tester
+      case_id: case_a
+      history_a: "10"
+      history_b: "110"
+      continuations: ["", "0", "1", "00", "01", "10", "11"]
+
+  - type: visualization
+    title: "Can the Future Tell Them Apart? — Exactly Two a's"
+    component: toc_future_distinction_tester
+    require_completion: true
+    config:
+      mode: tester
+      case_id: case_c
+      history_a: "a"
+      history_b: "aa"
+      continuations: ["", "a", "b"]
+
+  - type: visualization
+    title: "State Sufficiency"
+    component: toc_future_distinction_tester
+    require_completion: true
+    config:
+      mode: sufficiency
+
+  - type: visualization
+    title: "Combining Two Relevant Facts"
+    component: toc_future_distinction_tester
+    require_completion: true
+    config:
+      mode: combined_memory
+
+  - type: visualization
+    title: "Step Through the Combined Memory"
+    component: toc_memory_cards
+    require_completion: true
+    config:
+      mode: memory_cards
+      case_id: case_b
+      input_string: "aabab"
+
+  - type: choice
+    question: "If no possible future continuation makes two histories behave differently, testing many of them:"
+    options:
+      - "Proves the histories can share a memory situation, for certain"
+      - "Gives evidence they can share a memory situation, but does not prove it for every possible continuation"
+    correct: 1
+    explanation: >
+      Exactly like Arc 1's evidence-vs-proof principle: surviving tests is evidence, never a
+      proof that no separating future exists.
+
+  - type: completion
+    title: "Sufficiency, Tested"
+    content: >
+      ✓ Tested future continuations against two histories that could share memory
+
+
+      ✓ Tested future continuations against two histories that could not
+
+
+      ✓ Defined state sufficiency precisely
+
+
+      ✓ Discovered that a state can combine more than one relevant fact
+
+
+      Continuing this investigation: **Remember Just Enough** - the capstone.

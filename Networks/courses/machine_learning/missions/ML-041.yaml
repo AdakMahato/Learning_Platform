@@ -1,0 +1,88 @@
+id: ML-041
+
+type: puzzle
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Same City, Four Names"
+
+short_description: "Kathmandu, kathmandu, KTM, KATHMANDU, Pokhara, pokhara — how many cities is that, really?"
+
+difficulty: intermediate
+
+estimated_time: 15
+
+prerequisites: []
+
+objectives:
+  - "Recognize inconsistent categorical labels and distinguish safe normalization from risky assumption."
+  - "Practice deciding merge / keep separate / investigate for ambiguous category values."
+
+concepts:
+  - "Categorical consistency"
+
+stages:
+  - type: text
+    title: "Which City Labels Appear?"
+    content: >
+      Someone asks: **"Which city labels appear in this dataset?"**
+
+  - type: concept
+    title: "Asking Pandas Directly"
+    content: "One line answers this:"
+    sections:
+      - title: "df[\"city\"].value_counts()"
+        content: >
+          `.value_counts()` lists every distinct value in a column along with how many times it
+          appears - exactly what you need to spot inconsistent labels.
+
+  - type: visualization
+    title: "How Many Cities, Really?"
+    component: ml_category_cleaner
+    require_completion: true
+    config:
+      instance_id: ml041_cities
+      raw_values: ["Kathmandu", "kathmandu", "KTM", "KATHMANDU", "Kathmandu", "Pokhara", "pokhara", "Kathmandu", "KTM", "Pokhara"]
+      canonical_hint:
+        Kathmandu: "Kathmandu"
+        kathmandu: "Kathmandu"
+        KATHMANDU: "Kathmandu"
+        KTM: "Kathmandu"
+        Pokhara: "Pokhara"
+        pokhara: "Pokhara"
+      ambiguous: ["KTM"]
+
+  - type: concept
+    title: "Formatting Differences vs. Genuine Ambiguity"
+    content: >
+      `Kathmandu`, `kathmandu`, and `KATHMANDU` are the same word with different capitalization -
+      merging these is safe, mechanical standardization.
+    sections:
+      - title: "Why KTM is different"
+        content: >
+          `KTM` is very likely short for Kathmandu - but abbreviations can be genuinely ambiguous
+          (it could, in principle, be a typo for something else, or a code with a different
+          meaning in some other part of the pipeline). The safe move is to verify it, not to
+          silently fold it in just because it "looks like" the others.
+
+  - type: question
+    question: "Why is it risky to write a rule like 'always merge any value that looks similar to another'?"
+    feedback: >
+      Because "looks similar" isn't the same as "is the same." Two genuinely different categories
+      can look alike (e.g. two different neighborhoods with similar names), and blind
+      similarity-based merging can quietly combine them - silently destroying real distinctions in
+      your data without anyone noticing.
+
+  - type: completion
+    title: "YOU CAN NOW CLEAN CATEGORICAL LABELS"
+    content: >
+      ✓ Used value_counts() to see every raw label
+
+      ✓ Distinguished safe formatting fixes from labels that need verification
+
+
+      One dataset wasn't the whole story. Next: what happens when the answer lives in *two*
+      files?
+
+
+      Next: **Two Files, One Story**

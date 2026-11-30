@@ -1,0 +1,149 @@
+id: TOC-11.7
+type: workshop
+arc: Arc 11 — Make the Rules Computable
+experience_number: '11.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: Fill the Table, Find the Structure
+short_description: The CYK Table Lab - this arc's major signature mission. Fill a real table cell by cell, verify real witnesses, decide acceptance algorithmically, and reconstruct a real parse tree.
+difficulty: advanced
+estimated_time: 65
+prerequisites:
+  - TOC-11.6
+objectives:
+  - Initialize and fill a real CYK table, cell by cell, on a genuine CNF grammar.
+  - Choose splits, inspect child cells, and verify witnesses using the table's own real data.
+  - Determine acceptance algorithmically and distinguish this from Arc 10's bounded derivation search.
+  - Reconstruct a genuine parse tree from the table's witnesses and connect it back to Arc 10's own parse-tree object.
+concepts:
+  - CYK Algorithm
+  - Witness
+  - Backpointer
+stages:
+  - type: visualization
+    title: "What Is a Cell?"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: what_is_a_cell
+      instance_id: toc117_whatcell
+
+  - type: visualization
+    title: "Initializing Length-1 Cells"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: length1_initialization
+      instance_id: toc117_length1
+
+  - type: visualization
+    title: "Why Do We Need Larger Spans?"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: why_larger_spans
+      instance_id: toc117_whylarger
+
+  - type: visualization
+    title: "Choose a Split"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: choose_split
+      instance_id: toc117_choosesplit
+
+  - type: visualization
+    title: "Inspect the Child Cells"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: inspect_child_cells
+      instance_id: toc117_inspectchildren
+
+  - type: visualization
+    title: "Combine the Child Nonterminals"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: combine_nonterminals
+      instance_id: toc117_combine
+
+  - type: visualization
+    title: "Select the Production"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: select_production
+      instance_id: toc117_selectprod
+
+  - type: visualization
+    title: "Verify a Witness"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: verify_witness
+      instance_id: toc117_verifywitness
+
+  - type: visualization
+    title: "Fill an Entire Row"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: fill_complete_span
+      instance_id: toc117_fillspan
+
+  - type: visualization
+    title: "Reuse, Not Recomputation"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: discover_dp_reuse
+      instance_id: toc117_dpreuse
+
+  - type: visualization
+    title: "Tracking Provenance"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: track_provenance
+      instance_id: toc117_provenance
+
+  - type: visualization
+    title: "Accept or Reject?"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: determine_acceptance
+      instance_id: toc117_acceptance
+
+  - type: visualization
+    title: "Reconstruct the Parse Tree"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: reconstruct_tree
+      instance_id: toc117_reconstruct
+
+  - type: visualization
+    title: "The Same Kind of Object, Again"
+    component: cyk_table_lab
+    require_completion: true
+    config:
+      mode: compare_to_arc10_tree
+      instance_id: toc117_comparearc10
+
+  - type: completion
+    title: "Fill the Table, Find the Structure — Complete"
+    content: >
+      ✓ Initialized and filled a real CYK table, cell by cell
+
+
+      ✓ Chose splits, inspected child cells, and verified real witnesses
+
+
+      ✓ Determined acceptance algorithmically - a genuine decision, not bounded search
+
+
+      ✓ Reconstructed a real parse tree and connected it back to Arc 10's own parse-tree object
+
+      You can now build, verify, and compute with grammars. One final investigation ties it all together.

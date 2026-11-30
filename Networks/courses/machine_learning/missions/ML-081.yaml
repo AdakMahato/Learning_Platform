@@ -1,0 +1,84 @@
+id: ML-081
+
+type: puzzle
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "When the Learning Rate Is Wrong"
+
+short_description: "Too small crawls. Too large overshoots. Somewhere in between actually works."
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Compare gradient descent behavior under too-small, reasonable, and too-large learning rates."
+  - "Understand overshooting and instability as concrete visual behaviors, not abstract warnings."
+
+concepts:
+  - "Learning rate"
+
+stages:
+  - type: text
+    title: "Same Start, Same Steps, Different Rate"
+    content: >
+      Same starting point, same number of steps - only the learning rate changes. Watch what
+      happens to each.
+
+  - type: visualization
+    title: "Compare Three Learning Rates"
+    component: ml_gradient_descent_sim
+    require_completion: true
+    config:
+      instance_id: ml081_compare
+      mode: compare
+      optimal: 4.0
+      start: 0.0
+      m_range: [-30, 30]
+
+  - type: choice
+    question: "Which learning rate barely made progress toward the minimum?"
+    options:
+      - "Too small"
+      - "Reasonable"
+      - "Too large"
+    correct: 0
+    feedback_correct: "Right - tiny steps mean slow, cautious progress that may not get close within a limited number of steps."
+    feedback_incorrect: "The too-small learning rate makes such tiny steps that progress is very slow."
+
+  - type: choice
+    question: "Which learning rate overshot the minimum and grew increasingly unstable?"
+    options:
+      - "Too small"
+      - "Reasonable"
+      - "Too large"
+    correct: 2
+    feedback_correct: "Right - too-large steps overshoot past the minimum, and can overshoot progressively further each time, growing rather than shrinking."
+    feedback_incorrect: "The too-large learning rate is the one that overshoots and can spiral away from the minimum instead of converging."
+
+  - type: concept
+    title: "An Intuition Simulator, Not a Universal Law"
+    content: >
+      This simulation uses a simple, well-behaved cost curve to make the pattern crystal clear.
+      Real optimization problems can be far messier - some cost surfaces have multiple valleys,
+      flat regions, or other complications. The core intuition still holds broadly: **the
+      learning rate controls a genuine tradeoff between speed and stability** - but don't assume
+      every real optimization behaves exactly like this simplified picture.
+
+  - type: completion
+    title: "YOU UNDERSTAND THE LEARNING-RATE TRADEOFF"
+    content: >
+      ✓ Compared too-small, reasonable, and too-large learning rates side by side
+
+      ✓ Correctly identified slow convergence vs. overshoot/instability
+
+      ✓ Recognized this as an intuition-building simplification, not a universal guarantee
+
+
+      You now understand how fitting works conceptually. Next: do it for real, in Python.
+
+
+      Next: **Fit Your First Regression Model**

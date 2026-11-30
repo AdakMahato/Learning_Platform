@@ -1,0 +1,101 @@
+id: CC2-M3
+type: lab
+arc: Arc 2 — Memory That Finds Its Way Back
+experience_number: '2.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: One Bit at a Time
+short_description: Compute a unit's local field, predict and commit one asynchronous update, step through a whole update order, handle an exact zero field, and trace
+  a second damaged cue yourself.
+difficulty: intermediate
+estimated_time: 18
+objectives:
+- Calculate a local field h_i = Σ w_ij s_j.
+- Apply the update rule, including the 'retain on a tie' case.
+- Explain why each asynchronous step must use the latest state.
+- Compare the retrieved state with the stored pattern.
+stages:
+- type: visualization
+  design_id: CC2-M3-S1
+  title: Load the damaged cue
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: hopfield_trace
+    view: load
+    intro: Here are the weights and the damaged cue. Choose which unit to update first.
+- type: visualization
+  design_id: CC2-M3-S2
+  title: Compute the local field
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: hopfield_trace
+    view: field
+    intro: A unit's local field is the signed weighted input it receives from the other units. Inspect each unit's incoming contributions.
+- type: visualization
+  design_id: CC2-M3-S3
+  title: Predict before updating
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: hopfield_trace
+    view: predict
+    intro: Use the sign of unit 2's local field and the update rule to predict its new state.
+- type: visualization
+  design_id: CC2-M3-S4
+  title: Commit one update
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: hopfield_trace
+    view: commit
+    intro: Apply the update to unit 2 only and read the before / after values. All other units stay exactly as they were.
+- type: visualization
+  design_id: CC2-M3-S5
+  title: Asynchronous order
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: hopfield_trace
+    view: order
+    intro: Run the whole update order. Every step uses the state left by the step before it. Compare two different orders.
+- type: visualization
+  design_id: CC2-M3-S6
+  title: What if the field is zero?
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: hopfield_trace
+    view: tie
+    intro: A tie is a computed value, not a missing input. Apply the declared rule to a tiny edge case.
+- type: visualization
+  design_id: CC2-M3-S7
+  title: Did memory return?
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: hopfield_trace
+    view: compare
+    intro: Compare the retrieved state with the stored pattern using the Hamming distance, for several cues.
+- type: visualization
+  design_id: CC2-M3-S8
+  title: Trace a new cue
+  component: cc2_memory_lab
+  require_completion: true
+  config:
+    mode: hopfield_trace
+    view: trace
+    intro: Trace a second damaged cue through the update order yourself.
+- type: completion
+  title: A Network That Updates Itself
+  content: '✓ h_i = Σ_(j≠i) w_ij s_j, and the unit follows the sign of h_i (a zero field retains the state)
+
+
+    ✓ Asynchronous updates are one unit at a time, each from the latest state
+
+
+    ✓ Hamming distance before and after tells you whether the stored pattern was recovered
+
+
+    *Next: why does this settle - and does settling mean recovering?*'

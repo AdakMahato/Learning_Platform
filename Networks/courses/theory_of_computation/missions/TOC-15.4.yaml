@@ -1,0 +1,140 @@
+id: TOC-15.4
+type: lab
+arc: Arc 15 — Can Any Program Answer This?
+experience_number: '15.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: Outsmart the Halting Oracle
+short_description: 'The flagship investigation: test candidate halting oracles, build the diagonal machine from any of them,
+  derive the contradiction on both branches, and reconstruct the proof that HALT is undecidable.'
+difficulty: advanced
+estimated_time: 90
+prerequisites:
+- TOC-15.3
+objectives:
+- Treat a halting oracle as a black box and test candidates against real machines.
+- Build the reversal rule and the diagonal machine D, and run D on its own description.
+- Derive, not assert, the contradiction on both possible oracle answers.
+- State precisely what the theorem does and does not say, and reconstruct the proof.
+concepts:
+- Diagonalization
+- Halting Problem (HALT)
+- Undecidability
+stages:
+- type: visualization
+  title: The Dream Machine
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: dream_machine
+    instance_id: toc154_dream_machine
+- type: visualization
+  title: Test the Oracle
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: test_oracle
+    instance_id: toc154_test_oracle
+- type: visualization
+  title: Treat the Oracle as a Black Box
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: black_box
+    instance_id: toc154_black_box
+- type: visualization
+  title: Ask the Oracle About a Machine
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: ask_about_machine
+    instance_id: toc154_ask_about_machine
+- type: visualization
+  title: Build the Reversal Rule
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: reversal_rule
+    instance_id: toc154_reversal_rule
+- type: visualization
+  title: Construct the Diagonal Machine
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: construct_diagonal
+    instance_id: toc154_construct_diagonal
+- type: visualization
+  title: Put the Machine on Its Own Description
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: own_description
+    instance_id: toc154_own_description
+- type: visualization
+  title: Prediction Branch One
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: branch_one
+    instance_id: toc154_branch_one
+- type: visualization
+  title: Prediction Branch Two
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: branch_two
+    instance_id: toc154_branch_two
+- type: visualization
+  title: Compare Prediction and Construction
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: compare
+    instance_id: toc154_compare
+- type: visualization
+  title: Locate the Contradiction
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: locate_contradiction
+    instance_id: toc154_locate_contradiction
+- type: visualization
+  title: Why This Is Not a Bug
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: not_a_bug
+    instance_id: toc154_not_a_bug
+- type: visualization
+  title: State the Theorem
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: state_theorem
+    instance_id: toc154_state_theorem
+- type: visualization
+  title: What the Theorem Does Not Say
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: theorem_limits
+    instance_id: toc154_theorem_limits
+- type: visualization
+  title: Reconstruct the Proof
+  component: tm_halting_oracle_lab
+  require_completion: true
+  config:
+    mode: reconstruct_proof
+    instance_id: toc154_reconstruct_proof
+- type: completion
+  title: Oracle Contradiction Filed
+  content: '✓ Tested real oracles and saw that passing tests is not a proof
+
+
+    ✓ Built the diagonal machine and derived the contradiction on both branches
+
+
+    ✓ Stated the theorem: no algorithm decides HALT
+
+
+    Next: use HALT to show that other problems are hard too.'

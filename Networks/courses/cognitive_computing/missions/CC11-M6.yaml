@@ -1,0 +1,98 @@
+id: CC11-M6
+type: investigation
+arc: Arc 11 — Constraints and Choice · Constraint satisfaction, propagation, search heuristics, consistency, and metareasoning
+experience_number: '11.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Recognise Conflict and Explain Failure
+short_description: Not every plan can exist. Find the moment a domain empties, prove impossibility two ways, isolate the constraints that are really in conflict, and propose repairs without quietly breaking a hard rule.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- A wipe-out diagnosis, exhaustive-search counts for an impossible problem, a minimal conflict set, a chain explanation, repair outcomes, a repair-authority classification, a modelling-error diagnosis and a structured failure report.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC11-M6-S1
+  title: The Moment a Domain Empties
+  component: cc11_conflict_lab
+  require_completion: true
+  config:
+    stage: CC11-M6-S1
+    view: wipeout
+    intro: Locate the wipe-out in an AC-3 trace.
+- type: visualization
+  design_id: CC11-M6-S2
+  title: Prove It by Search
+  component: cc11_conflict_lab
+  require_completion: true
+  config:
+    stage: CC11-M6-S2
+    view: refute
+    intro: Confirm unsatisfiability by exhaustive search and compare efforts.
+- type: visualization
+  design_id: CC11-M6-S3
+  title: Which Constraints Are Really in Conflict?
+  component: cc11_conflict_lab
+  require_completion: true
+  config:
+    stage: CC11-M6-S3
+    view: mus
+    intro: Find a minimal conflict set by deletion.
+- type: visualization
+  design_id: CC11-M6-S4
+  title: Explain a Chain Conflict
+  component: cc11_conflict_lab
+  require_completion: true
+  config:
+    stage: CC11-M6-S4
+    view: explain_chain
+    intro: State why CSP-2 cannot work in words and numbers.
+- type: visualization
+  design_id: CC11-M6-S5
+  title: What Would Repair It?
+  component: cc11_conflict_lab
+  require_completion: true
+  config:
+    stage: CC11-M6-S5
+    view: repairs
+    intro: Test three repairs and read their outcomes.
+- type: visualization
+  design_id: CC11-M6-S6
+  title: Who May Weaken a Hard Constraint?
+  component: cc11_conflict_lab
+  require_completion: true
+  config:
+    stage: CC11-M6-S6
+    view: authority
+    intro: Classify repairs by the authority they need.
+- type: visualization
+  design_id: CC11-M6-S7
+  title: Is the Model Wrong, Not the World?
+  component: cc11_conflict_lab
+  require_completion: true
+  config:
+    stage: CC11-M6-S7
+    view: typo_conflict
+    intro: Use a conflict set to catch a modelling typo.
+- type: visualization
+  design_id: CC11-M6-S8
+  title: File the Failure Report
+  component: cc11_conflict_lab
+  require_completion: true
+  config:
+    stage: CC11-M6-S8
+    view: failure_report
+    intro: Construct a structured failure record.
+- type: completion
+  title: Impossibility Explained
+  content: '✓ Calculated: CSP-2 wipes out V at AC-3 step 6; its minimal conflict set is {P<V, V<S, S<C} (4 distinct slots needed, 3 available); dropping any one of them leaves 3, 9 or 3 solutions.
+
+
+    ✓ Interpretation: an unsatisfiable model is a result, and repairs are proposals needing authority.
+
+
+    ✓ Limitation: the conflict set found by deletion is one minimal set, not the only one.
+
+
+    *Next: spend computation where it helps.*'

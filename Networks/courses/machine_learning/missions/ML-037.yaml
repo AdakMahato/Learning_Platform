@@ -1,0 +1,108 @@
+id: ML-037
+
+type: investigation
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Where Did This Missing Value Go?"
+
+short_description: "study_hours = 0 is not the same thing as study_hours = missing."
+
+difficulty: intermediate
+
+estimated_time: 18
+
+prerequisites: []
+
+objectives:
+  - "Distinguish a genuinely missing value from a valid zero, an unknown value, and a not-applicable value."
+  - "Explain why treating a missing value as zero can silently distort analysis."
+
+concepts:
+  - "Missing value"
+
+stages:
+  - type: text
+    title: "A Student Performance File"
+    content: >
+      A different dataset this time: `study_hours`, `quiz_score`, `attendance`, `final_result`
+      for a class of students.
+
+
+      Some values are missing. Before we decide what to *do* about that, we need to correctly
+      recognize *what kind* of missing we're looking at.
+
+  - type: concept
+    title: "Zero Is Not the Same as Missing"
+    content: >
+      `study_hours = 0` means: we know this student studied for zero hours. That's real
+      information.
+
+
+      `study_hours = missing` means: we don't know how many hours this student studied. It could
+      be 0, it could be 10 - we simply don't have the data.
+    sections:
+      - title: "Why this distinction matters"
+        content: >
+          If you treat every missing value as if it were 0, you're not just filling a gap - you're
+          inventing a specific, possibly wrong, answer and presenting it as fact. A model trained
+          on that would learn from fabricated data without anyone realizing it.
+
+  - type: choice
+    question: "A student's row shows study_hours = 0, quiz_score = 65, attendance = 90%. What does study_hours = 0 most likely mean?"
+    options:
+      - "The value is missing - we just don't know"
+      - "This student genuinely reported studying zero hours"
+      - "This column doesn't apply to this student"
+      - "There's no way to tell without more context"
+    correct: 1
+    feedback_correct: "Right - a recorded 0 is a real, specific value. Unlike an empty cell, someone (or something) actually recorded it."
+    feedback_incorrect: "A recorded 0 is a real value, not an absence of one - it's different from an empty/NaN cell, which is the actual signal for 'missing'."
+
+  - type: choice
+    question: "Another row shows study_hours = NaN (empty), quiz_score = 78, attendance = 91%. What does this most likely mean?"
+    options:
+      - "The student studied for zero hours"
+      - "The value simply wasn't recorded - we don't know it"
+      - "The student is not enrolled in the course"
+      - "The column is broken for every student"
+    correct: 1
+    feedback_correct: "Right - an empty/NaN cell means the value is unknown, not that it's zero. This is a genuine missing value."
+    feedback_incorrect: "An empty cell (often shown as NaN) means the data simply wasn't captured - it does not mean the true value is zero."
+
+  - type: choice
+    question: "A row shows attendance = NaN for a student who transferred in mid-semester, before attendance tracking started for them. Which best describes this missing value?"
+    options:
+      - "A data-entry mistake that should be treated like any other missing value"
+      - "Not applicable - attendance tracking genuinely didn't exist yet for this student"
+      - "The student had 0% attendance"
+      - "Impossible to interpret at all"
+    correct: 1
+    feedback_correct: "Exactly - sometimes 'missing' really means 'not applicable,' which is a meaningfully different situation from 'we lost the data.'"
+    feedback_incorrect: "Think about *why* the value is missing here - it's not that the data was lost, it's that the situation genuinely didn't apply yet."
+
+  - type: concept
+    title: "Four Flavors of \"Missing\""
+    content: "Not every empty cell means the same thing. It helps to ask why it's empty before deciding what to do about it."
+    sections:
+      - title: "Actually zero"
+        content: "A real, recorded value that happens to be 0. Not missing at all."
+      - title: "Missing (unknown)"
+        content: "The value exists in reality but wasn't captured - e.g. a sensor failed, a form field was skipped."
+      - title: "Unknown by nature"
+        content: "We may never be able to know this value, even in principle, at this point in time."
+      - title: "Not applicable"
+        content: "The question doesn't make sense for this row - e.g. 'years since last purchase' for a brand-new customer."
+
+  - type: completion
+    title: "YOU CAN NOW TELL MISSING FROM ZERO"
+    content: >
+      ✓ Distinguished a genuine zero from a missing value
+
+      ✓ Recognized "not applicable" as its own category, not a data error
+
+
+      Now that we can correctly recognize missing values - what do we actually *do* about them?
+
+
+      Next: **Delete, Fill, or Ask Why?**

@@ -1,0 +1,108 @@
+id: CC9-M6
+type: investigation
+arc: Arc 9 — Reasoning with Uncertain Evidence · Bayesian networks, conditional probability, independence, and posterior inference
+experience_number: '9.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: When Evidence Is Missing or Dependent
+short_description: Two sensors disagree, a third log is missing and the vendor installs a second alarm that 'doubles confidence'. Decide what may be multiplied and what must not be.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- Evidence-set posteriors, a numerical conditional-independence check, the three structural patterns, a missing-versus-negative decision, a double-counting repair, a dependent-sensor correction, the value of the next observation and an evidence-handling checklist.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC9-M6-S1
+  title: Which Evidence, Which Belief?
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M6-S1
+    view: evidence_sets
+    intro: Compare posteriors across evidence sets and rank sensors by how far they move belief.
+- type: visualization
+  design_id: CC9-M6-S2
+  title: Test Independence with Numbers
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M6-S2
+    view: independence_numbers
+    intro: Check whether P(A,T|F)=P(A|F)P(T|F) for each F value, and whether P(A,T)=P(A)P(T).
+- type: visualization
+  design_id: CC9-M6-S3
+  title: Fork, Chain, Collider
+  component: cc9_graph_lab
+  require_completion: true
+  config:
+    stage: CC9-M6-S3
+    view: three_patterns
+    intro: Recognise the three three-node patterns and how evidence flows through them.
+- type: visualization
+  design_id: CC9-M6-S4
+  title: Missing Is Not Negative
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M6-S4
+    view: missing_vs_negative
+    intro: Contrast an unobserved alarm with an alarm observed to be off.
+- type: visualization
+  design_id: CC9-M6-S5
+  title: The Copied Alarm
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M6-S5
+    view: double_count
+    intro: Detect and repair double counting of a duplicated sensor.
+- type: visualization
+  design_id: CC9-M6-S6
+  title: Sensors That Lean on Each Other
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M6-S6
+    view: dependent_sensors
+    intro: Show that the independence assumption must be checked, not assumed.
+- type: visualization
+  design_id: CC9-M6-S7
+  title: What Should We Measure Next?
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M6-S7
+    view: next_observation
+    intro: Use the expected posterior to see that new evidence changes belief in both directions but not on average.
+- type: visualization
+  design_id: CC9-M6-S8
+  title: Evidence-Handling Checklist
+  component: cc9_inference_lab
+  require_completion: true
+  config:
+    stage: CC9-M6-S8
+    view: checklist
+    intro: Classify four evidence situations by the correct treatment.
+- type: visualization
+  design_id: CC9-M6-D1
+  title: Does Knowing This Block That?
+  component: ccdepth_lab
+  require_completion: true
+  added_in: depth-gap
+  config:
+    stage: CC9-M6-D1
+    view: dsep
+    intro: 'Read independence off the Aster network, then check the reading against exact numbers. Two sensors that move together can be independent once you know why.'
+- type: completion
+  title: Evidence Handled Honestly
+  content: '✓ Calculated: independent sensors given F: P(A,T|F=1)=0.76 = 0.95×0.80; copying an alarm overstates P(F|A=1)=0.2674 as 0.7762.
+
+
+    ✓ Interpretation: multiply only what is conditionally independent; sum out what is missing.
+
+
+    ✓ Limitation: independence is read from the graph, which is itself an assumption.
+
+
+    *Next: audit the graph.*'

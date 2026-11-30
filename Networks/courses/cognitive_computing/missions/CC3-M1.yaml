@@ -1,0 +1,104 @@
+id: CC3-M1
+type: story
+arc: Arc 3 — Context Has a Memory
+experience_number: '3.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: The Same Signal, Different Story
+short_description: Two Aster snippets end in the same FLAT reading. Predict, compare a current-only model with one that carries a state, and meet the recurrent loop before
+  any equation.
+difficulty: beginner
+estimated_time: 14
+objectives:
+- Explain why a model that sees only the current input cannot separate two histories that end in the same symbol.
+- Describe context as a compressed carried summary of earlier steps, not an inner thought or an exact copy.
+- Identify the recurrent connection that returns the previous hidden state.
+- Name where order matters and where it may not.
+stages:
+- type: visualization
+  design_id: CC3-M1-S1
+  title: Incident opener
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: incident
+    view: opener
+    intro: Two snippets from Aster Research Station both end in FLAT. Find the current reading in each.
+- type: visualization
+  design_id: CC3-M1-S2
+  title: Sequence inspector
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: incident
+    view: inspect
+    intro: Move through the timestamped symbols. The selected step is highlighted; the earlier steps are its context.
+- type: visualization
+  design_id: CC3-M1-S3
+  title: Predict before the reveal
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: incident
+    view: predict
+    intro: Before any model is shown, state your hypothesis about the final FLAT.
+- type: visualization
+  design_id: CC3-M1-S4
+  title: Why current-only fails
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: incident
+    view: why
+    intro: A model that sees only x_t is applied to both snippets. Read what it outputs and what it is missing.
+- type: visualization
+  design_id: CC3-M1-S5
+  title: What is context?
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: incident
+    view: context
+    intro: Context is introduced as a carried, compressed summary - not a mystery.
+- type: visualization
+  design_id: CC3-M1-S6
+  title: The recurrence loop
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: incident
+    view: loop
+    intro: Find the connection that brings the previous hidden state into the next step. No derivation yet.
+- type: visualization
+  design_id: CC3-M1-S7
+  title: Where order matters
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: incident
+    view: transfer
+    intro: 'Transfer the idea: where does order matter, and where does it not?'
+- type: visualization
+  design_id: CC3-M1-S8
+  title: Reflection
+  component: cc3_sequence_lab
+  require_completion: true
+  config:
+    mode: incident
+    view: reflect
+    intro: 'Keep four things apart: the current input, the carried history, the new state and the output score.'
+- type: completion
+  title: The Same Signal, a Different Story
+  content: '✓ Two histories can end in the same current symbol
+
+
+    ✓ A current-only model gives the same output for both
+
+
+    ✓ Context is a compressed carried summary of earlier steps
+
+
+    ✓ The recurrent edge returns the previous hidden state
+
+
+    *Next: what exactly flows around the loop?*'

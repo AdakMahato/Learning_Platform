@@ -1,0 +1,303 @@
+id: MLX-1.5
+type: workshop
+arc: Arc 1 — A Machine That Learns
+experience_number: '1.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 5
+title: Your First Model Review
+short_description: You've built something that predicts. Now defend it in front of a manager who's asking
+  the hard questions.
+difficulty: intermediate
+estimated_time: 30
+prerequisites: []
+objectives:
+- 'Understand a model as a function: input goes in, a prediction comes out.'
+- Read and modify a tiny piece of Python code, and observe the result change.
+- Correctly explain what model.fit() and model.predict() each do.
+- Place training data, fitting, new input, prediction, and output in the correct conceptual order.
+- Apply every idea from Arc 1 - underfitting, overfitting, generalization, error, fit/predict - to unfamiliar
+  model cards.
+- Push back on 'highest training score = best model' with a clear, reasoned explanation.
+concepts:
+- Model
+- Prediction
+- Input
+- Output
+- Training
+- Generalization
+- Overfitting
+- Underfitting
+- Training Error
+- Test Error
+- Mean Absolute Error
+source_activity_ids:
+- ML-018
+- ML-019
+- ML-020
+stages:
+- type: text
+  title: A Model, as Code
+  content: 'Every model you''ve explored so far - the CityBike trend, the complexity dial, all of it -
+    can be thought of as a function: something that takes an input and produces an output. Let''s see
+    the smallest possible version of that idea, in real Python.
+
+    '
+- type: visualization
+  title: Run it, then change it
+  component: ml_code_lab
+  require_completion: true
+  config:
+    instance_id: ml018_lab
+- type: concept
+  title: What This Is - and Isn't
+  content: 'Worth being precise about, now that you''ve run it yourself.
+
+    '
+  sections:
+  - title: This is not a trained ML model
+    content: '`predict(x)` didn''t learn its multiplier from any data - you set it directly. This is a
+      tiny mathematical model, not a full machine-learning training system. We''re using it to understand
+      one specific idea: **a model transforms input into a prediction** - nothing more, yet.
+
+      '
+- type: text
+  title: A Tiny Dataset
+  content: '```python x_train = [1, 2, 3, 4] y_train = [2, 4, 6, 8] ```
+
+    '
+- type: question
+  question: Looking at x_train and y_train above, what relationship might this data represent?
+  feedback: 'Each y value is exactly double its x value - the same relationship as `return 2 * x`, the
+    very first version of predict() you ran. We''re not formally teaching how a model would learn this
+    multiplier from the data yet - just noticing that the data and the function you already tried are
+    connected.
+
+    '
+- type: text
+  title: You've Written (and Changed) ML-Flavored Code
+  content: '✓ A model as a function: input → prediction
+
+    ✓ Modified real code and observed the result change
+
+    ✓ This tiny function vs. a real trained model - the difference is now clear
+
+
+    Continuing this investigation: **Training Is Not Prediction**
+
+    '
+- type: question
+  question: 'In real ML code you''ll see a line like this constantly: `model.fit(X_train, y_train)`. Based on everything you''ve done by hand this arc, what do you think this line actually does - before you read the answer?'
+  feedback: 'Whatever you guessed, keep it in mind for the next stage - you''re about to see whether your instinct was right.'
+- type: text
+  title: Two Lines, Two Jobs
+  content: 'In real ML code, you''ll see lines like this constantly:
+
+
+    ```python model.fit(X_train, y_train) ```
+
+
+    **What does this line mean?** Before anything else: `fit()` means **learn from training examples.**
+    That''s it - the same "training" you''ve been doing by hand this whole arc, now expressed as one line
+    of code.
+
+    '
+- type: text
+  title: The Second Line
+  content: '```python prediction = model.predict(X_test) ```
+
+
+    `predict()` means **use what was learned to produce outputs for new input.** Same distinction you''ve
+    made a dozen times already in this arc - training examples vs. new input - now written as two clearly
+    separate function calls, `fit` and `predict`, never mixed together.
+
+    '
+- type: text
+  title: Put the Pieces in Order
+  content: 'Five pieces, one correct conceptual order. Think through the pipeline you already know before
+    answering.
+
+    '
+- type: choice
+  question: What comes 1st?
+  options:
+  - Training data
+  - fit
+  - New input
+  - predict
+  - Output
+  correct: 0
+  explanation: Everything starts with the examples you already have.
+- type: choice
+  question: What comes 2nd?
+  options:
+  - Training data
+  - fit
+  - New input
+  - predict
+  - Output
+  correct: 1
+  explanation: fit() is what turns training data into a learned model.
+- type: choice
+  question: What comes 3rd?
+  options:
+  - Training data
+  - fit
+  - New input
+  - predict
+  - Output
+  correct: 2
+  explanation: Only after fitting does a genuinely new input arrive.
+- type: choice
+  question: What comes 4th?
+  options:
+  - Training data
+  - fit
+  - New input
+  - predict
+  - Output
+  correct: 3
+  explanation: predict() applies the already-learned model to that new input.
+- type: choice
+  question: What comes 5th?
+  options:
+  - Training data
+  - fit
+  - New input
+  - predict
+  - Output
+  correct: 4
+  explanation: The output is what predict() actually returns - the prediction itself.
+- type: text
+  title: fit() and predict(), Locked In
+  content: '✓ fit() = learn from training examples
+
+    ✓ predict() = apply the learned model to new input
+
+    ✓ The full pipeline, now in real ML code vocabulary
+
+
+    Continuing this investigation: **The Model Review** - your Arc 1 mastery challenge.
+
+    '
+- type: text
+  title: You're the Reviewer Now
+  content: |
+    Three model cards just landed on your desk. Today, you're the one deciding what they actually
+    mean.
+
+    | | Train | Test |
+    |---|---|---|
+    | **Model A** | 58% | 56% |
+    | **Model B** | 100% | 61% |
+    | **Model C** | 88% | 86% |
+- type: question
+  question: 1. Do any of these three show clear signs of underfitting? Explain your reasoning either way.
+  feedback: 'Model A does: both its training score (58%) and test score (56%) are low, and close together.
+    That combination - struggling even on the data it trained with - is the signature of **underfitting**,
+    the same pattern you first saw with Model A back in Why Did the Error Change? It hasn''t yet captured
+    the pattern well enough on either set.
+
+    '
+- type: choice
+  question: 2. Which model shows the clearest sign of overfitting?
+  options:
+  - Model A
+  - Model B
+  - Model C
+  correct: 1
+  explanation: Model B's 39-point train/test gap (100% → 61%) is a textbook overfitting signature - excellent
+    on training data, weak on unseen data.
+- type: choice
+  question: 3. Which model is the strongest generalization candidate?
+  options:
+  - Model A
+  - Model B
+  - Model C
+  correct: 2
+  explanation: Model C has both the highest test score (86%) and the smallest train/test gap (88% → 86%)
+    of the three - the combination that matters most.
+- type: question
+  question: 4. Explain why training performance alone is not enough to judge a model.
+  feedback: 'Training performance only shows how well a model fits data it already saw. Model B proves
+    the point directly: a perfect-looking training score with genuinely weak real-world performance.'
+- type: choice
+  question: 5. Which data should actually be used to evaluate how well a model generalizes?
+  options:
+  - The training data it learned from
+  - Unseen / test data it did not learn from
+  correct: 1
+  explanation: Only unseen data can tell you how the model handles something genuinely new - which is
+    the entire point of deploying it in the first place.
+- type: question
+  question: 6. In your own words, what is the purpose of calculating a residual or an error?
+  feedback: A residual/error turns 'the model was wrong' into a specific, comparable number - how far
+    off, in which direction (residual) or simply how far off (absolute error) - which is what makes rigorous
+    comparison between models possible at all.
+- type: question
+  question: 7. A different model reports an MAE of 3.2 minutes for delivery-time predictions. What does
+    that number mean in plain language?
+  feedback: On average, this model's predictions are off by about 3.2 minutes from the actual delivery
+    time - neither perfect nor catastrophic, just a concrete, honest measure of typical error size.
+- type: question
+  question: 8. What is the difference between fit() and predict()?
+  feedback: fit() learns from training examples; predict() applies what was learned to produce an output
+    for new input. They happen at different times and do genuinely different jobs.
+- type: text
+  title: One Last Question
+  content: 'Your manager looks at the same three cards and says:
+
+
+    **"Model B is best because it scored 100% on training data."**
+
+    '
+- type: question
+  question: How would you respond to your manager?
+  feedback: 'A strong response covers: training score alone doesn''t measure real-world usefulness; Model
+    B''s 39-point train/test gap is a clear overfitting signature; Model C''s smaller gap and higher test
+    score make it the safer choice to actually deploy. Simply repeating "Model C is better" without this
+    reasoning would be memorizing a phrase, not demonstrating understanding - exactly the trap this whole
+    arc has been about avoiding.
+
+    '
+- type: completion
+  title: YOU CAN NOW EXPLAIN
+  content: '✓ What a model is
+
+    ✓ What training means
+
+    ✓ What prediction/inference means
+
+    ✓ Why unseen data matters
+
+    ✓ What generalization means
+
+    ✓ Underfitting
+
+    ✓ Overfitting
+
+    ✓ Model complexity
+
+    ✓ Training vs test error
+
+    ✓ Basic prediction error
+
+    ✓ MAE
+
+    ✓ Why code separates fit() from predict()
+
+
+    But there is another question.
+
+
+    We keep talking about "data" and "examples."
+
+
+    What exactly is inside those examples?
+
+
+    And how do we understand a dataset before a model sees it?
+
+
+    Continuing this investigation: **Arc 2 — The Language of Data**
+
+    '

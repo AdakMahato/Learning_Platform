@@ -1,0 +1,113 @@
+id: CC-7.5
+type: investigation
+arc: Arc 7 — Finding Meaning in Code
+experience_number: '7.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 8
+title: "Catch the Meaning Errors"
+short_description: "Move from spotting errors to explaining them with evidence - and to keeping root causes apart from their consequences."
+difficulty: advanced
+estimated_time: 70
+objectives:
+  - "Separate syntax errors from semantic errors."
+  - "Read expected/actual evidence, spans and dependencies from semantic diagnostics."
+  - "Tell facts from optional suggestions and file a structured incident report."
+concepts:
+  - Semantic Error
+  - Expected Type
+  - Cascading Error
+stages:
+  - type: visualization
+    title: "Syntax or Semantics?"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: syntax_or_semantics
+
+  - type: visualization
+    title: "Find the Source Span"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: find_the_span
+
+  - type: visualization
+    title: "Unresolved Identifier"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: unresolved_identifier
+
+  - type: visualization
+    title: "Duplicate Declaration"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: duplicate_declaration
+
+  - type: visualization
+    title: "Initializer Type Mismatch"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: initializer_mismatch
+
+  - type: visualization
+    title: "Assignment Type Mismatch"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: assignment_mismatch
+
+  - type: visualization
+    title: "Invalid Operand Types"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: invalid_operands
+
+  - type: visualization
+    title: "Invalid Condition"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: invalid_condition
+
+  - type: visualization
+    title: "Expected vs Actual"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: expected_vs_actual
+
+  - type: visualization
+    title: "Fact vs Suggestion"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: fact_vs_suggestion
+
+  - type: visualization
+    title: "Mixed-Error Case"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: mixed_error_case
+
+  - type: visualization
+    title: "Semantic Incident Report"
+    component: cc_arc7_m5_errors
+    require_completion: true
+    config:
+      mode: incident_report
+
+  - type: completion
+    title: "Catch the Meaning Errors: Complete"
+    content: >
+      ✓ Separated syntax errors from semantic errors
+
+      ✓ Read evidence, spans and dependencies from real diagnostics
+
+      ✓ Filed a structured semantic incident in the Compiler Incident Log
+
+      Next: resolve every reference in a whole program.

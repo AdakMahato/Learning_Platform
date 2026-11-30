@@ -14,3 +14,10 @@ Story_Driven_DBMS_Learning_Report.pdf
 README.md
 nginx.conf.example
 docker-compose.yml
+Networks/docs/
+Networks/platform_audit/
+Networks/.claude/
+Networks/.vscode/
+Networks/.devcontainer/
+Networks/tools/
+Networks/out*.txt

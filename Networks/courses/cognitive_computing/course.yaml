@@ -1,0 +1,192 @@
+id: cognitive_computing
+
+title: Cognitive Computing
+
+short_title: Cognitive
+
+description: >
+  How can a computer make a useful decision when its observations are
+  incomplete, noisy, or contradictory? An investigation-driven course in
+  which you join the Aster Cognitive Systems team, take apart an alarm that
+  follows its rule yet may be making the wrong decision, and build up - one
+  mechanism at a time - the evidence handling, memory, learning and
+  reasoning a decision system needs.
+
+icon: "🧠"
+
+level: undergraduate
+
+version: "0.1.0"
+
+activity_noun: missions
+
+features:
+  missions: true
+  concepts: false
+  sandbox: false
+
+walkthrough:
+  unit_group: Arcs
+  example_line: >-
+    For example, Arc 0 ("The Case of Aster's Unreliable Alarm") is a run of
+    missions that establish why a decision system needs evidence handling and
+    more than one mechanism, before Arc 1 opens the first mechanism in depth.
+
+# mission_order is the learner-facing sequence. Arcs 0, 1, 2, 3, 4, 5, 6, 7 and 8 are
+# implemented so far, per the platform's arc-by-arc strategy: later arcs are appended
+# only once each arc's own design is approved and implemented. Every ID below
+# has a backing mission file.
+mission_order:
+  # Arc 0 - The Case of Aster's Unreliable Alarm
+  - CC0-M1
+  - CC0-M2
+  - CC0-M3
+  - CC0-M4
+  - CC0-M5
+  - CC0-M6
+  - CC0-M7
+  - CC0-M8
+  # Arc 1 - From Signal to Decision
+  - CC1-M1
+  - CC1-M2
+  - CC1-M3
+  - CC1-M4
+  - CC1-M5
+  - CC1-M6
+  - CC1-M7
+  - CC1-M8
+  # Arc 2 - Memory That Finds Its Way Back
+  - CC2-M1
+  - CC2-M2
+  - CC2-M3
+  - CC2-M4
+  - CC2-M5
+  - CC2-M6
+  - CC2-M7
+  - CC2-M8
+  # Arc 3 - Context Has a Memory
+  - CC3-M1
+  - CC3-M2
+  - CC3-M3
+  - CC3-M4
+  - CC3-M5
+  - CC3-M6
+  - CC3-M7
+  - CC3-M8
+  # Arc 4 - Let the Network Grow
+  - CC4-M1
+  - CC4-M2
+  - CC4-M3
+  - CC4-M4
+  - CC4-M5
+  - CC4-M6
+  - CC4-M7
+  - CC4-M8
+  # Arc 5 - Follow the Error Trail
+  - CC5-M1
+  - CC5-M2
+  - CC5-M3
+  - CC5-M4
+  - CC5-M5
+  - CC5-M6
+  - CC5-M7
+  - CC5-M8
+  # Arc 6 - Don't Drop the Thread
+  - CC6-M1
+  - CC6-M2
+  - CC6-M3
+  - CC6-M4
+  - CC6-M5
+  - CC6-M6
+  - CC6-M7
+  - CC6-M8
+  # Arc 7 - Every Spike Tells a Story
+  - CC7-M1
+  - CC7-M2
+  - CC7-M3
+  - CC7-M4
+  - CC7-M5
+  - CC7-M6
+  - CC7-M7
+  - CC7-M8
+  # Arc 8 - The Time-Window Machine
+  - CC8-M1
+  - CC8-M2
+  - CC8-M3
+  - CC8-M4
+  - CC8-M5
+  - CC8-M6
+  - CC8-M7
+  - CC8-M8
+  # Arc 9 - Reasoning with Uncertain Evidence
+  - CC9-M1
+  - CC9-M2
+  - CC9-M3
+  - CC9-M4
+  - CC9-M5
+  - CC9-M6
+  - CC9-M7
+  - CC9-M8
+  # Arc 10 - Remember, Reuse, Relate
+  - CC10-M1
+  - CC10-M2
+  - CC10-M3
+  - CC10-M4
+  - CC10-M5
+  - CC10-M6
+  - CC10-M7
+  - CC10-M8
+  # Arc 11 - Constraints and Choice
+  - CC11-M1
+  - CC11-M2
+  - CC11-M3
+  - CC11-M4
+  - CC11-M5
+  - CC11-M6
+  - CC11-M7
+  - CC11-M8
+  # Arc 12 - Learn a Concept, Explain a Decision
+  - CC12-M1
+  - CC12-M2
+  - CC12-M3
+  - CC12-M4
+  - CC12-M5
+  - CC12-M6
+  - CC12-M7
+  - CC12-M8
+  # Arc 13 - The Structure Beneath Language
+  - CC13-M1
+  - CC13-M2
+  - CC13-M3
+  - CC13-M4
+  - CC13-M5
+  - CC13-M6
+  - CC13-M7
+  - CC13-M8
+  # Arc 14 - Make Language Do Work
+  - CC14-M1
+  - CC14-M2
+  - CC14-M3
+  - CC14-M4
+  - CC14-M5
+  - CC14-M6
+  - CC14-M7
+  - CC14-M8
+  # Arc 15 - Sense the Wider World
+  - CC15-M1
+  - CC15-M2
+  - CC15-M3
+  - CC15-M4
+  - CC15-M5
+  - CC15-M6
+  - CC15-M7
+  - CC15-M8
+  # Arc 16 - Deep QA and the Cognitive Systems Trial
+  - CC16-M1
+  - CC16-M2
+  - CC16-M3
+  - CC16-M4
+  - CC16-M5
+  - CC16-M6
+  - CC16-M7
+  - CC16-M8

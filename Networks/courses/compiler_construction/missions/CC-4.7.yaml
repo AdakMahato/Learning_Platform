@@ -1,0 +1,108 @@
+id: CC-4.7
+type: lab
+arc: Arc 4 — Predicting What Comes Next
+experience_number: '4.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: One Token, One Decision
+short_description: Can the prediction machinery repeatedly make the right local decision? Trace real production-selection sequences for real ForgeLang programs - this is NOT a parser.
+difficulty: advanced
+estimated_time: 55
+objectives:
+  - Make and validate one-token production predictions against the real table, including the ε/FOLLOW case.
+  - Trace a full sequence of local prediction decisions for real ForgeLang programs, without a parser stack or token-consumption loop.
+  - Explicitly locate the boundary between prediction (Arc 4) and parsing (Arc 5).
+concepts:
+  - One-Token Prediction
+  - Production Prediction
+stages:
+  - type: visualization
+    title: "Prediction Lens"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: prediction_lens
+
+  - type: visualization
+    title: "Make a Prediction"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: make_a_prediction
+
+  - type: visualization
+    title: "Inspect the Evidence"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: inspect_evidence
+
+  - type: visualization
+    title: "Nullable Decision"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: nullable_decision
+
+  - type: visualization
+    title: "Wrong Prediction"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: wrong_prediction
+
+  - type: visualization
+    title: "Prediction Trace"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: prediction_trace
+
+  - type: visualization
+    title: "Expression Decision Trace"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: expression_trace
+
+  - type: visualization
+    title: "Prediction vs Parsing Boundary"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: prediction_vs_parsing
+
+  - type: visualization
+    title: "Prediction Stress Test"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: prediction_stress_test
+
+  - type: visualization
+    title: "Empty Prediction"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: empty_prediction
+
+  - type: visualization
+    title: "Prediction Lab Completion"
+    component: cc_arc4_one_decision_lab
+    require_completion: true
+    config:
+      mode: lab_completion
+
+  - type: completion
+    title: "One Token, One Decision: Complete"
+    content: >
+      ✓ Made and validated one-token production predictions across every major ForgeLang nonterminal
+
+
+      ✓ Traced full decision sequences for real programs, with no parser stack and no token-consumption loop
+
+
+      ✓ Explicitly located the boundary between prediction and full parsing
+
+
+      Next: one integrated investigation - diagnose and repair real prediction incidents.

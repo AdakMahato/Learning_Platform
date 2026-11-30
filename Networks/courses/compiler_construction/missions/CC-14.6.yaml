@@ -1,0 +1,119 @@
+id: CC-14.6
+type: investigation
+arc: Arc 14 — Build, Break, and Rescue the Compiler
+experience_number: '14.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: "Catch the Miscompiler"
+short_description: "The method for finding a wrong build, walked on small known defects: establish the expected behavior, check every boundary of the pipeline in order with audits, locate the first divergence, classify the failure, repair at the right layer and verify against a regression corpus."
+difficulty: advanced
+estimated_time: 100
+objectives:
+  - "Establish the expected behavior and clear each boundary of the pipeline with evidence."
+  - "Locate the first divergence and classify the failure."
+  - "Repair at the layer where the defect lives, verify against a regression corpus and file the incident."
+concepts:
+  - Target Provenance
+  - Miscompilation
+  - First Divergence
+  - Boundary Audit
+  - Failure Classification
+  - Repairing at the Right Layer
+  - Hand Patch versus Generator Repair
+  - Backend Regression Corpus
+  - Stale Artifact
+stages:
+  - type: visualization
+    title: "The Machine Did the Wrong Thing"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: the_machine_did_the_wrong_thing
+
+  - type: visualization
+    title: "What Should Have Happened?"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: what_should_have_happened
+
+  - type: visualization
+    title: "Check the Source Boundary"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: check_the_source_boundary
+
+  - type: visualization
+    title: "Check the IR"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: check_the_ir
+
+  - type: visualization
+    title: "Check the Optimized IR"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: check_the_optimized_ir
+
+  - type: visualization
+    title: "Check the Analysis Evidence"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: check_the_analysis_evidence
+
+  - type: visualization
+    title: "Check the Target Code"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: check_the_target_code
+
+  - type: visualization
+    title: "Find the First Divergence"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: find_the_first_divergence
+
+  - type: visualization
+    title: "Classify the Failure"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: classify_the_failure
+
+  - type: visualization
+    title: "Repair the Right Layer"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: repair_the_right_layer
+
+  - type: visualization
+    title: "Regression Not Just Success"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: regression_not_just_success
+
+  - type: visualization
+    title: "Miscompiler Review"
+    component: cc_arc14_m6_catch_the_miscompiler
+    require_completion: true
+    config:
+      mode: miscompiler_review
+
+  - type: completion
+    title: "Incident Resolved"
+    content: >
+      ✓ You cleared each boundary of the pipeline with evidence.
+
+      ✓ You located the first divergence and repaired the defect at the right layer.
+
+      ✓ You verified a repair against a regression corpus and filed the incident.
+
+      Next: Now assemble the whole pipeline into one release.

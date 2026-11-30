@@ -1,0 +1,117 @@
+id: CC-14.8
+type: capstone
+arc: Arc 14 — Build, Break, and Rescue the Compiler
+experience_number: '14.8'
+experience_index_in_arc: 8
+experience_count_in_arc: 8
+title: "The Compiler Rescue Operation"
+short_description: "The capstone. Six builds misbehave. Investigate each with the same twelve stages: expected behavior, program evidence, the candidate build, the intermediate forms, runtime and analysis state, the target program, the first divergence, a repair hypothesis, the repair, verification with a regression corpus, and the incident record."
+difficulty: advanced
+estimated_time: 120
+objectives:
+  - "Investigate six unfamiliar misbehaving builds from the evidence, not from their titles."
+  - "Locate each defect's boundary, repair it there and verify against a corpus."
+  - "File each incident; the operation is complete only when all six are resolved."
+concepts:
+  - Miscompilation
+  - First Divergence
+  - Boundary Audit
+  - Repairing at the Right Layer
+  - Hand Patch versus Generator Repair
+  - Backend Regression Corpus
+  - Incident Trail
+stages:
+  - type: visualization
+    title: "Open the Incident"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: open_the_incident
+
+  - type: visualization
+    title: "Establish the Expected Behavior"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: establish_the_expected_behavior
+
+  - type: visualization
+    title: "Follow the Program Evidence"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: follow_the_program_evidence
+
+  - type: visualization
+    title: "Run the Candidate Build"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: run_the_candidate_build
+
+  - type: visualization
+    title: "Compare the Intermediate Forms"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: compare_the_intermediate_forms
+
+  - type: visualization
+    title: "Inspect the Runtime and Analysis State"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: inspect_runtime_and_analysis_state
+
+  - type: visualization
+    title: "Read the Target Program"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: read_the_target_program
+
+  - type: visualization
+    title: "Locate the First Divergence"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: locate_the_first_divergence
+
+  - type: visualization
+    title: "Build a Repair Hypothesis"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: build_a_repair_hypothesis
+
+  - type: visualization
+    title: "Apply the Repair"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: apply_the_repair
+
+  - type: visualization
+    title: "Verify and Regress"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: verify_and_regress
+
+  - type: visualization
+    title: "File the Incident"
+    component: cc_arc14_m8_compiler_rescue_operation
+    require_completion: true
+    config:
+      mode: file_the_incident
+
+  - type: completion
+    title: "Compiler Rescue Complete"
+    content: >
+      ✓ You investigated six builds with the same method and the same evidence.
+
+      ✓ You repaired each at the layer where its defect lived and verified each against a corpus.
+
+      ✓ You filed the incident for every case.
+
+      Next: Arc 15 - a compiler that builds, breaks and rescues its own output is ready for the next step.

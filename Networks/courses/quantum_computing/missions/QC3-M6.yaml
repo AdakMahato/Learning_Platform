@@ -1,0 +1,59 @@
+id: QC3-M6
+type: lab
+arc: Arc 3 — The Measurement Studio
+experience_number: '3.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Rotated Measurement Bases
+short_description: Z and X are two points on a continuum of real rotated bases. A rotation angle selects the question, and
+  a sign error in the circuit silently asks the wrong one.
+difficulty: intermediate
+estimated_time: 22
+objectives:
+- Predict rotated-basis probabilities exactly, keep the cross terms, and apply the adjoint rotation before the Z detector.
+stages:
+- type: visualization
+  design_id: M6-S1
+  title: 'S1: Define the rotated basis'
+  component: qc_stage
+  config:
+    stage_id: QC3-M6-S1
+  require_completion: true
+- type: visualization
+  design_id: M6-S2
+  title: 'S2: The basis-change matrix and the measurement transform'
+  component: qc_stage
+  config:
+    stage_id: QC3-M6-S2
+  require_completion: true
+- type: visualization
+  design_id: M6-S3
+  title: 'S3: Exact probabilities for |0>'
+  component: qc_stage
+  config:
+    stage_id: QC3-M6-S3
+  require_completion: true
+- type: visualization
+  design_id: M6-S4
+  title: 'S4: A general complex input, with the cross terms'
+  component: qc_stage
+  config:
+    stage_id: QC3-M6-S4
+  require_completion: true
+- type: visualization
+  design_id: M6-S5
+  title: 'S5: Sampling under a basis change'
+  component: qc_stage
+  config:
+    stage_id: QC3-M6-S5
+- type: visualization
+  design_id: M6-S6
+  title: 'S6: Rotated-basis challenge'
+  component: qc_stage
+  config:
+    stage_id: QC3-M6-S6
+  require_completion: true
+- type: completion
+  title: QC3-M6 complete
+  content: You passed the 5 assessed gate(s) of this mission. Predict rotated-basis probabilities exactly, keep the cross
+    terms, and apply the adjoint rotation before the Z detector.

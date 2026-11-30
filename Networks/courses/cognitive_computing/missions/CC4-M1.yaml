@@ -1,0 +1,104 @@
+id: CC4-M1
+type: story
+arc: Arc 4 — Let the Network Grow
+experience_number: '4.1'
+experience_index_in_arc: 1
+experience_count_in_arc: 8
+title: A Curve the Network Cannot Draw
+short_description: Open Aster's synthetic Two-Band Signature Bench, predict before any model, fit a zero-hidden-unit line by hand arithmetic, read its residuals, and separate
+  optimisation effort from representational capacity.
+difficulty: beginner
+estimated_time: 14
+objectives:
+- Explain, with a fitted line and its residuals, why a straight-line score cannot represent two separated positive windows.
+- Compute the least-squares baseline β₀ = 4/11 and β₁ = −0.4/4.4 from the training rows.
+- Distinguish a score, a class label under a stated convention, and the target.
+- Explain why more fitting effort cannot change a model's form.
+stages:
+- type: visualization
+  design_id: CC4-M1-S1
+  title: The Two-Band Signature Bench
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: bench
+    view: opener
+    intro: 21 synthetic records. Select samples and notice the split before any theory; the labels are still hidden.
+- type: visualization
+  design_id: CC4-M1-S2
+  title: Predict before the fit
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: bench
+    view: predict
+    intro: 'Commit a hypothesis: can one monotonic linear score represent both windows?'
+- type: visualization
+  design_id: CC4-M1-S3
+  title: Reveal the targets and the split
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: bench
+    view: reveal
+    intro: Targets appear. Training rows are circles, validation rows are diamonds.
+- type: visualization
+  design_id: CC4-M1-S4
+  title: A zero-hidden-unit baseline
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: bench
+    view: baseline
+    intro: A straight-line score fitted by least squares on the training rows. Score, class and target are three different things.
+- type: visualization
+  design_id: CC4-M1-S5
+  title: Work β₀
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: bench
+    view: beta0
+    intro: The intercept from the mean target, with every intermediate value.
+- type: visualization
+  design_id: CC4-M1-S6
+  title: Work β₁
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: bench
+    view: beta1
+    intro: The slope from Σxt and Σx², with its sign interpreted.
+- type: visualization
+  design_id: CC4-M1-S7
+  title: Inspect the residuals
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: bench
+    view: residuals
+    intro: 'A stem plot linked to selected rows: x, target, score, residual, split.'
+- type: visualization
+  design_id: CC4-M1-S8
+  title: Optimisation versus capacity
+  component: cc4_baseline_lab
+  require_completion: true
+  config:
+    mode: bench
+    view: capacity
+    intro: Try to out-fit the line by hand, then explain why more fitting effort cannot help.
+- type: completion
+  title: A Curve the Line Cannot Draw
+  content: '✓ A fitted line still leaves structured errors
+
+
+    ✓ β₀ = 4/11 and β₁ = −0.4/4.4, derived from the training rows
+
+
+    ✓ Score, class (score ≥ 0.5) and target are different things
+
+
+    ✓ Optimisation cannot create capacity the model form lacks
+
+
+    *Next: what exactly do the leftover errors say?*'

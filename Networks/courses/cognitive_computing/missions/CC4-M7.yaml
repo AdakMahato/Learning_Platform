@@ -1,0 +1,104 @@
+id: CC4-M7
+type: investigation
+arc: Arc 4 — Let the Network Grow
+experience_number: '4.7'
+experience_index_in_arc: 7
+experience_count_in_arc: 8
+title: When the Growth Process Goes Wrong
+short_description: Diagnose a constant candidate, near-duplicate candidates, a high score with little validation benefit, a frozen-weight mutation and a corrupted label; compare
+  strict and permissive stopping; repair a flawed configuration; and state the limits of the optimiser and of the family.
+difficulty: advanced
+estimated_time: 22
+objectives:
+- Recognise constant, redundant and low-value candidates and decline to install them.
+- Separate covariance score, training improvement and validation change.
+- Detect and repair a frozen-weight mutation.
+- State the limits of the teaching optimiser and of cascade growth, and of the evidence.
+stages:
+- type: visualization
+  design_id: CC4-M7-S1
+  title: A constant candidate
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: failure
+    view: constant
+    intro: No variation, no covariance - and a rank-deficient matrix if forced in.
+- type: visualization
+  design_id: CC4-M7-S2
+  title: Near-duplicate candidates
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: failure
+    view: duplicate
+    intro: Almost identical activations hide the same feature twice.
+- type: visualization
+  design_id: CC4-M7-S3
+  title: High score, little benefit
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: failure
+    view: gains
+    intro: Score, training improvement and validation change are three different numbers.
+- type: visualization
+  design_id: CC4-M7-S4
+  title: Find the frozen-weight mutation
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: failure
+    view: frozen
+    intro: Compare a corrupted copy with the stored snapshot, then repair it.
+- type: visualization
+  design_id: CC4-M7-S5
+  title: A label-noise variant
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: failure
+    view: noise
+    intro: One training label is corrupted in a separate dataset; the canonical rows are untouched.
+- type: visualization
+  design_id: CC4-M7-S6
+  title: Strict versus permissive stopping
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: failure
+    view: stopping
+    intro: Two bounded growth timelines compared.
+- type: visualization
+  design_id: CC4-M7-S7
+  title: Repair a flawed configuration
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: failure
+    view: repair
+    intro: Change the settings until the run reaches the stated target with a small model.
+- type: visualization
+  design_id: CC4-M7-S8
+  title: Limits of the optimiser and the family
+  component: cc4_growth_lab
+  require_completion: true
+  config:
+    mode: failure
+    view: limits
+    intro: What the bounded search and Cascade-Correlation can and cannot do.
+- type: completion
+  title: Failures Diagnosed
+  content: '✓ A constant or redundant candidate is declined, not installed
+
+
+    ✓ A high covariance score does not guarantee validation improvement
+
+
+    ✓ A frozen weight is restored from its snapshot, never edited
+
+
+    ✓ Stopping settings and label noise change what growth does
+
+
+    *Next: the shift handover.*'

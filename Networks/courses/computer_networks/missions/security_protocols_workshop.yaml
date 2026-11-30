@@ -1,0 +1,703 @@
+_milestones: &milestones
+  - Key Exchange
+  - PKI & Trust
+  - TLS Deep Dive
+  - VPNs
+  - Wireless Security
+  - Diagnosis
+  - Complete
+
+id: security_protocols_workshop
+
+type: workshop
+
+section: "Security"
+
+title: "🔐 How Do We Trust a Network We Don't Control?"
+
+short_description: "Two strangers agree on a secret key in full view of an eavesdropper. A browser decides whether to trust a certificate it's never seen. Learn the actual mechanisms that make this possible."
+
+difficulty: advanced
+
+prerequisites: []
+
+estimated_time: 120
+
+objectives:
+  - "Perform a real Diffie-Hellman key exchange calculation and verify both sides independently agree."
+  - "Generate a small RSA key pair by hand and use it to encrypt and decrypt a message."
+  - "Validate a certificate chain and explain revocation, distinct from expiry."
+  - "Explain TLS version negotiation, downgrade attacks, and perfect forward secrecy."
+  - "Explain VPN tunnel vs. transport mode and calculate real tunnel overhead."
+  - "Explain Wi-Fi security's evolution and enterprise vs. personal authentication."
+  - "Diagnose a realistic security-protocol failure independently."
+
+concepts:
+  - "Diffie-Hellman key exchange"
+  - "RSA key generation, encryption, and decryption"
+  - "Certificate chains and PKI"
+  - "Certificate revocation (CRL/OCSP)"
+  - "TLS version negotiation and downgrade attacks"
+  - "Perfect forward secrecy"
+  - "VPN tunnel vs. transport mode"
+  - "Wi-Fi security (WPA2/WPA3) and enterprise authentication"
+
+modern_connections:
+  - "Post-quantum cryptography"
+  - "Zero trust architecture"
+  - "mTLS in service meshes"
+
+stages:
+  # ===========================================================================
+  # KEY EXCHANGE
+  # ===========================================================================
+  - type: visualization
+    title: "How do two strangers agree on a secret key?"
+    component: key_exchange_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sp_key_dist_problem
+      section: key_distribution_problem
+
+  - type: visualization
+    title: "Diffie-Hellman key exchange"
+    component: key_exchange_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sp_dh_concept
+      section: dh_concept
+
+  - type: visualization
+    title: "Diffie-Hellman calculator"
+    component: key_exchange_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sp_dh_calc
+      section: dh_calculator
+
+  - type: visualization
+    title: "Try it yourself"
+    component: key_exchange_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sp_dh_practice
+      section: dh_practice
+
+  - type: visualization
+    title: "Why this matters for TLS"
+    component: key_exchange_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sp_dh_tls
+      section: dh_and_tls
+
+  - type: choice
+    question: "Alice computes her public value as g^a mod p and sends it to Bob. Why is this safe to send in the clear?"
+    options:
+      - "It isn't safe - this is a flaw in Diffie-Hellman"
+      - "Deriving the shared secret from the public values alone is computationally very hard (the discrete logarithm problem)"
+      - "The public value is encrypted before sending"
+      - "It's only safe if the network is private"
+    correct: 1
+    explanation: "The public values (and p, g) can be observed by anyone - Diffie-Hellman's security relies on the fact that deriving the shared secret from these public values alone is computationally infeasible with current methods, not on hiding them."
+
+  - type: visualization
+    title: "RSA: a different kind of key pair"
+    component: key_exchange_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sp_rsa_concept
+      section: rsa_concept
+
+  - type: visualization
+    title: "RSA worked example"
+    component: key_exchange_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sp_rsa_worked
+      section: rsa_worked_example
+
+  - type: visualization
+    title: "Try it yourself: a full RSA cycle"
+    component: key_exchange_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sp_rsa_practice
+      section: rsa_practice
+
+  - type: visualization
+    title: "These are toy numbers"
+    component: key_exchange_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 0
+    config:
+      instance_id: sp_rsa_safety
+      section: rsa_safety
+
+  - type: choice
+    question: "You just factored n = 55 back into p = 5 and q = 11 in your head almost instantly. What does this mean for real RSA?"
+    options:
+      - "Nothing - real RSA uses the same size numbers"
+      - "It means RSA itself is broken"
+      - "It means these tiny numbers provide no real security - real RSA relies on n being infeasible to factor, which requires primes hundreds of digits long"
+      - "It means you should use a bigger e instead"
+    correct: 2
+    explanation: "RSA's security depends entirely on factoring n being computationally infeasible. With single-digit primes, factoring is trivial - the mechanism you practiced is identical to real RSA, but only enormous primes make it actually secure."
+
+  # ===========================================================================
+  # PKI & TRUST
+  # ===========================================================================
+  - type: visualization
+    title: "How does a browser know a certificate is real?"
+    component: pki_hierarchy_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sp_trust_problem
+      section: trust_problem
+
+  - type: visualization
+    title: "Certificate authorities"
+    component: pki_hierarchy_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sp_cas
+      section: certificate_authorities
+
+  - type: visualization
+    title: "Certificate chains"
+    component: pki_hierarchy_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sp_chains
+      section: certificate_chains
+
+  - type: visualization
+    title: "Root, intermediate, and leaf: roles"
+    component: pki_hierarchy_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sp_chain_roles
+      section: chain_roles
+
+  - type: visualization
+    title: "Validate a certificate chain"
+    component: pki_hierarchy_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sp_chain_practice
+      section: chain_validation_practice
+
+  - type: visualization
+    title: "Revocation"
+    component: pki_hierarchy_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sp_revocation
+      section: revocation
+
+  - type: visualization
+    title: "Certificate pinning"
+    component: pki_hierarchy_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 1
+    config:
+      instance_id: sp_pinning
+      section: certificate_pinning
+
+  - type: choice
+    question: "A certificate's chain is structurally perfect and unexpired, but its serial number appears on a revocation list. What should happen?"
+    options:
+      - "Trust it - the chain and expiry are both fine"
+      - "Reject it - revocation overrides an otherwise-valid chain and unexpired date"
+      - "Trust it only if the connection uses TLS 1.3"
+      - "Revocation lists don't affect trust decisions"
+    correct: 1
+    explanation: "Revocation exists specifically to invalidate a certificate before its natural expiry - typically because of a suspected key compromise. It overrides an otherwise-valid, unexpired chain."
+
+  # ===========================================================================
+  # TLS DEEP DIVE
+  # ===========================================================================
+  - type: visualization
+    title: "The TLS handshake, once more"
+    component: tls
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sp_workshop_handshake
+      domain: "university-portal.edu"
+
+  - type: visualization
+    title: "TLS versions"
+    component: tls_deep_dive
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sp_tls_versions
+      section: tls_versions
+
+  - type: visualization
+    title: "Version negotiation"
+    component: tls_deep_dive
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sp_version_negotiation
+      section: version_negotiation
+
+  - type: visualization
+    title: "Downgrade attacks"
+    component: tls_deep_dive
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sp_downgrade
+      section: downgrade_attack
+
+  - type: visualization
+    title: "Cipher suites"
+    component: tls_deep_dive
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sp_ciphers
+      section: cipher_suites
+
+  - type: visualization
+    title: "Perfect forward secrecy"
+    component: tls_deep_dive
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 2
+    config:
+      instance_id: sp_pfs
+      section: forward_secrecy
+
+  - type: choice
+    question: "An attacker strips TLS 1.3 from the client's offer before it reaches the server. The client and server both support TLS 1.2 through 1.3. What happens?"
+    options:
+      - "The handshake fails completely"
+      - "The connection negotiates down to TLS 1.2 - a real downgrade, even though both sides support 1.3"
+      - "TLS automatically detects the attack and blocks the connection"
+      - "The client and server still negotiate TLS 1.3 anyway"
+    correct: 1
+    explanation: "Removing TLS 1.3 from the client's advertised list leaves TLS 1.2 as the highest mutually-supported version - the negotiation itself has no way to know a stronger version was actually available, resulting in a genuine downgrade."
+
+  # ===========================================================================
+  # VPNS
+  # ===========================================================================
+  - type: visualization
+    title: "Connecting two private networks across the public Internet"
+    component: vpn_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sp_vpn_motivation
+      section: vpn_motivation
+
+  - type: visualization
+    title: "Tunnel mode vs. transport mode"
+    component: vpn_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sp_tunnel_transport
+      section: tunnel_vs_transport
+
+  - type: visualization
+    title: "Site-to-site vs. remote access VPN"
+    component: vpn_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sp_site_remote
+      section: site_to_site_vs_remote
+
+  - type: visualization
+    title: "IPsec"
+    component: vpn_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sp_ipsec
+      section: ipsec
+
+  - type: visualization
+    title: "VPN + NAT/firewall"
+    component: vpn_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sp_vpn_nat_fw
+      section: vpn_nat_firewall
+
+  - type: visualization
+    title: "VPN tunnel overhead"
+    component: vpn_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 3
+    config:
+      instance_id: sp_tunnel_overhead
+      section: tunnel_overhead_calc
+
+  - type: choice
+    question: "A site-to-site VPN needs to protect two entire private networks, including their internal IP addressing, across the public Internet. Which mode fits best?"
+    options:
+      - "Transport mode - it's simpler"
+      - "Tunnel mode - the entire original packet, including its IP header, is protected"
+      - "Neither mode matters for site-to-site VPNs"
+      - "Transport mode, because it has less overhead"
+    correct: 1
+    explanation: "Tunnel mode protects the entire original packet - including its IP header - inside a new outer packet, which is exactly what's needed to hide internal addressing when connecting two private networks across a public path."
+
+  # ===========================================================================
+  # WIRELESS SECURITY
+  # ===========================================================================
+  - type: visualization
+    title: "Wi-Fi security's evolution"
+    component: wireless_security_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sp_wifi_evolution
+      section: wifi_security_evolution
+
+  - type: visualization
+    title: "What WPA3 actually improved"
+    component: wireless_security_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sp_wpa3
+      section: wpa3_improvements
+
+  - type: visualization
+    title: "Enterprise vs. personal Wi-Fi authentication"
+    component: wireless_security_explorer
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 4
+    config:
+      instance_id: sp_ent_personal
+      section: enterprise_vs_personal
+
+  # ===========================================================================
+  # DIAGNOSIS
+  # ===========================================================================
+  - type: visualization
+    title: "Security-protocol diagnostic workflow"
+    component: security_protocols_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sp_ts_workflow
+      section: workflow
+
+  - type: visualization
+    title: "Guided incident: revoked certificate"
+    component: security_protocols_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sp_ts_incident_revoked
+      section: guided_incident_revoked
+
+  - type: visualization
+    title: "Guided incident: broken chain"
+    component: security_protocols_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sp_ts_incident_chain
+      section: guided_incident_chain
+
+  - type: visualization
+    title: "Guided incident: version mismatch"
+    component: security_protocols_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sp_ts_incident_version
+      section: guided_incident_version
+
+  - type: challenge
+    title: "The Site Shows a Security Warning"
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 5
+    description: >
+      A student reports a security warning when visiting a university web service. Investigate the
+      handshake log, certificate chain, validity period, revocation status, and version negotiation
+      - in whatever order you choose - before diagnosing the root cause.
+    instructions:
+      - "Nothing is pre-labeled - a security warning alone doesn't tell you which check failed."
+      - "Submit a diagnosis and a proposed fix for detailed feedback."
+
+  - type: visualization
+    title: "Independent diagnosis"
+    component: security_protocols_troubleshooting
+    require_completion: true
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 5
+    config:
+      instance_id: sp_ts_final_challenge
+      section: final_challenge
+
+  # ===========================================================================
+  # DETAILED STUDY / REFERENCE SECTION
+  # ===========================================================================
+  - type: concept
+    title: "📚 Reference: Key Exchange and PKI"
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A consolidated reference for this Workshop's core concepts.
+    sections:
+      - title: "Key exchange"
+        content: >
+          **Diffie-Hellman** lets two parties agree on a shared secret using only publicly-exchanged
+          values (a prime p, base g, and each party's public value) - security relies on the
+          discrete logarithm problem being computationally hard, not on hiding the exchanged values
+          themselves. Modern TLS commonly uses **ECDHE** (elliptic-curve, ephemeral Diffie-Hellman).
+      - title: "PKI and certificate chains"
+        content: >
+          A **Certificate Authority** verifies domain ownership and signs certificates; root CAs
+          almost never sign website certificates directly, instead signing **intermediate CAs**
+          that sign **leaf certificates**. A valid **chain** requires every issuer/subject link to
+          actually connect, ending at a **trusted root**. **Revocation** (CRL/OCSP) invalidates a
+          certificate before its natural expiry - it overrides an otherwise-valid chain.
+
+  - type: concept
+    title: "📚 Reference: TLS, VPNs, and Wireless Security"
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Reference material for this Workshop's remaining core concepts.
+    sections:
+      - title: "TLS depth"
+        content: >
+          TLS **version negotiation** selects the highest mutually-supported version; a **downgrade
+          attack** manipulates this negotiation to force a weaker version. A **cipher suite**
+          bundles key exchange, authentication, encryption, and hash algorithm choices together.
+          **Perfect forward secrecy** (via ephemeral key exchange) means a future long-term key
+          compromise doesn't retroactively expose past session traffic.
+      - title: "VPNs and wireless security"
+        content: >
+          **Tunnel mode** protects an entire original packet (including its IP header) inside a new
+          outer packet - the standard for site-to-site VPNs; **transport mode** protects only the
+          payload. **IPsec** is a protocol suite (AH, ESP), not a single protocol. Wi-Fi security has
+          evolved from broken **WEP** through **WPA3**, which added **SAE** for forward secrecy and
+          resistance to offline password attacks; **enterprise (802.1X)** authentication provides
+          per-user accountability that a shared **personal (PSK)** password cannot.
+
+  - type: concept
+    title: "❗ Common Misconceptions"
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      A dedicated correction for beliefs this Workshop directly contradicts.
+    sections:
+      - title: "\"Diffie-Hellman is insecure because the public values are visible\""
+        content: "**False.** Security relies on the difficulty of deriving the shared secret from public values alone (the discrete logarithm problem) - visibility of the public values is expected, not a flaw."
+      - title: "\"A valid certificate chain means the certificate can never be untrusted\""
+        content: "**False.** Revocation can invalidate a certificate before its natural expiry, overriding an otherwise-valid chain - you diagnosed exactly this scenario directly."
+      - title: "\"Root CAs sign website certificates directly\""
+        content: "**False.** Root CAs almost always sign intermediate CAs, which then sign leaf certificates - keeping the root's private key far more protected."
+      - title: "\"TLS 1.2 and TLS 1.3 are equally secure\""
+        content: "**Not quite.** TLS 1.3 offers genuine improvements, including a faster handshake and mandatory forward secrecy - though TLS 1.2 configured correctly remains widely used and acceptable in many contexts."
+      - title: "\"A downgrade attack means the versions themselves are broken\""
+        content: "**False.** A downgrade attack manipulates the negotiation process itself, not the cryptography of the stronger version - you saw this directly: both sides genuinely supported TLS 1.3, but negotiation was manipulated."
+      - title: "\"VPN tunnel mode and transport mode are interchangeable\""
+        content: "**False.** They protect genuinely different amounts of the original packet - tunnel mode protects the original IP header too, which transport mode does not."
+      - title: "\"IPsec is a single protocol\""
+        content: "**False.** IPsec is a protocol suite, with AH and ESP serving genuinely different (though sometimes overlapping) roles."
+      - title: "\"WPA2 is exactly as secure as WPA3\""
+        content: "**False.** WPA3's SAE handshake provides real improvements, including resistance to certain offline password-guessing attacks and forward secrecy that WPA2's handshake lacks."
+      - title: "\"A shared Wi-Fi password is just as good as enterprise authentication for an organization\""
+        content: "**False.** A shared PSK provides no per-user accountability or individual revocation - exactly why organizations use 802.1X enterprise authentication instead."
+
+  - type: concept
+    title: "🔵 Modern / Deep Dive"
+    journey:
+      title: "🔐 How Do We Trust a Network We Don't Control?"
+      milestones: *milestones
+      current_index: 6
+    content: >
+      Optional context connecting these protocols to modern security architecture - none of this is
+      required to understand the core skills already covered.
+    sections:
+      - title: "Post-quantum cryptography"
+        content: >
+          Sufficiently powerful future quantum computers could threaten some of the mathematical
+          hardness assumptions (like the discrete logarithm problem) that Diffie-Hellman and similar
+          algorithms rely on. **Post-quantum cryptography** is active work on new algorithms designed
+          to remain secure even against quantum-capable attackers - already being incorporated into
+          some modern TLS deployments.
+      - title: "Zero trust and mTLS"
+        content: >
+          **Zero trust architecture** assumes no implicit trust based on network location alone -
+          every request is verified regardless of whether it originates "inside" the network. **mTLS
+          (mutual TLS)** extends the certificate concept from this Workshop in both directions: the
+          client also presents a certificate, so the server authenticates the client too - common in
+          service-to-service communication within modern microservice architectures.
+
+  - type: completion
+    title: "Security Protocols Mastery Complete"
+    content: >
+      ✓ The key distribution problem, and Diffie-Hellman key exchange
+
+      ✓ Certificate authorities and certificate chains
+
+      ✓ Chain validation and revocation (CRL/OCSP)
+
+      ✓ TLS version negotiation and downgrade attacks
+
+      ✓ Cipher suites and perfect forward secrecy
+
+      ✓ VPN tunnel mode vs. transport mode
+
+      ✓ IPsec, and VPN's interaction with NAT/firewalls
+
+      ✓ Wi-Fi security's evolution and enterprise vs. personal authentication
+
+      ✓ Diagnosing a real security-protocol failure independently
+
+
+      You now understand not just that networks can be encrypted, but exactly how two parties who've
+
+      never met can agree on a secret, how a browser decides who to trust, and what actually breaks
+
+      when a security warning appears.
+
+
+      This is a natural place to pause and consolidate - you've now covered addressing, switching,
+
+      routing, the data link and transport layers, application services, and security protocols: a
+
+      complete picture of how modern networks actually work.
+    next_action: "Continue to the next learning experience when you're ready."

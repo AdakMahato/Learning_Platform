@@ -1,0 +1,118 @@
+id: CC1-M4
+type: investigation
+arc: "Arc 1 — From Signal to Decision"
+experience_number: '1.4'
+experience_index_in_arc: 4
+experience_count_in_arc: 8
+title: "Inside the Network"
+short_description: Arrange neurons into layers, write the inputs as a vector and the weights as a matrix, and learn to check shapes before multiplying.
+difficulty: beginner
+estimated_time: 13
+objectives:
+  - Name the input, hidden and output layers of a 2-2-1 network.
+  - Read a weight matrix - one row per unit, one column per previous-layer value.
+  - Check matrix shapes before multiplying, in the column-vector convention.
+  - Explain a hidden layer as an internal representation.
+stages:
+  - type: visualization
+    design_id: CC1-M4-S1
+    title: "Reveal the layers"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: architecture_inspector
+      view: layers
+      intro: >
+        One neuron is rarely enough. A **feedforward network** arranges neurons in **layers**, and data flows one way - from the input toward the
+        output. Unfold the network layer by layer.
+  - type: visualization
+    design_id: CC1-M4-S2
+    title: "Features are represented numbers"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: architecture_inspector
+      view: scaling
+      intro: >
+        The network receives numbers in a fixed range, so raw measurements are **scaled** first. This is a teaching example with an illustrative
+        range of 0-6 °C: the core network in this arc takes already-normalised values.
+  - type: visualization
+    design_id: CC1-M4-S3
+    title: "A vector is a bundle"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: architecture_inspector
+      view: vector
+      intro: >
+        The two features are bundled into a single **vector** x. In this course every vector is a **column** and its shape is written (rows, columns): here (2, 1).
+        Order matters - entry 1 is always x₁.
+  - type: visualization
+    design_id: CC1-M4-S4
+    title: "Read the matrix"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: architecture_inspector
+      view: matrix
+      intro: >
+        A layer's weights live in a **weight matrix** W: **one row per neuron** in the layer, **one column per value in the previous layer**. Select a weight to see
+        which connection it is.
+  - type: visualization
+    design_id: CC1-M4-S5
+    title: "Check the shapes before multiplying"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: architecture_inspector
+      view: shapes
+      intro: >
+        A matrix product exists only when the inner dimensions match. Try valid and invalid pairs: the engine reports the reason and never quietly transposes or
+        broadcasts to hide a mistake.
+  - type: visualization
+    design_id: CC1-M4-S6
+    title: "Hidden means internal"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: architecture_inspector
+      view: hidden
+      intro: >
+        The hidden layer computes z⁽¹⁾ = W⁽¹⁾x + b⁽¹⁾ and then a⁽¹⁾ = ReLU(z⁽¹⁾). Those activations are an internal **representation** of the input, passed on to the
+        output layer. Choose different inputs and compare.
+  - type: visualization
+    design_id: CC1-M4-S7
+    title: "How the data flows forward"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: architecture_inspector
+      view: flow
+      intro: >
+        Put the five computations of a forward pass in the order the network performs them. Each step consumes the previous step's result.
+  - type: visualization
+    design_id: CC1-M4-S8
+    title: "Architecture and shapes"
+    component: cc1_network_lab
+    require_completion: true
+    config:
+      mode: architecture_inspector
+      view: shape_gate
+      intro: >
+        State the sizes of every array in the 2-2-1 network, the direction of data flow, and diagnose where a mismatched design would break first.
+  - type: completion
+    title: "Layers Compose"
+    content: >
+      ✓ Input, hidden and output layers; data flows forward
+
+
+      ✓ x is a (2, 1) column vector; W⁽ˡ⁾ has one row per unit and one column per previous-layer value
+
+
+      ✓ Shapes are checked before multiplying - nothing is silently transposed
+
+
+      ✓ Hidden activations are an internal representation
+
+
+      *You have all the parts. Next you will trace one input through the whole network, one number at a time.*

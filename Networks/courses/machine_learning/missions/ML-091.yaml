@@ -1,0 +1,79 @@
+id: ML-091
+
+type: puzzle
+
+section: "Arc 4 — Regression: Predicting Numbers"
+
+title: "Read the Coefficients Carefully"
+
+short_description: "distance coefficient = 4.2. What does that number actually license you to say?"
+
+difficulty: intermediate
+
+estimated_time: 22
+
+prerequisites: []
+
+objectives:
+  - "Interpret positive, negative, and near-zero coefficients using careful, non-causal language."
+  - "Consistently include the phrase 'holding the other included inputs fixed.'"
+
+concepts:
+  - "Coefficient interpretation"
+
+stages:
+  - type: text
+    title: "The Exact Wording Matters"
+    content: >
+      A coefficient's number is easy to read. Saying what it *means*, without overclaiming, is
+      the actual skill.
+
+  - type: concept
+    title: "The Correct Template"
+    content: >
+      **"Holding the other model inputs fixed, a one-unit increase in [feature] is associated
+      with a [coefficient]-unit increase (or decrease) in the model's predicted target."**
+    sections:
+      - title: "Why this exact wording"
+        content: >
+          "Holding other inputs fixed" acknowledges the coefficient's meaning depends on the rest
+          of the model. "Associated with" - not "causes" - acknowledges that a fitted association
+          is not proof of a causal mechanism.
+
+  - type: visualization
+    title: "Interpret Three Coefficients"
+    component: ml_coefficient_explorer
+    require_completion: true
+    config:
+      instance_id: ml091_interpret
+      section: interpret
+
+  - type: question
+    question: "A coefficient could be nearly zero even if the underlying feature genuinely matters in reality. Why might that happen?"
+    feedback: >
+      A few reasons: the feature might be redundant with another feature already in the model
+      (its unique contribution gets absorbed elsewhere), the relationship might be nonlinear
+      (a linear coefficient can't capture a genuinely curved effect), or the feature's real-world
+      effect might simply be small in this particular dataset.
+
+  - type: concept
+    title: "Association, Not Causation"
+    content: >
+      This deserves repeating: a regression coefficient describes a pattern the model found in
+      data. It does not, on its own, prove that changing the input would actually cause the
+      target to change in the real world.
+
+  - type: completion
+    title: "YOU CAN NOW INTERPRET COEFFICIENTS CAREFULLY"
+    content: >
+      ✓ Interpreted positive, negative, and near-zero coefficients correctly
+
+      ✓ Used "holding other inputs fixed" consistently
+
+      ✓ Avoided causal language throughout
+
+
+      Next: what if the real relationship isn't a straight line at all?
+
+
+      Next: **Polynomial Curves**

@@ -1,0 +1,135 @@
+id: CAX-12.6
+type: investigation
+arc: Arc 12 — Two CPUs, One Machine
+experience_number: '12.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: The Two Caches Disagree
+short_description: The coherence centerpiece. SHARED/OWNED/INVALID states, a real invalidation, a full step-by-step timeline driven by real model state, write-invalidate vs. write-update, the required synchronization-vs-coherence matching exercise, and the coherence-traffic numerical.
+difficulty: advanced
+estimated_time: 55
+prerequisites:
+  - CAX-12.5
+objectives:
+  - Name the three simplified coherence states and predict whether Core 0 can silently change its own cached copy.
+  - Trigger a real invalidation and observe Core 1's subsequent miss/refill.
+  - Read a full coherence timeline driven entirely by real model state.
+  - Distinguish write-invalidate from write-update.
+  - Correctly match synchronization and coherence to the questions they each answer.
+  - Compute coherence traffic in bytes from writes, messages per write, and message size.
+  - State the false-sharing enrichment and the coherence-vs-consistency distinction.
+concepts:
+  - Cache Coherence
+  - Invalidation
+  - Write-Invalidate
+  - Write-Update
+  - Shared Cache State
+  - Invalid Cache State
+  - Synchronization vs. Coherence
+  - Coherence Traffic
+  - False Sharing
+  - Coherence vs. Memory Consistency
+stages:
+  - type: visualization
+    title: "Three Simplified Cache States"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_6_states
+      mode: coherence_states_intro
+
+  - type: visualization
+    title: "Can Core 0 Just Change Its Own Copy?"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_6_predict
+      mode: write_scenario_prediction
+
+  - type: visualization
+    title: "Invalidation, For Real"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_6_invalidation
+      mode: invalidation_reveal
+
+  - type: visualization
+    title: "The Full Coherence Timeline"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_6_timeline
+      mode: coherence_timeline
+
+  - type: visualization
+    title: "Write-Invalidate vs. Write-Update"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_6_wivu
+      mode: write_invalidate_vs_update
+
+  - type: visualization
+    title: "Synchronization vs. Coherence - Match the Question"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_6_matching
+      mode: sync_vs_coherence_matching
+
+  - type: visualization
+    title: "Coherence Itself Costs Bandwidth"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_6_traffic
+      mode: coherence_traffic_numerical
+      writes: 1000
+      messages_per_write: 1
+      message_size_bytes: 16
+
+  - type: choice
+    question: "1000 shared writes, 1 invalidation message per write, 16 bytes per message. Total coherence traffic?"
+    options:
+      - "1,600 bytes"
+      - "16,000 bytes"
+      - "160,000 bytes"
+    correct: 1
+    explanation: "1000 x 1 x 16 = 16,000 bytes. Coherence itself consumes real interconnect bandwidth."
+
+  - type: visualization
+    title: "Enrichment: False Sharing"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_6_falsesharing
+      mode: false_sharing_enrichment
+
+  - type: visualization
+    title: "Modern Bridge"
+    component: cache_coherence_lab
+    require_completion: true
+    config:
+      instance_id: cax12_6_modern
+      mode: modern_bridge_mesi
+
+  - type: completion
+    title: "Coherence Keeps the Copies Honest"
+    content: >
+      ✓ Named the three simplified coherence states
+
+      ✓ Triggered a real invalidation and observed the subsequent refill
+
+      ✓ Read a full coherence timeline driven by real model state
+
+      ✓ Distinguished write-invalidate from write-update
+
+      ✓ Correctly matched synchronization and coherence to their questions
+
+      ✓ Computed coherence traffic from writes x messages x message size
+
+      ✓ Named false sharing and the coherence-vs-consistency distinction
+
+      More cores means more caches, more coherence, more traffic. Why doesn't adding 100 cores make the machine
+      100 times faster? Continuing this investigation: **Will More CPUs Actually Make It Faster?**

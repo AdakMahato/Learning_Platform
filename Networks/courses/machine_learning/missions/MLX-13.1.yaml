@@ -1,0 +1,214 @@
+id: MLX-13.1
+
+type: capstone
+
+arc: "Arc 13 — The ML Incident Room"
+
+experience_number: "13.1"
+
+experience_index_in_arc: 1
+
+experience_count_in_arc: 8
+
+title: "The Emergency Briefing"
+
+short_description: "What problem are we actually trying to solve?"
+
+difficulty: advanced
+
+estimated_time: 45
+
+prerequisites: []
+
+objectives:
+  - "Frame an ambiguous business situation into a precise analytical question without being told the ML task."
+  - "Evaluate several candidate questions for measurability, target availability, prediction-time availability, and actionability."
+  - "Choose a task type (or declare the evidence insufficient) and justify a metric without being told which is correct."
+  - "Record an alternative question to avoid premature fixation on one framing."
+
+concepts:
+  - "Problem framing"
+  - "Target and feature identification"
+  - "Prediction-time availability"
+  - "Success criteria"
+  - "Task-type selection"
+
+stages:
+  - type: text
+    title: "INTERNAL — DATA INTELLIGENCE UNIT"
+    content: >
+      **Several automated analytical systems have produced conflicting results this week.**
+
+      Leadership wants to know: **what can we trust?**
+
+      You have access to: raw data, metadata, experiment logs, model outputs, and historical reports.
+
+      Your job is NOT to maximize a score. Your job is to determine what the evidence actually supports.
+
+
+      You are the analyst assigned to this investigation. Welcome to the Data Intelligence Unit.
+
+  - type: visualization
+    title: "Case Header"
+    component: ml_incident_dashboard
+    config:
+      instance_id: arc13_header
+      mode: header
+      incident_title: "PulseMart — Conflicting Quarterly Analytics Reports"
+
+  - type: concept
+    title: "The Briefing"
+    content: >
+      **From: VP of Customer Operations, PulseMart**
+
+      "Our subscription business has been unpredictable this quarter. Some customers seem to leave without warning,
+      others we thought were at risk stayed. Marketing wants to know who to target. Finance wants to know if our
+      spend patterns make sense. Product wants to know if our support process is working. Three different teams
+      built three different 'models' this month and got three different answers. I don't know which one to trust,
+      or if any of them are asking the right question. You have our customer data. Figure out what's actually
+      going on and tell us what we can rely on."
+
+
+      No model type, target, or method is specified. That is deliberate.
+
+  - type: concept
+    title: "Several Possible Questions"
+    content: >
+      Here are questions different PulseMart teams have proposed this quarter:
+
+      **A.** "Which customers are likely to cancel their subscription?"
+
+      **B.** "What is a customer's expected monthly spend, given their profile?"
+
+      **C.** "Are there natural customer segments we should market to differently?"
+
+      **D.** "Do certain support behaviors tend to co-occur with cancellation?"
+
+      **E.** "Can we visualize our customer base in fewer dimensions to spot patterns?"
+
+      **F.** "Is our support process generally effective?" (open-ended, no specific target proposed)
+
+  - type: question
+    question: "Which of these six questions look answerable from a single customer-level dataset with a real target column, and which look more exploratory or open-ended? Explain your grouping."
+    feedback: >
+      There's no single correct grouping to reveal here - the point is to have SORTED them, not matched a key.
+      Notice that A implies classification, B implies regression, C implies clustering, D implies association
+      analysis, E implies dimensionality reduction, and F isn't really an ML question at all yet. You'll pick one
+      to pursue next.
+
+  - type: concept
+    title: "Judging Question Quality"
+    content: >
+      Before picking one, evaluate EVERY candidate question against the same criteria: Is it measurable? Does a
+      real target exist for it? Would the needed information actually be available at the moment you'd want to
+      act on a prediction? Is it actionable? Is it suited to ML at all, or to a simpler descriptive analysis?
+
+  - type: choice
+    question: "Question F ('Is our support process generally effective?') is open-ended with no specific target column proposed. What's the most honest way to handle it right now?"
+    options:
+      - "Force it into a classification problem by inventing an arbitrary target"
+      - "Treat it as a descriptive/exploratory question for now, separate from a predictive-modeling question"
+      - "Ignore it completely since it isn't a real question"
+      - "Assume it means the same thing as question A"
+    correct: 1
+    feedback: >
+      Not every business question needs to become a predictive model. Recognizing when a question calls for
+      descriptive investigation rather than a forced ML task is itself a real analytical skill - this is exactly
+      the kind of premature-fixation trap this investigation wants you to notice.
+
+  - type: concept
+    title: "Submit Your Primary Framing"
+    content: "Pick ONE question to pursue as your primary investigation and commit to a full framing."
+  - type: visualization
+    title: "Primary Question — Case File Entry"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_framing_primary
+      mode: board
+      fields:
+        - {key: primary_question, label: "Primary question (pick one of A-F, or write your own)", type: text}
+        - {key: why_matters, label: "Why it matters to PulseMart", type: text}
+        - {key: target, label: "Available target (if any)", type: text}
+        - {key: features, label: "Available features (rough list)", type: text}
+        - {key: prediction_time, label: "Prediction/use time — when would this be used?", type: text}
+        - {key: success_criterion, label: "Success criterion", type: text}
+        - {key: key_uncertainty, label: "Key uncertainty at this stage", type: text}
+
+  - type: concept
+    title: "Guard Against Fixation"
+    content: "Before moving on, name a second, different, also-plausible question — this keeps you from anchoring too early on your first idea."
+  - type: visualization
+    title: "Alternative Question"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_framing_alt
+      mode: board
+      fields:
+        - {key: alternative_question, label: "Alternative analytical question", type: text}
+        - {key: alt_why, label: "Why it's also plausible", type: text}
+
+  - type: concept
+    title: "Task Identification"
+    content: "Based on your primary question, what TYPE of analytical task is this?"
+  - type: choice
+    question: "What kind of task does your primary question represent?"
+    options:
+      - "Regression"
+      - "Classification"
+      - "Clustering"
+      - "Association analysis"
+      - "Dimensionality reduction / visualization"
+      - "Descriptive analysis (not really a predictive ML task)"
+      - "The current evidence is insufficient to decide yet"
+    correct: 1
+    feedback: >
+      There's no penalty here for choosing differently than the option marked - if your primary question is
+      genuinely different, your reasoning is what's being evaluated, not a match to a hidden key. That said: a
+      target column for "will this customer cancel" does exist in this dataset (you'll find it in the Data Room
+      next), which is what makes classification a strong candidate for the primary path this investigation was
+      built around. Every other option remains legitimate for the alternative question you just recorded, or for
+      side investigations later.
+
+  - type: concept
+    title: "Metric Choice"
+    content: "If your framing is supervised, name a metric you'd use to judge success, and explain why — not just its formula."
+  - type: visualization
+    title: "Metric Justification"
+    component: ml_decision_log
+    require_completion: true
+    config:
+      instance_id: arc13_metric
+      mode: board
+      fields:
+        - {key: metric, label: "Chosen metric (e.g. RMSE, MAE, accuracy, precision, recall, F1, ROC AUC, or 'not applicable')", type: text}
+        - {key: metric_why, label: "Why this metric, given the business consequences of different error types", type: text}
+
+  - type: visualization
+    title: "Case File"
+    component: ml_incident_dashboard
+    require_completion: true
+    config:
+      instance_id: arc13_casefile
+      mode: case_file
+
+  - type: completion
+    title: "PRIMARY FRAMING ESTABLISHED"
+    content: >
+      ✓ Evaluated six candidate questions for measurability, target/feature availability, and actionability
+
+      ✓ Committed to a primary question with a full framing (target, features, prediction time, success criterion)
+
+      ✓ Recorded a genuine alternative question to guard against premature fixation
+
+      ✓ Chose a task type — or correctly recognized insufficient evidence — without being told the answer
+
+      ✓ Justified a metric based on consequences, not habit
+
+
+      Your framing is now part of the permanent Case File. Every later stage of this investigation will build on
+      it — including whether it turns out to need revision.
+
+
+      Continuing this investigation: **The Data Crime Scene**

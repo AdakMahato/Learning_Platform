@@ -1,0 +1,108 @@
+id: CC16-M6
+type: investigation
+arc: Arc 16 — Deep QA and the Cognitive Systems Trial · IBM Watson as a case study, local Deep Question Answering, evidence scoring, confidence estimation, and integrated capstone
+experience_number: '16.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: Estimate Confidence and Know When to Abstain
+short_description: A system that always answers is dangerous. Compare two candidate confidence signals on the development set, choose an abstention threshold from development data only, and learn how little six points can establish.
+difficulty: advanced
+estimated_time: 16
+objectives:
+- A recorded prediction about which signal separates right from wrong, a development outcome table, margin and coverage values, a rule comparison, a threshold chosen from the dev gap, a calibration-limits verdict and a committed confidence rule.
+- Finish with a debrief that states one calculated result, one interpretation and one limitation.
+stages:
+- type: visualization
+  design_id: CC16-M6-S1
+  title: Which Signal Will Separate Right from Wrong?
+  component: cc16_confidence_lab
+  require_completion: true
+  config:
+    stage: CC16-M6-S1
+    view: predict_signal
+    intro: Record a prediction before looking at the dev outcomes.
+- type: visualization
+  design_id: CC16-M6-S2
+  title: The Development Outcomes
+  component: cc16_confidence_lab
+  require_completion: true
+  config:
+    stage: CC16-M6-S2
+    view: dev_outcomes
+    intro: Tabulate answers against gold.
+- type: visualization
+  design_id: CC16-M6-S3
+  title: Margin as Confidence
+  component: cc16_confidence_lab
+  require_completion: true
+  config:
+    stage: CC16-M6-S3
+    view: margin
+    intro: Compute the margin for each dev answer.
+- type: visualization
+  design_id: CC16-M6-S4
+  title: Coverage as Confidence
+  component: cc16_confidence_lab
+  require_completion: true
+  config:
+    stage: CC16-M6-S4
+    view: coverage
+    intro: Compute coverage for D1, D4 and D6.
+- type: visualization
+  design_id: CC16-M6-S5
+  title: Compare Two Rules
+  component: cc16_confidence_lab
+  require_completion: true
+  config:
+    stage: CC16-M6-S5
+    view: rule_compare
+    intro: Evaluate rule A (coverage >= tau) and rule B (margin >= 0.10).
+- type: visualization
+  design_id: CC16-M6-S6
+  title: Choose a Threshold on Development Data Only
+  component: cc16_confidence_lab
+  require_completion: true
+  config:
+    stage: CC16-M6-S6
+    view: choose_tau
+    intro: Pick tau from the dev gap.
+- type: visualization
+  design_id: CC16-M6-S7
+  title: How Much Can Six Points Tell Us?
+  component: cc16_confidence_lab
+  require_completion: true
+  config:
+    stage: CC16-M6-S7
+    view: calibration
+    intro: Quantify the uncertainty and refuse a calibration plot.
+- type: visualization
+  design_id: CC16-M6-S8
+  title: Commit the Confidence Rule
+  component: cc16_confidence_lab
+  require_completion: true
+  config:
+    stage: CC16-M6-S8
+    view: rule_card
+    intro: Fix the signal, threshold and behaviour on abstention.
+- type: visualization
+  design_id: CC16-M6-D1
+  title: How Sure Should It Say It Is?
+  component: ccdepth_lab
+  require_completion: true
+  added_in: depth-gap
+  config:
+    stage: CC16-M6-D1
+    view: estimate
+    intro: 'Estimate the confidence of a question-answering candidate from its evidence, check whether 70 percent sure really means right 70 percent of the time, and choose where to stop answering.'
+- type: completion
+  title: A Rule to Abstain By
+  content: '✓ Calculated: coverage separates the unsupported question D6 (0.5610) from all others (1.0000); tau = 0.7805; rule A answers 5 of 6 dev questions with selective accuracy 0.8000, rule B answers 4 with 0.5000; the Wilson 95% interval for 4/5 is [0.376, 0.964].
+
+
+    ✓ Interpretation: the rule is chosen on six points and its edge is thin.
+
+
+    ✓ Limitation: no calibration plot is justified.
+
+
+    *Next: stress-test it.*'

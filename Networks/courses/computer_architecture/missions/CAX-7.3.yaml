@@ -1,0 +1,122 @@
+id: CAX-7.3
+type: investigation
+arc: Arc 7 — Keep the CPU Fed
+experience_number: '7.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 7
+title: What Does an Address Actually Point To?
+short_description: Every cache decision starts with breaking an address into three fields. Derive the field widths yourself from real block size and cache size, then decompose real addresses by hand across boundary cases.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-7.2
+objectives:
+  - Derive offset-bit and index-bit counts from a real block size and line count using log2, not memorization.
+  - Decompose a real address into tag, index, and offset fields in binary and interpret each field's role.
+  - Correctly decompose addresses that fall on block boundaries, cache-line boundaries, and leading-zero cases.
+concepts:
+  - Byte Addressing
+  - Block Offset
+  - Cache Index
+  - Cache Tag
+  - Address Decomposition
+stages:
+  - type: concept
+    title: "Byte Addressing, the Foundation"
+    content: >
+      Every address in this course names one byte. A memory block spanning 4 bytes starting at address 100 covers
+      addresses 100, 101, 102, 103 - all of which belong to the SAME block, and therefore must map to the SAME cache
+      line. The cache needs a way to compute that from the address alone, with no lookup table.
+    sections:
+      - title: The three-way split
+        content: >
+          Every address a cache receives splits into exactly three fields, read right to left: **offset** (which byte
+          within the block), **index** (which line/set the block belongs to), and **tag** (which specific block, among
+          all the ones that could share that line, is actually resident).
+
+  - type: text
+    title: "Derive the Field Widths Yourself"
+    content: >
+      Don't take the field widths as given - derive them. If a block holds B bytes, how many bits does it take to
+      number every byte inside it? If a cache has L lines, how many bits does it take to number every line?
+
+  - type: visualization
+    title: Derive offset and index bit counts from real block size and line count
+    component: address_breakdown_lab
+    require_completion: true
+    config:
+      instance_id: cax7_3_derive
+      mode: field_derivation
+      block_size_bytes: 16
+      num_lines: 8
+
+  - type: concept
+    title: "Offset, Index, and Tag, Formalized"
+    content: >
+      With B bytes per block and L lines: **offset bits = log2(B)**, **index bits = log2(L)**, and whatever address
+      bits remain above those two fields form the **tag**, sized as `tag_bits = address_width - offset_bits - index_bits`.
+    sections:
+      - title: Why the tag has to exist at all
+        content: >
+          Many different blocks can map to the same line (any block whose block-number modulo L is the same index
+          collides there). The tag is the only field that tells the cache which ONE of those colliding blocks is
+          actually sitting in the line right now.
+
+  - type: choice
+    question: "A cache has an 8-bit address, 4-byte blocks, and 8 lines. Following the derivation you just did, how many tag bits does it have?"
+    options:
+      - "1 bit (8 total − 2 offset − 3 index = 3, so this option is wrong on the arithmetic)"
+      - "3 bits (offset_bits = log2(4) = 2, index_bits = log2(8) = 3, tag_bits = 8 − 2 − 3 = 3)"
+      - 8 bits, because the whole address is the tag
+    correct: 1
+    explanation: >
+      log2(4)=2 offset bits, log2(8)=3 index bits, and whatever remains of the 8-bit address (8−2−3=3) is the tag -
+      exactly the same subtraction the visualization walked you through.
+
+  - type: text
+    title: "Now Decompose Real Addresses, Including the Tricky Ones"
+    content: >
+      Formulas are only real once you've applied them to specific numbers, including the boundary cases that trip
+      people up: an address that starts a new block exactly, an address whose index bits happen to all be zero, and
+      an address near the top of the address space.
+
+  - type: visualization
+    title: Enter real addresses and see the full decomposition, including required boundary cases
+    component: address_breakdown_lab
+    require_completion: true
+    config:
+      instance_id: cax7_3_entry
+      mode: address_entry
+      address_width: 10
+      block_size_bytes: 4
+      num_lines: 8
+      required_examples:
+        - {address: 0, note: "the very first byte - every field is zero"}
+        - {address: 4, note: "the first byte of the SECOND block - offset resets to 0, index advances by 1"}
+        - {address: 3, note: "the LAST byte of the first block - offset is at its maximum value, still index 0"}
+        - {address: 1000, note: "a large address near the top of a 10-bit (0-1023) space - tag bits absorb the high-order bits"}
+
+  - type: choice
+    question: "Addresses 4 and 3 differ by only 1, yet address 3 is in block 0 while address 4 is in block 1. Why doesn't a 1-address difference always mean 'basically the same place'?"
+    options:
+      - It's inconsistent cache behavior
+      - "Blocks are ALIGNED, fixed-size chunks - address 3 is the LAST byte of block 0 (bytes 0-3), and address 4 is the FIRST byte of block 1 (bytes 4-7); crossing a block boundary changes both the block number and, in general, the index"
+      - Address 4 was a special reserved address
+    correct: 1
+    explanation: >
+      Block boundaries are fixed by the block size, not by how "close together" two addresses look numerically -
+      this is exactly why alignment matters when reasoning about which accesses land in the same block.
+
+  - type: completion
+    title: "You Can Decompose Any Address by Hand Now"
+    content: >
+      ✓ Derived offset-bit and index-bit counts from real block size and line count using log2, not memorization
+
+
+      ✓ Decomposed real addresses into tag, index, and offset in binary
+
+
+      ✓ Correctly handled block-boundary, index-zero, and large-address edge cases
+
+
+      Continuing this investigation: **Put the Data in the Right Place**.

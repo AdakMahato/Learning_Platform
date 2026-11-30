@@ -1,0 +1,362 @@
+id: MLX-6.7
+
+type: workshop
+
+arc: "Arc 6 — Let the Data Reveal the Groups"
+
+experience_number: "6.7"
+
+experience_index_in_arc: 7
+
+experience_count_in_arc: 7
+
+title: "Discover the Customer Segments"
+
+short_description: "An unfamiliar customer dataset, no segment labels, no checklist. Discover, evaluate, and defend groups yourself."
+
+difficulty: advanced
+
+estimated_time: 65
+
+prerequisites: []
+
+objectives:
+  - "Independently frame an unsupervised problem: why it's unsupervised and what the business wants discovered."
+  - "Apply Arc 2/3 inspection and preprocessing skills to a clustering problem, including a real scaling decision."
+  - "Choose K with evidence, run K-means, and profile and name the resulting clusters."
+  - "Challenge the result's robustness and compare it against an alternative method before making a final, evidence-based recommendation."
+
+concepts:
+  - "Clustering workflow"
+  - "Cluster profiling"
+  - "Cluster stability"
+
+stages:
+  - type: text
+    title: "GreenCart: An Unfamiliar Customer Base"
+    content: |
+      **"We suspect there are different kinds of customers, but nobody has ever defined the groups."**
+
+      GreenCart, an online grocery subscription service, hands you 18 customers' data. No segment column exists anywhere in it.
+
+
+      | customer_id | monthly_spend | visits_per_month | avg_order_value | days_since_last_purchase | support_calls | discount_usage_% |
+      |---|---|---|---|---|---|---|
+      | C001 | 320 | 12 | 38 | 3 | 0 | 10 |
+      | C002 | 410 | 14 | 42 | 2 | 1 | 8 |
+      | C003 | 350 | 11 | 36 | 5 | 0 | 12 |
+      | C004 | 400 | 13 | 40 | 4 | 1 | 9 |
+      | C005 | 380 | 15 | 44 | 3 | 0 | 7 |
+      | C006 | 300 | 10 | 35 | 8 | 1 | 11 |
+      | C007 | 60 | 4 | 17 | 15 | 1 | 50 |
+      | C008 | 75 | 5 | 19 | 12 | 0 | 45 |
+      | C009 | 55 | 3 | 15 | 18 | 1 | 55 |
+      | C010 | 85 | 6 | 20 | 10 | 0 | 40 |
+      | C011 | 65 | 4 | 18 | 14 | 2 | 48 |
+      | C012 | 70 | 5 | 16 | 16 | 1 | 52 |
+      | C013 | 80 | 3 | 22 | 45 | 5 | 15 |
+      | C014 | 95 | 4 | 24 | 55 | 6 | 18 |
+      | C015 | 65 | 2 | 21 | 60 | 7 | 12 |
+      | C016 | 90 | 3 | 23 | 50 | 4 | 20 |
+      | C017 | 100 | 4 | 25 | 70 | 6 | 16 |
+      | C018 | 1200 | 1 | 1200 | 1 | 0 | 0 |
+
+  - type: question
+    question: "PHASE 1 — PROBLEM FRAMING: why is this unsupervised learning, specifically? What is the business trying to discover?"
+    feedback: >
+      There's no segment/label column anywhere in the data - nothing to learn a mapping to, which is the
+      defining feature of unsupervised learning. GreenCart wants to discover whether natural customer
+      groups exist in their behavior data, without having predefined what those groups should look like.
+
+  - type: question
+    question: "PHASE 2 — DATA INSPECTION: look carefully at the table. What do you notice about C018 compared to every other row? Do you see any missing values or duplicates?"
+    feedback: >
+      C018 is a dramatic outlier - monthly_spend and avg_order_value of 1200 are roughly 3-30x every other
+      customer's values, while visits_per_month=1 and support_calls=0 look otherwise unremarkable. No
+      missing values or duplicates are present, but that one row will need real investigation before
+      trusting any clustering that includes it as-is.
+
+  - type: visualization
+    title: "PHASE 3 — Feature Selection"
+    component: ml_feature_selector
+    require_completion: true
+    config:
+      instance_id: ml067_features
+      require_reasoning: true
+      features:
+        - {name: customer_id, description: "A unique identifier assigned at signup."}
+        - {name: monthly_spend, description: "Total spend per month, in dollars."}
+        - {name: visits_per_month, description: "Number of site visits per month."}
+        - {name: avg_order_value, description: "Average dollar amount per order."}
+        - {name: days_since_last_purchase, description: "Recency of the customer's most recent purchase."}
+        - {name: support_calls, description: "Number of support calls in the last quarter."}
+        - {name: discount_usage_pct, description: "Percentage of orders that used a discount code."}
+
+  - type: text
+    title: "PHASE 4 — Feature Ranges"
+    content: |
+      | feature | min | max |
+      |---|---|---|
+      | monthly_spend | 55 | 1200 |
+      | visits_per_month | 1 | 15 |
+      | avg_order_value | 15 | 1200 |
+      | days_since_last_purchase | 1 | 70 |
+      | support_calls | 0 | 7 |
+      | discount_usage_pct | 0 | 55 |
+
+  - type: question
+    question: "Will raw Euclidean distance be fair across these six features? What would you do - scale, don't scale, or investigate further - and why?"
+    feedback: >
+      No, raw distance would not be fair - monthly_spend and avg_order_value range into the thousands while
+      support_calls tops out at 7. Without scaling, those two large-range features would completely dominate
+      every distance calculation, exactly like MLX-6.2/6.5's age/income and scaling-failure examples. Scale
+      first.
+
+  - type: visualization
+    title: "PHASE 5 — Explore (Raw, Unscaled)"
+    component: ml_cluster_scatter
+    require_completion: true
+    config:
+      instance_id: ml067_explore
+      mode: kmeans
+      k: 3
+      x_label: monthly_spend
+      y_label: support_calls
+      note: "K=3 on RAW values - watch what C018's scale does to this."
+      points:
+        - [320, 0]
+        - [410, 1]
+        - [350, 0]
+        - [400, 1]
+        - [380, 0]
+        - [300, 1]
+        - [60, 1]
+        - [75, 0]
+        - [55, 1]
+        - [85, 0]
+        - [65, 2]
+        - [70, 1]
+        - [80, 5]
+        - [95, 6]
+        - [65, 7]
+        - [90, 4]
+        - [100, 6]
+        - [1200, 0]
+
+  - type: question
+    question: "On raw values, did K=3 produce three sensible business groups, or did C018's extreme scale distort the result? What do you predict will happen once features are scaled first?"
+    feedback: >
+      On raw values, C018 (and its extreme monthly_spend) tends to dominate which cluster forms around it,
+      often merging two genuinely different customer types (low-spend-low-support vs. low-spend-high-support)
+      into one cluster while C018 skews everything nearby. Scaling first should let support_calls and
+      recency actually contribute to the grouping instead of being drowned out.
+
+  - type: visualization
+    title: "PHASE 6 — Choose K (Scaled Features)"
+    component: ml_elbow_silhouette
+    require_completion: true
+    config:
+      instance_id: ml067_elbow
+      show_silhouette: true
+      x_label: "monthly_spend (scaled)"
+      y_label: "support_calls (scaled)"
+      k_range: [2, 3, 4, 5]
+      points:
+        - [0.231, 0.0]
+        - [0.31, 0.143]
+        - [0.258, 0.0]
+        - [0.301, 0.143]
+        - [0.284, 0.0]
+        - [0.214, 0.143]
+        - [0.004, 0.143]
+        - [0.017, 0.0]
+        - [0.0, 0.143]
+        - [0.026, 0.0]
+        - [0.009, 0.286]
+        - [0.013, 0.143]
+        - [0.022, 0.714]
+        - [0.035, 0.857]
+        - [0.009, 1.0]
+        - [0.031, 0.571]
+        - [0.039, 0.857]
+        - [1.0, 0.0]
+
+  - type: question
+    question: "Using the elbow and silhouette evidence above: what K would you choose, and why?"
+    feedback: >
+      Notice the metrics alone don't hand you a clean answer: K=2 actually has a strong silhouette score too
+      (bargain+at-risk still look close together mathematically on just these two features), and C018's
+      extreme scale means it doesn't clearly separate out on its own until K=4. This is exactly MLX-6.4's
+      lesson again - the numbers are one input, not the whole decision. K=3 is the defensible choice here
+      because it matches three genuinely different, actionable business behaviors (high-value, bargain-
+      seeking, at-risk), even though K=2 or K=4 could each be defended on narrower mathematical grounds
+      alone.
+
+  - type: visualization
+    title: "PHASE 7 — Run K-Means (All 6 Features, Scaled)"
+    component: ml_kmeans_fit_lab
+    require_completion: true
+    config:
+      instance_id: ml067_fit
+      k: 3
+      feature_names: [spend_z, visits_z, aov_z, recency_z, support_z, discount_z]
+      points:
+        - [1.06, 1.5, -0.34, -0.72, -0.72, -0.72]
+        - [1.63, 2.15, -0.31, -0.76, -0.09, -0.83]
+        - [1.22, 1.18, -0.35, -0.68, -0.72, -0.61]
+        - [1.56, 1.83, -0.32, -0.72, -0.09, -0.78]
+        - [1.43, 2.48, -0.29, -0.76, -0.72, -0.88]
+        - [0.96, 0.86, -0.36, -0.6, -0.09, -0.66]
+        - [-0.61, -0.75, -0.5, -0.4, -0.09, 0.98]
+        - [-0.51, -0.42, -0.49, -0.52, -0.72, 0.77]
+        - [-0.64, -1.07, -0.51, -0.28, -0.09, 1.2]
+        - [-0.44, -0.1, -0.48, -0.6, -0.72, 0.55]
+        - [-0.58, -0.75, -0.5, -0.44, 0.54, 0.87]
+        - [-0.54, -0.42, -0.51, -0.36, -0.09, 1.08]
+        - [-0.47, -1.07, -0.46, 0.72, 2.44, -0.4]
+        - [-0.37, -0.75, -0.44, 1.12, 3.07, -0.27]
+        - [-0.58, -1.39, -0.47, 1.32, 3.7, -0.53]
+        - [-0.41, -1.07, -0.45, 0.92, 1.81, -0.18]
+        - [-0.34, -0.75, -0.43, 1.72, 3.07, -0.35]
+        - [4.62, -1.71, 4.4, -0.8, -0.72, -1.14]
+
+  - type: visualization
+    title: "PHASE 8/9 — Cluster Profiles and Names"
+    component: ml_cluster_profile
+    require_completion: true
+    config:
+      instance_id: ml067_profile
+      allow_naming: true
+      feature_names: [monthly_spend, visits_per_month, avg_order_value, days_since_last_purchase, support_calls, discount_usage_pct]
+      clusters:
+        "Cluster (bargain-type)":
+          monthly_spend: 68.3
+          visits_per_month: 4.5
+          avg_order_value: 17.5
+          days_since_last_purchase: 14.2
+          support_calls: 0.8
+          discount_usage_pct: 48.3
+        "Cluster (at-risk-type)":
+          monthly_spend: 86.0
+          visits_per_month: 3.2
+          avg_order_value: 23.0
+          days_since_last_purchase: 56.0
+          support_calls: 5.6
+          discount_usage_pct: 16.2
+        "Cluster (premium+outlier)":
+          monthly_spend: 337.1
+          visits_per_month: 10.9
+          avg_order_value: 205.0
+          days_since_last_purchase: 3.7
+          support_calls: 0.4
+          discount_usage_pct: 8.1
+
+  - type: question
+    question: "The 'premium+outlier' cluster's average avg_order_value is 205 - far higher than any individual premium customer's real order value (35-44). What's happening, and does this profile fairly represent the six real premium customers in it?"
+    feedback: >
+      C018's single 1200 value is dragging that cluster's average avg_order_value far above what any real
+      premium customer actually spends per order - the same mean-sensitive-to-outliers lesson from Arc 2 and
+      MLX-6.5. This profile does NOT fairly represent the six genuine premium customers; C018 needs separate
+      investigation, likely as its own case rather than folded into a "premium" segment.
+
+  - type: question
+    question: "PHASE 10 (1 of 2) — CHALLENGE: what would you expect to change if you re-ran this with K=4 instead of K=3?"
+    feedback: >
+      A defensible answer predicts C018 finally splitting off into its own single-point cluster (since it's
+      so extreme), leaving the other three clusters largely intact - or alternatively, one of the three real
+      segments splitting further, which the elbow/silhouette evidence in Phase 6 would help you judge as
+      likely useful or likely over-segmentation.
+
+  - type: question
+    question: "PHASE 10 (2 of 2) — CHALLENGE: if C018 were removed entirely before clustering, would you expect the remaining 3-cluster result to look meaningfully different?"
+    feedback: >
+      The three remaining segments (premium, bargain, at-risk) would likely stay largely intact, since they
+      were already reasonably separated on the other five features - but the "premium" cluster's average
+      avg_order_value would drop dramatically back toward its true range (35-44), since it would no longer
+      include C018's distorting value at all.
+
+  - type: visualization
+    title: "PHASE 11 — An Alternative Method"
+    component: ml_hierarchical_view
+    require_completion: true
+    config:
+      instance_id: ml067_hierarchical
+      points:
+        - [0.231, 0.0]
+        - [0.31, 0.143]
+        - [0.258, 0.0]
+        - [0.301, 0.143]
+        - [0.284, 0.0]
+        - [0.214, 0.143]
+        - [0.004, 0.143]
+        - [0.017, 0.0]
+        - [0.0, 0.143]
+        - [0.026, 0.0]
+        - [0.009, 0.286]
+        - [0.013, 0.143]
+        - [0.022, 0.714]
+        - [0.035, 0.857]
+        - [0.009, 1.0]
+        - [0.031, 0.571]
+        - [0.039, 0.857]
+        - [1.0, 0.0]
+
+  - type: question
+    question: "Move the dendrogram's cut line until you get 3 groups. Does the alternative method reveal a meaningfully different structure than K-means did, or does it broadly agree?"
+    feedback: >
+      For this data, hierarchical clustering typically agrees broadly with K-means' three-segment structure
+      (and often isolates C018 on its own branch even more clearly than K-means did) - agreement between two
+      genuinely different methods is itself useful evidence that the structure is real, not an artifact of
+      one particular algorithm's assumptions.
+
+  - type: question
+    question: "PHASE 12 — USEFULNESS: the marketing manager asks, 'Would you actually act differently toward these three groups?' Answer as if you were presenting to her directly."
+    feedback: >
+      A strong answer proposes concrete, DIFFERENT actions per segment - e.g. loyalty perks for the premium
+      group, discount incentives for the bargain group, and a support/retention outreach for the at-risk
+      group - rather than a generic 'yes, they're different' with no actual behavioral change implied.
+
+  - type: question
+    question: "FINAL BRIEFING (1/4) — CLUSTERING REVIEW: state the business question, why this is unsupervised, the features used, and your scaling decision."
+    feedback: "A strong answer names the discovery goal (find natural customer groups with no predefined labels), lists the six behavioral features (excluding customer_id), and justifies scaling given the huge range difference between monthly_spend/avg_order_value and support_calls."
+
+  - type: question
+    question: "FINAL BRIEFING (2/4) — chosen K, evidence for that K, and the resulting cluster profiles and proposed names."
+    feedback: "A strong answer cites K=3 with elbow/silhouette evidence (not just 'it looked right'), and reports the three profiles with the names proposed above (or equally well-justified alternatives)."
+
+  - type: question
+    question: "FINAL BRIEFING (3/4) — alternative-method observation, stability observation, and the most important limitation of this analysis."
+    feedback: "A strong answer notes hierarchical clustering's broad agreement with K-means, and names C018 (the extreme outlier distorting the premium cluster's avg_order_value) as the single most important limitation - not a vague 'more data would help.'"
+
+  - type: question
+    question: "FINAL BRIEFING (4/4) — would you use these segments? Justify using MULTIPLE pieces of evidence - not just 'the WCSS was low.'"
+    feedback: >
+      There's no single required answer. A strong recommendation combines quantitative evidence (elbow/
+      silhouette), the alternative-method agreement, a named business action per segment, and an explicit
+      caveat about C018 needing separate handling before the "premium" segment's numbers are fully trusted -
+      not a recommendation based on any single flattering metric alone.
+
+  - type: completion
+    title: "YOU CAN NOW DISCOVER, EVALUATE, AND DEFEND CLUSTERS INDEPENDENTLY"
+    content: >
+      ✓ Framed an unsupervised problem from scratch and explained why it has no target
+
+      ✓ Inspected, selected features from, and made a real scaling decision about unfamiliar data
+
+      ✓ Chose K using elbow and silhouette evidence, not a guess
+
+      ✓ Ran real K-means, profiled and named the resulting clusters
+
+      ✓ Diagnosed how a single outlier distorted a cluster's profile
+
+      ✓ Compared K-means against hierarchical clustering for agreement
+
+      ✓ Produced a final recommendation grounded in multiple kinds of evidence, not one metric
+
+
+      **Arc 6 complete.** We discovered structure without any labels at all - similarity, distance,
+      K-means, choosing K, failure modes, interpretation, and a full independent investigation.
+
+
+      But what if the useful structure isn't just groups? What if items are connected by relationships and
+      patterns instead?

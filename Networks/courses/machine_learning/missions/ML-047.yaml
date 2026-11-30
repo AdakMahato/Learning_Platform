@@ -1,0 +1,98 @@
+id: ML-047
+
+type: lab
+
+section: "Arc 3 — The Messy Dataset"
+
+title: "Center, Then Measure"
+
+short_description: "z = (x − μ) / σ. How many standard deviations above or below the mean?"
+
+difficulty: intermediate
+
+estimated_time: 28
+
+prerequisites: []
+
+objectives:
+  - "Apply the z-score standardization formula by hand, with every intermediate step shown."
+  - "Interpret a z-score in terms of standard deviations above or below the mean."
+
+concepts:
+  - "Standardization"
+  - "Standard deviation"
+
+stages:
+  - type: text
+    title: "A Different Way to Rescale"
+    content: >
+      `study_hours` and `score` are measured on different scales. Normalization rescales using
+      the min and max. **Standardization** rescales using the mean and standard deviation
+      instead - concepts you already calculated by hand back in Arc 2.
+
+  - type: concept
+    title: "The Formula"
+    content: "`z = (x − μ) / σ`"
+    sections:
+      - title: "x"
+        content: "The original value you're standardizing."
+      - title: "μ (mu)"
+        content: "The mean of the column."
+      - title: "σ (sigma)"
+        content: "The standard deviation of the column - how spread out the values typically are."
+      - title: "z"
+        content: "The standardized value - how many standard deviations x is from the mean."
+
+  - type: visualization
+    title: "Work Through x = 8, μ = 5, σ = 2"
+    component: ml_standardization_lab
+    require_completion: true
+    config:
+      instance_id: ml047_guided
+      section: guided
+
+  - type: visualization
+    title: "See It on a Number Line"
+    component: ml_number_line
+    config:
+      label: "z-scores: −2 · −1 · 0 · +1 · +2 — this observation lands at z = 1.5"
+      values: [1.5]
+      highlight: 1.5
+      x_range: [-2.5, 2.5]
+
+  - type: text
+    title: "Reading z = 1.5 Correctly"
+    content: >
+      "This observation is 1.5 standard deviations above the mean." Not 1.5 units above the mean
+      in the original scale (hours, points, dollars) - 1.5 **standard deviations**, a scale that
+      means the same thing regardless of what was originally being measured.
+
+  - type: visualization
+    title: "Two More to Practice"
+    component: ml_standardization_lab
+    require_completion: true
+    config:
+      instance_id: ml047_practice
+      section: practice
+
+  - type: concept
+    title: "Reinforcement: Where μ and σ Come From"
+    content: >
+      Both symbols here are exactly what Arc 2 taught you to calculate by hand: μ is the mean
+      (sum of values ÷ count), and σ is the standard deviation - the square root of the variance,
+      itself the average squared deviation from the mean.
+
+  - type: completion
+    title: "YOU CAN NOW STANDARDIZE DATA"
+    content: >
+      ✓ Applied z = (x − μ) / σ with every step shown
+
+      ✓ Correctly interpreted a z-score as "standard deviations from the mean"
+
+      ✓ Standardized two additional values independently
+
+
+      You now have two rescaling tools. Next: how do you know which one to reach for?
+
+
+      Next: **Normalization or Standardization?**

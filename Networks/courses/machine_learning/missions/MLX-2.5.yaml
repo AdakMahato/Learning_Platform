@@ -1,0 +1,308 @@
+id: MLX-2.5
+type: workshop
+arc: Arc 2 — The Language of Data
+experience_number: '2.5'
+experience_index_in_arc: 5
+experience_count_in_arc: 5
+title: Become a Data Detective
+short_description: The manager has questions. You have a DataFrame. Time to actually answer something.
+difficulty: intermediate
+estimated_time: 75
+prerequisites: []
+objectives:
+- Explain what a DataFrame represents, in terms of rows and columns already understood.
+- Predict, then verify, what df.head(), df.shape, df.columns, and df.info() each show.
+- Filter a DataFrame using a condition.
+- Calculate an aggregate (mean) over a filtered subset.
+- Use groupby to compute a summary separately for each category.
+- Independently apply the full Arc 2 toolkit - structure, roles, types, center, spread, distribution,
+  outliers, questions - to an unfamiliar dataset.
+- Produce a basic structured data investigation with less step-by-step guidance than earlier activities.
+- Synthesize Arc 2's toolkit into a short, professional-style data briefing.
+- Explain, without being fed exact wording, why understanding data matters before modeling it.
+concepts:
+- Observation
+- Variable
+- Count
+- Feature
+- Mean
+- Dataset
+- Target
+- Standard Deviation
+- Outlier
+- Distribution
+source_activity_ids:
+- ML-032
+- ML-033
+- ML-034
+- ML-035
+stages:
+- type: text
+  title: From Table to Code
+  content: 'You already know: **rows = observations, columns = variables.** That''s exactly what a **DataFrame**
+    is - a table-like data structure that lets us work with rows and columns using Python. Let''s meet
+    it for real.
+
+    '
+- type: visualization
+  title: Predict, then run
+  component: ml_dataframe_lab
+  require_completion: true
+  config:
+    instance_id: ml032_lab
+    section: inspect
+    dataset: deliveries
+- type: question
+  question: 'In your own words: what does df.shape tell you, and how is it different from df.columns?'
+  feedback: df.shape gives you two numbers - (rows, columns) - the size of the table. df.columns gives
+    you the actual names of every variable. One is about how much data there is; the other is about what's
+    in it.
+- type: text
+  title: You've Inspected a Real DataFrame
+  content: '✓ df.head(), df.shape, df.columns, df.info() - each predicted, then verified
+
+    ✓ A DataFrame, understood as rows and columns you already know how to read
+
+
+    Continuing this investigation: **Ask the Dataset a Question**
+
+    '
+- type: text
+  title: From Inspecting to Asking
+  content: 'You''ve looked at the whole table. Now let''s ask it real questions - the same kind an operations
+    manager would actually want answered.
+
+    '
+- type: visualization
+  title: Filter, count, aggregate, group
+  component: ml_dataframe_lab
+  require_completion: true
+  config:
+    instance_id: ml033_lab
+    section: query
+    dataset: deliveries
+- type: question
+  question: 'In your own words: what''s the difference between df[''delivery_time''].mean() and df.groupby(''vehicle_type'')[''delivery_time''].mean()?'
+  feedback: The first gives ONE number - the average across every delivery. The second gives one average
+    PER vehicle type - the same mean calculation, repeated separately within each group instead of over
+    everything at once.
+- type: text
+  title: You Can Ask a Dataset Real Questions
+  content: '✓ Filtering with a condition
+
+    ✓ Aggregating (mean) over a filtered subset
+
+    ✓ Grouping and aggregating together
+
+
+    Continuing this investigation: **The Data Detective** - your first semi-independent investigation.
+
+    '
+- type: text
+  title: '"Tell Me What We''ve Actually Got"'
+  content: 'A different manager, a different dataset. This one runs an online learning platform, and says:
+
+
+    **"I don''t want a model yet. I want you to tell me what we''ve actually got."**
+
+
+    You''ve been handed `students.csv` - practice attempts, forum activity, attendance, and final scores
+    for 18 students. This time, you''re driving. Use the checklist below - but the exact path is yours.
+
+    '
+- type: concept
+  title: Your Investigation Checklist
+  content: 'Unlike earlier activities, this one won''t walk you through every line. Use what you''ve already
+    learned.
+
+    '
+  sections:
+  - title: Structure
+    content: How many rows? How many columns?
+  - title: Roles
+    content: Which columns could be features? Is there an obvious target? Any identifiers?
+  - title: Data types
+    content: Which variables are numerical (discrete or continuous)? Which are categorical?
+  - title: Center
+    content: 'For at least one numerical variable: mean and median.'
+  - title: Spread
+    content: Range and standard deviation for that same variable.
+  - title: Distribution
+    content: At least one useful visualization.
+  - title: Outliers
+    content: At least one suspicious observation, investigated - not just flagged.
+  - title: Questions
+    content: At least two original questions, answered using filtering, grouping, or aggregation.
+- type: visualization
+  title: Structure and data types
+  component: ml_dataframe_lab
+  require_completion: true
+  config:
+    instance_id: ml034_inspect
+    section: inspect
+    dataset: student
+- type: question
+  question: 'Roles: which columns look like features, which (if any) looks like a target, and is there
+    an identifier? Explain your reasoning.'
+  feedback: student_id is an identifier, not a feature. study_hours, practice_quizzes, forum_posts, and
+    attendance_pct are all plausible features. final_score is the most natural target if the task were
+    'predict a student's final score' - though nobody told you that was the task, which is itself worth
+    noticing.
+- type: question
+  question: 'Data types: pick two variables and classify each as numerical (discrete or continuous) or
+    categorical. Explain your reasoning.'
+  feedback: study_hours is continuous numerical (fractional values like 6.5 are meaningful). practice_quizzes,
+    forum_posts, and attendance_pct are discrete numerical (whole-number counts). student_id looks like
+    text but functions as a categorical identifier, not a quantity.
+- type: question
+  question: 'Center and spread: pick one numerical variable, and state its mean, median, range, and standard
+    deviation. (You can reason approximately, or calculate exactly if you''d like the practice.)'
+  feedback: There's no single right variable to pick - what matters is that you produced all four numbers
+    for the same variable and can explain what each one tells you, the same way you did with delivery
+    times earlier in this arc.
+- type: visualization
+  title: Distribution — pick a view
+  component: ml_chart_explorer
+  require_completion: true
+  config:
+    instance_id: ml034_charts
+    dataset: student
+    category_col: attendance_pct
+    numeric_col: forum_posts
+    scatter_x: study_hours
+    scatter_y: final_score
+- type: question
+  question: 'Outliers: is there a suspicious observation in this dataset? What would you check before
+    deciding what to do about it?'
+  feedback: 'One student has 22 forum posts - everyone else has 5 or fewer. Before deleting or ignoring
+    it: is this a data-entry error, or a genuinely highly engaged student? Notice this student also has
+    the highest final score - worth investigating, not dismissing.'
+- type: visualization
+  title: Ask your own questions
+  component: ml_dataframe_lab
+  require_completion: true
+  config:
+    instance_id: ml034_explore
+    section: explore
+    dataset: student
+- type: text
+  title: You Investigated a Dataset Independently
+  content: '✓ Structure, roles, and types, worked out with less guidance
+
+    ✓ Center, spread, and distribution, applied to a genuinely new dataset
+
+    ✓ An outlier, investigated rather than assumed
+
+    ✓ Two original questions, answered with real filtering/grouping/aggregation
+
+
+    Continuing this investigation: **The Data Briefing** - Arc 2 mastery.
+
+    '
+- type: text
+  title: You're Presenting to the Manager
+  content: 'You''re back with DashDrop''s operations manager - the same one who first opened `deliveries.csv`
+    with you, all the way back in Open the Dataset.
+
+
+    Your job now: **"Here are five things you should know about this dataset before we build a model."**
+
+
+    There''s no single correct list - build your own briefing using what you actually found.
+
+    '
+- type: question
+  question: '1. Dataset size: how many observations and how many variables does the deliveries dataset
+    have?'
+  feedback: The full dataset has 842 deliveries (observations) and 7 variables - the same numbers from
+    Open the Dataset.
+- type: question
+  question: '2. Variable roles: which variables would most plausibly be features, and which would be the
+    target, if the task were ''predict delivery time''?'
+  feedback: delivery_time is the natural target. distance_km, weather, traffic, vehicle_type, and order_value
+    are all plausible features. delivery_id is an identifier, not a feature.
+- type: question
+  question: '3. Center: state at least one center measure (mean, median, or mode) for delivery time, and
+    what it tells you.'
+  feedback: Any of the three is acceptable here, as long as you can say what it represents - e.g. 'the
+    median delivery time tells us what a typical delivery looks like, without being pulled by a few unusually
+    long ones.'
+- type: question
+  question: '4. Spread: state at least one spread measure (range or standard deviation) for delivery time,
+    and what it tells you.'
+  feedback: Either is acceptable - the key is explaining that spread tells you how consistent (or inconsistent)
+    delivery times are, which the center alone can't tell you.
+- type: question
+  question: '5. Distribution: describe one insight about the shape of delivery times - is it symmetric,
+    skewed, anything unusual?'
+  feedback: Delivery times commonly skew right in this kind of data - most deliveries cluster in a normal
+    range, with a smaller number stretching out much longer.
+- type: question
+  question: '6. Data quality: describe one outlier or data-quality observation worth mentioning, and how
+    you''d want to investigate it rather than just deleting it.'
+  feedback: Any specific unusual observation you noticed (e.g. an unusually long delivery time) is acceptable,
+    as long as your answer treats it as worth investigating rather than automatically removing.
+- type: question
+  question: '7. An original finding: state one relationship or pattern you discovered using a chart, a
+    filter, or a group-by - something not simply handed to you.'
+  feedback: Anything genuinely investigated is acceptable here - for example, 'deliveries appear to take
+    longer in rainy weather' or 'car deliveries average less time per kilometer than bike deliveries on
+    longer routes.'
+- type: text
+  title: One Last Question
+  content: 'Before we move on, one more thing worth asking yourself.
+
+    '
+- type: question
+  question: Why should we understand a dataset before training a model?
+  feedback: 'Strong answers touch on: identifying data-quality issues before they mislead a model, understanding
+    distributions so results can be interpreted correctly, identifying which variables are actually useful
+    evidence, recognizing suspicious data before it''s blindly trusted, understanding exactly what the
+    model will actually learn from, and avoiding fitting a model to data nobody has actually looked at.
+    Exact wording doesn''t matter - the reasoning does.
+
+    '
+- type: completion
+  title: YOU CAN NOW INVESTIGATE A DATASET
+  content: '✓ Identify observations and variables
+
+    ✓ Distinguish features and targets
+
+    ✓ Recognize basic data types
+
+    ✓ Calculate mean, median and mode
+
+    ✓ Understand range and variance
+
+    ✓ Calculate and interpret standard deviation
+
+    ✓ Read distributions
+
+    ✓ Investigate outliers
+
+    ✓ Choose useful visualizations
+
+    ✓ Inspect a DataFrame
+
+    ✓ Filter data
+
+    ✓ Group and aggregate data
+
+    ✓ Produce a basic data briefing
+
+
+    You understand the data now.
+
+
+    But there''s a problem.
+
+
+    Real-world data is rarely this clean.
+
+
+    Let''s prepare it.
+
+
+    Continuing this investigation: **Arc 3 — The Messy Dataset**
+
+    '

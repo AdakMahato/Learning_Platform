@@ -1,0 +1,138 @@
+id: CAX-9.6
+type: investigation
+arc: Arc 9 — Why Is This Machine Faster?
+experience_number: '9.6'
+experience_index_in_arc: 6
+experience_count_in_arc: 8
+title: When the Memory System Becomes the Bottleneck
+short_description: Arc 7 showed a cache miss costs one long wait. But how quickly can memory serve MANY requests? Discover memory bandwidth and interleaving - and the sharp line between "faster for one" and "faster for many."
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - CAX-9.5
+objectives:
+  - Distinguish memory latency (time for one access) from memory bandwidth (requests served per unit time).
+  - Discover that splitting memory into interleaved banks raises sustained throughput without needing a faster bank.
+  - Recognize that interleaving does not speed up any single access's own latency, only throughput across many.
+  - Explain why bank conflicts erase interleaving's benefit even when multiple banks exist.
+concepts:
+  - Memory Bandwidth
+  - Memory Interleaving
+  - Memory Bank
+  - Bank Conflict
+stages:
+  - type: text
+    title: "One Miss Is a Wait. What About Many?"
+    content: >
+      Arc 7 established that a cache miss costs one real wait - that's LATENCY, the time for one access. But a
+      running program issues memory requests constantly. How quickly can the memory system actually serve many of
+      them, one after another?
+
+  - type: visualization
+    title: "One Bank, Several Requests"
+    component: memory_interleaving_lab
+    require_completion: true
+    config:
+      instance_id: cax9_6_onebank
+      mode: one_bank_problem
+      addresses: [0, 1, 2, 3, 4]
+      bank_busy_time: 4
+
+  - type: concept
+    title: "Latency vs. Bandwidth"
+    content: >
+      **Latency** is the time before ONE requested piece of data becomes available. **Bandwidth** (or throughput) is
+      how much the memory system can deliver per unit time, across MANY requests. A single bank forces every request
+      to wait its turn - even though each one, alone, wouldn't be slow.
+
+  - type: text
+    title: "Splitting Memory Into Banks"
+    content: >
+      Address `a` maps to bank `a mod number_of_banks` - a fixed, disclosed rule. Multiple banks can each work on a
+      DIFFERENT request at the same time. Predict what that buys you, and what it doesn't, before either reveal.
+
+  - type: visualization
+    title: "Does Splitting Memory Into Banks Actually Help?"
+    component: memory_interleaving_lab
+    require_completion: true
+    config:
+      instance_id: cax9_6_discovery
+      mode: interleaving_discovery
+      addresses: [0, 1, 2, 3, 4, 5, 6, 7]
+      num_banks: 4
+      bank_busy_time: 4
+
+  - type: choice
+    question: "Interleaving raised sustained throughput. Did it also make the very FIRST access finish sooner?"
+    options:
+      - "Yes - more banks always means every access is faster"
+      - "No - the first access completes at the same cycle either way; interleaving's benefit is to throughput ACROSS many requests, not to any one request's own latency"
+    correct: 1
+    explanation: >
+      You verified this directly: both timelines finished their first request at the identical cycle. Interleaving
+      lets DIFFERENT banks serve DIFFERENT requests concurrently - it does nothing for a lone request with no others
+      to overlap with.
+
+  - type: text
+    title: "What If the Requests Keep Hitting the Same Bank?"
+    content: >
+      Having four banks only helps if requests actually spread across them. Watch what happens when they don't.
+
+  - type: visualization
+    title: "When Interleaving's Benefit Evaporates"
+    component: memory_interleaving_lab
+    require_completion: true
+    config:
+      instance_id: cax9_6_conflicts
+      mode: bank_conflicts
+      num_banks: 4
+      bank_busy_time: 4
+      good_addresses: [0, 1, 2, 3, 4, 5, 6, 7]
+      conflict_addresses: [0, 4, 8, 12, 16, 20, 24, 28]
+
+  - type: visualization
+    title: "Worked Example: Quantifying the Benefit"
+    component: memory_interleaving_lab
+    require_completion: true
+    config:
+      instance_id: cax9_6_numeric
+      mode: numerical_example
+      num_banks: 4
+      bank_busy_time: 4
+      n_requests: 8
+
+  - type: choice
+    question: "A system has 8 memory banks but a workload's addresses all happen to land on the same 2 banks. What best describes the result?"
+    options:
+      - "Full 8-bank throughput anyway - the bank count alone guarantees it"
+      - "Throughput closer to what only 2 banks would provide - the extra 6 banks sit idle because this workload's addresses never use them"
+      - "The system fails and cannot service the requests at all"
+    correct: 1
+    explanation: >
+      Bank count is a ceiling, not a guarantee. The real address pattern decides how much of that ceiling gets used -
+      exactly what your own conflict-heavy experiment showed.
+
+  - type: concept
+    title: "A Note on Real Memory Systems"
+    content: >
+      This experience used a deliberately simplified bank-timing model - fixed busy time per bank, a simple
+      address-mod-bank-count mapping. Real DRAM systems add row-buffer behavior, refresh cycles, and much more
+      sophisticated memory controllers on top of this same core idea (multiple independent banks raise sustained
+      throughput). The lesson transfers; the exact timing details here do not claim to model any specific real chip.
+
+  - type: completion
+    title: "Bandwidth Is Not the Same Promise as Latency"
+    content: >
+      ✓ Distinguished memory latency from memory bandwidth with real timelines
+
+
+      ✓ Discovered that interleaving raises throughput without speeding up any one access's own latency
+
+
+      ✓ Quantified the interleaving benefit with a full worked numerical example
+
+
+      ✓ Explained why bank conflicts erase interleaving's benefit even with banks to spare
+
+
+      Continuing this investigation: **Not Every Optimization Matters**.

@@ -1,0 +1,144 @@
+id: TOC-6.3
+type: workshop
+arc: Arc 6 — Turn One Machine Into Another
+experience_number: '6.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 6
+title: Collapse Possibilities into a DFA
+short_description: Arc 4 taught that an ε-NFA can maintain a SET of possible current states. This investigation makes that set itself into one DFA state - subset construction.
+difficulty: advanced
+estimated_time: 45
+prerequisites:
+  - TOC-6.2
+objectives:
+  - Explain why a subset of NFA states becomes exactly one DFA state.
+  - Compute ε-closure(move(S, a)) by hand for a given subset and symbol.
+  - Explain why a subset is accepting iff it contains at least one NFA accepting state.
+  - Perform complete subset construction on an unfamiliar ε-NFA, including its dead subset if one exists.
+concepts:
+  - Subset
+  - Subset Construction
+  - Reachable Subset
+  - Accepting Subset
+stages:
+  - type: visualization
+    title: "Recall the Active Frontier"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: recall_frontier
+      instance_id: toc63_recall
+      nfa_ref: alternative
+
+  - type: visualization
+    title: "Freeze the Frontier — It Becomes One DFA State"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: freeze_frontier
+      instance_id: toc63_freeze
+      nfa_ref: alternative
+
+  - type: visualization
+    title: "The Start Subset"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: start_subset
+      instance_id: toc63_startsubset
+      nfa_ref: alternative
+
+  - type: visualization
+    title: "Symbol Move"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: symbol_move
+      instance_id: toc63_move
+      nfa_ref: alternative
+
+  - type: visualization
+    title: "Close Again"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: close_again
+      instance_id: toc63_close
+      nfa_ref: alternative
+
+  - type: visualization
+    title: "Build One DFA Transition"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: build_transition
+      instance_id: toc63_transition
+      nfa_ref: alternative
+
+  - type: visualization
+    title: "Accepting Subset"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: accepting_subset
+      instance_id: toc63_accepting
+      nfa_ref: alternative
+
+  - type: visualization
+    title: "Discovering New Subsets"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: discover_subsets
+      instance_id: toc63_discover
+      nfa_ref: alternative
+
+  - type: visualization
+    title: "Duplicate Subset Discovery"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: duplicate_subset
+      instance_id: toc63_duplicate
+      nfa_ref: alternative
+
+  - type: visualization
+    title: "The Empty Subset"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: empty_subset
+      instance_id: toc63_emptysubset
+      nfa_ref: ends_in_ab
+
+  - type: visualization
+    title: "Complete Subset Construction"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: complete_construction
+      instance_id: toc63_complete
+      nfa_ref: contains_101
+
+  - type: visualization
+    title: "Verify and Debug"
+    component: subset_construction_board
+    require_completion: true
+    config:
+      mode: verify_debug
+      instance_id: toc63_verify
+      nfa_ref: alternative
+
+  - type: completion
+    title: "Collapse Possibilities into a DFA — Complete"
+    content: >
+      ✓ Turned a frozen NFA frontier into one deterministic DFA state
+
+
+      ✓ Built transitions via move + ε-closure, discovering only reachable subsets
+
+
+      ✓ Correctly judged accepting subsets, duplicate subsets, and the empty subset
+
+      You can now systematically collapse any ε-NFA's possibilities into a deterministic DFA. Next: that DFA
+      may have more states than it needs - remove what isn't necessary.

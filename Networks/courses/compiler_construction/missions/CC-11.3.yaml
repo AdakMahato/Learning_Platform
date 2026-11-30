@@ -1,0 +1,116 @@
+id: CC-11.3
+type: lab
+arc: Arc 11 — Teaching the Machine to Execute
+experience_number: '11.3'
+experience_index_in_arc: 3
+experience_count_in_arc: 8
+title: "Watch the State Change"
+short_description: "What machine state is, how to read a state difference, and why replaying the same steps always gives the same result."
+difficulty: advanced
+estimated_time: 70
+objectives:
+  - "Read storage, temporaries, output and control as parts of machine state."
+  - "Build a state snapshot and compare two states field by field."
+  - "Verify deterministic replay on a real execution."
+concepts:
+  - Storage State
+  - Temporary State
+  - Output State
+  - State Snapshot
+  - State Diff
+  - Deterministic Execution
+stages:
+  - type: visualization
+    title: "One Value, One Location"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: one_value_one_location
+
+  - type: visualization
+    title: "Storage Is Part of State"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: storage_is_state
+
+  - type: visualization
+    title: "Temps Are State Too"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: temps_are_state
+
+  - type: visualization
+    title: "Output Is State"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: output_is_state
+
+  - type: visualization
+    title: "Control Is State"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: control_is_state
+
+  - type: visualization
+    title: "Build a State Snapshot"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: build_snapshot
+
+  - type: visualization
+    title: "Compare Two States"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: compare_states
+
+  - type: visualization
+    title: "Spot the Unchanged Fields"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: unchanged_fields
+
+  - type: visualization
+    title: "READ vs WRITE Effects"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: read_vs_write
+
+  - type: visualization
+    title: "State-Diff Detective"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: diff_detective
+
+  - type: visualization
+    title: "Replay the Same Steps"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: replay_steps
+
+  - type: visualization
+    title: "Prove Determinism"
+    component: cc_arc11_m3_state_change
+    require_completion: true
+    config:
+      mode: prove_determinism
+
+  - type: completion
+    title: "Watch the State Change: Complete"
+    content: >
+      ✓ You verified deterministic state evolution: same program, same start, same rules, same trace.
+
+      ✓ You read a state difference and worked back to the instruction that caused it.
+
+      ✓ You separated what changes, what stays, and what replay must reproduce.
+
+      Next: the next mission asks where execution goes.

@@ -1,0 +1,98 @@
+id: ML-026
+
+type: investigation
+
+section: "Arc 2 — The Language of Data"
+
+title: "Same Average, Different Story"
+
+short_description: "Two datasets. Identical mean. Are they really telling you the same thing?"
+
+difficulty: intermediate
+
+estimated_time: 17
+
+prerequisites: []
+
+objectives:
+  - "Discover, visually and numerically, that identical means can hide very different data shapes."
+  - "Calculate the range, and explain what it captures that the mean does not."
+
+concepts:
+  - "Range"
+  - "Mean"
+
+stages:
+  - type: text
+    title: "Two Datasets, One Question"
+    content: >
+      **Dataset A:** `48, 49, 50, 51, 52`
+
+      **Dataset B:** `10, 30, 50, 70, 90`
+
+
+      Both have a mean of exactly **50**.
+
+
+      **Are they telling you the same story?**
+
+  - type: visualization
+    title: "Dataset A on a number line"
+    component: ml_number_line
+    config:
+      instance_id: ml026_a
+      label: "Dataset A"
+      values: [48, 49, 50, 51, 52]
+      mean_marker: 50
+      x_range: [0, 100]
+
+  - type: visualization
+    title: "Dataset B on a number line"
+    component: ml_number_line
+    config:
+      instance_id: ml026_b
+      label: "Dataset B"
+      values: [10, 30, 50, 70, 90]
+      mean_marker: 50
+      x_range: [0, 100]
+
+  - type: question
+    question: "Looking at the two number lines above - are Datasets A and B really telling you the same story, just because they share a mean?"
+    feedback: "Clearly not - Dataset A is tightly clustered around 50; Dataset B is spread across almost the entire range. The mean alone completely hides this difference."
+
+  - type: text
+    title: "Measuring the Difference: Range"
+    content: >
+      `range = maximum − minimum`
+
+
+      **Dataset A:** `52 − 48 = 4`
+
+
+      **Dataset B:** `90 − 10 = 80`
+
+
+      Same mean (50). Very different range (4 vs. 80).
+
+  - type: concept
+    title: "Spread"
+    content: >
+      The mean tells you where the center is. It tells you nothing about how far the data
+      **spreads** around that center.
+    sections:
+      - title: "Range: a first, simple spread measure"
+        content: >
+          **Range** is the simplest way to measure spread: the distance from the smallest value to
+          the largest. It's easy to calculate, but it only looks at two values (the extremes) and
+          ignores everything in between - which is exactly why a more complete spread measure is
+          worth having, coming up next.
+
+  - type: completion
+    title: "You Know Why Center Isn't Enough"
+    content: >
+      ✓ Two datasets, identical mean, very different spread - seen directly
+
+      ✓ Range, calculated and interpreted
+
+
+      Next up: **How Spread Out Is It?** - your first full variance calculation.
