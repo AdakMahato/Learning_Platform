@@ -28,12 +28,24 @@ venv/
 web/
 streamlit/
 Library/
-Networks/
 Story_Driven_DBMS_Learning_Report.pdf
 PHASE_3_INSPECTION_REPORT.md
 PHASE_5_TEST_REPORT.md
 PROJECT_DEPLOYMENT_AUDIT.md
 SAFE_DEPLOYMENT_REPAIR_PLAN.md
+Networks/docs/
+Networks/platform_audit/
+Networks/.claude/
+Networks/.vscode/
+Networks/.devcontainer/
+Networks/tools/
+Networks/labs/
+Networks/pages/
+Networks/courses/
+Networks/app.py
+Networks/README.md
+Networks/requirements.txt
+Networks/out*.txt
 
 # Local AI/Antigravity instruction & command files
 GEMINI.md
