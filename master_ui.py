@@ -519,12 +519,12 @@ def inject_master_css():
       --text-secondary: #777D84;
       --success: #347653;
       --success-pale: #EDF6F1;
-      --radius-panel: 18px;
-      --radius-card: 14px;
-      --radius-control: 10px;
-      --shadow-panel: 0 6px 22px -6px rgba(17, 24, 39, 0.06), 0 1px 4px rgba(17, 24, 39, 0.04);
-      --shadow-card: 0 2px 10px -2px rgba(17, 24, 39, 0.05), 0 1px 2px rgba(17, 24, 39, 0.03);
-      --shadow-card-hover: 0 12px 26px -8px rgba(17, 24, 39, 0.09), 0 3px 8px rgba(17, 24, 39, 0.04);
+      --radius-panel: 24px;
+      --radius-card: 20px;
+      --radius-control: 12px;
+      --shadow-panel: 10px 16px 36px -6px rgba(15, 23, 42, 0.08), 2px 4px 12px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --shadow-card: 6px 10px 24px -4px rgba(15, 23, 42, 0.07), 1px 3px 8px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --shadow-card-hover: 12px 18px 34px -6px rgba(15, 23, 42, 0.11), 4px 6px 14px rgba(165, 30, 50, 0.07), inset 0 1px 0 rgba(255, 255, 255, 1);
     }
 
     *, *::before, *::after {
@@ -545,7 +545,7 @@ def inject_master_css():
     }
     .stApp {
       background-color: var(--bg-secondary);
-      background-image: none;
+      background-image: linear-gradient(135deg, #F7F8FB 0%, #EBEEF3 100%);
       color: var(--text-primary);
       height: 100dvh;
       overflow: clip !important;
@@ -2546,11 +2546,11 @@ def inject_master_css():
 
     /* Hero Forensic Verification Inspector Visual */
     .hero-inspector-card {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #F7F8FB 100%);
+      border: 1px solid rgba(229, 231, 233, 0.9);
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: var(--shadow-panel);
+      box-shadow: 10px 16px 36px -8px rgba(15, 23, 42, 0.09), 2px 6px 14px rgba(165, 30, 50, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96);
       transition: transform 200ms ease, border-color 180ms ease, box-shadow 200ms ease;
     }
     .hero-inspector-card:hover {
@@ -2641,8 +2641,8 @@ def inject_master_css():
     }
     .metric-item {
       text-align: left;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-soft);
+      background: linear-gradient(145deg, #FFFFFF 0%, #F5F6F9 100%);
+      border: 1px solid rgba(229, 231, 233, 0.9);
       border-radius: var(--radius-card);
       padding: 16px 20px;
       box-shadow: var(--shadow-card);
