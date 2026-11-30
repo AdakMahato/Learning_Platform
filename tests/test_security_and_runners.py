@@ -94,25 +94,14 @@ class RunnerSecurityTests(unittest.TestCase):
 
 class PersistenceAndAuthTests(unittest.TestCase):
     def setUp(self):
-        self._tmp = tempfile.TemporaryDirectory()
-        self._orig_db = persistence.DB_PATH
-        self._orig_sec = persistence.SECRET_FILE
-        self._orig_init = persistence._DB_INITIALIZED
-        self._orig_legacy = persistence.LEGACY_PROGRESS_FILE
-
-        persistence.DB_PATH = os.path.join(self._tmp.name, "test_platform.db")
-        persistence.SECRET_FILE = os.path.join(self._tmp.name, ".secret_key")
-        persistence.LEGACY_PROGRESS_FILE = os.path.join(self._tmp.name, "missing_legacy.json")
-        persistence._DB_INITIALIZED = False
+        persistence._MEMORY_STORE["registry"].clear()
+        persistence._MEMORY_STORE["progress"].clear()
         persistence._AUTH_FAIL_TRACKER.clear()
 
     def tearDown(self):
-        persistence.DB_PATH = self._orig_db
-        persistence.SECRET_FILE = self._orig_sec
-        persistence._DB_INITIALIZED = self._orig_init
-        persistence.LEGACY_PROGRESS_FILE = self._orig_legacy
+        persistence._MEMORY_STORE["registry"].clear()
+        persistence._MEMORY_STORE["progress"].clear()
         persistence._AUTH_FAIL_TRACKER.clear()
-        self._tmp.cleanup()
 
     def test_register_authenticate_and_lockout(self):
         ok, _ = persistence.register_user("alice_eng", "StrongPass!123")
@@ -142,14 +131,66 @@ class PersistenceAndAuthTests(unittest.TestCase):
         expired = persistence.issue_session_token("user:alice", ttl_seconds=-10)
         self.assertIsNone(persistence.verify_session_token(expired))
 
+        self.assertEqual(
+            persistence.get_progress_storage_key("user:alice"),
+            "esl_v1:progress:user:alice",
+        )
+        self.assertNotEqual(
+            persistence.get_progress_storage_key("user:alice"),
+            persistence.get_progress_storage_key("user:bob"),
+        )
+
         state_a = persistence.load_user_progress("user:alice")
         state_a["xp"]["dsa"] = 250
         state_a["completed"]["dsa"] = [0, 1]
+        state_a["active_modules"]["dsa_1"] = 3
+        state_a["solved_challenges"] = ["dsa_1_m1_c0"]
+        state_a["bookmarks"] = ["dsa:1"]
+        state_a["last_activity"] = {"subject": "dsa", "case_id": 1, "module": 3}
         persistence.save_user_progress(state_a, "user:alice")
 
         state_b = persistence.load_user_progress("user:bob")
         self.assertEqual(state_b["xp"]["dsa"], 0)
         self.assertEqual(state_b["completed"]["dsa"], [])
+        self.assertEqual(state_b["active_modules"], {})
+        self.assertEqual(state_b["bookmarks"], [])
+        self.assertIsNone(state_b["last_activity"])
+
+        # Updating bob must never overwrite alice
+        state_b["xp"]["dbms"] = 90
+        persistence.save_user_progress(state_b, "user:bob")
+        reloaded_a = persistence.load_user_progress("user:alice")
+        self.assertEqual(reloaded_a["xp"]["dsa"], 250)
+        self.assertEqual(reloaded_a["xp"]["dbms"], 0)
+        self.assertEqual(reloaded_a["last_activity"], {"subject": "dsa", "case_id": 1, "module": 3})
+
+    def test_corrupted_local_storage_and_json_export_import(self):
+        # Corrupted JSON recovers cleanly
+        recovered, warn = persistence.safe_parse_progress_json("{not valid json!!!")
+        self.assertIsNotNone(warn)
+        self.assertEqual(recovered["xp"]["dbms"], 0)
+        self.assertEqual(recovered["completed"]["dbms"], [])
+
+        # Export & import into another namespace
+        state_a = persistence.load_user_progress("user:alice")
+        state_a["xp"]["dbms"] = 180
+        state_a["completed"]["dbms"] = [1, 2]
+        state_a["bookmarks"] = ["dbms:2"]
+        persistence.save_user_progress(state_a, "user:alice")
+
+        exported = persistence.export_user_progress_json("user:alice")
+        ok_imp, _ = persistence.import_user_progress_json(exported, "user:carol")
+        self.assertTrue(ok_imp)
+
+        carol_state = persistence.load_user_progress("user:carol")
+        self.assertEqual(carol_state["xp"]["dbms"], 180)
+        self.assertEqual(carol_state["completed"]["dbms"], [1, 2])
+        self.assertEqual(carol_state["bookmarks"], ["dbms:2"])
+
+        # Invalid import rejected without clobbering existing data
+        ok_bad, _ = persistence.import_user_progress_json('{"hello": "world"}', "user:carol")
+        self.assertFalse(ok_bad)
+        self.assertEqual(persistence.load_user_progress("user:carol")["xp"]["dbms"], 180)
 
 
 class RenderingSanitizationTests(unittest.TestCase):

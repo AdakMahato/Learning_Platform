@@ -460,3 +460,28 @@ def get_case_modules(subject_id: str, case_id: int) -> List[Dict[str, Any]]:
     lc = bundle["level_content"]
     data = lc.get(str(case_id), lc.get(case_id, {}))
     return data.get("episodes", [])
+
+
+_CURRICULUM_TOTALS_CACHE: Optional[Dict[str, int]] = None
+
+
+def get_static_curriculum_totals() -> Dict[str, int]:
+    """Returns cached static counts of subjects, cases, and modules (never user-specific)."""
+    global _CURRICULUM_TOTALS_CACHE
+    if _CURRICULUM_TOTALS_CACHE is not None:
+        return _CURRICULUM_TOTALS_CACHE
+    total_subjects = len(SUBJECT_REGISTRY)
+    total_cases = 0
+    total_modules = 0
+    for sid in SUBJECT_REGISTRY:
+        bundle = load_subject_data(sid)
+        stories = bundle.get("stories", [])
+        total_cases += len(stories)
+        for st_item in stories:
+            total_modules += len(get_case_modules(sid, st_item["id"]))
+    _CURRICULUM_TOTALS_CACHE = {
+        "total_subjects": total_subjects,
+        "total_cases": total_cases,
+        "total_modules": total_modules,
+    }
+    return _CURRICULUM_TOTALS_CACHE

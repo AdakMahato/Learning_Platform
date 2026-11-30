@@ -1,7 +1,22 @@
 """
-Unified Multi-User Persistence & Authentication Engine for Engineering Story Labs.
-Backed by thread-safe SQLite WAL storage with PBKDF2-SHA256 credential hashing,
-HMAC-SHA256 session tokens, and automatic local migration.
+Database-Free Multi-User Persistence & Authentication Engine for Engineering Story Labs.
+
+Architecture:
+- Uses browser window.localStorage (via local_storage_bridge) for persistent,
+  user-specific learning progress and browser-local account profiles.
+- Uses Streamlit st.session_state strictly for temporary UI interactions and
+  current-session hydration.
+- Every user has an independent storage namespace:
+    * Authenticated user: 'esl_v1:progress:user:<username>'
+    * Guest session:      'esl_v1:progress:guest:<unique_browser_guest_id>'
+- Zero databases (no SQLite, PostgreSQL, Supabase, or Firebase).
+
+LIMITATIONS (Browser LocalStorage):
+- Progress is stored locally in the user's current browser for this origin.
+- Does NOT provide cross-device synchronization or server-side multi-user
+  cloud persistence. Clearing browser site data removes local progress.
+- Use the built-in JSON Export / Import backup controls to transfer progress
+  across browsers or devices.
 """
 
 import copy
@@ -12,28 +27,41 @@ import json
 import os
 import re
 import secrets
-import sqlite3
 import threading
 import time
-from typing import Dict, Any, Tuple, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import streamlit as st
+import streamlit.components.v1 as components
+
+from local_storage_bridge import local_storage_bridge
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "data")
 LEGACY_PROGRESS_FILE = os.path.join(BASE_DIR, "platform_progress.json")
-DB_PATH = os.environ.get("PLATFORM_DB_PATH") or os.path.join(DATA_DIR, "platform.db")
-SECRET_FILE = os.path.join(DATA_DIR, ".secret_key")
 
 SUBJECT_IDS = ("dbms", "ai", "se", "cloud", "oop", "dsa", "sd", "ip")
 USERNAME_RE = re.compile(r"^[a-zA-Z0-9_.-]{3,32}$")
 _PBKDF2_ITERS = 260_000
-_DB_INIT_LOCK = threading.Lock()
-_DB_INITIALIZED = False
 _AUTH_RATE_LOCK = threading.Lock()
 _AUTH_FAIL_TRACKER: Dict[str, Tuple[int, float]] = {}
 
-DEFAULT_STATE = {
+LS_PREFIX = "esl_v1:"
+LS_REGISTRY_KEY = f"{LS_PREFIX}registry"
+LS_ACTIVE_USER_KEY = f"{LS_PREFIX}active_user"
+LS_GUEST_ID_KEY = f"{LS_PREFIX}guest_id"
+LS_PROGRESS_PREFIX = f"{LS_PREFIX}progress:"
+EXPORT_SCHEMA_VERSION = "esl_progress_v1"
+
+# Ephemeral process secret for HMAC session tokens (no disk/DB secret file needed)
+_PROCESS_SECRET: Optional[bytes] = None
+
+# In-memory fallback store used strictly in headless unit tests (outside Streamlit)
+_MEMORY_STORE: Dict[str, Any] = {
+    "registry": {},
+    "progress": {},
+}
+
+DEFAULT_STATE: Dict[str, Any] = {
     "completed": {sid: [] for sid in SUBJECT_IDS},
     "active_modules": {},
     "completed_modules": [],
@@ -41,122 +69,246 @@ DEFAULT_STATE = {
     "bookmarks": [],
     "xp": {sid: 0 for sid in SUBJECT_IDS},
     "last_activity": None,
+    "notes": {},
 }
+
+# Temporary UI interaction key prefixes cleared on account switch
+_TRANSIENT_UI_PREFIXES = (
+    "active_mod_",
+    "mcq_",
+    "quiz_",
+    "code_",
+    "submitted_",
+    "eval_",
+    "lab_",
+    "notebook_",
+    "concept_",
+    "case_jumper_",
+)
+
+
+def _has_streamlit_context() -> bool:
+    """Returns True when running inside an active Streamlit ScriptRunContext."""
+    try:
+        from streamlit.runtime.scriptrunner import get_script_run_ctx
+        return get_script_run_ctx() is not None
+    except Exception:
+        return False
 
 
 def get_auth_mode() -> str:
     """Returns active deployment auth mode: 'local', 'multiuser', or 'required'."""
-    mode = (os.environ.get("PLATFORM_AUTH_MODE") or "local").strip().lower()
-    return mode if mode in ("local", "multiuser", "required") else "local"
-
-
-def _ensure_data_dir():
-    os.makedirs(DATA_DIR, mode=0o700, exist_ok=True)
-    db_parent = os.path.dirname(os.path.abspath(DB_PATH))
-    if db_parent:
-        os.makedirs(db_parent, mode=0o700, exist_ok=True)
+    mode = (os.environ.get("PLATFORM_AUTH_MODE") or "multiuser").strip().lower()
+    return mode if mode in ("local", "multiuser", "required") else "multiuser"
 
 
 def _get_secret_key() -> bytes:
+    global _PROCESS_SECRET
     env_key = os.environ.get("PLATFORM_SECRET_KEY", "").strip()
     if len(env_key) >= 16:
         return env_key.encode("utf-8")
-    _ensure_data_dir()
-    if os.path.exists(SECRET_FILE):
-        with open(SECRET_FILE, "r", encoding="utf-8") as f:
-            stored = f.read().strip()
-            if len(stored) >= 32:
-                return stored.encode("utf-8")
-    generated = secrets.token_hex(32)
-    fd = os.open(SECRET_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        f.write(generated)
-    return generated.encode("utf-8")
+    if _PROCESS_SECRET is None:
+        _PROCESS_SECRET = secrets.token_bytes(32)
+    return _PROCESS_SECRET
 
 
-def _get_conn() -> sqlite3.Connection:
-    _ensure_db_schema()
-    conn = sqlite3.connect(DB_PATH, timeout=10.0, check_same_thread=False)
-    conn.execute("PRAGMA busy_timeout = 5000;")
-    return conn
+def get_progress_storage_key(user_key: str) -> str:
+    """Returns the isolated browser localStorage key for a given user namespace."""
+    return f"{LS_PROGRESS_PREFIX}{user_key}"
 
 
 def _normalize_state(data: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Validates and sanitizes persisted state, safely recovering from corrupted fields."""
     out = copy.deepcopy(DEFAULT_STATE)
     if not isinstance(data, dict):
         return out
-    comp = data.get("completed") or {}
-    xp = data.get("xp") or {}
-    for sid in SUBJECT_IDS:
-        vals = comp.get(sid, [])
-        out["completed"][sid] = [int(v) for v in vals if isinstance(v, (int, float)) or str(v).isdigit()]
-        try:
-            out["xp"][sid] = max(0, int(xp.get(sid, 0)))
-        except (TypeError, ValueError):
-            out["xp"][sid] = 0
+
+    comp = data.get("completed")
+    if isinstance(comp, dict):
+        for sid in SUBJECT_IDS:
+            vals = comp.get(sid, [])
+            if isinstance(vals, (list, set, tuple)):
+                clean_ids = []
+                for v in vals:
+                    if isinstance(v, bool):
+                        continue
+                    if isinstance(v, (int, float)) or (isinstance(v, str) and v.strip().isdigit()):
+                        clean_ids.append(int(v))
+                out["completed"][sid] = sorted(set(clean_ids))
+
+    xp = data.get("xp")
+    if isinstance(xp, dict):
+        for sid in SUBJECT_IDS:
+            try:
+                out["xp"][sid] = max(0, int(xp.get(sid, 0)))
+            except (TypeError, ValueError):
+                out["xp"][sid] = 0
+
     if isinstance(data.get("active_modules"), dict):
         out["active_modules"] = {
-            str(k): int(v) for k, v in data["active_modules"].items() if isinstance(v, (int, float))
+            str(k): max(1, int(v))
+            for k, v in data["active_modules"].items()
+            if isinstance(v, (int, float)) and not isinstance(v, bool)
         }
+
     if isinstance(data.get("completed_modules"), list):
-        out["completed_modules"] = [str(x) for x in data["completed_modules"]]
+        out["completed_modules"] = sorted({str(x) for x in data["completed_modules"] if x is not None})
+
     if isinstance(data.get("solved_challenges"), list):
-        out["solved_challenges"] = [str(x) for x in data["solved_challenges"]]
+        out["solved_challenges"] = sorted({str(x) for x in data["solved_challenges"] if x is not None})
+
     if isinstance(data.get("bookmarks"), list):
-        out["bookmarks"] = [str(x) for x in data["bookmarks"]]
-    if isinstance(data.get("last_activity"), dict):
-        out["last_activity"] = data["last_activity"]
+        out["bookmarks"] = sorted({str(x) for x in data["bookmarks"] if ":" in str(x)})
+
+    last_act = data.get("last_activity")
+    if isinstance(last_act, dict) and isinstance(last_act.get("subject"), str):
+        try:
+            out["last_activity"] = {
+                "subject": str(last_act["subject"]),
+                "case_id": int(last_act.get("case_id", 0)),
+                "module": max(1, int(last_act.get("module", 1))),
+            }
+        except (TypeError, ValueError):
+            out["last_activity"] = None
+
+    if isinstance(data.get("notes"), dict):
+        out["notes"] = {str(k): str(v) for k, v in data["notes"].items() if v is not None}
+
     return out
 
 
-def _ensure_db_schema():
-    global _DB_INITIALIZED
-    if _DB_INITIALIZED and os.path.exists(DB_PATH):
+def safe_parse_progress_json(raw_json: Optional[str]) -> Tuple[Dict[str, Any], Optional[str]]:
+    """Safely parses a raw localStorage JSON string, returning (state, warning_or_none)."""
+    if not raw_json or not isinstance(raw_json, str) or not raw_json.strip():
+        return copy.deepcopy(DEFAULT_STATE), None
+    try:
+        parsed = json.loads(raw_json)
+        if not isinstance(parsed, dict):
+            return copy.deepcopy(DEFAULT_STATE), "Corrupted local progress format detected; initialized clean state."
+        return _normalize_state(parsed), None
+    except Exception:
+        return copy.deepcopy(DEFAULT_STATE), "Corrupted local progress JSON detected; safely reset to clean state."
+
+
+def _queue_ls_write(key: str, value: Optional[str]) -> None:
+    """Queues a localStorage write/delete operation for the active Streamlit session."""
+    if not _has_streamlit_context():
         return
-    with _DB_INIT_LOCK:
-        _ensure_data_dir()
-        conn = sqlite3.connect(DB_PATH, timeout=10.0)
+    pending: List[Dict[str, Optional[str]]] = st.session_state.setdefault("_ls_pending_writes", [])
+    # Deduplicate same key in current batch, keeping latest value
+    pending = [op for op in pending if op.get("key") != key]
+    pending.append({"key": key, "value": value})
+    st.session_state["_ls_pending_writes"] = pending
+
+
+def sync_browser_storage() -> None:
+    """
+    Hydrates user identity, local registry, and active progress from browser localStorage,
+    and flushes any pending writes queued during the previous rerun.
+    """
+    if not _has_streamlit_context():
+        return
+
+    explicit_user_key = None
+    if st.session_state.get("auth_token"):
+        verified = verify_session_token(st.session_state["auth_token"])
+        if verified and verified.startswith("user:"):
+            explicit_user_key = verified
+    elif st.session_state.get("_ls_guest_id"):
+        explicit_user_key = f"guest:{st.session_state['_ls_guest_id']}"
+
+    pending_writes = list(st.session_state.get("_ls_pending_writes", []))
+    read_nonce = int(st.session_state.get("_ls_read_nonce", 0))
+
+    bridge_val = local_storage_bridge(
+        active_user_key=explicit_user_key,
+        write_ops=pending_writes,
+        read_nonce=read_nonce,
+        key="esl_local_storage_bridge",
+    )
+
+    if pending_writes and isinstance(bridge_val, dict) and bridge_val.get("ready"):
+        st.session_state["_ls_pending_writes"] = []
+
+    if not isinstance(bridge_val, dict) or not bridge_val.get("ready"):
+        return
+
+    st.session_state["_ls_storage_available"] = bool(bridge_val.get("storage_available", True))
+    if bridge_val.get("write_error"):
+        st.session_state["_ls_warning"] = f"Browser storage write warning: {bridge_val['write_error']}"
+
+    guest_id = str(bridge_val.get("guest_id") or "").strip()
+    if guest_id:
+        st.session_state["_ls_guest_id"] = guest_id
+
+    # Hydrate local account registry
+    reg_raw = bridge_val.get("registry_raw")
+    if isinstance(reg_raw, str) and reg_raw.strip():
         try:
-            conn.execute("PRAGMA journal_mode = WAL;")
-            conn.execute("PRAGMA synchronous = NORMAL;")
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS users (
-                    username TEXT PRIMARY KEY,
-                    pw_hash TEXT NOT NULL,
-                    created_at TEXT NOT NULL,
-                    last_login TEXT NOT NULL
-                )
-                """
-            )
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS user_progress (
-                    user_key TEXT PRIMARY KEY,
-                    state_json TEXT NOT NULL,
-                    updated_at TEXT NOT NULL
-                )
-                """
-            )
-            # One-time migration from legacy platform_progress.json into 'local' profile
-            row = conn.execute(
-                "SELECT 1 FROM user_progress WHERE user_key = 'local'"
-            ).fetchone()
-            if row is None and os.path.exists(LEGACY_PROGRESS_FILE):
-                try:
-                    with open(LEGACY_PROGRESS_FILE, "r", encoding="utf-8") as f:
-                        legacy = _normalize_state(json.load(f))
-                    now = datetime.datetime.now(datetime.timezone.utc).isoformat()
-                    conn.execute(
-                        "INSERT INTO user_progress (user_key, state_json, updated_at) VALUES (?, ?, ?)",
-                        ("local", json.dumps(legacy), now),
-                    )
-                except Exception:
-                    pass
-            conn.commit()
-            _DB_INITIALIZED = True
-        finally:
-            conn.close()
+            reg_parsed = json.loads(reg_raw)
+            if isinstance(reg_parsed, dict):
+                st.session_state["_ls_registry"] = reg_parsed
+        except Exception:
+            st.session_state.setdefault("_ls_registry", {})
+    else:
+        st.session_state.setdefault("_ls_registry", {})
+
+    # Restore authenticated user across page refresh if session token wasn't in RAM yet
+    if not st.session_state.get("auth_token") and not st.session_state.get("_explicit_logout"):
+        ls_active = bridge_val.get("active_user")
+        if isinstance(ls_active, str) and USERNAME_RE.match(ls_active.strip().lower()):
+            uname = ls_active.strip().lower()
+            st.session_state["auth_username"] = uname
+            st.session_state["auth_token"] = issue_session_token(f"user:{uname}")
+
+    resolved_key = bridge_val.get("resolved_user_key")
+    if isinstance(resolved_key, str) and resolved_key:
+        ls_cache = st.session_state.setdefault("_ls_progress_cache", {})
+        # Only hydrate from browser if not already dirty/loaded for this user key
+        if resolved_key not in ls_cache or st.session_state.get("_ls_force_hydrate"):
+            parsed_state, warn = safe_parse_progress_json(bridge_val.get("progress_raw"))
+            ls_cache[resolved_key] = parsed_state
+            st.session_state.pop("_ls_force_hydrate", None)
+            if warn:
+                st.session_state["_ls_warning"] = warn
+
+
+def flush_pending_writes() -> None:
+    """
+    Flushes any writes queued mid-run (without st.rerun) directly to window.localStorage
+    at the end of the Streamlit render pass.
+    """
+    if not _has_streamlit_context():
+        return
+    pending = st.session_state.get("_ls_pending_writes")
+    if not pending:
+        return
+    ops_json = json.dumps(pending)
+    nonce = secrets.token_hex(4)
+    components.html(
+        f"""
+        <!-- ls-flush:{nonce} -->
+        <script>
+        (function() {{
+          try {{
+            var ops = {ops_json};
+            for (var i = 0; i < ops.length; i++) {{
+              var op = ops[i];
+              if (op && typeof op.key === "string") {{
+                if (op.value === null || op.value === undefined) {{
+                  window.parent.localStorage.removeItem(op.key);
+                }} else {{
+                  window.parent.localStorage.setItem(op.key, String(op.value));
+                }}
+              }}
+            }}
+          }} catch (e) {{}}
+        }})();
+        </script>
+        """,
+        height=0,
+    )
+    st.session_state["_ls_pending_writes"] = []
 
 
 def _hash_password(password: str) -> str:
@@ -200,6 +352,25 @@ def verify_session_token(token: str) -> Optional[str]:
     return None
 
 
+def _get_registry() -> Dict[str, Dict[str, Any]]:
+    if _has_streamlit_context():
+        return st.session_state.setdefault("_ls_registry", {})
+    return _MEMORY_STORE["registry"]
+
+
+def _save_registry(registry: Dict[str, Dict[str, Any]]) -> None:
+    if _has_streamlit_context():
+        st.session_state["_ls_registry"] = registry
+        _queue_ls_write(LS_REGISTRY_KEY, json.dumps(registry))
+    else:
+        _MEMORY_STORE["registry"] = registry
+
+
+def list_registered_users() -> List[str]:
+    """Returns sorted usernames registered in this browser's LocalStorage."""
+    return sorted(_get_registry().keys())
+
+
 def register_user(username: str, password: str) -> Tuple[bool, str]:
     uname = (username or "").strip().lower()
     if not USERNAME_RE.match(uname):
@@ -209,21 +380,18 @@ def register_user(username: str, password: str) -> Tuple[bool, str]:
     if len(password) > 128:
         return False, "Password exceeds 128 character limit."
 
+    reg = _get_registry()
+    if uname in reg:
+        return False, "That username is already registered in this browser."
+
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    pw_hash = _hash_password(password)
-    conn = _get_conn()
-    try:
-        exists = conn.execute("SELECT 1 FROM users WHERE username = ?", (uname,)).fetchone()
-        if exists:
-            return False, "That username is already registered."
-        conn.execute(
-            "INSERT INTO users (username, pw_hash, created_at, last_login) VALUES (?, ?, ?, ?)",
-            (uname, pw_hash, now, now),
-        )
-        conn.commit()
-        return True, uname
-    finally:
-        conn.close()
+    reg[uname] = {
+        "pw_hash": _hash_password(password),
+        "created_at": now,
+        "last_login": now,
+    }
+    _save_registry(reg)
+    return True, uname
 
 
 def authenticate_user(username: str, password: str) -> Tuple[bool, str]:
@@ -238,44 +406,74 @@ def authenticate_user(username: str, password: str) -> Tuple[bool, str]:
             wait_s = int(locked_until - now_ts) + 1
             return False, f"Too many failed attempts for this account. Retry in {wait_s}s."
 
-    conn = _get_conn()
-    try:
-        row = conn.execute("SELECT pw_hash FROM users WHERE username = ?", (uname,)).fetchone()
-        if not row or not _verify_password(password, row[0]):
-            with _AUTH_RATE_LOCK:
-                fails, _ = _AUTH_FAIL_TRACKER.get(uname, (0, 0.0))
-                fails += 1
-                if fails >= 5:
-                    _AUTH_FAIL_TRACKER[uname] = (0, now_ts + 30.0)
-                else:
-                    _AUTH_FAIL_TRACKER[uname] = (fails, 0.0)
-            return False, "Invalid username or password."
-
+    reg = _get_registry()
+    user_rec = reg.get(uname)
+    if not user_rec or not _verify_password(password, user_rec.get("pw_hash", "")):
         with _AUTH_RATE_LOCK:
-            _AUTH_FAIL_TRACKER.pop(uname, None)
-        now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
-        conn.execute("UPDATE users SET last_login = ? WHERE username = ?", (now_iso, uname))
-        conn.commit()
-        return True, uname
-    finally:
-        conn.close()
+            fails, _ = _AUTH_FAIL_TRACKER.get(uname, (0, 0.0))
+            fails += 1
+            if fails >= 5:
+                _AUTH_FAIL_TRACKER[uname] = (0, now_ts + 30.0)
+            else:
+                _AUTH_FAIL_TRACKER[uname] = (fails, 0.0)
+        return False, "Invalid username or password."
+
+    with _AUTH_RATE_LOCK:
+        _AUTH_FAIL_TRACKER.pop(uname, None)
+    user_rec["last_login"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    _save_registry(reg)
+    return True, uname
 
 
-def set_authenticated_user(username: Optional[str]):
-    """Switches active workspace identity and reloads user state cleanly."""
+def _clear_transient_ui_state() -> None:
+    """Clears temporary UI interaction state so account switching never leaks prior user data."""
+    if not _has_streamlit_context():
+        return
+    for key in list(st.session_state.keys()):
+        if key.startswith(_TRANSIENT_UI_PREFIXES):
+            del st.session_state[key]
+    for key in (
+        "completed",
+        "active_modules",
+        "completed_modules",
+        "solved_challenges",
+        "bookmarks",
+        "xp",
+        "last_activity",
+        "notes",
+        "nav_case",
+        "platform_initialized",
+        "_loaded_user_key",
+        "_last_scroll_route",
+    ):
+        st.session_state.pop(key, None)
+
+
+def set_authenticated_user(username: Optional[str]) -> None:
+    """Switches active workspace identity cleanly without exposing prior user data."""
+    _clear_transient_ui_state()
     if username:
-        st.session_state["auth_username"] = username
-        st.session_state["auth_token"] = issue_session_token(f"user:{username}")
+        uname = username.strip().lower()
+        st.session_state["auth_username"] = uname
+        st.session_state["auth_token"] = issue_session_token(f"user:{uname}")
+        st.session_state.pop("_explicit_logout", None)
+        _queue_ls_write(LS_ACTIVE_USER_KEY, uname)
     else:
         st.session_state.pop("auth_username", None)
         st.session_state.pop("auth_token", None)
-    st.session_state.pop("platform_initialized", None)
-    st.session_state.pop("_loaded_user_key", None)
+        st.session_state["_explicit_logout"] = True
+        _queue_ls_write(LS_ACTIVE_USER_KEY, None)
+
+    st.session_state["_ls_force_hydrate"] = True
+    st.session_state["_ls_read_nonce"] = int(st.session_state.get("_ls_read_nonce", 0)) + 1
     init_progress()
 
 
 def get_current_identity() -> Tuple[Optional[str], str, bool]:
     """Returns (user_key, display_label, is_authenticated)."""
+    if not _has_streamlit_context():
+        return "guest:test", "Guest Session", False
+
     token = st.session_state.get("auth_token")
     if token:
         verified = verify_session_token(token)
@@ -285,88 +483,119 @@ def get_current_identity() -> Tuple[Optional[str], str, bool]:
         st.session_state.pop("auth_token", None)
         st.session_state.pop("auth_username", None)
 
-    mode = get_auth_mode()
-    if mode == "required":
+    if get_auth_mode() == "required":
         return None, "Sign In Required", False
-    if mode == "multiuser":
-        guest_id = st.session_state.get("_guest_workspace_id")
-        if not guest_id:
-            guest_id = f"guest:{secrets.token_hex(8)}"
-            st.session_state["_guest_workspace_id"] = guest_id
-        return guest_id, "Guest Session", False
-    return "local", "Local Workspace", False
+
+    guest_id = st.session_state.get("_ls_guest_id") or st.session_state.get("_guest_workspace_id")
+    if not guest_id:
+        guest_id = secrets.token_hex(8)
+        st.session_state["_guest_workspace_id"] = guest_id
+    return f"guest:{guest_id}", "Guest Session", False
 
 
 def load_user_progress(user_key: Optional[str] = None) -> Dict[str, Any]:
     ukey = user_key or get_current_identity()[0]
     if not ukey:
         return copy.deepcopy(DEFAULT_STATE)
-    conn = _get_conn()
-    try:
-        row = conn.execute(
-            "SELECT state_json FROM user_progress WHERE user_key = ?", (ukey,)
-        ).fetchone()
-        if row:
-            return _normalize_state(json.loads(row[0]))
-    except Exception:
-        pass
-    finally:
-        conn.close()
+
+    if _has_streamlit_context():
+        ls_cache = st.session_state.setdefault("_ls_progress_cache", {})
+        if ukey in ls_cache:
+            return _normalize_state(ls_cache[ukey])
+        return copy.deepcopy(DEFAULT_STATE)
+
+    raw = _MEMORY_STORE["progress"].get(get_progress_storage_key(ukey))
+    if isinstance(raw, str):
+        state, _ = safe_parse_progress_json(raw)
+        return state
     return copy.deepcopy(DEFAULT_STATE)
 
 
-def save_user_progress(data: Dict[str, Any], user_key: Optional[str] = None):
+def save_user_progress(data: Dict[str, Any], user_key: Optional[str] = None) -> None:
     ukey = user_key or get_current_identity()[0]
     if not ukey:
         return
     clean = _normalize_state(data)
-    now = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    conn = _get_conn()
+    serialized = json.dumps(clean)
+
+    if _has_streamlit_context():
+        ls_cache = st.session_state.setdefault("_ls_progress_cache", {})
+        ls_cache[ukey] = clean
+        _queue_ls_write(get_progress_storage_key(ukey), serialized)
+    else:
+        _MEMORY_STORE["progress"][get_progress_storage_key(ukey)] = serialized
+
+
+def export_user_progress_json(user_key: Optional[str] = None) -> str:
+    """Exports the active user's validated progress as a portable JSON backup string."""
+    ukey = user_key or get_current_identity()[0] or "guest:unknown"
+    state = load_user_progress(ukey)
+    payload = {
+        "schema": EXPORT_SCHEMA_VERSION,
+        "user_key": ukey,
+        "exported_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "state": state,
+    }
+    return json.dumps(payload, indent=2)
+
+
+def import_user_progress_json(raw_json: str, user_key: Optional[str] = None) -> Tuple[bool, str]:
+    """Validates and restores a JSON backup strictly into the target user's namespace."""
+    ukey = user_key or get_current_identity()[0]
+    if not ukey:
+        return False, "No active user workspace to import into."
+    if not raw_json or not isinstance(raw_json, str):
+        return False, "Empty or invalid backup file."
     try:
-        conn.execute(
-            """
-            INSERT INTO user_progress (user_key, state_json, updated_at)
-            VALUES (?, ?, ?)
-            ON CONFLICT(user_key) DO UPDATE SET
-                state_json = excluded.state_json,
-                updated_at = excluded.updated_at
-            """,
-            (ukey, json.dumps(clean), now),
-        )
-        conn.commit()
-    except Exception as exc:
-        print(f"Warning: could not persist user progress: {exc}")
-    finally:
-        conn.close()
+        parsed = json.loads(raw_json)
+    except Exception:
+        return False, "Invalid JSON file: could not parse backup."
+
+    if not isinstance(parsed, dict):
+        return False, "Invalid backup structure: expected a JSON object."
+
+    if "state" in parsed:
+        if not isinstance(parsed["state"], dict):
+            return False, "Invalid backup structure: 'state' must be an object."
+        candidate = parsed["state"]
+    else:
+        candidate = parsed
+
+    required_keys = {"completed", "xp", "active_modules"}
+    if not any(k in candidate for k in required_keys):
+        return False, "Backup JSON does not contain recognized Engineering Story Labs progress fields."
+
+    normalized = _normalize_state(candidate)
+    save_user_progress(normalized, ukey)
+
+    if _has_streamlit_context():
+        st.session_state.pop("platform_initialized", None)
+        st.session_state.pop("_loaded_user_key", None)
+        init_progress()
+
+    return True, f"Progress restored to {ukey}."
 
 
-# Legacy wrapper aliases kept for compatibility
-def load_disk_progress() -> Dict[str, Any]:
-    return load_user_progress("local")
-
-
-def save_disk_progress(data: Dict[str, Any]):
-    save_user_progress(data, "local")
-
-
-def init_progress():
+def init_progress() -> None:
     ukey, _, _ = get_current_identity()
     if not st.session_state.get("platform_initialized") or st.session_state.get("_loaded_user_key") != ukey:
         disk_data = load_user_progress(ukey)
         st.session_state["completed"] = {k: set(v) for k, v in disk_data["completed"].items()}
-        st.session_state["active_modules"] = disk_data["active_modules"]
+        st.session_state["active_modules"] = dict(disk_data["active_modules"])
         st.session_state["completed_modules"] = set(disk_data.get("completed_modules", []))
         st.session_state["solved_challenges"] = set(disk_data.get("solved_challenges", []))
         st.session_state["bookmarks"] = set(disk_data.get("bookmarks", []))
-        st.session_state["xp"] = disk_data["xp"]
-        st.session_state["last_activity"] = disk_data["last_activity"]
+        st.session_state["xp"] = dict(disk_data["xp"])
+        st.session_state["last_activity"] = disk_data.get("last_activity")
+        st.session_state["notes"] = dict(disk_data.get("notes", {}))
         st.session_state["_loaded_user_key"] = ukey
         st.session_state["platform_initialized"] = True
 
 
-def save_progress():
+def save_progress() -> None:
     if not st.session_state.get("platform_initialized"):
         return
+    ukey = st.session_state.get("_loaded_user_key") or get_current_identity()[0]
     disk_data = {
         "completed": {k: sorted(list(v)) for k, v in st.session_state["completed"].items()},
         "active_modules": st.session_state["active_modules"],
@@ -375,8 +604,9 @@ def save_progress():
         "bookmarks": sorted(list(st.session_state.get("bookmarks", set()))),
         "xp": st.session_state["xp"],
         "last_activity": st.session_state.get("last_activity"),
+        "notes": st.session_state.get("notes", {}),
     }
-    save_user_progress(disk_data)
+    save_user_progress(disk_data, ukey)
 
 
 def is_case_bookmarked(subject_id: str, case_id: int) -> bool:
@@ -404,7 +634,7 @@ def get_active_module(subject_id: str, case_id: int) -> int:
     return st.session_state["active_modules"].get(key, 1)
 
 
-def set_active_module(subject_id: str, case_id: int, module_num: int):
+def set_active_module(subject_id: str, case_id: int, module_num: int) -> None:
     init_progress()
     key = f"{subject_id}_{case_id}"
     st.session_state["active_modules"][key] = module_num
@@ -412,7 +642,7 @@ def set_active_module(subject_id: str, case_id: int, module_num: int):
     save_progress()
 
 
-def complete_module(subject_id: str, case_id: int, current_module: int, total_modules: int):
+def complete_module(subject_id: str, case_id: int, current_module: int, total_modules: int) -> None:
     init_progress()
     next_mod = min(current_module + 1, total_modules)
     key = f"{subject_id}_{case_id}"
@@ -506,7 +736,7 @@ def get_global_stats(all_subjects: list) -> Dict[str, Any]:
     }
 
 
-def reset_subject_progress(subject_id: str):
+def reset_subject_progress(subject_id: str) -> None:
     init_progress()
     st.session_state["completed"][subject_id] = set()
     st.session_state["xp"][subject_id] = 0
@@ -528,7 +758,7 @@ def reset_subject_progress(subject_id: str):
     save_progress()
 
 
-def reset_all_progress():
+def reset_all_progress() -> None:
     init_progress()
     for sid in SUBJECT_IDS:
         st.session_state["completed"][sid] = set()
@@ -538,4 +768,5 @@ def reset_all_progress():
     st.session_state["solved_challenges"] = set()
     st.session_state["bookmarks"] = set()
     st.session_state["last_activity"] = None
+    st.session_state["notes"] = {}
     save_progress()

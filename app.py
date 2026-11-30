@@ -2,9 +2,11 @@
 
 import html
 import logging
+import re
 from typing import Any, Dict, List, Optional
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 import core_loader as loader
 import homepage_ui
@@ -194,8 +196,67 @@ def _on_case_jumper_change(subject_id: str) -> None:
 
 
 def _render_account_controls(display_label: str, is_authenticated: bool) -> None:
-    """No-op: User accounts and database storage are disabled."""
-    pass
+    """Renders browser-local profile switching and JSON backup/restore controls."""
+    with st.expander(f"Profile · {display_label}", expanded=False):
+        st.caption(
+            "Progress is saved in this browser's LocalStorage (isolated per profile). "
+            "It does not sync across devices—use JSON Export/Import for backups."
+        )
+        if is_authenticated:
+            if st.button("Sign Out to Guest", key="sb_sign_out_btn", use_container_width=True):
+                persistence.set_authenticated_user(None)
+                st.rerun()
+        else:
+            t_in, t_up = st.tabs(["Sign In", "Create"])
+            with t_in:
+                with st.form("sb_login_form", clear_on_submit=False):
+                    u_in = st.text_input("Username", key="sb_login_user", placeholder="engineer_id")
+                    p_in = st.text_input("Password", type="password", key="sb_login_pass")
+                    if st.form_submit_button("Sign In", use_container_width=True):
+                        ok, msg = persistence.authenticate_user(u_in, p_in)
+                        if ok:
+                            persistence.set_authenticated_user(msg)
+                            st.rerun()
+                        else:
+                            st.error(msg)
+            with t_up:
+                with st.form("sb_reg_form", clear_on_submit=True):
+                    u_reg = st.text_input("Username", key="sb_reg_user", placeholder="3-32 chars")
+                    p_reg = st.text_input("Password", type="password", key="sb_reg_pass", placeholder="8+ chars")
+                    if st.form_submit_button("Create Profile", use_container_width=True):
+                        ok, msg = persistence.register_user(u_reg, p_reg)
+                        if ok:
+                            persistence.set_authenticated_user(msg)
+                            st.rerun()
+                        else:
+                            st.error(msg)
+
+        st.markdown("---")
+        safe_slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", display_label.strip("@") or "guest")
+        st.download_button(
+            "Export Progress (JSON)",
+            data=persistence.export_user_progress_json(),
+            file_name=f"esl_progress_{safe_slug}.json",
+            mime="application/json",
+            key="sb_export_json_btn",
+            use_container_width=True,
+        )
+        import_nonce = st.session_state.get("_import_nonce", 0)
+        uploaded = st.file_uploader(
+            "Import Progress (JSON)",
+            type=["json"],
+            key=f"sb_import_json_{import_nonce}",
+        )
+        if uploaded is not None:
+            if st.button("Restore from JSON", key="sb_restore_json_btn", use_container_width=True):
+                raw_text = uploaded.getvalue().decode("utf-8", errors="replace")
+                ok, msg = persistence.import_user_progress_json(raw_text)
+                if ok:
+                    st.session_state["_import_nonce"] = import_nonce + 1
+                    st.success(msg)
+                    st.rerun()
+                else:
+                    st.error(msg)
 
 
 def render_auth_gate() -> None:
@@ -339,15 +400,15 @@ def render_sidebar(
             f"""
             <div class="sidebar-profile-card">
               <div class="sidebar-section-label" style="margin-top:0;">Workspace Telemetry</div>
-              <div style="font-size:1.05rem;font-weight:700;color:#F8FAFC;">{safe_rank}</div>
-              <div style="font-size:0.72rem;color:#737D90;margin-top:2px;">{html.escape(tier_hint)}</div>
+              <div style="font-size:1.05rem;font-weight:700;color:#292929;">{safe_rank}</div>
+              <div style="font-size:0.72rem;color:#777D84;margin-top:2px;">{html.escape(tier_hint)}</div>
               <div style="display:flex;justify-content:space-between;margin-top:9px;font-size:0.82rem;">
-                <span style="color:#9CA3AF;">Total XP</span>
-                <span style="color:#A5B4FC;font-weight:700;font-family:'JetBrains Mono',monospace;">{global_stats['total_xp']:,} XP</span>
+                <span style="color:#777D84;">Total XP</span>
+                <span style="color:#A51E32;font-weight:700;font-family:'JetBrains Mono',monospace;">{global_stats['total_xp']:,} XP</span>
               </div>
               <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:0.82rem;">
-                <span style="color:#9CA3AF;">Completed</span>
-                <span style="color:#16C79A;font-weight:700;font-family:'JetBrains Mono',monospace;">{global_stats['total_completed']} / {global_stats['total_cases']} ({pct}%)</span>
+                <span style="color:#777D84;">Completed</span>
+                <span style="color:#347653;font-weight:700;font-family:'JetBrains Mono',monospace;">{global_stats['total_completed']} / {global_stats['total_cases']} ({pct}%)</span>
               </div>
               <div class="progress-track-outer">
                 <div class="progress-track-fill" style="width:{pct}%;"></div>
@@ -457,6 +518,7 @@ def render_sidebar(
                 st.caption(f"{xp_subj} XP  |  {comp_cnt} / {total_cnt} Solved")
 
         st.markdown("---")
+        _render_account_controls(display_label, is_authenticated)
         with st.expander("Workspace Administration", expanded=False):
             reset_nonce = st.session_state.get("_reset_nonce", 0)
             confirm_reset = st.checkbox(
@@ -494,7 +556,7 @@ def _svg_progress_ring(pct: int, color: str) -> str:
     offset = circ * (1.0 - clamped / 100.0)
     return (
         f'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">'
-        f'<circle cx="10" cy="10" r="{radius}" fill="none" stroke="#23232C" stroke-width="2.2"/>'
+        f'<circle cx="10" cy="10" r="{radius}" fill="none" stroke="#E5E7E9" stroke-width="2.2"/>'
         f'<circle cx="10" cy="10" r="{radius}" fill="none" stroke="{html.escape(color)}" stroke-width="2.2" '
         f'stroke-dasharray="{circ:.2f}" stroke-dashoffset="{offset:.2f}" stroke-linecap="round" '
         f'transform="rotate(-90 10 10)"/>'
@@ -542,7 +604,7 @@ def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str
         f"""
         <div class="hub-header-strip">
           <div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;color:#7167F8;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;color:#A51E32;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;">
               ENGINEERING WORKSPACE &middot; {safe_user.upper()}
             </div>
             <h1 class="hub-header-title">Interactive Engineering Case Labs</h1>
@@ -565,7 +627,7 @@ def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str
             </div>
             <div class="hub-stat-item">
               <div class="hub-stat-label">Solved</div>
-              <div class="hub-stat-value" style="color:#16C79A;">{global_stats['total_completed']}</div>
+              <div class="hub-stat-value" style="color:#347653;">{global_stats['total_completed']}</div>
             </div>
           </div>
         </div>
@@ -624,12 +686,12 @@ def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str
         with r_col1:
             st.markdown(
                 f"""
-                <div class="resume-box" style="border-left-color:{html.escape(r_meta.get('color', '#7167F8'))};">
+                <div class="resume-box" style="border-left-color:{html.escape(r_meta.get('color', '#A51E32'))};">
                   <div class="resume-label">{resume_label_text}</div>
                   <div class="resume-title">
                     {html.escape(r_meta.get('icon', ''))} {html.escape(r_meta['short_name'])} &middot; Case {r_cid:02d}: {html.escape(r_story['title'])} &middot; Module {r_mod}
                   </div>
-                  <div style="font-size:0.80rem;color:#9CA3AF;margin-top:4px;">{html.escape(str(r_hook))}</div>
+                  <div style="font-size:0.80rem;color:#777D84;margin-top:4px;">{html.escape(str(r_hook))}</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -709,8 +771,8 @@ def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str
     st.markdown(
         f"""
         <div style="display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px 0;">
-          <div style="font-size:1.20rem;font-weight:700;letter-spacing:-0.02em;color:#F1F3F8;">Curriculum Tracks</div>
-          <div style="font-size:0.78rem;color:#737D90;font-family:'JetBrains Mono',monospace;">{len(filtered_subjects)} Shown &middot; {global_stats['total_cases']} Forensic Labs</div>
+          <div style="font-size:1.20rem;font-weight:700;letter-spacing:-0.02em;color:#292929;">Curriculum Tracks</div>
+          <div style="font-size:0.78rem;color:#777D84;font-family:'JetBrains Mono',monospace;">{len(filtered_subjects)} Shown &middot; {global_stats['total_cases']} Forensic Labs</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -813,11 +875,11 @@ def render_subject_catalog(subject_id: str) -> None:
             </div>
             <div class="hub-stat-item">
               <div class="hub-stat-label">Solved</div>
-              <div class="hub-stat-value" style="color:#55C69A;">{comp_cnt}</div>
+              <div class="hub-stat-value" style="color:#347653;">{comp_cnt}</div>
             </div>
             <div class="hub-stat-item">
               <div class="hub-stat-label">Track XP</div>
-              <div class="hub-stat-value" style="color:#A5A0F5;">{xp_subj}</div>
+              <div class="hub-stat-value" style="color:#A51E32;">{xp_subj}</div>
             </div>
           </div>
         </div>
@@ -903,7 +965,7 @@ def render_subject_catalog(subject_id: str) -> None:
                     f'<div class="compact-case-row">'
                     f'<span style="display:flex;align-items:center;gap:10px;min-width:0;">'
                     f'<span class="case-num-pill">CASE {cid:02d}</span>'
-                    f'<strong style="color:#FAFAFA;font-size:0.93rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{html.escape(str(c["title"]))}</strong>'
+                    f'<strong style="color:#292929;font-size:0.93rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{html.escape(str(c["title"]))}</strong>'
                     f'</span>'
                     f'<span style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">'
                     f'{pin_html}<span class="diff-chip {d_cls}">{html.escape(diff_str)}</span>'
@@ -1025,8 +1087,8 @@ def render_case_investigation(subject_id: str, case_id: int) -> None:
             st.rerun()
     with bc3:
         st.markdown(
-            f'<div style="color:#A1A1AA;font-size:0.85rem;padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'
-            f'{html.escape(meta.get("icon", ""))} Case {case_id:02d} &middot; <strong style="color:#FAFAFA;">{html.escape(story["title"])}</strong></div>',
+            f'<div style="color:#777D84;font-size:0.85rem;padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'
+            f'{html.escape(meta.get("icon", ""))} Case {case_id:02d} &middot; <strong style="color:#292929;">{html.escape(story["title"])}</strong></div>',
             unsafe_allow_html=True,
         )
     with bc_prev:
@@ -1146,10 +1208,13 @@ def render_case_investigation(subject_id: str, case_id: int) -> None:
 def main() -> None:
     """Application entrypoint with CSS injection, auth gate, and safe error boundary."""
     ui.inject_master_css()
+    persistence.sync_browser_storage()
     sync_query_params()
 
     if st.session_state.get("_invalid_param_notice"):
         st.warning(st.session_state.pop("_invalid_param_notice"))
+    if st.session_state.get("_ls_warning"):
+        st.warning(st.session_state.pop("_ls_warning"))
 
     user_key, display_label, is_authenticated = persistence.get_current_identity()
     if persistence.get_auth_mode() == "required" and not user_key:
@@ -1238,6 +1303,51 @@ def main() -> None:
                     render_case_investigation(active_subj, int(active_case))
                 else:
                     render_subject_catalog(active_subj)
+
+        current_mod = (
+            st.session_state.get(f"active_mod_{active_subj}_{active_case}")
+            if (active_view == "workspace" and active_subj != "home" and active_case is not None)
+            else None
+        )
+        route_key = (active_view, active_subj, active_case, current_mod)
+        if st.session_state.get("_last_scroll_route") != route_key:
+            st.session_state["_last_scroll_route"] = route_key
+            route_token = html.escape(repr(route_key))
+            components.html(
+                f"""
+                <!-- scroll-reset:{route_token} -->
+                <script>
+                (function() {{
+                  function resetScroll() {{
+                    try {{
+                      var doc = window.parent.document;
+                      var panels = doc.querySelectorAll('[data-testid="stVerticalBlock"]');
+                      for (var i = 0; i < panels.length; i++) {{
+                        if (panels[i].querySelector('.workspace-body-panel-anchor')) {{
+                          panels[i].scrollTo({{ top: 0, behavior: 'instant' }});
+                          panels[i].scrollTop = 0;
+                        }}
+                      }}
+                      var mainEl = doc.querySelector('[data-testid="stMain"]');
+                      if (mainEl) {{
+                        mainEl.scrollTo({{ top: 0, behavior: 'instant' }});
+                        mainEl.scrollTop = 0;
+                      }}
+                      window.parent.scrollTo({{ top: 0, behavior: 'instant' }});
+                    }} catch (e) {{}}
+                  }}
+                  resetScroll();
+                  if (window.parent.requestAnimationFrame) {{
+                    window.parent.requestAnimationFrame(resetScroll);
+                  }}
+                  setTimeout(resetScroll, 60);
+                  setTimeout(resetScroll, 180);
+                }})();
+                </script>
+                """,
+                height=0,
+            )
+        persistence.flush_pending_writes()
     except Exception:
         logger.exception("Unhandled error during page rendering")
         st.error("An unexpected rendering error occurred. Your progress has been preserved.")

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LocalStorage Bridge</title>
+</head>
+<body style="margin:0;padding:0;overflow:hidden;height:0;">
+<script>
+(function () {
+  var PREFIX = "esl_v1:";
+  var REGISTRY_KEY = PREFIX + "registry";
+  var ACTIVE_USER_KEY = PREFIX + "active_user";
+  var GUEST_ID_KEY = PREFIX + "guest_id";
+  var PROGRESS_PREFIX = PREFIX + "progress:";
+
+  var lastReportedSignature = null;
+
+  function sendToStreamlit(type, payload) {
+    var msg = Object.assign({ isStreamlitMessage: true, type: type }, payload || {});
+    window.parent.postMessage(msg, "*");
+  }
+
+  function randomGuestId() {
+    try {
+      var bytes = new Uint8Array(8);
+      window.crypto.getRandomValues(bytes);
+      var hex = "";
+      for (var i = 0; i < bytes.length; i++) {
+        hex += ("0" + bytes[i].toString(16)).slice(-2);
+      }
+      return hex;
+    } catch (e) {
+      return String(Date.now()) + "_" + Math.random().toString(16).slice(2, 10);
+    }
+  }
+
+  function storageAvailable() {
+    try {
+      var testKey = "__esl_ls_test__";
+      window.localStorage.setItem(testKey, "1");
+      window.localStorage.removeItem(testKey);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function safeGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function safeSet(key, val) {
+    try {
+      if (val === null || val === undefined) {
+        window.localStorage.removeItem(key);
+      } else {
+        window.localStorage.setItem(key, String(val));
+      }
+      return null;
+    } catch (e) {
+      return e && e.message ? e.message : "localStorage write failed";
+    }
+  }
+
+  function handleRender(args) {
+    args = args || {};
+    var ok = storageAvailable();
+    var writeError = null;
+
+    if (ok && Array.isArray(args.write_ops)) {
+      for (var i = 0; i < args.write_ops.length; i++) {
+        var op = args.write_ops[i];
+        if (op && typeof op.key === "string") {
+          var err = safeSet(op.key, op.value);
+          if (err && !writeError) {
+            writeError = err;
+          }
+        }
+      }
+    }
+
+    var guestId = ok ? safeGet(GUEST_ID_KEY) : null;
+    if (ok && !guestId) {
+      guestId = randomGuestId();
+      safeSet(GUEST_ID_KEY, guestId);
+    }
+    if (!guestId) {
+      guestId = "ephemeral";
+    }
+
+    var activeUser = ok ? safeGet(ACTIVE_USER_KEY) : null;
+    var resolvedUserKey = args.active_user_key;
+    if (!resolvedUserKey) {
+      resolvedUserKey = activeUser ? ("user:" + activeUser) : ("guest:" + guestId);
+    }
+
+    var registryRaw = ok ? safeGet(REGISTRY_KEY) : null;
+    var progressRaw = ok ? safeGet(PROGRESS_PREFIX + resolvedUserKey) : null;
+    var readNonce = typeof args.read_nonce === "number" ? args.read_nonce : 0;
+    var writeCount = Array.isArray(args.write_ops) ? args.write_ops.length : 0;
+
+    var sig = resolvedUserKey + "|" + readNonce;
+    if (lastReportedSignature !== sig || writeCount > 0) {
+      lastReportedSignature = sig;
+      sendToStreamlit("streamlit:setComponentValue", {
+        value: {
+          ready: true,
+          storage_available: ok,
+          write_error: writeError,
+          guest_id: guestId,
+          active_user: activeUser,
+          resolved_user_key: resolvedUserKey,
+          registry_raw: registryRaw,
+          progress_raw: progressRaw,
+          read_nonce: readNonce
+        },
+        dataType: "json"
+      });
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data || event.data.type !== "streamlit:render") {
+      return;
+    }
+    handleRender(event.data.args || {});
+    sendToStreamlit("streamlit:setFrameHeight", { height: 0 });
+  });
+
+  sendToStreamlit("streamlit:componentReady", { apiVersion: 1 });
+  sendToStreamlit("streamlit:setFrameHeight", { height: 0 });
+})();
+</script>
+</body>
+</html>
