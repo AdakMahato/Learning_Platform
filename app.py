@@ -33,8 +33,9 @@ VALID_SUBJECTS = set(loader.SUBJECT_REGISTRY.keys()) | {"home"}
 
 
 def sync_query_params() -> None:
-    """Synchronizes and strictly validates URL query parameters on initial session load."""
-    if "nav_subject" in st.session_state:
+    """Synchronizes and strictly validates URL query parameters on load or external URL changes."""
+    current_qp = {str(k): str(v) for k, v in st.query_params.items()}
+    if "nav_subject" in st.session_state and current_qp == st.session_state.get("_last_synced_qp"):
         return
 
     params = st.query_params
@@ -55,13 +56,16 @@ def sync_query_params() -> None:
                 f"Unknown track parameter '{raw_subject}' was redirected to All Tracks."
             )
             st.query_params.clear()
+            st.session_state["_last_synced_qp"] = {}
             return
     elif raw_view == "workspace":
         st.session_state["nav_subject"] = "home"
         st.session_state["nav_view"] = "workspace"
+        st.session_state["nav_case"] = None
     else:
         st.session_state["nav_subject"] = "home"
         st.session_state["nav_view"] = "landing"
+        st.session_state["nav_case"] = None
 
     active_subject = st.session_state.get("nav_subject", "home")
     if "case" in params:
@@ -88,6 +92,8 @@ def sync_query_params() -> None:
                 st.session_state["_invalid_param_notice"] = (
                     f"Invalid case identifier '{raw_case}' was ignored."
                 )
+    else:
+        st.session_state["nav_case"] = None
 
     if should_clear_case and "case" in st.query_params:
         del st.query_params["case"]
@@ -97,12 +103,13 @@ def update_query_params(subject_id: str, case_id: Optional[int] = None, view: st
     """Updates shareable browser query parameters without disrupting active reruns."""
     safe_subject = subject_id if subject_id in VALID_SUBJECTS else "home"
     if view == "landing" and safe_subject == "home" and case_id is None:
-        if st.query_params.get("view") != "landing":
-            st.query_params["view"] = "landing"
         if "subject" in st.query_params:
             del st.query_params["subject"]
         if "case" in st.query_params:
             del st.query_params["case"]
+        if st.query_params.get("view") not in (None, "landing"):
+            st.query_params["view"] = "landing"
+        st.session_state["_last_synced_qp"] = {str(k): str(v) for k, v in st.query_params.items()}
         return
 
     # Inside learning workspace
@@ -116,6 +123,7 @@ def update_query_params(subject_id: str, case_id: Optional[int] = None, view: st
             st.query_params["case"] = target_case
     elif "case" in st.query_params:
         del st.query_params["case"]
+    st.session_state["_last_synced_qp"] = {str(k): str(v) for k, v in st.query_params.items()}
 
 
 def _navigate_to(subject_id: str, case_id: Optional[int] = None, mod_id: Optional[int] = None) -> None:
