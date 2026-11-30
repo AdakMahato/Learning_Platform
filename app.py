@@ -9,6 +9,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 import core_loader as loader
+import faculty_review_ui
 import homepage_ui
 import master_ui
 import master_ui as ui
@@ -196,43 +197,13 @@ def _on_case_jumper_change(subject_id: str) -> None:
 
 
 def _render_account_controls(display_label: str, is_authenticated: bool) -> None:
-    """Renders browser-local profile switching and JSON backup/restore controls."""
-    with st.expander(f"Profile · {display_label}", expanded=False):
+    """Renders database-free JSON progress export and upload/restore controls."""
+    with st.expander("Save & Restore Progress (JSON)", expanded=False):
         st.caption(
-            "Progress is saved in this browser's LocalStorage (isolated per profile). "
-            "It does not sync across devices—use JSON Export/Import for backups."
+            "Progress auto-saves in this browser's LocalStorage. "
+            "Export JSON to back up or upload a saved file to restore."
         )
-        if is_authenticated:
-            if st.button("Sign Out to Guest", key="sb_sign_out_btn", use_container_width=True):
-                persistence.set_authenticated_user(None)
-                st.rerun()
-        else:
-            t_in, t_up = st.tabs(["Sign In", "Create"])
-            with t_in:
-                with st.form("sb_login_form", clear_on_submit=False):
-                    u_in = st.text_input("Username", key="sb_login_user", placeholder="engineer_id")
-                    p_in = st.text_input("Password", type="password", key="sb_login_pass")
-                    if st.form_submit_button("Sign In", use_container_width=True):
-                        ok, msg = persistence.authenticate_user(u_in, p_in)
-                        if ok:
-                            persistence.set_authenticated_user(msg)
-                            st.rerun()
-                        else:
-                            st.error(msg)
-            with t_up:
-                with st.form("sb_reg_form", clear_on_submit=True):
-                    u_reg = st.text_input("Username", key="sb_reg_user", placeholder="3-32 chars")
-                    p_reg = st.text_input("Password", type="password", key="sb_reg_pass", placeholder="8+ chars")
-                    if st.form_submit_button("Create Profile", use_container_width=True):
-                        ok, msg = persistence.register_user(u_reg, p_reg)
-                        if ok:
-                            persistence.set_authenticated_user(msg)
-                            st.rerun()
-                        else:
-                            st.error(msg)
-
-        st.markdown("---")
-        safe_slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", display_label.strip("@") or "guest")
+        safe_slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", display_label.strip("@") or "workspace")
         st.download_button(
             "Export Progress (JSON)",
             data=persistence.export_user_progress_json(),
@@ -243,7 +214,7 @@ def _render_account_controls(display_label: str, is_authenticated: bool) -> None
         )
         import_nonce = st.session_state.get("_import_nonce", 0)
         uploaded = st.file_uploader(
-            "Import Progress (JSON)",
+            "Upload Progress (JSON)",
             type=["json"],
             key=f"sb_import_json_{import_nonce}",
         )
@@ -516,6 +487,27 @@ def render_sidebar(
                     unsafe_allow_html=True,
                 )
                 st.caption(f"{xp_subj} XP  |  {comp_cnt} / {total_cnt} Solved")
+
+        st.markdown("---")
+        st.markdown('<div class="sidebar-section-label">Faculty Review</div>', unsafe_allow_html=True)
+        cur_fr_tab = st.session_state.get("fr_active_tab", "overview")
+        with st.expander("📁 Faculty Review", expanded=(active_view == "faculty_review")):
+            for tab_key, tab_lbl in [
+                ("overview", "Overview"),
+                ("submit", "Submit Evaluation"),
+                ("my_reviews", "My Reviews"),
+                ("export", "Export Reports"),
+            ]:
+                is_active_fr = (active_view == "faculty_review" and cur_fr_tab == tab_key)
+                if st.button(
+                    tab_lbl,
+                    key=f"sb_fr_{tab_key}",
+                    use_container_width=True,
+                    type="primary" if is_active_fr else "secondary",
+                ):
+                    st.session_state["nav_view"] = "faculty_review"
+                    st.session_state["fr_active_tab"] = tab_key
+                    st.rerun()
 
         st.markdown("---")
         _render_account_controls(display_label, is_authenticated)
@@ -808,6 +800,14 @@ def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str
                 safe_icon = html.escape(meta.get("icon", ""))
                 safe_color = html.escape(meta["color"])
                 progress_pct = int((comp_cnt / max(1, total_cnt)) * 100)
+                cat_label = str(meta.get("category") or "Core Subject")
+                cat_low = cat_label.lower()
+                if "placement" in cat_low:
+                    cat_cls = "cat-placement"
+                elif "elective" in cat_low:
+                    cat_cls = "cat-elective"
+                else:
+                    cat_cls = "cat-core"
                 with st.container(border=True):
                     st.markdown(
                         f"""
@@ -819,7 +819,10 @@ def render_master_hub(all_subjects: List[Dict[str, Any]], global_stats: Dict[str
                                 <span class="track-dot" style="background:{safe_color};"></span>
                                 TRACK {track_num:02d}
                               </span>
-                              <span class="subject-card-xp">{subj_xp} XP</span>
+                              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                                <span class="subject-cat-badge {cat_cls}">{html.escape(cat_label)}</span>
+                                <span class="subject-card-xp">{subj_xp} XP</span>
+                              </div>
                             </div>
                             <div class="subject-card-title">{html.escape(meta['name'])}</div>
                             <div class="subject-card-tagline">{html.escape(meta['tagline'])}</div>
@@ -1290,6 +1293,20 @@ def main() -> None:
                 _on_enter_workspace,
                 _on_select_track,
             )
+        elif active_view == "faculty_review":
+            render_top_bar(active_subj, global_stats, display_label, active_view)
+            render_sidebar(active_subj, active_case, global_stats, display_label, is_authenticated, active_view)
+
+            def _on_fr_tab(tab_key: str) -> None:
+                st.session_state["nav_view"] = "faculty_review"
+                st.session_state["fr_active_tab"] = tab_key
+
+            with st.container(border=True):
+                st.markdown('<div class="workspace-body-panel-anchor" style="display:none;"></div>', unsafe_allow_html=True)
+                faculty_review_ui.render_faculty_review_section(
+                    st.session_state.get("fr_active_tab", "overview"),
+                    _on_fr_tab,
+                )
         else:
             # 2. Workspace View: static detached top bar, floating sidebar, and independent scrolling lower content panel
             render_top_bar(active_subj, global_stats, display_label, active_view)
@@ -1309,7 +1326,8 @@ def main() -> None:
             if (active_view == "workspace" and active_subj != "home" and active_case is not None)
             else None
         )
-        route_key = (active_view, active_subj, active_case, current_mod)
+        fr_tab = st.session_state.get("fr_active_tab", "overview") if active_view == "faculty_review" else None
+        route_key = (active_view, active_subj, active_case, current_mod, fr_tab)
         if st.session_state.get("_last_scroll_route") != route_key:
             st.session_state["_last_scroll_route"] = route_key
             route_token = html.escape(repr(route_key))

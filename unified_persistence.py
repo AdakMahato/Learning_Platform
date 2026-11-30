@@ -84,6 +84,7 @@ _TRANSIENT_UI_PREFIXES = (
     "notebook_",
     "concept_",
     "case_jumper_",
+    "fr_",
 )
 
 
@@ -271,6 +272,12 @@ def sync_browser_storage() -> None:
             st.session_state.pop("_ls_force_hydrate", None)
             if warn:
                 st.session_state["_ls_warning"] = warn
+
+        fac_cache = st.session_state.setdefault("_ls_faculty_reviews_cache", {})
+        if resolved_key not in fac_cache or st.session_state.get("_ls_faculty_force_hydrate"):
+            fac_raw = bridge_val.get("faculty_reviews_raw")
+            fac_cache[resolved_key] = fac_raw if isinstance(fac_raw, str) else ""
+            st.session_state.pop("_ls_faculty_force_hydrate", None)
 
 
 def flush_pending_writes() -> None:
@@ -465,6 +472,7 @@ def set_authenticated_user(username: Optional[str]) -> None:
         _queue_ls_write(LS_ACTIVE_USER_KEY, None)
 
     st.session_state["_ls_force_hydrate"] = True
+    st.session_state["_ls_faculty_force_hydrate"] = True
     st.session_state["_ls_read_nonce"] = int(st.session_state.get("_ls_read_nonce", 0)) + 1
     init_progress()
 

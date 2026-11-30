@@ -1,8 +1,0 @@
-# NengoDL laboratories - OPTIONAL separate environment (Python 3.10, CPU). NOT for the course app's environment.
-# Do not install this file into the Streamlit environment: numpy 1.23.5 and protobuf 3.19.6 conflict with the app's numpy >= 2.4 and its Streamlit.
-# These exact versions were installed on Windows (native, CPU only) on 2026-10-27/28 and ran labs/nengodl/snn_temporal_order.py; `pip check` reported no broken requirements.
-numpy==1.23.5
-protobuf==3.19.6
-tensorflow==2.10.1
-nengo==3.2.0
-nengo-dl==3.6.0

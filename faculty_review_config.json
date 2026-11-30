@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "institution": "Thapar Institute of Engineering & Technology",
+  "platform_name": "Engineering Story Labs",
+  "rating_scale": {
+    "1": "Poor",
+    "2": "Below Expectations",
+    "3": "Satisfactory",
+    "4": "Good",
+    "5": "Excellent"
+  },
+  "subjects": [
+    {
+      "id": "dbms",
+      "course_code": "UCS310",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "DBMS Curriculum Committee"],
+      "enabled": true
+    },
+    {
+      "id": "dsa",
+      "course_code": "UCS301",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "Algorithms Faculty"],
+      "enabled": true
+    },
+    {
+      "id": "sd",
+      "course_code": "UCS505",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "Systems Architecture Group"],
+      "enabled": true
+    },
+    {
+      "id": "cn",
+      "course_code": "UCS415",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "Networking Faculty"],
+      "enabled": true
+    },
+    {
+      "id": "ca",
+      "course_code": "UCS510",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "Architecture Faculty"],
+      "enabled": true
+    },
+    {
+      "id": "cc",
+      "course_code": "UCS602",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "Compilers Faculty"],
+      "enabled": true
+    },
+    {
+      "id": "ml",
+      "course_code": "UML501",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "AI & ML Faculty"],
+      "enabled": true
+    },
+    {
+      "id": "ai",
+      "course_code": "UCS411",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "AI Faculty"],
+      "enabled": true
+    },
+    {
+      "id": "se",
+      "course_code": "UCS503",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "Software Engineering Faculty"],
+      "enabled": true
+    },
+    {
+      "id": "cloud",
+      "course_code": "UCS619",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "Cloud Systems Faculty"],
+      "enabled": true
+    },
+    {
+      "id": "oop",
+      "course_code": "UTA018",
+      "department": "Computer Science & Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "Programming Faculty"],
+      "enabled": true
+    },
+    {
+      "id": "ip",
+      "course_code": "UEC512",
+      "department": "Electronics & Computer Engineering",
+      "assigned_faculty": ["Dr. Faculty Reviewer", "Signal & Vision Faculty"],
+      "enabled": true
+    }
+  ],
+  "rating_questions": [
+    {
+      "id": "subject_relevance",
+      "label": "Subject relevance",
+      "description": "Alignment of the case/model with Thapar Institute syllabus and core curriculum objectives.",
+      "required": true,
+      "allow_explanation": true
+    },
+    {
+      "id": "conceptual_accuracy",
+      "label": "Conceptual accuracy",
+      "description": "Technical correctness of definitions, invariants, proofs, and system behavior.",
+      "required": true,
+      "allow_explanation": true
+    },
+    {
+      "id": "content_completeness",
+      "label": "Content completeness",
+      "description": "Coverage of essential theoretical and practical sub-topics for this module.",
+      "required": true,
+      "allow_explanation": true
+    },
+    {
+      "id": "explanation_clarity",
+      "label": "Explanation clarity",
+      "description": "Clarity, structure, and readability of technical explanations and incident narratives.",
+      "required": true,
+      "allow_explanation": true
+    },
+    {
+      "id": "teaching_methodology",
+      "label": "Teaching methodology",
+      "description": "Effectiveness of the story-driven forensic investigation pedagogy.",
+      "required": true,
+      "allow_explanation": true
+    },
+    {
+      "id": "difficulty_appropriateness",
+      "label": "Difficulty appropriateness",
+      "description": "Suitability of cognitive load and challenge progression for undergraduate engineering students.",
+      "required": true,
+      "allow_explanation": true
+    },
+    {
+      "id": "practical_applicability",
+      "label": "Practical applicability",
+      "description": "Relevance to real-world engineering systems, debugging, and production problem-solving.",
+      "required": true,
+      "allow_explanation": true
+    },
+    {
+      "id": "learning_effectiveness",
+      "label": "Learning effectiveness",
+      "description": "Extent to which interactive models, code labs, and quizzes reinforce deep understanding.",
+      "required": true,
+      "allow_explanation": true
+    },
+    {
+      "id": "overall_satisfaction",
+      "label": "Overall satisfaction",
+      "description": "Overall academic quality and readiness for student deployment.",
+      "required": true,
+      "allow_explanation": true
+    },
+    {
+      "id": "dbms_query_rigor",
+      "label": "SQL & Transaction Rigor",
+      "description": "Accuracy of SQL semantics, ACID isolation anomalies, and indexing trade-offs.",
+      "required": false,
+      "allow_explanation": true,
+      "subjects": ["dbms"]
+    },
+    {
+      "id": "dsa_complexity_rigor",
+      "label": "Asymptotic & Edge-Case Rigor",
+      "description": "Precision of time/space complexity analysis and boundary test cases.",
+      "required": false,
+      "allow_explanation": true,
+      "subjects": ["dsa"]
+    }
+  ],
+  "mcq_questions": [
+    {
+      "id": "academic_appropriateness",
+      "label": "Is the content academically appropriate?",
+      "options": ["Yes", "Partially", "No"],
+      "required": true
+    },
+    {
+      "id": "difficulty_level",
+      "label": "Is the difficulty level appropriate?",
+      "options": ["Too easy", "Appropriate", "Too difficult"],
+      "required": true
+    },
+    {
+      "id": "missing_concepts_flag",
+      "label": "Are important concepts missing?",
+      "options": ["Yes", "No", "Unsure"],
+      "required": true
+    },
+    {
+      "id": "recommend_module",
+      "label": "Would you recommend this learning module?",
+      "options": ["Definitely", "With modifications", "No"],
+      "required": true
+    },
+    {
+      "id": "overall_quality_class",
+      "label": "How would you classify the overall quality?",
+      "options": ["Excellent", "Good", "Average", "Needs significant improvement"],
+      "required": true
+    }
+  ],
+  "open_ended_questions": [
+    {
+      "id": "appreciated",
+      "label": "What did you particularly appreciate about this case or model?",
+      "placeholder": "Highlight strong pedagogical elements, visualizations, or forensic framing...",
+      "required": true
+    },
+    {
+      "id": "missing_concepts",
+      "label": "Which concepts or topics are missing?",
+      "placeholder": "List any syllabus topics, theorems, or edge cases that should be added...",
+      "required": false
+    },
+    {
+      "id": "inaccuracies",
+      "label": "Did you identify any factual, conceptual or technical inaccuracies?",
+      "placeholder": "Specify exact formulas, code snippets, or explanations that need correction...",
+      "required": false
+    },
+    {
+      "id": "modifications",
+      "label": "What should be removed, corrected or modified?",
+      "placeholder": "Describe specific edits, simplifications, or restructuring...",
+      "required": false
+    },
+    {
+      "id": "recommendations",
+      "label": "What improvements would you recommend?",
+      "placeholder": "Suggest enhancements to exercises, difficulty pacing, or visual models...",
+      "required": false
+    },
+    {
+      "id": "additional_observations",
+      "label": "Any additional observations?",
+      "placeholder": "Any further academic notes for the curriculum team...",
+      "required": false
+    }
+  ]
+}

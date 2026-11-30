@@ -5,12 +5,215 @@ Focuses strictly on platform capabilities, system architecture, methodology,
 and sandboxing without cluttering the homepage with internal subjects or cases.
 """
 
+import base64
 import html
-from typing import Dict, Any, List, Callable
+import os
+from typing import Dict, Any, List, Callable, Tuple
 import streamlit as st
 import core_loader as loader
 import unified_persistence as persistence
 import master_ui
+
+CAMPUS_IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "campus_images")
+_ALLOWED_IMAGE_EXTS = (".jpg", ".jpeg", ".png")
+
+
+def _load_campus_images() -> List[Tuple[str, str, str]]:
+    """Loads all .jpg/.jpeg/.png campus images from assets/campus_images/ as (mime, b64, label)."""
+    if not os.path.isdir(CAMPUS_IMAGES_DIR):
+        return []
+    items: List[Tuple[str, str, str]] = []
+    for fname in sorted(os.listdir(CAMPUS_IMAGES_DIR)):
+        lower = fname.lower()
+        if not lower.endswith(_ALLOWED_IMAGE_EXTS):
+            continue
+        fpath = os.path.join(CAMPUS_IMAGES_DIR, fname)
+        if not os.path.isfile(fpath):
+            continue
+        mime = "image/png" if lower.endswith(".png") else "image/jpeg"
+        try:
+            with open(fpath, "rb") as f:
+                b64 = base64.b64encode(f.read()).decode("ascii")
+            label = os.path.splitext(fname)[0].replace("_", " ").replace("-", " ").strip().title()
+            items.append((mime, b64, label or "Thapar Institute Campus"))
+        except Exception:
+            continue
+    return items
+
+
+def _render_campus_showcase_visual(total_labs: int, total_modules: int) -> str:
+    """
+    Renders the floating, softly glowing Thapar Institute Campus Showcase box
+    with automatic pure-CSS rotation across all uploaded .jpg/.jpeg/.png images.
+    """
+    images = _load_campus_images()
+    n = len(images)
+
+    if n == 0:
+        media_html = """
+        <div class="campus-empty-stage">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#A51E32;font-weight:700;letter-spacing:0.06em;">
+            THAPAR CAMPUS SHOWCASE
+          </div>
+          <div style="font-size:1.02rem;font-weight:700;color:#292929;margin-top:6px;">
+            Thapar Institute of Engineering &amp; Technology
+          </div>
+          <div style="font-size:0.82rem;color:#777D84;margin-top:6px;max-width:340px;line-height:1.5;">
+            Add <code>.jpg</code>, <code>.jpeg</code>, or <code>.png</code> campus photos into
+            <code>assets/campus_images/</code> to display them here on automatic rotation.
+          </div>
+        </div>
+        """
+        anim_css = ""
+    elif n == 1:
+        mime, b64, label = images[0]
+        media_html = f"""
+        <div class="campus-stage">
+          <div class="campus-slide" style="opacity:1;">
+            <img src="data:{mime};base64,{b64}" alt="" aria-hidden="true" class="campus-slide-bg" />
+            <img src="data:{mime};base64,{b64}" alt="{html.escape(label)}" class="campus-slide-fg" />
+          </div>
+          <div class="campus-caption-pill">{html.escape(label)}</div>
+        </div>
+        """
+        anim_css = ""
+    else:
+        hold_sec = 4.5
+        total_sec = hold_sec * n
+        slot_pct = 100.0 / n
+        fade_pct = min(6.0, slot_pct * 0.25)
+        anim_css = f"""
+        @keyframes campusRotate_{n} {{
+          0% {{ opacity: 1; }}
+          {max(1.0, slot_pct - fade_pct):.2f}% {{ opacity: 1; }}
+          {slot_pct:.2f}% {{ opacity: 0; }}
+          {max(slot_pct + 0.1, 100.0 - fade_pct):.2f}% {{ opacity: 0; }}
+          100% {{ opacity: 1; }}
+        }}
+        .campus-slide-rot {{
+          animation: campusRotate_{n} {total_sec:.1f}s infinite ease-in-out;
+        }}
+        """
+        slides_parts: List[str] = []
+        for idx, (mime, b64, label) in enumerate(images):
+            delay = idx * hold_sec
+            init_op = "1" if idx == 0 else "0"
+            slides_parts.append(
+                f'<div class="campus-slide campus-slide-rot" style="opacity:{init_op};animation-delay:{delay:.2f}s;">'
+                f'<img src="data:{mime};base64,{b64}" alt="" aria-hidden="true" class="campus-slide-bg" />'
+                f'<img src="data:{mime};base64,{b64}" alt="{html.escape(label)}" class="campus-slide-fg" />'
+                f'</div>'
+            )
+        media_html = f'<div class="campus-stage">{"".join(slides_parts)}</div>'
+
+    return f"""
+    <style>
+      @keyframes campusFloat {{
+        0%, 100% {{ transform: translateY(0px); }}
+        50% {{ transform: translateY(-7px); }}
+      }}
+      .campus-showcase-card {{
+        background: linear-gradient(145deg, #FFFFFF 0%, #F7F8FB 100%);
+        border: 1px solid rgba(229, 231, 233, 0.92);
+        border-radius: 22px;
+        overflow: hidden;
+        animation: campusFloat 5.5s ease-in-out infinite;
+        box-shadow:
+          0 0 26px rgba(165, 30, 50, 0.11),
+          0 0 18px rgba(255, 255, 255, 0.90),
+          0 16px 38px -8px rgba(15, 23, 42, 0.10),
+          inset 0 1px 0 rgba(255, 255, 255, 0.96);
+        transition: border-color 200ms ease, box-shadow 220ms ease;
+      }}
+      .campus-showcase-card:hover {{
+        border-color: rgba(165, 30, 50, 0.28);
+        box-shadow:
+          0 0 34px rgba(165, 30, 50, 0.16),
+          0 0 20px rgba(255, 255, 255, 0.95),
+          0 20px 44px -8px rgba(15, 23, 42, 0.13);
+      }}
+      .campus-stage {{
+        position: relative;
+        width: 100%;
+        height: 290px;
+        background: #F3F4F5;
+        overflow: hidden;
+      }}
+      .campus-empty-stage {{
+        width: 100%;
+        height: 290px;
+        background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F5 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+      }}
+      .campus-slide {{
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }}
+      .campus-slide-bg {{
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(18px) brightness(0.92) saturate(1.1);
+        transform: scale(1.14);
+        opacity: 0.62;
+      }}
+      .campus-slide-fg {{
+        position: relative;
+        z-index: 1;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 6px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      }}
+      .campus-caption-pill {{
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        background: rgba(255, 255, 255, 0.92);
+        color: #292929;
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid #E5E7E9;
+      }}
+      .campus-card-footer {{
+        padding: 12px 18px;
+        background: #FFFFFF;
+        border-top: 1px solid #E5E7E9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        font-size: 0.78rem;
+        color: #292929;
+      }}
+      {anim_css}
+    </style>
+    <div class="campus-showcase-card">
+      {media_html}
+      <div class="campus-card-footer">
+        <span style="font-weight:600;color:#292929;">Thapar Institute of Engineering and Technology, Patiala, Punjab</span>
+      </div>
+    </div>
+    """
 
 
 def _render_hero_inspector_visual(total_labs: int, total_modules: int) -> str:
@@ -107,8 +310,21 @@ def render_homepage(
         with nav_c2:
             st.markdown(
                 """
-                <div style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#777D84;letter-spacing:0.04em;white-space:nowrap;">
-                  SYSTEMS &middot; ARCHITECTURE &middot; ALGORITHMS
+                <style>
+                  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap');
+                  .landing-motto-cursive {
+                    text-align: right;
+                    font-family: 'Dancing Script', 'Snell Roundhand', 'Apple Chancery', 'Brush Script MT', cursive;
+                    font-size: 1.45rem;
+                    font-weight: 600;
+                    color: #A51E32;
+                    letter-spacing: 0.01em;
+                    white-space: nowrap;
+                    line-height: 1.2;
+                  }
+                </style>
+                <div class="landing-motto-cursive">
+                  Seeking Excellence Together
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -154,7 +370,7 @@ def _render_landing_body(
                 on_enter_workspace()
 
     with h_col2:
-        st.markdown(_render_hero_inspector_visual(total_labs, total_modules), unsafe_allow_html=True)
+        st.markdown(_render_campus_showcase_visual(total_labs, total_modules), unsafe_allow_html=True)
 
     # 3. Integrated Platform Metrics Strip (Minimalist, Integrated, Non-Bulky)
     st.markdown(

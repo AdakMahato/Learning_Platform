@@ -1,32 +1,53 @@
-# Engineering Story Labs
+# Engineering Story Labs — Thapar Institute of Engineering & Technology
 
-Unified, interactive computer science & systems engineering workbench spanning **8 engineering disciplines**, **147 incident-driven case studies**, and **643 interactive modules**.
+Unified, interactive computer science & systems engineering workbench spanning **15 engineering disciplines**, **forensic incident case studies**, **sandboxed Python 3 / C++17 / SQL execution**, and a **Faculty Feedback & Academic Evaluation System**.
 
-## Curriculum Tracks
+---
 
-| Track | Discipline | Highlights |
-| :--- | :--- | :--- |
-| 01 | **Database Management Systems (DBMS)** | Interactive SQLite sandboxes, ACID anomaly labs, query plan verification |
-| 02 | **Artificial Intelligence & Machine Learning** | Math foundations, NumPy/scikit-learn labs, architectural diagnostics |
-| 03 | **Software Engineering & Processes** | Requirements engineering, UML/DFD modeling, testing & CI/CD investigations |
-| 04 | **Cloud Computing & Distributed Storage** | AWS decoupling, virtualization, MapReduce labs, sustainability scenarios |
-| 05 | **Object-Oriented Programming (C++17)** | Live `g++` compiler sandbox, memory layout grids, vtable/RAII traces |
-| 06 | **Data Structures & Algorithms (DSA)** | Theory visualizers + 19 dual-language Python 3 / C++17 Online Judges |
-| 07 | **System Design (HLD & LLD)** | Capacity math calculators, rate limiters, consistent hashing & architecture labs |
-| 08 | **Image Processing** | Sampling, 2-D FFT & homomorphic filters, Wiener restoration, HSI, Wavelets, morphology, MPEG/SVC |
+## Curriculum Tracks (Uniform `<id>_story_lab/` Structure)
 
-## Production Architecture & Security Controls
+| Track | Folder | Discipline | Classification |
+| :--- | :--- | :--- | :--- |
+| 01 | `dbms_story_lab/` | Database Management Systems (DBMS) | Core |
+| 02 | `ai_story_lab/` | Artificial Intelligence | Core |
+| 03 | `se_story_lab/` | Software Engineering | Core |
+| 04 | `cloud_story_lab/` | Cloud Computing | Elective |
+| 05 | `oop_story_lab/` | Object-Oriented Programming (C++17) | Core |
+| 06 | `dsa_story_lab/` | Data Structures & Algorithms (DSA) | Core · Placement Prerequisite |
+| 07 | `sd_story_lab/` | System Design (HLD & LLD) | Placement Prerequisite |
+| 08 | `ip_story_lab/` | Image Processing | Core · Elective |
+| 09 | `cn_story_lab/` | Computer Networks | Core |
+| 10 | `ca_story_lab/` | Computer Architecture | Core |
+| 11 | `cc_story_lab/` | Compiler Construction | Core |
+| 12 | `cog_story_lab/` | Cognitive Computing | Core |
+| 13 | `ml_story_lab/` | Machine Learning | Core |
+| 14 | `qc_story_lab/` | Quantum Computing | Core |
+| 15 | `toc_story_lab/` | Theory of Computation | Core |
 
-- **Sandboxed Execution (`runners.py`):**
-  - Static AST/regex safety gates block OS, filesystem, subprocess, network, and dynamic evaluation primitives (`os`, `subprocess`, `socket`, `open`, `eval`, `exec`, `system()`).
-  - Subprocesses execute inside isolated temporary directories with scrubbed environment variables, POSIX `setsid()` + `RLIMIT_CPU`/`RLIMIT_FSIZE`/`RLIMIT_CORE`/`RLIMIT_NOFILE`, strict timeouts, output truncation, path masking (`<sandbox>`), process-group `killpg` cleanup, and a global semaphore (`RUNNER_MAX_CONCURRENCY`).
-  - SQLite labs enforce `set_authorizer` (blocking `ATTACH`, `DETACH`, `load_extension`, and `writable_schema`) plus a `2.5s` `set_progress_handler` query deadline.
-- **Persistent Multi-User State (`unified_persistence.py`):**
-  - SQLite WAL database (`data/platform.db`) replaces flat shared JSON mutation.
-  - Password hashing via `PBKDF2-HMAC-SHA256` (260,000 iterations), constant-time verification, process-wide brute-force lockout, and `HMAC-SHA256` session tokens.
-  - Configurable modes via `PLATFORM_AUTH_MODE`: `local` (default local developer profile + optional sign-in), `multiuser` (default in Docker: isolated per-session guest workspaces + accounts), or `required` (full login gate).
-- **UI Hardening (`master_ui.py` & `app.py`):**
-  - Markdown output sanitization stripping executable tags/event handlers/javascript URIs, HTML escaping on user/case titles, Mermaid `securityLevel: 'strict'`, query-parameter allowlist validation, execution rate limiting, and Streamlit XSRF protection with minimal toolbar and suppressed raw error tracebacks.
+---
+
+## Key Architecture & Features
+
+- **Database-Free Browser `localStorage` Persistence (`unified_persistence.py`, `local_storage_bridge/`):**
+  - Zero databases (no SQLite, PostgreSQL, Supabase, or Firebase).
+  - Progress (completed cases, unlocked modules, XP, solved challenges, bookmarks, last visited lesson) and Faculty Review drafts auto-save to `window.localStorage` under isolated per-browser namespaces.
+  - **JSON Export / Import**: Built-in sidebar **Save & Restore Progress (JSON)** and Faculty Review JSON backup/restore allow manual export and cross-device transfer.
+  - *Limitation*: Browser `localStorage` is browser- and origin-local; it does not synchronize automatically across different devices or browsers.
+
+- **Faculty Feedback & Academic Evaluation System (`faculty_review_ui.py`, `faculty_review_storage.py`, `faculty_review_pdf.py`, `faculty_review_config.json`):**
+  - Dedicated **Faculty Review** sidebar section (`Overview`, `Submit Evaluation`, `My Reviews`, `Export Reports`).
+  - Dynamic, externally configurable subject metadata and written feedback prompts in `faculty_review_config.json`.
+  - Generates institutional A4 PDF reports (`FacultyReview_<Subject>_<Case>_<Model>_<Date>.pdf`) ready for Google Form submission.
+
+- **Thapar Campus Showcase (`homepage_ui.py`, `assets/campus_images/`):**
+  - Automatically loads and rotates `.jpg`, `.jpeg`, and `.png` campus photos from `assets/campus_images/` with ambient framing for both vertical and horizontal images.
+
+- **Hardened Sandboxed Execution (`runners.py`):**
+  - Static AST/regex safety gates blocking OS, subprocess, socket, and dynamic eval primitives.
+  - Isolated temporary directories with POSIX `setsid()`, `RLIMIT_CPU`/`RLIMIT_FSIZE`/`RLIMIT_NOFILE`, strict timeouts, and process-group `killpg` cleanup.
+  - SQLite read-only/authorizer hooks (`set_authorizer`) + `2.5s` progress deadline for SQL labs.
+
+---
 
 ## Local Development
 
@@ -38,25 +59,11 @@ streamlit run app.py --server.port 8501
 ## Testing
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pytest tests/ -q
 ```
 
-## Deployment Options
+## Deployment (Streamlit Community Cloud)
 
-### 1. Streamlit Community Cloud (Fastest Free Hosting)
-1. Push this repository to GitHub (`.gitignore` excludes local DBs/secrets/legacy directories).
-2. On [share.streamlit.io](https://share.streamlit.io), select the repo, branch, and main file `app.py`.
-3. `requirements.txt` installs Python packages and `packages.txt` installs `g++` for C++ OOP & DSA Online Judge labs.
-4. Set App Secrets (`PLATFORM_AUTH_MODE = "multiuser"` and a random `PLATFORM_SECRET_KEY`).
-
-### 2. Render / Railway / Fly.io / Cloud Run (Docker)
-- `Dockerfile` supports dynamic `$PORT`, includes `g++` and non-root `appuser`, and exposes `/_stcore/health`.
-- On **Render**, connect the repository and use the included `render.yaml` Blueprint (auto-provisions `/app/data` persistent disk, `PLATFORM_SECRET_KEY`, and health checks).
-
-### 3. Self-Hosted VPS (Docker Compose + Nginx TLS)
-```bash
-cp .env.example .env
-# Edit .env and set a 64-char random PLATFORM_SECRET_KEY (openssl rand -hex 32)
-docker compose up -d --build
-```
-Configure TLS termination and WebSocket proxying in front of `127.0.0.1:8501` using `nginx.conf.example`.
+1. Push this repository to GitHub.
+2. On [share.streamlit.io](https://share.streamlit.io), select the repository, branch (`main`), and main file `app.py`.
+3. `requirements.txt` installs Python dependencies (including `reportlab`, `qiskit`, `plotly`, `scikit-learn`) and `packages.txt` installs `g++` for C++17 labs.

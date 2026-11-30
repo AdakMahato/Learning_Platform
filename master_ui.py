@@ -1479,6 +1479,29 @@ def inject_master_css():
       border-radius: 6px;
       white-space: nowrap;
     }
+    .subject-cat-badge {
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .cat-core {
+      background: #F3F4F5;
+      color: #292929;
+      border: 1px solid #E5E7E9;
+    }
+    .cat-elective {
+      background: #EDF6F1;
+      color: #347653;
+      border: 1px solid rgba(52, 118, 83, 0.25);
+    }
+    .cat-placement {
+      background: #F9ECEF;
+      color: #A51E32;
+      border: 1px solid rgba(165, 30, 50, 0.25);
+    }
     .subject-track-meta {
       display: inline-flex;
       align-items: center;

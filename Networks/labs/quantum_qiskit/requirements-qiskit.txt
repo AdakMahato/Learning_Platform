@@ -1,6 +1,0 @@
-# OPTIONAL isolated lab environment for QC3-M8-S5 only. NOT part of the main application requirements.
-# Pin the versions you actually tested in the run record (qiskit_version / aer_version are recorded automatically).
-qiskit>=1.0
-qiskit-aer>=0.14
-matplotlib>=3.8      # circuit drawer (mpl) and histograms in make_visual_evidence.py
-pylatexenc>=2.10      # required by the mpl circuit drawer
