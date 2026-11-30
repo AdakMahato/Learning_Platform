@@ -3,8 +3,10 @@ Faculty Feedback & Academic Evaluation UI for Thapar Institute Faculty Reviewers
 Follows the Crimson Minimalism + Sculpted Bento design system.
 """
 
+import copy
 import datetime
 import html
+import json
 import uuid
 from typing import Any, Dict, List, Optional
 
@@ -173,23 +175,125 @@ def _render_overview(ukey: str, display_label: str, on_switch_tab) -> None:
     )
 
 
+def _context_key(subject_id: str, case_id: Any, model_id: str) -> str:
+    return f"{subject_id}::{case_id}::{model_id}"
+
+
+def _has_any_comment(review: Dict[str, Any]) -> bool:
+    comments = review.get("comments") or {}
+    return any(bool(str(v).strip()) for v in comments.values())
+
+
+def _switch_evaluation_context(
+    prev_review: Dict[str, Any],
+    new_sid: str,
+    new_subj_meta: Dict[str, Any],
+    new_cid: Optional[int],
+    new_case_title: str,
+    new_mid: str,
+    new_model_title: str,
+    ukey: str,
+) -> None:
+    """Preserves the previous (subject, case, model) draft and loads the target context."""
+    drafts_map = st.session_state.setdefault("fr_context_drafts", {})
+    prev_sid = str(prev_review.get("subject_id") or "")
+    prev_cid = prev_review.get("case_id")
+    prev_mid = str(prev_review.get("model_id") or "")
+    if prev_sid and prev_cid is not None and prev_mid:
+        if _has_any_comment(prev_review):
+            saved_prev = storage.save_review(prev_review, ukey)
+            drafts_map[_context_key(prev_sid, prev_cid, prev_mid)] = copy.deepcopy(saved_prev)
+        else:
+            drafts_map[_context_key(prev_sid, prev_cid, prev_mid)] = copy.deepcopy(prev_review)
+
+    target_key = _context_key(new_sid, new_cid, new_mid)
+    target = drafts_map.get(target_key)
+    if target is None and new_cid is not None and new_mid:
+        target = storage.find_existing_review(new_sid, new_cid, new_mid, ukey)
+    if target is None:
+        target = _new_draft_review(
+            subject_id=new_sid,
+            subject_name=new_subj_meta["name"],
+            course_code=new_subj_meta["course_code"],
+            case_id=new_cid,
+            case_title=new_case_title,
+            model_id=new_mid,
+            model_title=new_model_title,
+        )
+    else:
+        target = copy.deepcopy(target)
+        # Keep latest reviewer profile fields if target didn't have them filled yet
+        prof = st.session_state.get("fr_faculty_profile", {})
+        t_finfo = target.setdefault("faculty_info", {})
+        for fk in ("name", "email", "department", "designation"):
+            if not str(t_finfo.get(fk) or "").strip() and prof.get(fk):
+                t_finfo[fk] = prof[fk]
+
+    drafts_map[target_key] = copy.deepcopy(target)
+    st.session_state["fr_active_review"] = target
+    st.rerun()
+
+
 def _render_submit_evaluation(ukey: str, on_switch_tab) -> None:
     subjects = storage.get_configured_subjects()
     if not subjects:
         st.error("No subjects are configured in faculty_review_config.json.")
         return
 
+    subj_ids = [s["id"] for s in subjects]
+    subj_map = {s["id"]: s for s in subjects}
+
     review = st.session_state.get("fr_active_review")
     if not isinstance(review, dict) or not review.get("review_id"):
-        review = _new_draft_review()
+        default_sid = subj_ids[0]
+        default_cases = storage.get_subject_cases(default_sid)
+        default_cid = default_cases[0]["id"] if default_cases else None
+        default_ctitle = default_cases[0]["title"] if default_cases else ""
+        default_models = storage.get_case_models(default_sid, default_cid) if default_cid is not None else []
+        default_mid = default_models[0]["id"] if default_models else ""
+        default_mtitle = default_models[0]["title"] if default_models else ""
+        existing_init = (
+            storage.find_existing_review(default_sid, default_cid, default_mid, ukey)
+            if (default_cid is not None and default_mid)
+            else None
+        )
+        if existing_init is not None:
+            review = copy.deepcopy(existing_init)
+        else:
+            review = _new_draft_review(
+                subject_id=default_sid,
+                subject_name=subj_map[default_sid]["name"],
+                course_code=subj_map[default_sid]["course_code"],
+                case_id=default_cid,
+                case_title=default_ctitle,
+                model_id=default_mid,
+                model_title=default_mtitle,
+            )
         st.session_state["fr_active_review"] = review
 
-    rid = review["review_id"]
-    cfg = storage.load_review_config()
-    scale_map = cfg.get("rating_scale", {})
+    # Ensure initial blank draft gets populated with valid default context
+    if not review.get("subject_id"):
+        default_sid = subj_ids[0]
+        default_cases = storage.get_subject_cases(default_sid)
+        default_cid = default_cases[0]["id"] if default_cases else None
+        default_ctitle = default_cases[0]["title"] if default_cases else ""
+        default_models = storage.get_case_models(default_sid, default_cid) if default_cid is not None else []
+        default_mid = default_models[0]["id"] if default_models else ""
+        default_mtitle = default_models[0]["title"] if default_models else ""
+        review["subject_id"] = default_sid
+        review["subject_name"] = subj_map[default_sid]["name"]
+        review["course_code"] = subj_map[default_sid]["course_code"]
+        review["case_id"] = default_cid
+        review["case_title"] = default_ctitle
+        review["model_id"] = default_mid
+        review["model_title"] = default_mtitle
 
+    rid = review["review_id"]
     st.markdown("### Submit Academic Evaluation")
-    st.caption(f"Draft ID: `{rid}` · Status: **{str(review.get('status', 'draft')).upper()}** · Fields marked with `*` are mandatory for finalization.")
+    st.caption(
+        f"Draft ID: `{rid}` · Status: **{str(review.get('status', 'draft')).upper()}** · "
+        "Each Subject / Case / Model is saved independently and auto-saved as you switch."
+    )
 
     # Step 0: Faculty Reviewer Details
     with st.container(border=True):
@@ -231,8 +335,6 @@ def _render_submit_evaluation(ukey: str, on_switch_tab) -> None:
         st.markdown("**Steps 1–3 · Subject, Case & Model Selection**")
         s1, s2, s3 = st.columns(3, gap="medium")
 
-        subj_ids = [s["id"] for s in subjects]
-        subj_map = {s["id"]: s for s in subjects}
         cur_sid = review.get("subject_id") if review.get("subject_id") in subj_ids else subj_ids[0]
         with s1:
             sel_sid = st.selectbox(
@@ -242,11 +344,19 @@ def _render_submit_evaluation(ukey: str, on_switch_tab) -> None:
                 format_func=lambda x: f"[{subj_map[x]['course_code']}] {subj_map[x]['name']}",
                 key=f"fr_subj_{rid}",
             )
-        sel_subj_meta = subj_map[sel_sid]
-        review["subject_id"] = sel_sid
-        review["subject_name"] = sel_subj_meta["name"]
-        review["course_code"] = sel_subj_meta["course_code"]
+        if sel_sid != cur_sid:
+            new_subj_meta = subj_map[sel_sid]
+            new_cases = storage.get_subject_cases(sel_sid)
+            new_cid = new_cases[0]["id"] if new_cases else None
+            new_ctitle = new_cases[0]["title"] if new_cases else ""
+            new_models = storage.get_case_models(sel_sid, new_cid) if new_cid is not None else []
+            new_mid = new_models[0]["id"] if new_models else ""
+            new_mtitle = new_models[0]["title"] if new_models else ""
+            _switch_evaluation_context(
+                review, sel_sid, new_subj_meta, new_cid, new_ctitle, new_mid, new_mtitle, ukey
+            )
 
+        sel_subj_meta = subj_map[sel_sid]
         cases = storage.get_subject_cases(sel_sid)
         case_ids = [c["id"] for c in cases]
         case_map = {c["id"]: c for c in cases}
@@ -260,11 +370,17 @@ def _render_submit_evaluation(ukey: str, on_switch_tab) -> None:
                     format_func=lambda cid: f"Case {cid:02d}: {case_map[cid]['title']}",
                     key=f"fr_case_{rid}_{sel_sid}",
                 )
-                review["case_id"] = sel_cid
-                review["case_title"] = case_map[sel_cid]["title"]
             else:
                 st.warning("No cases found.")
                 sel_cid = None
+
+        if sel_cid is not None and sel_cid != cur_cid:
+            new_models = storage.get_case_models(sel_sid, sel_cid)
+            new_mid = new_models[0]["id"] if new_models else ""
+            new_mtitle = new_models[0]["title"] if new_models else ""
+            _switch_evaluation_context(
+                review, sel_sid, sel_subj_meta, sel_cid, case_map[sel_cid]["title"], new_mid, new_mtitle, ukey
+            )
 
         models = storage.get_case_models(sel_sid, sel_cid) if sel_cid is not None else []
         model_ids = [m["id"] for m in models]
@@ -279,8 +395,23 @@ def _render_submit_evaluation(ukey: str, on_switch_tab) -> None:
                     format_func=lambda mid: model_map[mid]["title"],
                     key=f"fr_model_{rid}_{sel_sid}_{sel_cid}",
                 )
-                review["model_id"] = sel_mid
-                review["model_title"] = model_map[sel_mid]["title"]
+            else:
+                sel_mid = ""
+
+        if sel_mid and sel_mid != cur_mid and sel_cid is not None:
+            _switch_evaluation_context(
+                review, sel_sid, sel_subj_meta, sel_cid, case_map[sel_cid]["title"], sel_mid, model_map[sel_mid]["title"], ukey
+            )
+
+        review["subject_id"] = sel_sid
+        review["subject_name"] = sel_subj_meta["name"]
+        review["course_code"] = sel_subj_meta["course_code"]
+        if sel_cid is not None:
+            review["case_id"] = sel_cid
+            review["case_title"] = case_map[sel_cid]["title"]
+        if sel_mid:
+            review["model_id"] = sel_mid
+            review["model_title"] = model_map[sel_mid]["title"]
 
         # Duplicate review prevention check
         if sel_cid is not None and review.get("model_id"):
@@ -346,15 +477,29 @@ def _render_submit_evaluation(ukey: str, on_switch_tab) -> None:
                 st.session_state["fr_active_review"] = _new_draft_review()
                 st.rerun()
 
-        # Always keep active draft synced in session
+        # Always keep active draft synced in session & auto-save non-empty drafts to LocalStorage
         st.session_state["fr_active_review"] = review
+        if sel_cid is not None and review.get("model_id"):
+            st.session_state.setdefault("fr_context_drafts", {})[
+                _context_key(sel_sid, sel_cid, review["model_id"])
+            ] = copy.deepcopy(review)
+            if _has_any_comment(review):
+                sig = json.dumps(
+                    {"finfo": review.get("faculty_info"), "comments": review.get("comments")},
+                    sort_keys=True,
+                )
+                sig_key = f"_fr_autosave_sig_{rid}"
+                if st.session_state.get(sig_key) != sig:
+                    saved = storage.save_review(review, ukey)
+                    st.session_state["fr_active_review"] = saved
+                    st.session_state[sig_key] = sig
 
         # PDF generation (blocked if evaluation is completely empty)
         try:
             pdf_bytes = pdf_gen.generate_faculty_review_pdf(review)
             fname = pdf_gen.build_pdf_filename(review)
             st.download_button(
-                "Download PDF Report (for Google Form Upload)",
+                "Download This Module PDF (for Google Form Upload)",
                 data=pdf_bytes,
                 file_name=fname,
                 mime="application/pdf",
@@ -366,6 +511,29 @@ def _render_submit_evaluation(ukey: str, on_switch_tab) -> None:
                 st.caption("Note: Some mandatory fields are still incomplete. You can download a draft PDF or fill all `*` fields and finalize.")
         except ValueError:
             st.caption("Enter written feedback to enable PDF export.")
+
+        all_saved_reviews = storage.load_faculty_reviews(ukey)
+        subj_reviews = [r for r in all_saved_reviews if r.get("subject_id") == sel_sid]
+        try:
+            cons_bytes = pdf_gen.generate_consolidated_faculty_report_pdf(
+                subj_reviews if subj_reviews else all_saved_reviews,
+                faculty_override=review.get("faculty_info"),
+                scope_label=sel_subj_meta["name"] if subj_reviews else "All Evaluated Subjects",
+            )
+            cons_fname = pdf_gen.build_consolidated_pdf_filename(
+                sel_sid if subj_reviews else "AllSubjects",
+                datetime.date.today().isoformat(),
+            )
+            st.download_button(
+                f"Download 1 Consolidated PDF (All Evaluated Cases & Modules in {sel_subj_meta['short_name']})",
+                data=cons_bytes,
+                file_name=cons_fname,
+                mime="application/pdf",
+                key=f"fr_dl_cons_pdf_{rid}_{sel_sid}",
+                use_container_width=True,
+            )
+        except ValueError:
+            pass
 
 
 def _render_my_reviews(ukey: str, on_switch_tab) -> None:
@@ -436,7 +604,39 @@ def _render_export_reports(ukey: str, display_label: str) -> None:
     reviews = storage.load_faculty_reviews(ukey)
 
     with st.container(border=True):
-        st.markdown("**Institutional PDF Reports (Ready for Google Form Upload)**")
+        st.markdown("**Consolidated Single PDF (All Evaluated Cases & Modules Combined)**")
+        subj_names = sorted({r.get("subject_name") or r.get("subject_id", "") for r in reviews if r.get("subject_id")})
+        scope_opts = ["All Evaluated Subjects"] + subj_names
+        sel_scope = st.selectbox("Select Scope for Consolidated PDF", options=scope_opts, key="fr_cons_scope")
+        scoped_reviews = (
+            reviews
+            if sel_scope == "All Evaluated Subjects"
+            else [r for r in reviews if (r.get("subject_name") or r.get("subject_id")) == sel_scope]
+        )
+        try:
+            cons_bytes = pdf_gen.generate_consolidated_faculty_report_pdf(
+                scoped_reviews,
+                faculty_override=st.session_state.get("fr_faculty_profile"),
+                scope_label=sel_scope,
+            )
+            cons_fname = pdf_gen.build_consolidated_pdf_filename(
+                "AllSubjects" if sel_scope == "All Evaluated Subjects" else sel_scope,
+                datetime.date.today().isoformat(),
+            )
+            st.download_button(
+                f"Download Consolidated PDF ({sel_scope})",
+                data=cons_bytes,
+                file_name=cons_fname,
+                mime="application/pdf",
+                key="fr_exp_cons_pdf",
+                type="primary",
+                use_container_width=True,
+            )
+        except ValueError:
+            st.caption("No evaluations with written feedback in this scope yet.")
+
+    with st.container(border=True):
+        st.markdown("**Individual Module PDF Reports**")
         exportable = []
         for r in reviews:
             try:

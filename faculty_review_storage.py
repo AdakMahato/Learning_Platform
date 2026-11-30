@@ -199,7 +199,7 @@ def _normalize_review(raw: Dict[str, Any], owner_key: str) -> Optional[Dict[str,
     clean_comments: Dict[str, str] = {}
     if isinstance(raw.get("comments"), dict):
         for qid, txt in raw["comments"].items():
-            if txt is not None:
+            if txt is not None and str(txt).strip():
                 clean_comments[str(qid)] = str(txt)
 
     scores = [v["score"] for v in clean_ratings.values() if isinstance(v.get("score"), int)]

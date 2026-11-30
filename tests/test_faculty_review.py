@@ -130,6 +130,47 @@ class FacultyReviewTests(unittest.TestCase):
         self.assertIn("write-skew and dirty-read prevention", full_text)
         doc.close()
 
+    def test_multi_case_and_module_drafts_do_not_overwrite(self):
+        r_m1 = self._sample_review(rid="dbms_c1_m1", subject_id="dbms", case_id=1, model_id="mod_1")
+        r_m1["comments"]["appreciated"] = "Case 1 Module 1 feedback."
+        storage.save_review(r_m1, user_key="user:prof_a")
+
+        r_m2 = self._sample_review(rid="dbms_c1_m2", subject_id="dbms", case_id=1, model_id="mod_2")
+        r_m2["comments"]["appreciated"] = "Case 1 Module 2 feedback."
+        storage.save_review(r_m2, user_key="user:prof_a")
+
+        r_c2 = self._sample_review(rid="dbms_c2_m1", subject_id="dbms", case_id=2, model_id="mod_1")
+        r_c2["comments"]["appreciated"] = "Case 2 Module 1 feedback."
+        storage.save_review(r_c2, user_key="user:prof_a")
+
+        self.assertEqual(
+            storage.find_existing_review("dbms", 1, "mod_1", "user:prof_a")["comments"]["appreciated"],
+            "Case 1 Module 1 feedback.",
+        )
+        self.assertEqual(
+            storage.find_existing_review("dbms", 1, "mod_2", "user:prof_a")["comments"]["appreciated"],
+            "Case 1 Module 2 feedback.",
+        )
+        self.assertEqual(
+            storage.find_existing_review("dbms", 2, "mod_1", "user:prof_a")["comments"]["appreciated"],
+            "Case 2 Module 1 feedback.",
+        )
+
+        # Consolidated single PDF across all cases & modules
+        cons_bytes = pdf_gen.generate_consolidated_faculty_report_pdf(
+            storage.load_faculty_reviews("user:prof_a"),
+            scope_label="Database Management Systems",
+        )
+        self.assertTrue(cons_bytes.startswith(b"%PDF-"))
+        doc = fitz.open(stream=cons_bytes, filetype="pdf")
+        self.assertGreaterEqual(doc.page_count, 2)
+        text = "\n".join(p.get_text() for p in doc)
+        self.assertIn("Consolidated Faculty Evaluation Report", text)
+        self.assertIn("Case 1 Module 1 feedback.", text)
+        self.assertIn("Case 1 Module 2 feedback.", text)
+        self.assertIn("Case 2 Module 1 feedback.", text)
+        doc.close()
+
 
 if __name__ == "__main__":
     unittest.main()

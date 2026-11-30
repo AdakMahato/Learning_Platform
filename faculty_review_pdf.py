@@ -13,7 +13,7 @@ Produces A4 academic evaluation reports styled in Crimson Minimalism:
 import html
 import io
 import re
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -184,6 +184,229 @@ def _draw_chrome(canvas, doc, review: Dict[str, Any]):
     canvas.setFillColor(CHARCOAL)
     canvas.drawRightString(width - margin_x, 10 * mm, f"Page {doc.page}")
     canvas.restoreState()
+
+
+def build_consolidated_pdf_filename(
+    subject_label: str = "AllSubjects",
+    eval_date: str = "",
+) -> str:
+    """Returns filename for a consolidated multi-case/multi-module PDF report."""
+    subj = _sanitize_filename_part(subject_label, "AllSubjects")
+    date_part = _sanitize_filename_part(eval_date, "Report")
+    return f"FacultyReview_Consolidated_{subj}_{date_part}.pdf"
+
+
+def generate_consolidated_faculty_report_pdf(
+    reviews: List[Dict[str, Any]],
+    faculty_override: Optional[Dict[str, Any]] = None,
+    scope_label: str = "All Evaluated Subjects",
+) -> bytes:
+    """
+    Generates a single consolidated A4 PDF containing all evaluated cases and
+    models/modules grouped by Subject -> Case -> Model.
+    Raises ValueError if there are no reviews with written feedback.
+    """
+    valid_reviews = [
+        r for r in reviews
+        if any(bool(str(v).strip()) for v in (r.get("comments") or {}).values())
+    ]
+    if not valid_reviews:
+        raise ValueError("No evaluations with written feedback available to export.")
+
+    # Sort deterministically by Subject, Case ID, Model ID
+    valid_reviews.sort(
+        key=lambda r: (
+            str(r.get("subject_name") or r.get("subject_id") or ""),
+            int(r["case_id"]) if str(r.get("case_id", "")).isdigit() else 9999,
+            str(r.get("model_id") or ""),
+        )
+    )
+
+    finfo = dict(faculty_override or {})
+    if not str(finfo.get("name") or "").strip():
+        for r in valid_reviews:
+            rf = r.get("faculty_info") or {}
+            if str(rf.get("name") or "").strip():
+                finfo = dict(rf)
+                break
+
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(
+        buf,
+        pagesize=A4,
+        leftMargin=18 * mm,
+        rightMargin=18 * mm,
+        topMargin=20 * mm,
+        bottomMargin=20 * mm,
+        title=f"Consolidated Faculty Review - {scope_label}",
+        author=str(finfo.get("name") or "Thapar Faculty"),
+    )
+
+    styles = _build_styles()
+    story: List[Any] = []
+    usable_w = A4[0] - 36 * mm
+    header_meta = {
+        "subject_name": scope_label,
+        "model_title": f"{len(valid_reviews)} Module Evaluation(s)",
+    }
+
+    # Page 1: Institutional Cover & Summary Index
+    story.append(Paragraph("THAPAR INSTITUTE OF ENGINEERING &amp; TECHNOLOGY", styles["kicker"]))
+    story.append(Paragraph("Consolidated Faculty Evaluation Report", styles["title"]))
+    story.append(
+        Paragraph(
+            f"Engineering Story Labs &middot; {_esc_para(scope_label)}",
+            styles["subtitle"],
+        )
+    )
+    story.append(HRFlowable(width="100%", thickness=1.5, color=CRIMSON, spaceBefore=2, spaceAfter=14))
+
+    story.append(Paragraph("1. Faculty Reviewer Information", styles["section"]))
+    fac_rows = [
+        [
+            Paragraph("Faculty Name", styles["label"]),
+            Paragraph(_esc_para(finfo.get("name") or "Not specified"), styles["body_bold"]),
+            Paragraph("Designation", styles["label"]),
+            Paragraph(_esc_para(finfo.get("designation") or "Faculty Reviewer"), styles["body"]),
+        ],
+        [
+            Paragraph("Department", styles["label"]),
+            Paragraph(_esc_para(finfo.get("department") or "Computer Science & Engineering"), styles["body"]),
+            Paragraph("Institutional Email", styles["label"]),
+            Paragraph(_esc_para(finfo.get("email") or "Not provided"), styles["body"]),
+        ],
+    ]
+    fac_table = Table(fac_rows, colWidths=[30 * mm, 57 * mm, 32 * mm, usable_w - 119 * mm])
+    fac_table.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (0, -1), BG_GREY),
+                ("BACKGROUND", (2, 0), (2, -1), BG_GREY),
+                ("BACKGROUND", (1, 0), (1, -1), WHITE),
+                ("BACKGROUND", (3, 0), (3, -1), WHITE),
+                ("BOX", (0, 0), (-1, -1), 0.75, BORDER_SOFT),
+                ("INNERGRID", (0, 0), (-1, -1), 0.5, BORDER_SOFT),
+                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ("TOPPADDING", (0, 0), (-1, -1), 7),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+                ("LEFTPADDING", (0, 0), (-1, -1), 8),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+            ]
+        )
+    )
+    story.append(fac_table)
+    story.append(Spacer(1, 12))
+
+    story.append(Paragraph("2. Evaluated Cases &amp; Modules Index", styles["section"]))
+    idx_rows: List[List[Any]] = [
+        [
+            Paragraph("#", styles["body_bold"]),
+            Paragraph("Subject", styles["body_bold"]),
+            Paragraph("Case", styles["body_bold"]),
+            Paragraph("Model / Module", styles["body_bold"]),
+            Paragraph("Status", styles["body_bold"]),
+        ]
+    ]
+    for i, r in enumerate(valid_reviews, start=1):
+        c_str = f"Case {int(r['case_id']):02d}: {r.get('case_title', '')}" if str(r.get("case_id", "")).isdigit() else str(r.get("case_title", ""))
+        idx_rows.append(
+            [
+                Paragraph(str(i), styles["body"]),
+                Paragraph(_esc_para(r.get("subject_name") or r.get("subject_id", "")), styles["body"]),
+                Paragraph(_esc_para(c_str), styles["body"]),
+                Paragraph(_esc_para(r.get("model_title") or "N/A"), styles["body"]),
+                Paragraph(_esc_para(str(r.get("status", "draft")).upper()), styles["body_bold"]),
+            ]
+        )
+
+    idx_table = Table(
+        idx_rows,
+        colWidths=[10 * mm, 38 * mm, 46 * mm, usable_w - 118 * mm, 24 * mm],
+        repeatRows=1,
+    )
+    idx_table.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, 0), BG_GREY),
+                ("LINEBELOW", (0, 0), (-1, 0), 1.2, CRIMSON),
+                ("BOX", (0, 0), (-1, -1), 0.75, BORDER_SOFT),
+                ("INNERGRID", (0, 0), (-1, -1), 0.5, BORDER_SOFT),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("TOPPADDING", (0, 0), (-1, -1), 5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+                ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+            ]
+        )
+    )
+    story.append(idx_table)
+
+    # Detailed sections grouped by Subject -> Case -> Model (continuous flow to save space)
+    story.append(PageBreak())
+    last_subj = None
+    last_case = None
+    for idx_r, r in enumerate(valid_reviews):
+        if idx_r > 0:
+            story.append(Spacer(1, 10))
+        sid = str(r.get("subject_id") or "")
+        sname = str(r.get("subject_name") or sid)
+        cid = r.get("case_id")
+        ctitle = str(r.get("case_title") or "")
+        case_disp = f"Case {int(cid):02d}: {ctitle}" if str(cid).isdigit() else ctitle
+        mid = str(r.get("model_id") or "")
+        mtitle = str(r.get("model_title") or mid)
+
+        if sid != last_subj:
+            story.append(Paragraph(f"SUBJECT: {_esc_para(sname.upper())}", styles["kicker"]))
+            last_subj = sid
+            last_case = None
+
+        if (sid, cid) != last_case:
+            story.append(Paragraph(_esc_para(case_disp), styles["section"]))
+            last_case = (sid, cid)
+
+        story.append(
+            Paragraph(
+                f"<b>{_esc_para(mtitle)}</b> &nbsp;|&nbsp; Status: {_esc_para(str(r.get('status', 'draft')).upper())} &nbsp;|&nbsp; Date: {_esc_para(r.get('evaluation_date', ''))}",
+                styles["subtitle"],
+            )
+        )
+        story.append(HRFlowable(width="100%", thickness=0.8, color=CRIMSON, spaceBefore=0, spaceAfter=6))
+
+        qset = storage.get_questions_for_context(sid, cid, mid)
+        comments = r.get("comments") or {}
+        for q in qset["open_ended"]:
+            qid = q["id"]
+            resp_txt = str(comments.get(qid) or "").strip()
+            if not resp_txt:
+                continue
+            q_box = Table([[Paragraph(html.escape(q["label"]), styles["q_header"])]], colWidths=[usable_w])
+            q_box.setStyle(
+                TableStyle(
+                    [
+                        ("BACKGROUND", (0, 0), (-1, -1), BG_GREY),
+                        ("LINEBEFORE", (0, 0), (0, 0), 2.5, CRIMSON),
+                        ("TOPPADDING", (0, 0), (-1, -1), 4),
+                        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                        ("LEFTPADDING", (0, 0), (-1, -1), 7),
+                        ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+                    ]
+                )
+            )
+            story.append(q_box)
+            story.append(Spacer(1, 3))
+            paragraphs = [p.strip() for p in resp_txt.split("\n\n") if p.strip()] or [resp_txt]
+            for para in paragraphs:
+                story.append(Paragraph(_esc_para(para), styles["body"]))
+                story.append(Spacer(1, 3))
+            story.append(Spacer(1, 3))
+
+    doc.build(
+        story,
+        onFirstPage=lambda c, d: _draw_chrome(c, d, header_meta),
+        onLaterPages=lambda c, d: _draw_chrome(c, d, header_meta),
+    )
+    return buf.getvalue()
 
 
 def generate_faculty_review_pdf(review: Dict[str, Any]) -> bytes:
